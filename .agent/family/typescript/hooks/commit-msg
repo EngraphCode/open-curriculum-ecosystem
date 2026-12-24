@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-# Block accidental major-version bumps first, then enforce conventional commits
+# Refuse a message marked as a breaking change first, then enforce conventional commits
 # from the repo-pinned dependency graph. Strict mode: a warning fails the commit
 # (exit 2) as an error does (exit 3); a warning that passes is a warning that
 # ships (no-warning-toleration).

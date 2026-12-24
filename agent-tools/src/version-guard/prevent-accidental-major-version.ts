@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * `commit-msg` hook (wired in `.husky/commit-msg`) to prevent accidental major
- * version bumps. Checks the commit message for breaking-change indicators.
+ * `commit-msg` hook (wired in `.husky/commit-msg`) that refuses a commit message
+ * marked as a breaking change. A BREAKING CHANGE footer makes a major version;
+ * a header with `!` before the colon makes no release by itself.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -101,13 +102,15 @@ function checkForBreakingChanges(message: string): boolean {
 }
 
 function checkForBangCommit(message: string): boolean {
-  // Check for feat!, fix!, refactor!, etc.
-  return /^(feat|fix|refactor|perf|test|build|ci|chore|docs|style|revert)!:/m.test(message);
+  // Check for feat!:, feat(scope)!:, feat()!: and the same for each listed type.
+  return /^(feat|fix|refactor|perf|test|build|ci|chore|docs|style|revert)(?:\([^)\r\n]*\))?!:/m.test(
+    message,
+  );
 }
 
 function printErrorHeader(line: string, writeError: (line: string) => void): void {
   writeError(line);
-  writeError(`${RED}⚠️  MAJOR VERSION BUMP DETECTED!${RESET}`);
+  writeError(`${RED}⚠️  COMMIT MESSAGE REFUSED${RESET}`);
   writeError(line);
   writeError('');
 }
@@ -118,30 +121,26 @@ function printErrorCause(
   writeError: (line: string) => void,
 ): void {
   if (hasBreakingChange) {
-    writeError(`Your commit message contains a BREAKING CHANGE indicator.`);
+    writeError(`Your commit message contains the words BREAKING CHANGE.`);
+    writeError(`A BREAKING CHANGE footer makes a major version.`);
+    writeError('');
   }
 
   if (hasBangCommit) {
-    writeError(`Your commit uses the '!' syntax (e.g., feat!, fix!).`);
+    writeError(`Your commit message has '!' before the colon (feat!: or feat(scope)!:).`);
+    writeError(`By itself, a header like that makes no release.`);
+    writeError('');
   }
-
-  writeError(`This would trigger a major version bump (to 1.0.0 or higher).`);
-  writeError('');
 }
 
-function printErrorAdvice(writeError: (line: string) => void): void {
-  writeError(`${YELLOW}Since this package is still in pre-1.0 development:${RESET}`);
-  writeError(`• Remove "BREAKING CHANGE" from your commit message`);
-  writeError(`• Don't use ! in your commit type (feat!, fix!, etc.)`);
-  writeError(`• Use regular feat: or fix: commits instead`);
-  writeError(`• Breaking changes in 0.x.x should bump minor version, not major`);
+function printErrorAdvice(hasBangCommit: boolean, writeError: (line: string) => void): void {
+  writeError(`${YELLOW}To commit this change:${RESET}`);
+  if (hasBangCommit) {
+    writeError(`• Write it without '!' before the colon (feat: or feat(scope):)`);
+  }
+  writeError(`• Describe the breaking change in the body, in words other than BREAKING CHANGE`);
   writeError('');
-  writeError(`${YELLOW}If you really need to indicate breaking changes:${RESET}`);
-  writeError(`1. Use a regular commit type without !`);
-  writeError(
-    `2. Document breaking changes in the commit body (without the BREAKING CHANGE footer)`,
-  );
-  writeError(`3. Update CHANGELOG.md manually if needed`);
+  writeError(`A deliberate major version is a person's decision.`);
   writeError('');
 }
 
@@ -154,7 +153,7 @@ function printError(
 
   printErrorHeader(line, writeError);
   printErrorCause(hasBreakingChange, hasBangCommit, writeError);
-  printErrorAdvice(writeError);
+  printErrorAdvice(hasBangCommit, writeError);
   writeError(`${RED}Commit blocked. Please modify your commit message and try again.${RESET}`);
   writeError(line);
 }
@@ -188,8 +187,8 @@ function evaluateCommitMessage(
 }
 
 /**
- * Read and validate a commit message for accidental major-version-bump
- * indicators, returning the process exit code.
+ * Read a commit message and check it for the marks of a breaking change,
+ * returning the process exit code.
  *
  * @remarks
  * The commit-message file path is caller-influenced — `process.argv[2]`, set by

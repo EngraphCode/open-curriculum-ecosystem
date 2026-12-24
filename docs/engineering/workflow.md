@@ -95,7 +95,7 @@ Common prefixes: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
 
 The pre-commit hook is light. It refuses a commit on a default branch, checks
 formatting and Markdown in the staged files, and lints the workspaces changed
-since `HEAD`. The commit-msg hook refuses an accidental major version bump, then
+since `HEAD`. The commit-msg hook refuses a message marked as a breaking change, then
 runs commitlint on the message.
 
 ## 5. Push
