@@ -68,8 +68,9 @@ one thread spans:
 - **Session-shape indicators** (code): `renderStatusline` +
   `statusline-session-shape.ts` / `statusline-ansi.ts` / `statusline-indicators.ts` /
   `statusline-render.ts` + the successor register plan (below).
-- **Oak-mark logo column** (code + research): the `OAK_STATUSLINE_LOGO` 4-row
-  glyph column, derived from
+- **Logo column** (code + research): off unless `PRACTICE_STATUSLINE_ORG` or
+  `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` asks for a logo. The Oak National Academy
+  logo is derived from
   [`research/developer-experience/statusline-logos/statusline-logos.md`](../../../../research/developer-experience/statusline-logos/statusline-logos.md)
   (SVG→glyph renderings; SVG is source of truth).
 - **Terminal animation** (research, no plan yet): the redraw-free terminal
@@ -186,17 +187,17 @@ lint 0 errors; `dist` rebuilt; rendered live). Plan:
   — separates the Oak-mark logo mechanism + asset from the statusline setup for
   reuse, and hardens the soft-fail surface. Shares the `renderStatusline` seam;
   coordinated with the session-state plan, not dependent on it.
-- **Landed (mark)**: the Oak acorn mark — a 4-row logo-column, default
-  `braille-sharp` via `OAK_STATUSLINE_LOGO` (`braille` / `quad` / `sextant` /
-  `none` alternatives). Commits `40ef58a06` + `5cc13977e` + `8efc58d83` on
+- **The logo now (2026-12-24)**: there is none by default.
+  `PRACTICE_STATUSLINE_ORG=oak` shows the 5×7 mark below, now named `oak`, and
+  `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS=true` a holiday's. The smaller marks and
+  `OAK_STATUSLINE_LOGO`, in the two entries below, are gone.
+- **Landed (mark)**: the Oak acorn mark, first as a 4-row logo column. Commits `40ef58a06` + `5cc13977e` + `8efc58d83` on
   `feat/comms-research`, **pushed** (verified `@{u}..HEAD` level 2026-06-13 —
   the earlier "UNPUSHED" note was stale). **Default superseded 2026-06-16 — see
   the live logo swap below.**
 - **Landed (live logo swap, 2026-06-16, Vole calls Hollow) — on
-  `docs/planning-and-validation`, NOT `feat/comms-research`**: the default mark
-  is now a **5×7 sharpened braille acorn** (`braille-sharp`); the prior 4×6 is
-  retained as **`braille-sharp-compact`**; `braille` / `quad` / `sextant` /
-  `none` unchanged. The logo separator rule is **on by default and width-matched**
+  `docs/planning-and-validation`, NOT `feat/comms-research`**: the mark became
+  a **5×7 sharpened braille acorn** (then `braille-sharp`). The logo separator rule is **on by default and width-matched**
   to the active logo (tiled to `[...logoRows[0]].length` code points; an empty
   `logoSeparator` suppresses it). Landed in `oak-logo.ts` + `statusline-render.ts`
   (+ tests); `dist` rebuilt; 1232 agent-tools tests green; rendered live via the

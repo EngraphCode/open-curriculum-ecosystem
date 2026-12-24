@@ -6,6 +6,7 @@ import {
   isMotionDisabled,
   parseFrameCounter,
   readAndAdvanceFrame,
+  redrawCount,
   type FrameCounterStore,
 } from '../../src/claude/statusline-logo-cycle';
 
@@ -19,6 +20,16 @@ function fakeStore(): FrameCounterStore {
     },
   };
 }
+
+/** A store that fails the test that touches it. */
+const UNTOUCHABLE_STORE: FrameCounterStore = {
+  read: () => {
+    throw new Error('the store was read');
+  },
+  write: () => {
+    throw new Error('the store was written');
+  },
+};
 
 describe('frameIndex', () => {
   it('wraps the counter modulo the frame count', () => {
@@ -107,5 +118,22 @@ describe('readAndAdvanceFrame', () => {
     store.write('session-c', 'garbage');
     expect(readAndAdvanceFrame(store, 'session-c')).toBe(0);
     expect(readAndAdvanceFrame(store, 'session-c')).toBe(1);
+  });
+});
+
+describe('redrawCount', () => {
+  it('advances at each redraw for a logo of several frames', () => {
+    const store = fakeStore();
+    const next = (): number => redrawCount(2, undefined, 'session-a', store);
+    expect([next(), next(), next()]).toEqual([0, 1, 2]);
+  });
+
+  it.each([
+    { reason: 'there is no logo', frames: 0, motion: undefined, session: 'session-a' },
+    { reason: 'the logo has one frame', frames: 1, motion: undefined, session: 'session-a' },
+    { reason: 'motion is off', frames: 2, motion: 'off', session: 'session-a' },
+    { reason: 'there is no session id', frames: 2, motion: undefined, session: undefined },
+  ])('holds the first frame, and leaves the store alone, when $reason', (held) => {
+    expect(redrawCount(held.frames, held.motion, held.session, UNTOUCHABLE_STORE)).toBe(0);
   });
 });
