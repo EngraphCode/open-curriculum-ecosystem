@@ -5,6 +5,7 @@ import {
   assertionNumberOf,
   COMBINED_ASSERTIONS_GRADER,
   EXPECTED_OUTCOME_GRADER,
+  isFileAssertionGrader,
 } from './graders.js';
 
 /**
@@ -79,6 +80,7 @@ const byName = (a: string, b: string): number => a.localeCompare(b, 'en');
 function isJudge(name: string): boolean {
   return (
     assertionNumberOf(name) !== undefined ||
+    isFileAssertionGrader(name) ||
     name === EXPECTED_OUTCOME_GRADER ||
     name === COMBINED_ASSERTIONS_GRADER
   );

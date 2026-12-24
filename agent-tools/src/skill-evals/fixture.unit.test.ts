@@ -35,6 +35,16 @@ function withWorkspace(workspace: readonly object[]): string {
   });
 }
 
+/** The text of a one-case fixture whose case declares the given files to be written beside a workspace of one file. */
+function withWrites(writes: readonly object[]): string {
+  const workspace = [{ path: 'status.md', content: 'draft' }];
+  return JSON.stringify({
+    skill_name: 'plan',
+    standing: 'placeholder',
+    evals: [{ id: 1, prompt: 'p', expected_output: 'e', assertions: ['a'], workspace, writes }],
+  });
+}
+
 /** The text of a one-case fixture for `user-value` with the given standing and prompt. */
 function withStanding(standing: unknown, prompt: string): string {
   return JSON.stringify({
@@ -117,6 +127,7 @@ describe('parseSkillEvalsFixture', () => {
     { path: 'CLAUDE.md' },
     { path: 'docs/claude.md' },
     { path: 'CLAUDE.local.md' },
+    { path: 'AGENTS.md' },
     { path: '.git/hooks/pre-commit' },
   ])('refuses the workspace path $path, which would configure the session', ({ path }) => {
     const text = withWorkspace([{ path, content: 'x' }]);
@@ -144,8 +155,42 @@ describe('parseSkillEvalsFixture', () => {
       { path: second, content: 'y' },
     ]);
     expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain(
-      `case 1 declares workspace files '${first}' and '${second}', which cannot both exist`,
+      `case 1 declares files '${first}' and '${second}', which cannot both exist`,
     );
+  });
+
+  it('parses the files a case is to write, each with its assertions, one that edits a workspace file among them', () => {
+    const writes = [
+      { path: 'notes/merged.md', assertions: ['Holds both notes', 'Repeats no line'] },
+      { path: 'status.md', assertions: ['Says final'] },
+    ];
+    expect(unwrapOrThrow(parseSkillEvalsFixture(withWrites(writes))).evals[0]?.writes).toEqual(
+      writes,
+    );
+  });
+
+  it.each([
+    { path: '/etc/hosts', reason: 'workspace path must be relative, with no dot segment' },
+    { path: '.claude/settings.json', reason: 'workspace path must not name session configuration' },
+  ])('refuses the path $path for a file to be written', ({ path, reason }) => {
+    const text = withWrites([{ path, assertions: ['a'] }]);
+    expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain(reason);
+  });
+
+  it.each([
+    { why: 'an empty list of files to be written', writes: [] },
+    { why: 'a file to be written with no assertion', writes: [{ path: 'a.md', assertions: [] }] },
+  ])('refuses $why', ({ writes }) => {
+    expect(unwrapErr(parseSkillEvalsFixture(withWrites(writes))).message).toContain('writes');
+  });
+
+  it.each([
+    { why: 'one file to be written declared twice', paths: ['a.md', 'a.md'] },
+    { why: 'an edited workspace file declared twice', paths: ['status.md', 'status.md'] },
+    { why: 'a file that differs from a workspace file only by case', paths: ['STATUS.md'] },
+  ])('refuses $why', ({ paths }) => {
+    const text = withWrites(paths.map((path) => ({ path, assertions: ['a'] })));
+    expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain('cannot both exist');
   });
 
   it('refuses duplicate case ids', () => {
