@@ -23,11 +23,3 @@ People who borrow seeds for the first time, and the volunteers at the desk who a
 ## How it would be seen
 
 More of the borrowed seeds come back as a harvest, and fewer are returned unopened.
-
-## Generated
-
-<!-- generated:start -->
-
-- A catalogue that answers by soil and light: active
-
-<!-- generated:end -->

@@ -343,7 +343,7 @@ plan:stepsOfRoutine a plan:KindOfFact ;
 
 plan:useOfSession a plan:KindOfFact ;
   rdfs:label "use of a session"@en ;
-  skos:definition "When one session ran, for what kind of work, how long it worked, what it used, and which plan it served."@en .
+  skos:definition "When one session, or one agent that a session started, ran, for what kind of work, how long it worked, what it used, and which plan it served."@en .
 
 plan:Vision plan:isHomeOf plan:purposeOfRepository .
 plan:Initiative plan:isHomeOf plan:impactWanted .
@@ -351,6 +351,7 @@ plan:StrategicPlan plan:isHomeOf plan:betMade .
 plan:DeliveryPlan plan:isHomeOf plan:divisionOfWork , plan:steeringOfWork .
 plan:WorkPlan plan:isHomeOf plan:jobToDo , plan:progressOfJob .
 plan:JobCard plan:isHomeOf plan:stepsOfRoutine .
+# The home of plan:useOfSession is stated in the usage events ontology, whose validator holds it to one home.
 
 # ================================================================ properties: the front matter
 
@@ -814,11 +815,6 @@ plan:settledHere a owl:ObjectProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Section .
 
-plan:generated a owl:ObjectProperty ;
-  rdfs:label "Generated"@en ;
-  skos:definition "Lists that a program made from their home and put here for a reader. They are copies, never edited by hand."@en ;
-  rdfs:domain plan:Plan ; rdfs:range plan:Section .
-
 # ================================================================ properties: what a program adds
 
 # No author writes these in a plan. A program reads the first five from the files; the last is said
@@ -836,12 +832,12 @@ plan:digest a owl:DatatypeProperty ;
 
 plan:lineCount a owl:DatatypeProperty ;
   rdfs:label "line count"@en ;
-  skos:definition "How many lines the plan's file has, its front matter and generated lists left out."@en ;
+  skos:definition "How many lines the plan's file has, its front matter left out."@en ;
   rdfs:domain plan:Plan ; rdfs:range xsd:integer .
 
 plan:characterCount a owl:DatatypeProperty ;
   rdfs:label "character count"@en ;
-  skos:definition "How many characters the plan's file has, its front matter and generated lists left out."@en ;
+  skos:definition "How many characters the plan's file has, its front matter left out."@en ;
   rdfs:domain plan:Plan ; rdfs:range xsd:integer .
 
 plan:heldIn a owl:ObjectProperty ;

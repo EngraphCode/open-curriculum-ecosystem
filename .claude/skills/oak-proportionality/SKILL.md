@@ -12,7 +12,7 @@ description: "Size the work and the instrument before shaping either: too big, t
 
 ## Applicability
 
-Size the work and the instrument before shaping either. A pre-decision gate, sibling to concept-exploration, asking whether this is the right SIZE of question and the right LEVEL to answer it — four findings (too big, too small, wrong instrument weight, wrong level) under a non-override clause that keeps it from becoming an expediency door. Use before the decision lenses; when a loop stops converging; when adjacent findings are being absorbed rather than homed; or when a decision is about to route to the wrong seat.
+Size the work and the instrument before shaping either. A pre-decision gate, sibling to concept-exploration, asking whether this is the right SIZE of question and the right LEVEL to answer it — four findings (too big, too small, wrong instrument weight, wrong level) under a non-override clause that keeps it from becoming an expediency door. Use before the decision lenses; when a loop's own checkpoint calls it, or a loop whose domain has no instrument stops converging; when adjacent findings are being absorbed rather than homed; or when a decision is about to route to the wrong seat.
 
 **Governance**: the pre-decision sizing gate that runs alongside
 [`concept-exploration`](../../../.agent/skills/cognition/concept-exploration/SKILL-CANONICAL.md) and ahead of the
@@ -47,7 +47,7 @@ shrinks things is expediency with better manners.
 
 | Axis | Question | Findings |
 |---|---|---|
-| **Scope** | Is this one thing, or several wearing one name? | **Too big** → narrow; home the remainder as pointers with named carriers — including expansion BY REVIEW: a finding whose remedy would exceed the declared scope is a scope finding whatever the truth of its observation; [`pr-lifecycle`](../../../.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md) §Phase 4 handles it. **Too small** → widen; the real work is larger than the ask implies |
+| **Scope** | Is this one thing, or several wearing one name? | **Too big** → narrow; home the remainder as pointers with named carriers — including expansion BY REVIEW: a finding whose remedy would exceed the declared scope is a scope finding whatever the truth of its observation; [`pr-lifecycle` Phase 4](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md) handles it. **Too small** → widen; the real work is larger than the ask implies |
 | **Instrument** | Is the tool matched to the question? | **Too heavy** → re-tier (an inline check over a fleet; a cheaper model tier; a probe over a plan). **Too light** → escalate the instrument; a cheap check on an irreversible call is false economy |
 | **Level** | Whose decision is this? | **Wrong level** → route it: owner, Director, or resolve at the seat. A decision already covered by standing word is not an escalation |
 
@@ -111,7 +111,7 @@ violation [§Documentation Is Infrastructure](../../../.agent/directives/princip
 names as a real defect.
 
 - **Review loops** —
-  [`pr-lifecycle`](../../../.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md) §"The review-round state machine"
+  [`pr-lifecycle`'s review-round state machine](../../../.agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md)
   item 2 owns convergence: the tally store, the mechanical step-back predicate, the epoch
   reset, and the generator-recurrence classification. It is the fully-worked instrument;
   build the tally, or the trigger cannot fire. Response-side economics — what answering a
@@ -121,7 +121,7 @@ names as a real defect.
   contract binds at PR-open exactly as PDR-132's budgets bind at authoring. The in-loop
   re-pricing checkpoint — the review cost gate's `warn` and the three answers it admits,
   where the estate carries that gate (OCE's `agent-tools review-cost`) — is
-  `pr-lifecycle`'s (§Response pricing), as PDR-140 clause 8 requires of every in-loop
+  `pr-lifecycle`'s (the same item 2), as PDR-140 clause 8 requires of every in-loop
   checkpoint; the gate is cited there and never invoked out of band to correct a running
   loop. The checkpoint's survey and the review-cost ledger audit every answer with hindsight.
 - **Changeset size** —
@@ -129,7 +129,9 @@ names as a real defect.
   owns the round budget and binds it at authoring time.
 - **Absorbing adjacent findings** — `pr-lifecycle`'s two-class disposition ruling
   (owner-ratified 2026-07-25) owns the in-flight recovery: CLASS F cures in the PR, CLASS P
-  is replied to with its owning ticket and resolved without growing the diff. Its general
+  is replied to with its owning ticket (on the Engraph fork, the dated row
+  [`ticket-management`](../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
+  gives in its place) and resolved without growing the diff. Its general
   form is
   [`concept-exploration`](../../../.agent/skills/cognition/concept-exploration/SKILL-CANONICAL.md) §Loop Dynamics
   (owner-ratified 2026-07-27), which binds every iterative loop: work the current story does
@@ -159,8 +161,9 @@ mechanical instrument; it is the reason to reach for one, and the fallback when 
 has none.
 
 **Proper use, and the anti-pattern this gate is not.** This gate fires at shaping
-moments — before a decision, before the lenses, at authoring — and routes running loops
-to their domain instruments. It is NOT a mid-loop rescue tool: a manual invocation into
+moments — before a decision, before the lenses, at authoring — where a domain skill's
+own checkpoint calls it, as `pr-lifecycle`'s step-back does, and as the fallback in a loop
+whose domain has no instrument; other running loops it routes to their domain instruments. It is NOT a mid-loop rescue tool: a manual invocation into
 an already-running loop (by owner or agent) is evidence that the domain skill's own
 checkpoint failed to fire, and the disposition is a defect report against that skill
 (PDR-140 clause 8 names this for PR loops), never normalised repeat rescue. Worked

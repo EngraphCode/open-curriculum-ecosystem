@@ -253,7 +253,6 @@
     "Inputs": "https://example.org/oce/planning#inputs",
     "Proof first": "https://example.org/oce/planning#proofFirst",
     "Why it is not a script": "https://example.org/oce/planning#whyNotScript",
-    "Settled here": "https://example.org/oce/planning#settledHere",
-    "Generated": "https://example.org/oce/planning#generated"
+    "Settled here": "https://example.org/oce/planning#settledHere"
   }
 }

@@ -1,10 +1,10 @@
 {
   "rows": [],
   "breaks": {
-    "delivery-plan-section-generated": {
+    "unknown-heading": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plans/delivery-plan-2.md"
+        "alpha/work-plans/work-plan-5.md"
       ]
     }
   }

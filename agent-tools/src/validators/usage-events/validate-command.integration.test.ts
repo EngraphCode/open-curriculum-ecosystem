@@ -163,6 +163,18 @@ describe('a fault', () => {
       { [inOntology('usage-events.ttl')]: homeOf('useOfSesion') },
       '- https://example.org/oce/planning#useOfSesion has a home, and is declared as no kind of fact',
     ],
+    [
+      'an ontology that is the home of nothing',
+      {
+        [inOntology('usage-events.ttl')]: ONTOLOGY_FILES[inOntology('usage-events.ttl')] ?? '',
+      },
+      '- https://example.org/oce/planning#useOfSession is declared as a kind of fact, and has no home. Say with plan:isHomeOf which type of document is its home.',
+    ],
+    [
+      'a kind of fact that neither ontology gives a home',
+      { [`${PLANNING_FOLDER}/planning.ttl`]: planningTerms('plan:betMade a plan:KindOfFact .') },
+      '- https://example.org/oce/planning#betMade is declared as a kind of fact, and has no home. Say with plan:isHomeOf which type of document is its home.',
+    ],
   ])('is %s', async (_, change, line) => {
     const result = await validate(change);
 
@@ -205,6 +217,11 @@ describe('what could not be checked', () => {
       'a query that cannot be read, said before any event is',
       { [inOntology('queries/form/not-itself.rq')]: 'SELECT' },
       'not-itself',
+    ],
+    [
+      'a file of homes that holds no rule',
+      { [`${PLANNING_FOLDER}/shapes/homes.ttl`]: '' },
+      'no-rule: There is no rule in .agent/ontologies/planning/shapes/homes.ttl',
     ],
     [
       'a file that is no rule',

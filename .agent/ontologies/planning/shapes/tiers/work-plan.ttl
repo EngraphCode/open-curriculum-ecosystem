@@ -31,8 +31,7 @@ rule:work-plan a sh:NodeShape ;
     rule:work-plan-section-proof-first ,
     rule:work-plan-section-who-gains ,
     rule:work-plan-section-when-it-stops ,
-    rule:work-plan-section-settled-here ,
-    rule:work-plan-section-generated .
+    rule:work-plan-section-settled-here .
 
 # ================================================================ what it is, and what it is for
 
@@ -181,7 +180,7 @@ rule:work-plan-estimate-minutes a sh:PropertyShape ;
   sh:maxCount 1 ;
   sh:datatype xsd:integer ;
   sh:minInclusive 1 ;
-  sh:message "A work plan has exactly one `estimate_minutes`, a whole number from 1 up, without quotes, such as 20." .
+  sh:message "A work plan has exactly one `estimate_minutes`, a whole number from 1 up, without quotes, such as 8." .
 
 # ================================================================ its progress
 
@@ -245,11 +244,6 @@ rule:work-plan-section-settled-here a sh:PropertyShape ;
   sh:node _:filled ;
   sh:message "The heading `## Settled here` has nothing under it. Write what this plan decides, each with its reason, or take out the heading." .
 
-rule:work-plan-section-generated a sh:PropertyShape ;
-  sh:path plan:generated ;
-  sh:node _:filled ;
-  sh:message "The heading `## Generated` has nothing under it. Have the list written again, or take out the heading." .
-
 _:filled a sh:NodeShape ;
   sh:property [ sh:path plan:empty ; sh:hasValue false ] .
 
@@ -263,6 +257,6 @@ rule:work-plan-no-other a sh:NodeShape ;
     plan:title plan:number plan:hasTheme plan:serves plan:restores plan:takesSlotOf plan:workKind
     plan:upkeepReason plan:hasCriterion plan:hasReview plan:hasEdge plan:writes plan:estimateMinutes
     plan:takenBy plan:takenAt plan:closing
-    plan:job plan:inputs plan:proofFirst plan:whoGains plan:whenItStops plan:settledHere plan:generated
+    plan:job plan:inputs plan:proofFirst plan:whoGains plan:whenItStops plan:settledHere
   ) ;
-  sh:message "This work plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `number`, `themes`, `serves`, `restores`, `takes_slot_of`, `kind`, `upkeep`, `criteria`, `reviews`, `edges`, `writes`, `estimate_minutes`, `taken_by`, `taken_at` and `closed`; its headings are Job, Inputs, Proof first, Who gains, When it stops, Settled here and Generated. Take out whatever else is there, or put it in the plan that it belongs to." .
+  sh:message "This work plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `number`, `themes`, `serves`, `restores`, `takes_slot_of`, `kind`, `upkeep`, `criteria`, `reviews`, `edges`, `writes`, `estimate_minutes`, `taken_by`, `taken_at` and `closed`; its headings are Job, Inputs, Proof first, Who gains, When it stops and Settled here. Take out whatever else is there, or put it in the plan that it belongs to." .

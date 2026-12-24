@@ -115,7 +115,7 @@ its file never moves while live:
 | Node type | Purpose | Lives in |
 |-----------|---------|----------|
 | `strategic` | The outcome and the bet — long-lived, few | `.agent/plans/strategic/` |
-| `delivery` | One bounded lane of routed work, authored by its implementer at pickup | `.agent/plans/delivery/` |
+| `delivery` | One step of a lane, authored by its implementer at pickup | `.agent/plans/delivery/` |
 | `runbook` | A repeatable operational procedure | `.agent/plans/runbooks/` |
 
 Milestones are **not** a plan type: they are named observable states of
@@ -157,6 +157,9 @@ stamp rebuilds a gate on the owner that the ruling forbids (2026-10-02 and
 What every non-trivial `*.plan.md` node must define, what never goes in its body, and what a
 plan for a fresh session holds are in [`references/node-body.md`](references/node-body.md): read
 it before writing or revising a plan's body, and when slicing its work at pickup.
+
+Ask of each acceptance criterion what result would fail it; if none would, it is a record, not a
+criterion.
 
 ## Authoring Disciplines
 

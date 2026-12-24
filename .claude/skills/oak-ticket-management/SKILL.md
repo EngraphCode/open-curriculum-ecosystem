@@ -101,7 +101,7 @@ still be found.
 - **Every edge answers a question a picker-upper would ask**: what must be true before this
   starts (blockedBy), what waits on this (blocks), what shares its evidence base (relatedTo).
   Edges that merely cluster topics are noise — remove them.
-- **A finding routed by the review-triage rule** (`pr-lifecycle` §Phase 4 state 3) mints its
+- **A finding routed by the review-triage rule** ([`pr-lifecycle` Phase 4](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md), state 3) mints its
   ticket at the moment of routing, with the thread reference in the ticket and the ticket
   reference in the closed thread — the pair is the audit trail.
 

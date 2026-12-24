@@ -396,14 +396,12 @@ on every pull request. A pull request lands with each
 reviewer's leg as the tool reads it on the tip, SATISFIED or UNOWED (the
 reviewer reviewed an earlier commit and no round is asked of them since). A
 review is requested on a tip only for a stated reason, never to fill a leg.
-Where a review is wanted of a vendor that is unavailable, a subagent review of
-any kind posted on the pull request and reported back is the review the seat
-relies on (pr-lifecycle §review-round state machine item 3), bound to the sha
-it reviewed: the premises record that sha and every push since, and those
-pushes carry only cures of its findings, the tip sync and landing-defect
-cures, else a fresh review of the new head. The MERGING SEAT verifies that
-review and records it on the landing premises; the tool counts the reviews
-the pull request shows. The seat then runs the front door
+Where a review is wanted and the vendor is unavailable, do not request it,
+since a request that ends unanswered is refused. A subagent review posted with
+`merge-bot pull-request local-review` is then the review the pull request lands
+on (pr-lifecycle §review-round state machine item 3). It binds the head it
+read. A push that changes the content, a cure included, unbinds it, and the new
+head is reviewed again. The seat then runs the front door
 again (pr-lifecycle §merge boundary;
 `.agent/reference/merge-bot.md`): it recomputes
 the settlement verdict itself, merges only on SETTLE-READY (or, with no
@@ -432,8 +430,8 @@ contract), or two lanes would knock each other BEHIND in turn. This guide's
 part is step 3's preparation, so the carrier is ready when the word comes
 early. A lane in flight at a sync parks as a
 draft, keeps its own head, and merges the default branch as its final planned
-synchronisation push, at the slot word — the merge opens a review round like
-any push, and an over-bar finding from that round still cures in a push
+synchronisation push, at the slot word — repository rules can make the merge open
+a round, and an over-bar finding from that round still cures in a push
 carrying nothing else (PDR-140 clause 9b); at that merge it re-reads its own
 touched files against the sync (`git diff --stat <its base>
 origin/<fork-default> -- <its files>` — an empty diff is the proof, recorded

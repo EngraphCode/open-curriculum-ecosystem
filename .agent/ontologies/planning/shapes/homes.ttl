@@ -10,7 +10,7 @@ rule:kind-two-homes a sh:PropertyShape ;
   sh:targetClass plan:KindOfFact ;
   sh:path [ sh:inversePath plan:isHomeOf ] ;
   sh:maxCount 1 ;
-  sh:message "A kind of fact has one home. Say that one tier alone is the home of this kind." .
+  sh:message "A kind of fact has one home. Say that one type of document alone is the home of this kind." .
 
 # A theme has no life of its own: it is a category that plans carry, and only plans have a state.
 rule:theme-no-state a sh:PropertyShape ;

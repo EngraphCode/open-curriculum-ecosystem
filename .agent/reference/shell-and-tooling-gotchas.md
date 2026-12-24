@@ -152,6 +152,10 @@ guides: [writing the command](running-commands-writing-the-command.md),
   `git merge --ff-only <parent>` to follow the parent afterwards; prove the
   preconditions first (`git rev-list --count <base>..HEAD` is 0 and
   `git status --porcelain` is empty), in the same command as the move.
+- An audit of what one computer alone holds finds every clone itself, lists every ref in each
+  with `git for-each-ref` and no pattern, and calls nothing local-only until every remote that
+  may hold it has been searched. It also reads what no ref list shows in full: `git stash list`,
+  each worktree's `HEAD`, and its uncommitted and untracked files.
 
 A fast-forward of the primary succeeds over staged ride-along files whose content equals the
 incoming tip: "the identical files were staged before the fast-forward, which git's two-way merge
@@ -674,9 +678,10 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **A seat's scripts take the repository root as an argument and never `cd`**: a foreground
   `cd` moves the session's working directory for every later command (2026-09-27, and again
   2026-10-01).
-- **Copilot's review can start by itself**: GitHub requests it when a pull request is marked
-  ready, and some pushes start one. Read the pull request's reviews and requested reviewers
-  before requesting a leg: an explicit request after an automatic one returns HTTP 422, and a
+- **Copilot's review can start by itself**, where the repository's rules and the organisation's
+  policy make it: when a pull request is marked ready, and on some pushes. Read the pull
+  request's timeline before requesting a leg, since the requested-reviewers list never shows a
+  bot. `merge-bot pull-request request-review` refuses while a review is pending, and a
   duplicate can cost a review round (four records, September 2026).
 - **A workflow re-run keeps the original `github.actor`** and that actor's privileges; it does
   not take the identity of whoever re-ran it (GitHub's contexts reference, read 2026-09-29). A
@@ -787,6 +792,8 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **`open(p, 'w').write(compute())` truncates the file before `compute()` runs**: Python opens,
   and empties, before it evaluates the argument, so a raise in `compute()` leaves an empty
   file. Compute first, then open (2026-10-01: a decision record was emptied and restored).
+  After a script writes a page, read the diff's size before the commit: an addition that
+  deletes lines you did not mean to change is wrong.
 - **A computed listing printed into a seat's context gets a bound**: a line count or a heading
   list first, then the range that is needed. One unbounded read of a ledger of long rows cost
   about 28,000 tokens (2026-10-02).
@@ -993,8 +1000,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   clone's remote-tracking refs, which keep a deleted branch until a `git fetch --prune`: ten
   branches the bot had deleted at their merges were listed as live four days later
   (2026-11-24). Whether a branch's commits are pushed is read as
-  `.agent/skills/checkpoint/references/session-handoff.md` says (the `@{u}` count and its
-  exception).
+  `.agent/skills/checkpoint/references/session-handoff.md` says (the branch's id on
+  the remote beside the local one).
 - **`gh api repos/<owner>/<repo>/activity` names the actor of each push, branch creation and
   deletion.** It is the read that shows whose sign-in a write used (2026-11-22; 2026-11-24).
 - **`git status` in a shared checkout takes the index lock to refresh the index.** A reader
@@ -1120,7 +1127,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   records folders too: a push was refused on 18 dead links in reports, the plans backlog,
   patterns and research after a pass of the repository validators was taken for it
   (2026-12-06).
-- **Copilot reviews a draft's first push.** A draft opened on a commit holding only scripts
+- **Copilot reviews a draft's first push, where the repository's rules and the organisation's
+  policy make it.** A draft opened on a commit holding only scripts
   and records drew a first round about those, and no reviewer read the change until a review
   of the tip was requested. Open the draft on the head that carries the change, or request a
   review of the tip (2026-12-06).
@@ -1141,8 +1149,8 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **After a merge that changes a tool, the primary's built copy is stale** until it is
   reinstalled and rebuilt; the fast-forward alone leaves the old build reading the new files
   (2026-12-10).
-- **Copilot reviews draft pull requests here** (the ruleset's `copilot_code_review` carries
-  `review_draft_pull_requests: true`). A monitor that watches checks does not see a review, so a
+- **Copilot reviews draft pull requests by itself where the ruleset's `copilot_code_review`
+  carries `review_draft_pull_requests: true`** and the organisation's policy allows it. A monitor that watches checks does not see a review, so a
   draft's reviews are harvested like a ready pull request's: one Copilot thread on a draft went
   unread and was right (2026-12-11).
 - **Knip: an explicit workspace `entry` replaces the default entries,** so `src/index.ts` is

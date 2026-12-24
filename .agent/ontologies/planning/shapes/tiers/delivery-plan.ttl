@@ -219,8 +219,7 @@ rule:delivery-plan-named-only a sh:NodeShape ;
         [ sh:path plan:whoGains ; sh:maxCount 0 ] ,
         [ sh:path plan:riskiestAssumption ; sh:maxCount 0 ] ,
         [ sh:path plan:whenItStops ; sh:maxCount 0 ] ,
-        [ sh:path plan:settledHere ; sh:maxCount 0 ] ,
-        [ sh:path plan:generated ; sh:maxCount 0 ] ]
+        [ sh:path plan:settledHere ; sh:maxCount 0 ] ]
   ) ;
   sh:message "A delivery plan with `state: named` holds a field or a section that comes only once it is written in full. It has `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, `place` and `advances` where it serves, and the section Intent. Take out the rest, or write the whole plan and change its `state`." .
 
@@ -268,12 +267,6 @@ rule:delivery-plan-section-settled-here a sh:PropertyShape ;
   sh:in ( false ) ;
   sh:message "The section `## Settled here` is empty. Write what belongs under it, or take out the heading." .
 
-rule:delivery-plan-section-generated a sh:PropertyShape ;
-  sh:targetClass plan:DeliveryPlan ;
-  sh:path ( plan:generated plan:empty ) ;
-  sh:in ( false ) ;
-  sh:message "The section `## Generated` is empty. Write what belongs under it, or take out the heading." .
-
 # ================================================================ nothing of another tier
 
 # Whether a field of this tier may stand in a plan as it now is, is held by the rules above.
@@ -286,6 +279,6 @@ rule:delivery-plan-no-other a sh:NodeShape ;
     plan:upkeepReason plan:hasCriterion plan:advances plan:hasReview plan:agreed
     plan:hasWorkPlanReview plan:briefedBy plan:hasCheckpoint plan:stages plan:midpoint
     plan:pullRequests plan:hasEdge
-    plan:intent plan:whoGains plan:riskiestAssumption plan:whenItStops plan:settledHere plan:generated
+    plan:intent plan:whoGains plan:riskiestAssumption plan:whenItStops plan:settledHere
   ) ;
-  sh:message "This delivery plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `state`, `place`, `serves` or `restores`, `kind`, `upkeep`, `criteria`, `advances`, `reviews`, `agreed`, `work_plan_reviews`, `briefed_by`, `checkpoints`, `stages`, `midpoint`, `pull_requests` and `edges`; its headings are Intent, Who gains, Riskiest assumption, When it stops, Settled here and Generated. Take out whatever else is there, or put it in the plan that it belongs to." .
+  sh:message "This delivery plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `state`, `place`, `serves` or `restores`, `kind`, `upkeep`, `criteria`, `advances`, `reviews`, `agreed`, `work_plan_reviews`, `briefed_by`, `checkpoints`, `stages`, `midpoint`, `pull_requests` and `edges`; its headings are Intent, Who gains, Riskiest assumption, When it stops and Settled here. Take out whatever else is there, or put it in the plan that it belongs to." .

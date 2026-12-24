@@ -250,8 +250,8 @@ omit-path default resolved the PRIMARY comms directory (the heartbeat's
 `watched_comms_dir`), events drained, and `assert-watcher-live` from the
 worktree was green. A session launched at the principal arms there before
 any `EnterWorktree`; a session that finds a monitor dead after a switch
-re-arms from where it now resides — never by exiting and re-entering,
-since the re-entry prompts (`worktree-residency` clause 1). The primary
+re-arms from where it now resides — never by exiting and re-entering
+(`worktree-residency` clause 4). The primary
 coordination home stays writable through this CLI from a resident session
 (`comms send`, `comms reply`, `claims heartbeat` all wrote events from a
 worktree on 2026-09-08): the isolation guard blocks the platform's
