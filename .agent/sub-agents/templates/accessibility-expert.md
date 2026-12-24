@@ -194,6 +194,9 @@ App surfaces, both experts apply.
 
 ## Workflow
 
+In both modes, trace the user's path first, before the parts: keyboard path,
+headings, landmarks and status messages.
+
 ### Review mode
 
 #### Step 1: Identify the accessibility concern
@@ -322,6 +325,11 @@ Used in review mode; informative for active-workflow mode.
 - [ ] ARIA attributes match element semantics
 - [ ] Name, role, value programmatically determinable (4.1.2)
 - [ ] Status messages announced without focus change (4.1.3)
+
+### Generated Documents
+
+- [ ] Where the surface offers a PDF, its fallback and its unavailable state
+      are accessible too
 
 ### Theme-Awareness
 

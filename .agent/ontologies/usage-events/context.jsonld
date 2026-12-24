@@ -32,7 +32,6 @@
       "@context": {
         "coordinator": "https://example.org/oce/usage-events#coordinator",
         "planner": "https://example.org/oce/usage-events#planner",
-        "delivery lead": "https://example.org/oce/usage-events#deliveryLead",
         "implementer": "https://example.org/oce/usage-events#implementer",
         "runner": "https://example.org/oce/usage-events#runner",
         "reviewer": "https://example.org/oce/usage-events#reviewer",

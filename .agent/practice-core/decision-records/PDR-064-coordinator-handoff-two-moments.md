@@ -19,10 +19,17 @@ scoped to the steps the retiring seat itself can execute, steps 2–6
 with Moment 1 interleaved; step 7 is the receiver's Moment 2;
 amended 2026-09-25 — the intersection starts on the owner's call,
 never on a context reading, per PDR-063;
-amended 2026-12-22 — both moments may be direct messages)
+amended 2026-12-22 — both moments may be direct messages;
+amended 2026-12-24 — the seat handed over is the Coordinator of
+`.agent/sub-agents/roles.md`, no longer the Director, because several
+Coordinators now work side by side, one for each lane (the owner
+approved on 2026-12-23 that no Director role is defined; the wording
+is agents'), and a Coordinator may close its own lane, with the Lead
+Coordinator's sign-off where there is one (owner-directed, 2026-12-24);
+and the slice-scoped transfer is no longer in use)
 **Related**:
 `.agent/sub-agents/roles.md`
-(the roles; the coordinator handed over here is the Director defined there);
+(the roles; the coordinator handed over here is the Coordinator defined there);
 [PDR-027](PDR-027-threads-sessions-and-agent-identity.md)
 (threads, sessions, identity — coordinator identity travels
 through the same identity tuple as any other agent);
@@ -282,12 +289,24 @@ the named readiness criteria rather than observing heartbeats.
 
 ### Director-session closeout obligations (2026-06-12 amendment)
 
-At every Director/coordinator session closeout, the closing holder runs
+At every Coordinator's session closeout, the closing holder runs
 the host's FULL lightweight-handoff workflow AND its deep-consolidation
-workflow BEFORE landing the final coordination change set; the session is
-not closed until that change set lands. (Owner-standing direction,
-2026-06-12; the host's team-start skill is the operational home, in its
-closeout contract — this clause is the portable contract it realises.)
+workflow BEFORE landing the change set that carries its lane's last
+records. (Owner-standing direction, 2026-06-12; the host's team-start
+skill is the operational home, in its closeout contract — this clause
+is the portable contract it realises.)
+
+**When the session may close (2026-12-24 amendment).** The owner,
+2026-12-24: "A Coordinator can close their own lane, but if there is a
+Lead Coordinator then the closing Coordinator needs sign off from the
+Lead after critical review by the Lead". So a Coordinator's session may
+close when its own lane's records are merged and, where there is a Lead
+Coordinator, the Lead has reviewed the closeout critically and signed it
+off. The Lead reviews the page a successor would start from, the open
+work with its holder, the promises made to the owner, and the claims of
+fact that favour the lane. A Lead's session is not closed until its own
+last records are merged. Closing a finished lane hands nothing over, so
+neither moment applies to it.
 
 What a succession record transmits is where Director tenures fail. Five
 Directors in about fifty hours left five error signatures, each a failure
@@ -305,6 +324,11 @@ the cure belongs in structure (an answer-first tripwire), not in more
 prose.
 
 ### Partial / Slice-Scoped Coordinator Transfer
+
+**Not in use (2026-12-24 amendment).** `.agent/sub-agents/roles.md`
+defines no slice-scoped coordinator: a lane has one Coordinator, which
+holds it whole, and work that is too much for one is divided into lanes.
+The text below is kept as the record of the earlier shape.
 
 The full-session coordinator role is one shape of coordinator
 authority. A second shape co-exists: **slice-scoped coordinator

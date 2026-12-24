@@ -99,31 +99,39 @@ rule:cap-active-strategic-plans-by-two a sh:PropertyShape ;
 
 # ================================================================ what one initiative holds
 
-rule:caps-in-an-initiative a sh:NodeShape ;
+# An active initiative may hold any number of sketches. One that is `inactive`, `met` or
+# `retired` is held to the cap.
+rule:cap-sketches a sh:NodeShape ;
   sh:targetClass plan:Initiative ;
-  sh:property
-    rule:cap-sketches ,
-    rule:cap-sketches-by-two .
-
-rule:cap-sketches a sh:PropertyShape ;
-  sh:path [ sh:inversePath plan:serves ] ;
-  sh:qualifiedValueShape [
-    sh:class plan:StrategicPlan ;
-    sh:property [ sh:path plan:state ; sh:hasValue plan:sketch ]
-  ] ;
-  sh:qualifiedMaxCount 2 ;
+  sh:or (
+    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:inactive plan:met plan:retired ) ] ]
+    [
+      sh:path [ sh:inversePath plan:serves ] ;
+      sh:qualifiedValueShape [
+        sh:class plan:StrategicPlan ;
+        sh:property [ sh:path plan:state ; sh:hasValue plan:sketch ]
+      ] ;
+      sh:qualifiedMaxCount 2
+    ]
+  ) ;
   sh:severity sh:Warning ;
-  sh:message "This initiative holds more than 2 strategic plans with `state: sketch`. Take one up as `active` if the initiative is active and the cap on those leaves room, or take one out." .
+  sh:message "This initiative is not `active`, and holds more than 2 strategic plans with `state: sketch`. Take out each that nobody now means to carry out. If more than 2 are left, keep the 2 that come first and take out the rest, or make an `inactive` initiative `active` if the cap on those leaves room. Tell the owner which you took out." .
 
-rule:cap-sketches-by-two a sh:PropertyShape ;
-  sh:path [ sh:inversePath plan:serves ] ;
-  sh:qualifiedValueShape [
-    sh:class plan:StrategicPlan ;
-    sh:property [ sh:path plan:state ; sh:hasValue plan:sketch ]
-  ] ;
-  sh:qualifiedMaxCount 3 ;
+rule:cap-sketches-by-two a sh:NodeShape ;
+  sh:targetClass plan:Initiative ;
+  sh:or (
+    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:in ( plan:inactive plan:met plan:retired ) ] ]
+    [
+      sh:path [ sh:inversePath plan:serves ] ;
+      sh:qualifiedValueShape [
+        sh:class plan:StrategicPlan ;
+        sh:property [ sh:path plan:state ; sh:hasValue plan:sketch ]
+      ] ;
+      sh:qualifiedMaxCount 3
+    ]
+  ) ;
   sh:severity sh:Violation ;
-  sh:message "This initiative holds at least 4 strategic plans with `state: sketch`, and the cap is 2. Take some of them out, or take one up as `active` if the initiative is active and the cap on those leaves room." .
+  sh:message "This initiative is not `active`, and holds at least 4 strategic plans with `state: sketch`, where the cap is 2. Take out each that nobody now means to carry out. If more than 2 are left, keep the 2 that come first and take out the rest, or make an `inactive` initiative `active` if the cap on those leaves room. Tell the owner which you took out." .
 
 # One that is `met` or `retired` keeps its closed strategic plans. A strategic plan whose `state` is missing
 # or misspelt is no sketch here, as it is none in strategic-plan-appetite.

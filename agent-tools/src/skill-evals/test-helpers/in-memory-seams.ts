@@ -190,6 +190,7 @@ export function harness(
       dirs.add(path);
       return ok(undefined);
     },
+    openSealed: () => ok(undefined),
     removeDir: (path) => {
       removed.push(path);
       return ok(undefined);
@@ -224,6 +225,7 @@ export function refusingSeams(): SkillEvalsSeams {
     writeText: refused,
     makeTempDir: refused,
     makeFreshDir: refused,
+    openSealed: refused,
     removeDir: refused,
     run: refused,
     blobIds: refused,

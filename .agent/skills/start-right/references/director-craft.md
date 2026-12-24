@@ -12,8 +12,8 @@ is done well.
   pull request opened, a genuine stall) and stay silent on routine signals. Look a small fact up
   yourself: a status line costs less to read than an agent does to start. A doctrine-class
   change is read first-hand by a reviewer before it merges; you read the verdict.
-- **Not the team's bottleneck.** Standing directions, routing set up before work is ready, and
-  slice Directors keep routing off your queue, so that the team never waits on you.
+- **Not your lane's bottleneck.** Standing directions, and routing set up before work is ready,
+  keep routing off your queue, so that your lane never waits on you.
 
 ## Hold to the impact
 
@@ -102,5 +102,5 @@ it is named.
 - **A closing agent is given nothing but its close.**
 - **The work is a delegate's,** apart from four things that are yours: an edit to a foundational
   document (PDR-003), which no subagent may make (`.agent/rules/subagent-practice-core-protection.md`), your
-  own checkpoint records, the one merge command, and lookups. You start no working agent to do what a lane's seat owns, and you
-  route a lane to the seat that holds it.
+  own checkpoint records, the one merge command, and lookups. You start no agent for another
+  lane's work: you send it to that lane's Coordinator.

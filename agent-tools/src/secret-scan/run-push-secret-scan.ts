@@ -6,7 +6,8 @@
  * to scan, has gitleaks run over each, and answers non-zero if any range reports a
  * leak or an error. The full history scan stays in CI (`pnpm secrets:scan`). Both
  * read what a two-parent merge commit itself changed (`--remerge-diff`), as well
- * as ordinary commits.
+ * as ordinary commits. Both pass git's `--text`, and name the repository's own
+ * configuration, `.gitleaks.toml`.
  */
 import { spawnSync } from 'node:child_process';
 
@@ -133,8 +134,9 @@ export function pushedRangeArgs(range: string): string[] {
     'detect',
     '--redact=100',
     '--log-level=debug',
+    '--config=.gitleaks.toml',
     '--source',
     '.',
-    `--log-opts=--remerge-diff --no-color ${range}`,
+    `--log-opts=--remerge-diff --text --no-color ${range}`,
   ];
 }
