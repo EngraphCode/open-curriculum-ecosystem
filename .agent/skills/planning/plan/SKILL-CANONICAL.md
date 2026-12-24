@@ -1,7 +1,7 @@
 ---
 name: plan
 classification: active
-description: "Author a plan node in the plan estate: strategic, delivery or runbook, born as a sketch and valid against the plan-node schema. Use when work needs sequencing before it starts, or a plan needs revising. Not for usefulness (user-value)."
+description: "Write a plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs sequencing before it starts or is given out, or a plan is revised, split or closed. Not for usefulness (user-value)."
 ---
 
 # Plan
