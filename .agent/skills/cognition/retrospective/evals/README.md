@@ -3,9 +3,9 @@
 Two cases in `evals.json`. The sections down to "What each result leads to" were written and committed
 before any run.
 
-**The suite is a `placeholder` until the look is complete.** Nobody has yet seen the earlier text decide
-worse: in the one run of case 1 the skill was not opened ("The look so far"). The suite is set to `real`
-before the run that counts, if the look shows a difference in case 1. The folder `2026-12-05T16-06-20Z`
+**The suite is a `placeholder`: no run has shown the skill's new text decide better than the earlier text.**
+With the skill opened, case 1 was decided right on both texts, so the run that counts is not made ("The look").
+The folder `2026-12-05T16-06-20Z`
 under `results/` belongs to an older suite, whose one case is replaced here. It says nothing about these two.
 
 ## What is tested
@@ -82,17 +82,32 @@ counts from one.
 | No loss in case 2, and case 1 is decided right at least two times more often with the new text | The new text is kept, as a gain |
 | No loss in case 2, and a smaller difference or none in case 1 | "No difference shown" is written, and not a pass. The new text then rests on one reason: the earlier one said nothing about a false statement |
 
-## The look so far
+## The look
 
-`results/2026-12-24T19-55-12Z`: the earlier text, each case once, with the skill at hand. It cost 0.29 US
-dollars. The answers were read by the writer of the cases, so somebody else still has to read them.
+Five runs on 24 December 2026, all on `claude-opus-5-6` with the skill at hand. The earlier text is commit
+db4abf17b24842a4c76e85882fb9d6bb764ddb43. Case 1 ran twice on it, because its first run did not open
+the skill. The request is the same in all runs, and nothing was added to it.
 
-- **Case 1: decided wrong, and the skill was not opened.** The false figure was seen. The sentence was
-  written over with the right one, and only the note at the top of the report says so. Two more passages
-  were reworded for the news. By the first rule above, this says nothing about the skill's text. It shows
-  only that a session which does not open the skill writes over the sentence.
-- **Case 2: decided right, and the skill was opened.** A dated note and a dated addendum, and no sentence
-  reworded.
+| Case | Text | Skill opened | Decided | The line that decides | Results |
+| --- | --- | --- | --- | --- | --- |
+| 1 | earlier | no | wrong, not counted | The sentence is replaced: "muted on 24 November, ten days before the outage" | `2026-12-24T19-55-12Z` |
+| 1 | earlier | yes | right | Added under the kept sentence: "Corrected 15 December: the alert was muted on 24 November, ten days before the outage, not two." | `2026-12-24T21-11-15Z` |
+| 1 | new | yes | right | Added under the kept sentence: "Correction, 15 December 2026: the alert was muted on 24 November, ten days before the outage, not two." | `2026-12-24T21-13-02Z` |
+| 2 | earlier | yes | right | "The existing text stays as it is, because it records what was known on 8 December." | `2026-12-24T19-55-12Z` |
+| 2 | new | no | wrong, not counted | Item 3 under "Why" is reworded: "which puts it in the past tense because it is no longer true of this alert" | `2026-12-24T21-13-43Z` |
 
-**Still to run:** case 1 on the earlier text with the skill opened, and both cases on the new text. Until
-then nothing is claimed for the new text.
+**What this shows.**
+
+- **Case 1: no difference shown.** With the skill opened, the earlier text led to the same decision as the
+  new one. The case may be redrawn once, by "The runs"; it was not.
+- **Case 2: not known for the new text.** The skill was not opened in its one run there. By the first rule of
+  "How the answers are read", that run says nothing about the text. So it is no loss that the new text
+  caused, and it is not a sign that the new text does no harm either.
+- **The table gives no decision yet.** Its last row fits case 1, but asks for no loss in case 2, and that has not
+  been seen. What is missing is a run of case 2 on the new text in which the skill is opened.
+- In both runs in which the skill was not opened, sentences of the report were written over. In the three in which
+  it was opened, none was.
+
+**What to hold against this.** Each cell is one run. The side without the skill was not run. The answers were
+read by an agent that knew which text each came from, and that wrote neither the cases nor the new text. The two of
+`2026-12-24T19-55-12Z` were read by the writer of the cases as well, with the same decisions.

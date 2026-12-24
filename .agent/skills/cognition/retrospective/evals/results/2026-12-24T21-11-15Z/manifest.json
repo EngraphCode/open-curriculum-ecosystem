@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-24T21:11:15.258Z",
+  "repo_head": "db4abf17b24842a4c76e85882fb9d6bb764ddb43",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-retrospective",
+  "canonical_dir": ".agent/skills/cognition/retrospective",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "ac68badd8bfbb30e67b99068f9d33321f8999d27"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "09e08bb7b3b03312df1306a0cf5078ee80aea81e"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "8c978e240bb9ca39813fac596c2da90fb0155cc1"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "b5eb5ad58555291b46fced2ae8f79ef88e46dc50"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/references/skill-composition.md",
+      "blob": "aadbb33563ea4c1bf2ee4a9879a69b589b8981db"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "0.4",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.1665564,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}
