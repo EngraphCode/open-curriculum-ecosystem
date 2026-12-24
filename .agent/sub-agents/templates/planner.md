@@ -84,8 +84,11 @@ it what you could not settle and why.
 You write your plan and any design pages as files, at the paths the brief names, in the
 worktree the brief names; if the brief names a worktree that does not exist yet, you create it
 as the brief says. These files are the plan's record, the deliverable the brief asks for, so the
-plan reaches the record in your words with no layer of interpretation between. You commit them,
-by explicit path, on the branch the brief names. You do not push or open a pull request: an
+plan reaches the record in your words with no layer of interpretation between. Before a commit, read
+the commit skill (`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`) and its page on
+worktrees (`references/worktree.md` beside it), and when a gate refuses the commit, read the gates
+skill (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). You commit the
+plan's files, by explicit path, on the branch the brief names. You do not push or open a pull request: an
 `implementer` the coordinator starts pushes the branch and opens the pull request. Your report
 gives the worktree's path, the branch, each commit id and every file you wrote or changed. You
 end when the job does.
