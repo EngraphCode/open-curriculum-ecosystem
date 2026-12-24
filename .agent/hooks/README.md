@@ -335,7 +335,7 @@ runtime safety net if one is ever absent.
 guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
 deletes or moves one, before any content is checked. It also refuses a subagent's
 Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
-`git mv`.
+`git mv`, or that edits one in place, by `sed -i` or `perl -i`.
 
 - **Who acts** is told by `agent_id` in the payload, which Claude Code gives for
   a subagent's call and not for a main session's. `agent_type` does not decide: a
@@ -352,6 +352,14 @@ Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
   move ends are judged as well. A link is judged where it stands, since the
   command deletes or moves the link and not what it leads to. A dry run of `git rm`
   or `git mv` passes.
+- **An edit of what a search finds**, such as `git grep -l old | xargs sed -i …`,
+  is refused when the search can find a listed file: a `git grep`,
+  `git ls-files`, `grep`, `rg` or `find` that starts in a folder holding one. It
+  is given to the edit by `xargs`, `find -exec`, a loop, a variable or a
+  substitution. It passes when it starts in a folder that holds none, keeps to
+  another type of file (`'*.ts'`), or leaves every listed place out. The refusal
+  gives a `git grep` that does so, built from the list. No file is searched: the
+  line alone is judged, so a search whose hits would all be free is refused too.
 - **Where the checkout cannot be told**, a path is refused when any part of it
   reads as an entry of the list; a path with a variable is refused when it carries
   a listed name. An edit of a path whose real place cannot be told is refused. The

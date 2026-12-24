@@ -82,8 +82,7 @@ export function renderClaudeDecision(
           buildContentDenyResponse({
             kind: 'protected-file',
             finding: decision.finding,
-            message: decision.files.message,
-            citation: decision.files.citation,
+            files: decision.files,
           }),
         )}\n`,
       );

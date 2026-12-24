@@ -11,10 +11,11 @@ import { withSlashes } from './path-scope.js';
 export interface ProtectedFinding {
   /**
    * `listed`: the path is on the list. `held`: it is a folder that holds an entry of the list.
+   * `found`: a search whose files are edited can find an entry of the list.
    * `unplaced`: it has a name of the list, or none that can be told, and nobody can say where it lies.
    */
-  readonly kind: 'listed' | 'held' | 'unplaced';
-  /** The path from the top of its checkout, or the entry that the folder holds. */
+  readonly kind: 'listed' | 'held' | 'found' | 'unplaced';
+  /** The path from the top of its checkout, or the entry that the folder holds or the search finds. */
   readonly name: string;
 }
 

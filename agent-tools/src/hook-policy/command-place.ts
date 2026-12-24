@@ -1,8 +1,9 @@
 import { isAbsolute, resolve } from 'node:path';
 
-import { commandOf } from './command-reading.js';
+import { MAX_NESTED_SCAN_DEPTH, nestedCommands } from './argv-nested.js';
+import { commandOf, readCommand } from './command-reading.js';
 import { readGitGlobalOptions } from './git-global-reading.js';
-import type { ShellWord, Subshell } from '../shell/shell-words.js';
+import { segmentCommand, type ShellWord, type Subshell } from '../shell/shell-words.js';
 
 /**
  * The folder each command of a line runs in, followed through the line (`cd`,
@@ -52,6 +53,46 @@ export function placedCommands(
     folders.set(shell, folder);
     return { words, name, args, folder };
   });
+}
+
+/** Every command of a line, the ones nested in its words read from the folder they run in. */
+function commandsIn(
+  segments: readonly (readonly ShellWord[])[],
+  start: string | undefined,
+  depth = 0,
+): readonly PlacedCommand[] {
+  return placedCommands(segments, start).flatMap((command) => [
+    command,
+    ...(depth < MAX_NESTED_SCAN_DEPTH ? nestedCommands(command.words) : []).flatMap((body) =>
+      commandsIn(segmentCommand(body), command.folder, depth + 1),
+    ),
+  ]);
+}
+
+/** The commands of a line that runs in `folder`, once for each way a shell may read the line. */
+export function commandsOfLine(
+  command: string,
+  folder: string | undefined,
+): readonly (readonly PlacedCommand[])[] {
+  return readCommand(command)
+    .commands()
+    .filter((read) => read.reading === 'line')
+    .map(({ segments }) => commandsIn(segments, folder));
+}
+
+/**
+ * The readings of one operand: placed, unless it begins with what only the shell
+ * can tell; and, where a variable stands in it or no folder is known, as a name
+ * with no place, which is relative.
+ */
+export function readingsOf(operand: string, folder: string | undefined): readonly string[] {
+  const placed =
+    /^[~$`]/u.test(operand) || (folder === undefined && !isAbsolute(operand))
+      ? []
+      : [resolve(folder ?? '/', operand)];
+  return placed.length === 0 || /[$`]/u.test(operand)
+    ? [...placed, operand.replace(/^\/+/u, '')]
+    : placed;
 }
 
 /** What a `git` command runs: its subcommand, that one's words, and the folder after each `-C`. */

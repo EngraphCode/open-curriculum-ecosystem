@@ -28,17 +28,17 @@ const PATTERN_PRINTERS: ReadonlySet<string> = new Set(
 const SEARCHERS: ReadonlySet<string> = new Set(['grep', 'egrep', 'fgrep', 'rg']);
 const PRINTS_NO_LINE = /^(?:-[HFhinosvwx]*[lcq]+|--count|--files-with-matches|--quiet)$/u;
 /** Editors that rewrite the file in place and print nothing. */
-const IN_PLACE_EDITORS: ReadonlySet<string> = new Set(['sed', 'gsed', 'perl']);
+export const IN_PLACE_EDITORS: ReadonlySet<string> = new Set(['sed', 'gsed', 'perl']);
 const EDITS_IN_PLACE = /^(?:-[Enprs]*i|--in-place)/u;
 /** The pattern or script given by an option, so that every operand is a file. */
-const GIVES_PATTERN = /^(?:-[A-Za-z]*[ef]|--(?:regexp|file|expression))/u;
+export const GIVES_PATTERN = /^(?:-[A-Za-z]*[ef]|--(?:regexp|file|expression))/u;
 
 /** A search's option whose next word is a pattern. */
 const PATTERN_IS_NEXT = /^(?:-[Finosvwx]*e|--regexp)$/u;
 /** How the name of a tracked template, which holds no value, ends (`.env.example`, `.env.local.example`). */
 const HOLDS_NO_VALUE = /\.(?:example|sample|template)$/u;
 /** A git pathspec that leaves files out (`:!apps/.env*`, `:^apps/.env`, `:(exclude)apps/.env`). */
-const EXCLUDES = /^:(?:[!^]|\([^)]*exclude)/u;
+export const EXCLUDES = /^:(?:[!^]|\([^)]*exclude)/u;
 
 /** Whether a word names an env file, alone, at the end of a path or as an option's value (`if=.env`). */
 function namesEnvFile(text: string): boolean {

@@ -1,5 +1,9 @@
 import type { ProtectedFinding } from './protected-list.js';
-import { PRE_TOOL_USE_EVENT_NAME, type PreToolUseDenyResponse } from './types.js';
+import {
+  PRE_TOOL_USE_EVENT_NAME,
+  type PreToolUseDenyResponse,
+  type ProtectedFiles,
+} from './types.js';
 
 /**
  * Deny-payload construction for the PreToolUse content guard.
@@ -23,7 +27,8 @@ import { PRE_TOOL_USE_EVENT_NAME, type PreToolUseDenyResponse } from './types.js
  *   so it frames a concept to reappraise rather than a word to rephrase;
  * - `protected-file` — a file that no subagent changes; the message names the
  *   file and says what the subagent does instead, or, where the file's place
- *   cannot be told, says that and how to name it.
+ *   cannot be told, says that and how to name it; where a search would give the
+ *   file to an edit, it gives the search that leaves the listed places out.
  *
  * The discriminant makes the branch total and type-checked: no string-sniffing
  * and no `unknown` are needed to decide which framing applies.
@@ -44,8 +49,7 @@ export type ContentDenyInput =
   | {
       readonly kind: 'protected-file';
       readonly finding: ProtectedFinding;
-      readonly message: string;
-      readonly citation: string;
+      readonly files: ProtectedFiles;
     };
 
 /**
@@ -78,21 +82,38 @@ function buildConceptReason(input: {
   );
 }
 
+/** Build the reason that refuses to edit what a search finds, with a search that leaves the list out. */
+function buildSearchReason(name: string, { paths, message, citation }: ProtectedFiles): string {
+  const leftOut = paths.map((path) => `':!${path.replace(/\/$/u, '')}'`).join(' ');
+  return (
+    'Blocked by repo hook policy: this command edits in place the files that a search finds, and ' +
+    `the search reaches \`${name}\`, which no subagent changes. Leave the listed places out and run it ` +
+    `again, from the top of the checkout: \`git grep -l 'TEXT' -- . ${leftOut}\`. With another ` +
+    'search, leave out the same places, start it in a folder that holds none of them, or keep it ' +
+    `to the type of file you mean, such as \`*.ts\`. About a listed file that needs the change: ${message} ` +
+    `Citation: ${citation}.`
+  );
+}
+
 /** Build the reason that refuses a subagent's act on a file that it does not change. */
 function buildProtectedFileReason(
   input: Extract<ContentDenyInput, { kind: 'protected-file' }>,
 ): string {
   const { kind, name } = input.finding;
+  const { message, citation } = input.files;
+  if (kind === 'found') {
+    return buildSearchReason(name, input.files);
+  }
   if (kind === 'unplaced') {
     return (
       `Blocked by repo hook policy: where \`${name}\` lies cannot be told, so it may be a file ` +
       'that no subagent changes. Name it by its whole path, with no variable, no `~` and no link ' +
       'that leads nowhere. If you cannot, leave it as it is and say so in your final report. ' +
-      `Citation: ${input.citation}.`
+      `Citation: ${citation}.`
     );
   }
   const held = kind === 'held' ? ', which the folder you named holds' : '';
-  return `Blocked by repo hook policy: a subagent does not change \`${name}\`${held}. ${input.message} Citation: ${input.citation}.`;
+  return `Blocked by repo hook policy: a subagent does not change \`${name}\`${held}. ${message} Citation: ${citation}.`;
 }
 
 /**

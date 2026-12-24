@@ -12,8 +12,9 @@ import { fileURLToPath } from 'node:url';
  * also have written its pass sign on stderr; the renderer's test holds the words.
  *
  * It then asks about an edit and a deletion of this checkout's own `AGENTS.md`, over
- * the real disk and the real policy: refused to a subagent, passed for a main session
- * that has an agent type. A subagent's move of a free file passes. The guard only
+ * the real disk and the real policy, and about an in-place edit of what a search from the
+ * top finds: refused to a subagent, passed for a main session that has an agent type. A
+ * subagent's move of a free file, and its edit of what a search in `docs/` finds, pass. The guard only
  * answers, so no file is touched.
  */
 
@@ -35,6 +36,8 @@ const command = (text: string) => ({
   agent_type: 'smoke',
 });
 const PROTECTED_DELETION = command('git rm AGENTS.md');
+const FOUND_EDIT = command("git grep -l old | xargs sed -i '' 's/old/new/'");
+const FREE_FOUND_EDIT = command("git grep -l old -- docs | xargs sed -i '' 's/old/new/'");
 const FREE_MOVE = command('git mv docs/a.md docs/b.md');
 
 /** Ask the built guard about one payload; it must end cleanly in time. */
@@ -100,6 +103,11 @@ await expectPass(
   "a main session's deletion of a protected file",
   JSON.stringify(PROTECTED_DELETION),
 );
+await expectPass("a main session's edit of what a search finds", JSON.stringify(FOUND_EDIT));
+await expectPass(
+  "a subagent's edit of what a search in a free folder finds",
+  JSON.stringify({ ...FREE_FOUND_EDIT, agent_id: 'smoke' }),
+);
 await expectPass(
   "a subagent's move of a free file",
   JSON.stringify({ ...FREE_MOVE, agent_id: 'smoke' }),
@@ -107,6 +115,7 @@ await expectPass(
 for (const [act, payload] of [
   ['edit', PROTECTED_EDIT],
   ['deletion', PROTECTED_DELETION],
+  ['search and edit', FOUND_EDIT],
 ] as const) {
   const refusal = await ask(JSON.stringify({ ...payload, agent_id: 'smoke' }));
   if (!refusal.stdout.includes('"permissionDecision":"deny"')) {
@@ -115,7 +124,7 @@ for (const [act, payload] of [
     );
   }
 }
-process.stdout.write('pre-tool-use-dispatch smoke OK: four passes and two refusals, exit 0\n');
+process.stdout.write('pre-tool-use-dispatch smoke OK: six passes and three refusals, exit 0\n');
 
 function fail(message: string): never {
   process.stderr.write(`${message}\n`);
