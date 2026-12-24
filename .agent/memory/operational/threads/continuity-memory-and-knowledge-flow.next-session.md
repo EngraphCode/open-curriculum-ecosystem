@@ -166,7 +166,7 @@ The pieces, each with the route by which it lands:
      a change and an improvement and innovation".
    From the per-user memory (piece 3), from those entries, the owner's words verbatim where quoted:
    - `user-collaboration.md`: 2026-12-08, the owner asks to be told when his criticism looks
-     misguided;
+     misguided or unfair;
    - `design-work-for-small-prs.md` or `one-pr-per-leaf-issue.md`: 2026-12-04, "pull requests take
      a long time in this repo, so please strike a balance between smallness or PR (smaller is
      good) and number of PRs (fewer is good)";
