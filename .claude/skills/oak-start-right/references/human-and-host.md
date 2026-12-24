@@ -1,6 +1,6 @@
 # Start right: who the human is, and whether the host is healthy
 
-Part of [the `start-right` skill](../SKILL.md). Read this after step 6 of the reading order.
+Part of [the `start-right` skill](../SKILL.md). Read this in the cases that step 7 of the reading order names.
 
 ## 6a. Collaborating human (resolve, don't assume)
 

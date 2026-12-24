@@ -1,6 +1,6 @@
 # Start right: solo or team: choosing the mode
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this at step 4 of the reading order, with `claims-and-identity.md` and before recording a claim, at every start.
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when step 4 of the reading order finds that you are not alone, before you go on. If you have already recorded your claim, keep it, and open no second one for the same work.
 
 ## Mode Selection
 
@@ -36,8 +36,8 @@ names; the rest remains background.
     is a team-session rule, and
     [`watcher-stops-after-three-quiet-periods`](../../../rules/watcher-stops-after-three-quiet-periods.md)
     says a solo seat does not arm the watcher);
-  - runs the gates on an inherited dirty tree itself, as `inherited-tree.md`
-    §Running the gates says;
+  - on an inherited dirty tree reads the last result of the gates itself, as
+    `inherited-tree.md` §Reading the gates says;
   - is its own closeout owner and closes with `checkpoint`;
   - takes a blocker to the user, there being no one on comms;
   - re-reads the registry and the stream at each natural boundary, and

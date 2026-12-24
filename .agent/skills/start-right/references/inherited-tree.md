@@ -20,15 +20,16 @@ the same overstated-foundation claim.
 reports a non-clean inherited working-tree status. If every team-start
 reports a clean tree, this step is trivial (no gate-runner election;
 proceed directly to move 6 of the First Moves in `team-bootstrap.md`).
-A solo seat that inherits a non-clean tree is its own gate-runner: it
-holds no election and posts no report, runs the gates as §Running the
-gates says, and takes a non-green result to the user before any source
-edit.
+Alone, note before you edit which files were already changed, and read the
+last result of the gates, as §Reading the gates says. Edit nothing while a
+failure that you know of is unexplained: try the records and the decision
+lenses, then ask the human engineer.
 
-**The structural property the step enforces**: only ONE agent runs the
-inherited-tree gates. All other agents wait for that agent's
+**The structural property the step enforces**: only ONE agent finds out the
+state of the inherited tree. This page calls it the gate-runner, and it runs
+no gate by hand. All other agents wait for that agent's
 gate-state report to be observable in comms before opening source
-claims. Because only one agent runs but the team must know the
+claims. Because only one agent looks but the team must know the
 outcome, coordination and communication are the structural
 precondition for work-start. There is no path where multiple agents
 independently start source work on a non-verified inherited tree.
@@ -80,31 +81,27 @@ assignment:
   order; the team coordinates a successor through dialogue.
 
 The elected gate-runner posts a brief comms event confirming the
-election before running gates. This makes the election observable to
-all team members and prevents two agents from independently running the
-same gates.
+election before reading the result. This makes the election observable to
+all team members and prevents two agents from doing the same reading.
 
-### Running the gates
+### Reading the gates
 
-The elected gate-runner runs the gates appropriate to the inherited
-tree's scope:
+The hooks and CI run the gates, and nobody runs them by hand. The gate-runner
+reads the last result there is: the checks on GitHub of the last commit that
+was pushed, and the output of the last hook where a record holds it.
 
-- If the dirty files are scoped to specific workspaces (visible from
-  `git status` paths), run the per-workspace gates against those
-  workspaces (e.g. `pnpm --filter <workspace> type-check`,
-  `pnpm --filter <workspace> lint`, `pnpm --filter <workspace> test`).
-- If the scope is unclear or spans multiple workspaces, run
-  `pnpm check` against the inherited tree.
-- The gate-runner does NOT modify the inherited tree during this step.
-  The goal is observation of state, not fixes. Fixes (if needed) are
+- It names the changed files that no hook has seen yet, and calls them neither
+  green nor red. Their result comes when whoever they belong to commits them.
+- It does NOT modify the inherited tree during this step. Fixes (if needed) are
   coordinated through dialogue after the gate-state report is observable.
 
 ### Posting the gate-state report
 
-After running the gates, the gate-runner posts a comms event with the
+After reading the result, the gate-runner posts a comms event with the
 gate-state report. The report includes:
 
-- **Result**: green / non-green (named gates that failed).
+- **Result**: green / non-green (named gates that failed), for which commit,
+  and the changed files that no gate has seen.
 - **Failure surface** (if non-green): full output of each failing
   gate, including affected files and error texts.
 - **Diagnosis hypothesis** (if non-green): the gate-runner's best
@@ -135,8 +132,8 @@ If the gate-state is non-green:
 
 ### When the gate-runner cannot complete the step
 
-If the elected gate-runner gets blocked (their environment cannot run
-the gates, they get pulled into another priority, etc.), they post a
+If the elected gate-runner gets blocked (they cannot read
+the results, they get pulled into another priority, etc.), they post a
 comms event handing the responsibility to the next agent by
 broadcast-arrival order. Other agents continue to wait until a gate-state
 report from the new gate-runner is observable.
@@ -147,5 +144,5 @@ This step structurally cures the failure mode where agents read the
 thread record's description of past tree state and conflate it with
 current tree state. The thread record is a pointer-and-hypothesis,
 not the source of volatile truth (same principle as the Continuation Pointer Contract in `regrounding.md`). The gate-state report is
-the ground-truth check. One agent runs; everyone reads; coordination
+the ground-truth check. One agent looks; everyone reads its report; coordination
 is the precondition for work.

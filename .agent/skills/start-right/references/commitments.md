@@ -1,6 +1,6 @@
 # Start right: the commitments made before the first edit
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this after the reading order and before the first edit, at every start.
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this in the cases that step 7 of the reading order names, before the first edit.
 
 Every seat, the Coordinator included, states the landing target and the finish
 condition in its first message, arms processes only for the gates on that path
@@ -77,27 +77,24 @@ artefact whose size matches the work:
 - **Bounded non-trivial work**: record a simple plan in chat or the
   touched thread record naming goal, scope, validation, and lifecycle
   touch points.
-- **Multi-session, architectural, Practice, cross-workspace, or high-risk
-  work**: use a plan node in the plan estate (`.agent/plans/`, authored with the `plan`
-  skill).
+- **Anything larger than one job, or that needs a new yes**: use a plan under
+  `.agent/plans/tiers/`, written with the `plan` skill, which says when work may start.
 
 This is a work-shape declaration, not a repo plan file for every edit.
 It operationalises PDR-026 without turning small fixes into plan theatre.
 
 ## Session Priority
 
-Apply session priority ordering:
-
-1. **Bugs first** — fix known defects before anything else
-2. **Unfinished planned work second** — complete in-progress items
-3. **New work last** — only start new items when the above are clear
+This order is for work that nobody gave you. Take work in the order of the planning ontology,
+["The order of priority"](../../planning/plan/references/upkeep.md#the-order-of-priority).
+`pnpm agent-tools:plans` prints what is ready.
 
 Before new work starts, read the work-in-progress count:
 [the work-in-progress limit](../../change-custody/pr-lifecycle/references/phase-7-merge-ready.md), the bullet **The work-in-progress limit**.
 
 Research holds a **protected floor** under this ordering (owner standing
-guidance, 2026-07-25, "with some flex"): the full order is bugs >
-features > speculative research, but practice/meta research — the
+guidance, 2026-07-25, "with some flex"): speculative research comes
+after bugs and features, but practice/meta research — the
 improve-how-we-improve loop — keeps a protected minimum share of
 attention, because a pure strict ordering starves the meta-level
 permanently (there is always another feature) and the estate's
