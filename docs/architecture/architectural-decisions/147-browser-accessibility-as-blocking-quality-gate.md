@@ -16,7 +16,7 @@ The testing strategy has no vocabulary for browser-specific proof
 surfaces. Without a blocking gate, accessibility regressions can ship
 silently — discovered only by end users or downstream audits.
 
-Incoming Practice evolution (opal-connection-site, 2026-03-28) proposed
+Incoming Practice evolution (a Practice instance, 2026-03-28) proposed
 browser proof surfaces and a 9th quality gate category. The proposal was
 assessed and adopted into the Practice Core at provenance index 19.
 
