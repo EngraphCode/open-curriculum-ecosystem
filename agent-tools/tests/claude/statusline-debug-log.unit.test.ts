@@ -88,10 +88,6 @@ describe('configWarningLine', () => {
     expect(line.startsWith('<R><B>')).toBe(true);
     expect(line.endsWith('<X>\n')).toBe(true);
   });
-
-  it('renders nothing when there is no warning', () => {
-    expect(configWarningLine(undefined, ansi)).toBe('');
-  });
 });
 
 describe('debugLogLine', () => {

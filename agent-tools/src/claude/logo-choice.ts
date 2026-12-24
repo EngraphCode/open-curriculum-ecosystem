@@ -28,7 +28,7 @@ export interface HolidayOverride {
 
 /** The logos there are to choose from. */
 export interface LogoCatalogue {
-  /** The organisations' logos, each under the name that its setting takes. */
+  /** The organisations' logos, each under the lower-case name that its setting takes. */
   readonly orgs: readonly Logo[];
   readonly holidays: readonly HolidayOverride[];
 }
@@ -50,10 +50,10 @@ export interface LogoChoice {
 /**
  * The calendar day of an instant, in the computer's own time zone.
  *
- * @param instant - The instant.
+ * @param instant - The instant, as a `Date`: only its local month and day are read.
  * @returns Its local month and day.
  */
-export function localCalendarDay(instant: Date): CalendarDay {
+export function localCalendarDay(instant: Pick<Date, 'getMonth' | 'getDate'>): CalendarDay {
   return { month: instant.getMonth() + 1, day: instant.getDate() };
 }
 
@@ -80,7 +80,7 @@ export function isDuring(
 
 /** The organisation's logo, or a warning when the setting names none of them. */
 function readOrg(setting: string | undefined, orgs: readonly Logo[]): LogoChoice {
-  const org = setting?.trim() ?? '';
+  const org = setting?.trim().toLowerCase() ?? '';
   const logo = orgs.find(({ name }) => name === org);
   if (org === '' || logo !== undefined) {
     return { logo, warnings: [] };

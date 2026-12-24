@@ -107,26 +107,22 @@ export function resolveDebugLogConfig(
 }
 
 /**
- * The loud one-line warning about a setting, empty when there is none.
+ * The loud one-line warning about a setting.
  *
  * @remarks
  * The adapter writes this line before ANY other outcome — including a noop
  * payload — because an operator who set a variable wrongly must never read
  * silence as "the harness sent nothing".
  *
- * @param warning - What is wrong with the setting, or `undefined`.
+ * @param warning - What is wrong with the setting.
  * @param ansi - The escape sequences the adapter renders with (injected so
  * the formatter stays pure and the test asserts placement, not codes).
- * @returns The newline-terminated warning line, or `''` when there is
- * nothing to warn about.
+ * @returns The newline-terminated warning line.
  */
 export function configWarningLine(
-  warning: string | undefined,
+  warning: string,
   ansi: { readonly red: string; readonly bold: string; readonly reset: string },
 ): string {
-  if (warning === undefined) {
-    return '';
-  }
   return `${ansi.red}${ansi.bold}⚠ statusline: ${warning}${ansi.reset}\n`;
 }
 

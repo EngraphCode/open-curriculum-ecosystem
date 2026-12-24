@@ -3,7 +3,8 @@
  *
  * @remarks
  * To add an organisation's logo, write its data file beside this one and list it
- * under `orgs`: its name is then accepted by `PRACTICE_STATUSLINE_ORG` and shown
+ * under `orgs`; a colour that no logo has used yet is one more line in `COLOURS`, in
+ * `logo.ts`. Its name is then accepted by `PRACTICE_STATUSLINE_ORG` and shown
  * in the warning for a name that matches nothing. To add a holiday, list its logo
  * and dates under `holidays`.
  *

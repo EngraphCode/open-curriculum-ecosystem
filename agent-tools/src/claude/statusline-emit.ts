@@ -61,7 +61,7 @@ export function emitStatusline(rawJson: string, deps: EmitDeps): string {
     deps.catalogue,
   );
   const warningPrefix = [
-    debugLog.kind === 'invalid' ? debugLog.warning : undefined,
+    ...(debugLog.kind === 'invalid' ? [debugLog.warning] : []),
     ...logoWarnings,
   ]
     .map((warning) => configWarningLine(warning, { red: RED, bold: BOLD, reset: RESET }))

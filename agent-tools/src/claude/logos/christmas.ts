@@ -19,17 +19,17 @@ import type { Logo, LogoColour, LogoFrame, LogoSpan } from '../logo.js';
 
 /**
  * The scene, one character for each terminal cell: `.` is sky, `<*>` the star,
- * `/`, `#` and `\` the tree, a digit a light on the tree, `|` the trunk, and `_`,
+ * `(`, `#` and `)` the tree, a digit a light on the tree, `|` the trunk, and `_`,
  * `-` and `=` the snow drifted against it, from low to high. Lights with the
  * same digit change colour together.
  */
-const SCENE: readonly string[] = ['..<*>..', '../#\\..', './0#2\\.', '/3#1#0\\', '_-=|=-_'];
+const SCENE: readonly string[] = ['..<*>..', '..(#)..', '.(0#2).', '(3#1#0)', '_-=|=-_'];
 
 /** The cells of the scene that look the same in every frame. */
 const STILL_CELLS: Readonly<Record<string, LogoSpan>> = {
-  '/': { text: '▟', ink: 'fir' },
+  '(': { text: '▟', ink: 'fir' },
   '#': { text: '█', ink: 'fir' },
-  '\\': { text: '▙', ink: 'fir' },
+  ')': { text: '▙', ink: 'fir' },
   '|': { text: '█', ink: 'bark' },
   _: { text: '▁', ink: 'frost' },
   '-': { text: '▂', ink: 'frost' },

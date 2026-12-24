@@ -48,9 +48,14 @@ describe('isDuring', () => {
 });
 
 describe('localCalendarDay', () => {
-  it('reads the local day at both ends of it, counting months from 1', () => {
-    expect(localCalendarDay(new Date(2026, 11, 1, 0, 0))).toEqual({ month: 12, day: 1 });
-    expect(localCalendarDay(new Date(2027, 0, 6, 23, 59))).toEqual({ month: 1, day: 6 });
+  it('takes the day of the computer’s own zone where UTC has another, counting months from 1', () => {
+    const instant = {
+      getMonth: () => 11,
+      getDate: () => 1,
+      getUTCMonth: () => 10,
+      getUTCDate: () => 30,
+    };
+    expect(localCalendarDay(instant)).toEqual({ month: 12, day: 1 });
   });
 });
 
@@ -64,8 +69,8 @@ describe('chooseLogo', () => {
     expect(choose(unset, unset, ORDINARY_DAY)).toEqual({ logo: undefined, warnings: [] });
   });
 
-  it('shows the logo of the organisation named', () => {
-    expect(choose(' second ')).toEqual({ logo: SECOND, warnings: [] });
+  it.each(['second', ' Second '])('shows the logo of the organisation named by %j', (org) => {
+    expect(choose(org)).toEqual({ logo: SECOND, warnings: [] });
   });
 
   it.each(['no-such-org', 'festive'])(
@@ -83,6 +88,12 @@ describe('chooseLogo', () => {
   it.each(['true', ' TRUE '])('shows the holiday logo in a holiday, org or not, for %j', (on) => {
     expect(choose(undefined, on)).toEqual({ logo: FESTIVE, warnings: [] });
     expect(choose('second', on)).toEqual({ logo: FESTIVE, warnings: [] });
+  });
+
+  it('shows the holiday logo, and still warns, when the organisation is unknown', () => {
+    const { logo, warnings } = choose('no-such-org', 'true');
+    expect(logo).toBe(FESTIVE);
+    expect(warnings).toHaveLength(1);
   });
 
   it('goes back to the organisation, or to no logo, when the holiday is over', () => {

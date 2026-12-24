@@ -581,8 +581,9 @@ context/usage percentages, and git location. Environment controls:
   [troubleshooting §Statusline segments missing](../docs/operations/troubleshooting.md#statusline-segments-missing-or-payload-diagnosis).
 
 Logos are data, in `src/claude/logos/`. To add one, or a holiday, write its
-data file there and list it in `src/claude/logos/index.ts`; `src/claude/logo.ts`
-says what a logo is.
+data file there and list it in `src/claude/logos/index.ts`. A colour that no
+logo has used yet is one more line in `COLOURS`, in `src/claude/logo.ts`, which
+also says what a logo is.
 
 ## `claude-agent-ops` quick reference
 

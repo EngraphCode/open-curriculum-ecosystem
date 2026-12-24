@@ -21,6 +21,16 @@ function fakeStore(): FrameCounterStore {
   };
 }
 
+/** A store that fails the test that touches it. */
+const UNTOUCHABLE_STORE: FrameCounterStore = {
+  read: () => {
+    throw new Error('the store was read');
+  },
+  write: () => {
+    throw new Error('the store was written');
+  },
+};
+
 describe('frameIndex', () => {
   it('wraps the counter modulo the frame count', () => {
     expect([0, 1, 2, 3, 4, 5].map((counter) => frameIndex(3, counter))).toEqual([0, 1, 2, 0, 1, 2]);
@@ -123,10 +133,7 @@ describe('redrawCount', () => {
     { reason: 'the logo has one frame', frames: 1, motion: undefined, session: 'session-a' },
     { reason: 'motion is off', frames: 2, motion: 'off', session: 'session-a' },
     { reason: 'there is no session id', frames: 2, motion: undefined, session: undefined },
-  ])('holds the first frame when $reason', ({ frames, motion, session }) => {
-    const store = fakeStore();
-    store.write('session-a', '5');
-    expect(redrawCount(frames, motion, session, store)).toBe(0);
-    expect(store.read('session-a')).toBe('5');
+  ])('holds the first frame, and leaves the store alone, when $reason', (held) => {
+    expect(redrawCount(held.frames, held.motion, held.session, UNTOUCHABLE_STORE)).toBe(0);
   });
 });

@@ -113,8 +113,7 @@ Legacy Computing block), confirming braille as the portable default.
 
 **What this changes for execution:**
 
-- **One mark.** `braille-sharp` holds the 5×7 sharpened mark below and is the
-  default.
+- **One mark.** `braille-sharp` holds the 5×7 sharpened mark below.
 
   ```text
   ⠀⠀⢀⣼⡃⠀⠀
@@ -132,25 +131,18 @@ Legacy Computing block), confirming braille as the portable default.
   cutoff (0.16 → 0.10), not freehand — the same construction `braille-sharp`
   used over `braille`.
 
-- **`OAK_STATUSLINE_LOGO` value map** (owner choice 2026-06-16, "clean name →
-  default"):
-  - unset or `braille-sharp` → 5×7 sharpened (new default)
-  - `none` → two-line layout
-
-  This **does** change the meaning of an explicit `=braille-sharp` (now the
-  larger mark); the non-goal "not changing the `OAK_STATUSLINE_LOGO` default" is
-  superseded by this decision, while the resolution *mechanism* is unchanged.
+- **`PRACTICE_STATUSLINE_ORG`** (the owner, 2026-12-24): unset → no logo;
+  `oak` → the 5×7 mark.
 
 - **Logos may differ in size.** `assertUniformWidth` (WS1.3) is an invariant of
   each logo, not across them; the renderer takes the selected logo's row count
   and must not assume a fixed logo height.
 
-- **The default makes the statusline 5 rows.** The default mark is one row
+- **The mark makes the statusline 5 rows.** It is one row
   taller than the four segments (identity / model / context / git), so the
   acorn's rounded base renders as a **bare painted row below the git segment**
   (no segment text) — the `composeLogoColumn` bare-mark path (WS1.2) already
-  covers this. The 5-row default is a footprint change the sibling session-state plan must account for
-  (see [Dependencies](#dependencies)).
+  covers this. The sibling session-state plan must account for the fifth row (see [Dependencies](#dependencies)).
 
 - **WS2.1 = verbatim move of the one mark**, pinned to the rows above.
 
@@ -440,9 +432,7 @@ at WS1.1 (type-expert reviews it); the invariant is that four distinct, aligned
   (`apps/oak-curriculum-mcp-streamable-http/src/server-branding.ts`,
   `apps/oak-curriculum-mcp-streamable-http/widget/src/BrandBanner.tsx`) —
   different render targets, out of scope.
-- Not changing the `OAK_STATUSLINE_LOGO` resolution *mechanism* (the
-  owner-directed default `braille-sharp` 5×7 is a data change within
-  the existing contract — see [Owner Decision (2026-06-16)](#owner-decision-2026-06-16--larger-sharpened-mark-becomes-the-default)).
+- Not changing how the logo is chosen (`agent-tools/src/claude/logo-choice.ts`).
 - Not migrating the Cursor shim in this plan (it consumes the neutral modules
   once they exist; that adoption is its own plan).
 
@@ -747,13 +737,11 @@ agent-tools/src/claude/statusline-render.ts` returns nothing.
 delete `agent-tools/src/claude/oak-logo.ts` if now consumer-free.
 
 **Test (Red)**: extend the adapter integration test — with
-`OAK_STATUSLINE_LOGO` unset the output carries the **5-row** sharpened
-`braille-sharp` acorn in green; with `=none` it renders two lines.
+`PRACTICE_STATUSLINE_ORG=oak` the output carries the **5-row** `oak` logo in
+green; with it unset there is no logo column.
 
-**Product code (Green)**: at the adapter, `resolveLogoStyle(OAK_ACORN,
-process.env.OAK_STATUSLINE_LOGO)` → `resolveLogo(OAK_ACORN, …)` →
-`renderStatusline(parts, { logo })`. This is the single line that says "this
-repo's statusline uses the Oak acorn". Name the env var via a constant.
+**Product code (Green)**: at the adapter, the logo that `chooseLogo` picks from
+the settings goes to `renderStatusline(parts, { logo })`.
 
 **Acceptance**: AC-10. Tests pass; tree green; `agent-tools/src/claude/oak-logo.ts`
 deleted; `rg "oak-logo" agent-tools` returns nothing.
