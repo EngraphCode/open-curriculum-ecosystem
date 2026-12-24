@@ -109,6 +109,9 @@ Practice change.
    `agent-tools/src/validators/subagents/agent-definition-listings.ts`, and every other one gets
    its catalogue line.
 3. Never edit an adapter: `portability:check` refuses one that has drifted from its template.
+4. Bind the definition in `agent-tools/src/validators/portability/component-bindings.ts`, which says
+   which definition carries which shared text. A text between marker lines is a copy: edit it in its
+   component, never in the template.
 
 ### Size a Review
 
@@ -135,5 +138,6 @@ Practice change.
 ### Retire a Definition
 
 1. Move the template to `archive/`, and remove its line from every place step 2 of "Add or Change
-   an Agent Definition" adds one, and every other reference to it in live guidance. `portability:check` reports its adapters as stale until
+   an Agent Definition" adds one, and every other reference to it in live guidance, its name in
+   `agent-tools/src/validators/portability/component-bindings.ts` among them. `portability:check` reports its adapters as stale until
    `portability:fix` is run.

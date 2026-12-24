@@ -61,6 +61,17 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 
 <!-- /component -->
 
+Read your role's entry in `.agent/sub-agents/roles.md`, §Implementer, whole: it is
+your contract, and this definition adds only its prompt, tools and model.
+
+## Limits and Waiting
+
+<!-- component: behaviours/foundational-files -->
+
+Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`, `.agent/sub-agents/roles.md`, `.claude/rules/`, `AGENTS.md` and `CLAUDE.md` at the root, and any owner-edited continuity document that the repository names. Merging `main` in, with these files as they stand there, is allowed; report a conflict in one of them. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
+
+<!-- /component -->
+
 <!-- component: behaviours/nobody-can-answer -->
 
 Where a workflow started you, or your brief says to go on without waiting, nobody can answer your reading of the brief: put it, and any choice between readings, in the first lines of your report, and of your log where you keep one, call it unreviewed, and go on. This lifts only the wait for that answer. It gives no approval, and every other order to stop still holds: leave that act undone and say so.
@@ -69,18 +80,9 @@ Where a workflow started you, or your brief says to go on without waiting, nobod
 
 <!-- component: behaviours/sweeps-when-unreviewed -->
 
-Where you went on without the review of your reading, your work gets additional reviewer sweeps: one while you do it, and one before it is pushed. Where you may start a Reviewer, start both. Where you may not, commit, push nothing, and hand back at once, with the worktree, the branch and the full commit, saying that both are owed: whoever briefed you starts them then, before any push.
+Where you went on without the review of your reading, your work gets additional reviewer sweeps: one while you do it, and one before it is pushed. Where you may start a Reviewer, start both. Where you may not, push nothing of the work and hand back for them, with the worktree, the branch and the full commit, saying which are owed: where your brief says that you will be woken again, first when a first part stands whole and is committed, and again when all is; otherwise once, when all is done and committed. Whoever briefed you starts them, before any push.
 
 <!-- /component -->
-
-<!-- component: behaviours/foundational-files -->
-
-Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`, `.agent/sub-agents/roles.md`, `.claude/rules/`, and `AGENTS.md` and `CLAUDE.md` at the root. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
-
-<!-- /component -->
-
-Read your role's entry in `.agent/sub-agents/roles.md`, §Implementer, whole: it is
-your contract, and this definition adds only its prompt, tools and model.
 
 ## Identity
 
@@ -130,7 +132,9 @@ report, so the coordinator can inspect it, take no turn until it ends, and do no
 
 Where the brief ends your job before the merge, the job ends once the pull request is marked ready
 and its review is posted, or where the brief says. Report and end then: do not wait for its checks
-or merge it. The coordinator has then taken the pull request on, and runs the merge.
+or merge it. The coordinator has then taken the pull request on, and runs the merge. Where you still
+owe reviewer sweeps, the job ends before the push, whatever the brief says; a progress log on a
+branch of another repository is still pushed.
 
 ## How the Work Is Done
 

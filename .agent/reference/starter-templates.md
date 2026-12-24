@@ -577,7 +577,9 @@ resolves there as it does here):
 
 - [ ] Adapt the code-expert checklist to your project's standards
 - [ ] Replace every `<!-- ... -->` placeholder and every `<...>` token
-      with your project's values
+      with your project's values, but leave the `<!-- component: ... -->`
+      and `<!-- /component -->` lines as they are: `pnpm portability:fix`
+      fills them
 - [ ] Set up the import direction rules for your module structure
 - [ ] Decide whether the four personas run as lenses alone or also bind
       to lanes of your surfaces; name any lanes in the team component and

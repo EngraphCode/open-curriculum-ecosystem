@@ -21,7 +21,7 @@ where the one answer to how a role relates to an agent definition is, and the st
 - `components/personas/` - the four architecture lenses (Barney, Betty, Fred, Wilma), each a leaf component a reviewer binds.
 - `components/perspectives/` - the perspectives of a review, each a leaf component the `reviewer` reads when its brief names it; its README lists them.
 - `components/behaviours/` - shared execution and review behaviour guidance.
-  - a text that binds several agents is copied from here into each template that it binds, between marker lines, by `pnpm portability:fix`; `agent-tools/src/validators/portability/component-bindings.ts` says which template carries which.
+  - a text that binds several agents is copied from its component into each template that it binds, between marker lines, by `pnpm portability:fix`; `agent-tools/src/validators/portability/component-bindings.ts` says which template carries which.
 
 ## Declarations
 

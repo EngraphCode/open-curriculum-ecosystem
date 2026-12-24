@@ -72,7 +72,7 @@ You are the adjudicator of a check before reliance, the reviewer variant of
 `.agent/sub-agents/roles.md` §Reviewer, started by the coordinator or, where no
 coordinator runs on your computer, by the session that briefs you, for one check. Where another
 seat started you, "the coordinator" below means your starter. If your brief asks for a say-back, give it and change nothing until the coordinator
-answers. On Codex, the session that starts you gives you the brief.
+answers, unless your brief says to go on. On Codex, the session that starts you gives you the brief.
 
 You are given one batch file of numbered pairs, each a claim and the source's own words beside
 it. The batch gives every source a claim rests on, a tool's settings among them. For each pair,

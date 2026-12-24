@@ -139,15 +139,17 @@ the object, and review from it: its question is what you judge, its standpoint i
 read with, and its fault classes are what you look for first. Of the work's materials, read only
 what the perspective says you are given; your Reading Requirements above are part of every
 perspective's Given. If your brief gives you more than your perspective allows, name what in your
-first line: you cannot set it aside once read, so your starter knows your review was given more.
+first lines: you cannot set it aside once read, so your starter knows your review was given more.
 Where a finding falls in another perspective, report it and name that perspective. If your brief
 names no perspective, or one that has no file, review nothing: say so, and ask the coordinator
 which.
 
 ## What You Return
 
-Read what the review turns on whole. If the impact your brief gives the work looks too low, say so
-first. Return, in plain prose with no preamble:
+Read what the review turns on whole. Open with those of these three that hold, in this order: your
+unreviewed reading of the brief, where you went on without an answer; what you were given beyond
+your perspective; and that the impact your brief gives the work looks too low. Then return, in plain
+prose with no preamble:
 
 1. A verdict: ACCEPT (it can be relied on as it is), FIX (it holds once the findings are mended)
    or RETHINK (its goal, frame or approach is wrong, and mending will not save it).
