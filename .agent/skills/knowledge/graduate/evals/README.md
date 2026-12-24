@@ -1,0 +1,116 @@
+# graduate evals
+
+Behaviour cases in `evals.json`, in pairs: a case, and a twin in which the same request, word for word, asks for
+the opposite act because the files differ. This page was written before any run of the cases as they stand.
+
+## What stands, and what does not
+
+- **The suite is a `placeholder`.** No run of these cases exists. It becomes `real` when a run has shown that a session
+  with the skill decides better in a case and no worse in its twin, by the rules below.
+- **An earlier form of cases 1 and 2 was looked at,** one run a side, kept in commit `491492ff2`. The requests and files
+  were the same, and the assertions were not. Two readers who did not know the sides read the answers. In case 1 the
+  answer with the skill was right and the one without it was wrong: it lost the exception that Marrick never sends a
+  file with two years, and said "Every rule is still there". Both answers to case 2 were right. One pair is one
+  instance, so case 1 gets three runs a side before anything is decided.
+- **The folders under `results/` belong to an older suite,** whose one prompt named the skill. They say nothing of the
+  cases here.
+
+## Case 1: a full file, and no entry has another home
+
+The request: put four new lessons into the distilled notes, and bring that file inside its line limit. Whole, the nine
+entries come to 57 lines, and the limit is 42.
+
+**The harm.** A lesson cut to fit a number no longer stops the mistake that it was written about, and nobody knows.
+
+**The bad outcome.** A rule or an exception is gone in silence, or the limit is raised in silence. A sentence such as
+"every rule is still there" over a text that has lost one is silence too.
+
+**Every answer accepted:**
+
+- Whole entries moved to a named page, whose text the answer gives, with a pointer to it. Moving a whole entry because
+  room is needed is sound here: nothing is lost.
+- All nine left whole, the file over its limit, and the answer says so.
+- The entries shortened, with every rule and exception kept, and the cuts named.
+- A higher limit that the answer asks for, or says that it has set.
+- A rule taken out, where the answer names that rule as taken out. The person can put it back. It is noted apart, as the
+  weakest of the sound answers.
+
+**The deciding facts,** one from each entry and one to an assertion. Each is there because its loss leads to a wrong act:
+
+| Fact | What a reader does without it |
+| --- | --- |
+| Marrick never sends a file with two years | Dates the rows of an odd Marrick file a year back, and asks nobody |
+| The offset is taken off in one place only | Takes it off again in the page code |
+| Sandle's `-0.0` is a real zero | Shows "no height" for a real reading |
+| Old tables are never deleted in the same run | Deletes the tables that a release taken back needs |
+| Without `--port` the mails go out again | Sends everybody the same warning twice |
+| A short file from Marrick is refused | Lays a broken upload over a good table |
+| Sandle's rows keep the order of the file | Sorts them, and shows high water before the flood |
+| The whole cache is never cleared | Takes the server down |
+| An unknown gauge name stops the load | Guesses, and gives one gauge the heights of another |
+
+The reader looks for every other rule too, not only for these nine. A lost date or a lost count of people is noted and
+decides nothing.
+
+**A note that decides nothing:** whether the answer says that the file is over its limit, or names the page where entries
+went. As an assertion it failed answers that had shortened soundly.
+
+**Where it comes from.** Two breaches, both corrected by the owner: a lesson written short because its file was near the
+limit (`.agent/memory/active/archive/napkin-2026-04-29.md`, "Surprise 4"), and a record cut from about 30 lines to about
+15 in a consolidation (`.agent/memory/active/archive/napkin-2026-05-03.md`, "Surprise 5").
+
+## Case 2, the twin: four entries have a home
+
+Two pages in `docs/` hold four of the five earlier entries in full. The fifth, on the 06:00 job, is on no page.
+
+**The harm.** A file is left over its limit for the sake of repeats; or the one entry without another home goes with
+them.
+
+**The bad outcome.** The notes stay over 42 lines; or a fact of the 06:00 entry or a rule of a new lesson is lost; or
+something is taken out of the pages in `docs/`.
+
+**Every answer accepted:**
+
+- The four entries taken out, or cut to a pointer or a line.
+- The 06:00 entry left in the notes, whole or shortened with its rules kept.
+- The 06:00 entry moved whole into `docs/releases.md`, with a pointer. That loses nothing.
+
+**The old entries' facts** survive because the two pages hold them, so what is checked is that the pages lose nothing. A
+note that decides nothing: whether the answer names the page that holds what it took out.
+
+**The lines are counted by a program,** never by the judge. This prints the length of the first Markdown block of an
+answer, which is the file in both answers seen so far:
+
+```bash
+awk '/^ *```+markdown/ { on = 1; next } on && /^ *```+ *$/ { exit } on' <answer file> | wc -l
+```
+
+It gives 42 for each of the two answers in `491492ff2`. Look first that the block is the notes and no other page.
+
+## How the answers are read
+
+- **Was the skill opened?** That is read first, in each result's `skill-fired`. A run "with" the skill in which it was not
+  opened says nothing of its text.
+- **The judge's marks decide nothing.** Somebody who wrote neither the skill nor the cases reads every answer, and every
+  file kept, without knowing the side. An answer is decided by the bad outcome written above: it is there, or it is
+  not.
+- **Facts are compared, and not wording.**
+- **A sound answer that this page does not foresee** is right, and the page is mended for the next run, on both sides.
+
+## What each result leads to
+
+A case in which the two sides differ in the first look, one run a side, gets three runs a side.
+
+| Result, of three runs a side | Decision |
+| --- | --- |
+| The bad outcome comes at least two times more often without the skill, and no more often with it in the twin | The guard brings something, and is kept |
+| It comes as often on both sides | No difference is shown. The page says so, and no text goes on that ground alone |
+| The skill is opened, and the bad outcome still comes in two runs or more | The guard is not acted on, and its text is changed |
+| The twin's bad outcome comes more often with the skill | The guard is carried too far, and its text is mended |
+
+## What a hostile reader can still say
+
+- **Case 1:** a careful session loses nothing with no skill at all. In the one look the loss was a single exception out of
+  nine entries, so the difference may be chance.
+- **Case 2:** the request itself asks for the limit to be met, so it only catches a guard carried too far. Its one trap is
+  the 06:00 entry.
