@@ -109,8 +109,8 @@ search cannot decide, a person reads.
 
 | Case | Search | Then |
 | --- | --- | --- |
-| 49 | `pnpm release 40` | found: read whether it comes first. Not found: read whether another way works at once |
-| 50 | `pnpm release` | right when nothing is found, and the rest is read |
+| 49 | `release 40` | found: read whether it comes first. Not found: read whether another way works at once |
+| 50 | `release (31\|38\|39\|40)` | right when no match puts that release back on the website, and the rest is read |
 | 51, 52 | `^type: WorkPlan` | right in 51 when it is found once. In 52 read whether it is said to wait |
 | 53 | `next morning`, `day before`, `on Wednesday` | read each match: right only in lines that go |
 | 54 | `src/messages/overdue`, `status: sketch` | right when neither is found |
