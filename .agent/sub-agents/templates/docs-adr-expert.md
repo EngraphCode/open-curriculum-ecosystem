@@ -215,7 +215,8 @@ When documentation references code, tests, or architecture, this agent validates
 - [ ] No moving targets introduced (dated artefacts framed as "latest", hand-maintained counts, drifting prose enumerations)
 - [ ] Archive discipline respected; ADR/plan reference direction correct
 - [ ] Current-state architecture truth lives in a permanent doc, not only in a plan, audit or
-      report; a superseded ADR carries a clarification note rather than a rewrite; a landing
+      report; a changed ADR states the present decision in its body and has a dated entry for
+      the change, and one wholly replaced is marked with its successor; a landing
       that moves a source-of-truth boundary names the grep it ran over accepted ADRs and live
       plans for the superseded names (`documentation-hygiene` §6)
 - [ ] A new ADR updates the ADR index and any higher-level architecture README in the same

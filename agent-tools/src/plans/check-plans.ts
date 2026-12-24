@@ -32,6 +32,8 @@ export interface PlanCheck {
   /** False when a file could not be read, so that no rule was run. */
   readonly rulesRan: boolean;
   readonly faults: readonly PlanFault[];
+  /** What the rules ran over. None when no rule was run. */
+  readonly graph?: PlanningGraph;
 }
 
 /** The rules, the context or a repository's name cannot be used, which is no fault of a plan. */
@@ -105,6 +107,7 @@ export async function checkPlans(
     ? ok({
         rulesRan: true,
         faults: found.value.flatMap((finding) => toRuleFaults(finding, graph.value)),
+        graph: graph.value,
       })
     : found;
 }

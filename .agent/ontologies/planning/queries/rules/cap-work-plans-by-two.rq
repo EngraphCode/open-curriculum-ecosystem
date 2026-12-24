@@ -1,0 +1,34 @@
+# A delivery plan has at least 14 work plans, two over the cap of 12. It counts as cap-work-plans does,
+# which warns at one over and stands beside this one.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject (COUNT(?work) AS ?count) (GROUP_CONCAT(?name; separator="; ") AS ?names)
+    WHERE {
+      SELECT ?subject ?work (MIN(?label) AS ?name)
+      WHERE {
+        ?subject a plan:DeliveryPlan .
+        ?work plan:serves|plan:takesSlotOf ?subject ;
+          a plan:WorkPlan .
+        OPTIONAL {
+          ?work plan:title ?title .
+          FILTER(!isBlank(?title))
+        }
+        BIND(COALESCE(STR(?title), STR(?work)) AS ?label)
+      }
+      GROUP BY ?subject ?work
+      ORDER BY ?name ?work
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?count > 13)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT(
+    "A delivery plan has at most 12 work plans, and this one is at least two over, with ", STR(?count),
+    ", counting those that are closed and those that take its slot: ", ?names,
+    ". Join some of them, or move work to another delivery plan."
+  ) AS ?message)
+}

@@ -177,10 +177,11 @@
   },
   {
     "file": "alpha/job-card-2.md",
-    "part": "upkeep.changed_outside",
-    "change": "remove",
+    "part": "upkeep",
+    "change": { "set": { "source": "https://example.org/advisories/2" } },
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] },
+      "upkeep-source": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
     }
   },
   {

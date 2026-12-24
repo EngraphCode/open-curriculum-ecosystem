@@ -4,10 +4,11 @@ import { unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { readCaseSet } from './all-cases.js';
+import { askAnswers } from './answer-queries.js';
 import { readOntology } from './build-graph.js';
 import { checkPlans } from './check-plans.js';
 import { provedUnder } from './test-helpers/proved.js';
-import { deliveryPlanText, ontologyFiles, plansOf } from './test-helpers/samples.js';
+import { deliveryPlanText, NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
 
 const CASES = '/repo/.agent/ontologies/planning/cases';
@@ -28,6 +29,15 @@ describe('what was thrown underneath is kept', () => {
     expect(await readCaseSet({ cwd: '/repo', fileSystem }, undefined)).toMatchObject({
       ok: false,
       error: { name, cause: { cause: { name: 'SyntaxError' } } },
+    });
+  });
+
+  it('when an answer query cannot be asked', () => {
+    const plans = { quads: [], origins: new Map(), words: new Map() };
+
+    expect(askAnswers(plans, new Map([['serves', 'ASK {}']]), NOW)).toMatchObject({
+      ok: false,
+      error: { name: 'not-a-select', cause: { name: 'not-a-select' } },
     });
   });
 

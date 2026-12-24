@@ -35,7 +35,9 @@ State in the plan where the
 shape, landing-path, and vendor-literal clauses fire.
 
 Ratification itself is the owner's act: present the sketch, receive the
-word, land the stamp with `ratified_where` pointing at it. The
+word, land the stamp of a `*.plan.md` node with `ratified_where` pointing
+at it, or, in a plan under `.agent/plans/tiers/`, `agreed` with the time
+(`at`) and the place where the word is (`where`). The
 precedent for one numbered list taking one word is PR #959's "Ratify all
 thirteen", 2026-09-03, on the estate's earlier one-word precedent over an
 enumerated scope.

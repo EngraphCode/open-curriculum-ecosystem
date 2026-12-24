@@ -1,0 +1,5 @@
+Not ready (4)
+- Labels that carry the light (alpha/work-plan-4.md): waits for The search itself (alpha/work-plan-2.md): the three steps as the search uses them
+- Find the cold evenings (beta/work-plan-10.md): waits for A call that says the street and the hour (beta/work-plan-9.md), which was abandoned: the words of the call
+- Find the cold evenings (beta/work-plan-10.md): waits for pull request https://example.org/gamma/pull/14: the lowest temperature of the night
+- Send one message (beta/work-plan-11.md): waits for pull request 775b34a8-836c-4a8e-8536-da2eeefd235b#B: the names of the towns

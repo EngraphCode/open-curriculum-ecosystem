@@ -38,7 +38,7 @@ rule:delivery-plan-state a sh:PropertyShape ;
   sh:minCount 1 ;
   sh:maxCount 1 ;
   sh:class plan:DeliveryPlanState ;
-  sh:message "A delivery plan has exactly one `state`: named, written, live, done or abandoned. Mend this first: until then, a work plan that takes a slot of this plan is reported too." .
+  sh:message "A delivery plan has exactly one `state`: named, written, live, done or abandoned. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too." .
 
 # ================================================================ its parent, and its place there
 

@@ -1,0 +1,4 @@
+Ready (3)
+- Labels that carry the light (alpha/work-plan-4.md)
+- Follow the new size of the seed trays (alpha/work-plan-5.md)
+- Labels that carry the soil (alpha/work-plan-3.md)

@@ -1,0 +1,20 @@
+{
+  "rows": [
+    43,
+    133
+  ],
+  "breaks": {
+    "cap-live-in-all": {
+      "severity": "warning",
+      "places": [
+        "all plans"
+      ]
+    },
+    "cap-live-in-all-by-two": {
+      "severity": "error",
+      "places": [
+        "all plans"
+      ]
+    }
+  }
+}

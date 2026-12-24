@@ -78,9 +78,10 @@ scoped demonstrations and the evidence discipline that lets their learning compo
 
 ## Strategic choices (the traceability spine)
 
-Every plan in the estate traces to a **strategic choice** here: each strategic node serves
-exactly one published choice, and each delivery plan serves one strategic node, inheriting
-its upward trace. Every choice traces to a vision element, and every vision element to one
+Every strategic and delivery `*.plan.md` node traces to a **strategic choice** here: each
+strategic node serves exactly one published choice, and each delivery plan serves one
+strategic node, inheriting its upward trace. A strategic plan under `.agent/plans/tiers/`
+serves an initiative instead. Every choice traces to a vision element, and every vision element to one
 of Oak's goals — so the choices are an enumerable, stable set with IDs, and the spine reads
 upward for coherence.
 
@@ -141,7 +142,7 @@ conformance rather than strategy content.
   one bounded evidence landscape for a peer demonstration, not strategy authority or an
   implementation choice.
 - [Plan-node schema](../../.agent/plans/plan-node-schema.md) — the current typed
-  plan-edge contract; it does not replace this strategy's authority over published choices.
+  edge contract of `*.plan.md` nodes; it does not replace this strategy's authority over published choices.
 - [Launch-readiness framework](../../.agent/plans-backlog-2026-07/curriculum-mcp-path-to-ga/launch-readiness-framework.md)
   — the app's K1–K3 and Groups A–D readiness catalogue.
 - [Compliance roadmap](../../.agent/plans-backlog-2026-07/compliance/roadmap.md) — the production-blocking

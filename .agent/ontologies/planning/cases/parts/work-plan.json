@@ -251,10 +251,19 @@
   },
   {
     "file": "alpha/work-plan-5.md",
+    "part": "upkeep",
+    "change": { "set": { "source": "https://example.org/advisories/2" } },
+    "breaks": {
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] },
+      "upkeep-source": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
     "part": "upkeep.changed_outside",
     "change": "remove",
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
+      "bad-value": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
     }
   },
   {
@@ -275,10 +284,11 @@
   },
   {
     "file": "beta/work-plan-12.md",
-    "part": "upkeep.unused",
-    "change": "remove",
+    "part": "upkeep",
+    "change": { "set": { "source": "https://example.org/advisories/2" } },
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["beta/work-plan-12.md [upkeep]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["beta/work-plan-12.md [upkeep]"] },
+      "upkeep-source": { "severity": "error", "places": ["beta/work-plan-12.md [upkeep]"] }
     }
   },
   {

@@ -6,6 +6,7 @@ import { runCaseCommand } from './case-command.js';
 import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import type { PlanFileSystem } from './file-system.js';
+import { answerQueries } from './test-helpers/answer-queries.js';
 import {
   deliveryPlanText,
   NOW,
@@ -31,6 +32,10 @@ const ontology: Readonly<Record<string, string>> = Object.fromEntries(
     { path: 'themes.ttl', text: '' },
     ...ontologyFiles.shapes.map(({ path, text }) => ({ path: `shapes/${path}`, text })),
     ...ontologyFiles.ruleQueries.map(({ path, text }) => ({ path: `queries/rules/${path}`, text })),
+    ...Object.entries(answerQueries).map(([name, text]) => ({
+      path: `queries/answers/${name}`,
+      text,
+    })),
   ].map(({ path, text }): [string, string] => [`${ONTOLOGY}/${path}`, text]),
 );
 /** The folders of rules with no rule in them. */
@@ -57,7 +62,7 @@ async function runPlans(
 }
 
 describe('the plans command', () => {
-  it('prints a broken rule with its file, and ends with 1', async () => {
+  it('prints a broken rule with its file, gives the answers still, and ends with 1', async () => {
     const files = {
       ...ontology,
       ...plans,
@@ -67,14 +72,50 @@ describe('the plans command', () => {
     expect(await runPlans(files, '--root', 'alpha=/plans')).toStrictEqual({
       exitCode: 1,
       output: [
+        'alpha = /plans',
+        '',
         'Errors (1)',
         '- alpha/work-plan.md#c1 (Write the terms) [proofs]: proof-kind: the kind of a proof is test or reading [kind]',
         '',
         'Tripwires (0)',
         'none',
+        '',
+        'In progress (1 live delivery plan)',
+        '- The terms (alpha/delivery-plan.md): 1 not taken, 0 taken',
+        '  - Write the terms (alpha/work-plan.md): taken by Ash since 2026-01-01T09:00:00Z',
+        '',
+        'Taken long ago: ask (1)',
+        '- Write the terms (alpha/work-plan.md): taken by Ash since 2026-01-01T09:00:00Z, and not closed',
+        '',
+        'Ready (1)',
+        '- Write the terms (alpha/work-plan.md)',
+        '',
+        'Not ready (0)',
+        'none',
+        '',
+        'Stated with nobody acting (1)',
+        '- The terms (alpha/delivery-plan.md): has ready work and nothing taken',
       ],
       errors: [],
     });
+  });
+
+  it('prints last what serves what, where it is asked for', async () => {
+    const { exitCode, output } = await runPlans(
+      { ...ontology, ...plans },
+      '--root',
+      'alpha=/plans',
+      '--map',
+    );
+
+    expect(exitCode).toBe(0);
+    expect(output.slice(-5)).toStrictEqual([
+      '',
+      'What serves what (2)',
+      '- Restores',
+      '  - The terms (alpha/delivery-plan.md)',
+      '    - Write the terms (alpha/work-plan.md)',
+    ]);
   });
 
   it('gives the rules the time it was started at, and ends with 0 on a warning', async () => {
@@ -99,7 +140,7 @@ describe('the plans command', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toMatch(
-      /- alpha\/work-plan\.md: no-front-matter: .*\n\nNo rule was run/u,
+      /- alpha\/work-plan\.md: no-front-matter: .*\n\nNo rule was run, and which work is ready is not known\.$/u,
     );
   });
 
@@ -116,7 +157,7 @@ ps:any-work a sh:PropertyShape ; sh:targetNode plan:WorkPlan ;
 
     const { output } = await runPlans(files, '--root', 'alpha=/plans');
 
-    expect(output.slice(0, 3)).toStrictEqual([
+    expect(output.slice(2, 5)).toStrictEqual([
       'Errors (2)',
       '- all plans: any-work: a class has a title [title]',
       '- alpha: one-vision: it has a vision',
@@ -136,7 +177,7 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 
     const { output } = await runPlans(files, '--root', 'alpha=/plans');
 
-    expect(output.slice(0, 3)).toStrictEqual([
+    expect(output.slice(2, 5)).toStrictEqual([
       'Errors (2)',
       '- alpha/work-plan.md (Write the terms) [kind]: only-conflicts: every edge is a conflict',
       '- in no plan (https://example.org/elsewhere): elsewhere: it is a text',
@@ -163,12 +204,15 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
     expect(output.join('\n')).toContain('- alpha/work-plan.md#c2: criterion-accepted: ');
   });
 
-  it('names every file that cannot be read, in every root, at once', async () => {
+  it('names each root as it was given, and every file in them that cannot be read, at once', async () => {
     const files = { ...ontology, '/one/a.md': 'no front matter', '/two/b.md': 'nor here' };
 
-    const { output } = await runPlans(files, '--root', 'alpha=/one', '--root', 'beta=/two');
+    const { output } = await runPlans(files, '--root', 'beta=/two', '--root', 'alpha=../one');
 
-    expect(output.slice(0, 3)).toStrictEqual([
+    expect(output.slice(0, 6)).toStrictEqual([
+      'alpha = ../one',
+      'beta = /two',
+      '',
       'Errors (2)',
       expect.stringMatching(/^- alpha\/a\.md: no-front-matter: /u),
       expect.stringMatching(/^- beta\/b\.md: no-front-matter: /u),
@@ -181,15 +225,19 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
     const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans');
 
     expect(exitCode).toBe(1);
-    expect(output[1]).toMatch(/^- alpha\/a\.md: no-front-matter: /u);
+    expect(output[3]).toMatch(/^- alpha\/a\.md: no-front-matter: /u);
   });
 
-  it('ends with 0 where the repository has no plans in the new form yet', async () => {
-    expect(await runPlans({})).toStrictEqual({
-      exitCode: 0,
-      output: ['There are no plans in the new form.'],
-      errors: [],
-    });
+  it.each([
+    ['no folder for them', {}],
+    ['only a page about them', { '/repo/.agent/plans/tiers/README.md': '# Plans' }],
+  ])('says how to read the plans of another repository where its own has %s', async (_, files) => {
+    const { exitCode, output } = await runPlans(files);
+
+    expect(exitCode).toBe(0);
+    expect(output.join('\n')).toMatch(
+      /no plans in `\.agent\/plans\/tiers`.*another repository's.*--root <repository>=<whole path>/u,
+    );
   });
 
   it('does not say that there are no plans where a file stands in the place of their folder', async () => {
@@ -216,7 +264,8 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 
     const { output } = await runPlans(files);
 
-    expect(output[1]).toMatch(/^- open-curriculum-ecosystem\/bad\.md: no-front-matter/u);
+    expect(output[0]).toBe('open-curriculum-ecosystem = .agent/plans/tiers');
+    expect(output[3]).toMatch(/^- open-curriculum-ecosystem\/bad\.md: no-front-matter/u);
   });
 
   it.each([
@@ -248,6 +297,26 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       { ...ontology, ...plans, [`${ONTOLOGY}/themes.ttl`]: 'theme:' },
       ['--root', 'alpha=/plans'],
       'bad-turtle: themes.ttl: ',
+    ],
+    [
+      'an answer query that is not there',
+      Object.fromEntries(
+        Object.entries({ ...ontology, ...plans }).filter(([file]) => !file.endsWith('/serves.rq')),
+      ),
+      ['--root', 'alpha=/plans'],
+      `missing-file: ${ONTOLOGY}/queries/answers/serves.rq `,
+    ],
+    [
+      'an answer query that it does not ask',
+      { ...ontology, ...plans, [`${ONTOLOGY}/queries/answers/blocked-odd.rq`]: 'SELECT * {}' },
+      ['--root', 'alpha=/plans'],
+      'stray-file: blocked-odd.rq ',
+    ],
+    [
+      'an answer query that is none',
+      { ...ontology, ...plans, [`${ONTOLOGY}/queries/answers/serves.rq`]: 'ASK {}' },
+      ['--root', 'alpha=/plans'],
+      'not-a-select: serves.rq: ',
     ],
     ['a flag it does not know', {}, ['--rot', 'alpha=/plans'], 'Invalid flags: '],
     ['a root with no folder', {}, ['--root', 'alpha'], 'Invalid flags: '],

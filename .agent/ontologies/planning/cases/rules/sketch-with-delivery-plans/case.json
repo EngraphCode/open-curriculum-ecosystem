@@ -1,0 +1,13 @@
+{
+  "rows": [
+    51
+  ],
+  "breaks": {
+    "sketch-with-delivery-plans": {
+      "severity": "error",
+      "places": [
+        "beta/strategic-plan-4.md"
+      ]
+    }
+  }
+}

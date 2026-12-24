@@ -6,7 +6,7 @@
 
 import path from 'node:path';
 
-import { collect, map, mapErr, ok, type Result } from '@oaknational/result';
+import { collect, err, map, mapErr, ok, type Result } from '@oaknational/result';
 
 import { readFolder, type PlanFileSystem, type ReadError } from './file-system.js';
 import { judgeFiles, readCase, type CaseFiles, type CaseFolder } from './read-case.js';
@@ -52,13 +52,6 @@ export async function readBase(
   return mapErr(read, (error) => ({ ...error, message: `The base set: ${error.message}` }));
 }
 
-/** A name has no `/`. Anything else is a path, from the repository's root or a whole one. */
-function toFolder(asked: string, cwd: string): CaseFolder {
-  return asked.includes('/')
-    ? { folder: path.resolve(cwd, asked), mayHoldPrints: true }
-    : { folder: path.join(cwd, CASES_FOLDER, asked), mayHoldPrints: false };
-}
-
 /** Find the folder of each case in a folder of cases, which holds nothing else. */
 async function findIn(
   folder: string,
@@ -90,6 +83,40 @@ async function findCases(
 }
 
 /**
+ * Find the folder of a case that is asked for. A name has no `/`, and stands for every case of
+ * that name. Anything else is a path, from the repository's root or a whole one.
+ */
+function toFolders(
+  asked: string,
+  cwd: string,
+  all: readonly CaseFolder[],
+): Result<readonly CaseFolder[], ReadError> {
+  if (asked.includes('/')) {
+    return ok([{ folder: path.resolve(cwd, asked), mayHoldPrints: true }]);
+  }
+  const named = all.filter(({ folder }) => path.basename(folder) === asked);
+  return named.length === 0
+    ? err({
+        name: 'missing-file',
+        message: `The case "${asked}" is not there, in ${CASES_FOLDER} or in ${PRINTS_FOLDER}.`,
+      })
+    : ok(named);
+}
+
+/** Find the folder of each case that is asked for, or of every case. */
+async function findAsked(
+  cwd: string,
+  fileSystem: PlanFileSystem,
+  asked: readonly string[] | undefined,
+): Promise<Result<readonly CaseFolder[], ReadError>> {
+  const isByPath = asked?.every((name) => name.includes('/')) === true;
+  const all = isByPath ? ok([]) : await findCases(cwd, fileSystem);
+  return !all.ok || asked === undefined
+    ? all
+    : map(collect(asked.map((name) => toFolders(name, cwd, all.value))), (found) => found.flat());
+}
+
+/**
  * Read cases, each folder in one being a repository.
  *
  * @param asked - The name of each case wanted, or the path of its folder,
@@ -100,10 +127,7 @@ export async function readCases(
   fileSystem: PlanFileSystem,
   asked?: readonly string[],
 ): Promise<Result<readonly CaseFiles[], ReadError>> {
-  const folders =
-    asked === undefined
-      ? await findCases(cwd, fileSystem)
-      : ok(asked.map((name) => toFolder(name, cwd)));
+  const folders = await findAsked(cwd, fileSystem, asked);
   if (!folders.ok) {
     return folders;
   }
