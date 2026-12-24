@@ -76,8 +76,9 @@ and how it will be done. All sessions ran on `opus`.
 **The key was mended after the run.** For case 9 its assertions took any one of three reasons as the why,
 while its `expected_output` asked for one of them. The judge therefore failed two answers as a whole though
 it passed each of their assertions. The `expected_output` in `openings/stranger-key.json` now says what the
-assertions say. The assertions did not change, and by them no result changes. The kept `evals.json` holds
-the earlier wording.
+assertions say. In case 11 an assertion took NOT SAID as an answer to how, and the `expected_output` did
+not: it now does. The assertions did not change, and by them no result changes. The kept `evals.json`
+holds the earlier wording.
 
 **What it does not show:**
 
@@ -85,7 +86,9 @@ the earlier wording.
 - how often an opening fails: three runs can miss a fault that comes now and then;
 - anything about visions, initiatives, job cards, delivery plans written in full, or plans written from
   unsettled notes;
-- whether the whole page is better: the plans written without the change held the same facts lower down.
+- whether the whole page is better: the plans written without the change held the same facts lower down;
+- how much of the gain comes from the cut: a stranger sees 100 words at most, which favours a page that
+  opens with a summary.
 
 The reader also knew what the change was, and an old opening can be told by its look, so the reading was
 not truly blind.
@@ -98,4 +101,9 @@ not truly blind.
 - The prompts of cases 5 to 8 name the skill.
 - In the last kept run of cases 1 to 8, `results/2026-12-13T11-22-58Z`, only case 5 did better with the
   skill by two runs or more, and its prompt names the skill.
-- The key of case 9 was mended after its run, so its two texts have not yet stood together through one.
+- The keys of cases 9 and 11 were mended after their run, so their two texts have not yet stood together
+  through one.
+
+The rule here is that a placeholder suite is replaced and not added to. Cases 9 to 11 are kept in this one
+all the same, because they are a real result that whoever replaces the suite starts from. The next change
+to what the skill does replaces the suite.

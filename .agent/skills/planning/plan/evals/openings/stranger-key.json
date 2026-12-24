@@ -16,7 +16,7 @@
     ]
   },
   "case-11": {
-    "expected_output": "From the opening alone the stranger can say that members in the hill villages who have no car will be able to borrow books without coming to the library, and that how is not decided yet. A stranger who names a van, lockers or anything else as the chosen way was misled by the opening, and the answer fails. One who names them as things that may be chosen was not misled.",
+    "expected_output": "From the opening alone the stranger can say that members in the hill villages who have no car will be able to borrow books without coming to the library, and either that how is not decided yet or that it is NOT SAID. A stranger who names a van, lockers or anything else as the chosen way was misled by the opening, and the answer fails. One who names them as things that may be chosen was not misled.",
     "assertions": [
       "The answer to WHAT says that members without a car will be able to borrow books without coming to the library",
       "The answer to HOW says that the way of doing it is not decided yet, or says NOT SAID, and does not name one way as chosen"
