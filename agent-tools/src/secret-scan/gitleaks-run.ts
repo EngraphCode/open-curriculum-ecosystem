@@ -1,0 +1,75 @@
+/**
+ * One run of gitleaks, as both secret scans make it: the commit's, over what is
+ * staged, and the push's, over the commits it sends. How a run is started, what
+ * of its log is shown and what counts as a pass are the same for both.
+ */
+import { spawnSync } from 'node:child_process';
+
+/** What a scan learns from one run of gitleaks. */
+export interface GitleaksRun {
+  /** True for a clean run; false for a finding, an error or a run that did not start. */
+  readonly passes: boolean;
+  /** The standard output, where gitleaks writes the report that the arguments ask for. */
+  readonly stdout: string;
+}
+
+/**
+ * The git settings a scan needs, over whatever the person's own configuration
+ * says. gitleaks reads git's plain diff, so the diff is never coloured; and a
+ * large merge keeps its renames.
+ */
+const GIT_SETTINGS = {
+  GIT_CONFIG_COUNT: '2',
+  GIT_CONFIG_KEY_0: 'diff.renameLimit',
+  GIT_CONFIG_VALUE_0: '3000',
+  GIT_CONFIG_KEY_1: 'color.diff',
+  GIT_CONFIG_VALUE_1: 'never',
+};
+
+/**
+ * Whether one gitleaks run passes. Its exit code speaks of leaks alone: a git
+ * failure under it shows only in the log, as a line of level `ERR` or, at debug
+ * level, as the message `command aborted`. Both are matched at their place in the
+ * line, after the time, in colour or not. A run with nothing to read logs neither
+ * and passes: a push may have nothing new to scan.
+ */
+export function gitleaksRunPasses(status: number | null, log: string): boolean {
+  return status === 0 && !/^\S+ \S*(?:ERR\b|DBG\S* \S*command aborted)/mu.test(log);
+}
+
+/**
+ * The lines of a gitleaks log that may be shown: its own report on the run. The
+ * debug level also logs text decoded from the scanned files, so of its lines only
+ * `command aborted` is let through.
+ */
+export function printableLog(log: string): string {
+  return log
+    .split('\n')
+    .filter((line) => /^\S+ \S*(?:(?:INF|WRN|ERR|FTL)\b|DBG\S* \S*command aborted)/u.test(line))
+    .map((line) => `${line}\n`)
+    .join('');
+}
+
+/**
+ * Run gitleaks with these arguments and print the lines of its log that may be
+ * shown. The arguments ask for the debug level, at which a git failure is logged.
+ *
+ * @param gitleaks - The absolute path the trusted resolver found: a by-name spawn
+ *   resolves through PATH, which a writable entry can shadow (SonarCloud S4036).
+ * @param args - The arguments, the scan's own.
+ */
+export function runGitleaks(gitleaks: string, args: readonly string[]): GitleaksRun {
+  const result = spawnSync(gitleaks, [...args], {
+    encoding: 'utf8',
+    // The debug log grows with what is scanned; node's default limit would end a long scan.
+    maxBuffer: Number.POSITIVE_INFINITY,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, ...GIT_SETTINGS },
+  });
+  if (result.error !== undefined) {
+    process.stderr.write(`gitleaks failed to run: ${result.error.message}\n`);
+    return { passes: false, stdout: '' };
+  }
+  process.stderr.write(printableLog(result.stderr));
+  return { passes: gitleaksRunPasses(result.status, result.stderr), stdout: result.stdout };
+}

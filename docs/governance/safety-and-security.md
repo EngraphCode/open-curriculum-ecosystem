@@ -44,7 +44,7 @@ sub-agent briefs: never ask a sub-agent to "grep the config" when it can
 
 ### Line-Specific Exceptions
 
-The repo is scanned with `gitleaks` in CI and pre-push. Broad allowlisting is not
+The repo is scanned with `gitleaks` at each commit (what is staged), at each push and in CI. Broad allowlisting is not
 permitted. If a token-like placeholder must remain in tracked docs, use a
 line-specific allowlist comment:
 

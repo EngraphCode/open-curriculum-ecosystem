@@ -2,8 +2,8 @@
 
 ## Status
 
-Accepted. Revised 2026-05-10 to align routine gate scope with ADR-121, and
-2026-12-23 to state what each scan reads.
+Accepted. Revised 2026-05-10 to align routine gate scope with ADR-121,
+2026-12-23 to state what each scan reads, and 2026-12-24 to add the commit's scan.
 
 ## Context
 
@@ -35,6 +35,10 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Run `pnpm secrets:scan` in CI on every push to `main` and every pull request,
   where `HEAD` is the pull request's merge with its base. The job fails when the
   scan finds a secret, meets an error or reads no commit.
+- Scan what is staged in the pre-commit Husky hook, before it is in a commit, where a
+  secret is easily taken out. The scan reads the index git commits from, that of
+  `git commit <path>` and `git commit -a` included. A finding, a scan error or a
+  missing `gitleaks` refuses the commit.
 - Add a pre-push Husky check that scans the pushed commits and blocks the push on
   a detected secret-like value or a scan error. A push with no new commit passes.
 - Keep allowlisting strict:
@@ -53,7 +57,8 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 
 ### Negative
 
-- Pushes from machines without `gitleaks` installed fail earlier unless installed.
+- Commits and pushes from machines without `gitleaks` installed are refused.
+- Each commit waits for the scan of what it stages.
 - Pre-push checks take longer than a plain push: the pushed commits are scanned
   first, and `pnpm check` then scans the history.
 
@@ -68,7 +73,8 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Add CI history-depth configuration (`fetch-depth: 0`) in
   `.github/workflows/ci.yml`.
 - Add CI step to run secret scan before build/test.
-- Add pre-push check in `.husky/pre-push` for local scan enforcement.
+- Add the staged scan in `.husky/pre-commit` and the scan of the pushed commits in
+  `.husky/pre-push`: two modes of one command, in `agent-tools/src/secret-scan/`.
 - Document policy and workflow in README, CONTRIBUTING, agent security guidance,
   and environment documentation.
 - Update WS1 in

@@ -15,8 +15,8 @@ NEVER disable checks of any kind, ever.
 
 ## Quality Gates
 
-The quality gates run in the Git hooks and again in CI. The commit hook checks
-the format and the Markdown of the staged files and lints the workspaces
+The quality gates run in the Git hooks and again in CI. The commit hook scans
+what is staged for secrets, checks the format and the Markdown of the staged files and lints the workspaces
 changed since the last commit; the push hook runs `pnpm check`, the whole set.
 A push of Markdown alone may skip that hook, by the owner's ruling (the
 `pr-lifecycle` skill, "A Markdown-only push"); a merge of the default branch

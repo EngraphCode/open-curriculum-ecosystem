@@ -11,7 +11,7 @@ enables, or writes. Anything state-changing (installs,
 | --- | --- |
 | `node --version` vs `engines.node` in `package.json` | Node present and at a major the repository admits? (`.nvmrc` names the default) |
 | `pnpm --version` | pnpm available? |
-| `type -a gitleaks` | Pre-push secrets scanner installed, with a copy at a path the push scan accepts (`/opt/homebrew/bin`, `/usr/local/bin` or `/usr/bin`)? For a copy only elsewhere, the setup guide gives the symlink step |
+| `type -a gitleaks` | Secrets scanner of the commit and push hooks installed, with a copy at a path the scans accept (`/opt/homebrew/bin`, `/usr/local/bin` or `/usr/bin`)? For a copy only elsewhere, the setup guide gives the symlink step |
 | Every other tool named in the live prerequisites (`docs/engineering/setup.md`), required or optional | Present or absent, per tool, looked for where the guide says it is installed; and, where the guide asks for a version, whether it is met |
 | `node_modules/` exists at repo root | Dependencies were installed at some point. The directory does not say whether the install is complete or current (a failed postinstall leaves it behind, and it can predate a lockfile change), so report the state as unknown and offer the Quick Start install step with go-ahead |
 | `git remote -v` | Clone wired to the expected origin? |

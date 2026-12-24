@@ -61,6 +61,11 @@ code-formatted `.agent/` or `docs/` path that does not exist).
 The hook runs each gate in order; when one refuses, fix the issue, then
 commit or push again.
 
+The commit hook refuses a commit that stages what looks like a secret, and names
+the file, the line and the rule. Take the value out, stage the file again and
+commit again; there is no scan to run by hand before a commit. Where it says that
+`gitleaks` is missing, or that the scan did not finish, cure that first.
+
 One refusal at the push is not a broken gate: `review-cost gate` prints `HELD`
 when the pull request's reviews have used its budget. Decide whether another
 round is worth its cost; if it is, write that decision in the form the refusal

@@ -58,7 +58,8 @@ before printing. The same discipline applies to sub-agent briefs: never ask a su
 
 The repo is scanned with `gitleaks`. The `secrets:scan` stage is part of `pnpm check` (the pre-push
 gate) and CI runs it on every push to `main` and every pull request; both read every commit reachable
-from `HEAD`, a branch or a tag, and what each two-parent merge commit itself changed. It catches
+from `HEAD`, a branch or a tag, and what each two-parent merge commit itself changed. The commit
+hook scans what is staged, before it is in a commit. The scan catches
 accidental credentials but does not detect PII or psychological content — the rules in
 [privacy.md](privacy.md) cover those categories.
 

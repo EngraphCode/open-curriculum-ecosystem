@@ -4,8 +4,8 @@ Part of [the `start-right` skill](../SKILL.md). Read this before the first commi
 
 ## Quality Gates
 
-The hooks are the gates. The pre-commit hook runs the light gate (the staged
-formatting and markdown checks, then the lint of the workspaces changed since
+The hooks are the gates. The pre-commit hook runs the light gate (the secret
+scan of what is staged, the staged formatting and markdown checks, then the lint of the workspaces changed since
 `HEAD`, with their dependents); the pre-push hook runs the full aggregate,
 `pnpm check`, the host's product legs inside it, under a host gate slot
 (owner, 2026-10-04: light commit, full push). A push of Markdown alone may skip

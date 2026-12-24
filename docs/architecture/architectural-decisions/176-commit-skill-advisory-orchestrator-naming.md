@@ -23,7 +23,7 @@ authority:
    _advisory_. Its non-zero exit is information to read and route, not a
    commit verdict.
 2. The **git-invoked blocking hook chain** at `.husky/pre-commit` — runs
-   the format and Markdown checks on the staged files and the lint of changed
+   the secret scan of what is staged, the format and Markdown checks on the staged files and the lint of changed
    workspaces (per the live `.husky/pre-commit` body). It is _blocking_. Its non-zero exit is
    the commit verdict. Notably, `practice:fitness:strict-hard` is in the
    advisory orchestrator but is NOT in the blocking hook chain.

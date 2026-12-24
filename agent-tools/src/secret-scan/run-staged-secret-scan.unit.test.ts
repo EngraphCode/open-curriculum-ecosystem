@@ -1,0 +1,84 @@
+import { describe, expect, it } from 'vitest';
+
+import { type GitleaksRun } from './gitleaks-run.js';
+import { runStagedSecretScan } from './run-staged-secret-scan.js';
+
+/**
+ * The commit's scan over an injected scanner: what it asks the scanner for, and
+ * what a person who commits is told for each answer. Every answer but a clean
+ * one refuses the commit.
+ */
+
+const CLEAN: GitleaksRun = { passes: true, stdout: '[]' };
+
+/** What gitleaks reports for one finding; its text fields hold a marker that no message may show. */
+function finding(file: string, line: number, rule: string): Record<string, string | number> {
+  return { RuleID: rule, StartLine: line, File: file, Match: 'FOUND TEXT', Secret: 'FOUND TEXT' };
+}
+
+function scan(
+  answer: GitleaksRun,
+  index: { readonly named?: string; readonly present?: boolean } = {},
+): { exit: number; said: string; asked: (readonly string[])[] } {
+  const asked: (readonly string[])[] = [];
+  const said: string[] = [];
+  const exit = runStagedSecretScan({
+    indexFile: index.named,
+    exists: () => index.present ?? true,
+    run: (args) => {
+      asked.push(args);
+      return answer;
+    },
+    say: (message) => said.push(message),
+  });
+  return { exit, said: said.join(''), asked };
+}
+
+describe('runStagedSecretScan', () => {
+  it('asks for what is staged, redacted, with its errors logged', () => {
+    const { asked } = scan(CLEAN);
+
+    expect(asked).toHaveLength(1);
+    expect(asked[0]).toEqual(
+      expect.arrayContaining(['git', '--staged', '--redact=100', '--log-level=debug']),
+    );
+  });
+
+  it('passes a clean scan and says nothing', () => {
+    expect(scan(CLEAN)).toMatchObject({ exit: 0, said: '' });
+  });
+
+  it('refuses each finding by its file, line and rule, and shows none of its text', () => {
+    const report = [finding('src/a.ts', 3, 'github-pat'), finding('notes/b c.md', 12, 'jwt')];
+    const { exit, said } = scan({ passes: false, stdout: JSON.stringify(report) });
+
+    expect(exit).toBe(1);
+    expect(said).toContain('src/a.ts:3 (rule github-pat)');
+    expect(said).toContain('notes/b c.md:12 (rule jwt)');
+    expect(said).toContain('stage the file again');
+    expect(said).not.toContain('FOUND TEXT');
+  });
+
+  it.each([
+    ['found nothing before its error', '[]'],
+    ['printed no report', ''],
+    ['printed a report of another form', '{"findings":1}'],
+  ])('refuses a scanner that failed and %s', (_case, stdout) => {
+    const { exit, said } = scan({ passes: false, stdout });
+
+    expect(exit).toBe(1);
+    expect(said).toContain('did not finish');
+  });
+
+  it('refuses when the index that git names is not there, without a scan', () => {
+    const { exit, said, asked } = scan(CLEAN, { named: '.git/next-index.lock', present: false });
+
+    expect(exit).toBe(1);
+    expect(said).toContain('.git/next-index.lock');
+    expect(asked).toEqual([]);
+  });
+
+  it('scans when the index that git names is there', () => {
+    expect(scan(CLEAN, { named: '.git/index', present: true })).toMatchObject({ exit: 0 });
+  });
+});

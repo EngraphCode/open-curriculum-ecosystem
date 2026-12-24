@@ -362,8 +362,8 @@ pnpm secrets:scan:all         # Secret scan (branches + tags + full history)
 
 Repair what they report with `pnpm fix`, then run `pnpm check` again.
 
-Pre-push hook also runs the secret scan; pushes are blocked if secrets are
-detected.
+The commit hook scans what is staged for secrets, and the push hook scans the pushed
+commits. Each refuses when it finds one.
 
 ### 4. Commit Your Changes
 
@@ -393,7 +393,7 @@ Commit types:
 git push origin feat/your-feature-name
 ```
 
-If you hit a push failure due to missing `gitleaks`, install it first:
+If a commit or a push is refused because `gitleaks` is missing, install it first:
 
 - `brew install gitleaks` (macOS)
 - the pinned release, as in the

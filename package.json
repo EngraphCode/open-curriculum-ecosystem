@@ -54,7 +54,7 @@
     "agent-tools:check-encoding": "pnpm -C agent-tools run check-encoding",
     "agent-tools:check-commit-message": "pnpm -C agent-tools run check-commit-message",
     "agent-tools:workspace-census": "pnpm -C agent-tools run workspace-census",
-    "agent-tools:secret-scan": "pnpm --filter @oaknational/agent-tools secret-scan",
+    "agent-tools:secret-scan": "pnpm --fail-if-no-match --filter @oaknational/agent-tools secret-scan",
     "agent-tools:review-cost": "pnpm --fail-if-no-match --filter @oaknational/agent-tools review-cost",
     "agent-tools:skill-evals": "pnpm -C agent-tools run skill-evals",
     "agent-tools:worktree-env": "pnpm -C agent-tools run worktree-env",

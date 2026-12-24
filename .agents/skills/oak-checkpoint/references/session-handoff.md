@@ -850,8 +850,8 @@ shared worktree changes hands,
 11. **Verify the cleanliness gate — from the commit, never a separate run.**
     A sole-contributor session or team handoff-owner closeout cannot be
     marked complete while the gate is red or carries warnings. The local
-    gate evidence is the hooks' own runs. In OCE the commit hook runs
-    Prettier and markdownlint on the staged files and lints the changed
+    gate evidence is the hooks' own runs. In OCE the commit hook scans
+    what is staged for secrets, runs Prettier and markdownlint on the staged files and lints the changed
     workspaces, and the push hook runs the whole of `pnpm check`: a commit
     not yet pushed has only the light gate behind it. A push that a standing
     owner ruling lets skip the hooks (`no-verify-requires-fresh-authorisation`

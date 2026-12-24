@@ -92,7 +92,7 @@ steps below were run end to end on Windows 11 in August 2026.
    `~/.local/share/pnpm` is one of the trusted locations the hooks resolve pnpm
    from, and a corepack shim under nvm's Node directory is not, so a commit made
    with only that shim fails at the hook's pnpm resolution. Ubuntu's default
-   package sources carry neither of the next two tools. First, the pre-push hook requires
+   package sources carry neither of the next two tools. First, the commit and push hooks require
    `gitleaks` — install the released
    binary with the same version and content pins CI uses, architecture-aware
    (gitleaks is a security control, so its binary is content-pinned, not just
@@ -117,7 +117,7 @@ steps below were run end to end on Windows 11 in August 2026.
      sudo tar -C /usr/local/bin -xzf "$asset" gitleaks && rm "$asset"
    ```
 
-   (The push secret scan runs gitleaks by absolute path and accepts it only at
+   (The hooks' secret scans run gitleaks by absolute path and accept it only at
    `/opt/homebrew/bin`, `/usr/local/bin` or `/usr/bin`, so an install anywhere
    else, such as `go install`'s `~/go/bin`, has to be symlinked into one of
    those.) Second, the repo's PR and agent

@@ -27,7 +27,7 @@ how-do-I-direct-the-work guide is
 - **Quality gates** — `pnpm check` and the per-workspace gates;
   reference: [Build System](build-system.md) and
   [Tooling](tooling.md).
-- **Hooks** — pre-commit checks the format and Markdown of staged files and lints
+- **Hooks** — pre-commit scans what is staged for secrets, checks the format and Markdown of staged files and lints
   changed workspaces; pre-push runs the whole of `pnpm check`; policy hooks
   block known-hazardous operations with an explanation and a citation
   rather than failing silently.

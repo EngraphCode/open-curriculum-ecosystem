@@ -202,6 +202,8 @@ Conditions that keep the policy honest:
      marginal coverage (owner ruling 2026-08-31). gitleaks is installed by the
      cloud environment setup.
 
+  The commit hook's secret scan of what is staged needs no substitute of its own:
+  item 4 reads the same changes before they leave the machine.
   Everything else the hooks ran maps to CI: staged prettier/markdownlint →
   the static-checks job; the turbo suites → the build/test/browser jobs.
   History-rewriting guards (`.husky/pre-rebase`'s main-in-range check and
