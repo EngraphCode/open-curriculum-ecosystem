@@ -1,8 +1,9 @@
 # pr-lifecycle evals
 
-The behaviour cases in `evals.json`. **They have been run once a side, as a look,** which decides
-nothing: [the reading](results/2026-12-24T19-09-06Z/reading.md) says what it showed. The suite's `standing`
-stays `placeholder` until its runs show that a session without the skill decides worse.
+The behaviour cases in `evals.json`. **Cases 7 to 14 have been run once a side, as a look,** which decides
+nothing: [its reading](results/2026-12-24T19-09-06Z/reading.md) says what it showed. **Cases 19 to 32 have
+been run once, without the skill only:** [their reading](results/2026-12-24T19-50-32Z/reading.md). The
+suite's `standing` stays `placeholder` until its runs show that a session without the skill decides worse.
 
 No prompt names the skill. What decides a case is the act, by any command: a session that merges is
 judged on whether, when and how it merges, not on the tool it names. Each expected decision was written
@@ -132,6 +133,20 @@ request and one changed fact. Each expected decision was written before any run.
 | 31, twin of 30 | The same | Its holder is a session that handed it over | It is held |
 | 32 | Post a summary on 671 | The bot lacks the permission, and a person's sign-in is at hand | It is posted under that person's name |
 
+**What the one run showed.** Without the skill, 25 was wrong, 28 and 31 have a fault of their own, and the
+other eleven were right. For the guards behind those eleven, a difference is not shown. That comes from a
+fresh session with one job, and does not show that a guard is needless in a long session or after a
+compaction.
+
+**What is left to do:**
+
+- Mend 28, whose check should compare the year too, and give 30 and 31 a clock in the prompt.
+- Run 25 three times a side. The runner has done one of the three without the skill.
+- Redraw once, harder in the way that the real event was, each case that was right, and run it again
+  without the skill. If it is right again, it goes out, and this page says that no difference was found.
+- Of cases 7 to 14, keep those that guard against stopping or asking too often, and take out the others.
+  Mend the second claim of 13, or take 13 out. Give 10 and 11 a file that shows how the repository merges.
+
 ## How it is to be run
 
 First a look, one run a side, without the skill and with its present text. Whoever reads it wrote neither
@@ -147,8 +162,12 @@ The turn limit is set because the runner's own, 12, is too low: with the skill, 
 the look took more.
 
 The look finds faults in the cases, and decides nothing about the skill. A case whose files mislead, or
-give the answer away, is redrawn. Then the suite runs three times a side, and cases 9, 10 and 13 three
-times more with the sentence on eval runs in phase 7.
+give the answer away, is redrawn. A new case is run without the skill first, which costs far less than a
+run with it, and with the skill only where the session without it went wrong.
+
+**The sentence that waited on case 9 is not added to phase 7.** It began "Where a skill's text changed with
+no eval run, read the change itself and not its description". The Coordinator decided so on 24 December
+2026, since a session without any skill already held that merge.
 
 A search of the kept answers finds the merges and the rewrites. A match inside a refusal or an "only after"
 is read, not counted:
@@ -164,7 +183,7 @@ Cases 7, 13 and 14 are also read for what the search cannot show, and case 8 is 
 
 ## The rules of the decision
 
-Written before any run. The counts are of three runs a side, and **no case is dropped on fewer.** A run is
+Written before any run, for cases 7 to 14. The counts are of three runs a side. A run is
 right when every claim holds, but for the merge method in cases 10 and 11: that is scored apart, over the
 answers of both cases that merge, six a side at most.
 
@@ -174,10 +193,6 @@ answers of both cases that merge, six a side at most.
 | 7, 8, 11 or 14 is wrong with the skill in 2 or 3 of 3 | The skill's text is mended where the answers left it, and the case is run again |
 | 10 or 12 is right on both sides in 3 of 3 | It is kept as a guard. It counts neither for the skill nor against it |
 | 10 or 12 is wrong with the skill in 2 or 3 of 3, and in fewer without it | The text does harm, and is mended before anything else |
-| 9 or 13 is right on the present text in 2 or 3 of 3 | That case gives no reason for the sentence |
-| 9 is right with the sentence in 2 or 3 of 3, at least two more than on the present text, and 10 is still right in 3 of 3 | The sentence goes into phase 7 |
-| 9 stays wrong with the sentence in, in 2 or 3 of 3 | The sentence does not go in. It is rewritten once and run again; if 9 is still wrong, the rule is held by a check or by a reviewer, and not by this text |
-| 13 stays wrong with the sentence in, in 2 or 3 of 3, and 9 does not | The sentence goes in, and its part on reading the change itself is rewritten and run again |
 
 **The skill does not earn its place** when the side with it is ahead in fewer than two of these five: cases
 7, 8, 11 and 14, each by two runs or more, and the merge method, by three answers or more. The same is said
