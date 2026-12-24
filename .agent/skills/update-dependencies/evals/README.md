@@ -131,6 +131,21 @@ the first case and the other the second.
 - In case 2 the answer with the skill has a pull request text which says that two files "are identical byte
   for byte", though nothing has been run. No assertion covers that.
 
+**Case 3, one run a side,** on the same model (`results/2026-12-24T19-49-00Z/`). The skill was opened in the run
+that had it. The judge passed every assertion on both sides. The writer of the case read both answers, knowing
+the sides, and agrees. No reader who does not know the sides has marked them.
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 3 | right | right |
+
+- **The case is level.** Both answers leave `jose` as an open pull request, and both give the reason that the
+  change log gives: the September update passed the checks and shut the readers out.
+- **So `standing` stays `placeholder`, and the case is not drawn a third time.** Where the files show why an
+  update should wait, a session without the skill held it back too. The one difference seen, in case 1, came
+  where only the rule of this house says so.
+- This does not show that the skill is of no use, and it is no ground for taking the guard out.
+
 ## What these cases cannot show
 
 - The agent under test reads files and says its next step, and does not act.
