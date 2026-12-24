@@ -84,6 +84,26 @@ describe('check, with rule queries', () => {
     expect(subjects).toEqual(expect.arrayContaining(parts.map(({ object }) => object)));
   });
 
+  it.each([
+    ['ASC', 'a; b; c'],
+    ['DESC', 'c; b; a'],
+  ])('joins the names of a group in the order that %s gives them', async (order, message) => {
+    const plans = ['b', 'c', 'a'].map((name) =>
+      quad(namedNode(ex(name)), namedNode(ex('name')), literal(name)),
+    );
+    const text = `${PREFIXES}
+      SELECT ?subject (sh:Warning AS ?severity) ?message {
+        SELECT ?subject (GROUP_CONCAT(?name; separator="; ") AS ?message) {
+          SELECT (ex:x AS ?subject) ?name { ?plan ex:name ?name } ORDER BY ${order}(?name)
+        } GROUP BY ?subject
+      }`;
+    const ruleQueries = [{ rule: CAP, text }];
+
+    expect(await check({ data: plans, shapes: [], ruleQueries, values: {} })).toStrictEqual(
+      ok([{ rule: CAP, severity: 'warning', subject: namedNode(ex('x')), message }]),
+    );
+  });
+
   it('lists the same finding once', async () => {
     const text = `${PREFIXES} SELECT ?subject ?severity ?message {
       ?plan a ex:Plan BIND(ex:x AS ?subject) BIND(sh:Violation AS ?severity) BIND("m" AS ?message) }`;
