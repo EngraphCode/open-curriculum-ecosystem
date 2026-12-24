@@ -15,7 +15,7 @@ themes:
   -
 # Where the plan is in its life now.
 # A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full.
-# `named`: Placed in its strategic plan's order with a one-line intent, and not yet written in full.
+# `named`: Placed in its strategic plan's order with its intent, and not yet written in full.
 # `written`: Written in full, and not started.
 # `live`: Started, and not ended.
 # `done`: Ended with every one of its criteria met.
@@ -78,7 +78,7 @@ criteria:
       # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
       # `owner`: Only the owner can decide it.
       - kind:
-        # What will be seen if the criterion is met, said before the work begins.
+        # What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
         shows:
         # The role whose judgement decides a proof that is a reading.

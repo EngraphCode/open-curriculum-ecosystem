@@ -13,10 +13,13 @@
 
 import type { LogoCatalogue } from '../logo-choice.js';
 import { CHRISTMAS } from './christmas.js';
+import { ENGRAPH } from './engraph.js';
+import { JCDOTNET } from './jcdotnet.js';
 import { OAK } from './oak.js';
+import { PRACTICE } from './practice.js';
 
 /** Every organisation's logo and every holiday. */
 export const BUILT_IN_LOGOS: LogoCatalogue = {
-  orgs: [OAK],
+  orgs: [OAK, JCDOTNET, ENGRAPH, PRACTICE],
   holidays: [{ logo: CHRISTMAS, from: { month: 12, day: 1 }, to: { month: 1, day: 6 } }],
 };

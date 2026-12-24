@@ -137,8 +137,9 @@ exploitability) has final say over the generalist architecture reviewers on
 the domain's semantics — the generalists stay authoritative on repo
 boundaries and structure. When two generalists give opposite *lens-correct*
 verdicts, the conflict usually lives in the governing ADR/PDR, not the
-reviewers: amend the decision record to the position the evidence supports,
-then re-review against it. An always-applied Practice rule outranks any
+reviewers: amend the decision record to the position the evidence supports
+(where that decides something new in an ADR, the human engineer's word comes
+first: `documentation-hygiene` §6; a PDR changes on the terms of PDR-003 and PDR-104), then re-review against it. An always-applied Practice rule outranks any
 reviewer verdict (`rules-have-no-exceptions`). And when opposing verdicts can be settled by a
 cheap first-hand check, run the check before adjudicating — reviewer
 contradiction is a gift (a 2026-07-02 panel's opposite claims about an
