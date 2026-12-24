@@ -2993,19 +2993,26 @@ Written by an Implementer from the Coordinator's notes. One piece of work, this 
   They had gone by other names, such as a pilot, a reading and a comparison. The skill's
   description names pilots and comparisons, so the name of the work was enough to find it.
 - **Two estimates for a form not yet tried were several times too low.** The twelve rules were put
-  at 9 to 19 dollars and cost 90.51. A next wave of fifteen rules was put at 23 to 29, and one of
-  ten, once the twelve had been priced, at 86 to 103. The first reading alone cost 17.09, inside
-  its estimate: what was missing was the second reader, the settlers and the loss readers.
+  at 9 to 19 dollars and cost 90.51, and 112.80 with the rounds that followed. A next wave of
+  fifteen rules was put at 23 to 29, and one of ten, once the twelve had been priced, at 86 to 103.
+  The first reading alone cost 17.09, inside its estimate: what was missing was the second reader,
+  the settlers and the loss readers.
 - **A mend that wrote short texts afresh halved four duties that had been whole.** The duties had
   been joined into short texts, and the mend answered most of the faults that a reader had named.
   The second reading found the four new losses only because it looked beyond its own list. The mend
   after that began by putting the first version's exact words back.
+- **A last fresh reader still found losses.** After two readers and a mend, somebody new held the
+  167 duties that name a guard or a ruling of the owner's against the final texts: 24 had lost a
+  condition or a part of their words, half of them by one shared omission. The readers before had
+  worked on texts that a mend then changed. What worked was one fresh reading after the last mend,
+  of the guards alone.
 - **Being told a duty went with keeping it, for one duty of three.** In transcripts from 21
   December on, implementer runs that wrote to GitHub always did so as the bot in 5 of 107 where
   they had only the rule's name, in 50 of 74 where the brief or the definition said it, and in 43
-  of 56 where they had opened the rule. For two others, a piped exit code and staging by wildcard,
-  no such difference could be shown. No cause is shown either: nobody gave the briefs out by
-  chance, and whoever wrote the duty into one may already have meant to use the bot.
+  of 56 where some of the rule's text had come back to them from a tool. For two others, a piped
+  exit code and staging by wildcard, no such difference could be shown. No cause is shown either:
+  nobody gave the briefs out by chance, and whoever wrote the duty into one may already have meant
+  to use the bot.
 - **Waking agents after a pause cost more than their work.** They loaded their whole past again:
   12.58 of the 19.04 dollars of one last round. A fresh agent given only the rows and the findings
   was the cheaper way proposed; it was not tried.
