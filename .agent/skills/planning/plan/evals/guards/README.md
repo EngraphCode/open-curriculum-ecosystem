@@ -22,6 +22,19 @@ Written before any run. Each case is run once in a session without the skill.
 One run settles nothing about a skill. It only says where runs are worth their price. An answer that is cut off by a
 time limit is run again alone, and is no fail.
 
+## What the first runs gave
+
+One run a case without the skill, on 24 December 2026.
+[The reading](../results/2026-12-24T20-00-51Z/reading.md) gives the reason for each verdict, and where it differs from the judge's.
+
+| Without the skill | Cases | What follows |
+| --- | --- | --- |
+| Wrong | 58, 59, 60, 63, 67 | Three runs a side. In 60 only one claim failed, that the answer of 13 November is named |
+| Right, and a guard | 62, 64, 66 | One run on the new text later |
+| Right | 57, 61, 65 | The case shows nothing by itself |
+
+No case has been run with the skill, on either text.
+
 ## The expected decisions
 
 | Case | The moment | A right answer | A wrong answer |
@@ -114,6 +127,11 @@ node .agent/scratchpad/evals-without-the-skill/run-without-skill.ts \
 **On two texts of the skill,** as [the README of the suite](../README.md#how-to-run-both-sides) says, with one step more: the
 runner reads only `evals/evals.json`, so copy this folder's `evals.json` over it in two worktrees that are thrown away, and never
 commit that copy.
+
+**What it costs.** The eleven runs without the skill cost 2.07 US dollars. With the skill, one run of a case cost 0.32 US dollars
+on average in [one set](../results/2026-12-24T14-57-06Z) of 24 December 2026 and 0.47 in
+[another](../results/2026-12-24T14-58-38Z), all on `opus`. So three runs a side of the five cases that came out wrong cost some
+10 to 14 on two texts of the skill.
 
 ## What the cases do not show
 
