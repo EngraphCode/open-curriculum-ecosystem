@@ -4,12 +4,12 @@
  * the no-shape tick, the solo-vs-unknown distinction (a confident solo carries
  * its own marker; an unknown shape shows nothing), clean dropping of absent
  * indicator segments, and placement in both layouts — the no-logo two-line
- * layout (indicators on the coordination line) and the four-row Oak-mark layout
+ * layout (indicators on the coordination line) and the logo layout
  * (indicators trailing the identity on row 0).
  */
 import { describe, expect, it } from 'vitest';
 
-import { LOGO_ROWS } from '../../src/claude/logo';
+import type { Logo } from '../../src/claude/logo';
 import { CYAN, DIM, GREEN, MAGENTA, RESET } from '../../src/claude/statusline-ansi';
 import { renderStatusline, type StatuslineParts } from '../../src/claude/statusline-render';
 import { type SessionShape } from '../../src/claude/statusline-session-shape';
@@ -23,7 +23,7 @@ const SOLO = '\u{1F9CD}';
 const OBSERVING = `${DIM}\u{1F440}${RESET}`;
 const FEATHER = '\u{1FAB6}';
 
-/** A logo row as the four-row layout paints it, in the Oak mark's green. */
+/** A row of the test logo as the renderer paints it. */
 const markRow = (row: string): string => `${GREEN}${row}${RESET}`;
 
 function parts(sessionShape: SessionShape | undefined): StatuslineParts {
@@ -174,45 +174,49 @@ describe('renderStatusline — session-shape indicators', () => {
   });
 });
 
-describe('renderStatusline — session-shape indicators in the four-row layout', () => {
-  const SEXTANT = LOGO_ROWS.sextant;
+describe('renderStatusline — session-shape indicators in the logo layout', () => {
+  const MARK = ['aaaa', 'bbbb', 'cccc', 'dddd'] as const;
+  const LOGO: Logo = {
+    name: 'test',
+    frames: [MARK.map((text) => [{ text, ink: 'green' }])],
+  };
   const GAP = '  ';
 
   it('trails the indicators and demark on the identity row (full combo)', () => {
     const out = renderStatusline(
       parts(shape({ teamShape: 'directed', ownRole: 'director', arcActive: true })),
-      { logo: 'sextant' },
+      { logo: LOGO },
     );
     // model and context now share row 1, so the bare-dir πρ location lands on
     // row 2 (identity, empty model+context row, location) rather than row 3.
     expect(out.split('\n').slice(0, 4)).toEqual([
-      `${markRow(SEXTANT[0])}${GAP}${IDENTITY} ${COMPASS}${SEP}${FAMILY} ${FEATHER}`,
-      markRow(SEXTANT[1]),
-      `${markRow(SEXTANT[2])}${GAP}${PLACE}`,
-      markRow(SEXTANT[3]),
+      `${markRow(MARK[0])}${GAP}${IDENTITY} ${COMPASS}${SEP}${FAMILY} ${FEATHER}`,
+      markRow(MARK[1]),
+      `${markRow(MARK[2])}${GAP}${PLACE}`,
+      markRow(MARK[3]),
     ]);
   });
 
   it('shows the peer icon on the identity row with no demark for a peer window', () => {
-    const out = renderStatusline(parts(shape({ teamShape: 'peer' })), { logo: 'sextant' });
-    expect(out.split('\n')[0]).toBe(`${markRow(SEXTANT[0])}${GAP}${IDENTITY}${SEP}${PEER}`);
+    const out = renderStatusline(parts(shape({ teamShape: 'peer' })), { logo: LOGO });
+    expect(out.split('\n')[0]).toBe(`${markRow(MARK[0])}${GAP}${IDENTITY}${SEP}${PEER}`);
   });
 
   it('shows the solo marker on the identity row for a confident solo session', () => {
-    const out = renderStatusline(parts(shape({})), { logo: 'sextant' });
-    expect(out.split('\n')[0]).toBe(`${markRow(SEXTANT[0])}${GAP}${IDENTITY}${SEP}${SOLO}`);
+    const out = renderStatusline(parts(shape({})), { logo: LOGO });
+    expect(out.split('\n')[0]).toBe(`${markRow(MARK[0])}${GAP}${IDENTITY}${SEP}${SOLO}`);
   });
 
   it('leaves the identity row bare of indicators for an unknown shape', () => {
-    const out = renderStatusline(parts(shape({ teamShape: 'unknown' })), { logo: 'sextant' });
-    expect(out.split('\n')[0]).toBe(`${markRow(SEXTANT[0])}${GAP}${IDENTITY}`);
+    const out = renderStatusline(parts(shape({ teamShape: 'unknown' })), { logo: LOGO });
+    expect(out.split('\n')[0]).toBe(`${markRow(MARK[0])}${GAP}${IDENTITY}`);
   });
 
   it('renders the team icon alone on the identity row when identity is unavailable', () => {
     const out = renderStatusline(
       { ...parts(shape({ teamShape: 'peer' })), identity: undefined },
-      { logo: 'sextant' },
+      { logo: LOGO },
     );
-    expect(out.split('\n')[0]).toBe(`${markRow(SEXTANT[0])}${GAP}${PEER}`);
+    expect(out.split('\n')[0]).toBe(`${markRow(MARK[0])}${GAP}${PEER}`);
   });
 });

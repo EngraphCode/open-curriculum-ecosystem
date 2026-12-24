@@ -1,4 +1,4 @@
-import { BRAILLE_SHARP_FRAMES, LOGO_ROWS } from '../../src/claude/logo';
+import type { Logo } from '../../src/claude/logo';
 import { renderStatusline, type StatuslineParts } from '../../src/claude/statusline-render';
 
 const RESET = '\x1b[0m';
@@ -38,18 +38,35 @@ const lineIndexOf = (out: string, needle: string): number =>
 const ANSI_CODE = new RegExp(String.raw`${String.fromCodePoint(27)}\[[0-9;]*m`, 'g');
 const stripAnsi = (text: string): string => text.replaceAll(ANSI_CODE, '');
 
-/** The first rendered row of the braille-sharp layout at the given logo frame. */
+/** A still logo of four rows, and a wider one that cycles through three frames. */
+const STILL: Logo = {
+  name: 'still',
+  frames: [['aaaa', 'bbbb', 'cccc', 'dddd'].map((text) => [{ text, ink: 'green' }])],
+};
+const CYCLING: Logo = {
+  name: 'cycling',
+  frames: [
+    [[{ text: 'first-', ink: 'green' }]],
+    [[{ text: 'second', ink: 'green' }]],
+    [[{ text: 'third-', ink: 'green' }]],
+  ],
+};
+
+/** The first rendered row of the cycling logo at the given redraw count. */
 const firstRowAtFrame = (logoFrame: number | undefined): string =>
-  renderStatusline({ ...base, dir: 'repo' }, { logo: 'braille-sharp', logoFrame }).split('\n')[0];
+  renderStatusline({ ...base, dir: 'repo' }, { logo: CYCLING, logoFrame }).split('\n')[0];
 
 describe('renderStatusline — usage on the model row', () => {
   // Usage reads beside WHAT is doing the work (owner direction 2026-07-20,
   // superseding the repo-title placement cycle 1 shipped): the context and
   // rate-limit gauges join the model row, after the model name, in either
   // layout; every location row stays plain.
-  it.each(['none', 'sextant'] as const)(
-    'renders the context percentage on the model row, not the repo-title row (%s layout)',
-    (logo) => {
+  it.each([
+    { layout: 'no-logo', logo: undefined },
+    { layout: 'logo', logo: STILL },
+  ])(
+    'renders the context percentage on the model row, not the repo-title row ($layout layout)',
+    ({ logo }) => {
       const out = renderStatusline(
         { ...base, model: 'Opus 4.8', usedPercentage: 38, branch: 'main', dir: 'repo' },
         { logo },
@@ -59,9 +76,12 @@ describe('renderStatusline — usage on the model row', () => {
     },
   );
 
-  it.each(['none', 'sextant'] as const)(
-    'renders model then context then rate-limit gauges, in that order (%s layout)',
-    (logo) => {
+  it.each([
+    { layout: 'no-logo', logo: undefined },
+    { layout: 'logo', logo: STILL },
+  ])(
+    'renders model then context then rate-limit gauges, in that order ($layout layout)',
+    ({ logo }) => {
       const out = renderStatusline(
         {
           ...base,
@@ -320,7 +340,7 @@ describe('renderStatusline — Claude.ai rate-limit gauges', () => {
   });
 });
 
-describe('renderStatusline — Oak logo column mechanism', () => {
+describe('renderStatusline — logo column mechanism', () => {
   it('renders every logo row and drops no location fact, even past the logo height', () => {
     // A worktree has three location rows; with a four-row logo the last lands
     // beyond the mark and must still render rather than being dropped.
@@ -333,9 +353,9 @@ describe('renderStatusline — Oak logo column mechanism', () => {
         coordinationBranch: 'coordination/pilot',
         coordinationPlace: 'oak-open-curriculum-ecosystem',
       },
-      { logo: 'sextant' },
+      { logo: STILL },
     );
-    for (const row of LOGO_ROWS.sextant) {
+    for (const row of ['aaaa', 'bbbb', 'cccc', 'dddd']) {
       expect(out).toContain(row);
     }
     expect(out).toContain('primary:');
@@ -343,10 +363,13 @@ describe('renderStatusline — Oak logo column mechanism', () => {
   });
 
   it('spans the separator rule to the active logo width, on by default', () => {
-    for (const style of ['sextant', 'braille'] as const) {
-      const lines = renderStatusline({ ...base, dir: 'repo' }, { logo: style }).split('\n');
+    for (const [logo, width] of [
+      [STILL, 4],
+      [CYCLING, 6],
+    ] as const) {
+      const lines = renderStatusline({ ...base, dir: 'repo' }, { logo }).split('\n');
       const ruleRow = (lines.at(-1) ?? '').replaceAll('\x1b[2m', '').replaceAll(RESET, '');
-      expect([...ruleRow]).toHaveLength([...LOGO_ROWS[style][0]].length);
+      expect([...ruleRow]).toHaveLength(width);
     }
   });
 
@@ -354,20 +377,18 @@ describe('renderStatusline — Oak logo column mechanism', () => {
     const probe = '=';
     const lines = renderStatusline(
       { ...base, dir: 'repo' },
-      { logo: 'sextant', logoSeparator: probe },
+      { logo: STILL, logoSeparator: probe },
     ).split('\n');
     const ruleRow = (lines.at(-1) ?? '').replaceAll('\x1b[2m', '').replaceAll(RESET, '');
-    expect([...ruleRow]).toEqual(
-      Array.from({ length: [...LOGO_ROWS.sextant[0]].length }, () => probe),
-    );
+    expect(ruleRow).toBe('====');
   });
 
   it('suppresses the separator rule when given an empty glyph', () => {
     const lines = renderStatusline(
       { ...base, dir: 'repo' },
-      { logo: 'sextant', logoSeparator: '' },
+      { logo: STILL, logoSeparator: '' },
     ).split('\n');
-    expect(lines).toHaveLength(LOGO_ROWS.sextant.length);
+    expect(lines).toHaveLength(4);
     expect(lines.join('\n')).toContain('repo');
   });
 
@@ -377,18 +398,31 @@ describe('renderStatusline — Oak logo column mechanism', () => {
     );
   });
 
-  it('renders no logo glyphs in the no-logo layout', () => {
-    const out = renderStatusline({ ...base, dir: 'repo', model: 'Opus 4.8' }, { logo: 'none' });
-    expect(out).toContain('Opus 4.8');
-    expect(out).toContain('repo');
-    expect(out).not.toContain(LOGO_ROWS.sextant[0]);
+  it('shows the frame the redraw count selects, starting at the first and wrapping round', () => {
+    expect(firstRowAtFrame(undefined)).toContain('first');
+    expect(firstRowAtFrame(1)).toContain('second');
+    expect(firstRowAtFrame(2)).toContain('third');
+    expect(firstRowAtFrame(3)).toContain('first');
   });
 
-  it('selects the braille-sharp frame named by logoFrame, defaulting to and wrapping at frame 0', () => {
-    expect(firstRowAtFrame(undefined)).toContain(BRAILLE_SHARP_FRAMES[0][0]);
-    expect(firstRowAtFrame(1)).toContain(BRAILLE_SHARP_FRAMES[1][0]);
-    expect(firstRowAtFrame(3)).toContain(BRAILLE_SHARP_FRAMES[3][0]);
-    expect(firstRowAtFrame(4)).toContain(BRAILLE_SHARP_FRAMES[0][0]);
+  it('ends every row of a many-coloured logo with a reset, so no colour reaches the text', () => {
+    const striped: Logo = {
+      name: 'striped',
+      frames: [
+        [
+          [
+            { text: 'x', ink: 'gold' },
+            { text: 'y', ink: 'brightRed', ground: 'fir' },
+          ],
+        ],
+      ],
+    };
+    const [row] = renderStatusline(
+      { ...base, identity: 'Wyvern mends Draught', identityPrefix: '398e24' },
+      { logo: striped },
+    ).split('\n');
+    expect(row).toContain(`y${RESET}  `);
+    expect(stripAnsi(row)).toBe('xy  Wyvern mends Draught (398e24)');
   });
 });
 
@@ -408,7 +442,7 @@ describe('owner-attention bell', () => {
   it('renders the bell beside the identity summary in the logo layout', () => {
     const out = renderStatusline(
       { ...base, identity: 'Forge rides Brimstone', identityPrefix: '398e24', ownerJobsOpen: 2 },
-      { logo: 'braille-sharp' },
+      { logo: STILL },
     );
     const summaryRow = out.split('\n').find((row) => row.includes('Forge rides Brimstone'));
     expect(summaryRow).toBeDefined();
