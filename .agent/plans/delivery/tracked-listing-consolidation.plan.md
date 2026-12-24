@@ -2,7 +2,7 @@
 id: tracked-listing-consolidation
 node_type: delivery
 name: 'One tracked-file listing for every gate that reads the repository'
-overview: 'The three private git ls-files copies left after the shared tracked-path set move onto core/repository-paths.ts, notion-fence first because its copy runs git through PATH and skips unreadable tracked files.'
+overview: 'The three private git ls-files copies left after the shared tracked-path set move onto core/repository-paths.ts, private-workspace-links first because its copy runs git through PATH and skips unreadable tracked files.'
 status: sketch
 serves: engineering-directions
 impact_areas:
@@ -26,9 +26,10 @@ The shared tracked-path set landed with the markdown-links validator as its firs
 the core `listTrackedFiles` moved beside it. Three private copies remain, and they have already
 drifted:
 
-- `agent-tools/src/validators/notion-fence/validate-notion-fence.ts` skips a tracked file it
-  cannot read. The skip is the green-gate bypass `core/tracked-file-scan.ts` exists to refuse.
-  This one goes first, and its unreadable-file posture becomes a refusal.
+- `agent-tools/src/validators/private-workspace-links/validate-no-private-workspace-links.ts`
+  skips a tracked file it cannot read. The skip is the green-gate bypass
+  `core/tracked-file-scan.ts` exists to refuse. This one goes first, and its unreadable-file
+  posture becomes a refusal.
 - `agent-tools/src/workspace-census/inputs.ts` runs `git` through `PATH` and returns a Result.
 - `agent-tools/src/encoding/check-encoding.ts` holds a byte-identical copy of the core listing.
 
@@ -38,8 +39,8 @@ Each moves onto the shared module, and its private copy is deleted in the same c
 
 - No agent-tools source outside `core/repository-paths.ts` runs `git ls-files` — `repo-safe`: a
   search of `agent-tools/src` finds one call site.
-- notion-fence refuses an unreadable tracked file instead of skipping it — `repo-safe`: a unit test
-  over the pure decision.
+- private-workspace-links refuses an unreadable tracked file instead of skipping it — `repo-safe`: a
+  unit test over the pure decision.
 - Every moved gate's standing run passes on the tree before and after — `repo-safe`: the runs
   recorded in each pull request.
 

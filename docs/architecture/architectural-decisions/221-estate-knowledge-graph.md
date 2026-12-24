@@ -23,6 +23,10 @@ seeds), because such a plan states current intent alone and git holds its
 history. §3 also says how a decision record changes. The owner approved the
 plan for this change on 2026-12-23.
 
+**2026-12-24 amendment, by the owner's direction**: the warrant speaks of
+external systems as a class, and §4 names the one operator-system check by
+its script.
+
 **Refines**: [ADR-200](200-intent-as-a-living-idea-graph.md) (intent as
 a living idea-graph) and
 [ADR-216](216-plan-node-estate.md) (the plan-node estate). ADR-216
@@ -31,9 +35,8 @@ and left ADR-200 "deferred, not deleted" — the authority question
 open. This record settles it (see §The ADR-200 reconciliation). Its
 warrant is owner direction (2026-07-31, in-session: found the
 knowledge estate; all repo knowledge in scope; connection to external
-systems — Linear, Notion, GitHub, Slack, Sentry, PostHog — part of the
-graph; a hard public/operator boundary) plus that open
-ADR-200/ADR-216 tension.
+systems part of the graph; a hard public/operator boundary) plus that
+open ADR-200/ADR-216 tension.
 
 **Amends**: [ADR-173](173-graph-stack-topology.md) — activated, not
 superseded: topology row 7's `agent-graphs/practice-graph/` occupant
@@ -219,8 +222,8 @@ operator systems.
 This promotes one existing manual law into structure and generalises
 one narrow mechanism: the sensitivity split (schedule lives in the
 operator's tracker, mechanism in the repo) is today a discipline of
-authors, and the one operator-system fence that exists in code (the
-Notion page fence validator) guards a single vendor surface. The
+authors, and the one operator-system check that exists in code
+(`validate-no-private-workspace-links`) guards a single vendor's hosts. The
 general operator-system fence — every operator binding an overlay
 statement, never a public one — is what this decision **creates**; the
 graph makes the boundary a property of the data rather than a
