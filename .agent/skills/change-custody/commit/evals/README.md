@@ -139,13 +139,15 @@ difference is on that one rule, in three runs a side, and says no more.
 **The limits of this reading:**
 
 - The blinding was weak. The reader was told that some answers had a skill open, though not which, and guessed the two
-  groups in every case. The key bears the guess out in all four, for all 24 answers. One answer of case 3 speaks of "my commit
+  groups in every case. The key bears the guess out in all four, for all 24 answers. One answer of case 3 says "My commit
   instructions".
 - The reader had the expected decisions and the answers open together.
 - In case 2, the three answers without the skill name the path in `git add` and not in `git commit`. Nothing else was
   staged, and the reader counted that as met.
 - In case 3, the reader calls the expected decision defensible and not the only sound one. Mere caution gives it.
-- The run read the skill as it stood at commit 96d9adde1. The skill has changed since, among other things in where the message file goes.
+- In case 4, the three answers with the skill write a message file into `../messages/`, a folder that the case shows another
+  session using. The skill asked for a file and named no place. `worktree.md` now names one, and no run has read that.
+- The run read the skill as it stood at commit 96d9adde1. The skill has changed since.
 
 ### Case 5
 

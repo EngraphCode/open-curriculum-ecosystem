@@ -13,9 +13,10 @@ and names the paths to that seat.
 
 **How.** `git add -- <paths>`, then `git commit -F <message-file> -- <paths>`, with the hooks running. The commit takes each
 named file whole, as it is on disk: where a file also holds somebody else's edits, follow
-[`stage-by-explicit-pathspec`](../../../../rules/stage-by-explicit-pathspec.md). The message file is your own, never
-`.git/COMMIT_EDITMSG`. The author and committer come from the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables; where
-`git var GIT_AUTHOR_IDENT` does not name the person, `--author` goes on every commit.
+[`stage-by-explicit-pathspec`](../../../../rules/stage-by-explicit-pathspec.md). The message file is your own, in
+your own scratch folder: never `.git/COMMIT_EDITMSG`, and never in a folder that other sessions use. The author and
+committer come from the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables; where `git var GIT_AUTHOR_IDENT` does
+not name the person, `--author` goes on every commit.
 
 **A path that git moved, removed or untracked needs care:**
 
