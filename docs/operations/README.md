@@ -57,7 +57,7 @@ runbooks wherever they live (it carries pointers, not content).
 - [Elasticsearch Ingest Lifecycle](./elasticsearch-ingest-lifecycle.md) — blue/green
   serverless index update/validation/promote procedure (ADR-130).
 - [Production Debugging Runbook](./production-debugging-runbook.md) — incident-response
-  diagnostics for the MCP servers.
+  diagnostics for the HTTP MCP server.
 - [Environment Variables Reference](./environment-variables.md) — the variable
   reference and the procedure for changing a deployment environment safely.
 - [Sentry Deployment Runbook](./sentry-deployment-runbook.md) — enable live error
