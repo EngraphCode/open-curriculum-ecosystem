@@ -242,7 +242,7 @@ foundations  <--  core  <--  libs  <--  apps
 
 - apps/ can import from libs/, sdks/, design/, core/
 - libs/ can import from core/; an adapter lib can also import foundation libs; no other lib-to-lib import (ADR-041; `packages/core/oak-eslint/src/rules/boundary.ts` lists which lib is which)
-- sdks/ can import from core/, libs/, and other sdks/ (no circular dependencies)
+- sdks/ can import from core/, libs/, and other sdks/ only in the directions ADR-108 and `boundary.ts` allow, never in a circle
 - design/ can import from core/, and within design/ as ADR-041 says; never from libs/, sdks/ or apps/ (the source of oak-design-system imports nothing of this monorepo)
 - core/ imports from core/ and from the foundations' top layer, `@oaknational/foundations`, and nothing else of this monorepo
 - every tier may import the foundations' top layer, by its package's subpaths; oak-design-system may not (ADR-213 §4), nor may a package the foundations are developed with, or one it lists (ADR-041, 2026-12-16 amendment)
@@ -251,7 +251,8 @@ foundations  <--  core  <--  libs  <--  apps
 **Invalid patterns:**
 
 - core/ importing from libs/, apps/, or sdks/
-- libs/ importing from apps/ or sdks/ (one exception: `search-contracts` may import the approved subpath exports of `@oaknational/sdk-codegen`, ADR-041)
+- libs/ importing from apps/ or sdks/ (one exception: `search-contracts` may import the approved subpath exports of `@oaknational/sdk-codegen`, ADR-041; dependency-cruiser exempts only `src/field-inventory.ts`)
+- core/, libs/ or sdks/ importing from design/ (ADR-041)
 - Circular SDK-to-SDK imports (e.g. if A imports B, B must not import A)
 - Cross-app imports (one app importing from another)
 - from outside packages/foundations/: any import of a foundations package but @oaknational/foundations, or of a path inside packages/foundations/
@@ -310,7 +311,7 @@ Each workspace should have clear boundaries:
 
 ### 5. Check ESLint Architectural Rules
 
-The rules that enforce boundaries are in `packages/core/oak-eslint/src/rules/` (`boundary.ts` holds the import direction). Verify:
+The rules that enforce boundaries are in `packages/core/oak-eslint/src/rules/` (`boundary.ts` holds the import direction), in `packages/core/oak-eslint/src/configs/foundations*.ts` (the imports of the foundations) and in `.dependency-cruiser.mjs`. Verify:
 
 - Rules are being applied
 - No eslint-disable comments bypassing boundary checks

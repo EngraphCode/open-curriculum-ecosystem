@@ -145,10 +145,9 @@ under `packages/*/`). `packages/core/result/tsconfig.json`:
 Each workspace owns a flat config built on the shared standards plugin
 (`@oaknational/eslint-plugin-standards`, in `packages/core/oak-eslint`). A package composes
 the plugin's `configs`, the boundary rules for its tier and its `testRules`; the Next.js demos
-compose `configs.strict` and `configs.next`. The graph packages `graph-core`, `graph-ingest`,
-`graph-project` and `graph-validate` pass their boundary rules to the plugin's
-`createGraphBaseConfig`. A package under `packages/foundations` holds only the one text that
-calls `createFoundationsWorkspaceConfig`, which `validate-foundations-workspace-shape`
+compose `configs.strict` and `configs.next`. A package whose `eslint.config.ts`
+calls the plugin's `createGraphBaseConfig` passes its boundary rules to that factory. A package
+under `packages/foundations` holds only the one text that calls `createFoundationsWorkspaceConfig`, which `validate-foundations-workspace-shape`
 enforces. Two configs are hand-rolled because consuming the
 plugin would close a workspace cycle: the plugin's own, and
 `packages/core/workspace-config/eslint.config.ts`. A data-only package with no TypeScript

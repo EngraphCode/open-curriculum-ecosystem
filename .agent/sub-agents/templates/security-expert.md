@@ -125,7 +125,8 @@ helps. Security findings stop the merge until proven safe.
 2. **Headers and content security policy**
    - `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`,
      `Referrer-Policy` and companions stay present and aligned with the served header policy
-     (`apps/oak-curriculum-mcp-streamable-http/src/security-headers.ts`)
+     (`apps/oak-curriculum-mcp-streamable-http/src/security-headers.ts`); a change to that file is
+     reviewed as a change of policy, each loosened directive justified
    - Updates to the framework configuration, a proxy or middleware keep the header set in sync
    - Redirects and rewrites do not open an open-redirect or cache-poisoning path
 3. **Secret and credential handling**
@@ -151,16 +152,16 @@ helps. Security findings stop the merge until proven safe.
 6. **Third-party scripts, analytics and external resources**
    - Every added script or resource is named in the CSP, loaded from a pinned origin, and
      justified against the host's privacy directive; analytics stays under the ratified privacy
-     posture
+     posture (ADR-218)
 7. **Privacy and data minimisation**
    - No PII in logs, events, error messages, comms records or public repository artefacts;
      machine-local paths never tracked
    - No excessive data retention or exposure; static assets and generated documents deliver
      with caching policies that expose nothing private
 8. **Dependencies**
-   - Security-bearing upgrades name the advisory, add no audit finding beyond those
-     `docs/engineering/build-system.md` records as accepted, and carry tests that prove the
-     changed behaviour
+   - Security-bearing upgrades name the advisory, leave no audit finding but one the owner has
+     accepted in `docs/engineering/build-system.md`, by the path that acceptance names, and
+     carry tests that prove the changed behaviour
 
 ## Boundaries
 
@@ -181,13 +182,14 @@ not implement it.
 - [ ] No secret, key or token is hardcoded, logged, bundled or committed
 - [ ] The security headers and CSP still match the served header policy
       (`apps/oak-curriculum-mcp-streamable-http/src/security-headers.ts`), including for any new
-      route or asset
+      route or asset; a change to that file is reviewed as a change of policy, each loosened
+      directive justified
 - [ ] Any new third-party script or resource is CSP-listed and privacy-justified
 - [ ] Error paths fail fast without leaking sensitive detail
 - [ ] Static assets and generated documents keep safe caching and expose nothing private
 - [ ] Tests cover the security-critical behaviour that changed
-- [ ] The change removes or weakens no leg of `pnpm check` (the secret scan and the end-to-end
-      suites included): judge this from the scripts, hooks and workflows, and do not run the gate
+- [ ] The secret scan and the end-to-end suites still run in `pnpm check` after the change: judge
+      this from the scripts, hooks and workflows, and do not run the gate
 
 ## Output Format
 
