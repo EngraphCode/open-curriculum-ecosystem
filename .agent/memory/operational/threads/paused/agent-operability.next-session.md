@@ -110,7 +110,7 @@ research-names-the-rationalisation; the owner decides the shape.
 Additive per [PDR-027](../../../../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md);
 joining adds a row, never replaces.
 
-Rows are only added: never overwrite, rename or collapse the row of another session.
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
 
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |

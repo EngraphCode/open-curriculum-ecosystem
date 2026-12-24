@@ -907,7 +907,7 @@ Inherited as written; nothing in the tree recomputes them.
 
 ## Identity table
 
-Rows are only added: never overwrite, rename or collapse the row of another session.
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
 
 | Agent | Platform | Model | Prefix | Role / outcome | First | Last |
 | --- | --- | --- | --- | --- | --- | --- |

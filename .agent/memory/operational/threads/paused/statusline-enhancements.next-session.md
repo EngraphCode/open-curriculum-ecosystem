@@ -284,7 +284,7 @@ cadence. Also a research-relevant collaboration-visibility failure mode.
 
 ## Participating agent identities
 
-Rows are only added: never overwrite, rename or collapse the row of another session.
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
 
 | Platform | Model | Agent name | Role on this thread | last_session |
 | --- | --- | --- | --- | --- |

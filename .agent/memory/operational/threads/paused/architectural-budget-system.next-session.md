@@ -19,7 +19,7 @@ No validator, rule, threshold, refactor, ADR amendment, or gate was implemented.
 
 ## Participating Agent Identities
 
-Rows are only added: never overwrite, rename or collapse the row of another session.
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
 
 | Agent name | Platform | Model | Session id prefix | Role | First session | Last session |
 | --- | --- | --- | --- | --- | --- | --- |

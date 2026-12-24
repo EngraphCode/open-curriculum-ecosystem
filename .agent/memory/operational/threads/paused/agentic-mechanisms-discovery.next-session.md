@@ -225,7 +225,7 @@ trust model before writing the executable `current/` plan.
 
 ## Participating agent identities
 
-Rows are only added: never overwrite, rename or collapse the row of another session.
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
 
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |

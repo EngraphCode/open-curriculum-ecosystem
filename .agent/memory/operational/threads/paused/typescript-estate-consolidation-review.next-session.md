@@ -25,7 +25,7 @@ applications, packages, core workspaces, and the curriculum SDK.
 
 ## Participating Agent Identities
 
-Rows are only added: never overwrite, rename or collapse the row of another session.
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
 
 | platform | model | session_id_prefix | agent_name | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -187,7 +187,7 @@ Additional marshal-monitoring questions:
 
 ## Participating Agent Identities
 
-Rows are only added: never overwrite, rename or collapse the row of another session.
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
 
 | Agent Name | Platform | Model | session_id_prefix | first_session | last_session | role |
 |---|---|---|---|---|---|---|

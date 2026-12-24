@@ -435,7 +435,7 @@ Additive per
 This table carries the **recent active stretch**; the full 142-session trail (older curation
 passes) is in git history, the commits that homed each pass's substance.
 
-Rows are only added: never overwrite, rename or collapse the row of another session.
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
 
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |

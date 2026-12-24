@@ -96,7 +96,7 @@ joining adds a row, never replaces. Earlier seats touched the work before this
 thread record existed (their trail is in the handoff record and PR #189
 history); captured here so the lineage is discoverable.
 
-Rows are only added: never overwrite, rename or collapse the row of another session.
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
 
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
