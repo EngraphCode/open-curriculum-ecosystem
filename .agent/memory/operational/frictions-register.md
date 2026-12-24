@@ -2026,7 +2026,7 @@ commit SHA and the closing plan reference.
   the cache by construction. Same question worth asking of `type-check` and
   `test`, which are equally blind to a toolchain-only change.
 
-### F-151 — the major-version guard blocks prose, and its own fix-instruction is unfollowable
+### F-151 — the major-version guard blocks prose
 
 - **Source**: Cygnus weaves Vastness (41a8c5), MCP-151 majors sweep 2026-07-25
   (`@semantic-release/*` commit, PR #551).
@@ -2034,9 +2034,8 @@ commit SHA and the closing plan reference.
   message and substring-matches `BREAKING CHANGES`, so an ordinary sentence
   describing an upstream dependency's release — "the stated breaking changes
   are the module format and the two floors" — is rejected as a release-major
-  footer. The guard's own error text then advises *"document breaking changes
-  in the commit body (without the BREAKING CHANGE footer)"*, which its matcher
-  makes impossible: any wording of that advice trips it.
+  footer. The guard's own error text advises describing the breaking change in
+  the body in words other than those.
 - **Expected**: the guard should catch the conventional-commits **footer**,
   which is what semantic-release's analyzer actually reads, and leave prose
   alone.
@@ -2045,10 +2044,10 @@ commit SHA and the closing plan reference.
   `--no-verify` — the guard is right about the risk, only wrong about the
   match.
 - **Candidate structural cure**: anchor the match the way the analyzer does —
-  a line beginning `BREAKING CHANGE:` / `BREAKING-CHANGE:` (optionally after
-  the blank line that starts the footer block) — rather than a bare substring
-  anywhere in the message. Then correct the advice line, which currently
-  describes behaviour the code does not permit.
+  a line beginning `BREAKING CHANGE`, in any letter case, then a colon or a
+  space — rather than a bare substring anywhere in the message. The analyzer
+  does not read `BREAKING-CHANGE` (`noteKeywords` in the parser options of
+  `conventional-changelog-angular` 8.3.1).
 
 ### F-152 — comms send/direct with a long inline --body exits 2 writing nothing; --body-file lands the identical body
 
@@ -4938,7 +4937,9 @@ has not read the code behind any of them.
 - **Candidate cure**: read the hook and the release configuration; if the marker can produce a
   major release, add the case with a test.
 - **Target surface**: agent-tools `version-guard`.
-- **Status**: open (unverified; one instance).
+- **Status**: closed 2026-12-24: a header with `!` makes no release by itself on any listed type,
+  and the check refuses it with and without a scope
+  (`agent-tools/src/version-guard/prevent-accidental-major-version.ts`).
 - **Owner direction status**: unsolicited (a seat's observation).
 
 ### F-305 — `merge-bot pull-request` cannot edit a pull request's description (2026-11-28)
