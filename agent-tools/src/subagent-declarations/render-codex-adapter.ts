@@ -1,6 +1,7 @@
 /**
  * The Codex adapter of a declaration: the flat `key = "value"` head and the triple-quoted
- * `developer_instructions` block, in the estate's one shape (`render-subagent-adapters.ts`
+ * `developer_instructions` block, which opens with the pre-pointer line, in the estate's one
+ * shape (`render-subagent-adapters.ts`
  * renders the Markdown platforms and composes this one). A Codex value is a TOML basic
  * string written verbatim, so a value that would need an escape (a double quote, a
  * backslash, a control character) is a refusal naming the adapter, never an escape the
@@ -14,6 +15,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { CODEX_DEFAULTS } from './adapter-defaults.js';
 import { codexDescription, pointerClosing, pointerLine, type AdapterSpec } from './adapter-spec.js';
+import { PRE_POINTER } from './standard-adapter-body.js';
 import type { CodexFields } from './subagent-declaration.js';
 
 // A TOML basic string carries no double quote, backslash or control character verbatim;
@@ -62,6 +64,8 @@ export function renderCodexAdapter(path: string, spec: AdapterSpec): Result<stri
     'approval_policy = "never"',
     '',
     'developer_instructions = """',
+    PRE_POINTER,
+    '',
     pointerLine('codex', spec, codex.pointerTail),
     '',
     pointerClosing('codex', spec),

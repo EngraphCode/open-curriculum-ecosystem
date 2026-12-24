@@ -3,7 +3,7 @@
  * across the estate's adapters on 2026-09-14: the canonical title (the template name in
  * title case) and the closing prose (one fixed paragraph pair per platform; twenty-one
  * Claude and twenty-five Codex adapters carry exactly these). The rest of the skeleton (the
- * frontmatter key order and the `name` field, the Claude pre-pointer line, the one-line
+ * frontmatter key order and the `name` field, the pre-pointer line, the one-line
  * pointer sentence ending in a stop, how to read its template, Codex `sandbox_mode`,
  * `approval_policy` and the instructions block form, the registry entry shape) is constant
  * across every adapter, is not declared, and is the generator's to hold (closure item 6,
@@ -34,11 +34,11 @@ export const STANDARD_CLOSINGS: Readonly<Record<SubagentPlatform, string>> = {
 };
 
 /**
- * The one line a Claude adapter carries between its title and its pointer; a Codex adapter
- * carries nothing before its pointer. The generator renders no other line there (the #77
+ * The one line every pointer adapter carries before its pointer: after the title on Claude,
+ * first in the instructions on Codex. The generator renders no other line there (the #77
  * round-two findings): a declaration has no place to carry one.
  */
-export const CLAUDE_PRE_POINTER =
+export const PRE_POINTER =
   'The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.';
 
 /**
