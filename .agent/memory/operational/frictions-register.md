@@ -2836,11 +2836,11 @@ commit SHA and the closing plan reference.
   `claude-fable-5-1`, so a Fable seat cannot read its own context figure (Geyser rides
   Pewter, 2026-09-25); the registry's nearest row is `claude-fable-5` at 200,000.
 - **Status**: partially-addressed (2026-12-24). Every model id that this entry says was refused
-  is registered in `agent-tools/src/session-metadata/window-registry.ts`, but for
-  `claude-fable-5-2[1m]`. Each stands at the auto-compact window that Claude Code gives it by
-  default, 400,000 tokens. Two things are open. A model id that the table lacks is still
-  refused until a seat registers it. And the second observation stands in the code:
-  `parseLatestUsage` still takes the last usage line, whichever call wrote it.
+  is registered in `agent-tools/src/session-metadata/window-registry.ts`, each at the
+  auto-compact window that Claude Code gives it by default, 400,000 tokens. Two things
+  are open. A model id that the table lacks is still refused until a seat registers it. And the
+  second observation stands in the code: `parseLatestUsage` still takes the last usage line,
+  whichever call wrote it.
 - **Sixth instance, 2026-09-28** (Myrtle turns Canopy): `session-metadata` printed nothing for
   `claude-fable-5-1`, so the directive context-budget check rested on an estimate (about 357k
   tokens of a window of at least 1M); the model was registered two days later.

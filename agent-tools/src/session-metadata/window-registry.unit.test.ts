@@ -3,7 +3,17 @@ import { describe, expect, it } from 'vitest';
 import { resolveWindowTokens } from './window-registry.js';
 
 describe('resolveWindowTokens', () => {
-  it.each(['claude-opus-5-6', 'claude-opus-5-5'])(
+  it.each([
+    'claude-fable-5-2',
+    'claude-fable-5-1',
+    'claude-fable-5',
+    'claude-opus-5-6',
+    'claude-opus-5-5',
+    'claude-sonnet-5-6',
+    'claude-sonnet-5-5',
+    'claude-sonnet-5',
+    'claude-haiku-5-5',
+  ])(
     'gives %s, which has a native 1M window, the same size with and without the [1m] marker',
     (model) => {
       const bare = resolveWindowTokens(model);

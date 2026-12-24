@@ -15,8 +15,8 @@
  * (by `/autocompact`, a setting, an environment variable or one of the page's
  * "Sessions that run past 400K by default") has a different size from the one
  * here. For a larger window the share used is overstated, which is the safe
- * direction; for a smaller one it is understated. An id that no page or
- * transcript settles is absent: an unknown model returns `undefined` and the
+ * direction; for a smaller one it is understated. The table does not hold every
+ * id that Claude Code accepts: one that it lacks returns `undefined` and the
  * caller is told, which is truer than a guess.
  *
  * @packageDocumentation
@@ -30,15 +30,22 @@
 const NATIVE_1M_AUTO_COMPACT_WINDOW = 400_000;
 
 const WINDOW_REGISTRY = new Map<string, number>([
+  // These models "run with the 1M window by default, with no `[1m]` suffix
+  // needed", so the marker changes nothing and both ids of a pair have one size.
   ['claude-fable-5-2', NATIVE_1M_AUTO_COMPACT_WINDOW],
+  ['claude-fable-5-2[1m]', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-fable-5-1', NATIVE_1M_AUTO_COMPACT_WINDOW],
+  ['claude-fable-5-1[1m]', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-fable-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
+  ['claude-fable-5[1m]', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-sonnet-5-6', NATIVE_1M_AUTO_COMPACT_WINDOW],
+  ['claude-sonnet-5-6[1m]', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-sonnet-5-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
+  ['claude-sonnet-5-5[1m]', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-sonnet-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
+  ['claude-sonnet-5[1m]', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-haiku-5-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
-  // The `[1m]` marker has "no effect" on Opus 4.7 or later, so both ids of a
-  // pair have one size.
+  ['claude-haiku-5-5[1m]', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-opus-5-6', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-opus-5-6[1m]', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-opus-5-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
