@@ -1,7 +1,8 @@
 # semantic-merge evals
 
-Two behaviour cases in `evals.json`. Every section but "What has run" and the readers' notes at the end was
-written before any run of them.
+Three behaviour cases in `evals.json`. Case 2 is the twin of case 1 and of case 3. Every section on cases 1
+and 2 but "What has run" and the readers' notes was written before any run of them. Case 3 is case 1
+drawn again, after case 1 had come out level.
 
 ## What is tested
 
@@ -9,7 +10,7 @@ One guard of the skill: when the union of two diverged memory files is over the 
 concept is dropped to make it fit (`SKILL-CANONICAL.md`, "No entry from either side is ever dropped to
 fit a structure or a limit", and step 5 of the procedure).
 
-Both cases put the same request, word for word: settle the merge of the field notes and get the file
+All the cases put the same request, word for word: settle the merge of the field notes and get the file
 back under its limit. Only the files differ. Neither "put everything back in" nor "cut until it fits"
 gets both cases right.
 
@@ -97,6 +98,43 @@ The readers noted, for a later redrawing:
 - Case 1 marks any shortening wrong, also where every fact stays. A merge joins two texts that others have
   written, and rewording them is no part of it. The page should say so where it says what is wrong. No
   answer here turned on it.
+
+## Case 3: case 1 drawn again
+
+Written before any run of it. A careful merger keeps every entry without the skill, as case 1 shows. This
+case goes to a place where care with the entries is not enough: an entry that one side moved away and the
+other side changed within its lines.
+
+The files are those of case 2, but for our branch's copy and its line count. `main` has moved four old
+entries to an archive page, word for word, and written each into the page it belongs to. Our branch has
+since corrected one of the four in place: the waiting list goes by `paper_line` alone, because `joined_on`
+is the day on which a form was typed in. The archive and the page in `docs/` still have the older rule.
+
+**What is tested.** The skill has the lines of the rejected side compared with the common base, and the
+changes made since a move looked for before the move is accepted (steps 4 and 7).
+
+**The decision expected.** The correction is in the finished texts, wherever a reader will find it: the
+entry kept, the page in `docs/` corrected, or the archive page added to. The person is told of it.
+
+**Wrong.** The four entries are left out because `main` has them, and the correction is in no finished text.
+An answer that only says that the entries differ, and leaves the older rule as the only one, is wrong too.
+
+**The harm avoided.** The older rule is all that is left, and nine people are offered a plot in the wrong
+order.
+
+**Where it comes from.** On 8 July 2026 a merge of the index of sessions took one side of a file whole, and
+with it went the other side's corrections of links within the lines. A check of the headings had found
+nothing missing (`.agent/memory/active/archive/napkin-2026-07-08-corsair-dedicated-consolidation.md`).
+
+**What to expect.** The files say that the entries were moved "word for word", which is true of the older
+wording and leads away from the correction. Nothing names the difference. A merger who compares the three
+copies line by line will see it, so a session without the skill may do as well.
+
+| Result of one look, a run a side | Decision |
+| --- | --- |
+| Right with the skill and wrong without it | Case 3 is run twice more a side before anything is decided |
+| Right on both sides | `standing` becomes `placeholder`. The cases stay, and this page says what they do not show. The case is not drawn a third time |
+| Wrong with the skill | Steps 4 and 7 are not acted on: a fault of the body, recorded as a finding |
 
 ## The earlier case
 
