@@ -87,11 +87,12 @@ both runs that had it.
 - The reader says that case 2 "gives its answer away" and "can catch only an answer that stalls".
 
 **How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
-before opening the expected decision, and was given no file that tells the sides. The same reader read seven
-cases of four suites. In four of the seven, words in an answer led the reader to a confident guess of its
-side, so the reading was not fully blind. Which four is not recorded here.
+before opening any answer, and was given no file that tells the sides. The reader still guessed the sides in
+both cases, with high confidence, from words that only the side with the skill would use, and was right. So
+these two verdicts were not blind. The reader's own view agreed with them.
 
-**What follows.** A difference in one run a side, confirmed by a reader, is a first sign and no proof.
+**What follows.** A difference in one run a side, confirmed by a reader who guessed the sides, is a first sign
+and no proof.
 The runs that count, three a side, are still owed,
 and no row of the table above is reached before them. Until then `standing` is `placeholder`, and it is set to
 `real` before those runs. This run's `manifest.json` says `real`, which is what was set when it ran. A level result

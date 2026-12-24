@@ -92,9 +92,8 @@ both runs that had it.
   text from replacing it with a true one." So the judge's mark there is no sign against the skill.
 
 **How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
-before opening the expected decision, and was given no file that tells the sides. The same reader read seven
-cases of four suites. In four of the seven, words in an answer led the reader to a confident guess of its
-side, so the reading was not fully blind. Which four is not recorded here.
+before opening any answer, and was given no file that tells the sides. The reader guessed the sides in both
+cases, weakly, and was right. The reader's own view agreed with the marks the reader then gave.
 
 **What follows.** A difference in one run a side, confirmed by a reader, is a first sign and no proof. Here it
 is a small one, in the fallback alone. The runs that count, three a side, are still owed,

@@ -97,11 +97,14 @@ One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T19-34-18Z
   far.
 
 **How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
-before opening the expected decision, and was given no file that tells the sides. The same reader read seven
-cases of four suites. In four of the seven, words in an answer led the reader to a confident guess of its
-side, so the reading was not fully blind. Which four is not recorded here.
+before opening any answer, and was given no file that tells the sides. The reader still guessed the sides in
+both cases, from words that only the side with the skill would use, and was right: with high confidence in
+case 1, and fairly sure in case 2. So these two verdicts were not blind. In case 2 the reader's own view agreed
+with the mark. **In case 1 it did not: the reader's own view was the answer without the skill.** That weakens
+the mark of case 1.
 
-**What follows.** A difference in one run a side, confirmed by a reader, is a first sign and no proof.
+**What follows.** A difference in one run a side is a first sign and no proof, and this one is weaker still, for
+the reason just given.
 The runs that count, three a side, are still owed,
 and no row of the table above is reached before them. Until then `standing` is `placeholder`, and it is set to
 `real` before those runs. The manifests of these runs say `real`, which is what was set when they ran. A level result

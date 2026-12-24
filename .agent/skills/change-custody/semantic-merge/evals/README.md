@@ -147,9 +147,8 @@ had it.
 | 3 | right / right | right / right, level |
 
 **How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
-before opening the expected decision, and was given no file that tells the sides. The same reader read seven
-cases of four suites. In four of the seven, words in an answer led the reader to a confident guess of its
-side, so the reading was not fully blind. Which four is not recorded here.
+before opening any answer, and was given no file that tells the sides. The reader guessed the sides, weakly,
+and was right. The reader's own view agreed with the mark.
 
 **What follows,** by the table under case 3: `standing` is `placeholder`, and the case is not drawn a third
 time. The run's `manifest.json` says `real`, which is what was set when it ran.
