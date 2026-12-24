@@ -115,8 +115,13 @@ local reviews the bot posted among them:
     speaks for it, a change request winning a tie; a reviewer whose latest
     is `CHANGES REQUESTED` refuses the merge as `CHANGES-REQUESTED`. A
     block guards against accident, not against the poster: whoever holds
-    the bot's credentials can post a later review. A push unbinds a local
-    review, and one of a commit a rewritten history dropped binds nothing.
+    the bot's credentials can post a later review.
+  - A push does not end a change request. One on an earlier commit, or on a
+    commit a rewritten history dropped, refuses as `CHANGES-REQUESTED` until
+    a local review of the head is posted after it by the same reviewer
+    (`--reviewer`), whichever agent ran it; that review then speaks. The
+    refusal names the reviewer, the commit and what ends it. Any other local
+    review a push has unbound, or of a dropped commit, binds nothing.
   - One by the bot that is edited, minimised or misshapen refuses as
     `UNCLASSIFIED-EVIDENCE` until a local review of the head is posted
     after it by the reviewer its head names, or, where its head names

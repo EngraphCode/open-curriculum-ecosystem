@@ -65,7 +65,7 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   one of an earlier commit, or of a commit a rewritten history dropped,
   refuses until a local review of the head is posted after it by the same
   reviewer. Any other local review a push has unbound, or of a dropped
-  commit, counts for nothing. One by the bot that is
+  commit, binds nothing. One by the bot that is
   edited, minimised or misshapen refuses (UNCLASSIFIED-EVIDENCE) until a
   local review of the head is posted after it by the reviewer its head
   names (by any reviewer where it names none). A review on GitHub the

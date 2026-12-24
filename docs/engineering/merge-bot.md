@@ -118,9 +118,16 @@ local reviews the bot posted among them:
     the merge as `CHANGES-REQUESTED`, on any pull request, and any one
     reviewer blocking blocks it. A block guards against accident, not
     against the poster: whoever holds the bot's credentials can post a
-    later review. A push unbinds a local review, as it unbinds any review,
-    and a local review of a commit a rewritten history dropped binds
-    nothing and decides nothing.
+    later review.
+  - **After a push.** A push does not end a change request. One on an
+    earlier commit, or on a commit a rewritten history dropped, refuses as
+    `CHANGES-REQUESTED`, on any pull request, until a local review bound to
+    the head is posted after it by the same reviewer (the `--reviewer`
+    name), whichever agent ran it. That review then speaks: an approval
+    frees the merge, and a change request blocks by itself. The refusal
+    names the reviewer, the commit and what ends it. Any other local review
+    a push has unbound, or of a dropped commit, binds nothing and decides
+    nothing.
   - **Refusals.** One by the bot that is edited, minimised or misshapen
     refuses as `UNCLASSIFIED-EVIDENCE`, quoted, until a local review bound
     to the head is posted after it by the reviewer its head names (after
