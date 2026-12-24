@@ -20,6 +20,14 @@ pdr_kind: pattern
 [PDR-134](PDR-134-knowledge-strata-carriers-and-the-concept-layer.md)
 (generality, identity, and monotone composition are explicit system properties).
 
+## Amendment Log
+
+- **2026-12-24** (approved by the owner): **a second consumer makes a move due, and
+  is not required before code is factored out.** The admission and placement test no
+  longer asks for two consumers before a responsibility may move, and the losing
+  conditions no longer name the absence of independent reuse. Requiring a second
+  consumer refused separations that stood on their design.
+
 ## Context
 
 Useful systems repeatedly rediscover the same responsibility in more specific
@@ -167,24 +175,24 @@ shared and makes the remaining local costs explicit.
 
 ## Admission and placement test
 
-A responsibility moves toward a more general home only when all of these hold:
+A second independent production consumer makes a move to a more general home due
+when all of these hold:
 
-1. at least two independent production consumers need the same responsibility;
-2. they share one behavioural invariant, not merely similar form;
-3. the proposed contract is smaller and more stable than the local forms;
-4. consumer, vendor, and product policy can remain above the boundary;
-5. dependencies and authority point toward the proposed general owner;
-6. implementation, proof, documentation, or maintenance work is measurably
+1. the consumers share one behavioural invariant, not merely similar form;
+2. the proposed contract is smaller and more stable than the local forms;
+3. consumer, vendor, and product policy can remain above the boundary;
+4. dependencies and authority point toward the proposed general owner;
+5. implementation, proof, documentation, or maintenance work is measurably
    removed, or a named semantic and assurance-design burden is shared while
    irreducible host implementation and proof remain explicit;
-7. the semantic contract can be assured at its general owner and every shared
+6. the semantic contract can be assured at its general owner and every shared
    or local implementation can be assured at its natural host boundary; and
-8. a losing condition states when the abstraction must remain local or be
+7. a losing condition states when the abstraction must remain local or be
    removed.
 
-Single-consumer helpers stay local. Existing authorities are consumed rather
-than wrapped. Generated repetition is cured at its input or generator. Forms
-that change for different reasons remain separate.
+Code may be factored out at any time, on its design merits. Existing authorities
+are consumed rather than wrapped. Generated repetition is cured at its input or
+generator. Forms that change for different reasons remain separate.
 
 When extracting the pattern itself, apply PDR-108's stronger portability test:
 it must change action correctly in at least three unrelated contexts. This
@@ -271,8 +279,8 @@ Alternatives rejected:
 
 The pattern weakens or fails at a proposed boundary when the abstraction needs
 consumer-specific branches, its adapters recreate the displaced complexity,
-the consumers change for different reasons, no independent reuse exists, or
-total coordination and assurance cost rises after adoption.
+the consumers change for different reasons, or total coordination and assurance
+cost rises after adoption.
 
 The broader pattern should be revised if it stops producing distinct,
 action-changing guidance across unrelated contexts; if shared implementations

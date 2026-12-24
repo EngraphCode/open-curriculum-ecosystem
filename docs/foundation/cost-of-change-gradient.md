@@ -197,9 +197,9 @@ foundations make correct action easier; they do not remove responsibility.
 
 ## Placement and losing conditions
 
-A recurring form is a candidate for a more general home only when:
+A second independent production consumer makes a move to a more general home due
+when:
 
-- at least two independent production consumers need the same responsibility;
 - one behavioural invariant, rather than similar syntax, is shared;
 - the proposed public contract is smaller and more stable;
 - consumer, vendor, and product policy stays above the boundary;
@@ -213,7 +213,7 @@ A recurring form is a candidate for a more general home only when:
 
 The abstraction loses when consumers change for different reasons, adapters
 recreate the displaced complexity, context-specific branches invade the base,
-no independent reuse exists, or total ownership cost rises.
+or total ownership cost rises.
 
 ## Evidence boundary
 
