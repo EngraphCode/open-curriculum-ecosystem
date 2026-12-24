@@ -37,6 +37,12 @@ skill STOPS at them and surfaces).
 
 ## Where the rest is
 
+The sign-off of every pull request follows
+[`production-change-sign-off`](../../rules/production-change-sign-off.md). A
+dependency on an authentication, privacy or request-path boundary is class C
+whatever its size: a specialist reviews it first, and then it waits for the
+owner's go-ahead on its own pull request.
+
 Every pull request this skill produces reads the first file. Read the file for the point you are at, in full, before acting at that point.
 
 | Read | When |
