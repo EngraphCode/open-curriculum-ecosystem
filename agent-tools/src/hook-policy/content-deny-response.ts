@@ -1,3 +1,4 @@
+import type { ProtectedFinding } from './protected-list.js';
 import { PRE_TOOL_USE_EVENT_NAME, type PreToolUseDenyResponse } from './types.js';
 
 /**
@@ -21,7 +22,8 @@ import { PRE_TOOL_USE_EVENT_NAME, type PreToolUseDenyResponse } from './types.js
  *   concept and carries the citation plus the positive reappraisal direction,
  *   so it frames a concept to reappraise rather than a word to rephrase;
  * - `protected-file` — a file that no subagent changes; the message names the
- *   file and says what the subagent does instead.
+ *   file and says what the subagent does instead, or, where the file's place
+ *   cannot be told, says that and how to name it.
  *
  * The discriminant makes the branch total and type-checked: no string-sniffing
  * and no `unknown` are needed to decide which framing applies.
@@ -41,7 +43,7 @@ export type ContentDenyInput =
     }
   | {
       readonly kind: 'protected-file';
-      readonly name: string;
+      readonly finding: ProtectedFinding;
       readonly message: string;
       readonly citation: string;
     };
@@ -76,6 +78,23 @@ function buildConceptReason(input: {
   );
 }
 
+/** Build the reason that refuses a subagent's act on a file that it does not change. */
+function buildProtectedFileReason(
+  input: Extract<ContentDenyInput, { kind: 'protected-file' }>,
+): string {
+  const { kind, name } = input.finding;
+  if (kind === 'unplaced') {
+    return (
+      `Blocked by repo hook policy: where \`${name}\` lies cannot be told, so it may be a file ` +
+      'that no subagent changes. Name it by its whole path, with no variable, no `~` and no link ' +
+      'that leads nowhere. If you cannot, leave it as it is and say so in your final report. ' +
+      `Citation: ${input.citation}.`
+    );
+  }
+  const held = kind === 'held' ? ', which the folder you named holds' : '';
+  return `Blocked by repo hook policy: a subagent does not change \`${name}\`${held}. ${input.message} Citation: ${input.citation}.`;
+}
+
 /**
  * Select the deny reason for the content guard by the input discriminant. An
  * exhaustive switch with a `never` guard makes adding a future `kind` a
@@ -88,7 +107,7 @@ function buildContentDenyReason(input: ContentDenyInput): string {
     case 'concept':
       return buildConceptReason(input);
     case 'protected-file':
-      return `Blocked by repo hook policy: a subagent does not change \`${input.name}\`. ${input.message} Citation: ${input.citation}.`;
+      return buildProtectedFileReason(input);
     default: {
       const exhaustive: never = input;
       throw new Error(`Unhandled ContentDenyInput kind: ${JSON.stringify(exhaustive)}`);

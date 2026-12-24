@@ -32,7 +32,7 @@ function contextFor(
     scopedBlocks: undefined,
     readPriorContent: () => null,
     isInOtherRepository: () => false,
-    protectedNameOf: () => undefined,
+    findProtected: () => undefined,
     primaryCheckout: { holds: () => false, defaultBranch: () => 'main' },
     ...overrides,
   };

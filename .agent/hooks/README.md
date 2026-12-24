@@ -245,8 +245,8 @@ policy decision taken entry by entry.
 
 `preToolUseContent` guards Edit/Write content. It has three surfaces:
 
-- `protected_files` — the files that no subagent creates or edits (PDR-003); see
-  "Protected files" below.
+- `protected_files` — the files that no subagent creates, edits, deletes or moves
+  (PDR-003), read for a Bash command too; see "Protected files" below.
 - `blocked_patterns` — the path-agnostic owner-approval marker; only the
   project owner may author it.
 - `scoped_blocks` — path-scoped doctrine block **groups**. Each group gathers
@@ -264,7 +264,7 @@ policy decision taken entry by entry.
     "excludes_lines_with": ["(historical reference)"], // optional; regex groups
     "excludes_other_repositories": true, // optional; this repository's files only
     "citation": "PDR-044; principles.md §...", // the doctrinal anchor
-    "reappraisal": "Re-assess whether the design is uniform ..." // positive direction
+    "reappraisal": "Re-assess whether the design is uniform ...", // positive direction
   }
   ```
 
@@ -331,7 +331,9 @@ runtime safety net if one is ever absent.
 
 `protected_files` lists files and folders, each from the top of a checkout. The
 guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
-deletes or moves one, before any content is checked.
+deletes or moves one, before any content is checked. It also refuses a subagent's
+Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
+`git mv`.
 
 - **Who acts** is told by `agent_id` in the payload, which Claude Code gives for
   a subagent's call and not for a main session's. `agent_type` does not decide: a
@@ -342,9 +344,17 @@ deletes or moves one, before any content is checked.
   they lie. The path is judged as written and where it really lies, links
   followed, without regard to letter case. A file in another repository or in
   none is let through.
+- **In a command**, each path is read from the folder the command runs in, after
+  `cd` and `git -C`, in a script given to `sh -c` and in a substitution too. A
+  folder that holds a listed file, a `*` that covers one, and the place where a
+  move ends are judged as well. A link is judged where it stands, since the
+  command deletes or moves the link and not what it leads to. A dry run of `git rm`
+  or `git mv` passes.
 - **Where the checkout cannot be told**, a path is refused when any part of it
-  reads as an entry of the list, and let through otherwise. A path whose real
-  place cannot be told is refused.
+  reads as an entry of the list, and let through otherwise; a variable in a
+  command's path is read so. An edit of a path whose real place cannot be told is
+  refused. The refusal then says that the place cannot be told, and how to name
+  the file.
 - **An entry** is a plain path, such as `AGENTS.md` or `.agent/rules/`. One that
   could name nothing (a leading `/` or `./`, a `..`, a `*`, a backslash, space
   at either end) makes the list malformed.
@@ -353,8 +363,9 @@ deletes or moves one, before any content is checked.
   that the list can be mended.
 
 A subagent may still render, stage and commit an edit that a main session made,
-and merge the default branch. A merge conflict inside a protected file goes to
-the Coordinator.
+and merge the default branch. A change that its task needs, a deletion and a
+merge conflict inside a protected file included, goes to the Coordinator, who
+makes it in the subagent's worktree.
 
 ## Build-Artefact Freshness
 
@@ -455,7 +466,7 @@ bricked by a missing optional tool, and the allow is loud: with no `sonar` on PA
 or a scan that exits with an error, the prompt or the Read goes through with a
 warning shown to the user that it was not scanned (the Read hook stays silent
 for every other tool). That is a broader fail-open posture than the
-dangerous-command/content guards above: those fail open *only* for the not-built
+dangerous-command/content guards above: those fail open _only_ for the not-built
 case (loudly, as above) and fail **closed** whenever a built guard misbehaves
 or times out.
 They read the payload with `jq` when it is installed; without it, the Read hook
@@ -583,10 +594,10 @@ decides. It records the harness's compaction contract (what Claude Code sends a
 
 ## Platform Support
 
-| Platform | Upstream hook surface | Repo activation |
-| --- | --- | --- |
-| Claude Code | Native lifecycle hooks | Soft `SessionStart` identity context, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json` |
-| Codex CLI | Stable lifecycle hooks | Soft `SessionStart` identity context in tracked `.codex/config.toml` |
+| Platform           | Upstream hook surface                                       | Repo activation                                                                                                                                                                               |
+| ------------------ | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code        | Native lifecycle hooks                                      | Soft `SessionStart` identity context, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json`                                       |
+| Codex CLI          | Stable lifecycle hooks                                      | Soft `SessionStart` identity context in tracked `.codex/config.toml`                                                                                                                          |
 | GitHub Copilot CLI | Not reassessed in this Codex research pass as of 2026-07-25 | No Copilot-native activation; INHERITS the Claude `PreToolUse` activation and is enforced through the dispatcher's `copilot-compat-string` route (live observation recorded in `policy.json`) |
 
 See `.agent/memory/executive/cross-platform-agent-surface-matrix.md` for the

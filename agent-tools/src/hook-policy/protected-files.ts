@@ -8,8 +8,8 @@
  * and without regard to letter case. A file in another repository, or in none,
  * is not on the list. Where the checkout cannot be told (a relative path with no
  * folder to place it, a `.git` entry that cannot be read), a path is held when
- * any part of it reads as an entry of the list; a path whose real place cannot be
- * told is held, whatever its name.
+ * any part of it reads as an entry of the list; a written path whose real place
+ * cannot be told is held, whatever its name.
  * The disk is read through the {@link RepositoryProbe} seam, and no process is
  * started.
  *
@@ -19,35 +19,30 @@
 import { basename, dirname, isAbsolute, join, normalize, relative } from 'node:path';
 
 import { withSlashes } from './path-scope.js';
+import { listAgainst, unplacedName, type ProtectedFinding } from './protected-list.js';
 import { climb, repositoryIdentity } from './repository-identity.js';
 import { diskRepositoryProbe, type RepositoryProbe } from './repository-probe.js';
 
-/**
- * The name by which a file is on the list, or `undefined` when it is not.
- *
- * @param filePath - The file a change targets, placed where it can be.
- * @param paths - The list: files and folders, from the top of a checkout.
- */
-export type ProtectedNameOf = (filePath: string, paths: readonly string[]) => string | undefined;
+/** What a call does at a path. */
+export type FileAct =
+  /** It writes the file there, through a link. */
+  | 'write'
+  /** It deletes or moves what stands there, a link itself included, and a folder with all it holds. */
+  | 'remove'
+  /** It puts another file in the place of what stands there. */
+  | 'replace';
 
 /**
- * A path's name from the entry of the list that it is, or lies in; `undefined` when there is
- * none. `anywhere` lets the entry start at any part of the path, and not at its first alone.
+ * What the list holds against an act at a path, or `undefined` when it holds nothing.
+ *
+ * @param filePath - The path the act names, placed where it can be.
+ * @param paths - The list: files and folders, from the top of a checkout.
  */
-function listedName(path: string, paths: readonly string[], anywhere: boolean): string | undefined {
-  const name = withSlashes(path);
-  const parts = `/${name.toLowerCase()}/`;
-  const start = paths
-    .map((entry) => parts.indexOf(`/${entry.toLowerCase().replace(/\/$/u, '')}/`))
-    .find((at) => (anywhere ? at >= 0 : at === 0));
-  // Counted in whole parts: a letter's lower case can be longer than the letter.
-  return start === undefined
-    ? undefined
-    : name
-        .split('/')
-        .slice(parts.slice(0, start).split('/').length - 1)
-        .join('/');
-}
+export type FindProtected = (
+  filePath: string,
+  paths: readonly string[],
+  act: FileAct,
+) => ProtectedFinding | undefined;
 
 /** Where a path really lies; `undefined` when an entry on the way has no place that can be told. */
 function realPathOf(filePath: string, probe: RepositoryProbe): string | undefined {
@@ -60,9 +55,9 @@ function realPathOf(filePath: string, probe: RepositoryProbe): string | undefine
   })?.real;
 }
 
-/** The nearest directory above a path with a `.git` entry; `null` where there is none up to the root. */
+/** The nearest directory with a `.git` entry, a path itself or above it; `null` where there is none up to the root. */
 function checkoutOf(path: string, probe: RepositoryProbe): string | null | undefined {
-  const found = climb(dirname(path), (at) => {
+  const found = climb(path, (at) => {
     if (probe.gitEntry(at) !== 'absent') {
       return { top: at };
     }
@@ -71,34 +66,43 @@ function checkoutOf(path: string, probe: RepositoryProbe): string | null | undef
   return found?.top;
 }
 
-/** The test for a file on the list, for the repository that `repoRoot` is in. */
-export function protectedNameIn(
+/** What the list holds against an act, for the repository that `repoRoot` is in. */
+export function protectedFileTest(
   repoRoot: string,
   probe: RepositoryProbe = diskRepositoryProbe,
-): ProtectedNameOf {
+): FindProtected {
   const repositoryAt = (top: string | undefined) =>
     top === undefined ? undefined : repositoryIdentity(join(top, '.git'), probe);
 
-  const nameOf = (path: string, paths: readonly string[]): string | undefined => {
-    const top = checkoutOf(path, probe);
-    if (top === null) {
-      return undefined;
-    }
+  const inCheckout = (path: string, top: string | undefined, paths: readonly string[]) => {
     const own = repositoryAt(repoRoot);
     const holder = repositoryAt(top);
     if (top === undefined || holder === undefined || own === undefined) {
-      return listedName(path, paths, true);
+      return unplacedName(path, paths);
     }
-    return holder === own ? listedName(relative(top, path), paths, false) : undefined;
+    return holder === own ? listAgainst(withSlashes(relative(top, path)), paths) : undefined;
   };
 
-  return (filePath, paths) => {
-    if (!isAbsolute(filePath)) {
-      return listedName(normalize(filePath), paths, true);
-    }
-    const real = realPathOf(filePath, probe);
-    return (
-      nameOf(filePath, paths) ?? (real === undefined ? basename(filePath) : nameOf(real, paths))
-    );
+  const at = (path: string, paths: readonly string[], act: FileAct) => {
+    const top = checkoutOf(path, probe);
+    const found = top === null ? undefined : inCheckout(path, top, paths);
+    return found?.kind === 'held' && act !== 'remove' ? undefined : found;
   };
+
+  // Only a write goes through a link; the others act on the link where it stands.
+  const whereLinksLead = (filePath: string, paths: readonly string[], act: FileAct) => {
+    if (act === 'write') {
+      const real = realPathOf(filePath, probe);
+      return real === undefined
+        ? { kind: 'unplaced' as const, name: basename(filePath) }
+        : at(real, paths, act);
+    }
+    const folder = realPathOf(dirname(filePath), probe);
+    return folder === undefined ? undefined : at(join(folder, basename(filePath)), paths, act);
+  };
+
+  return (filePath, paths, act) =>
+    isAbsolute(filePath)
+      ? (at(filePath, paths, act) ?? whereLinksLead(filePath, paths, act))
+      : unplacedName(normalize(filePath), paths);
 }

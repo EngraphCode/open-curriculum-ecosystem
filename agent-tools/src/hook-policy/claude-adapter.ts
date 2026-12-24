@@ -9,7 +9,7 @@ import { evaluateBashCommand, evaluateContentChanges, type PolicyDecision } from
 import { extractContentChanges, resolveContentPair } from './hook-input.js';
 import { REPO_ROOT } from './policy-loader.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
-import { subagentRefusal } from './subagent-refusal.js';
+import { subagentRefusal, subagentRemovalRefusal } from './subagent-refusal.js';
 import type { ScopedContentBlockGroup } from './types.js';
 
 /**
@@ -95,16 +95,21 @@ function matchesCompatStringShape(hookInput: unknown): boolean {
  * Evaluate the payload as a Bash command: injected `bashPatterns` win, and
  * only an un-injected section touches the memoised snapshot. The command runs in
  * the payload's working directory, which can be another checkout than the hook's.
+ * A command that the patterns pass is then asked about the files that no subagent changes.
  */
 async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDecision> {
   const command = extractBashCommand(context.hookInput);
   const patterns =
     context.bashPatterns ?? unwrapPolicySection((await context.getSnapshot()).bashPatterns);
   const cwd = payloadCwd(context.hookInput);
-  return evaluateBashCommand(command, patterns, () => cloneHasBot(REPO_ROOT), {
-    folder: cwd !== undefined && isAbsolute(cwd) ? cwd : undefined,
+  const folder = cwd !== undefined && isAbsolute(cwd) ? cwd : undefined;
+  const decision = evaluateBashCommand(command, patterns, () => cloneHasBot(REPO_ROOT), {
+    folder,
     primary: context.primaryCheckout,
   });
+  const refusal =
+    decision.kind === 'allow' ? await subagentRemovalRefusal(command, folder, context) : undefined;
+  return refusal ?? decision;
 }
 
 /**
