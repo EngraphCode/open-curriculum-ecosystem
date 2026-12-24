@@ -211,6 +211,7 @@ Before finalising any template or declaration change, verify every item. The REA
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs
 - [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's
 - [ ] Adapters are rendered, never edited: a declaration change is followed by `pnpm portability:fix`; an inline-prompt role's Claude adapter (PDR-009, `claude.body: system-prompt`) carries its template's System prompt block, which the generator copies
+- [ ] Each text is within its limit in characters: a definition 16,000, a perspective 4,000, another component 1,000. Front matter is not counted; marker lines and copied texts are
 - [ ] Each perspective under `components/perspectives/` states its Question, Standpoint, Given and Aimed at, and its README lists every one
 - [ ] Components remain leaf nodes and templates remain the composition layer
 
@@ -542,7 +543,7 @@ Replace vague commitments with concrete, checkable criteria:
 | Delegation Flow | X/5 | [Notes] |
 | Success Metrics | X/5 | [Notes] |
 | Boundaries | X/5 | [Notes] |
-| Sub-agent Principles | X/5 | [Notes] |
+| Shared Texts | X/5 | [Notes] |
 | Three-Layer Compliance | X/5 | [Notes] |
 
 ### Strengths
