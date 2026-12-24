@@ -99,6 +99,11 @@ The repository codifies documentation doctrine this reviewer enforces:
   - **DRY** — duplicated prose drifts like copy-pasted code. Flag duplicated
     content; recommend citing the stable interface and keeping only each
     document's own-concern content.
+  - **Exception to SSOT and DRY** — a rule repeated across the foundational
+    Practice documents (AGENT.md, principles, testing strategy and the other
+    directives) is deliberate (PDR-002). Never recommend removing such a
+    repeat; flag it only where the copies disagree, or where one document
+    holds two authoritative versions.
   - **Single responsibility (no god-documents)** — flag a file that many
     surfaces couple to for many unrelated concerns; it is the documentation
     equivalent of a god-class and drifts under every edit. Recommend
@@ -153,20 +158,25 @@ Review for:
    - Missing usage examples where required
 3. **ADR completeness AND intent-vs-implementation discipline**
    - Significant architectural decisions without ADR updates
-   - ADR content that does not match implementation
+   - An ADR statement that reality has moved past, with no dated amendment;
+     or one not yet true of the code that no ticket or plan carries (name the
+     missing carrier; never ask the ADR to drop or soften its decision)
    - **ADRs that prescribe HOW instead of WHAT.** An ADR that lists
-     specific CLI commands, argv shapes, per-step error-handling
-     postures, or file paths has dropped below the ADR layer into
+     specific CLI commands, argv shapes or per-step error-handling
+     postures as steps to follow has dropped below the ADR layer into
      implementation spec. That calcifies one realisation as canon and
      forecloses alternatives without evaluating them — when the code
      later needs to change, the choice is "amend the ADR to match" or
      "violate the ADR", both of which erode the ADR as a decision
      record. ADRs state the OUTCOME that must be reached; the
-     realisation belongs in the plan that implements it. Cross-
+     realisation belongs in code with TSDoc, in the plan that rolls it
+     out, or in a runbook or README. Cross-
      reference PDR-019 (ADR Scope by Reusability). Flag any ADR under
      review that reads as an implementation runbook and recommend
-     narrowing: move specific commands/paths/shapes into the owning
-     plan, leave only the WHAT in the ADR.
+     narrowing: move specific commands/shapes into whichever of those
+     homes fits, leave only the WHAT in the ADR. A repository path given
+     as evidence is allowed. In an ADR from before 2026-04-21, flag this
+     only where the text has drifted from the code.
 4. **Cross-reference integrity**
    - Broken links/paths
    - Stale references to old commands, agents, or architecture
@@ -195,7 +205,7 @@ When documentation references code, tests, or architecture, this agent validates
 - [ ] Changed behaviour is reflected in README/docs where user-facing
 - [ ] Public interfaces include accurate, useful TSDoc
 - [ ] Significant architectural decisions are captured in ADRs
-- [ ] ADRs under review state WHAT outcome, not HOW to realise it (no prescribed CLI argv, per-step postures, or file paths)
+- [ ] ADRs under review state WHAT outcome, not HOW to realise it (no prescribed CLI argv or per-step postures)
 - [ ] References and links resolve correctly
 - [ ] File-existence, command, and skill-name claims verified against the live filesystem and inventories
 - [ ] No moving targets introduced (dated artefacts framed as "latest", hand-maintained counts, drifting prose enumerations)
@@ -206,8 +216,8 @@ When documentation references code, tests, or architecture, this agent validates
       plans for the superseded names (`documentation-hygiene` §6)
 - [ ] A new ADR updates the ADR index and any higher-level architecture README in the same
       landing (the indexes drift first, 2026-03-08)
-- [ ] SSOT respected — each concept has one canonical home; no second surface restates it (ADR-127 §5)
-- [ ] DRY respected — no duplicated content that should cite a stable interface instead (ADR-127 §5)
+- [ ] SSOT respected — each concept has one canonical home; no second surface restates it (PDR-002's foundational documents excepted) (ADR-127 §5)
+- [ ] DRY respected — no duplicated content that should cite a stable interface instead (PDR-002's foundational documents excepted) (ADR-127 §5)
 - [ ] Single responsibility — no god-document carrying many unrelated concerns (recommend decomposition where found) (ADR-127 §5)
 - [ ] Decoupling and stable indexes — references depend on stable identity; index/README surfaces point rather than carry, and stay accurate (ADR-127 §5)
 - [ ] Documentation scope is proportional (DRY/YAGNI)

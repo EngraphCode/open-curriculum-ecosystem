@@ -60,7 +60,7 @@ Before reviewing, creating, or migrating subagents, you MUST also read and inter
 |----------|---------|
 | `.agent/sub-agents/README.md` | **THE AUTHORITATIVE COMPOSITION MODEL** -- three-layer architecture and dependency rules |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles: assess what should exist, use off-the-shelf for prompt architecture |
-| `.agent/directives/AGENT.md` | Project grounding and the reviewer roster lanes |
+| `.agent/directives/AGENT.md` | Project grounding and the pointer to the reviewer roster |
 | `.agent/directives/principles.md` | The canonical rules the wiring must respect |
 | `.codex/README.md` | How Codex adapters and the `.codex/config.toml` registry are wired |
 | `.agent/practice-core/decision-records/PDR-009-canonical-first-cross-platform-architecture.md` | Canonical substance in `.agent/`; every platform file is a thin adapter |
@@ -443,7 +443,7 @@ Add cross-references to related subagents:
 
 | Issue Type | Recommended Specialist |
 |------------|------------------------|
-| Architecture/boundary concerns | `architecture-expert`, plus the persona for the lane (`.agent/sub-agents/components/architecture/reviewer-team.md`) |
+| Architecture/boundary concerns | An architecture reviewer by lens: `architecture-expert-barney`, `architecture-expert-betty`, `architecture-expert-fred` or `architecture-expert-wilma` (`.agent/sub-agents/components/architecture/reviewer-team.md`) |
 | Type safety, generics, schema flow | `type-expert` |
 | Test quality, TDD compliance | `test-expert` |
 | Tooling/config changes | `config-expert` |

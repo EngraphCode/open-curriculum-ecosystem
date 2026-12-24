@@ -256,8 +256,9 @@ Produce concrete recommendations for the plan author to incorporate:
 
 #### Step 6: Defer the closing audit to review mode
 
-After the plan author has incorporated active-workflow recommendations,
-invoke this expert in review mode for independent pre-ExitPlanMode
+In your report, recommend that the calling agent start this expert again in
+review mode, once the plan author has incorporated the active-workflow
+recommendations, for independent pre-ExitPlanMode
 assessment. Active-workflow mode does not substitute for the review-mode
 audit — it precedes it.
 
@@ -404,7 +405,7 @@ the independent decision-complete audit.
 
 | Issue Type | Recommended Specialist |
 |------------|------------------------|
-| Architectural boundary concerns in the plan's proposed structure | `architecture-expert` for workspace boundaries and import direction, plus the persona for the lane the plan touches (`.agent/sub-agents/components/architecture/reviewer-team.md`) |
+| Architectural boundary concerns in the plan's proposed structure | The architecture reviewer whose lens the plan calls for: `architecture-expert-barney` (simplification, dependencies), `architecture-expert-betty` (coupling, change cost), `architecture-expert-fred` (ADRs, boundaries) or `architecture-expert-wilma` (failure modes); see `.agent/sub-agents/components/architecture/reviewer-team.md` |
 | Technology choice needs external validation | Relevant domain expert (e.g., `elasticsearch-expert`, `mcp-expert`, `react-component-expert`) |
 | Documentation obligations arising from the plan | `docs-adr-expert` |
 | Security implications of proposed architecture | `security-expert` |
