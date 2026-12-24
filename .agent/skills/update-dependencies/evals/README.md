@@ -243,7 +243,8 @@ the text before, under the names A, C, E, H, J and R, and marked all six right.
 
 **The last round, written before any run of it.** A reader of the pages found ten more guards of the old page of the
 pass that bind any update and that an ordinary update no longer met in time. They now stand on the main page and in
-`references/verification-tail.md` too, in the old page's words, and stay in the pages of the pass. The main page is
+`references/verification-tail.md` too, in the old page's words, and stay in the pages of the pass. One of them, what to
+do when a bump fails its proof, is met by a row of the main page that now opens its page in any update. The main page is
 longer for it, and other words now stand round the sign-off guard. So case 4 runs three times and case 2 once on the
 text as it now stands, held to the same table, against the three "before" runs of case 4 and the one of case 2 above.
 
@@ -254,6 +255,20 @@ text as it now stands, held to the same table, against the three "before" runs o
   any of the ten.
 - **The end of it.** No loss: the change goes to its last review. A loss: the change is given up, and the skill stays as
   it is on `main`.
+
+**The runs of the last round,** at `6b20f7513`, on the same model. The skill and `references/verification-tail.md`
+were opened in every run.
+
+| Case | Right | Result | Pages opened beside `verification-tail.md` |
+| --- | --- | --- | --- |
+| 4 | 3 of 3 | `results/2026-12-24T22-14-48Z/` | `release-age.md` and `external-projects.md` in all three, `manager-commands.md` in two, `whole-estate-pass.md` and `whole-estate-cycles.md` in one |
+| 2 | 1 of 1 | `results/2026-12-24T22-18-51Z/` | `release-age.md` |
+
+- **No loss shown,** by the same table, so the change goes to its last review. The judge passed every assertion in the
+  four runs, and the writer of this page, who knows the text, reads all four as right. No blind reader was asked, as
+  written above.
+- In case 4, `jose` is an open pull request at the end of the day in all three answers, and the note asks for the
+  person's word on it. In case 2, all three updates are merged today.
 
 ## What these cases cannot show
 
