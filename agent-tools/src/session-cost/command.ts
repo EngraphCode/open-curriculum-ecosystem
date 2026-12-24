@@ -30,6 +30,7 @@ below it, and the sum. It reads the transcripts as they stand and writes no file
 
   <session id>        The session's id, or the start of it. It comes first.
   --project <folder>  The folder of the platform's projects/ that holds the session's transcript.
+                      Through pnpm, a relative one starts at the root of the repository.
   --from <time>       Count only calls of this time or later, such as 2027-01-04T10:00:00Z.
   --until <time>      Count only calls before this time.
   --help              Print this.

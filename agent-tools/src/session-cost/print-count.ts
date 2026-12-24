@@ -70,17 +70,24 @@ const tokenLines = (uses: readonly Use[]): readonly string[] =>
     return `  ${model}: ${shown}`;
   });
 
+function briefOf({ isBriefElsewhere, briefCharacters }: CountedAgent): string {
+  if (isBriefElsewhere) {
+    return 'brief in another session';
+  }
+  return briefCharacters === undefined
+    ? 'no brief'
+    : `brief of ${counted(briefCharacters, 'character')}`;
+}
+
 function agentLine(agent: CountedAgent): string {
-  const { id, type, run, first, last, turns, briefCharacters, cuts, calls } = agent;
+  const { id, type, run, first, last, turns, cuts, calls } = agent;
   return [
     `  ${id}`,
     type,
     ...(run === undefined ? [] : [`workflow ${run}`]),
     `${first ?? 'no row'} to ${last ?? 'no row'}`,
     counted(turns, 'turn'),
-    briefCharacters === undefined
-      ? 'no brief'
-      : `brief of ${counted(briefCharacters, 'character')}`,
+    briefOf(agent),
     `context cut ${counted(cuts, 'time')}`,
     money(calls, { mayHoldCopies: false }),
   ].join('  ');
@@ -124,7 +131,7 @@ function otherSessionLines({
     ),
     ...claimedBy.map(
       (id) =>
-        `- Session ${id} says that this one goes on from it, and this one does not. Calls copied from it may be in this sum.`,
+        `- Session ${id} says that this one goes on from it, and this one does not. Calls copied from it may be in this sum. Its agents' files were not read, and may hold calls of this session that are not in this sum.`,
     ),
     ...[...elsewhere].map(
       ([id, calls]) =>
@@ -140,7 +147,7 @@ export function printCount(count: SessionCount, { from, until }: Window): readon
   const all = [...main.calls, ...agentCalls, ...nobody];
   const unpriced = withoutPrice(usesIn(all));
   const turns = agents.reduce((sum, agent) => sum + agent.turns, 0);
-  const mayHoldCopies = count.claimedBy.length > 0;
+  const mayHoldCopies = count.claimedBy.length > 0 || count.isCopyUnsure;
   const isOpen = from === undefined && until === undefined;
   return [
     `Session ${count.id}, so far`,

@@ -43,6 +43,10 @@ export type Row =
   | { readonly kind: 'derived'; readonly origins: readonly Origin[] | undefined }
   | { readonly kind: 'other' };
 
+/** Whether a row can be an agent's brief, which is the first such row of its file. */
+export const isBrief = (row: Row): row is Extract<Row, { kind: 'user' }> =>
+  row.kind === 'user' && !row.isMeta;
+
 const OTHER: Row = { kind: 'other' };
 
 const placed = { uuid: z.string(), timestamp: time, sessionId: platformName.nullish() };
@@ -209,4 +213,18 @@ export function ownRows(rows: readonly Row[], earlier: readonly Row[]): readonly
   const calls = [...earlier, ...rows.filter(isIn)].filter((row) => row.kind === 'call');
   const keys = new Set(calls.map(({ key }) => key));
   return rows.filter((row) => !isIn(row) && !(row.kind === 'call' && keys.has(row.key)));
+}
+
+/**
+ * The rows of an agent's file that are of one session, and whether another session wrote its brief.
+ * A row that names no session is of the one whose folder holds the file, its home.
+ */
+export function rowsOfSession(
+  rows: readonly Row[],
+  home: string,
+  session: string,
+): { readonly rows: readonly Row[]; readonly isBriefElsewhere: boolean } {
+  const isHere = (row: Row): boolean => 'uuid' in row && (row.session ?? home) === session;
+  const brief = rows.find(isBrief);
+  return { rows: rows.filter(isHere), isBriefElsewhere: brief !== undefined && !isHere(brief) };
 }

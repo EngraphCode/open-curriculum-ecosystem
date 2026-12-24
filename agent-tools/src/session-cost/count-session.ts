@@ -7,7 +7,7 @@
 
 import { compareText } from '../skill-use/compare-text.js';
 import type { AgentRows, SessionRows } from './read-session.js';
-import type { Origin, Row } from './transcript.js';
+import { isBrief, type Origin, type Row } from './transcript.js';
 import type { Used } from './usage.js';
 
 /** The times that are counted: from the first, which is in it, until the second, which is not. */
@@ -29,10 +29,12 @@ interface Counted {
 }
 
 /** What an agent used. */
-export interface CountedAgent extends Counted, Pick<AgentRows, 'id' | 'type' | 'run' | 'home'> {
+export interface CountedAgent
+  extends Counted, Pick<AgentRows, 'id' | 'type' | 'run' | 'home' | 'isBriefElsewhere'> {
   /** None where it has no row yet. */
   readonly first: string | undefined;
   readonly last: string | undefined;
+  /** The size of its brief, where this session wrote it. */
   readonly briefCharacters: number | undefined;
 }
 
@@ -53,6 +55,7 @@ export interface SessionCount {
   readonly carried: ReadonlyMap<string, number>;
   readonly origins: readonly Origin[];
   readonly claimedBy: readonly string[];
+  readonly isCopyUnsure: boolean;
   readonly unreadable: readonly string[];
 }
 
@@ -140,18 +143,18 @@ export function countSession(session: SessionRows, window: Window): SessionCount
   };
   const main = count('main', session.main);
   const agents = inOrderOfStart(session.agents).map(
-    ({ id, type, run, home, rows }): CountedAgent => {
+    ({ id, type, run, home, isBriefElsewhere, rows }): CountedAgent => {
       const times = rows.filter(isWork).filter(isIn);
-      const brief = rows.find((row) => row.kind === 'user' && !row.isMeta);
       return {
         ...count(id, rows),
         id,
         type,
         run,
         home,
+        isBriefElsewhere,
         first: times[0]?.at,
         last: times.at(-1)?.at,
-        briefCharacters: brief?.kind === 'user' ? brief.characters : undefined,
+        briefCharacters: isBriefElsewhere ? undefined : rows.find(isBrief)?.characters,
       };
     },
   );
@@ -170,6 +173,7 @@ export function countSession(session: SessionRows, window: Window): SessionCount
     carried: carriedOf(agents, session.id),
     origins: session.origins,
     claimedBy: session.claimedBy,
+    isCopyUnsure: session.isCopyUnsure,
     unreadable: session.unreadable,
   };
 }

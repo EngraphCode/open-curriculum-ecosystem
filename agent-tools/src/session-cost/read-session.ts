@@ -17,6 +17,7 @@ import {
   ownRows,
   readMainTranscript,
   readTranscript,
+  rowsOfSession,
   type Origin,
   type Row,
   type RowsRead,
@@ -31,6 +32,8 @@ export interface AgentRows {
   readonly run: string | undefined;
   /** The session whose folder holds its file. */
   readonly home: string;
+  /** Whether another session wrote its brief, as where this one carried it on. */
+  readonly isBriefElsewhere: boolean;
   readonly rows: readonly Row[];
 }
 
@@ -46,6 +49,8 @@ export interface SessionRows {
   readonly origins: readonly Origin[];
   /** The sessions that say that it goes on from them, where it does not name them. */
   readonly claimedBy: readonly string[];
+  /** Whether a row could not be read in a transcript that calls were copied from. */
+  readonly isCopyUnsure: boolean;
   /** The rows of calls in its agents' files that belong to other sessions. */
   readonly elsewhere: readonly Extract<Row, { kind: 'call' }>[];
   /** The places of the rows that could not be read. */
@@ -135,15 +140,15 @@ async function toAgents(
   for (const file of files) {
     const { agentType, isFork, parentAgentId } = await readMeta(fs, file);
     const starter = rowsOf.get(parentAgentId ?? '') ?? main;
-    const rows = ownRows(file.rows, isFork === true ? starter : []).filter(
-      (row) => 'uuid' in row && (row.session ?? file.session) === session,
-    );
+    const own = ownRows(file.rows, isFork === true ? starter : []);
+    const { rows, isBriefElsewhere } = rowsOfSession(own, file.session, session);
     if (rows.length > 0 || file.session === session) {
       agents.push({
         id: file.id,
         type: platformName.safeParse(agentType).data ?? 'type-not-known',
         run: runOf(file.folder),
         home: file.session,
+        isBriefElsewhere,
         rows,
       });
     }
@@ -239,6 +244,7 @@ async function readBelow(
       .flatMap(({ rows }) => rows)
       .filter((row) => row.kind === 'call')
       .filter(({ session }) => session !== undefined && session !== id),
+    isCopyUnsure: read.value.slice(0, copied.length).some((file) => file.unreadable.length > 0),
     unreadable: [main, ...read.value, compactions.value].flatMap(({ unreadable }) => unreadable),
   });
 }

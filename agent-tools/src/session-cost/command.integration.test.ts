@@ -235,7 +235,7 @@ describe('session-cost', () => {
       });
 
       expect(output).toContain(
-        `- Session ${EARLIER} says that this one goes on from it, and this one does not. Calls copied from it may be in this sum.`,
+        `- Session ${EARLIER} says that this one goes on from it, and this one does not. Calls copied from it may be in this sum. Its agents' files were not read, and may hold calls of this session that are not in this sum.`,
       );
       expect(output).toContain('Sum: $24.00, and may hold calls copied from another session');
     });
@@ -265,7 +265,7 @@ describe('session-cost', () => {
 
         const { output } = await run(files);
         expect(output).toContain(
-          `  a01  builder  ${at('08')} to ${at('10')}  1 turn  brief of 5 characters  context cut 0 times  $20.00`,
+          `  a01  builder  ${at('08')} to ${at('10')}  1 turn  brief in another session  context cut 0 times  $20.00`,
         );
         expect(output).toContain('Agents together: 1 agent, 1 turn, $20.00');
         expect(output).toContain(
@@ -286,6 +286,21 @@ describe('session-cost', () => {
         }
       },
     );
+
+    it('gives the size of a brief of its own, whichever folder holds the file', async () => {
+      const { output } = await run({
+        [`${EARLIER}.jsonl`]: '',
+        [`${SESSION}.jsonl`]: lines([derived([EARLIER, 'resume'])]),
+        [`${EARLIER}/subagents/agent-a01.jsonl`]: lines([
+          { ...user('a', '05', 'go on'), sessionId: SESSION },
+          { ...four('a1', '06'), sessionId: SESSION },
+        ]),
+      });
+
+      expect(output).toContain(
+        `  a01  type-not-known  ${at('05')} to ${at('06')}  1 turn  brief of 5 characters  context cut 0 times  $4.00`,
+      );
+    });
   });
 
   const one = usage([M, 0, 0, 0, 0]);
@@ -301,6 +316,14 @@ describe('session-cost', () => {
         [`${EARLIER}.jsonl`]: lines([four('e1', '01')]),
       },
       sum: 'Sum: $0.00',
+    },
+    {
+      name: 'a copied call may be in the sum where a row of the earlier session cannot be read',
+      files: {
+        [`${SESSION}.jsonl`]: lines([four('e1', '01'), derived([EARLIER, 'fork'])]),
+        [`${EARLIER}.jsonl`]: lines([four('e1', '01')]).slice(0, -9),
+      },
+      sum: 'Sum: $4.00, without 1 row that could not be read, and may hold calls copied from another session',
     },
     {
       name: 'a fork of the main session has neither its calls nor those copied into it',
