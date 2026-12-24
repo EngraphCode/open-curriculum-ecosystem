@@ -8,7 +8,7 @@ Before assigning responsibilities, identify the pressure the team is solving:
 
 - source-bundle parallelism;
 - review or challenge coverage;
-- git, index, commit queue, or claim scarcity;
+- claim scarcity, or git in the coordination worktree;
 - next-slice scouting;
 - liveness and inbox monitoring;
 - owner-facing decision or escalation routing;
@@ -51,8 +51,7 @@ retained claim and arming a heartbeat — only at the PDR-063 handoff. See
 A recurring singleton or critical role earns a definition — its awareness
 surface, its value-delivering behaviour, and its handoff — not just a label
 in this list. A bare label accretes no operational substance and its
-discipline erodes into tacit practice; the commit-warden monitoring duty did
-exactly this before it was defined below.
+discipline erodes into tacit practice.
 
 A multi-seat arc opens at two seats and widens only on measured throughput
 (PDR-082 §Operating default): the route names the seat-hours per merge the
@@ -89,38 +88,19 @@ commit plus the homed substance
 (`permanent-doc-is-the-consolidation-record`), with the close-of-pass
 broadcast (PDR-081 §Amendment Log).
 
-**The `marshal` / commit-warden runs the team's awareness surface.**
-In a multi-agent window only ONE agent owns `git:index/head`, runs the
-light pre-commit gate once per round, and commits the team's bundles by
-explicit pathspec (the gatekeeper-specialisation discipline). The full
-gate, `pnpm check`, runs in the push hook. Monitoring
-is not an optional extra of this role — it IS the role. The warden runs
-event-driven monitors for the lifetime of the role:
+**One seat at a time runs git in the coordination worktree**
+([`coordination-branch-rotation`](../../../rules/coordination-branch-rotation.md), Action 5).
+It commits by path the files that the other seats name to it. It watches for them: the comms
+watcher, where the team arms one, and the state of that working tree and its `HEAD`, never the
+lock file. It acts on what it sees, or does nothing
+([`collaboration-is-value-contingent`](../../../rules/collaboration-is-value-contingent.md)).
+Every other commit is made by a lane in its own worktree.
 
-- the move-1 all-channels comms watcher, where move 1 arms one — commit intents and directed
-  events arrive here;
-- a working-tree watcher — files becoming ready to commit;
-- a git-state watcher — HEAD movement and the live git processes, never the lock file.
-
-These monitors are _awareness_, the precondition for responding in time;
-do NOT mis-file them as ceremony and skip them, or the role is blind. The
-warden's value is the **behaviour** they enable: gate and commit a ready
-bundle, flag a dangerous git state, or do nothing when nothing is
-actionable — never a status emission on every tick. The
-awareness / behaviour / ceremony distinction and its consumer test are
-governed by
-[`collaboration-is-value-contingent`](../../../rules/collaboration-is-value-contingent.md).
-
-On the shared primary the warden commits through the commit queue, as every seat
-does ([`register-active-areas-at-session-open`](../../../rules/register-active-areas-at-session-open.md),
-Commit-window claims). A commit in a lane's own worktree uses neither the queue nor a
-`git:index/head` claim.
-
-The warden also owns **coordination-substrate hygiene** (owner direction
+That seat also owns **coordination-substrate hygiene** (owner direction
 2026-05-23): tracked memory-state files not under another agent's open claim
-are queued and committed opportunistically when tree-green permits and no
-higher-priority cycle waits. They have no other owner; without active warden
-hygiene they pile up across the session. Comms, comms-seen, claims, queue and
+are committed opportunistically when tree-green permits and no
+higher-priority cycle waits. They have no other owner; without that
+care they pile up across the session. Comms, comms-seen, claims and
 handoff files and the rendered shared log are untracked by design (ADR-199):
 never force one into git. What must last from a handoff record is written into
 the tracked thread record.

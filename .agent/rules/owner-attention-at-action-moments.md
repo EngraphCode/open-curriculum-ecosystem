@@ -91,14 +91,20 @@ When the agent IS at an action-moment, make it observable:
 - **`AskUserQuestion` shape**: when used at an action-moment, the options
   are action choices with stated trade-offs; the default option is named
   if the agent has a verdict.
-- **Notify at the action moment; presence is evidenced, never inferred.**
+- **Notify at the action moment; presence is measured, never inferred.**
   At a genuine owner-action moment (a PR fully green and merge-ready
   awaiting the code-owner, a blocker needing a decision, a long task
-  finished), send the notification. Treat the owner as present only when
-  a *recent actual owner message* exists — monitor ticks, CI events, task
-  notifications, and the agent's own output are never presence evidence.
-- **When the owner has said they are away, a card is a hold, not a
-  notification.** The owner's word (2026-09-08 21:1xZ, verbatim): "stop
+  finished), send the notification. The owner counts as here only when
+  `pnpm --silent agent-tools:presence` prints `here`: run it at the moment
+  you need the answer, since it goes stale in minutes. The printed word is the
+  answer: `away` and `unknown` also end with an exit code other than 0, which
+  is no failure. Where it prints `unknown`, or cannot run at all, only a
+  *recent actual owner message* counts. Monitor ticks, CI events, task notifications, and the
+  agent's own output are never presence evidence. When they say that they are
+  away or back, record it with `pnpm agent-tools:presence away` or `back`:
+  `away` outranks whatever is measured, and `back` goes back to measuring.
+- **When the owner is away, by their word or by that command, a card is a
+  hold, not a notification.** The owner's word (2026-09-08 21:1xZ, verbatim): "stop
   doing things that need approval, I am not here, you will get yourself
   stuck and do no useful work for ten hours." A blocking ask raised into an
   absent owner's session holds the seat until the owner happens past the

@@ -47,7 +47,7 @@ SKILL names the protocol shape and points at it):
    made_, _decisions deferred_. The record is a first-class artefact,
    content-addressed by `claim_id`, retained until the claim closes. The
    directory is gitignored, so the file stays on the machine
-   that wrote it: a Director absorbing a closeout homes the record's text on
+   that wrote it: a Coordinator absorbing a closeout has the record's text put on
    the thread record beside its boundary entry (done for three seats'
    handoffs, 2026-09-29; one instance).
 3. **Extend the active claim** by setting the optional
@@ -79,8 +79,8 @@ Coordinator role transitions have two distinct moments per
 [PDR-064](../../../practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md);
 conflating them creates a coordinator-less window the team cannot
 detect. Inside the authority window, from Moment 2 of acquiring the role to
-Moment 1 of releasing it, what a coordinator holding the Director role
-writes to the stream as it happens is set by the Director handoff of
+Moment 1 of releasing it, what the Coordinator
+writes to the stream as it happens is set by the section "Handoff" of
 [`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md): rulings and owner-decision answers go on the stream when they
 occur, so a successor reads the stream and the handoff record stays small.
 
@@ -104,9 +104,8 @@ conventional title _"Coordinator pre-positioning: \<outgoing\> →
 work, standing notes, and the proposed incoming coordinator (or the
 criteria for self-selection if not yet known). Pre-positioning is
 information transfer only — the outgoing coordinator retains all
-routing authority, all scheduled coordinator-loop ticks, all
-reviewer-dispatch authority, and all commit-window mediation
-authority.
+routing authority, all scheduled coordinator-loop ticks, and all
+reviewer-dispatch authority.
 
 **Moment 2 — Active-acknowledgement (authority transfer).** Authority
 transfers only when the incoming coordinator broadcasts a distinct
@@ -137,17 +136,12 @@ duty rides the (re-broadcast if stale) Moment 1 pre-positioning
 event to the owner-designated pickup.
 
 **Singleton-authority roles beyond coordinator.** The same two-moments
-discipline governs any singleton-authority role — notably the
-`commit-warden` (the one owner of `git:index/head`). The invariant is
+discipline governs any singleton-authority role, such as the one seat that
+runs git in the coordination worktree. The invariant is
 **exactly one holder at all times**: never zero (a gap — for a coordinator,
-work goes unrouted; for a warden, commits stall) and never two (a collision —
-contending pre-commit gates, the singleton-per-window violation). The
-outgoing holder's claim and window close only once the incoming holder's
-claim is open and their active-acknowledgement has landed. Worked instance:
-the 2026-06-06 commit-warden handoff (Dusky → Pearly) — the outgoing
-warden's `git:index/head` claim closed as the incoming warden opened theirs
-and broadcast the takeover, the outgoing warden's acknowledgement mirroring
-Moment 2.
+work goes unrouted; for that seat, commits stall) and never two (a collision —
+two seats in one index). The outgoing holder's claim closes only once the
+incoming holder's claim is open and their active-acknowledgement has landed.
 
 **Intersection with PDR-063.** When the owner calls the outgoing
 coordinator's handoff mid-cycle, BOTH protocols fire. The
@@ -171,7 +165,7 @@ owner's call) → Moment 1 → Step 5; the incoming coordinator supplies
 Moment 2 at pickup — the claimless path never bypasses the owner's
 call.
 
-The Director snapshot is a record, never a roster: Forge herds Vapor found that "the Director
-snapshot names past seats; live comms shows their closeout, so it is not a roster", so the live
+The Coordinator's snapshot is a record, never a roster: Forge herds Vapor found that it named past
+seats whose closeout the live comms showed, so the live
 roster is read from the comms stream and the claims registry (the seat's reading of 2026-09-24,
 event 9abff88d).

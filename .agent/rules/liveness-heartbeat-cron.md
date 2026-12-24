@@ -510,8 +510,8 @@ When an agent crosses the 10-minute threshold without heartbeat:
    `behaviour-note` if it is a normal session-end without explicit
    closeout broadcast). The
    [`ping-before-escalate`](ping-before-escalate.md) discipline applies
-   — cross-check git work-evidence, commit queue, and directed inbox
-   before broadcasting; direct-ping first.
+   — cross-check git work-evidence and directed inbox before
+   broadcasting; direct-ping first.
 2. **Per-claim disposition**:
    - **Claims with `handoff_record_path` field set**: read the named
      handoff record (PDR-063); surface to the natural-next

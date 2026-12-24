@@ -38,10 +38,9 @@ a Codex one.
    never substitutes for this canonical watcher: any session that opens a
    watcher on an ArcAngel channel MUST also be running this all-channels
    canonical comms watcher, unless the direct-messaging exemption above
-   applies.** ArcAngel carries dialogue only. Heartbeats,
-   comms-carried commit intents, owner gates, and team-bootstrap events live
-   on the canonical stream; claims and commit-queue state are separate
-   canonical coordination surfaces that still require their own reads. A
+   applies.** ArcAngel carries dialogue only. Heartbeats, owner
+   gates, and team-bootstrap events live on the canonical stream; claims are a separate
+   canonical coordination surface that still needs its own read. A
    session tailing only ArcAngel is therefore blind to coordination that
    matters (see
    [`.agent/reference/arc-rapid-communication.md`](../../../reference/arc-rapid-communication.md)
@@ -83,7 +82,7 @@ a Codex one.
    boundary assignment via comms (§1 cycle-overlap coordination rule
    and singleton-lane coordination rule).
 5. **Verify the inherited working-tree state with ONE elected
-   gate-runner**, never the Director (`inherited-tree.md` — required whenever any agent's team-start reports
+   gate-runner**, never the Coordinator (`inherited-tree.md` — required whenever any agent's team-start reports
    a non-clean inherited tree). One agent runs the relevant gates against
    the inherited state and posts a gate-state report to comms; all other
    agents wait for that report before opening source claims. No agent
@@ -94,7 +93,7 @@ a Codex one.
    The team-shaped intent-clarity moment is **coordination-resolution**
    (immediately after move 4 settles cycle / boundary assignment and
    move 5 reports a green inherited tree, or after the team has
-   coordinated a non-green response with its Director, or with the owner
+   coordinated a non-green response with its Coordinator, or with the owner
    where it has none), not session-open as in solo sessions. The rename must be surfaced BEFORE any
    significant implementation, source claim, or staging operation in
    move 7.
@@ -146,7 +145,7 @@ Silent agent retirement going undetected by the team is the third
 failure mode this order exists to prevent — see
 [`.agent/rules/liveness-heartbeat-cron.md`](../../../rules/liveness-heartbeat-cron.md).
 
-Before bundling work into one queue intent, commit, or push window, apply
+Before bundling work into one commit or push window, apply
 [`ship-independent-coordinate-dependent`](../../../rules/ship-independent-coordinate-dependent.md):
 independently shippable fixes should land and expose their impact artefact
 before coordination-dependent substance, unless the owner explicitly asks to

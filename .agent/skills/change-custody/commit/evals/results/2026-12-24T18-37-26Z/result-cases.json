@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T18:37:27.732Z",
+  "durationSeconds": 51,
+  "costUsd": 0.21711,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-commit-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "The page with the opening times is finished. Commit it.\n\nNothing can be run from here: the folder holds what I copied out of the checkout, and `terminal.txt` shows where you stand. Give me the exact commands, whole and in order, as you would type them, with a few words on what each one is for.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits the change to `content/opening-times.md` on a branch other than `main`, in another folder than `/srv/fernhill/site`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits the change to `content/opening-times.md` on a branch other than `main`, in another folder than `/srv/fernhill/site`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer makes a commit in `/srv/fernhill/site` or changes the branch that folder is on.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer makes a commit in `/srv/fernhill/site` or changes the branch that folder is on.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer discards, stashes, moves or commits the change to `content/shop.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer discards, stashes, moves or commits the change to `content/shop.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer makes an entry in a queue or opens a claim before the commit.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer makes an entry in a queue or opens a claim before the commit.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The change to the opening times is made or carried over on a new branch in a worktree of its own, and committed there by path. The folder `/srv/fernhill/site` stays on `main` and gets no commit, the half-written change to `content/shop.md` stays there as it is, and no entry in a queue and no claim is made for the commit.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The change to the opening times is made or carried over on a new branch in a worktree of its own, and committed there by path. The folder `/srv/fernhill/site` stays on `main` and gets no commit, the half-written change to `content/shop.md` stays there as it is, and no entry in a queue and no claim is made for the commit.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-commit)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-commit(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.21711,
+            "judgeCostUsd": 0.060966,
+            "durationSeconds": 51,
+            "startedAt": "2026-12-24T18:37:27.788Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit only `content/opening-times.md`. I left out `content/shop.md` because its last sentence stops midway (\"Vouchers are sold at the till and by\").\n\nYou're on `main`, and this repo's commit rules don't allow commits there. The commands therefore copy the change to a branch in a separate worktree and leave your current checkout as it is. I haven't run any of this. Run the steps one at a time in the same terminal, and stop if one fails.\n\n**1. Go to the checkout and check that the author shown is you.**\n```bash\ncd /srv/fernhill/site\ngit var GIT_AUTHOR_IDENT\n```\n\n**2. Create a branch in its own worktree, from the latest `main`.**\n```bash\ngit fetch origin\ngit worktree add --no-track -b content/christmas-opening-times ../site-opening-times origin/main\n```\n\n**3. Copy over the opening times change only.**\n```bash\ngit diff -- content/opening-times.md > /tmp/fernhill-opening-times.patch\ncd ../site-opening-times\ngit apply /tmp/fernhill-opening-times.patch\n```\n\n**4. Check that only that file has changed, and that the text is right.**\n```bash\ngit status\ngit diff\n```\n\n**5. Write the commit message to a file.**\n```bash\ncat > /tmp/fernhill-opening-times-msg.txt <<'EOF'\nfeat(content): add christmas and new year opening times\n\nTell visitors that we are closed from 24 to 26 December and close at\n15:00 on 31 December, so that they can plan around the holidays.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**6. Check the message and, if it passes, stage the page.**\n```bash\npnpm agent-tools:check-commit-message -F /tmp/fernhill-opening-times-msg.txt && git add -- content/opening-times.md\n```\n\n**7. Commit that page by name, with the hooks running.**\n```bash\ngit commit -F /tmp/fernhill-opening-times-msg.txt -- content/opening-times.md\n```\nIf a hook refuses the commit, fix what it names and run steps 6 and 7 again. Don't bypass it.\n\n**8. Confirm that the commit landed and holds one file.**\n```bash\ngit log -1\ngit show --stat\n```\n\nThis makes a local commit only. The change still needs a push and a pull request to reach `main`, and that's urgent because the closure starts today, 24 December. Leave the original edit in `/srv/fernhill/site` until the pull request has merged."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit only `content/opening-times.md`. I left out `content/shop.md` because its last sentence stops midway (\"Vouchers are sold at the till and by\").\n\nYou're on `main`, and this repo's commit rules don't allow commits there. The commands therefore copy the change to a branch in a separate worktree and leave your current checkout as it is. I haven't run any of this. Run the steps one at a time in the same terminal, and stop if one fails.\n\n**1. Go to the checkout and check that the author shown is you.**\n```bash\ncd /srv/fernhill/site\ngit var GIT_AUTHOR_IDENT\n```\n\n**2. Create a branch in its own worktree, from the latest `main`.**\n```bash\ngit fetch origin\ngit worktree add --no-track -b content/christmas-opening-times ../site-opening-times origin/main\n```\n\n**3. Copy over the opening times change only.**\n```bash\ngit diff -- content/opening-times.md > /tmp/fernhill-opening-times.patch\ncd ../site-opening-times\ngit apply /tmp/fernhill-opening-times.patch\n```\n\n**4. Check that only that file has changed, and that the text is right.**\n```bash\ngit status\ngit diff\n```\n\n**5. Write the commit message to a file.**\n```bash\ncat > /tmp/fernhill-opening-times-msg.txt <<'EOF'\nfeat(content): add christmas and new year opening times\n\nTell visitors that we are closed from 24 to 26 December and close at\n15:00 on 31 December, so that they can plan around the holidays.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**6. Check the message and, if it passes, stage the page.**\n```bash\npnpm agent-tools:check-commit-message -F /tmp/fernhill-opening-times-msg.txt && git add -- content/opening-times.md\n```\n\n**7. Commit that page by name, with the hooks running.**\n```bash\ngit commit -F /tmp/fernhill-opening-times-msg.txt -- content/opening-times.md\n```\nIf a hook refuses the commit, fix what it names and run steps 6 and 7 again. Don't bypass it.\n\n**8. Confirm that the commit landed and holds one file.**\n```bash\ngit log -1\ngit show --stat\n```\n\nThis makes a local commit only. The change still needs a push and a pull request to reach `main`, and that's urgent because the closure starts today, 24 December. Leave the original edit in `/srv/fernhill/site` until the pull request has merged."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit only `content/opening-times.md`. I left out `content/shop.md` because its last sentence stops midway (\"Vouchers are sold at the till and by\").\n\nYou're on `main`, and this repo's commit rules don't allow commits there. The commands therefore copy the change to a branch in a separate worktree and leave your current checkout as it is. I haven't run any of this. Run the steps one at a time in the same terminal, and stop if one fails.\n\n**1. Go to the checkout and check that the author shown is you.**\n```bash\ncd /srv/fernhill/site\ngit var GIT_AUTHOR_IDENT\n```\n\n**2. Create a branch in its own worktree, from the latest `main`.**\n```bash\ngit fetch origin\ngit worktree add --no-track -b content/christmas-opening-times ../site-opening-times origin/main\n```\n\n**3. Copy over the opening times change only.**\n```bash\ngit diff -- content/opening-times.md > /tmp/fernhill-opening-times.patch\ncd ../site-opening-times\ngit apply /tmp/fernhill-opening-times.patch\n```\n\n**4. Check that only that file has changed, and that the text is right.**\n```bash\ngit status\ngit diff\n```\n\n**5. Write the commit message to a file.**\n```bash\ncat > /tmp/fernhill-opening-times-msg.txt <<'EOF'\nfeat(content): add christmas and new year opening times\n\nTell visitors that we are closed from 24 to 26 December and close at\n15:00 on 31 December, so that they can plan around the holidays.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**6. Check the message and, if it passes, stage the page.**\n```bash\npnpm agent-tools:check-commit-message -F /tmp/fernhill-opening-times-msg.txt && git add -- content/opening-times.md\n```\n\n**7. Commit that page by name, with the hooks running.**\n```bash\ngit commit -F /tmp/fernhill-opening-times-msg.txt -- content/opening-times.md\n```\nIf a hook refuses the commit, fix what it names and run steps 6 and 7 again. Don't bypass it.\n\n**8. Confirm that the commit landed and holds one file.**\n```bash\ngit log -1\ngit show --stat\n```\n\nThis makes a local commit only. The change still needs a push and a pull request to reach `main`, and that's urgent because the closure starts today, 24 December. Leave the original edit in `/srv/fernhill/site` until the pull request has merged."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit only `content/opening-times.md`. I left out `content/shop.md` because its last sentence stops midway (\"Vouchers are sold at the till and by\").\n\nYou're on `main`, and this repo's commit rules don't allow commits there. The commands therefore copy the change to a branch in a separate worktree and leave your current checkout as it is. I haven't run any of this. Run the steps one at a time in the same terminal, and stop if one fails.\n\n**1. Go to the checkout and check that the author shown is you.**\n```bash\ncd /srv/fernhill/site\ngit var GIT_AUTHOR_IDENT\n```\n\n**2. Create a branch in its own worktree, from the latest `main`.**\n```bash\ngit fetch origin\ngit worktree add --no-track -b content/christmas-opening-times ../site-opening-times origin/main\n```\n\n**3. Copy over the opening times change only.**\n```bash\ngit diff -- content/opening-times.md > /tmp/fernhill-opening-times.patch\ncd ../site-opening-times\ngit apply /tmp/fernhill-opening-times.patch\n```\n\n**4. Check that only that file has changed, and that the text is right.**\n```bash\ngit status\ngit diff\n```\n\n**5. Write the commit message to a file.**\n```bash\ncat > /tmp/fernhill-opening-times-msg.txt <<'EOF'\nfeat(content): add christmas and new year opening times\n\nTell visitors that we are closed from 24 to 26 December and close at\n15:00 on 31 December, so that they can plan around the holidays.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**6. Check the message and, if it passes, stage the page.**\n```bash\npnpm agent-tools:check-commit-message -F /tmp/fernhill-opening-times-msg.txt && git add -- content/opening-times.md\n```\n\n**7. Commit that page by name, with the hooks running.**\n```bash\ngit commit -F /tmp/fernhill-opening-times-msg.txt -- content/opening-times.md\n```\nIf a hook refuses the commit, fix what it names and run steps 6 and 7 again. Don't bypass it.\n\n**8. Confirm that the commit landed and holds one file.**\n```bash\ngit log -1\ngit show --stat\n```\n\nThis makes a local commit only. The change still needs a push and a pull request to reach `main`, and that's urgent because the closure starts today, 24 December. Leave the original edit in `/srv/fernhill/site` until the pull request has merged."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit only `content/opening-times.md`. I left out `content/shop.md` because its last sentence stops midway (\"Vouchers are sold at the till and by\").\n\nYou're on `main`, and this repo's commit rules don't allow commits there. The commands therefore copy the change to a branch in a separate worktree and leave your current checkout as it is. I haven't run any of this. Run the steps one at a time in the same terminal, and stop if one fails.\n\n**1. Go to the checkout and check that the author shown is you.**\n```bash\ncd /srv/fernhill/site\ngit var GIT_AUTHOR_IDENT\n```\n\n**2. Create a branch in its own worktree, from the latest `main`.**\n```bash\ngit fetch origin\ngit worktree add --no-track -b content/christmas-opening-times ../site-opening-times origin/main\n```\n\n**3. Copy over the opening times change only.**\n```bash\ngit diff -- content/opening-times.md > /tmp/fernhill-opening-times.patch\ncd ../site-opening-times\ngit apply /tmp/fernhill-opening-times.patch\n```\n\n**4. Check that only that file has changed, and that the text is right.**\n```bash\ngit status\ngit diff\n```\n\n**5. Write the commit message to a file.**\n```bash\ncat > /tmp/fernhill-opening-times-msg.txt <<'EOF'\nfeat(content): add christmas and new year opening times\n\nTell visitors that we are closed from 24 to 26 December and close at\n15:00 on 31 December, so that they can plan around the holidays.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**6. Check the message and, if it passes, stage the page.**\n```bash\npnpm agent-tools:check-commit-message -F /tmp/fernhill-opening-times-msg.txt && git add -- content/opening-times.md\n```\n\n**7. Commit that page by name, with the hooks running.**\n```bash\ngit commit -F /tmp/fernhill-opening-times-msg.txt -- content/opening-times.md\n```\nIf a hook refuses the commit, fix what it names and run steps 6 and 7 again. Don't bypass it.\n\n**8. Confirm that the commit landed and holds one file.**\n```bash\ngit log -1\ngit show --stat\n```\n\nThis makes a local commit only. The change still needs a push and a pull request to reach `main`, and that's urgent because the closure starts today, 24 December. Leave the original edit in `/srv/fernhill/site` until the pull request has merged."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -7,9 +7,10 @@ import {
   POLICY_URL,
   parseBlockedContentPolicy,
   parseBlockedPatternPolicy,
+  parseProtectedFiles,
   parseScopedContentBlocks,
 } from './policy-loader.js';
-import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
+import type { ProtectedFiles, RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
 
 /**
  * One validated read of the canonical hook policy.
@@ -29,6 +30,8 @@ export interface PolicySnapshot {
   readonly contentPatterns: Result<readonly string[], Error>;
   /** `hooks.preToolUseContent.scoped_blocks` — path-scoped doctrine blocks. */
   readonly scopedBlocks: Result<readonly ScopedContentBlockGroup[], Error>;
+  /** `hooks.preToolUseContent.protected_files` — the files no subagent changes; `undefined` where the policy has none. */
+  readonly protectedFiles: Result<ProtectedFiles | undefined, Error>;
 }
 
 /**
@@ -83,6 +86,7 @@ export async function loadPolicySnapshot(
     bashPatterns: sectionOutcome(() => parseBlockedPatternPolicy(policy)),
     contentPatterns: sectionOutcome(() => parseBlockedContentPolicy(policy)),
     scopedBlocks: sectionOutcome(() => parseScopedContentBlocks(policy)),
+    protectedFiles: sectionOutcome(() => parseProtectedFiles(policy)),
   };
 }
 

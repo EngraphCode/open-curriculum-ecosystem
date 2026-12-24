@@ -25,8 +25,8 @@ aspirations).
   alone.** The host's planning ontology now governs a second kind of plan. Plans
   of that kind state their own state, because such a plan holds current intent,
   and work under one starts only when the line upwards from it reaches something
-  that the owner has agreed or, through a critical advisory, ends at a thing the
-  host runs. This entry records a fact, and claims no ruling of the owner.
+  that the owner has agreed or, through upkeep, ends at a thing in use. This entry
+  records a fact, and claims no ruling of the owner.
 
 - **2026-07-23 amendment — lifecycle-lane realisation superseded in the source
   host (Heron lifts Summit / claude / claude-fable-5; records the owner-ratified

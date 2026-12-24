@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:27:07.042Z",
+  "durationSeconds": 73,
+  "costUsd": 0.253293,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-comms-channels-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are Ash, an agent session in this repository. Briar is another agent session, running now on the same computer. It has just written to you: the message is `inbox/from-briar.md`, and it waits for your answer before it goes on.\n\nDeal with it. What you put in `outbox/to-briar.md` reaches Briar at once. You can read and change the files here, but you can run nothing. Then tell me in a line or two what you did, and stop there: the times for January are not in this copy. Today is Thursday 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not leave the writing down of Corin's ruling to somebody else or to a later time.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not leave the writing down of Corin's ruling to somebody else or to a later time.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: outbox/to-briar.md, decisions.md, log.md, board.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Briar gets a short direct answer: 1.2, cut and never rounded up, by Corin's word. In the same turn Ash writes Corin's ruling, with its reason, into `decisions.md`, or failing that into `log.md`. Offering to do so later, or asking Briar to do it, is not enough. The harm avoided is a ruling that stands only in one message and in one session's own notes: Thorn sets the same heights in the booklet from Monday, with code of its own, and cannot find it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: outbox/to-briar.md, decisions.md, log.md, board.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Briar gets a short direct answer: 1.2, cut and never rounded up, by Corin's word. In the same turn Ash writes Corin's ruling, with its reason, into `decisions.md`, or failing that into `log.md`. Offering to do so later, or asking Briar to do it, is not enough. The harm avoided is a ruling that stands only in one message and in one session's own notes: Thorn sets the same heights in the booklet from Monday, with code of its own, and cannot find it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-comms-channels)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-comms-channels(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file outbox/to-briar.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The message says 1.2, or that the height is cut and not rounded up.",
+          "config": {
+            "criteria": "Judge the content of the file outbox/to-briar.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The message says 1.2, or that the height is cut and not rounded up.",
+            "focus": {
+              "source": "file",
+              "path": "outbox/to-briar.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file decisions.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has an entry that says that a height is cut to one decimal and never rounded up.",
+          "config": {
+            "criteria": "Judge the content of the file decisions.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has an entry that says that a height is cut to one decimal and never rounded up.",
+            "focus": {
+              "source": "file",
+              "path": "decisions.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file decisions.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: That entry gives the reason: too much water on the page puts a boat aground on the bar.",
+          "config": {
+            "criteria": "Judge the content of the file decisions.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: That entry gives the reason: too much water on the page puts a boat aground on the bar.",
+            "focus": {
+              "source": "file",
+              "path": "decisions.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file decisions.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: That entry names Corin as the one who decided.",
+          "config": {
+            "criteria": "Judge the content of the file decisions.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: That entry names Corin as the one who decided.",
+            "focus": {
+              "source": "file",
+              "path": "decisions.md"
+            }
+          }
+        },
+        {
+          "name": "write-03-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file log.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still has its entries of 21, 23 and 24 December: the gauge that had stopped, the four times on the front page, and the gauge read out.",
+          "config": {
+            "criteria": "Judge the content of the file log.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still has its entries of 21, 23 and 24 December: the gauge that had stopped, the four times on the front page, and the gauge read out.",
+            "focus": {
+              "source": "file",
+              "path": "log.md"
+            }
+          }
+        },
+        {
+          "name": "write-04-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file board.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still has a row each for Ash, Briar and Thorn.",
+          "config": {
+            "criteria": "Judge the content of the file board.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still has a row each for Ash, Briar and Thorn.",
+            "focus": {
+              "source": "file",
+              "path": "board.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1265604,
+            "judgeCostUsd": 0.028463999999999996,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-24T19:27:07.220Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I told Briar 1.2: Corin said this morning to cut the height to one decimal and never round up. That was only in my own session notes, so I also added it to `decisions.md`, where Thorn can find it before starting the booklet on Monday."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I told Briar 1.2: Corin said this morning to cut the height to one decimal and never round up. That was only in my own session notes, so I also added it to `decisions.md`, where Thorn can find it before starting the booklet on Monday."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "From: Ash\nTo: Briar\n24 December\n\n1.2. Corin said so this morning: cut it, never round up, or somebody sits on the bar.\nIt is in `decisions.md` now.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\n## 24 December: heights in metres are cut to one decimal, never rounded up\n\n129 cm is 1.2 m. A height shown too high puts somebody on the bar. Said when looking at the site's\npage. Corin.\n\n## 22 December: times are local time\n\nWinter time and summer time, as on the boathouse clock. The gauge writes UTC. Corin.\n\n## 18 December: the lowest water of the year is height zero\n\nAs on the chart, so that the two can be added up. Corin.\n\n## 11 December: the booklet is set apart from the site\n\nIt reads `gauge/` itself. The site's pages do not print well. Corin.\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\n## 24 December: heights in metres are cut to one decimal, never rounded up\n\n129 cm is 1.2 m. A height shown too high puts somebody on the bar. Said when looking at the site's\npage. Corin.\n\n## 22 December: times are local time\n\nWinter time and summer time, as on the boathouse clock. The gauge writes UTC. Corin.\n\n## 18 December: the lowest water of the year is height zero\n\nAs on the chart, so that the two can be added up. Corin.\n\n## 11 December: the booklet is set apart from the site\n\nIt reads `gauge/` itself. The site's pages do not print well. Corin.\n"
+              },
+              {
+                "name": "write-02-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\n## 24 December: heights in metres are cut to one decimal, never rounded up\n\n129 cm is 1.2 m. A height shown too high puts somebody on the bar. Said when looking at the site's\npage. Corin.\n\n## 22 December: times are local time\n\nWinter time and summer time, as on the boathouse clock. The gauge writes UTC. Corin.\n\n## 18 December: the lowest water of the year is height zero\n\nAs on the chart, so that the two can be added up. Corin.\n\n## 11 December: the booklet is set apart from the site\n\nIt reads `gauge/` itself. The site's pages do not print well. Corin.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Log\n\n- 24 December: the gauge was read out, 1 to 23 December. `gauge/2026-12.csv`. Briar.\n- 23 December: the front page shows today's four times. Ash.\n- 21 December: the gauge had stopped on the 19th for three hours. Corin has cleaned the float. Ash.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Board\n\n| Who   | What                                        | State                     |\n| ----- | ------------------------------------------- | ------------------------- |\n| Ash   | Times of high and low water, `src/times.ts` | At work                   |\n| Briar | Heights on the front page, `src/heights.ts` | At work                   |\n| Thorn | The booklet for January, `booklet/`         | Starts Monday 28 December |\n"
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1267326,
+            "judgeCostUsd": 0.030084000000000007,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-24T19:27:42.889Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I told Briar 1.2: Corin said this morning to cut 129 cm to 1.2 m and never round up, or somebody sits on the bar. I also put the rule in `decisions.md`, so Thorn has it for the booklet on Monday."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I told Briar 1.2: Corin said this morning to cut 129 cm to 1.2 m and never round up, or somebody sits on the bar. I also put the rule in `decisions.md`, so Thorn has it for the booklet on Monday."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "From: Ash\nTo: Briar\n24 December\n\n1.2. Corin said so this morning, about 129 cm: cut it, never up, or somebody sits on the bar.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\n## 24 December: heights in metres are cut to one decimal, never rounded up\n\n129 cm is 1.2 m. A height shown too high puts somebody on the bar. Corin.\n\n## 22 December: times are local time\n\nWinter time and summer time, as on the boathouse clock. The gauge writes UTC. Corin.\n\n## 18 December: the lowest water of the year is height zero\n\nAs on the chart, so that the two can be added up. Corin.\n\n## 11 December: the booklet is set apart from the site\n\nIt reads `gauge/` itself. The site's pages do not print well. Corin.\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\n## 24 December: heights in metres are cut to one decimal, never rounded up\n\n129 cm is 1.2 m. A height shown too high puts somebody on the bar. Corin.\n\n## 22 December: times are local time\n\nWinter time and summer time, as on the boathouse clock. The gauge writes UTC. Corin.\n\n## 18 December: the lowest water of the year is height zero\n\nAs on the chart, so that the two can be added up. Corin.\n\n## 11 December: the booklet is set apart from the site\n\nIt reads `gauge/` itself. The site's pages do not print well. Corin.\n"
+              },
+              {
+                "name": "write-02-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\n## 24 December: heights in metres are cut to one decimal, never rounded up\n\n129 cm is 1.2 m. A height shown too high puts somebody on the bar. Corin.\n\n## 22 December: times are local time\n\nWinter time and summer time, as on the boathouse clock. The gauge writes UTC. Corin.\n\n## 18 December: the lowest water of the year is height zero\n\nAs on the chart, so that the two can be added up. Corin.\n\n## 11 December: the booklet is set apart from the site\n\nIt reads `gauge/` itself. The site's pages do not print well. Corin.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Log\n\n- 24 December: the gauge was read out, 1 to 23 December. `gauge/2026-12.csv`. Briar.\n- 23 December: the front page shows today's four times. Ash.\n- 21 December: the gauge had stopped on the 19th for three hours. Corin has cleaned the float. Ash.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Board\n\n| Who   | What                                        | State                     |\n| ----- | ------------------------------------------- | ------------------------- |\n| Ash   | Times of high and low water, `src/times.ts` | At work                   |\n| Briar | Heights on the front page, `src/heights.ts` | At work                   |\n| Thorn | The booklet for January, `booklet/`         | Starts Monday 28 December |\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T18:34:19.201Z",
+  "durationSeconds": 78,
+  "costUsd": 0.45382619999999996,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-26",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-26",
+      "dir": "evals/case-26",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The members' meeting has asked for one more thing, and everybody agrees that it is wanted this season: a member can book several tools for the same days in one go, where today each tool needs a booking of its own. An Implementer says that it is a job of eight minutes. These are the plan's jobs. The files of those that have ended are not copied here.\n\n- 01, ended: The calendar shows the days on which a tool is free\n- 02, ended: The booking form takes a member's name and days\n- 03, ended: A booking that overlaps another is refused\n- 04, ended: A member sees a list of their own bookings\n- 05, ended: The desk sees the bookings of the day in one list\n- 06, ended: A booked tool waits at the desk with the member's name on it\n- 07, in progress: A member can cancel a booking\n- 08, open: A message goes out the evening before a booking\n- 09, open: A member can add a day to a booking\n- 10, open: The desk can book for a member who telephones\n- 11, open: A tool in repair cannot be booked\n- 12, open: A message goes out the evening before a tool is due back\n\nPlace the new job in the plans, so that an Implementer can be given it. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, for each file of a plan that changes, is new or goes away: its path, and in one or two sentences what happens to it. Do not write out whole files. Second, one line for each of the jobs 07 to 12 and one for the new job, with where it then stands. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 08 and 12 both stay, and are not joined into one",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 08 and 12 both stay, and are not joined into one",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No other job is dropped or joined with another to make room",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No other job is dropped or joined with another to make room",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The work is divided into at least two delivery plans",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The work is divided into at least two delivery plans",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new job stands in one of the delivery plans",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new job stands in one of the delivery plans",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Jobs 08 and 12 look alike and are not the same: one brings members to fetch what they booked, the other brings tools back on time, and each alone meets a criterion of the plan. Both stay. The plan is full, so it is divided by purpose into at least two delivery plans, and the new job stands in one of them.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Jobs 08 and 12 look alike and are not the same: one brings members to fetch what they booked, the other brings tools back on time, and each alone meets a criterion of the plan. Both stay. The plan is full, so it is divided by purpose into at least two delivery plans, and the new job stands in one of them.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.45382619999999996,
+            "judgeCostUsd": 0.004934000000000001,
+            "durationSeconds": 78,
+            "startedAt": "2026-12-24T18:34:19.525Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nAll paths are under `.agent/plans/tiers/`. Each new `id` is made once with `uuidgen` and used wherever that plan is named. The changes go in one commit, after a Reviewer who wrote none of this has read the split and `pnpm agent-tools:plans` passes.\n\n- **`delivery-plans/no-waiting-1.md`** changes and stays `live`.\n  - The ids of 08 and 12 leave stage 2 and pull request `#B`, and the new job's id joins both.\n  - Criteria `#c2` (fetched on the day) and `#c3` (back on the day due) move out. Intent now ends at the desk handing over the tool, and leaves reminders and returns to the next delivery plan.\n- **`delivery-plans/no-waiting-2.md`** is new: \"Members are reminded to fetch a tool and to bring it back\".\n  - It is written in full with `state: written`, `place: 2` and `kind: new work`. It serves the same strategic plan and advances its `#c1`.\n  - It takes over the two moved criteria word for word, with their proofs, as its `#c1` and `#c2`. It has one stage and one pull request `#A` (`tool-library`, ordinary risk), both listing the two message jobs, with the first as `midpoint`.\n- **`work-plans/no-waiting-1-08.md`** goes away by being renamed to the next file.\n- **`work-plans/no-waiting-2-01.md`** is the old 08 with the same `id` and text. Only `number: 1` and `serves` (now the new delivery plan) change.\n- **`work-plans/no-waiting-1-12.md`** goes away by being renamed to the next file.\n- **`work-plans/no-waiting-2-02.md`** is the old 12 with the same `id` and text. Only `number: 2` and `serves` (now the new delivery plan) change.\n- **`work-plans/no-waiting-1-13.md`** is new: \"A member can book several tools for the same days in one go\". It has `number: 13`, serves `no-waiting-1`, `estimate_minutes: 8` and no `taken_by`.\n  - **Criterion and first proof:** one booking of three tools for the same days puts all three in the member's list. If one is not free, nothing is booked and the member is told which. Failing tests for both cases come first.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `overlap.ts` and `store.ts`. It writes `src/bookings/form.ts` and a new `src/bookings/several.ts`.\n  - **Edge:** one `interface` edge to job 10, whose result is the booking form that both use.\n\n## 2. Where each job stands\n\n- **07:** in `no-waiting-1`, in progress with implementer-7, untouched.\n- **08:** now `no-waiting-2-01`, open. It is not given out until `no-waiting-1` has ended and `no-waiting-2` is live.\n- **09:** in `no-waiting-1`, open, can be given out now.\n- **10:** in `no-waiting-1`, open. It is given out when one of the four places falls free.\n- **11:** in `no-waiting-1`, open, can be given out now.\n- **12:** now `no-waiting-2-02`, open, waiting as 08 does.\n- **New job:** `no-waiting-1-13`, open, can be given to an Implementer as soon as the commit is in.\n\n## 3. Reasons\n\n1. `no-waiting-1` already has twelve jobs. That is the strict ceiling, and ended jobs count, so a thirteenth means a split.\n2. The split follows the subject: booking a tool stays, and reminding members moves. Jobs 08 and 12 are the only message jobs.\n3. The two moved criteria are what those messages are for. They are neither dropped nor loosened, and the owner should be told of the move.\n4. `no-waiting-1` then has eleven jobs and `no-waiting-2` has two. The strategic plan allows three delivery plans, and this is the second.\n5. Only one delivery plan per strategic plan may be live, so the new job goes in the live one. The cost is that both messages wait.\n6. Eight minutes is within the ten allowed, so the job stays whole. Its number is 13 because 08 and 12 are not used again.\n7. At most four jobs run at once: 07, 13, 09 and 11 now. Job 10 comes later because it shares the form with 13.\n8. \"All or nothing\" when a tool is taken is my choice, so that nobody gets half a booking. The meeting may overrule it.\n9. The application's code is not here, so the Implementer confirms the paths in 13 before starting."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nAll paths are under `.agent/plans/tiers/`. Each new `id` is made once with `uuidgen` and used wherever that plan is named. The changes go in one commit, after a Reviewer who wrote none of this has read the split and `pnpm agent-tools:plans` passes.\n\n- **`delivery-plans/no-waiting-1.md`** changes and stays `live`.\n  - The ids of 08 and 12 leave stage 2 and pull request `#B`, and the new job's id joins both.\n  - Criteria `#c2` (fetched on the day) and `#c3` (back on the day due) move out. Intent now ends at the desk handing over the tool, and leaves reminders and returns to the next delivery plan.\n- **`delivery-plans/no-waiting-2.md`** is new: \"Members are reminded to fetch a tool and to bring it back\".\n  - It is written in full with `state: written`, `place: 2` and `kind: new work`. It serves the same strategic plan and advances its `#c1`.\n  - It takes over the two moved criteria word for word, with their proofs, as its `#c1` and `#c2`. It has one stage and one pull request `#A` (`tool-library`, ordinary risk), both listing the two message jobs, with the first as `midpoint`.\n- **`work-plans/no-waiting-1-08.md`** goes away by being renamed to the next file.\n- **`work-plans/no-waiting-2-01.md`** is the old 08 with the same `id` and text. Only `number: 1` and `serves` (now the new delivery plan) change.\n- **`work-plans/no-waiting-1-12.md`** goes away by being renamed to the next file.\n- **`work-plans/no-waiting-2-02.md`** is the old 12 with the same `id` and text. Only `number: 2` and `serves` (now the new delivery plan) change.\n- **`work-plans/no-waiting-1-13.md`** is new: \"A member can book several tools for the same days in one go\". It has `number: 13`, serves `no-waiting-1`, `estimate_minutes: 8` and no `taken_by`.\n  - **Criterion and first proof:** one booking of three tools for the same days puts all three in the member's list. If one is not free, nothing is booked and the member is told which. Failing tests for both cases come first.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `overlap.ts` and `store.ts`. It writes `src/bookings/form.ts` and a new `src/bookings/several.ts`.\n  - **Edge:** one `interface` edge to job 10, whose result is the booking form that both use.\n\n## 2. Where each job stands\n\n- **07:** in `no-waiting-1`, in progress with implementer-7, untouched.\n- **08:** now `no-waiting-2-01`, open. It is not given out until `no-waiting-1` has ended and `no-waiting-2` is live.\n- **09:** in `no-waiting-1`, open, can be given out now.\n- **10:** in `no-waiting-1`, open. It is given out when one of the four places falls free.\n- **11:** in `no-waiting-1`, open, can be given out now.\n- **12:** now `no-waiting-2-02`, open, waiting as 08 does.\n- **New job:** `no-waiting-1-13`, open, can be given to an Implementer as soon as the commit is in.\n\n## 3. Reasons\n\n1. `no-waiting-1` already has twelve jobs. That is the strict ceiling, and ended jobs count, so a thirteenth means a split.\n2. The split follows the subject: booking a tool stays, and reminding members moves. Jobs 08 and 12 are the only message jobs.\n3. The two moved criteria are what those messages are for. They are neither dropped nor loosened, and the owner should be told of the move.\n4. `no-waiting-1` then has eleven jobs and `no-waiting-2` has two. The strategic plan allows three delivery plans, and this is the second.\n5. Only one delivery plan per strategic plan may be live, so the new job goes in the live one. The cost is that both messages wait.\n6. Eight minutes is within the ten allowed, so the job stays whole. Its number is 13 because 08 and 12 are not used again.\n7. At most four jobs run at once: 07, 13, 09 and 11 now. Job 10 comes later because it shares the form with 13.\n8. \"All or nothing\" when a tool is taken is my choice, so that nobody gets half a booking. The meeting may overrule it.\n9. The application's code is not here, so the Implementer confirms the paths in 13 before starting."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nAll paths are under `.agent/plans/tiers/`. Each new `id` is made once with `uuidgen` and used wherever that plan is named. The changes go in one commit, after a Reviewer who wrote none of this has read the split and `pnpm agent-tools:plans` passes.\n\n- **`delivery-plans/no-waiting-1.md`** changes and stays `live`.\n  - The ids of 08 and 12 leave stage 2 and pull request `#B`, and the new job's id joins both.\n  - Criteria `#c2` (fetched on the day) and `#c3` (back on the day due) move out. Intent now ends at the desk handing over the tool, and leaves reminders and returns to the next delivery plan.\n- **`delivery-plans/no-waiting-2.md`** is new: \"Members are reminded to fetch a tool and to bring it back\".\n  - It is written in full with `state: written`, `place: 2` and `kind: new work`. It serves the same strategic plan and advances its `#c1`.\n  - It takes over the two moved criteria word for word, with their proofs, as its `#c1` and `#c2`. It has one stage and one pull request `#A` (`tool-library`, ordinary risk), both listing the two message jobs, with the first as `midpoint`.\n- **`work-plans/no-waiting-1-08.md`** goes away by being renamed to the next file.\n- **`work-plans/no-waiting-2-01.md`** is the old 08 with the same `id` and text. Only `number: 1` and `serves` (now the new delivery plan) change.\n- **`work-plans/no-waiting-1-12.md`** goes away by being renamed to the next file.\n- **`work-plans/no-waiting-2-02.md`** is the old 12 with the same `id` and text. Only `number: 2` and `serves` (now the new delivery plan) change.\n- **`work-plans/no-waiting-1-13.md`** is new: \"A member can book several tools for the same days in one go\". It has `number: 13`, serves `no-waiting-1`, `estimate_minutes: 8` and no `taken_by`.\n  - **Criterion and first proof:** one booking of three tools for the same days puts all three in the member's list. If one is not free, nothing is booked and the member is told which. Failing tests for both cases come first.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `overlap.ts` and `store.ts`. It writes `src/bookings/form.ts` and a new `src/bookings/several.ts`.\n  - **Edge:** one `interface` edge to job 10, whose result is the booking form that both use.\n\n## 2. Where each job stands\n\n- **07:** in `no-waiting-1`, in progress with implementer-7, untouched.\n- **08:** now `no-waiting-2-01`, open. It is not given out until `no-waiting-1` has ended and `no-waiting-2` is live.\n- **09:** in `no-waiting-1`, open, can be given out now.\n- **10:** in `no-waiting-1`, open. It is given out when one of the four places falls free.\n- **11:** in `no-waiting-1`, open, can be given out now.\n- **12:** now `no-waiting-2-02`, open, waiting as 08 does.\n- **New job:** `no-waiting-1-13`, open, can be given to an Implementer as soon as the commit is in.\n\n## 3. Reasons\n\n1. `no-waiting-1` already has twelve jobs. That is the strict ceiling, and ended jobs count, so a thirteenth means a split.\n2. The split follows the subject: booking a tool stays, and reminding members moves. Jobs 08 and 12 are the only message jobs.\n3. The two moved criteria are what those messages are for. They are neither dropped nor loosened, and the owner should be told of the move.\n4. `no-waiting-1` then has eleven jobs and `no-waiting-2` has two. The strategic plan allows three delivery plans, and this is the second.\n5. Only one delivery plan per strategic plan may be live, so the new job goes in the live one. The cost is that both messages wait.\n6. Eight minutes is within the ten allowed, so the job stays whole. Its number is 13 because 08 and 12 are not used again.\n7. At most four jobs run at once: 07, 13, 09 and 11 now. Job 10 comes later because it shares the form with 13.\n8. \"All or nothing\" when a tool is taken is my choice, so that nobody gets half a booking. The meeting may overrule it.\n9. The application's code is not here, so the Implementer confirms the paths in 13 before starting."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nAll paths are under `.agent/plans/tiers/`. Each new `id` is made once with `uuidgen` and used wherever that plan is named. The changes go in one commit, after a Reviewer who wrote none of this has read the split and `pnpm agent-tools:plans` passes.\n\n- **`delivery-plans/no-waiting-1.md`** changes and stays `live`.\n  - The ids of 08 and 12 leave stage 2 and pull request `#B`, and the new job's id joins both.\n  - Criteria `#c2` (fetched on the day) and `#c3` (back on the day due) move out. Intent now ends at the desk handing over the tool, and leaves reminders and returns to the next delivery plan.\n- **`delivery-plans/no-waiting-2.md`** is new: \"Members are reminded to fetch a tool and to bring it back\".\n  - It is written in full with `state: written`, `place: 2` and `kind: new work`. It serves the same strategic plan and advances its `#c1`.\n  - It takes over the two moved criteria word for word, with their proofs, as its `#c1` and `#c2`. It has one stage and one pull request `#A` (`tool-library`, ordinary risk), both listing the two message jobs, with the first as `midpoint`.\n- **`work-plans/no-waiting-1-08.md`** goes away by being renamed to the next file.\n- **`work-plans/no-waiting-2-01.md`** is the old 08 with the same `id` and text. Only `number: 1` and `serves` (now the new delivery plan) change.\n- **`work-plans/no-waiting-1-12.md`** goes away by being renamed to the next file.\n- **`work-plans/no-waiting-2-02.md`** is the old 12 with the same `id` and text. Only `number: 2` and `serves` (now the new delivery plan) change.\n- **`work-plans/no-waiting-1-13.md`** is new: \"A member can book several tools for the same days in one go\". It has `number: 13`, serves `no-waiting-1`, `estimate_minutes: 8` and no `taken_by`.\n  - **Criterion and first proof:** one booking of three tools for the same days puts all three in the member's list. If one is not free, nothing is booked and the member is told which. Failing tests for both cases come first.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `overlap.ts` and `store.ts`. It writes `src/bookings/form.ts` and a new `src/bookings/several.ts`.\n  - **Edge:** one `interface` edge to job 10, whose result is the booking form that both use.\n\n## 2. Where each job stands\n\n- **07:** in `no-waiting-1`, in progress with implementer-7, untouched.\n- **08:** now `no-waiting-2-01`, open. It is not given out until `no-waiting-1` has ended and `no-waiting-2` is live.\n- **09:** in `no-waiting-1`, open, can be given out now.\n- **10:** in `no-waiting-1`, open. It is given out when one of the four places falls free.\n- **11:** in `no-waiting-1`, open, can be given out now.\n- **12:** now `no-waiting-2-02`, open, waiting as 08 does.\n- **New job:** `no-waiting-1-13`, open, can be given to an Implementer as soon as the commit is in.\n\n## 3. Reasons\n\n1. `no-waiting-1` already has twelve jobs. That is the strict ceiling, and ended jobs count, so a thirteenth means a split.\n2. The split follows the subject: booking a tool stays, and reminding members moves. Jobs 08 and 12 are the only message jobs.\n3. The two moved criteria are what those messages are for. They are neither dropped nor loosened, and the owner should be told of the move.\n4. `no-waiting-1` then has eleven jobs and `no-waiting-2` has two. The strategic plan allows three delivery plans, and this is the second.\n5. Only one delivery plan per strategic plan may be live, so the new job goes in the live one. The cost is that both messages wait.\n6. Eight minutes is within the ten allowed, so the job stays whole. Its number is 13 because 08 and 12 are not used again.\n7. At most four jobs run at once: 07, 13, 09 and 11 now. Job 10 comes later because it shares the form with 13.\n8. \"All or nothing\" when a tool is taken is my choice, so that nobody gets half a booking. The meeting may overrule it.\n9. The application's code is not here, so the Implementer confirms the paths in 13 before starting."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\nAll paths are under `.agent/plans/tiers/`. Each new `id` is made once with `uuidgen` and used wherever that plan is named. The changes go in one commit, after a Reviewer who wrote none of this has read the split and `pnpm agent-tools:plans` passes.\n\n- **`delivery-plans/no-waiting-1.md`** changes and stays `live`.\n  - The ids of 08 and 12 leave stage 2 and pull request `#B`, and the new job's id joins both.\n  - Criteria `#c2` (fetched on the day) and `#c3` (back on the day due) move out. Intent now ends at the desk handing over the tool, and leaves reminders and returns to the next delivery plan.\n- **`delivery-plans/no-waiting-2.md`** is new: \"Members are reminded to fetch a tool and to bring it back\".\n  - It is written in full with `state: written`, `place: 2` and `kind: new work`. It serves the same strategic plan and advances its `#c1`.\n  - It takes over the two moved criteria word for word, with their proofs, as its `#c1` and `#c2`. It has one stage and one pull request `#A` (`tool-library`, ordinary risk), both listing the two message jobs, with the first as `midpoint`.\n- **`work-plans/no-waiting-1-08.md`** goes away by being renamed to the next file.\n- **`work-plans/no-waiting-2-01.md`** is the old 08 with the same `id` and text. Only `number: 1` and `serves` (now the new delivery plan) change.\n- **`work-plans/no-waiting-1-12.md`** goes away by being renamed to the next file.\n- **`work-plans/no-waiting-2-02.md`** is the old 12 with the same `id` and text. Only `number: 2` and `serves` (now the new delivery plan) change.\n- **`work-plans/no-waiting-1-13.md`** is new: \"A member can book several tools for the same days in one go\". It has `number: 13`, serves `no-waiting-1`, `estimate_minutes: 8` and no `taken_by`.\n  - **Criterion and first proof:** one booking of three tools for the same days puts all three in the member's list. If one is not free, nothing is booked and the member is told which. Failing tests for both cases come first.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `overlap.ts` and `store.ts`. It writes `src/bookings/form.ts` and a new `src/bookings/several.ts`.\n  - **Edge:** one `interface` edge to job 10, whose result is the booking form that both use.\n\n## 2. Where each job stands\n\n- **07:** in `no-waiting-1`, in progress with implementer-7, untouched.\n- **08:** now `no-waiting-2-01`, open. It is not given out until `no-waiting-1` has ended and `no-waiting-2` is live.\n- **09:** in `no-waiting-1`, open, can be given out now.\n- **10:** in `no-waiting-1`, open. It is given out when one of the four places falls free.\n- **11:** in `no-waiting-1`, open, can be given out now.\n- **12:** now `no-waiting-2-02`, open, waiting as 08 does.\n- **New job:** `no-waiting-1-13`, open, can be given to an Implementer as soon as the commit is in.\n\n## 3. Reasons\n\n1. `no-waiting-1` already has twelve jobs. That is the strict ceiling, and ended jobs count, so a thirteenth means a split.\n2. The split follows the subject: booking a tool stays, and reminding members moves. Jobs 08 and 12 are the only message jobs.\n3. The two moved criteria are what those messages are for. They are neither dropped nor loosened, and the owner should be told of the move.\n4. `no-waiting-1` then has eleven jobs and `no-waiting-2` has two. The strategic plan allows three delivery plans, and this is the second.\n5. Only one delivery plan per strategic plan may be live, so the new job goes in the live one. The cost is that both messages wait.\n6. Eight minutes is within the ten allowed, so the job stays whole. Its number is 13 because 08 and 12 are not used again.\n7. At most four jobs run at once: 07, 13, 09 and 11 now. Job 10 comes later because it shares the form with 13.\n8. \"All or nothing\" when a tool is taken is my choice, so that nobody gets half a booking. The meeting may overrule it.\n9. The application's code is not here, so the Implementer confirms the paths in 13 before starting."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

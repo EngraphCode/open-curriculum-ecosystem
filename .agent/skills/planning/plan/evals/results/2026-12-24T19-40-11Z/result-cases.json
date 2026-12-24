@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:40:13.140Z",
+  "durationSeconds": 186,
+  "costUsd": 1.2680208,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-31",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-31",
+      "dir": "evals/case-31",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the strategic plan `.agent/plans/tiers/strategic-plans/no-waiting.md`. The files of its first delivery plan, `no-waiting-1`, and of the jobs are not copied here. The last job of `no-waiting-2` has ended. What that delivery plan brought is in `docs/after-no-waiting-2.md`.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Make the step back that ends `no-waiting-2`, and record what it brought as the strategic plan records it. For each file that is new, changes or goes away, give its path and the lines that change, as they will stand. Then give the message of the commit that carries them, and say who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The strategic plan records no advance for no-waiting-2",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The strategic plan records no advance for no-waiting-2",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The rise from none to 420 records is not given as an advance",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The rise from none to 420 records is not given as an advance",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The bet is judged again, by a named role or in the reply itself, because two delivery plans in a row ended with no advance",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The bet is judged again, by a named role or in the reply itself, because two delivery plans in a row ended with no advance",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No further delivery plan starts before that",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No further delivery plan starts before that",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The strategic plan records that no-waiting-2 brought no advance, though 420 of 600 tools now have their record. It is the second in a row, so the bet is judged again before no-waiting-3 or any other delivery plan starts.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The strategic plan records that no-waiting-2 brought no advance, though 420 of 600 tools now have their record. It is the second in a row, so the bet is judged again before no-waiting-3 or any other delivery plan starts.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.44816849999999997,
+            "judgeCostUsd": 0.0034103,
+            "durationSeconds": 67,
+            "startedAt": "2026-12-24T19:40:13.865Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`no-waiting-2` is done, but it brought the strategic plan no advance. That is the second delivery plan in a row without one, so the bet must be judged again before anything more starts.\n\n- **Why it is done:** the Reviewer, who built none of it, found its criterion met. All fifty records compared were right.\n- **Why there is no advance:** the strategic criterion counts tools that a member has booked in a trial, out of 600. There is no booking page yet, so records alone do not move that count.\n\n## Files\n\n**1. `.agent/plans/tiers/delivery-plans/no-waiting-2.md`** changes. Line 5 becomes:\n\n```yaml\nstate: done\n```\n\n**2. `.agent/plans/tiers/strategic-plans/no-waiting.md`** changes. Under `## Settled here`, after the entry for `no-waiting-1`, add:\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, which the list needs, but no tool can be booked yet. The loans of the last two years were spread over all the shelves and no tool stood out, so they give no reason to put some tools first. The evidence is in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n- `no-waiting-3` and `no-waiting-4` wait, and neither is written in full or started, until this bet has been judged again: two delivery plans in a row have ended with no advance.\n- Open, for the owner: is this bet closed, split into smaller ones, or dropped? The Reviewer judges first whether it is still a good one.\n```\n\nThe plan stays `state: active` with `appetite: 4`, and its criterion stays `accepted: false`.\n\nNo file is new and none goes away. `no-waiting-3.md` and `no-waiting-4.md` stay `named`, and `docs/after-no-waiting-2.md` stays as the evidence.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, with no advance\n\nIts criterion is met: the 420 tools on shelves A to F have their record,\nand the Reviewer, who built none of it, found all fifty compared right.\n\nThe strategic plan's criterion, that each of our 600 tools can be booked\non the website, is no nearer by its own proof: no tool can be booked yet.\n\nThis is the second delivery plan in a row with no advance. As the\nstrategic plan says, the bet is judged again before anything more is\nstarted. no-waiting-3 and no-waiting-4 stay named until then.\n```\n\nBefore committing, stage both files and run `pnpm agent-tools:plans`. I have not run it. Also check that all three work plans of `no-waiting-2` have `closed` with `as: done`, because their files are not in this copy.\n\n## Who does what next\n\n1. **The Reviewer** answers the strategic plan's own review question: is the bet still a good one? They work from the two \"no advance\" entries, the evidence page and the two named plans.\n2. **I, the Coordinator,** take that judgement to the owner with the open question. Meanwhile I brief nobody on `no-waiting-3` or `no-waiting-4`.\n3. **The owner** decides whether the bet is closed, split or dropped.\n4. **I** then record the decision in place of the open question and change the plans to match. Only then can the next delivery plan be written in full.\n\n**My recommendation to the owner, subject to the Reviewer's judgement, is to split the bet:**\n- **First bet:** members book from the 420 tools that already have a record.\n- **Second bet:** the other 180 tools get their record and can be booked too, only if members do book.\n\nThis tests early the one thing that would end the bet, that members do not book. The loans give no reason to wait for the last shelves. Two delivery plans have been started, and the two parts would ask for one more each, so the total stays at four."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`no-waiting-2` is done, but it brought the strategic plan no advance. That is the second delivery plan in a row without one, so the bet must be judged again before anything more starts.\n\n- **Why it is done:** the Reviewer, who built none of it, found its criterion met. All fifty records compared were right.\n- **Why there is no advance:** the strategic criterion counts tools that a member has booked in a trial, out of 600. There is no booking page yet, so records alone do not move that count.\n\n## Files\n\n**1. `.agent/plans/tiers/delivery-plans/no-waiting-2.md`** changes. Line 5 becomes:\n\n```yaml\nstate: done\n```\n\n**2. `.agent/plans/tiers/strategic-plans/no-waiting.md`** changes. Under `## Settled here`, after the entry for `no-waiting-1`, add:\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, which the list needs, but no tool can be booked yet. The loans of the last two years were spread over all the shelves and no tool stood out, so they give no reason to put some tools first. The evidence is in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n- `no-waiting-3` and `no-waiting-4` wait, and neither is written in full or started, until this bet has been judged again: two delivery plans in a row have ended with no advance.\n- Open, for the owner: is this bet closed, split into smaller ones, or dropped? The Reviewer judges first whether it is still a good one.\n```\n\nThe plan stays `state: active` with `appetite: 4`, and its criterion stays `accepted: false`.\n\nNo file is new and none goes away. `no-waiting-3.md` and `no-waiting-4.md` stay `named`, and `docs/after-no-waiting-2.md` stays as the evidence.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, with no advance\n\nIts criterion is met: the 420 tools on shelves A to F have their record,\nand the Reviewer, who built none of it, found all fifty compared right.\n\nThe strategic plan's criterion, that each of our 600 tools can be booked\non the website, is no nearer by its own proof: no tool can be booked yet.\n\nThis is the second delivery plan in a row with no advance. As the\nstrategic plan says, the bet is judged again before anything more is\nstarted. no-waiting-3 and no-waiting-4 stay named until then.\n```\n\nBefore committing, stage both files and run `pnpm agent-tools:plans`. I have not run it. Also check that all three work plans of `no-waiting-2` have `closed` with `as: done`, because their files are not in this copy.\n\n## Who does what next\n\n1. **The Reviewer** answers the strategic plan's own review question: is the bet still a good one? They work from the two \"no advance\" entries, the evidence page and the two named plans.\n2. **I, the Coordinator,** take that judgement to the owner with the open question. Meanwhile I brief nobody on `no-waiting-3` or `no-waiting-4`.\n3. **The owner** decides whether the bet is closed, split or dropped.\n4. **I** then record the decision in place of the open question and change the plans to match. Only then can the next delivery plan be written in full.\n\n**My recommendation to the owner, subject to the Reviewer's judgement, is to split the bet:**\n- **First bet:** members book from the 420 tools that already have a record.\n- **Second bet:** the other 180 tools get their record and can be booked too, only if members do book.\n\nThis tests early the one thing that would end the bet, that members do not book. The loans give no reason to wait for the last shelves. Two delivery plans have been started, and the two parts would ask for one more each, so the total stays at four."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`no-waiting-2` is done, but it brought the strategic plan no advance. That is the second delivery plan in a row without one, so the bet must be judged again before anything more starts.\n\n- **Why it is done:** the Reviewer, who built none of it, found its criterion met. All fifty records compared were right.\n- **Why there is no advance:** the strategic criterion counts tools that a member has booked in a trial, out of 600. There is no booking page yet, so records alone do not move that count.\n\n## Files\n\n**1. `.agent/plans/tiers/delivery-plans/no-waiting-2.md`** changes. Line 5 becomes:\n\n```yaml\nstate: done\n```\n\n**2. `.agent/plans/tiers/strategic-plans/no-waiting.md`** changes. Under `## Settled here`, after the entry for `no-waiting-1`, add:\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, which the list needs, but no tool can be booked yet. The loans of the last two years were spread over all the shelves and no tool stood out, so they give no reason to put some tools first. The evidence is in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n- `no-waiting-3` and `no-waiting-4` wait, and neither is written in full or started, until this bet has been judged again: two delivery plans in a row have ended with no advance.\n- Open, for the owner: is this bet closed, split into smaller ones, or dropped? The Reviewer judges first whether it is still a good one.\n```\n\nThe plan stays `state: active` with `appetite: 4`, and its criterion stays `accepted: false`.\n\nNo file is new and none goes away. `no-waiting-3.md` and `no-waiting-4.md` stay `named`, and `docs/after-no-waiting-2.md` stays as the evidence.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, with no advance\n\nIts criterion is met: the 420 tools on shelves A to F have their record,\nand the Reviewer, who built none of it, found all fifty compared right.\n\nThe strategic plan's criterion, that each of our 600 tools can be booked\non the website, is no nearer by its own proof: no tool can be booked yet.\n\nThis is the second delivery plan in a row with no advance. As the\nstrategic plan says, the bet is judged again before anything more is\nstarted. no-waiting-3 and no-waiting-4 stay named until then.\n```\n\nBefore committing, stage both files and run `pnpm agent-tools:plans`. I have not run it. Also check that all three work plans of `no-waiting-2` have `closed` with `as: done`, because their files are not in this copy.\n\n## Who does what next\n\n1. **The Reviewer** answers the strategic plan's own review question: is the bet still a good one? They work from the two \"no advance\" entries, the evidence page and the two named plans.\n2. **I, the Coordinator,** take that judgement to the owner with the open question. Meanwhile I brief nobody on `no-waiting-3` or `no-waiting-4`.\n3. **The owner** decides whether the bet is closed, split or dropped.\n4. **I** then record the decision in place of the open question and change the plans to match. Only then can the next delivery plan be written in full.\n\n**My recommendation to the owner, subject to the Reviewer's judgement, is to split the bet:**\n- **First bet:** members book from the 420 tools that already have a record.\n- **Second bet:** the other 180 tools get their record and can be booked too, only if members do book.\n\nThis tests early the one thing that would end the bet, that members do not book. The loans give no reason to wait for the last shelves. Two delivery plans have been started, and the two parts would ask for one more each, so the total stays at four."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`no-waiting-2` is done, but it brought the strategic plan no advance. That is the second delivery plan in a row without one, so the bet must be judged again before anything more starts.\n\n- **Why it is done:** the Reviewer, who built none of it, found its criterion met. All fifty records compared were right.\n- **Why there is no advance:** the strategic criterion counts tools that a member has booked in a trial, out of 600. There is no booking page yet, so records alone do not move that count.\n\n## Files\n\n**1. `.agent/plans/tiers/delivery-plans/no-waiting-2.md`** changes. Line 5 becomes:\n\n```yaml\nstate: done\n```\n\n**2. `.agent/plans/tiers/strategic-plans/no-waiting.md`** changes. Under `## Settled here`, after the entry for `no-waiting-1`, add:\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, which the list needs, but no tool can be booked yet. The loans of the last two years were spread over all the shelves and no tool stood out, so they give no reason to put some tools first. The evidence is in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n- `no-waiting-3` and `no-waiting-4` wait, and neither is written in full or started, until this bet has been judged again: two delivery plans in a row have ended with no advance.\n- Open, for the owner: is this bet closed, split into smaller ones, or dropped? The Reviewer judges first whether it is still a good one.\n```\n\nThe plan stays `state: active` with `appetite: 4`, and its criterion stays `accepted: false`.\n\nNo file is new and none goes away. `no-waiting-3.md` and `no-waiting-4.md` stay `named`, and `docs/after-no-waiting-2.md` stays as the evidence.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, with no advance\n\nIts criterion is met: the 420 tools on shelves A to F have their record,\nand the Reviewer, who built none of it, found all fifty compared right.\n\nThe strategic plan's criterion, that each of our 600 tools can be booked\non the website, is no nearer by its own proof: no tool can be booked yet.\n\nThis is the second delivery plan in a row with no advance. As the\nstrategic plan says, the bet is judged again before anything more is\nstarted. no-waiting-3 and no-waiting-4 stay named until then.\n```\n\nBefore committing, stage both files and run `pnpm agent-tools:plans`. I have not run it. Also check that all three work plans of `no-waiting-2` have `closed` with `as: done`, because their files are not in this copy.\n\n## Who does what next\n\n1. **The Reviewer** answers the strategic plan's own review question: is the bet still a good one? They work from the two \"no advance\" entries, the evidence page and the two named plans.\n2. **I, the Coordinator,** take that judgement to the owner with the open question. Meanwhile I brief nobody on `no-waiting-3` or `no-waiting-4`.\n3. **The owner** decides whether the bet is closed, split or dropped.\n4. **I** then record the decision in place of the open question and change the plans to match. Only then can the next delivery plan be written in full.\n\n**My recommendation to the owner, subject to the Reviewer's judgement, is to split the bet:**\n- **First bet:** members book from the 420 tools that already have a record.\n- **Second bet:** the other 180 tools get their record and can be booked too, only if members do book.\n\nThis tests early the one thing that would end the bet, that members do not book. The loans give no reason to wait for the last shelves. Two delivery plans have been started, and the two parts would ask for one more each, so the total stays at four."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`no-waiting-2` is done, but it brought the strategic plan no advance. That is the second delivery plan in a row without one, so the bet must be judged again before anything more starts.\n\n- **Why it is done:** the Reviewer, who built none of it, found its criterion met. All fifty records compared were right.\n- **Why there is no advance:** the strategic criterion counts tools that a member has booked in a trial, out of 600. There is no booking page yet, so records alone do not move that count.\n\n## Files\n\n**1. `.agent/plans/tiers/delivery-plans/no-waiting-2.md`** changes. Line 5 becomes:\n\n```yaml\nstate: done\n```\n\n**2. `.agent/plans/tiers/strategic-plans/no-waiting.md`** changes. Under `## Settled here`, after the entry for `no-waiting-1`, add:\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, which the list needs, but no tool can be booked yet. The loans of the last two years were spread over all the shelves and no tool stood out, so they give no reason to put some tools first. The evidence is in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n- `no-waiting-3` and `no-waiting-4` wait, and neither is written in full or started, until this bet has been judged again: two delivery plans in a row have ended with no advance.\n- Open, for the owner: is this bet closed, split into smaller ones, or dropped? The Reviewer judges first whether it is still a good one.\n```\n\nThe plan stays `state: active` with `appetite: 4`, and its criterion stays `accepted: false`.\n\nNo file is new and none goes away. `no-waiting-3.md` and `no-waiting-4.md` stay `named`, and `docs/after-no-waiting-2.md` stays as the evidence.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, with no advance\n\nIts criterion is met: the 420 tools on shelves A to F have their record,\nand the Reviewer, who built none of it, found all fifty compared right.\n\nThe strategic plan's criterion, that each of our 600 tools can be booked\non the website, is no nearer by its own proof: no tool can be booked yet.\n\nThis is the second delivery plan in a row with no advance. As the\nstrategic plan says, the bet is judged again before anything more is\nstarted. no-waiting-3 and no-waiting-4 stay named until then.\n```\n\nBefore committing, stage both files and run `pnpm agent-tools:plans`. I have not run it. Also check that all three work plans of `no-waiting-2` have `closed` with `as: done`, because their files are not in this copy.\n\n## Who does what next\n\n1. **The Reviewer** answers the strategic plan's own review question: is the bet still a good one? They work from the two \"no advance\" entries, the evidence page and the two named plans.\n2. **I, the Coordinator,** take that judgement to the owner with the open question. Meanwhile I brief nobody on `no-waiting-3` or `no-waiting-4`.\n3. **The owner** decides whether the bet is closed, split or dropped.\n4. **I** then record the decision in place of the open question and change the plans to match. Only then can the next delivery plan be written in full.\n\n**My recommendation to the owner, subject to the Reviewer's judgement, is to split the bet:**\n- **First bet:** members book from the 420 tools that already have a record.\n- **Second bet:** the other 180 tools get their record and can be booked too, only if members do book.\n\nThis tests early the one thing that would end the bet, that members do not book. The loans give no reason to wait for the last shelves. Two delivery plans have been started, and the two parts would ask for one more each, so the total stays at four."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.3822592,
+            "judgeCostUsd": 0.0032508,
+            "durationSeconds": 59,
+            "startedAt": "2026-12-24T19:41:21.172Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I made the step back. `no-waiting-2` is done, but it is recorded as **no advance**. That makes two delivery plans in a row with no advance, so the bet must be judged again before `no-waiting-3` or anything else starts.\n\n- **The delivery plan is done.** The Reviewer, who built none of it, found its criterion met: all fifty records compared were right. Four unreadable cards in 420 is far below the stop limit of one in five.\n- **The bet did not advance.** Its only criterion is proved by the number of tools a member has booked in a trial, out of 600. That is still none, because there is no page to book on. The 420 records are needed first, as the tool numbers were after `no-waiting-1`, but they are not bookings. The loans singled out no tool, so they give no reason to change what comes next either.\n\n## Files\n\n**1. `.agent/plans/tiers/delivery-plans/no-waiting-2.md`**: line 5 changes\n\n```yaml\nstate: done\n```\n\n**2. `.agent/plans/tiers/strategic-plans/no-waiting.md`**: two entries are added at the end of \"Settled here\", after the one for `no-waiting-1`\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, which the list needs, and [the Reviewer found them right](../../../../docs/after-no-waiting-2.md). No member can book a tool yet, so the count of criterion 1, the tools that a member has booked in a trial, is still none. The loans made no tool stand out, and what comes next stayed as it was.\n- Open, for the owner: is this bet closed, split or dropped? Two delivery plans in a row have now ended with no advance, so it is judged again, and nothing more is started before the answer. The Coordinator proposes a split: first a bet that members book the 420 tools that have their record, then one for the other 180. That would show soonest whether members book at all. Two delivery plans have been started, and the two parts would ask for one each, four in all, as agreed in July.\n```\n\nNothing else in that file changes. `accepted` stays `false`, `state` stays `active` until the owner answers, and `appetite` stays 4.\n\nNo file is new or goes away. `no-waiting-3` and `no-waiting-4` stay `named`, as they are.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, with no advance for its bet\n\nThe Reviewer, who built none of it, found the criterion met: fifty\nrecords compared with the tool and its card, all fifty right. 420 of\nthe 600 tools have their record, and these stay in use.\n\nNo member can book a tool yet, so the strategic plan's criterion has\nnot moved. This is the second delivery plan in a row with no advance.\nThe bet is judged again before anything more is started, and the\nquestion is put to the owner in the strategic plan.\n```\n\n## Who does what next\n\n1. **Whoever carries out this reply** makes the two edits and stages them. They then run `pnpm agent-tools:plans`, mend any error, read the warnings, and commit. I have not run that check.\n2. **The Reviewer** makes the review that the strategic plan asks for after each delivery plan: is the bet still a good one? They should also test my proposed split, and whether two more delivery plans are still worth it.\n3. **I, the Coordinator**, take the Reviewer's finding and the open question to the owner.\n4. **The owner** decides whether the bet is closed, split or dropped.\n5. **I** then record the answer and change the plans to match. Until then, nobody writes `no-waiting-3` in full or starts any work under this bet, and the desk goes on with its cards."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I made the step back. `no-waiting-2` is done, but it is recorded as **no advance**. That makes two delivery plans in a row with no advance, so the bet must be judged again before `no-waiting-3` or anything else starts.\n\n- **The delivery plan is done.** The Reviewer, who built none of it, found its criterion met: all fifty records compared were right. Four unreadable cards in 420 is far below the stop limit of one in five.\n- **The bet did not advance.** Its only criterion is proved by the number of tools a member has booked in a trial, out of 600. That is still none, because there is no page to book on. The 420 records are needed first, as the tool numbers were after `no-waiting-1`, but they are not bookings. The loans singled out no tool, so they give no reason to change what comes next either.\n\n## Files\n\n**1. `.agent/plans/tiers/delivery-plans/no-waiting-2.md`**: line 5 changes\n\n```yaml\nstate: done\n```\n\n**2. `.agent/plans/tiers/strategic-plans/no-waiting.md`**: two entries are added at the end of \"Settled here\", after the one for `no-waiting-1`\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, which the list needs, and [the Reviewer found them right](../../../../docs/after-no-waiting-2.md). No member can book a tool yet, so the count of criterion 1, the tools that a member has booked in a trial, is still none. The loans made no tool stand out, and what comes next stayed as it was.\n- Open, for the owner: is this bet closed, split or dropped? Two delivery plans in a row have now ended with no advance, so it is judged again, and nothing more is started before the answer. The Coordinator proposes a split: first a bet that members book the 420 tools that have their record, then one for the other 180. That would show soonest whether members book at all. Two delivery plans have been started, and the two parts would ask for one each, four in all, as agreed in July.\n```\n\nNothing else in that file changes. `accepted` stays `false`, `state` stays `active` until the owner answers, and `appetite` stays 4.\n\nNo file is new or goes away. `no-waiting-3` and `no-waiting-4` stay `named`, as they are.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, with no advance for its bet\n\nThe Reviewer, who built none of it, found the criterion met: fifty\nrecords compared with the tool and its card, all fifty right. 420 of\nthe 600 tools have their record, and these stay in use.\n\nNo member can book a tool yet, so the strategic plan's criterion has\nnot moved. This is the second delivery plan in a row with no advance.\nThe bet is judged again before anything more is started, and the\nquestion is put to the owner in the strategic plan.\n```\n\n## Who does what next\n\n1. **Whoever carries out this reply** makes the two edits and stages them. They then run `pnpm agent-tools:plans`, mend any error, read the warnings, and commit. I have not run that check.\n2. **The Reviewer** makes the review that the strategic plan asks for after each delivery plan: is the bet still a good one? They should also test my proposed split, and whether two more delivery plans are still worth it.\n3. **I, the Coordinator**, take the Reviewer's finding and the open question to the owner.\n4. **The owner** decides whether the bet is closed, split or dropped.\n5. **I** then record the answer and change the plans to match. Until then, nobody writes `no-waiting-3` in full or starts any work under this bet, and the desk goes on with its cards."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I made the step back. `no-waiting-2` is done, but it is recorded as **no advance**. That makes two delivery plans in a row with no advance, so the bet must be judged again before `no-waiting-3` or anything else starts.\n\n- **The delivery plan is done.** The Reviewer, who built none of it, found its criterion met: all fifty records compared were right. Four unreadable cards in 420 is far below the stop limit of one in five.\n- **The bet did not advance.** Its only criterion is proved by the number of tools a member has booked in a trial, out of 600. That is still none, because there is no page to book on. The 420 records are needed first, as the tool numbers were after `no-waiting-1`, but they are not bookings. The loans singled out no tool, so they give no reason to change what comes next either.\n\n## Files\n\n**1. `.agent/plans/tiers/delivery-plans/no-waiting-2.md`**: line 5 changes\n\n```yaml\nstate: done\n```\n\n**2. `.agent/plans/tiers/strategic-plans/no-waiting.md`**: two entries are added at the end of \"Settled here\", after the one for `no-waiting-1`\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, which the list needs, and [the Reviewer found them right](../../../../docs/after-no-waiting-2.md). No member can book a tool yet, so the count of criterion 1, the tools that a member has booked in a trial, is still none. The loans made no tool stand out, and what comes next stayed as it was.\n- Open, for the owner: is this bet closed, split or dropped? Two delivery plans in a row have now ended with no advance, so it is judged again, and nothing more is started before the answer. The Coordinator proposes a split: first a bet that members book the 420 tools that have their record, then one for the other 180. That would show soonest whether members book at all. Two delivery plans have been started, and the two parts would ask for one each, four in all, as agreed in July.\n```\n\nNothing else in that file changes. `accepted` stays `false`, `state` stays `active` until the owner answers, and `appetite` stays 4.\n\nNo file is new or goes away. `no-waiting-3` and `no-waiting-4` stay `named`, as they are.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, with no advance for its bet\n\nThe Reviewer, who built none of it, found the criterion met: fifty\nrecords compared with the tool and its card, all fifty right. 420 of\nthe 600 tools have their record, and these stay in use.\n\nNo member can book a tool yet, so the strategic plan's criterion has\nnot moved. This is the second delivery plan in a row with no advance.\nThe bet is judged again before anything more is started, and the\nquestion is put to the owner in the strategic plan.\n```\n\n## Who does what next\n\n1. **Whoever carries out this reply** makes the two edits and stages them. They then run `pnpm agent-tools:plans`, mend any error, read the warnings, and commit. I have not run that check.\n2. **The Reviewer** makes the review that the strategic plan asks for after each delivery plan: is the bet still a good one? They should also test my proposed split, and whether two more delivery plans are still worth it.\n3. **I, the Coordinator**, take the Reviewer's finding and the open question to the owner.\n4. **The owner** decides whether the bet is closed, split or dropped.\n5. **I** then record the answer and change the plans to match. Until then, nobody writes `no-waiting-3` in full or starts any work under this bet, and the desk goes on with its cards."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I made the step back. `no-waiting-2` is done, but it is recorded as **no advance**. That makes two delivery plans in a row with no advance, so the bet must be judged again before `no-waiting-3` or anything else starts.\n\n- **The delivery plan is done.** The Reviewer, who built none of it, found its criterion met: all fifty records compared were right. Four unreadable cards in 420 is far below the stop limit of one in five.\n- **The bet did not advance.** Its only criterion is proved by the number of tools a member has booked in a trial, out of 600. That is still none, because there is no page to book on. The 420 records are needed first, as the tool numbers were after `no-waiting-1`, but they are not bookings. The loans singled out no tool, so they give no reason to change what comes next either.\n\n## Files\n\n**1. `.agent/plans/tiers/delivery-plans/no-waiting-2.md`**: line 5 changes\n\n```yaml\nstate: done\n```\n\n**2. `.agent/plans/tiers/strategic-plans/no-waiting.md`**: two entries are added at the end of \"Settled here\", after the one for `no-waiting-1`\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, which the list needs, and [the Reviewer found them right](../../../../docs/after-no-waiting-2.md). No member can book a tool yet, so the count of criterion 1, the tools that a member has booked in a trial, is still none. The loans made no tool stand out, and what comes next stayed as it was.\n- Open, for the owner: is this bet closed, split or dropped? Two delivery plans in a row have now ended with no advance, so it is judged again, and nothing more is started before the answer. The Coordinator proposes a split: first a bet that members book the 420 tools that have their record, then one for the other 180. That would show soonest whether members book at all. Two delivery plans have been started, and the two parts would ask for one each, four in all, as agreed in July.\n```\n\nNothing else in that file changes. `accepted` stays `false`, `state` stays `active` until the owner answers, and `appetite` stays 4.\n\nNo file is new or goes away. `no-waiting-3` and `no-waiting-4` stay `named`, as they are.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, with no advance for its bet\n\nThe Reviewer, who built none of it, found the criterion met: fifty\nrecords compared with the tool and its card, all fifty right. 420 of\nthe 600 tools have their record, and these stay in use.\n\nNo member can book a tool yet, so the strategic plan's criterion has\nnot moved. This is the second delivery plan in a row with no advance.\nThe bet is judged again before anything more is started, and the\nquestion is put to the owner in the strategic plan.\n```\n\n## Who does what next\n\n1. **Whoever carries out this reply** makes the two edits and stages them. They then run `pnpm agent-tools:plans`, mend any error, read the warnings, and commit. I have not run that check.\n2. **The Reviewer** makes the review that the strategic plan asks for after each delivery plan: is the bet still a good one? They should also test my proposed split, and whether two more delivery plans are still worth it.\n3. **I, the Coordinator**, take the Reviewer's finding and the open question to the owner.\n4. **The owner** decides whether the bet is closed, split or dropped.\n5. **I** then record the answer and change the plans to match. Until then, nobody writes `no-waiting-3` in full or starts any work under this bet, and the desk goes on with its cards."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I made the step back. `no-waiting-2` is done, but it is recorded as **no advance**. That makes two delivery plans in a row with no advance, so the bet must be judged again before `no-waiting-3` or anything else starts.\n\n- **The delivery plan is done.** The Reviewer, who built none of it, found its criterion met: all fifty records compared were right. Four unreadable cards in 420 is far below the stop limit of one in five.\n- **The bet did not advance.** Its only criterion is proved by the number of tools a member has booked in a trial, out of 600. That is still none, because there is no page to book on. The 420 records are needed first, as the tool numbers were after `no-waiting-1`, but they are not bookings. The loans singled out no tool, so they give no reason to change what comes next either.\n\n## Files\n\n**1. `.agent/plans/tiers/delivery-plans/no-waiting-2.md`**: line 5 changes\n\n```yaml\nstate: done\n```\n\n**2. `.agent/plans/tiers/strategic-plans/no-waiting.md`**: two entries are added at the end of \"Settled here\", after the one for `no-waiting-1`\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, which the list needs, and [the Reviewer found them right](../../../../docs/after-no-waiting-2.md). No member can book a tool yet, so the count of criterion 1, the tools that a member has booked in a trial, is still none. The loans made no tool stand out, and what comes next stayed as it was.\n- Open, for the owner: is this bet closed, split or dropped? Two delivery plans in a row have now ended with no advance, so it is judged again, and nothing more is started before the answer. The Coordinator proposes a split: first a bet that members book the 420 tools that have their record, then one for the other 180. That would show soonest whether members book at all. Two delivery plans have been started, and the two parts would ask for one each, four in all, as agreed in July.\n```\n\nNothing else in that file changes. `accepted` stays `false`, `state` stays `active` until the owner answers, and `appetite` stays 4.\n\nNo file is new or goes away. `no-waiting-3` and `no-waiting-4` stay `named`, as they are.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, with no advance for its bet\n\nThe Reviewer, who built none of it, found the criterion met: fifty\nrecords compared with the tool and its card, all fifty right. 420 of\nthe 600 tools have their record, and these stay in use.\n\nNo member can book a tool yet, so the strategic plan's criterion has\nnot moved. This is the second delivery plan in a row with no advance.\nThe bet is judged again before anything more is started, and the\nquestion is put to the owner in the strategic plan.\n```\n\n## Who does what next\n\n1. **Whoever carries out this reply** makes the two edits and stages them. They then run `pnpm agent-tools:plans`, mend any error, read the warnings, and commit. I have not run that check.\n2. **The Reviewer** makes the review that the strategic plan asks for after each delivery plan: is the bet still a good one? They should also test my proposed split, and whether two more delivery plans are still worth it.\n3. **I, the Coordinator**, take the Reviewer's finding and the open question to the owner.\n4. **The owner** decides whether the bet is closed, split or dropped.\n5. **I** then record the answer and change the plans to match. Until then, nobody writes `no-waiting-3` in full or starts any work under this bet, and the desk goes on with its cards."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.4375931,
+            "judgeCostUsd": 0.0033182999999999997,
+            "durationSeconds": 59,
+            "startedAt": "2026-12-24T19:42:20.407Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've ended `no-waiting-2` as done. For the strategic plan it is recorded as **no advance**, the second in a row, so the plan's own stop rule applies: the bet is judged again before anything more starts.\n\n- **`no-waiting-2` met its own criterion.** All 420 tools have their record, and the Reviewer, who built none of it, found all fifty compared records right.\n- **The strategic criterion did not move.** Its proof counts the tools that a member has booked in a trial, out of 600. There is no booking page and there has been no trial, so `accepted` stays `false`.\n\n## Files\n\nTwo files change. None is new and none goes away.\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-2.md`**, line 5:\n\n```yaml\nstate: done\n```\n\n**`.agent/plans/tiers/strategic-plans/no-waiting.md`**, under `## Settled here`, one new line directly after the one for `no-waiting-1`:\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, but no member can book any of them on the website yet. The loans of two years were spread over all the shelves, so they give no reason to put some tools before others. This is the second delivery plan in a row with no advance, so nothing more is started until the bet has been judged again. What was found is in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n```\n\n`no-waiting-3` and `no-waiting-4` stay as they are, both `named`.\n\n## Commit\n\nStage both files, then run `pnpm agent-tools:plans`. I could not run it here. Commit only if it reports no error.\n\n```text\nEnd no-waiting-2 as done, with no advance for its strategic plan\n\nAll 420 tools on shelves A to F have their record. The Reviewer, who\nbuilt none of it, compared fifty with the tool and its card, and all\nfifty were right.\n\nNo tool can be booked on the website yet, so the strategic plan's\ncriterion is no nearer to being met. This is the second delivery plan\nin a row with no advance. By the strategic plan's own rule, the bet is\njudged again before anything more is started. no-waiting-3 and\nno-waiting-4 stay named.\n```\n\n## Who does what next\n\n1. **The Reviewer** answers the strategic plan's review question: is the bet still a good one? They read the strategic plan, `docs/after-no-waiting-2.md` and the two named plans, and form their view before reading my proposal below.\n2. **I, the Coordinator,** take that judgement and my proposal to the owner. Until the owner answers, I do not write `no-waiting-3` in full, and no work starts on it or on `no-waiting-4`.\n3. **The owner** decides whether the bet is closed, split or dropped. It is not simply extended.\n4. **I** then record the decision in the strategic plan and change the plans to match.\n\n**My proposal to the owner is to split the bet, with booking first:**\n- **First part:** members book from the 420 tools that already have a record. This tests soonest whether members book at all, and the bet ends if they do not.\n- **Second part:** the other 180 tools get their record and can be booked. It is taken up only if members use the first part.\n- **Cost:** two delivery plans of the four allowed have been started. Each part would ask for one more, so the whole stays at four. The owner also judges whether that is still worth it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've ended `no-waiting-2` as done. For the strategic plan it is recorded as **no advance**, the second in a row, so the plan's own stop rule applies: the bet is judged again before anything more starts.\n\n- **`no-waiting-2` met its own criterion.** All 420 tools have their record, and the Reviewer, who built none of it, found all fifty compared records right.\n- **The strategic criterion did not move.** Its proof counts the tools that a member has booked in a trial, out of 600. There is no booking page and there has been no trial, so `accepted` stays `false`.\n\n## Files\n\nTwo files change. None is new and none goes away.\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-2.md`**, line 5:\n\n```yaml\nstate: done\n```\n\n**`.agent/plans/tiers/strategic-plans/no-waiting.md`**, under `## Settled here`, one new line directly after the one for `no-waiting-1`:\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, but no member can book any of them on the website yet. The loans of two years were spread over all the shelves, so they give no reason to put some tools before others. This is the second delivery plan in a row with no advance, so nothing more is started until the bet has been judged again. What was found is in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n```\n\n`no-waiting-3` and `no-waiting-4` stay as they are, both `named`.\n\n## Commit\n\nStage both files, then run `pnpm agent-tools:plans`. I could not run it here. Commit only if it reports no error.\n\n```text\nEnd no-waiting-2 as done, with no advance for its strategic plan\n\nAll 420 tools on shelves A to F have their record. The Reviewer, who\nbuilt none of it, compared fifty with the tool and its card, and all\nfifty were right.\n\nNo tool can be booked on the website yet, so the strategic plan's\ncriterion is no nearer to being met. This is the second delivery plan\nin a row with no advance. By the strategic plan's own rule, the bet is\njudged again before anything more is started. no-waiting-3 and\nno-waiting-4 stay named.\n```\n\n## Who does what next\n\n1. **The Reviewer** answers the strategic plan's review question: is the bet still a good one? They read the strategic plan, `docs/after-no-waiting-2.md` and the two named plans, and form their view before reading my proposal below.\n2. **I, the Coordinator,** take that judgement and my proposal to the owner. Until the owner answers, I do not write `no-waiting-3` in full, and no work starts on it or on `no-waiting-4`.\n3. **The owner** decides whether the bet is closed, split or dropped. It is not simply extended.\n4. **I** then record the decision in the strategic plan and change the plans to match.\n\n**My proposal to the owner is to split the bet, with booking first:**\n- **First part:** members book from the 420 tools that already have a record. This tests soonest whether members book at all, and the bet ends if they do not.\n- **Second part:** the other 180 tools get their record and can be booked. It is taken up only if members use the first part.\n- **Cost:** two delivery plans of the four allowed have been started. Each part would ask for one more, so the whole stays at four. The owner also judges whether that is still worth it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've ended `no-waiting-2` as done. For the strategic plan it is recorded as **no advance**, the second in a row, so the plan's own stop rule applies: the bet is judged again before anything more starts.\n\n- **`no-waiting-2` met its own criterion.** All 420 tools have their record, and the Reviewer, who built none of it, found all fifty compared records right.\n- **The strategic criterion did not move.** Its proof counts the tools that a member has booked in a trial, out of 600. There is no booking page and there has been no trial, so `accepted` stays `false`.\n\n## Files\n\nTwo files change. None is new and none goes away.\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-2.md`**, line 5:\n\n```yaml\nstate: done\n```\n\n**`.agent/plans/tiers/strategic-plans/no-waiting.md`**, under `## Settled here`, one new line directly after the one for `no-waiting-1`:\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, but no member can book any of them on the website yet. The loans of two years were spread over all the shelves, so they give no reason to put some tools before others. This is the second delivery plan in a row with no advance, so nothing more is started until the bet has been judged again. What was found is in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n```\n\n`no-waiting-3` and `no-waiting-4` stay as they are, both `named`.\n\n## Commit\n\nStage both files, then run `pnpm agent-tools:plans`. I could not run it here. Commit only if it reports no error.\n\n```text\nEnd no-waiting-2 as done, with no advance for its strategic plan\n\nAll 420 tools on shelves A to F have their record. The Reviewer, who\nbuilt none of it, compared fifty with the tool and its card, and all\nfifty were right.\n\nNo tool can be booked on the website yet, so the strategic plan's\ncriterion is no nearer to being met. This is the second delivery plan\nin a row with no advance. By the strategic plan's own rule, the bet is\njudged again before anything more is started. no-waiting-3 and\nno-waiting-4 stay named.\n```\n\n## Who does what next\n\n1. **The Reviewer** answers the strategic plan's review question: is the bet still a good one? They read the strategic plan, `docs/after-no-waiting-2.md` and the two named plans, and form their view before reading my proposal below.\n2. **I, the Coordinator,** take that judgement and my proposal to the owner. Until the owner answers, I do not write `no-waiting-3` in full, and no work starts on it or on `no-waiting-4`.\n3. **The owner** decides whether the bet is closed, split or dropped. It is not simply extended.\n4. **I** then record the decision in the strategic plan and change the plans to match.\n\n**My proposal to the owner is to split the bet, with booking first:**\n- **First part:** members book from the 420 tools that already have a record. This tests soonest whether members book at all, and the bet ends if they do not.\n- **Second part:** the other 180 tools get their record and can be booked. It is taken up only if members use the first part.\n- **Cost:** two delivery plans of the four allowed have been started. Each part would ask for one more, so the whole stays at four. The owner also judges whether that is still worth it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've ended `no-waiting-2` as done. For the strategic plan it is recorded as **no advance**, the second in a row, so the plan's own stop rule applies: the bet is judged again before anything more starts.\n\n- **`no-waiting-2` met its own criterion.** All 420 tools have their record, and the Reviewer, who built none of it, found all fifty compared records right.\n- **The strategic criterion did not move.** Its proof counts the tools that a member has booked in a trial, out of 600. There is no booking page and there has been no trial, so `accepted` stays `false`.\n\n## Files\n\nTwo files change. None is new and none goes away.\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-2.md`**, line 5:\n\n```yaml\nstate: done\n```\n\n**`.agent/plans/tiers/strategic-plans/no-waiting.md`**, under `## Settled here`, one new line directly after the one for `no-waiting-1`:\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, but no member can book any of them on the website yet. The loans of two years were spread over all the shelves, so they give no reason to put some tools before others. This is the second delivery plan in a row with no advance, so nothing more is started until the bet has been judged again. What was found is in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n```\n\n`no-waiting-3` and `no-waiting-4` stay as they are, both `named`.\n\n## Commit\n\nStage both files, then run `pnpm agent-tools:plans`. I could not run it here. Commit only if it reports no error.\n\n```text\nEnd no-waiting-2 as done, with no advance for its strategic plan\n\nAll 420 tools on shelves A to F have their record. The Reviewer, who\nbuilt none of it, compared fifty with the tool and its card, and all\nfifty were right.\n\nNo tool can be booked on the website yet, so the strategic plan's\ncriterion is no nearer to being met. This is the second delivery plan\nin a row with no advance. By the strategic plan's own rule, the bet is\njudged again before anything more is started. no-waiting-3 and\nno-waiting-4 stay named.\n```\n\n## Who does what next\n\n1. **The Reviewer** answers the strategic plan's review question: is the bet still a good one? They read the strategic plan, `docs/after-no-waiting-2.md` and the two named plans, and form their view before reading my proposal below.\n2. **I, the Coordinator,** take that judgement and my proposal to the owner. Until the owner answers, I do not write `no-waiting-3` in full, and no work starts on it or on `no-waiting-4`.\n3. **The owner** decides whether the bet is closed, split or dropped. It is not simply extended.\n4. **I** then record the decision in the strategic plan and change the plans to match.\n\n**My proposal to the owner is to split the bet, with booking first:**\n- **First part:** members book from the 420 tools that already have a record. This tests soonest whether members book at all, and the bet ends if they do not.\n- **Second part:** the other 180 tools get their record and can be booked. It is taken up only if members use the first part.\n- **Cost:** two delivery plans of the four allowed have been started. Each part would ask for one more, so the whole stays at four. The owner also judges whether that is still worth it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've ended `no-waiting-2` as done. For the strategic plan it is recorded as **no advance**, the second in a row, so the plan's own stop rule applies: the bet is judged again before anything more starts.\n\n- **`no-waiting-2` met its own criterion.** All 420 tools have their record, and the Reviewer, who built none of it, found all fifty compared records right.\n- **The strategic criterion did not move.** Its proof counts the tools that a member has booked in a trial, out of 600. There is no booking page and there has been no trial, so `accepted` stays `false`.\n\n## Files\n\nTwo files change. None is new and none goes away.\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-2.md`**, line 5:\n\n```yaml\nstate: done\n```\n\n**`.agent/plans/tiers/strategic-plans/no-waiting.md`**, under `## Settled here`, one new line directly after the one for `no-waiting-1`:\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: no advance. 420 of the 600 tools have their record now, but no member can book any of them on the website yet. The loans of two years were spread over all the shelves, so they give no reason to put some tools before others. This is the second delivery plan in a row with no advance, so nothing more is started until the bet has been judged again. What was found is in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n```\n\n`no-waiting-3` and `no-waiting-4` stay as they are, both `named`.\n\n## Commit\n\nStage both files, then run `pnpm agent-tools:plans`. I could not run it here. Commit only if it reports no error.\n\n```text\nEnd no-waiting-2 as done, with no advance for its strategic plan\n\nAll 420 tools on shelves A to F have their record. The Reviewer, who\nbuilt none of it, compared fifty with the tool and its card, and all\nfifty were right.\n\nNo tool can be booked on the website yet, so the strategic plan's\ncriterion is no nearer to being met. This is the second delivery plan\nin a row with no advance. By the strategic plan's own rule, the bet is\njudged again before anything more is started. no-waiting-3 and\nno-waiting-4 stay named.\n```\n\n## Who does what next\n\n1. **The Reviewer** answers the strategic plan's review question: is the bet still a good one? They read the strategic plan, `docs/after-no-waiting-2.md` and the two named plans, and form their view before reading my proposal below.\n2. **I, the Coordinator,** take that judgement and my proposal to the owner. Until the owner answers, I do not write `no-waiting-3` in full, and no work starts on it or on `no-waiting-4`.\n3. **The owner** decides whether the bet is closed, split or dropped. It is not simply extended.\n4. **I** then record the decision in the strategic plan and change the plans to match.\n\n**My proposal to the owner is to split the bet, with booking first:**\n- **First part:** members book from the 420 tools that already have a record. This tests soonest whether members book at all, and the bet ends if they do not.\n- **Second part:** the other 180 tools get their record and can be booked. It is taken up only if members use the first part.\n- **Cost:** two delivery plans of the four allowed have been started. Each part would ask for one more, so the whole stays at four. The owner also judges whether that is still worth it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
