@@ -8,7 +8,6 @@ import { nodeSkillUseFileSystem } from '../skill-use/file-system-node.js';
 
 const { exitCode, output, errors } = await runSessionCost({
   argv: process.argv.slice(2),
-  cwd: process.cwd(),
   fs: nodeSkillUseFileSystem,
 });
 output.forEach((line) => {

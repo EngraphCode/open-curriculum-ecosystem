@@ -77,7 +77,7 @@ async function runFor(
     text,
   ]);
   const argv = [session, '--project', PROJECT, ...flags];
-  return runSessionCost({ argv, cwd: '/invented', fs: harness(seed).fs });
+  return runSessionCost({ argv, fs: harness(seed).fs });
 }
 
 const run = async (files: Record<string, string>, ...flags: string[]): Promise<CommandResult> =>
@@ -508,7 +508,7 @@ describe('session-cost', () => {
     seams.unreadable.add(`${PROJECT}/${SESSION}.jsonl`);
     const argv = [SESSION.slice(0, 8), '--project', PROJECT];
 
-    expect(await runSessionCost({ argv, cwd: '/invented', fs: seams.fs })).toEqual({
+    expect(await runSessionCost({ argv, fs: seams.fs })).toEqual({
       exitCode: 2,
       output: [],
       errors: [`no-count: ${SESSION}.jsonl could not be read after row 0 (EIO).`],
@@ -522,7 +522,7 @@ describe('session-cost', () => {
     { argv: [SESSION, '--project', PROJECT, '--from', 'yesterday'] },
     { argv: [SESSION, '--project', PROJECT, '--from', at('09'), '--until', at('01')] },
   ])('answers a wrong call with how it is called: $argv', async ({ argv }) => {
-    const { exitCode, errors } = await runSessionCost({ argv, cwd: '/', fs: harness([]).fs });
+    const { exitCode, errors } = await runSessionCost({ argv, fs: harness([]).fs });
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toContain('Usage: ');

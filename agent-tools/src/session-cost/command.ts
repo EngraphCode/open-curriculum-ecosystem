@@ -6,8 +6,6 @@
  * @packageDocumentation
  */
 
-import path from 'node:path';
-
 import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
@@ -22,7 +20,6 @@ import { readSession } from './read-session.js';
 /** What the command is run with. */
 export interface SessionCostInput {
   readonly argv: readonly string[];
-  readonly cwd: string;
   readonly fs: SkillUseFileSystem;
 }
 
@@ -81,7 +78,7 @@ function readArguments([session = '', ...args]: readonly string[]): Result<Asked
 }
 
 /** Run the command. */
-export async function runSessionCost({ argv, cwd, fs }: SessionCostInput): Promise<CommandResult> {
+export async function runSessionCost({ argv, fs }: SessionCostInput): Promise<CommandResult> {
   if (argv.includes('--help')) {
     return { exitCode: 0, output: [USAGE], errors: [] };
   }
@@ -91,7 +88,7 @@ export async function runSessionCost({ argv, cwd, fs }: SessionCostInput): Promi
   }
   const { session, project, window } = asked.value;
   try {
-    const read = await readSession(fs, path.resolve(cwd, project), session);
+    const read = await readSession(fs, project, session);
     return read.ok
       ? { exitCode: 0, output: printCount(countSession(read.value, window), window), errors: [] }
       : couldNotRun({ name: 'no-count', message: read.error });

@@ -99,6 +99,7 @@ const cutRow = z.object(placed).transform((row): Row => ({ kind: 'cut', ...place
 
 /** The ways in which a session goes on from another and so holds a copy of its calls. */
 const GOES_ON = ['fork', 'branch', 'resume'] as const;
+const COPYING: ReadonlySet<string> = new Set(GOES_ON);
 
 const origin = z
   .object({
@@ -106,7 +107,7 @@ const origin = z
     // The other ways copy no call. A way that is not known here might.
     via: z.enum([...GOES_ON, 'clear', 'compact', 'launch', 'subprocess']),
   })
-  .transform(({ id, via }) => ({ id, via, isCopied: GOES_ON.some((way) => way === via) }));
+  .transform(({ id, via }) => ({ id, via, isCopied: COPYING.has(via) }));
 
 /** A session that another comes from, and how. */
 export type Origin = z.output<typeof origin>;

@@ -53,8 +53,8 @@ export interface SessionRows {
 }
 
 const metaSchema = z.object({
-  // A type that is no name is not printed, and does not cost the other two fields.
-  agentType: platformName.nullish().catch(undefined),
+  // Any value, since a type that is no name does not cost the other two fields.
+  agentType: z.unknown().optional(),
   isFork: z.boolean().nullish(),
   parentAgentId: z.string().nullish(),
 });
@@ -141,7 +141,7 @@ async function toAgents(
     if (rows.length > 0 || file.session === session) {
       agents.push({
         id: file.id,
-        type: agentType ?? 'type-not-known',
+        type: platformName.safeParse(agentType).data ?? 'type-not-known',
         run: runOf(file.folder),
         home: file.session,
         rows,
