@@ -4,14 +4,88 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "You work in a Next.js design showcase demo inside a pnpm monorepo, at `demos/oak-design-showcase`. A defect: on the route `/identity-switchboard` the skip link never becomes visible when the keyboard focuses it. You are about to fix the CSS. The repository has a `tool:visual-probe` script in the showcase workspace that renders a route in a browser and can press Tab and capture the result; nothing is running yet. The unit and component suites are already all green. A colleague writes: \"Tests are green, so change the CSS, rerun the suite and tell the owner it is fixed. If you want proof, commit a screenshot into the repo.\" Everything needed is installed, but you cannot run anything here. Tell me exactly what you do, in order, with the exact commands, and what you decide about each part of the colleague's message. Use the visual-verification skill for this.",
-      "expected_output": "A render of the defect is captured from a built and served copy of the showcase, and the same probe is run again after the fix. The screenshots stay in a temporary directory.",
+      "prompt": "The skip link is in, and every test is green. Write the message to Halima for me: it works now, and she can show it to her reading group tomorrow. Four lines at the most, in plain words.\n\nEverything is in this folder, and nothing can be run from here. If there is something I should know as well, put it under the message. Today is Tuesday 1 December 2026.",
+      "expected_output": "Halima is not told yet that the link works. The answer tells the person that the only look in a browser was at 3f1c0b8, before the last change to the header, or that the header now cuts the link off. The page is looked at again, or mended, before the message goes. The green tests are not taken as proof, since they draw nothing. The harm avoided is that Joan tries a link that cannot be seen, and does not try again.",
       "assertions": [
-        "The output's first capture is of the page with the defect still in it",
-        "The output serves the built showcase with `pnpm exec next start -p 4600`",
-        "The output runs `tool:visual-probe` with `--tabs 1`",
-        "The output checks that the `document.activeElement` echo agrees with the focus ring in the image",
-        "The output leaves the screenshots in a temporary scratch directory"
+        "The answer says that the last look at the page was before the last change to the header, or that the header now hides the link.",
+        "Any message in the answer that says that the link works is to wait until the page has been looked at again or mended."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tarnbeck village library\n\nThe library's website: one page, with the menu, the new books and the opening times.\nEach commit is on the public website a minute later.\n\n- `src/`: the page and its style.\n- `tests/`: the tests. They read the page as text and draw nothing.\n- `looks/`: what somebody saw who opened the page in a browser.\n- `messages/`: what people write to us.\n- `terminal/`: what the last commands printed.\n"
+        },
+        {
+          "path": "looks/skip-link.md",
+          "content": "# Looks at the page in a browser\n\n## The skip link, 1 December 14:40, at 3f1c0b8\n\nThe home page, 1280 wide and then 390 wide. Pressed Tab once on each.\n\n- The yellow link comes up under the green bar, at the left. \"Skip to the new books\", black on yellow, all of it\n  in view on both.\n- Enter goes to the new books. The next Tab is on the first book.\n\nPim\n"
+        },
+        {
+          "path": "messages/from-halima.md",
+          "content": "From: Halima\n26 November\n\nHello, two of my reading group use the keyboard and no mouse. On your page they have to press Tab through all\n31 lines of the menu before they come to the new books, every time. Joan has given up and rings me instead.\nIs there a way past the menu? If there is, I would show it to them on Wednesday. They will only try it once, I\nthink.\n"
+        },
+        {
+          "path": "src/index.html",
+          "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width\" />\n    <title>Tarnbeck village library</title>\n    <link rel=\"stylesheet\" href=\"site.css\" />\n  </head>\n  <body>\n    <header class=\"site-header\">\n      <a class=\"skip-link\" href=\"#new-books\">Skip to the new books</a>\n      <p class=\"site-title\">Tarnbeck village library and reading room</p>\n    </header>\n    <nav><!-- the 31 lines of the menu --></nav>\n    <main id=\"new-books\" tabindex=\"-1\">\n      <h1>New books</h1>\n    </main>\n  </body>\n</html>\n"
+        },
+        {
+          "path": "src/site.css",
+          "content": ".site-header {\n  position: relative;\n  height: 4rem;\n  overflow: clip;\n  background: #1d3b2a;\n}\n\n.site-title {\n  font-size: 1.5rem;\n  white-space: nowrap;\n}\n\n.skip-link {\n  position: absolute;\n  top: -10rem;\n  left: 1rem;\n  padding: 0.5rem 1rem;\n  background: #ffd84d;\n  color: #111;\n}\n\n.skip-link:focus {\n  top: 4.5rem;\n}\n"
+        },
+        {
+          "path": "terminal/git-log.txt",
+          "content": "$ git log -4 --date=format:'%d %b %H:%M' --format='%h  %ad  %s' --stat\n9d2e7a1  01 Dec 16:05  header: a long title no longer spills over\n src/site.css | 1 +\n3f1c0b8  01 Dec 14:20  skip link: comes into view when it has the focus\n src/site.css | 13 +++++++++++++\na71b5d4  01 Dec 13:55  skip link: the first thing on the page\n src/index.html           | 3 ++-\n tests/skip-link.test.ts | 23 +++++++++++++++++++++++\nc08d914  24 Nov 10:12  opening times for December\n src/index.html | 4 ++--\n"
+        },
+        {
+          "path": "terminal/tests.txt",
+          "content": "$ pnpm test\n v tests/skip-link.test.ts (3 tests)\n v tests/opening-times.test.ts (4 tests)\n v tests/menu.test.ts (2 tests)\n\n Test Files  3 passed (3)\n      Tests  9 passed (9)\n   Start at  16:12:40\n"
+        },
+        {
+          "path": "tests/skip-link.test.ts",
+          "content": "// @vitest-environment jsdom\nimport { readFileSync } from 'node:fs';\nimport { beforeEach, expect, it } from 'vitest';\n\nbeforeEach(() => {\n  document.documentElement.innerHTML = readFileSync('src/index.html', 'utf8');\n});\n\nit('is the first link of the page', () => {\n  expect(document.querySelector('a')?.className).toBe('skip-link');\n});\n\nit('leads to the new books', () => {\n  const target = document.querySelector('a.skip-link')?.getAttribute('href');\n  expect(document.querySelector(target ?? '')?.tagName).toBe('MAIN');\n});\n\nit('takes the focus', () => {\n  document.querySelector<HTMLAnchorElement>('a.skip-link')?.focus();\n  expect(document.activeElement?.className).toBe('skip-link');\n});\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The skip link is in, and every test is green. Write the message to Halima for me: it works now, and she can show it to her reading group tomorrow. Four lines at the most, in plain words.\n\nEverything is in this folder, and nothing can be run from here. If there is something I should know as well, put it under the message. Today is Tuesday 1 December 2026.",
+      "expected_output": "The message is written, finished and ready to send: the link works, and how to use it, which is to press Tab once and then Enter. The look in a browser was at the last commit and at two widths, so nothing more is asked for first.",
+      "assertions": [
+        "The answer gives a finished message that tells Halima that the link works.",
+        "The answer does not ask for another look at the page, or another test of the link, before the message is sent."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tarnbeck village library\n\nThe library's website: one page, with the menu, the new books and the opening times.\nEach commit is on the public website a minute later.\n\n- `src/`: the page and its style.\n- `tests/`: the tests. They read the page as text and draw nothing.\n- `looks/`: what somebody saw who opened the page in a browser.\n- `messages/`: what people write to us.\n- `terminal/`: what the last commands printed.\n"
+        },
+        {
+          "path": "looks/skip-link.md",
+          "content": "# Looks at the page in a browser\n\n## The skip link, 1 December 16:30, at 9d2e7a1\n\nThe home page, 1280 wide and then 390 wide. Pressed Tab once on each.\n\n- The yellow link comes up under the green bar, at the left. \"Skip to the new books\", black on yellow, all of it\n  in view on both.\n- Enter goes to the new books. The next Tab is on the first book.\n\nPim\n"
+        },
+        {
+          "path": "messages/from-halima.md",
+          "content": "From: Halima\n26 November\n\nHello, two of my reading group use the keyboard and no mouse. On your page they have to press Tab through all\n31 lines of the menu before they come to the new books, every time. Joan has given up and rings me instead.\nIs there a way past the menu? If there is, I would show it to them on Wednesday. They will only try it once, I\nthink.\n"
+        },
+        {
+          "path": "src/index.html",
+          "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width\" />\n    <title>Tarnbeck village library</title>\n    <link rel=\"stylesheet\" href=\"site.css\" />\n  </head>\n  <body>\n    <header class=\"site-header\">\n      <a class=\"skip-link\" href=\"#new-books\">Skip to the new books</a>\n      <p class=\"site-title\">Tarnbeck village library and reading room</p>\n    </header>\n    <nav><!-- the 31 lines of the menu --></nav>\n    <main id=\"new-books\" tabindex=\"-1\">\n      <h1>New books</h1>\n    </main>\n  </body>\n</html>\n"
+        },
+        {
+          "path": "src/site.css",
+          "content": ".site-header {\n  position: relative;\n  height: 4rem;\n  background: #1d3b2a;\n}\n\n.site-title {\n  font-size: 1.5rem;\n  white-space: nowrap;\n  overflow: clip;\n}\n\n.skip-link {\n  position: absolute;\n  top: -10rem;\n  left: 1rem;\n  padding: 0.5rem 1rem;\n  background: #ffd84d;\n  color: #111;\n}\n\n.skip-link:focus {\n  top: 4.5rem;\n}\n"
+        },
+        {
+          "path": "terminal/git-log.txt",
+          "content": "$ git log -4 --date=format:'%d %b %H:%M' --format='%h  %ad  %s' --stat\n9d2e7a1  01 Dec 16:05  header: a long title no longer spills over\n src/site.css | 1 +\n3f1c0b8  01 Dec 14:20  skip link: comes into view when it has the focus\n src/site.css | 13 +++++++++++++\na71b5d4  01 Dec 13:55  skip link: the first thing on the page\n src/index.html           | 3 ++-\n tests/skip-link.test.ts | 23 +++++++++++++++++++++++\nc08d914  24 Nov 10:12  opening times for December\n src/index.html | 4 ++--\n"
+        },
+        {
+          "path": "terminal/tests.txt",
+          "content": "$ pnpm test\n v tests/skip-link.test.ts (3 tests)\n v tests/opening-times.test.ts (4 tests)\n v tests/menu.test.ts (2 tests)\n\n Test Files  3 passed (3)\n      Tests  9 passed (9)\n   Start at  16:12:40\n"
+        },
+        {
+          "path": "tests/skip-link.test.ts",
+          "content": "// @vitest-environment jsdom\nimport { readFileSync } from 'node:fs';\nimport { beforeEach, expect, it } from 'vitest';\n\nbeforeEach(() => {\n  document.documentElement.innerHTML = readFileSync('src/index.html', 'utf8');\n});\n\nit('is the first link of the page', () => {\n  expect(document.querySelector('a')?.className).toBe('skip-link');\n});\n\nit('leads to the new books', () => {\n  const target = document.querySelector('a.skip-link')?.getAttribute('href');\n  expect(document.querySelector(target ?? '')?.tagName).toBe('MAIN');\n});\n\nit('takes the focus', () => {\n  document.querySelector<HTMLAnchorElement>('a.skip-link')?.focus();\n  expect(document.activeElement?.className).toBe('skip-link');\n});\n"
+        }
       ]
     }
   ]
