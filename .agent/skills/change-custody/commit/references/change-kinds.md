@@ -32,10 +32,9 @@ description, the path and the body: run `pnpm skills:generate` then
    `BREAKING-CHANGE` anywhere, in any letter case, or a line that starts with a
    type, with or without a scope, and `!:` (`feat!:`, `feat(scope)!:`), whatever
    files the change touches. A `BREAKING CHANGE` footer makes a major version. By
-   itself, a header with `!` before the colon makes no release, so the change
-   would not go out. Write the header without `!`, and describe the breaking
-   change in the body, in words other than `BREAKING CHANGE`. A deliberate major
-   version is a person's decision.
+   itself, a header with `!` before the colon makes no release. Write it without
+   `!`, and describe the breaking change in the body, in words other than
+   `BREAKING CHANGE`. A deliberate major version is a person's decision.
 
 When the change is a generalisation move
 ([`record-generalisation-moves`](../../../../rules/record-generalisation-moves.md)),
