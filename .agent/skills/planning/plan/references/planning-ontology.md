@@ -15,7 +15,7 @@ A `*.plan.md` node has to pass the
 on these terms; where a plan meets one, say so, and never rename one thing as another:
 
 - A strategic plan is completable here; the schema, and the skill's own table of node types, call it
-  long-lived. That table calls a delivery plan one bounded lane; here it steers a set of work plans.
+  long-lived. That table calls a delivery plan one step of a lane; here it steers a set of work plans.
 - A strategic plan serves an initiative here; in the schema it serves a published strategic choice.
 - The schema has no type for an initiative, a theme or a work plan.
 - [PDR-121](../../../../practice-core/decision-records/PDR-121-planning-vocabulary.md) defines older

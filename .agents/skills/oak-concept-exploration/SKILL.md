@@ -40,9 +40,13 @@ rounds, cure cycles (owner-ratified 2026-07-27, from the four-seat review-loop i
   not entitle it to in-loop cure. Relevance to the current story and proportionality to the
   current instrument are separate conjuncts, tested separately. The general form of the owner's
   review-triage ruling: reject the incorrect; absorb only the correct-relevant-proportionate;
-  re-home everything else explicitly and CLOSE it here.
+  re-home everything else explicitly and CLOSE it here. In review triage,
+  [PDR-140](../../../.agent/practice-core/decision-records/PDR-140-review-response-pricing.md), within its
+  scope, also lets a true finding below its bar be rejected with its reason.
 - **Cure-class separation.** Work the current story does not require is routed to its own named
-  home (a pointer ticket, a sibling exploration, a later movement) — never absorbed. Absorbing
+  home (a pointer ticket, or on the Engraph fork what
+  [`ticket-management`](../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
+  gives in its place; a sibling exploration; a later movement) — never absorbed. Absorbing
   adjacent valid work is the mechanism by which loops diverge.
 - **Stacked symptoms are tested for a shared generator.** Before a fourth cure on one element
   or a second workaround for one tool, test whether one fact beneath them explains all of them
@@ -51,9 +55,11 @@ rounds, cure cycles (owner-ratified 2026-07-27, from the four-seat review-loop i
   same way in one hour (one fact — where the PR's head lived, 2026-09-01) each tested positive.
   The fluent first answer is "cure them all"; the second fluent answer is "they share a cause".
 - **Every loop names its exit criteria** before it runs (`loop-exit-criteria-required`), and the
-  operational forms live where the loops live: review rounds in `pr-lifecycle` §Phase 4 (the
-  triage discipline and convergence-as-the-test) AND §"The review-round state machine" items 2
-  and 4 (the mechanical step-back predicate and the settled definition — different things, both
+  operational forms live where the loops live: review rounds in `pr-lifecycle`'s
+  [Phase 4](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md) (the
+  triage discipline and convergence-as-the-test) AND its
+  [review-round state machine](../../../.agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md)
+  items 2 and 4 (the mechanical step-back predicate and the settled definition — different things, both
   binding); sizing in
   [`proportionality`](../../../.agent/skills/cognition/proportionality/SKILL-CANONICAL.md). "Repeat the movement that failed to
   bite" (below) is bounded by the same discipline — a movement repeated twice without biting is a
