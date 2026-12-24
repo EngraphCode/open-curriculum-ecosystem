@@ -8,8 +8,6 @@
  * @packageDocumentation
  */
 
-import path from 'node:path';
-
 import { err, ok, type Result } from '@oaknational/result';
 
 import { toLfText } from '../../core/lf-text.js';
@@ -21,15 +19,21 @@ import {
   type CommandResult,
   type CouldNotRunError,
 } from '../command-result.js';
-import { LEFT_BY_MACOS, readFolder, readOne, type PlanFileSystem } from '../file-system.js';
+import type { PlanFileSystem } from '../file-system.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from '../read-ontology.js';
 import { renderTemplate } from './render-template.js';
 import { templateEntries, type TierEntries } from './template-entries.js';
+import {
+  difference,
+  readTemplates,
+  templateFile,
+  TEMPLATES_FOLDER,
+  type Template,
+  type TemplatesFolder,
+} from './template-files.js';
 
-/** Where the templates are, from the repository's root. */
-export const TEMPLATES_FOLDER = '.agent/skills/planning/plan/assets';
-
-const FIX = 'pnpm --filter @oaknational/agent-tools validate-planning-reference:fix';
+const COPIES =
+  'Now run `pnpm skills:generate`, which copies the templates beside the adapters of the skill, and commit the files.';
 
 const USAGE = `Usage: pnpm --filter @oaknational/agent-tools validate-planning-reference [--fix]
 
@@ -40,8 +44,9 @@ Options:
   --fix   Write the files, in place of the comparison.
   --help  Print this.
 
-Exit codes: 0 with nothing wrong, 1 where a file differs or is not there, 2 when no template could
-be made or read. Nothing is then written.`;
+Exit codes: 0 with nothing wrong; 1 where a file differs or is not there, or a page there is the
+template of no tier; 2 when the templates could not be made or read, and then nothing is written, or
+when a file could not be written, and then those named before it are.`;
 
 /** What the command is run with. */
 export interface ReferenceCommandInput extends CommandInput {
@@ -49,19 +54,10 @@ export interface ReferenceCommandInput extends CommandInput {
   readonly writeFile: (file: string, text: string) => Promise<void>;
 }
 
-/** A file that the command makes, by its path from the repository's root. */
-interface Template {
-  readonly file: string;
-  readonly text: string;
-}
-
 /** What is read, or every reason that nothing can be done. */
 type Attempt<T> = Result<T, readonly CouldNotRunError[]>;
 
 const quoted = (files: readonly string[]): string => files.map((file) => `\`${file}\``).join(', ');
-
-const fileOf = (name: string): string => `${TEMPLATES_FOLDER}/${name}`;
-const templateFile = (tier: string): string => fileOf(`${tier}.md`);
 
 /** A comment of the page would end inside its own words, and a section left unfilled would count as filled. */
 function endedComments({ name, headings }: TierEntries): readonly CouldNotRunError[] {
@@ -120,91 +116,65 @@ async function makeTemplates(
   const { ontology, tiers } = read.value;
   const templates = tiers.map((tier) => ({
     file: templateFile(tier.name),
-    text: renderTemplate(tier),
+    text: toLfText(renderTemplate(tier)),
   }));
   const found = await Promise.all(templates.map((template) => otherFaults(template, ontology)));
   const faults = [...tiers.flatMap(endedComments), ...found.flat()];
   return faults.length === 0 ? ok(templates) : err(faults);
 }
 
-/** What the folder of the templates holds. */
-interface Folder {
-  /** The text of each template that is there, by its path. */
-  readonly texts: ReadonlyMap<string, string>;
-  /** The path of everything that no tier has. */
-  readonly others: readonly string[];
-}
+const leftAlone = ({ others }: TemplatesFolder): readonly string[] =>
+  others.length === 0 ? [] : [`Left alone, being no template: ${quoted(others)}.`];
 
-/** Read the folder, which need not be there. */
-async function readTemplates(
-  templates: readonly Template[],
-  cwd: string,
-  fileSystem: PlanFileSystem,
-): Promise<Attempt<Folder>> {
-  const entries = await readFolder(fileSystem, path.join(cwd, TEMPLATES_FOLDER));
-  if (!entries.ok) {
-    return entries.error.name === 'missing-file'
-      ? ok({ texts: new Map(), others: [] })
-      : err([entries.error]);
-  }
-  const made = new Set(templates.map(({ file }) => file));
-  const there = entries.value
-    .filter(({ name }) => name !== LEFT_BY_MACOS)
-    .map(({ name }) => fileOf(name));
-  const texts = new Map<string, string>();
-  for (const file of there.filter((one) => made.has(one))) {
-    const read = await readOne(fileSystem, cwd, file);
-    if (!read.ok) {
-      return err([read.error]);
-    }
-    texts.set(file, toLfText(read.value.text));
-  }
-  return ok({ texts, others: there.filter((file) => !made.has(file)) });
-}
+const tierlessPages = ({ tierless }: TemplatesFolder): readonly string[] =>
+  tierless.map(
+    (file) => `\`${file}\` is the template of no tier, and an author would copy it. Take it out.`,
+  );
 
-/** The number of the first line that differs, its end counted as part of it. */
-function firstDifference(one: string, other: string): number {
-  const lines = one.split(/(?<=\n)/u);
-  const others = other.split(/(?<=\n)/u);
-  const length = Math.max(lines.length, others.length);
-  return 1 + Array.from({ length }).findIndex((_, index) => lines[index] !== others[index]);
-}
-
-/** What is wrong with the file of a template, in a line, or nothing. */
-function difference({ file, text }: Template, { texts }: Folder): readonly string[] {
-  const there = texts.get(file);
-  if (there === undefined) {
-    return [`\`${file}\` is not there. Run \`${FIX}\` and commit the file.`];
-  }
-  return there === text
-    ? []
-    : [
-        `\`${file}\` differs from the ontology from line ${firstDifference(there, text)}. If the file was edited, change the ontology in its place. Then run \`${FIX}\` and commit the file.`,
-      ];
-}
-
-const leftAlone = ({ others }: Folder): readonly string[] =>
-  others.length === 0 ? [] : [`Left alone, since no tier has them: ${quoted(others)}.`];
-
-function compare(templates: readonly Template[], folder: Folder): CommandResult {
-  const errors = templates.flatMap((template) => difference(template, folder));
+function compare(templates: readonly Template[], folder: TemplatesFolder): CommandResult {
+  const errors = [
+    ...templates.flatMap((template) => difference(template, folder)),
+    ...tierlessPages(folder),
+  ];
   if (errors.length > 0) {
-    return { exitCode: 1, output: [], errors };
+    return { exitCode: 1, output: leftAlone(folder), errors };
   }
   const same = `The templates are what the ontology says: ${quoted(templates.map(({ file }) => file))}.`;
   return { exitCode: 0, output: [same, ...leftAlone(folder)], errors };
 }
 
+/** Write one file, or say why it could not be written. */
+async function writeOne(
+  { file, text }: Template,
+  writeFile: ReferenceCommandInput['writeFile'],
+): Promise<Result<void, CouldNotRunError>> {
+  try {
+    return ok(await writeFile(file, text));
+  } catch (error) {
+    const why = error instanceof Error ? error.message : String(error);
+    return err({ name: 'unwritable', message: `\`${file}\` could not be written: ${why}` });
+  }
+}
+
 async function write(
   templates: readonly Template[],
-  folder: Folder,
+  folder: TemplatesFolder,
   writeFile: ReferenceCommandInput['writeFile'],
 ): Promise<CommandResult> {
-  for (const { file, text } of templates) {
-    await writeFile(file, text);
+  const output: string[] = [];
+  for (const template of templates) {
+    const written = await writeOne(template, writeFile);
+    if (!written.ok) {
+      return { ...couldNotMake([written.error]), output };
+    }
+    output.push(`Wrote \`${template.file}\`.`);
   }
-  const output = [...templates.map(({ file }) => `Wrote \`${file}\`.`), ...leftAlone(folder)];
-  return { exitCode: 0, output, errors: [] };
+  const errors = tierlessPages(folder);
+  return {
+    exitCode: errors.length === 0 ? 0 : 1,
+    output: [...output, ...leftAlone(folder), COPIES],
+    errors,
+  };
 }
 
 function couldNotMake(why: readonly CouldNotRunError[]): CommandResult {
@@ -232,7 +202,7 @@ export async function runReferenceCommand({
   }
   const folder = await readTemplates(templates.value, cwd, fileSystem);
   if (!folder.ok) {
-    return couldNotMake(folder.error);
+    return couldNotMake([folder.error]);
   }
   return flags.value.fix === true
     ? write(templates.value, folder.value, writeFile)

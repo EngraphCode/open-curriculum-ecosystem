@@ -69,6 +69,11 @@ const QUESTIONS = {
     VALUES ?says { skos:definition skos:example skos:scopeNote sh:message }
     ?term ?says ?text . FILTER(isIRI(?term))
   } GROUP BY ?term ?says HAVING(COUNT(DISTINCT ?text) > 1) ORDER BY ?term ?says`,
+  /** What is said with no words: a template would print an empty line for it. */
+  blank: `SELECT DISTINCT ?term (STRAFTER(STR(?says), "#") AS ?what) {
+    VALUES ?says { skos:definition skos:example skos:scopeNote sh:message }
+    ?term ?says ?text . FILTER(isIRI(?term) && !REGEX(STR(?text), "[^\\\\s]"))
+  } ORDER BY ?term ?says`,
 } as const;
 
 type Question = keyof typeof QUESTIONS;
@@ -112,26 +117,35 @@ export interface OntologyFacts {
   readonly parts: ReadonlyMap<string, string>;
 }
 
-/** A term or a rule says something twice, and the order of the triples would choose the words. */
-interface DoubledError {
-  readonly name: 'doubled-answer';
+/**
+ * What a term or a rule says cannot be printed: it says it twice, and the order of the triples would
+ * choose the words, or it says it with no words.
+ */
+interface AnswerError {
+  readonly name: 'doubled-answer' | 'blank-answer';
   /** The term or the rule, such as `plan:title` or `work-plan-title`. */
   readonly term: string;
   readonly message: string;
 }
 
 /** Why the ontology gives no facts. */
-export type FactsError = GraphError | ContextError | DoubledError;
+export type FactsError = GraphError | ContextError | AnswerError;
 
 /** The name of a term, such as `plan:title`, or of a rule. */
 export function shortName(address: string): string {
   return address.startsWith(PLAN) ? `plan:${address.slice(PLAN.length)}` : ruleName(address);
 }
 
-function readDoubled(row: Row): DoubledError {
+function readDoubled(row: Row): AnswerError {
   const term = shortName(givenIn(row, 'term'));
   const message = `${term} has more than one ${givenIn(row, 'what')}.`;
   return { name: 'doubled-answer', term, message };
+}
+
+function readBlank(row: Row): AnswerError {
+  const term = shortName(givenIn(row, 'term'));
+  const message = `The ${givenIn(row, 'what')} of ${term} has no words.`;
+  return { name: 'blank-answer', term, message };
 }
 
 /** The text of a column that every row of its question has. */
@@ -191,7 +205,7 @@ function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<Ontol
  * Ask the ontology everything that its templates need.
  *
  * @returns the answers; or the error of the context, or of the first question that the engine cannot
- *   answer; or everything that is said twice
+ *   answer; or everything that is said twice or with no words
  */
 export function askOntology({
   context,
@@ -215,6 +229,6 @@ export function askOntology({
     answers.set(question, rows.value);
   }
   const rowsOf = (question: Question): readonly Row[] => answers.get(question) ?? [];
-  const doubled = rowsOf('doubled').map(readDoubled);
-  return doubled.length === 0 ? ok({ words: words.value, ...readAnswers(rowsOf) }) : err(doubled);
+  const wrong = [...rowsOf('doubled').map(readDoubled), ...rowsOf('blank').map(readBlank)];
+  return wrong.length === 0 ? ok({ words: words.value, ...readAnswers(rowsOf) }) : err(wrong);
 }

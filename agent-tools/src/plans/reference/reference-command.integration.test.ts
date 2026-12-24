@@ -8,7 +8,8 @@ import { describe, expect, it } from 'vitest';
 import type { CommandResult } from '../command-result.js';
 import { treeOf } from '../test-helpers/tree.js';
 import { PLAN, RULE_BASE } from '../vocabulary.js';
-import { runReferenceCommand, TEMPLATES_FOLDER } from './reference-command.js';
+import { runReferenceCommand } from './reference-command.js';
+import { TEMPLATES_FOLDER } from './template-files.js';
 
 type Tree = Readonly<Record<string, string>>;
 
@@ -141,6 +142,7 @@ describe('the comparison of the templates with the ontology', () => {
     const { exitCode, errors } = await run(ontology, []);
 
     expect(exitCode).toBe(1);
+    expect(errors.join(' ')).toContain('pnpm skills:generate');
     expect(errors).toStrictEqual([
       expect.stringContaining(`\`${GARDEN}\` is not there.`),
       expect.stringContaining(`\`${NOTE}\` is not there.`),
@@ -173,7 +175,11 @@ describe('the making of the templates', () => {
 
     expect(made).toMatchObject({
       exitCode: 0,
-      output: [`Wrote \`${GARDEN}\`.`, `Wrote \`${NOTE}\`.`],
+      output: [
+        `Wrote \`${GARDEN}\`.`,
+        `Wrote \`${NOTE}\`.`,
+        expect.stringContaining('pnpm skills:generate'),
+      ],
       errors: [],
     });
     expect(made.written).toStrictEqual({
@@ -188,24 +194,77 @@ describe('the making of the templates', () => {
     });
   });
 
-  it('leaves alone what no tier has, and names it', async () => {
-    const mine = { [`/repo/${TEMPLATES_FOLDER}/mine.md`]: 'Mine.' };
+  it('replaces a template whose words the ontology has changed', async () => {
+    const changed = {
+      ...(await treeWithTemplates()),
+      [TERMS]: termsWith().replace('Its name.', 'What it is called.'),
+    };
+    const before = await run(changed, []);
+    const { written } = await run(changed, [], '--fix');
+    const after = await run({ ...changed, ...written }, []);
+
+    expect(before).toMatchObject({
+      exitCode: 1,
+      errors: [
+        expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line 8.`),
+        expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 8.`),
+      ],
+    });
+    expect(after.exitCode).toBe(0);
+  });
+
+  it('writes the line ends of a Windows checkout of the ontology as plain ones', async () => {
+    const definition = String.raw`From bed\r\nto table.`;
+    const windows = { ...ontology, [TERMS]: termsWith({ definition }) };
+    const { written } = await run(windows, [], '--fix');
+
+    expect(await run({ ...windows, ...written }, [])).toMatchObject({ exitCode: 0 });
+  });
+
+  it('leaves alone what is no template, and names it', async () => {
+    const mine = { [`/repo/${TEMPLATES_FOLDER}/mine.txt`]: 'Mine.' };
     const macOS = { [`/repo/${TEMPLATES_FOLDER}/.DS_Store`]: '' };
-    const { exitCode, output, written } = await run(
-      { ...ontology, ...mine, ...macOS },
+    const { exitCode, output } = await run(
+      { ...(await treeWithTemplates()), ...mine, ...macOS },
       [],
-      '--fix',
     );
 
     expect(exitCode).toBe(0);
-    expect(output.at(-1)).toBe(
-      `Left alone, since no tier has them: \`${TEMPLATES_FOLDER}/mine.md\`.`,
-    );
-    expect(Object.keys(written)).toStrictEqual([`/repo/${GARDEN}`, `/repo/${NOTE}`]);
+    expect(output.at(-1)).toBe(`Left alone, being no template: \`${TEMPLATES_FOLDER}/mine.txt\`.`);
   });
 
-  it('writes nothing where the folder holds a link', async () => {
-    const { exitCode, errors, written } = await run(ontology, [`/repo/${NOTE}`], '--fix');
+  it.each([[], ['--fix']])('refuses a template that no tier has: %s', async (...argv) => {
+    const old = { [`/repo/${TEMPLATES_FOLDER}/old-plan.md`]: 'Old.' };
+    const { exitCode, errors } = await run({ ...(await treeWithTemplates()), ...old }, [], ...argv);
+
+    expect(exitCode).toBe(1);
+    expect(errors).toStrictEqual([
+      `\`${TEMPLATES_FOLDER}/old-plan.md\` is the template of no tier, and an author would copy it. Take it out.`,
+    ]);
+  });
+
+  it('names the file that could not be written, and goes no further', async () => {
+    const result = await runReferenceCommand({
+      argv: ['--fix'],
+      cwd: '/repo',
+      fileSystem: treeOf(ontology),
+      writeFile: async () => {
+        throw new Error('The disk is full.');
+      },
+    });
+
+    expect(result).toStrictEqual({
+      exitCode: 2,
+      output: [],
+      errors: [`unwritable: \`${GARDEN}\` could not be written: The disk is full.`],
+    });
+  });
+
+  it.each([
+    { what: 'the folder holds', link: `/repo/${NOTE}` },
+    { what: 'the folder is', link: `/repo/${TEMPLATES_FOLDER}` },
+  ])('writes nothing where $what a link', async ({ link }) => {
+    const { exitCode, errors, written } = await run(ontology, [link], '--fix');
 
     expect(exitCode).toBe(2);
     expect(errors).toStrictEqual([expect.stringContaining('is a symbolic link')]);

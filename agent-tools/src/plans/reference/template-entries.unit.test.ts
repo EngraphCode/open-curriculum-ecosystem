@@ -193,6 +193,34 @@ const DOUBLED = [
   },
 ];
 
+/** What is said with no words, each in an ontology that says it so. */
+const BLANK = [
+  {
+    term: 'plan:title',
+    blank: 'definition',
+    terms: TITLE_TERMS.replace('"Its name."@en', '""'),
+    rule: TITLE_RULE,
+  },
+  {
+    term: 'plan:title',
+    blank: 'example',
+    terms: `${TITLE_TERMS} plan:title skos:example "  " .`,
+    rule: TITLE_RULE,
+  },
+  {
+    term: 'note-plan-title',
+    blank: 'message',
+    terms: TITLE_TERMS,
+    rule: TITLE_RULE.replace('"One name."', String.raw`" \n "`),
+  },
+  {
+    term: 'plan:NotePlan',
+    blank: 'scopeNote',
+    terms: `${TITLE_TERMS} plan:NotePlan skos:scopeNote " " .`,
+    rule: TITLE_RULE,
+  },
+];
+
 describe('the entries of a template', () => {
   it('are the fields and the headings of a tier in the order of its closed list', () => {
     const garden = ontologyOf(GARDEN_TERMS, GARDEN_SHAPES, GARDEN_WORDS);
@@ -370,6 +398,16 @@ describe('the entries of a template', () => {
     expect(entries).toMatchObject({
       ok: false,
       error: [{ name: 'doubled-answer', term, message: `${term} has more than one ${doubled}.` }],
+    });
+  });
+
+  it.each(BLANK)('are refused where the $blank of $term has no words', (said) => {
+    const { term, blank, terms, rule } = said;
+    const entries = templateEntries(ontologyOf(terms, `${TITLE_LIST}${rule}`, TITLE_WORDS));
+
+    expect(entries).toMatchObject({
+      ok: false,
+      error: [{ name: 'blank-answer', term, message: `The ${blank} of ${term} has no words.` }],
     });
   });
 
