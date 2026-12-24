@@ -48,7 +48,8 @@ and every check the test-expert applies, derives from it.
    Different scales have different greening costs, and that is
    intentional, not a flaw to optimise away. The scales that drive a
    running system (E2E, a browser journey at the UI scale, a11y, visual
-   regression) use IO, so they are validation checks, not tests
+   regression) run out of process against a test instance, where IO is
+   allowed: they are out-of-process tests, called checks here
    (`testing-strategy.md` §Philosophy); a component's rendered
    behaviour, proven in process, is an integration test. The cycle
    discipline applies to the checks unchanged, as checks written
@@ -98,7 +99,7 @@ runs** — the workflow seam, the persisted record, the rendered output,
 or the effect on an external surface. A test observes the seam, the
 record and the output in process, with every IO dependency injected;
 observing an effect on an external surface is IO, so a check observes
-it and a test never does. Every cycle's tests and checks in the plan
+it and an in-process test never does. Every cycle's tests and checks in the plan
 describe that surface, even when the cycles' internal mechanics
 differ.
 

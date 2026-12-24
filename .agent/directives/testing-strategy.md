@@ -487,7 +487,7 @@ wider net. The scope words stay, because the questions they name stay:
 
 ```typescript
 // ❌ This is NOT an integration test - it drives a running system, so
-// it is an E2E check, and as a test it is an error (network IO)
+// it is an E2E check, and in the in-process run it is an error (network IO)
 describe("API Integration Test", () => {
   it("should call the deployed API", async () => {
     const response = await fetch("http://localhost:3000/api/users");
