@@ -138,7 +138,8 @@ were paused because their work is on Oak's surfaces.
 
 ## Next Safe Steps
 
-Fold entries of the coordination branch are written here, dated; the newest stands and the older ones go.
+Fold entries of the coordination branch are written here, dated; the newest stands while a branch is
+live, and the older ones go.
 
 **Work with a home and no seat.** None of it starts without the owner's word or a ratified plan. Each
 plan was written months ago: read it against the code first.

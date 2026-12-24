@@ -1277,6 +1277,11 @@ sub-agent columns include the implementer's own reads made writing this entry.
   archived field notes; the safe forms (`git branch -d` after a fetch, a new commit in place of
   an amend) are in no live surface, and are left to the next consolidation with this line as
   their pointer.
+- **Promises carried, each with its owner.** The formation letter is the closing seat's, since
+  the implementer holds none of the session's story; it is
+  `.agent/experience/2026-12-12-buzzard-spins-headwind-the-clock-was-one-command-away.md`.
+  The deep consolidation the continuity index marks due is a bounded `graduate` pass for the
+  next seat that works here. #1232 folded with no successor, merge `41940305f`.
 - **Fixed point.** A further pass over this entry would only re-find the bounds above; the
   recursion closes here.
 

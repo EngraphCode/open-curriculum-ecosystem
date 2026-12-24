@@ -38,6 +38,10 @@ committed at `743642bc9`. Each statement went to one of three places, under its 
 - `unconsolidated/field-notes-2026-12-24-held.md`: what waits for the human engineer's own review
   of the Capability Foundations.
 
+A note on this page is an observation and starts no work by itself. The line "Waits for" names
+where its cure belongs. The page stays over its limit until those homes stand, and its length
+alone is no reason to rotate it again before then.
+
 Method: every statement was read and given an ending by one reader and tried by a second, before
 the move. Proof: a program read the ranges of lines back from the three files, joined them in the
 order of the outgoing file, and compared the bytes with the committed file: they are the same. A
@@ -239,8 +243,7 @@ work that leaves its worktree.
 
 _Waits for:_ the skill `start-right`, on the identity of a forked session; `skill-use report` to
 join the parts of a forked session (friction F-320); the lines loaded at every start, on times
-read from a clock; the consolidation status in `repo-continuity.md`, which this rotation brings up
-to date.
+read from a clock.
 
 ### The implementer's own observations
 
@@ -273,14 +276,6 @@ to date.
   the owner's words were estimated, not read") is an earlier instance. Candidate amendment to
   that rule's bullet: widen it from records to every time an agent states, chat and reports
   included, and add that a time that cannot be read is not given.
-
-### Metaloss passes and the fixed point
-
-- **Promises carried, each with its owner.** The formation letter is the closing seat's, since
-  the implementer holds none of the session's story; it is
-  `.agent/experience/2026-12-12-buzzard-spins-headwind-the-clock-was-one-command-away.md`.
-  The deep consolidation the continuity index marks due is a bounded `graduate` pass for the
-  next seat that works here. #1232 folded with no successor, merge `41940305f`.
 
 ## 2026-12-12 — Buzzard spins Headwind (ad1d80), afternoon: the owner's foundation layers
 
