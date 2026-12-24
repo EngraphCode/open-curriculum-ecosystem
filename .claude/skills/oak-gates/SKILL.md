@@ -39,10 +39,11 @@ beginning**. This prevents regressions to earlier gates from later fixes.
 Treat the gate surface as a stack, not a flat list. An upstream red gate can
 hide downstream failures because later stages do not become trustworthy until
 the earlier stage is green. When one gate clears, expect the next gate to
-surface a previously hidden problem. In the push hook each turbo leg runs with
-`--continue`, so one refusal can name several failures of that leg; a later leg
-shows its own only when the earlier legs pass. Final acceptance still requires
-the sequence below to pass cleanly from the beginning.
+surface a previously hidden problem. In the push hook each
+`turbo run --continue` leg below goes on past a failure, so one refusal can name
+several failures of that leg; a later leg shows its own only when the earlier
+legs pass. Final acceptance still requires the sequence below to pass cleanly
+from the beginning.
 
 The sequence is the current `pnpm check` script — the canonical read-only
 aggregate local proof gate — unrolled one leg per line, followed by the host's
@@ -61,10 +62,10 @@ The hook runs each gate in order; when one refuses, fix the issue, then
 commit or push again.
 
 One refusal at the push is not a broken gate: `review-cost gate` prints `HELD`
-when the pull request's reviews have used its declared budget. Decide whether
-another round is worth its cost; if it is, write that decision as the one line
-the refusal asks for, in the worktree that pushes, and push again
-([the review-round state machine](../../../.agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md)).
+when the pull request's reviews have used its budget. Decide whether another
+round is worth its cost; if it is, write that decision in the form the refusal
+gives, one line for each push past the budget, in the worktree that pushes, and
+push again ([the review-round state machine](../../../.agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md)).
 
 The legs of `check` here are OCE's:
 
@@ -94,11 +95,6 @@ pnpm docs-validators:check
 The host's gates outside `check` (OCE: the pull request's checks also run CodeQL,
 Sonar and, unless it changes only Markdown, the Windows job; ADR-121, design
 principle 1, names every check that runs only on GitHub) are not in that block.
-Nor is this command, which is no gate:
-
-```bash
-pnpm check:profile --dry-run    # writes the turbo task graph of `pnpm check` under .logs/check-profiles/
-```
 
 Use mutating repair commands such as `pnpm fix` (the mutating aggregate),
 `pnpm lint:fix`, `pnpm markdownlint:root` or `pnpm format:root` only to fix a

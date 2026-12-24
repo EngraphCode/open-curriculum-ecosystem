@@ -370,6 +370,10 @@ This writes the Turbo dry graph for the `pnpm check` Turbo task set under
 the same graph snapshot plus wall-clock timing for the full `pnpm check`
 process.
 
+The command reads each leg of `check` as a `pnpm <script>` call. While a leg
+calls turbo directly, it refuses, with or without `--dry-run`, and writes
+nothing.
+
 #### Aggregate gate doctrine
 
 - `pnpm check` is executable truth and the only canonical full aggregate

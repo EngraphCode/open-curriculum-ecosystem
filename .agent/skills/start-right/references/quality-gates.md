@@ -41,7 +41,6 @@ pnpm lint:fix                 # cure: when the lint gate refuses
 pnpm format:root              # cure: when the format gate refuses
 pnpm markdownlint:root        # cure: when the markdown gate refuses
 pnpm sdk-codegen              # inside check; regenerates the SDK from the committed schema cache (when the advisory schema-drift report shows drift: pnpm sdk-codegen:refresh)
-pnpm check:profile --dry-run  # outside the hooks, and no gate: writes the turbo task graph of `pnpm check` under .logs/check-profiles/
 # The pull request's checks also run CodeQL, Sonar and, unless it changes only Markdown, the Windows job; the browser suites are inside check.
 
 # Practice health — three-zone model, ADR-144
