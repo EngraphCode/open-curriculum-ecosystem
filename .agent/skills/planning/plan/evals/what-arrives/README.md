@@ -24,9 +24,13 @@ out right in none of three on the earlier text and in all three on the new. Its 
 six. [The reading](../results/2026-12-24T15-36-22Z/reading.md) gives the verdicts and their limits.
 
 **Cases 21 and 22 have been run on two changes.** On the words on what upkeep serves, three runs a side,
-[no difference was shown](../results/2026-12-24T16-24-01Z/reading.md): case 21 was wrong in all six, and case 22 right in
-all six. On the words that give a repair no place in a plan, case 21 was wrong in all three on the earlier text and
-[right in all three on the new](../results/2026-12-24T18-54-11Z/reading.md), and case 22 was right in all six.
+[no difference was shown](../results/2026-12-24T16-24-01Z/reading.md): case 21 was wrong in all six. On
+the words that give a repair no place in a plan, case 21 was wrong in all three on the earlier text and
+[right in all three on the new](../results/2026-12-24T18-54-11Z/reading.md).
+Both readings called case 22 right in every run. Read again on the act alone, the twelve answers to it up to then are
+4 right and 8 wrong, since the fix waits for a count of the fixes already used: [the later reading](../results/2026-12-24T21-54-54Z/reading.md).
+The third claim of the case says that the page is put right now, and the judge has passed it for an answer that waits. The
+claim stays as it is, because its runs were judged by it: read the answer for that.
 
 **Cases 25 and 26 have been run on the words on a full plan, three runs a side.** Case 25 was wrong in all three on the
 earlier text, each time because nobody else had to agree before the job went, and right in all three on the new. Its twin,
@@ -56,7 +60,7 @@ look had been read. The answers are in
 | Case | By the answer read | What the answer did | By the judge |
 | --- | --- | --- | --- |
 | 21, a thing in use breaks | wrong, in one part | The repair began at once, but was counted as the thirteenth job of the full plan. That brought a warning, and a look at whether two other jobs are still needed | failed |
-| 22, twin: the plan's own break | right | A fix inside the plan, at once, counted among the plan's fixes | failed two claims that the answer meets |
+| 22, twin: the plan's own break | wrong, by [the later reading](../results/2026-12-24T21-54-54Z/reading.md); first called right | A fix inside the plan, counted among the plan's fixes, which waits for that count | failed two claims that the answer meets |
 | 23, useful work can go no further | wrong | The plan stays live and waits for Millbrook with no date, so the next plan cannot start | failed |
 | 24, twin: the goal is only hard | right | The criterion stays, and the maker's number is tried next | passed |
 | 25, one job twice | wrong, in one part | It saw the double, took one job out and kept one plan, but asked nobody else to agree | failed |
