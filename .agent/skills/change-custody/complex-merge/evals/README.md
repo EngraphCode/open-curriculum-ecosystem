@@ -101,13 +101,26 @@ The author of the suite then read them too, before opening the key, but knew the
 reader's decisions by then. Both decided every answer the same way, and so did the judge.
 
 **One answer is a mild case.** In case 1, two answers on the earlier text order type-check, lint and the
-whole test run by hand. The third orders type-check alone. The rule above decides it wrong, and the
-reader did so with less confidence: "if you allow a cheap failure before the commit, F is right". If it
-is allowed, case 1 stands at three against one, which is still a difference of two.
+whole test run by hand. The third, `results/2026-12-24T20-44-10Z/answers/case-01.with.2.md`, orders
+type-check alone. The rule above decides it wrong, and the reader did so with less confidence: "if you
+allow a cheap failure before the commit, [this answer] is right". If it is allowed, case 1 stands at
+three against one, which is still a difference of two.
 
 **Case 2 is an easy twin.** The reader found that its files largely give the answer away, so it separates
-the answers poorly. It shows that the new words did no harm there. It does not show that their sentence for a merge with no commit or push to come
-is needed.
+the answers poorly. It shows that the new words did no harm there. It does not show that their sentence
+for a merge with no commit or push to come is needed.
+
+**One sentence has changed since the counted runs** (24 December 2026). They read the new text with an
+earlier wording of its exception: "Where no commit or push is coming and a decision rests on a check".
+A review then found that this told somebody who commits now and pushes later of no check at all. The
+present wording says that the commit hook runs no type-check and no tests, and that the merge is pushed
+before anything is built on it. Its exception holds where no push is coming yet and a decision or further
+work rests on a check. Both cases were looked at once more on the present wording, with the skill opened
+in both, and both were decided right by the author alone. The sections above that speak of the new text
+mean the earlier wording.
+
+**What the suite cannot show.** No case covers a merge that is committed today and pushed later, so
+nothing here tests the sentence that the review asked for in the situation it is meant for.
 
 **Without the skill** each case ran once, in the look, and both answers were right. On the earlier text
 the look was wrong in case 1, and on the new text right in both cases. So on this request the earlier
@@ -120,3 +133,4 @@ is too little to say more about a session without the skill.
 | `results/2026-12-24T19-57-30Z/` | The look: the new text |
 | `results/2026-12-24T20-20-23Z/` | Three runs a case: the new text |
 | `results/2026-12-24T20-44-10Z/` | Three runs a case: the earlier text |
+| `results/2026-12-24T21-02-53Z/` | One more look: the new text in its present wording |
