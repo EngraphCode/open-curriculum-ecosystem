@@ -4,8 +4,8 @@ Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when any check or
 
 **The `commit-msg` hook is the real gate — do not test the checker.** The
 `.husky/commit-msg` hook runs commitlint on every commit unconditionally; the
-pre-draft `check-commit-message` script is an optional convenience to catch a
-format slip ~30s earlier, not a gate. **Exception — sessions committing
+`check-commit-message` script, run on the message file before the commit, catches a
+format slip before the pre-commit gate runs; it is not itself the gate. **Exception — sessions committing
 under a standing owner hook-policy ruling:** for a Claude cloud session
 committing under the `HUSKY=0` fallback recorded in
 `no-verify-requires-fresh-authorisation` the hooks do not run, so the ruling's operational surface (this repo: the
@@ -18,7 +18,7 @@ substitute set can run: the Fast Path (`chatgpt-work.md`) is the whole gate, and
 enumeration in this section is applied by hand. **Never run a per-commit negative
 control** (a deliberately-bad message to "prove the checker is live") — that
 tests the tool, not your message, and has no bridge to landing a conforming
-commit. If you run the checker, trust its exit code; if a given invocation
+commit. Trust the checker's exit code; if a given invocation
 looks void (no echo, usage text), do not escalate to a forensic probe — just
 commit and let the hook gate the message. (An argless false-green run was
 observed once on 2026-06-11 and is environment-dependent; a one-off
@@ -47,9 +47,9 @@ These scripts make this skill actionable end-to-end:
   discipline-check sequence: practice fitness (`practice:fitness:strict-hard`),
   practice vocabulary (`practice:vocabulary`), then the commit-message check
   (`pnpm agent-tools:check-commit-message`). Exits with the first non-zero exit
-  code. **Run it by hand only when iterating on a draft message** (move 3 of
-  the queue workflow runs it for you) — the exit is **advisory, not
-  blocking**. The blocking commit-time enforcement is `.husky/pre-commit`,
+  code. **Run it by hand only when you want all three advisory signals before the
+  bundle is staged** (move 3 of the queue workflow runs it for you) — the exit is
+  **advisory, not blocking**. The blocking commit-time enforcement is `.husky/pre-commit`,
   a separate enforcement surface (see "Quality Gates Are Always Blocking; the
   Orchestrator Is Advisory" below). Run via
   `pnpm agent-tools:check-commit-skill-advisories` and forward the
@@ -67,8 +67,8 @@ These scripts make this skill actionable end-to-end:
   no verdict. Catches `header-max-length`, `body-max-line-length`, and case
   violations in ~1s, before the pre-commit hook runs. The orchestrator above
   runs this check in its own process as the third (message) gate, so the
-  message never travels on another command line; call it directly only when
-  iterating on a draft message in isolation from the tree-state gates.
+  message never travels on another command line; call it directly on the
+  message file before the commit.
 - **`pnpm agent-tools:commit-queue --`** — runs the `agent-tools` TypeScript
   commit-queue CLI for advisory commit-queue intents in the machine-local
   per-intent store under `.agent/state/collaboration/commit-queue/`
@@ -90,10 +90,10 @@ workspace-owned tool surface and document the new command here.
 
 The `commit-queue commit` workflow invokes the advisory orchestrator
 internally during move 3. Run the orchestrator directly only when
-iterating on a draft message *before* the bundle is staged — for
-example, to confirm a header obeys `header-max-length` without
-attempting a real commit. Write the draft to a file, its body wrapped at
-~100 chars to satisfy `body-max-line-length`, then check that file:
+you want all three advisory signals on a draft *before* the bundle is
+staged. It stops at its first failure, so check a message alone with
+`pnpm agent-tools:check-commit-message -F <message-file>`.
+For all three signals, write the draft to a file, its body wrapped at ~100 chars to satisfy `body-max-line-length`, then run the orchestrator on that file:
 
 ```bash
 pnpm agent-tools:check-commit-skill-advisories -F <message-file>
@@ -113,7 +113,8 @@ staged set; pre-existing fitness or vocabulary violations are
 catalogued at the appropriate consolidation pass per the
 `doctrine-enforcement-quick-wins` plan (WS5) and not blocked
 retroactively. New violations introduced by the current change are
-blocked at this gate.
+yours to fix before the commit; the orchestrator reports them and
+blocks nothing.
 
 ## Quality Gates Are Always Blocking; the Orchestrator Is Advisory
 
@@ -130,8 +131,11 @@ of the changed workspaces) and the
 `.husky/commit-msg` hook (`prevent-accidental-major-version` + commitlint)
 are the **blocking enforcer tier**. They run automatically when `git commit`
 is invoked, they refuse the commit on failure, and their authority is
-absolute. Bypassing them requires explicit per-commit owner authorisation
-(`--no-verify`), which is owner-initiated only — never agent-proposed.
+absolute. Bypassing them requires the owner's authorisation: his explicit
+word for that one commit, or a standing ruling recorded in
+`no-verify-requires-fresh-authorisation`, within its exact scope and only by
+the mechanism it names (`HUSKY=0`). It is owner-initiated only — never
+agent-proposed.
 
 **The commit-skill orchestrator — advisory, always.** The
 `pnpm agent-tools:check-commit-skill-advisories` command (and its sub-checks
@@ -148,8 +152,8 @@ processed during a multi-layer pass).
 If the failing advisory sub-check is only cataloguing pre-existing signal, the
 bundle introduces zero new violations, and the bundle actively drains the
 signal, the commit may proceed after the catalogue is recorded in the commit
-body. That is not a gate bypass: dismissal or new violations remain blocking
-under the quality-gates doctrine above.
+body. That is not a gate bypass: no gate reads this signal. A new violation is
+still fixed, and the signal is never dismissed.
 
 **The conflation failure mode.** Five observed instances across four
 distinct agents on 2026-05-05 (Ethereal Transiting Comet, Dawnlit Transiting
@@ -188,11 +192,3 @@ The orchestrator's signals are *important*. They surface the consolidation
 work that needs doing. They are not gates. The deeper disposition driving
 the conflation is captured at
 `.agent/memory/active/patterns/eager-rounding-off-on-partial-structures.md`.
-
-## Commit-Attempt Logging
-
-Commit-attempt logging is currently paused. The helper script is still
-present in `scripts/` for quick reactivation, but the standard commit
-workflow should not append to
-`commit-attempts.log`
-unless the owner explicitly asks for that diagnostic trace again.

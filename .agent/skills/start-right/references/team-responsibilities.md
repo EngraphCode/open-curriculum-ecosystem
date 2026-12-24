@@ -111,12 +111,10 @@ awareness / behaviour / ceremony distinction and its consumer test are
 governed by
 [`collaboration-is-value-contingent`](../../../rules/collaboration-is-value-contingent.md).
 
-Commit mechanism scales to contention. The full commit-queue ceremony
-(enqueue, guard, record-staged) is for multi-writer contention; a sole
-warden with no contending `git:index/head` claim or queue entry uses the
-lean explicit-pathspec path (`git add -- <paths>` then commit by pathspec, on the terms of
-[`stage-by-explicit-pathspec`](../../../rules/stage-by-explicit-pathspec.md)) —
-the same value-contingency discipline applied to the commit window.
+On the shared primary the warden commits through the commit queue, as every seat
+does ([`register-active-areas-at-session-open`](../../../rules/register-active-areas-at-session-open.md),
+Commit-window claims). A commit in a lane's own worktree uses neither the queue nor a
+`git:index/head` claim.
 
 The warden also owns **coordination-substrate hygiene** (owner direction
 2026-05-23): tracked memory-state files not under another agent's open claim
