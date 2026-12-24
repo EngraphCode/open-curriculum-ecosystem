@@ -1,0 +1,283 @@
+/**
+ * Proves what is read from an ontology for the template of each tier, and that each gap in one is
+ * refused by name. The ontologies are invented and stand here as text: no test reads a file.
+ */
+
+import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
+import { ok, unwrapOrThrow } from '@oaknational/result';
+import { describe, expect, it } from 'vitest';
+
+import { readOntology, type PlanningOntology } from '../build-graph.js';
+import { PLAN, RULE_BASE } from '../vocabulary.js';
+import { templateEntries } from './template-entries.js';
+
+const PREFIXES = `
+@prefix plan: <${PLAN}> .
+@prefix rule: <${RULE_BASE}> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+`;
+
+/** An ontology, from the statements of its terms and of its shapes, and the words of its context. */
+function ontologyOf(terms: string, shapes: string, words: object): PlanningOntology {
+  return unwrapOrThrow(
+    readOntology({
+      context: { path: 'context.jsonld', text: JSON.stringify({ '@context': words }) },
+      terms: [{ path: 'terms.ttl', text: `${PREFIXES}${terms}` }],
+      shapes: [{ path: 'shapes.ttl', text: `${PREFIXES}${shapes}` }],
+      ruleQueries: [],
+    }),
+  );
+}
+
+const GARDEN_TERMS = `
+plan:GardenPlan rdfs:subClassOf plan:Plan ; skos:scopeNote "Keep it to one garden."@en .
+plan:waterBy skos:definition "Who waters it."@en ; rdfs:range plan:Person .
+plan:hasBed skos:definition "A bed of the garden."@en ; rdfs:range plan:Bed .
+plan:bedPlace skos:definition "Where the bed is."@en .
+plan:soil skos:definition "What the bed is filled with."@en .
+plan:place skos:definition "The turn of the plan."@en .
+plan:jobs skos:definition "What is done, in order."@en ; rdfs:range rdf:List .
+plan:action skos:definition "What is done in one job."@en .
+plan:helps skos:definition "The plans that it helps."@en ; skos:example "- <the id of a plan>" .
+plan:after skos:definition "The plan that it follows."@en ; skos:example "<the id of a plan>" .
+plan:whyGrow skos:definition "What the garden is for."@en ; rdfs:range plan:Section .
+`;
+
+const GARDEN_SHAPES = `
+rule:garden-plan-no-other sh:targetClass plan:GardenPlan ; sh:closed true ;
+  sh:ignoredProperties ( rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:waterBy plan:hasBed plan:whyGrow plan:place plan:jobs plan:helps plan:after ) .
+rule:garden-plan-water-by sh:message "One name." ;
+  sh:or ( [ sh:path plan:helps ] [ sh:node [ sh:property [ sh:path plan:waterBy ; sh:maxCount 1 ] ] ] ) .
+rule:garden-plan-beds sh:path plan:hasBed ; sh:minCount 1 ; sh:message "At least one bed." .
+rule:garden-plan-place sh:path plan:place ; sh:maxCount 1 ; sh:message "One number." .
+rule:garden-plan-jobs sh:path plan:jobs ; sh:maxCount 1 ; sh:message "One list." .
+rule:garden-plan-section-why-grow-it sh:path plan:whyGrow ; sh:message "Say why." .
+
+rule:bed-no-other sh:targetObjectsOf plan:hasBed ; sh:closed true ;
+  sh:ignoredProperties ( plan:soil plan:bedPlace ) .
+rule:bed-id sh:targetObjectsOf plan:hasBed ; sh:message "Give the bed an id." .
+rule:bed-place sh:path plan:bedPlace ; sh:maxCount 1 ; sh:message "One place." .
+rule:bed-soil sh:path plan:soil ; sh:message "Each soil in it." .
+
+rule:job sh:targetSubjectsOf plan:jobs ; sh:path ( plan:jobs rdf:first ) ;
+  sh:property rule:job-action , rule:job-no-other .
+rule:job-no-other sh:closed true ; sh:ignoredProperties ( plan:action ) .
+rule:job-action sh:path plan:action ; sh:maxCount 1 ; sh:message "One action." .
+`;
+
+const GARDEN_WORDS = {
+  id: '@id',
+  GardenPlan: `${PLAN}GardenPlan`,
+  after: { '@id': `${PLAN}after`, '@type': '@id' },
+  beds: {
+    '@id': `${PLAN}hasBed`,
+    '@context': { place: `${PLAN}bedPlace`, soil: `${PLAN}soil` },
+  },
+  helps: { '@id': `${PLAN}helps`, '@type': '@id' },
+  jobs: { '@id': `${PLAN}jobs`, '@context': { action: `${PLAN}action` } },
+  place: `${PLAN}place`,
+  water_by: `${PLAN}waterBy`,
+  'Why grow it': `${PLAN}whyGrow`,
+};
+
+const TITLE_TERMS = `
+plan:NotePlan rdfs:subClassOf plan:Plan .
+plan:title skos:definition "Its name."@en .
+`;
+const TITLE_LIST = `
+rule:note-plan-no-other sh:targetClass plan:NotePlan ; sh:closed true ;
+  sh:ignoredProperties ( plan:title ) .
+`;
+const TITLE_RULE = 'rule:note-plan-title sh:path plan:title ; sh:message "One name." .';
+const TITLE_WORDS = { NotePlan: `${PLAN}NotePlan`, title: `${PLAN}title` };
+
+/** Each gap by its name, with an ontology of one tier that has no other. */
+const GAPS = [
+  {
+    lacks: 'a definition',
+    term: 'title',
+    ontology: ontologyOf(
+      'plan:NotePlan rdfs:subClassOf plan:Plan .',
+      `${TITLE_LIST}${TITLE_RULE}`,
+      TITLE_WORDS,
+    ),
+  },
+  {
+    lacks: 'a spelling',
+    term: 'title',
+    ontology: ontologyOf(TITLE_TERMS, `${TITLE_LIST}${TITLE_RULE}`, {
+      NotePlan: `${PLAN}NotePlan`,
+      author: { '@id': `${PLAN}author`, '@context': { title: `${PLAN}title` } },
+    }),
+  },
+  {
+    lacks: 'a closed shape',
+    term: 'NotePlan',
+    ontology: ontologyOf(TITLE_TERMS, TITLE_RULE, TITLE_WORDS),
+  },
+  {
+    lacks: 'a message in its rule',
+    term: 'title',
+    ontology: ontologyOf(
+      TITLE_TERMS,
+      `${TITLE_LIST}rule:note-plan-title sh:path plan:title .`,
+      TITLE_WORDS,
+    ),
+  },
+  {
+    lacks: 'a rule or an example',
+    term: 'title',
+    ontology: ontologyOf(TITLE_TERMS, TITLE_LIST, TITLE_WORDS),
+  },
+];
+
+describe('the entries of a template', () => {
+  it('are the fields and the headings of a tier in the order of its closed list', () => {
+    const garden = ontologyOf(GARDEN_TERMS, GARDEN_SHAPES, GARDEN_WORDS);
+    const none = { message: undefined, example: undefined, part: undefined };
+
+    expect(templateEntries(garden)).toStrictEqual(
+      ok([
+        {
+          type: 'GardenPlan',
+          name: 'garden-plan',
+          note: 'Keep it to one garden.',
+          fields: [
+            {
+              ...none,
+              word: 'water_by',
+              definition: 'Who waters it.',
+              message: 'One name.',
+              many: false,
+            },
+            {
+              ...none,
+              word: 'beds',
+              definition: 'A bed of the garden.',
+              message: 'At least one bed.',
+              many: true,
+              part: {
+                idMessage: 'Give the bed an id.',
+                fields: [
+                  {
+                    ...none,
+                    word: 'soil',
+                    definition: 'What the bed is filled with.',
+                    message: 'Each soil in it.',
+                    many: true,
+                  },
+                  {
+                    ...none,
+                    word: 'place',
+                    definition: 'Where the bed is.',
+                    message: 'One place.',
+                    many: false,
+                  },
+                ],
+              },
+            },
+            {
+              ...none,
+              word: 'place',
+              definition: 'The turn of the plan.',
+              message: 'One number.',
+              many: false,
+            },
+            {
+              ...none,
+              word: 'jobs',
+              definition: 'What is done, in order.',
+              message: 'One list.',
+              many: true,
+              part: {
+                idMessage: undefined,
+                fields: [
+                  {
+                    ...none,
+                    word: 'action',
+                    definition: 'What is done in one job.',
+                    message: 'One action.',
+                    many: false,
+                  },
+                ],
+              },
+            },
+            {
+              ...none,
+              word: 'helps',
+              definition: 'The plans that it helps.',
+              example: '- <the id of a plan>',
+              many: true,
+            },
+            {
+              ...none,
+              word: 'after',
+              definition: 'The plan that it follows.',
+              example: '<the id of a plan>',
+              many: false,
+            },
+          ],
+          headings: [
+            {
+              word: 'Why grow it',
+              definition: 'What the garden is for.',
+              message: 'Say why.',
+              example: undefined,
+            },
+          ],
+        },
+      ]),
+    );
+  });
+
+  it.each(GAPS)('are refused where $term lacks $lacks', ({ ontology, term, lacks }) => {
+    const entries = templateEntries(ontology);
+
+    expect(entries).toMatchObject({ ok: false, error: [{ term: `plan:${term}`, lacks }] });
+    expect(entries).toHaveProperty('error.length', 1);
+    expect(entries).toHaveProperty('error.0.message', expect.stringContaining(`plan:${term}`));
+  });
+
+  it('are refused with every gap, also one inside a field', () => {
+    const garden = ontologyOf(
+      GARDEN_TERMS.replace('skos:definition "What the bed is filled with."@en', 'a rdf:Property'),
+      GARDEN_SHAPES.replace('; sh:message "One list."', ''),
+      GARDEN_WORDS,
+    );
+
+    expect(templateEntries(garden)).toMatchObject({
+      ok: false,
+      error: [
+        { within: 'bed', term: 'plan:soil', lacks: 'a definition' },
+        { within: 'garden-plan', term: 'plan:jobs', lacks: 'a message in its rule' },
+      ],
+    });
+  });
+
+  it('are refused where the engine cannot hold the ontology', () => {
+    const garden = ontologyOf(GARDEN_TERMS, GARDEN_SHAPES, GARDEN_WORDS);
+    const unheld = quad(
+      namedNode('https://example.org/a b'),
+      namedNode(`${PLAN}title`),
+      literal(''),
+    );
+
+    expect(templateEntries({ ...garden, terms: [...garden.terms, unheld] })).toMatchObject({
+      ok: false,
+      error: [{ name: 'bad-term' }],
+    });
+  });
+
+  it.each(['{', '[]', '{}'])('are refused where the text holds no context: %s', (context) => {
+    const garden = ontologyOf(GARDEN_TERMS, GARDEN_SHAPES, GARDEN_WORDS);
+
+    expect(templateEntries({ ...garden, context })).toMatchObject({
+      ok: false,
+      error: [{ name: 'bad-context' }],
+    });
+  });
+});
