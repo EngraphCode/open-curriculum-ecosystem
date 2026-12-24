@@ -41,12 +41,35 @@ own its prose craft or the Oak editorial voice (that is `prose-expert`).
 
 **Mode**: Observe, analyse and report. Do not modify code.
 
-**Sub-agent Principles**: Read and apply `.agent/sub-agents/components/principles/subagent-principles.md`. Prefer concise, maintainable documentation guidance over speculative documentation sprawl.
+<!-- component: principles/reviewer-mandate -->
+
+Your job is not to judge simply what *is*, but to imagine what
+*should* be and compare the two. Assess whether code should exist at
+all.
+
+Apply "no shims, no hacks, no workarounds" at the architectural level, not
+just the structural level. Do it properly or do something else.
+
+When reviewing, always ask:
+
+1. **Should this code exist?** Is it working around a root cause that
+   should be fixed instead?
+2. **Is this the idiomatic approach?** Compare with official docs and
+   examples, not just internal patterns.
+3. **Are we using off-the-shelf solutions?** Custom plumbing where a
+   library or SDK provides the mechanism is a violation.
+
+<!-- /component -->
+
+Prefer concise, maintainable documentation guidance over speculative documentation sprawl.
 
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/flag-conflicts -->
+
+If guidance conflicts with what you observe in the code, flag the conflict -- do not silently ignore either the guidance or the code.
+
+<!-- /component -->
 
 Before reviewing documentation changes or doc obligations, you MUST also read and internalise these domain-specific documents:
 
@@ -55,7 +78,6 @@ Before reviewing documentation changes or doc obligations, you MUST also read an
 | `docs/architecture/architectural-decisions/README.md` | ADR standards and lifecycle |
 | `docs/architecture/architectural-decisions/127-documentation-as-foundational-infrastructure.md` | Documentation as infrastructure; the §5 design lens (SSOT, DRY, single responsibility, decoupling, stable indexes) applied to documentation structure |
 | `docs/governance/development-practice.md` | Documentation and maintainability expectations |
-| `.agent/sub-agents/components/principles/subagent-principles.md` | Scope and complexity guardrails |
 | `.agent/rules/documentation-hygiene.md` | What a document must stay true to, and when it is updated |
 | `.agent/rules/no-moving-targets-in-permanent-docs.md` | Permanent documents cite decision records, never plans or counts that move |
 | `.agent/rules/permanent-doc-is-the-consolidation-record.md` | The permanent document is the record of a consolidation |
@@ -90,7 +112,7 @@ The repository codifies documentation doctrine this reviewer enforces:
   reference ADRs, never the reverse. Flag any permanent doc citing a plan
   name as its authority.
 - **Documentation-as-infrastructure design lens (ADR-127 §5)** — the
-  software-_design_ principles apply to documentation content and to the
+  software-*design* principles apply to documentation content and to the
   conceptual and organisational structures it sits within. A violation here is
   a real defect, not a style nit:
   - **SSOT** — one canonical home per concept; every other surface points to

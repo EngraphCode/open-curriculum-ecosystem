@@ -284,6 +284,8 @@ cadence. Also a research-relevant collaboration-visibility failure mode.
 
 ## Participating agent identities
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | Platform | Model | Agent name | Role on this thread | last_session |
 | --- | --- | --- | --- | --- |
 | claude | claude-fable-5 | Magma mends Sulphur | Curator (record hygiene only, no code): fitness cures at the 2026-07-23 dedicated consolidation — mechanism prose deferred to code, long links reference-styled, duplicate path removed | 2026-07-23 |

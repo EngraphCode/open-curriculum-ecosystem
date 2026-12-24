@@ -57,7 +57,7 @@ session close, inside `checkpoint`, and captures the session's landed outcome,
 live state, and surprises. When a session produces a behaviour-changing lesson that is already
 cross-session guidance, handoff may conserve it directly in `distilled.md`
 using step 6a.1. Consolidation runs only when its trigger checklist fires, or at a
-Director's closeout, and decides what graduates out of temporary or refinement
+Coordinator's closeout, and decides what graduates out of temporary or refinement
 surfaces. Do not inline the consolidation inventory here; use this file for the session-close edge and
 defer cross-session inventories to `graduate`.
 
@@ -98,7 +98,6 @@ editing canonical continuity surfaces, collect or reread:
 - team-member closeout syntheses;
 - recent shared comms and directed messages;
 - active claims and closed-claim residue;
-- active commit queue state;
 - git status and recent log;
 - the relevant active plan.
 
@@ -152,7 +151,7 @@ owner gives a further assignment.
 
 ### Team Member, No Live Closeout Owner
 
-If the session has several seats and no Director, no named closeout owner, or
+If the session has several seats and no Coordinator, no named closeout owner, or
 an owner who is no longer live, nobody will read a boundary note. Close your
 own boundary as a sole contributor does: run the normal steps below for the
 work you did, reach the consolidation gate, and run `graduate` if it fires.
@@ -193,10 +192,10 @@ shared worktree changes hands,
    `PDR-026` (`.agent/practice-core/decision-records/PDR-026-per-session-landing-commitment.md`).
    If the target landed:
 
-   > Landed: `<outcome>` — `<evidence link>` (commit SHA, test,
-   > artefact path).
+   > Landed: `<outcome>` — `<evidence link>` (merged pull request
+   > with its merge commit, test, artefact path).
 
-   If the target did not land:
+   If the target did not land, as when its pull request is still open:
 
    > `<what was attempted>` — `<what prevented>` — `<what next
    > session re-attempts>`.
@@ -215,8 +214,8 @@ shared worktree changes hands,
 
    If the session was a declared exception (deep consolidation,
    Core-trinity refinement, or root-cause investigation), record the
-   exception's shape-specific artefact (consolidation commit,
-   trinity diff, investigation report).
+   exception's shape-specific artefact (merged consolidation,
+   merged trinity change, investigation report).
 
    An unlanded case MUST propagate to step 2's `Next safe step` so
    the commitment persists across the session boundary.
@@ -829,7 +828,7 @@ shared worktree changes hands,
    broken code that then needed a forward revert.
 
 9. **Run the consolidation gate.** Check the trigger checklist in
-   `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`). At a Director's closeout
+   `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`). At a Coordinator's closeout
    `graduate` runs whatever this step and step 10 find (`start-right` §Closeout
    Contract (`references/closeout.md`)).
 

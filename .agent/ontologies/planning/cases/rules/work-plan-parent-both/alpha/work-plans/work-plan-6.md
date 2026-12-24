@@ -6,7 +6,6 @@ number: 6
 themes: []
 restores: 64a5e430-2125-4d4c-84c5-9847f9ec7a36#c1
 serves: 775b34a8-836c-4a8e-8536-da2eeefd235b
-takes_slot_of: 775b34a8-836c-4a8e-8536-da2eeefd235b
 kind: bug fix
 criteria:
   - id: "#c1"

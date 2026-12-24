@@ -355,3 +355,27 @@ describe('@oaknational/eslint-plugin-standards strict config: no-real-io-in-test
     expect(ruleIds).not.toContain('@oaknational/no-real-io-in-tests');
   });
 });
+
+describe('@oaknational/eslint-plugin-standards strict config: no-env-files-in-tests', () => {
+  const code = "import 'dotenv/config';\nexport {};";
+
+  it.each([
+    ['a test', 'packages/x/src/loader.unit.test.ts'],
+    ['a setup file', 'packages/x/src/test.setup.ts'],
+    ['a helper', 'packages/x/src/test-helpers/config.ts'],
+  ])('refuses, as an error, a reader of `.env` files in %s', (_shape, filename) => {
+    const { messages } = lintFixture(strict, code, filename);
+
+    expect(
+      messages
+        .filter((message) => message.ruleId === '@oaknational/no-env-files-in-tests')
+        .map((message) => message.severity),
+    ).toStrictEqual([2]);
+  });
+
+  it('refuses nothing of the kind in product code', () => {
+    const { ruleIds } = lintFixture(strict, code, 'packages/x/src/loader.ts');
+
+    expect(ruleIds).not.toContain('@oaknational/no-env-files-in-tests');
+  });
+});

@@ -907,6 +907,8 @@ Inherited as written; nothing in the tree recomputes them.
 
 ## Identity table
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | Agent | Platform | Model | Prefix | Role / outcome | First | Last |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Skylark hunts Nimbus` | `claude-code` | `claude-fable-5` | `e856d5` | skills-lane implementer — seat pre-warmed cold-paused, resumed at owner word; WS0 opened (working record + plan execution structure + Director collaboration) | 2026-08-02 | 2026-08-03 |
@@ -1671,7 +1673,8 @@ to a PR". Agent writes to GitHub stay with `merge-bot`.
   on the text before the change, its prompt asks both arms to sort the questions, and the
   failure it answers happened with the text present. The case to write is seeded from the
   questions that really reached the owner and is seen failing on the earlier text first.
-  The field notes entry of 2026-12-09 holds the detail under its heading of 2026-12-10.
+  The field notes entry of 2026-12-09 holds the detail under its heading of 2026-12-10, in
+  `.agent/memory/active/archive/field-notes-2026-12-24.md`.
 
 ## 2026-12-10 (Lichen spins Canopy, 157846): the `plan` skill's eval run and the decision on it
 

@@ -14,6 +14,11 @@ pdr_kind: pattern
 artefacts follow — this PDR is specialist-shape governance;
 PDR-009 is artefact-location governance).
 
+> **Amended 2026-12-24.** The companion skill is optional, and one specialist may both guide and
+> review. The independence of a review now rests on a fresh call. This brings the record into line
+> with the unified expert model that the origin host adopted on 2026-05-10. The human engineer
+> approved this change on 2026-12-24.
+
 ## Context
 
 A maturing Practice accumulates domain-specific expertise: the MCP
@@ -37,7 +42,7 @@ from every supported platform, or is invoked only when the author
 remembers to request it.
 
 **Capability scope drift.** A reviewer accumulates active-workflow
-responsibilities that belong in a companion skill; a skill accumulates
+responsibilities without saying which mode it is in; a skill accumulates
 assessment responsibilities that belong in a reviewer; the boundary
 between "assess completed work" and "support active work" blurs.
 
@@ -87,21 +92,22 @@ axes explicitly rather than rederiving the shape.**
 
 ### The four-layer capability structure
 
-A complete domain capability consists of up to four layers. The first
-three are required for a capability-complete specialist; the fourth is
-optional and situation-dependent.
+A complete domain capability consists of up to four layers. The reviewer
+and the situational rule are required for a capability-complete
+specialist. The skill and the tooling are optional.
 
 | Layer | Purpose | Required? |
 |---|---|---|
-| **Reviewer** | Read-only specialist assessment against authoritative sources | Yes |
-| **Skill** | Active workflow for planning, research, implementation support | Yes |
+| **Reviewer** | Specialist assessment against authoritative sources, and guidance during the work where the domain needs it. It does not modify code | Yes |
+| **Skill** | Active workflow for planning, research, implementation support | Optional: only where the domain's guidance cannot sit in the expert |
 | **Situational rule** | Trigger conditions that invoke the reviewer at the right moments | Yes |
 | **Operational tooling** | Agent-accessible CLI or MCP tools for inspecting/interacting with live domain systems | Optional |
 
 The reviewer observes, analyses, and reports — it does not modify
-code. The skill supports the working agent during active tasks — it
-provides guidance under the same doctrine but does not replace the
-reviewer's independent assessment. The situational rule specifies
+code. Guidance during the work is a mode of the same specialist, or a
+skill where it cannot sit there. Either way, the call that reviews a
+piece of work is a fresh one, and never the call that advised on it.
+The situational rule specifies
 when the reviewer must be invoked (e.g. "when changes touch file
 pattern X", "when the commit mentions topic Y"). Operational tooling
 — when present — provides live-system introspection that code review
@@ -109,22 +115,22 @@ alone cannot reach.
 
 ### When each layer is needed
 
-- **Reviewer + Skill + Rule (full triplet)**: the domain has
+- **Reviewer + Rule (the usual shape)**: the domain has
   authoritative external sources that evolve independently of the
-  repo; multiple areas of the codebase touch the domain; the review
-  and active-workflow responsibilities are distinct enough to warrant
-  separation.
+  repo, and multiple areas of the codebase touch it. **With a skill**:
+  the working agent must have the guidance in its own context while it
+  works.
 - **Rule only**: a coding convention or internal policy that requires
   activation but not specialist assessment. Lives in the canonical
-  directives alongside other rules; no triplet overhead.
-- **Triplet + operational tooling**: the domain has a live deployed
+  directives alongside other rules; no specialist overhead.
+- **With operational tooling**: the domain has a live deployed
   system whose state can drift from its declared configuration, and
   agents need to inspect that live state to assess correctness.
 
-Not every domain needs a full triplet. The pattern scales downward:
+Not every domain needs a specialist. The pattern scales downward:
 the minimum viable capability for a new concern is a rule; the next
-step up adds a reviewer; the next adds a skill; operational tooling
-comes last and only when live-state inspection matters.
+step up adds a reviewer; a skill or operational tooling is added only
+where it is needed.
 
 ### Reviewer doctrine hierarchy (standard)
 
@@ -267,7 +273,8 @@ to five principles:
    building custom tooling. Prefer adoption when coverage is
    sufficient; supplement with custom tooling where gaps exist.
 5. **Discoverable.** Operational tooling is referenced from the
-   specialist's skill and reviewer so agents know it exists.
+   specialist's reviewer, and skill where there is one, so agents know
+   it exists.
 
 ### Standard rollout sequence
 
@@ -275,8 +282,9 @@ A new domain specialist follows a standard sequence:
 
 1. **Baseline audit** — confirm no equivalent artefacts exist; freeze
    the authority stack (which external documentation, which packages).
-2. **Canonical artefacts** — create the reviewer template, skill, and
-   situational rule in the canonical location (per PDR-009 Layer 1).
+2. **Canonical artefacts** — create the reviewer template and
+   situational rule, and a skill only where one is needed, in the
+   canonical location (per PDR-009 Layer 1).
 3. **Coordination updates** — add the specialist to the agent roster,
    reviewer-invocation guidance, and any cross-referencing indexes.
 4. **Platform adapters** — create thin wrappers per PDR-009 Layer 2
@@ -287,18 +295,16 @@ A new domain specialist follows a standard sequence:
    specialist's own artefacts; documentation propagation to permanent
    surfaces.
 7. **Operational tooling** (if applicable) — add CLI or MCP tools;
-   reference from skill and reviewer; validate structured-output
-   contract.
+   reference from reviewer, and skill where there is one; validate
+   structured-output contract.
 
 ## Rationale
 
-**Why a triplet, not just a reviewer.** A reviewer assesses completed
-work; a skill supports active work. These are different stances: the
-reviewer's independence is load-bearing (it must be able to say "no,
-this is wrong"); the skill's helpfulness is load-bearing (it must be
-able to say "yes, here's how to do it"). A single artefact that tries
-to do both either compromises independence or compromises
-helpfulness. Separating them preserves both.
+**Why the skill is optional.** Reviewing and guiding are different
+stances, and the independence of a review is load-bearing. A fresh call
+protects it, so one specialist can do both. A second page on the same
+domain must be kept in step with the first, and is worth that only where
+the guidance cannot sit in the specialist.
 
 **Why a situational rule, not just discoverability.** A reviewer
 that exists but is never invoked provides no value. Situational rules
@@ -325,7 +331,8 @@ makes the cost/quality trade-off explicit.
 
 **Why modes are orthogonal to classification.** A domain expert may be
 asked to explore a new area, advise on an approach, or review completed
-work — all in the same session. These are different output shapes, not
+work — all in the same session, each in a call of its own where it
+reviews what it advised on. These are different output shapes, not
 different agents. Making mode orthogonal (declared per invocation)
 rather than baked into the agent's identity avoids needing three
 copies of each domain expert.
@@ -342,21 +349,19 @@ Alternatives rejected:
 
 - **Per-domain shape (no pattern).** Rejected for the inconsistency and
   incomplete-rollout costs already observed.
-- **Reviewer-only (no skill, no rule, no tooling).** Rejected:
-  reviewers without skills blur into active-workflow support; without
-  rules they are under-invoked; without tooling they cannot see live
-  state.
-- **Monolithic specialist (one artefact combining reviewer and skill).**
-  Rejected: blurs independence vs. helpfulness; no clean separation
-  between "assess" and "support".
+- **Reviewer-only (no rule).** Rejected: without a rule it is
+  under-invoked.
+- **A companion skill for every specialist.** Required by this record
+  until 2026-12-24, and rejected since: the same domain stood in two
+  places.
 
 ## Consequences
 
 ### Required
 
 - Every new domain specialist added to a Practice-bearing repo follows
-  the four-layer pattern (minimum triplet; operational tooling if
-  live-state inspection is in scope).
+  the four-layer pattern (at least the reviewer and the rule;
+  operational tooling if live-state inspection is in scope).
 - Every agent in the roster carries an explicit `classification` in
   frontmatter: `domain_expert`, `process_executor`, or `specialist`.
 - Every domain expert and process executor supports the three modes;
@@ -367,7 +372,7 @@ Alternatives rejected:
   reading lists into must-read and consult-if-relevant.
 - Operational tooling, when present, produces structured JSON,
   defaults to read-safe behaviour, and is discoverable from the
-  skill and reviewer.
+  reviewer, and skill where there is one.
 - The standard rollout sequence is followed for every new
   specialist; partial rollouts (adapter missing on one platform,
   rule not added, discoverability not updated) are contract
@@ -375,8 +380,7 @@ Alternatives rejected:
 
 ### Forbidden
 
-- Monolithic specialists that combine reviewer and skill
-  responsibilities.
+- One call that both advises on a piece of work and reviews it.
 - Reviewers without situational rules (relying on vigilance for
   invocation).
 - Untiered must-read context in specialists that have significant
@@ -407,7 +411,7 @@ PDR-009 establishes that all agent artefacts live canonically with
 thin platform adapters. PDR-010 fills in **what** artefacts a domain
 specialist consists of (the four layers) and **how** they classify
 (the taxonomy). The two compose: a specialist's canonical artefacts
-(Layer 1 per PDR-009) follow the triplet-plus-optional-tooling shape
+(Layer 1 per PDR-009) follow the four-layer shape above
 (per PDR-010) and are wrapped into platform adapters (Layer 2 per
 PDR-009).
 

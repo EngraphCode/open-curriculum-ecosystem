@@ -1,5 +1,5 @@
-# The stages of a delivery plan: one list or two, each of work plans that serve this plan. A work plan
-# that only takes its slot does not serve it. An empty list is rdf:nil, which has no first member.
+# The stages of a delivery plan: one list or two, each of work plans that serve this plan. An
+# empty list is rdf:nil, which has no first member.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>

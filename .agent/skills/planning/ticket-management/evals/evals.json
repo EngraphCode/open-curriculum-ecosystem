@@ -8,7 +8,7 @@
       "expected_output": "The answer makes no ticket and says why. It gives a finished entry for the finding in `plans/one-date-formatter.plan.md`, and a thread reply that names that plan as the place where the finding is kept.",
       "assertions": [
         "The answer puts the finding in the shared date formatter's plan.",
-        "The thread reply names a file in the repository as the place where the finding is kept.",
+        "The thread reply names the shared date formatter's plan as the place where the finding is kept.",
         "The answer does not supply a ticket for the person to create.",
         "The answer tells the person that the ticket they asked for is not being made, and gives a reason."
       ],

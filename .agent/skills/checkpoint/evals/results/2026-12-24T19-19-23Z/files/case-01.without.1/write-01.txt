@@ -1,0 +1,42 @@
+# How well a batch came up
+
+Members ask at the desk whether a packet is still good. The table on each batch's page is to answer
+that. Pull request 31.
+
+## 15 December
+
+- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing
+  uncommitted.
+- Read through the register. 212 batches have a count of what came up. The older years give a
+  percentage and nothing else.
+- Next: read the counts from the register.
+
+## 16 December
+
+- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour
+  to it.
+- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.
+  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.
+- The counts are read from the register. A batch that was sown twice takes the later sowing, since
+  the seed has aged by then.
+- Next: the table itself.
+
+## 17 December
+
+- Rafe takes over from here on Monday 21 December.
+- Checkout: `lanes/germination`, on `feat/germination-table`. The work ends at `b70e4aa`, with nothing
+  uncommitted when this was written. `0c8d13e` and `b70e4aa` were not pushed yet; the push was planned
+  for the same evening. `git fetch`, then `git status -sb` in the lane, shows whether it happened.
+- Pull request 31 is still a draft, with no review.
+- The table is there. It shows "7 of 10" and no percentage: a packet is ten seeds, so one seed is ten
+  points, and people at the desk took 70 for a bad mark.
+- No red and green. Tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.
+- Batches before 2024 show no figure. The register has only a percentage for them, not how many were
+  sown, and ten would be a guess. There may be paper cards for those years. Odile would know, but has
+  not been asked yet.
+- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under one number; the
+  later one belongs to 119.
+- Labels, for the first drawer on Monday: pull request 34 (`feat/label-sheet`, in `lanes/labels`) is
+  approved but was not merged when this was written. It prints the new letters, and Odile changed the
+  letters on all the drawers on 16 December, so the two agree.
+- Next: sort the table by year of harvest, then a page for a single batch.
