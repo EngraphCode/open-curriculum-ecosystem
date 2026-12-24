@@ -10,7 +10,8 @@ tier added beneath `core` (ADR-230); 2026-12-18 — within the foundations a lay
 only from the layer directly below it, an element sits one level above the highest thing
 it imports, and the rule of what a source file reads is two rules, one for the language's
 names whose answer is not made from the arguments and one for every name the host gives;
-2026-12-24 — the commit queue left the list of tools, since the queue is withdrawn; no decision changes.
+2026-12-24 — the commit queue left the list of tools, since the queue is withdrawn
+(PDR-026, note of 2026-12-24); no decision changes.
 
 ## Context
 

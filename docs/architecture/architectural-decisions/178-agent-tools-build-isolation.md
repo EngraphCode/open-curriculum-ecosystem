@@ -1,7 +1,7 @@
 # ADR-178: Agent-Tools Build Isolation — Built Dist, Not Source-on-Each-Invocation
 
 **Status**: Accepted. 2026-12-24: the commit queue left the list of tools in the decision,
-since the queue is withdrawn; no decision changes. Context keeps the account of its day.
+since the queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes. Context keeps the account of its day.
 **Date**: 2026-05-10
 **Related**:
 ADR-122 (`122-pnpm-workspace-as-package-source-of-truth.md`) — pnpm

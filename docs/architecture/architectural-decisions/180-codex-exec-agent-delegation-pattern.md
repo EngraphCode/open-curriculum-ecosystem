@@ -35,6 +35,8 @@ of a second consumer as a reason for deferring the richer surface, because code 
 at any time and a second consumer makes that due. The size is the reason that stays, and the
 deferral stands. A later sentence that still gave the number of consumers as a reason was reworded
 to match, 2026-12-24, on our own reading.
+**Amended**: 2026-12-24 — the mention of the commit queue as a neighbouring topic is taken out, since the
+queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes.
 
 ## Context
 

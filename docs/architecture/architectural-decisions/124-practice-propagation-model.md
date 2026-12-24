@@ -1,6 +1,6 @@
 # ADR-124: Practice Propagation Model
 
-**Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn; no decision changes.
+**Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes.
 **Date**: 2026-03-02
 **Related**: [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md)
 

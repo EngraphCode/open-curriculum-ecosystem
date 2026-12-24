@@ -4,7 +4,7 @@
   Lapwing herds Eyrie). Amended 2026-07-13 (ceremony-and-trigger scoping mirror). Amended
   2026-08-01 (clause-5 display mirror: the token-adopting renderers and the deliberate
   statusline hold-out). 2026-12-24: the commit queue left the list of renderers,
-  since the queue is withdrawn; no decision changes.
+  since the queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes.
 - **Mirrors:** [PDR-125: The Inter-Practice Collaboration Protocol](../../../.agent/practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)
   — the portable doctrine. This ADR is the host half: how this repo realises the protocol's
   mechanics. The controlling plan in the agent-tooling lane owns the HOW and the remaining

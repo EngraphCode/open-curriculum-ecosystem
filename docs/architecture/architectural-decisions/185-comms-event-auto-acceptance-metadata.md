@@ -1,6 +1,7 @@
 # ADR-185: Comms-Event Auto-Acceptance Metadata
 
 **Status**: Proposed 2026-05-23. 2026-12-24: the mentions of the commit queue taken out, with the queue withdrawn
+(PDR-026, note of 2026-12-24); staged paths are matched against the active claim alone, and one open question is removed
 **Date**: 2026-05-23
 **Related**:
 [ADR-183](183-comms-event-tag-namespace-substrate.md) (tag namespace

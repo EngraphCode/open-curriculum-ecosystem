@@ -1,6 +1,6 @@
 # ADR-198: Naming-Schema Versioning with a Digest-Pinned Registry
 
-**Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn; no decision changes.
+**Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes.
 **Date**: 2026-06-11 (design ratified with owner in session `aba87a`)
 **Related**: PDR-027 (threads, sessions, and agent identity — the doctrine the
 display name serves); PDR-076a (deterministic UUID v5 identity ids and the
