@@ -72,19 +72,14 @@ non-technical. They are not execution plans; they explain intent and value.
 
 ## Release Plans
 
-Milestone release plans are a dedicated plan type for the final stretch
-of a milestone. They are not feature-delivery plans.
-
-Their purpose is to:
+A release is planned with the skill
+[`plan`](../skills/planning/plan/SKILL-CANONICAL.md). The plan for the final
+stretch of a milestone is to:
 
 1. run release-critical checks,
 2. drive snagging and closure of release blockers,
 3. coordinate go/no-go decisions,
 4. execute release safely with rollback readiness.
-
-### Naming Convention
-
-Use: `.agent/plans/release-plan-m{n}.plan.md`
 
 ### Release Plans
 

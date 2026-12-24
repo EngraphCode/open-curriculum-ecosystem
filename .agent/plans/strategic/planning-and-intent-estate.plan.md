@@ -122,13 +122,6 @@ concepts-first order stated in the bet; each delivery plan is a
 single-story step of its lane, sized within its round budget at
 authoring time (PDR-132).
 
-Two known estate-validator gaps are candidate first steps, both
-review-verified against the code (2026-07-31): the schema promises
-expired owner gates surface as drift but no instrument compares
-`expires` to the clock, and the schema document claims a
-sensitivity-vocabulary tripwire that is not implemented. Closing them
-is exactly this node's thesis applied to itself.
-
 **Standing owner instruction (2026-08-02, restated at an archival on
 2026-09-08).** No external skills library review starts without the
 owner's express word ("Do not start the larger review without my say

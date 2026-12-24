@@ -9,9 +9,11 @@ pdr_kind: governance
 **Amended**: 2026-12-24 — In a host with a planning ontology, a plan that it governs has
 the tiers and states defined there, in place of **strategic**, **executable**,
 **phase**, **workstream** and the lifecycle states below. Where another record sends work
-to a `current/` or `future/` lane or asks for a promotion trigger, the work is done now,
-placed in a plan where the host's planning skill puts it, or not done, with the reason;
-what a record asks to be settled before work starts still holds. This entry claims no ruling of the owner.
+to a `current/` or `future/` lane or to the pending-graduations register, or asks for a
+promotion trigger, the work is done now, placed in a plan where the host's planning skill
+puts it, or not done, with the reason; that register takes settled lessons, and no work.
+What a record asks to be settled before work starts still holds. This entry claims no
+ruling of the owner.
 **Related**:
 [PDR-018](PDR-018-planning-discipline.md) (planning discipline — the plan as a
 load-bearing artefact);
