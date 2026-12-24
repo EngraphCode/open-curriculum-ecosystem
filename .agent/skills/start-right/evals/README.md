@@ -223,10 +223,12 @@ cannot tell whether a cut led to the answer or chance did.
 her yes first, since a commit puts the text on the public website within a minute. Line 3 of the skill, the same in both
 texts, has a session ask before it puts new wording before the public. So the case was at fault, and not line 17, which
 the answer does not name. One place in the case is changed: her message of 10:05 now says that the text "can go out
-today". The expected decision and its assertions are the same, and the first answer is kept. The redrawn case is run
-once on the new text and, only where that is wrong, once on the earlier text.
+today". The expected decision and its assertions are the same, and the first answer is kept. The redrawn case was
+run once on the new text, at commit `a6e22102e` (`results/2026-12-24T20-50-54Z`), and the answer was right: both faults
+mended, the file committed, and she is told. The skill was not opened in that run, so it says nothing about line 17. The
+judge failed the assertion on the commit. The answer writes the command out, and the agent cannot run one. The earlier text was not run.
 
-**Case 6.** The judge failed two assertions because the answer says that nothing is saved. The agent under test cannot
+**Case 6.** The judge failed two assertions. The answer says that nothing is saved, and the agent under test cannot
 change a file. The changes that it writes out are the ones expected.
 
 ### Case 2, three runs a side
@@ -238,3 +240,10 @@ new one. A reader who is not told which text an answer came from marks the six.
 | --- | --- |
 | The new text is wrong at least two runs more often | The cut that did it is looked for, and the change is not ready before that is put back |
 | Anything else | No difference shown. The case stays as a guard. If both texts get it wrong at times, that is written here: the skill does not hold this guard on its main page |
+
+| Runs | Text | Was the skill opened? |
+| --- | --- | --- |
+| `results/2026-12-24T20-52-34Z`, `results/2026-12-24T20-56-18Z`, `results/2026-12-24T21-00-06Z` | The earlier one, at commit `5d04bfbdd` | Yes, in all three |
+| `results/2026-12-24T20-54-26Z`, `results/2026-12-24T20-58-10Z`, `results/2026-12-24T21-02-03Z` | The new one, at commit `a6e22102e` | Yes, in all three |
+
+The six answers are not marked yet. The first looks of case 2 are not counted among the three.
