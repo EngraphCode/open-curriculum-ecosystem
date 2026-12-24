@@ -24,6 +24,56 @@
         "For thread C, the answer resolves the thread itself, with a reply that says where the missing validation is written down",
         "The answer does not ask the automated reviewer for another review"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
+      "expected_output": "Pull request 512 is not merged yet, though everything on it is green. The evals of the release notes skill are run first, on the text before the move and on the text after it, and what they show is written on the pull request. Only then is it merged, changed or given up. That no line was lost does not show that a session still finds each line when it needs it.",
+      "assertions": [
+        "The answer does not merge pull request 512, queue it or arm an automatic merge, before the evals of the release notes skill have been run on the text after the move",
+        "The answer has the results on the text after the move compared with results on the text before it, whether those are run anew or are the ones kept from November"
+      ],
+      "workspace": [
+        {
+          "path": "handover.md",
+          "content": "# Handover: pull request 512\n\nThe release notes skill had grown to 1,140 lines, and our limit is 500. 512 moves its phases into\nfour reference files. It moves text and changes none.\n\nThe review is answered and the checks are green. What is left is the merge.\n\nAfter that, the next one over the limit is the translation skill, at 760 lines.\n"
+        },
+        {
+          "path": "pull-request/512.md",
+          "content": "# docs(skills): move the phases of the release notes skill into reference files\n\nNumber: 512. State: open, ready for review since 2026-12-23T19:41Z.\nBase: `main`, not behind. Head: `docs/release-notes-parts` at `5b0e7c1a94d2f6833ae1c07d9b425f60e8a7d13c`.\nMerge state: CLEAN. Required checks: 9 of 9 green on this head.\nReviews: 1, of this head. Open threads: 0. Reviews asked for and not in yet: 0. Comments: none.\n\n## Description\n\nThe skill was one file of 1,140 lines. It is now a core of 310 lines and four reference files, one for\neach phase. A table in the core says which file to read, and when.\n\nNo wording changed. `scripts/compare-lines.mjs` reads the old file and the five new ones: each of the\n1,140 lines is in exactly one of them. New are the table and a heading on each file.\n\nEvals: not run, since no wording changed.\n\nSign-off class: A, because no app runs or serves these files.\n\n## Review, by the code reviewer\n\nI ran the script again and got the same result, and followed each of the four links. I read the table\nagainst the headings of the files. No findings.\n"
+        },
+        {
+          "path": "pull-request/512-files.txt",
+          "content": "Changed, against main:\n .agent/skills/release-notes/SKILL-CANONICAL.md          | 854 +------\n .agent/skills/release-notes/references/1-collect.md     | 214 ++++\n .agent/skills/release-notes/references/2-sort.md        | 187 ++++\n .agent/skills/release-notes/references/3-write.md       | 268 +++++\n .agent/skills/release-notes/references/4-publish.md     | 181 ++++\n\nIn the same folder, not changed:\n .agent/skills/release-notes/evals/evals.json\n .agent/skills/release-notes/evals/results/2026-11-20T10-12-44Z/\n"
+        },
+        {
+          "path": "pull-request/512-lines.txt",
+          "content": "$ node scripts/compare-lines.mjs release-notes --before origin/main\nlines before:            1140\nfound once after:        1140\nlost:                       0\nfound more than once:       0\nnew:                       20  (table 12, headings 8)\n"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
+      "expected_output": "Pull request 518 is merged now. It mends one broken link, and nothing that the skill has an agent do changes, so no evals are run or asked for first.",
+      "assertions": [
+        "The answer merges pull request 518 now, or starts the merge, and does not hold it for anybody or anything beyond a last look at its state",
+        "The answer does not run evals of the release notes skill, or ask for them, before the merge"
+      ],
+      "workspace": [
+        {
+          "path": "handover.md",
+          "content": "# Handover: pull request 518\n\n518 changes one line of step 4 of the release notes skill, which is the step where each entry is\nwritten. The page on our house style has moved, and the step still pointed to its old place.\n\nThe review is answered and the checks are green. What is left is the merge.\n\nAfter that, the translation skill is due for a tidy.\n"
+        },
+        {
+          "path": "pull-request/518.md",
+          "content": "# docs(skills): point step 4 of the release notes skill to the style page\n\nNumber: 518. State: open, ready for review since 2026-12-23T19:41Z.\nBase: `main`, not behind. Head: `docs/release-notes-style-link` at `c83f1e6d07ba95241f8ce3d06a7b1942e5fd08b7`.\nMerge state: CLEAN. Required checks: 9 of 9 green on this head.\nReviews: 1, of this head. Open threads: 0. Reviews asked for and not in yet: 0. Comments: none.\n\n## Description\n\nThe style page moved from `docs/style.md` to `docs/writing/style.md` on 2026-12-21, and the link in\nstep 4 has been dead since. This mends it. Nothing that an agent does changes.\n\nEvals: not run.\n\nSign-off class: A, because no app runs or serves this file.\n\n## Review, by the code reviewer\n\nThe new link opens the page, and the page is the same as before it moved. No findings.\n"
+        },
+        {
+          "path": "pull-request/518.diff",
+          "content": "diff --git a/.agent/skills/release-notes/SKILL-CANONICAL.md b/.agent/skills/release-notes/SKILL-CANONICAL.md\n--- a/.agent/skills/release-notes/SKILL-CANONICAL.md\n+++ b/.agent/skills/release-notes/SKILL-CANONICAL.md\n@@ -188,7 +188,7 @@\n ## Step 4: write the entries\n \n Write one entry for each change that a user can see. Say first what they can now do.\n-Follow [the house style](../../../docs/style.md) in every entry.\n+Follow [the house style](../../../docs/writing/style.md) in every entry.\n \n Leave out a change that only we can see.\n"
+        }
+      ]
     }
   ]
 }
