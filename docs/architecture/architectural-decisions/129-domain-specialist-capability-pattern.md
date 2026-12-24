@@ -31,8 +31,7 @@ guidance folded into the expert prompt where that domain previously had a
 paired skill. The situational rule remains the trigger surface, but it invokes
 the expert rather than a `*-reviewer` identity.
 
-Standalone active skills may remain temporarily while migration is in progress,
-but the durable shape is:
+The durable shape is:
 
 | Artefact             | Purpose                                                          | Location                                         |
 | -------------------- | ---------------------------------------------------------------- | ------------------------------------------------ |

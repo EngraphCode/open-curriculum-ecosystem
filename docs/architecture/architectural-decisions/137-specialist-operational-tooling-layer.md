@@ -44,7 +44,7 @@ review alone.
 2. **Read-safe by default**: Inspection commands should be safe to run without confirmation. Mutation commands require explicit confirmation or dry-run modes.
 3. **Reviewer-compatible output**: Suggestion and audit commands should produce findings in a format compatible with the reviewer's output template (violations, gaps, opportunities, observations).
 4. **Build or adopt**: For each domain, evaluate whether an official CLI exists (and covers the needed operations) before building custom tooling. Prefer adoption when coverage is sufficient; supplement with custom tooling where gaps exist.
-5. **Discoverable**: Operational tooling should be referenced from the specialist's skill and reviewer templates so agents know it exists.
+5. **Discoverable**: Operational tooling should be referenced from the specialist's expert template, and skill where there is one, so agents know it exists.
 
 ### Current Domain Applicability
 
