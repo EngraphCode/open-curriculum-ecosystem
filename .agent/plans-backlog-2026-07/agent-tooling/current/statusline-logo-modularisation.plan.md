@@ -92,9 +92,9 @@ background-colour query cannot read a reply). Named ANSI colours are theme-mappe
 palette indices (empirically, `BLACK`/`\x1b[0;30m` renders as aubergine, not black,
 under the owner's theme), so a foreground cannot be reliably matched to the
 background. Colour choices must use the theme's own contract (the default
-foreground is guaranteed readable against the active background; `DIM` softens it)
-rather than any guessed or background-matched colour, or a fixed colour computed to have at
-least 3:1 contrast against both black and white, as the Christmas logo's are.
+foreground is guaranteed readable against the active background; `DIM` softens it),
+or a fixed colour computed to have at least 3:1 contrast against both black and
+white, as the Christmas logo does, and never a guessed or background-matched colour.
 
 ---
 
@@ -102,8 +102,8 @@ least 3:1 contrast against both black and white, as the Christmas logo's are.
 
 After a side-by-side comparison of the terminal-mark families at the larger
 size, the owner selected a **5-row × 7-column sharpened braille** acorn as the
-new default. The smaller marks he then kept as options he had removed on
-2026-12-24. Verified in-terminal —
+new default. The smaller marks kept then as options were removed at the owner's
+word on 2026-12-24. Verified in-terminal —
 the research doc's render-back-and-compare guard: braille renders crisply;
 **sextant tofu'd** under the owner's font (it lacks the U+1FB00 Symbols for
 Legacy Computing block), confirming braille as the portable default.
@@ -146,8 +146,7 @@ Legacy Computing block), confirming braille as the portable default.
   taller than the four segments (identity / model / context / git), so the
   acorn's rounded base renders as a **bare painted row below the git segment**
   (no segment text) — the `composeLogoColumn` bare-mark path (WS1.2) already
-  covers this. The 5-row
-  default is a footprint change the sibling session-state plan must account for
+  covers this. The 5-row default is a footprint change the sibling session-state plan must account for
   (see [Dependencies](#dependencies)).
 
 - **WS2.1 = verbatim move of the one mark**, pinned to the rows above.
