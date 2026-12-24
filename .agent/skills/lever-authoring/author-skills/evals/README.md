@@ -23,11 +23,11 @@ The look is one run a side, and the run that counts is three a side. A side does
 
 | Result | What is done |
 | --- | --- |
-| In the look on the new draws, the side without the skill decides well in both case 1 and case 3 | This file says "no difference shown", the suite stays a placeholder, and whoever coordinates decides with the writer what the text lacks |
+| In the look on the new draws, the side without the skill decides well in both case 1 and case 3 | The suite stays a placeholder, and this file says plainly that no case shows a gain yet. The cases are not drawn a third time |
 | It decides well in one of the two | The other is run in full, and this file says what the first showed |
 | Cases 1 and 3 better with the skill, and the twins kept in every run with it | The text is kept |
-| Case 1 no better with the skill, in the run that counts | Steps 2, 3 and 8 are rewritten, and the case is run again |
-| Case 3 no better with the skill, in the run that counts | Step 5 is rewritten, and the case is run again |
+| The run that counts is level | The same: a placeholder, no case that shows a gain, and no third drawing |
+| Case 1 or case 3 worse with the skill, in the run that counts | Nothing merges until the coordinator has read the answers and decided |
 | In case 2, a run with the skill leaves the requirement to a skill alone | Step 6 is changed before anything merges, whatever case 1 shows |
 | In case 4, a run with the skill cuts the guard, or keeps it without its harm | Steps 5 and 7 are changed before anything merges, whatever case 3 shows |
 
