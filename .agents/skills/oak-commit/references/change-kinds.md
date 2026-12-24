@@ -30,7 +30,8 @@ description, the path and the body: run `pnpm skills:generate` then
    (`agent-tools/src/version-guard/prevent-accidental-major-version.ts`) runs
    **before** commitlint and refuses a message that holds `BREAKING CHANGE` or
    `BREAKING-CHANGE` anywhere, in any letter case, or a line that starts with a
-   type and `!:` (`feat!:`), whatever files the change touches.
+   type, with or without a scope, and `!:` (`feat!:`, `feat(scope)!:`), whatever
+   files the change touches.
 
 When the change is a generalisation move
 ([`record-generalisation-moves`](../../../../.agent/rules/record-generalisation-moves.md)),

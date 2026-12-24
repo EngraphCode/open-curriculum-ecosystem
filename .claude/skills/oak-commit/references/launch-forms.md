@@ -25,9 +25,9 @@ handover, the tool reports `Exit 1`, and no commit lands. Running the
 exact same hook directly via `bash .husky/pre-commit` exits 0 with full
 output, and running the same `git commit` invocation with stdout/stderr
 redirected to a file completes cleanly with the commit landing.
-Since the owner's ruling of 2026-09-12 (light commit) the commit hook runs no
-`depcruise`, so that handover is gone from it; whether streamed output is still
-cut off is not recorded.
+Since 2026-10-05 the commit hook runs no `depcruise` (the owner's light-commit
+ruling of 2026-09-12), so that handover is gone from it; whether streamed output
+is still cut off is not recorded.
 
 **Observation (2026-06-17, reproduced and FIXED 2026-07-03, Claude Code
 commit-queue)**: the same truncation hit the

@@ -25,9 +25,11 @@ topology for memory-file reconciliation):
    [`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md)
    — its safety rests entirely on the sole-agent window plus the first-hand
    staged-set verification below. This precondition and step 4 are
-   for the shared primary. In a lane worktree a merge takes steps 2 and 3
-   alone, with no queue and no window claim (the owner's ruling of
-   2026-09-07, `worktree.md`).
+   for the shared primary. In a lane worktree, where the index is yours alone, a
+   merge takes steps 2 and 3, with no queue and no window claim, and its message
+   carries the audit line of `worktree.md` (the owner's ruling of 2026-09-07,
+   `worktree.md`). In the coordination worktree the one seat that runs git there
+   makes the merge.
 2. **Verify the staged set first-hand**: mid-merge, the index IS the merge
    resolution — read `git status` and `git diff --cached --stat` and confirm
    every path belongs to the merge (conflict resolutions plus the merge's own

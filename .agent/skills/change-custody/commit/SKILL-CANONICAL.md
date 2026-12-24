@@ -64,6 +64,7 @@ Run these steps **before** formulating the commit message.
    | Rule | Effective constraint |
    | --- | --- |
    | `header-max-length`, `header-trim` | Header ≤ **100 chars** (the whole first line: `type(scope): subject`), no space before or after it |
+   | `header-breaking-change` | Header must NOT start with `BREAKING CHANGE:` or `BREAKING-CHANGE:` |
    | `body-max-line-length`, `footer-max-line-length` | Each body or footer line ≤ **100 chars** (wrap manually) |
    | `type-empty` | Type is **required** |
    | `type-case` | Type must be **lower-case** |
@@ -94,7 +95,7 @@ Every commit reads one of the first two files, by checkout. Read the file for th
 | [`references/footer-trap-amend.md`](references/footer-trap-amend.md) | When a wrapped body line starts with one word and a colon, when `footer-leading-blank` refuses a message, and before any `git commit --amend`, an unpushed commit included |
 | [`references/checks-and-hooks.md`](references/checks-and-hooks.md) | When any check or hook refuses, warns or looks void, in any checkout, before proposing a response: advisory or blocking, repair or escalate. Also when hooks do not run under a standing `HUSKY=0` ruling (the substitute set is blocking per commit), when the advisory orchestrator is run directly on a draft message, and when a commit command's exit code needs reading |
 | [`references/launch-forms.md`](references/launch-forms.md) | When `git commit` output is cut off mid-hook, or `commit-queue -- commit` fails: no other route lands that commit. Also for how a message of several lines is passed, and when a chain script opens a push window |
-| [`references/change-kinds.md`](references/change-kinds.md) | When the change edits a canonical skill file (render the adapters before the commit), has a message with `!:` or a breaking-change word (step 5 of Before You Draft is here) or is a generalisation move (its trailer). Also why this skill is built as it is, and its related records |
+| [`references/change-kinds.md`](references/change-kinds.md) | When the change edits a canonical skill file (render the adapters before the commit), has a breaking-change word or a line that starts with a type, with or without a scope, and `!:` (refused: step 5 of Before You Draft, here) or is a generalisation move (its trailer). Also why this skill is built as it is, and its related records |
 
 ## Process
 

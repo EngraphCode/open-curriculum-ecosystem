@@ -40,7 +40,8 @@ the same pathspec into `git diff --cached`. The structural consequence:
   'git-commit'}` with a reason naming the empty list. The dep boundary is
   structurally incapable of being reached with an empty pathspec.
 
-When the queue's commit fails, stop and surface it: no other route lands
+When a hook refuses the queue's commit, fix what the refusal names and queue the
+commit again. When the queue itself fails, stop and surface it: no other route lands
 that commit (owner directive 2026-07-03, [`launch-forms.md`](launch-forms.md)).
 
 ### Five invariants the protocol protects

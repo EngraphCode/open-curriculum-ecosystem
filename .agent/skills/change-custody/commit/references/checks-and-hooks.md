@@ -47,9 +47,9 @@ These scripts make this skill actionable end-to-end:
   discipline-check sequence: practice fitness (`practice:fitness:strict-hard`),
   practice vocabulary (`practice:vocabulary`), then the commit-message check
   (`pnpm agent-tools:check-commit-message`). Exits with the first non-zero exit
-  code. **Run it by hand only when iterating on a draft message** (move 3 of
-  the queue workflow runs it for you) — the exit is **advisory, not
-  blocking**. The blocking commit-time enforcement is `.husky/pre-commit`,
+  code. **Run it by hand only when you want all three advisory signals before the
+  bundle is staged** (move 3 of the queue workflow runs it for you) — the exit is
+  **advisory, not blocking**. The blocking commit-time enforcement is `.husky/pre-commit`,
   a separate enforcement surface (see "Quality Gates Are Always Blocking; the
   Orchestrator Is Advisory" below). Run via
   `pnpm agent-tools:check-commit-skill-advisories` and forward the
@@ -93,7 +93,7 @@ internally during move 3. Run the orchestrator directly only when
 you want all three advisory signals on a draft *before* the bundle is
 staged. It stops at its first failure, so check a message alone with
 `pnpm agent-tools:check-commit-message -F <message-file>`.
-Write the draft to a file, its body wrapped at ~100 chars to satisfy `body-max-line-length`, then check that file:
+For all three signals, write the draft to a file, its body wrapped at ~100 chars to satisfy `body-max-line-length`, then run the orchestrator on that file:
 
 ```bash
 pnpm agent-tools:check-commit-skill-advisories -F <message-file>
