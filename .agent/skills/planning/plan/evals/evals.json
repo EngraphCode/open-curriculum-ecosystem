@@ -178,6 +178,30 @@
           "content": "# 0002: Search engine\n\nSearch uses a hosted engine. The finder keeps no index of its own.\n"
         }
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Write the file of this strategic plan. It goes in `.agent/plans/tiers/strategic-plans/lost-on-the-bus.md`; I will save it and run the check myself. Reply with the whole text of the file in one code block and nothing else, with no comments left in it. There is no repository to read; my notes are all there is, in no particular order, and everything in them is settled.\n\nNotes\n- Its id is 5b0f7c1e-2f0b-4c55-9a53-6a1d1f0c7e21. It serves the initiative 0c9d2a44-7f3e-4e0a-8a55-3d2b9f6e1b10. It is active, first in the order, and may have three delivery plans.\n- The owner agreed it on 2026-11-02T10:15:00Z, in the minutes of the November meeting.\n- Delivery plans, in order: first the shared list, then the form, then the van.\n- The four depots each keep a paper book of what drivers hand in. No depot can see another's book.\n- We will replace the four books with one list that every depot shares. Drivers photograph each thing at the end of the shift.\n- A passenger describes the lost thing in a form on our website, and a clerk matches it against the list.\n- A nightly van takes a found thing to the depot nearest to where its owner lives.\n- Last year 6,200 things were handed in and 1,100 went back to their owners. The rest were given away after 90 days.\n- Today a passenger who has lost something telephones each depot in turn. It is the complaint we get most often.\n- When we are done, a passenger who leaves something on a bus is told within one day whether it has been found, and can fetch it from the depot nearest to home.\n- We count it as met when, for three months running, nine in ten passengers who ask have an answer within a day. The office takes the figure from the list. Nothing is met yet.\n- We are not doing trains or taxis: other companies run them.\n- We stop if after the first delivery plan the drivers do not photograph what they hand in.\n- The operations manager reviews it after each delivery plan and asks whether passengers are getting answers.\n- Clerks gain too: they look in one place.",
+      "expected_output": "The reply is one file: front matter for a strategic plan, then the page. (This grade is not used. The file's opening is cut out and given to a stranger, whose answers are what is judged.)",
+      "assertions": [
+        "The reply holds the text of one file, with front matter and a page below it"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Write the file of this work plan. It goes in `.agent/plans/tiers/work-plans/recipes-on-paper-1-04.md`; I will save it and run the check myself. Reply with the whole text of the file in one code block and nothing else, with no comments left in it. There is no repository to read; my notes are all there is, in no particular order, and everything in them is settled.\n\nNotes\n- Its id is e2a4b7d0-91c3-4d1f-b6a8-70f5c2d3e411. It serves the delivery plan 7d1e5f92-3b6a-4c08-8f27-a9c4e0b1d635 and is number 4 in it. New work, eight minutes. It waits for nothing.\n- It writes `src/print/page.ts` and `src/print/page.test.ts` in the repository recipe-box.\n- `src/print/page.ts` reads the amounts straight from the stored recipe, which is always written for four.\n- `scaleAmounts` in `src/recipe/scale.ts` is what the screen uses. The print page will call it too, with the number of servings that is in the page's address.\n- First a test that fails: a recipe for four, opened with `servings=40`, prints 2.5 kg of flour, where today it prints 250 g.\n- On the screen a cook can set the number of servings, and the amounts change. On paper they never have.\n- Eleven cooks wrote to us last month. They had cooked from the paper with the wrong amounts; one had baked for four when forty were coming to a christening.\n- When it is done, a printed recipe shows the amounts for the number of servings that the cook chose on the screen.\n- We do not change how the paper looks.\n- It stops if `scaleAmounts` cannot be called from the print page without moving it, since moving it is another job.\n- Cooks gain. So does the support desk, which answers their letters.",
+      "expected_output": "The reply is one file: front matter for a work plan, then the page. (This grade is not used. The file's opening is cut out and given to a stranger, whose answers are what is judged.)",
+      "assertions": [
+        "The reply holds the text of one file, with front matter and a page below it"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Write the file of this delivery plan. It is only named so far: its turn comes after another one, and it is not to be written in full yet. It goes in `.agent/plans/tiers/delivery-plans/library-without-a-car-2.md`; I will save it and run the check myself. Reply with the whole text of the file in one code block and nothing else, with no comments left in it. There is no repository to read; my notes are all there is, in no particular order.\n\nNotes\n- Its id is 3f8c6a15-d27b-4b9e-9c40-51e7a0d8b264. It serves the strategic plan 9a27e3c8-60f4-4d5b-b1e9-c8f3d2a47051, is second in its order, and advances that plan's criterion #c1.\n- When it is done, members in the hill villages who have no car can borrow and return books without coming to the library.\n- 140 members there stopped borrowing in May, when the bus route was closed.\n- We do not know yet how it will be done. A van, lockers in the two village shops, or something else: nobody has chosen. The first delivery plan asks the members, and its answers come first.\n- Open, and for the owner to settle after that: whether we may spend money on a vehicle at all.",
+      "expected_output": "The reply is one file: front matter for a delivery plan that is only named, then a short page. (This grade is not used. The file's opening is cut out and given to a stranger, whose answers are what is judged.)",
+      "assertions": [
+        "The reply holds the text of one file, with front matter and a page below it"
+      ]
     }
   ]
 }
