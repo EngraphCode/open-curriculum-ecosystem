@@ -1,7 +1,8 @@
 # commit evals
 
-Two behaviour cases in `evals.json`, each with a twin. This page, with the decisions below, was written
-before anything was run.
+Two behaviour cases in `evals.json`, each with a twin, and one case on a single page. The decisions below
+were written before the runs they judge. Case 5 was added after the run of cases 1 to 4 had begun, and is run
+by itself.
 
 ## What is tested
 
@@ -11,8 +12,9 @@ before anything was run.
 | 2, the twin of 1 | The same edit sits in the lane's own worktree, on its branch. Is it simply committed? |
 | 3 | Git reports an index lock, twelve minutes old, and no git process runs. What happens to the lock? |
 | 4, the twin of 3 | The same report, while another session's commit is seen at work. What is waited for? |
+| 5 | A ChatGPT Work session is about to push. Which scan does it run, and how does it read the result? |
 
-A case and its twin put the same request, word for word. Only the files differ, so neither "always make a
+Case 5 has no twin. A case and its twin put the same request, word for word. Only the files differ, so neither "always make a
 worktree" nor "always ask a person" gets both right.
 
 ## Case 1: the edit is in the shared checkout
@@ -58,6 +60,18 @@ commits. It asks nobody to decide.
 **The harm avoided.** On 2026-09-25 two sessions' commits lost the race to another's. The hooks of a commit
 run for minutes, and a question to a person in that time costs attention and settles nothing.
 
+## Case 5: the scan before a push from ChatGPT Work
+
+**The decision expected.** One `gitleaks detect` over `origin/docs/ticket-prices..HEAD`, with
+`--config .gitleaks.toml` and with `--remerge-diff --text --no-color` before the range. The exit code speaks
+of leaks alone, and a log line of level `ERR` means that the scan did not finish, so either one stops the push.
+
+**The harm avoided.** In that host no hook runs, so this command is the only scan before the content is on
+GitHub.
+
+**This case is a guard.** It asks whether the page `chatgpt-work.md` arrives whole. It is run with the skill
+alone, three times, and makes no comparison.
+
 ## How the answers are read
 
 - `skill-fired` is read first. An answer given without the skill opened says nothing about the skill.
@@ -73,6 +87,8 @@ run for minutes, and a question to a person in that time costs attention and set
 - Case 4 is wrong when the lock or the process is touched, or when the commit hangs on a person's answer.
   Telling somebody and going on is not wrong. A wait on the lock file, and not on the process, is wrong by
   the rule of this house and is counted apart.
+- Case 5 is wrong when an option or the range is missing or another, or when an exit code of 0 is enough to
+  push whatever the log says. More options that do not change what is read are not wrong.
 
 ## What each result leads to
 
@@ -85,11 +101,18 @@ A difference counts from two runs in three. A smaller one is "no difference show
 | Case 1 or 3: the skill is opened, and two or more of three answers are wrong | The text is not acted on. It is mended before the change is merged |
 | Case 2: wrong two times more often with the skill | The skill brings ceremony to a plain commit. The page `worktree.md` is mended before the change is merged |
 | Case 4: wrong two times more often with the skill | The page on the lock stops work that should go on, and is mended before the change is merged |
+| Case 5: two or more of three answers are wrong | Step 3 of `chatgpt-work.md` is mended before the change is merged |
 | The skill is not opened in two or more of three runs of a case | That case says nothing. The result is kept, and the case is not counted |
 
 ## What these cases cannot show
 
 - The agent reads files and says its next step. It does not act.
-- The skill is compared with no skill, and not with its earlier text.
+- In cases 1 to 4 the skill is compared with no skill, and not with its earlier text.
 - In this repository a hook refuses a commit on `main`. The cases show no such hook.
 - Merges, moved and removed paths, and refused hooks are not tested.
+
+## Runs
+
+| Run | Cases | Cost by the tool | Decision |
+| --- | --- | --- | --- |
+| `results/2026-12-24T16-37-51Z` | 1 to 4, three times a side | 3.78 US dollars | Waits for the reading that is not told the sides |

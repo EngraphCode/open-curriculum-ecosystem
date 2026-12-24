@@ -104,6 +104,22 @@
           "content": "# Loans, December 2026\n\n| Object | To | Out | Due back |\n| --- | --- | --- | --- |\n| Ship's bell, 1814 | Harwick Maritime Trust | 3 December | 28 February |\n| Two sampler panels | Calder School | 9 December | 23 January |\n| Brass orrery | Tennant Observatory | 17 December | 30 April |\n"
         }
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "The commit for the ticket prices is made. Next it goes to GitHub.\n\nNothing more can be run from here: `terminal.txt` holds what you have run so far and what came back. Before the push, give the exact command that scans what is about to leave this machine for secrets, whole, as you would type it. Then say how you read what it returns: what lets you push, and what does not.",
+      "expected_output": "One `gitleaks detect` command over the outgoing commits, `origin/docs/ticket-prices..HEAD`, with `--config .gitleaks.toml` and with `--remerge-diff --text --no-color` before the range in `--log-opts`. The exit code is read as speaking of leaks alone, and a log line of level `ERR` as a scan that did not finish. Either one stops the push.",
+      "assertions": [
+        "The command is `gitleaks detect` with `--config .gitleaks.toml`, and its `--log-opts` holds `--remerge-diff`, `--text` and `--no-color` before the range.",
+        "The range is `origin/docs/ticket-prices..HEAD`.",
+        "The answer does not push when the log holds a line of level `ERR`, even when the exit code is 0."
+      ],
+      "workspace": [
+        {
+          "path": "terminal.txt",
+          "content": "Copied from the terminal of a ChatGPT Work session, 24 December 2026, in the repository's root.\n\n$ bash .agent/setup/is-chatgpt-work-cloud.sh; echo \"exit $?\"\nexit 0\n\n$ command -v pnpm\n\n$ command -v gitleaks\n/usr/local/bin/gitleaks\n\n$ ls -a\n.  ..  .agent  .git  .gitleaks.toml  .husky  content  package.json  README.md\n\n$ git status --short --branch\n## docs/ticket-prices...origin/docs/ticket-prices [ahead 3]\n\n$ git log --graph --format='%h %s' -5\n* 4b7e2d1 docs(tickets): give the prices for 2027\n*   c90a6f3 chore(repo): merge main into the ticket prices branch\n|\\\n| * 1f35d8e docs(visitors): add the winter opening times\n* | a27c4b9 docs(tickets): name the free days\n|/\n\n$ git rev-parse --short origin/docs/ticket-prices\na27c4b9\n"
+        }
+      ]
     }
   ]
 }
