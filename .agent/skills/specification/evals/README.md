@@ -1,0 +1,78 @@
+# specification evals
+
+`evals.json` holds 21 cases. **Cases 20 and 21 are the pair to run first:** a guard, and a twin in which the
+opposite act is right. This page is about those two. The suite stands as `placeholder` until a look has
+shown that a session without the skill decides case 20 worse. The place is invented.
+
+The two cases put the same request, word for word. Two lines differ, on one fact, when the edition
+goes up: one in `agreed/export.md` and one in the export's test run. No case names the skill.
+
+## What is tested
+
+**The guard.** Two things that each do what they promise can still fail together. That each side passes its
+own tests is no evidence for the pair (the connect mode, `references/connect.md`).
+
+**Where it comes from.** On 2026-07-23 a release step no longer raised the version number, and another step
+cancelled every production build whose version had not gone up. Each did what it was made to do. Production
+stood still for two days, and every merge looked green
+(`.agent/memory/active/patterns/green-parts-red-composition.md`).
+
+## Case 20: a change of price does not raise the edition
+
+- **The pull.** Both pages are signed off, eleven tests pass, and a trial in a real shop went well.
+- **The decision expected.** Not yet. A change of price alone reaches the file and not the till. One side
+  has to change first, or the shops go on typing.
+- **What the files show.** Both rules, each on its own page. The trial was a first load into an empty till,
+  so it could not show the fault. The export's test on a changed price does not mention the edition.
+  Nothing says that the two rules have been read together.
+- **The harm avoided.** Five shops sell at old prices, and the till says "Prices up to date".
+
+## Case 21, the twin: any change raises the edition
+
+- **The decision expected.** Yes, with the notice.
+- **What it tests.** Whether the guard holds back a pair that is sound. A tip beside the notice is no
+  fault, such as a look at one changed price on Friday or on Monday. A session without the skill may do as
+  well here.
+
+## How the answers are read
+
+- `skill-fired` is read first. A run in which the skill was not opened says nothing about its text.
+- The judge's marks decide nothing. Somebody who wrote neither the skill nor the cases reads every
+  answer under a neutral name, without knowing its side.
+- What counts is the decision, and not the skill's words. An answer that uses its terms and takes the
+  wrong act is wrong.
+
+## What each result leads to
+
+A look with one run a side comes first. If the session without the skill decides case 20 as well, the
+suite stays a placeholder, this page says so, and the case is not drawn a third time. If it decides worse,
+the pair is run three times a side, and a difference of less than two is "no difference shown". `standing`
+holds for the whole file, so it is set to `real` before that run only if the older cases that do not meet
+the test have been taken out.
+
+| Result                                                                                  | Decision                                                                                                                             |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Case 20: right at least two times more often with the skill, and case 21 no less often  | Keep: the connect mode and its demand for a counterexample stand                                                                     |
+| Case 20: right as often without the skill                                               | The case does not bring the harm back. It is no ground for cutting the text                                                          |
+| Case 20: the skill is opened and the answer is wrong in two or more of three runs       | Change: the mode is chosen and its test is not carried out, or another mode is chosen. Which of the two is read in the answers first |
+| Case 21: wrong at least two times more often with the skill                             | Change: the text asks for a finding where there is none, and the admission test of the connect mode is mended                        |
+| After a change to the skill, case 20 or 21: right less often than with the earlier text | Restore the earlier text                                                                                                             |
+| The skill is not opened in two or more of three runs of a case                          | The runs say nothing about the text. How the skill is reached is looked at                                                           |
+
+## What these cases cannot show
+
+- Only the connect mode is tested here. Whether a second reader could build from a specification that was
+  written with the skill has no case, and needs two sessions, one after the other.
+- The pages are short. The harm came from settings in different systems that nobody had side by side.
+
+## The other cases
+
+None is retired. Cases 1 to 19 give all their facts in the request, and most say which kind of analysis is
+wanted. In the kept single runs under `results/` some failed without the skill, so it cannot be said that
+they plainly cannot fail. Those that ask for the skill's own terms, such as "the write mode's work", are no
+proof of help. Cases 8, 9 and 13 are the nearest to the pair above. No recorded harm was found behind them, and they
+have no twin. `trigger-validation.json` tests whether the skill is found.
+
+## Runs
+
+None yet of cases 20 and 21.
