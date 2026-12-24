@@ -12,8 +12,10 @@
  * transcript sniffing and no heuristic here. A session whose window was changed
  * (by `/autocompact`, a setting, an environment variable or one of the page's
  * "Sessions that run past 400K by default") has a different size from the one
- * here. An id that no page or transcript settles is absent: an unknown model
- * returns `undefined` and the caller is told, which is truer than a guess.
+ * here. For a larger window the share used is overstated, which is the safe
+ * direction; for a smaller one it is understated. An id that no page or
+ * transcript settles is absent: an unknown model returns `undefined` and the
+ * caller is told, which is truer than a guess.
  *
  * @packageDocumentation
  */
