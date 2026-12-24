@@ -125,7 +125,7 @@ root from recursive commands — where it is missing, add
 | Tier                        | Examples                                              | Proof                                                                 |
 | --------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------- |
 | Type-neutral dev tooling    | eslint core, vitest                                   | one in-range sweep commit; lint + knip + type-check + tests firsthand |
-| Typed / preset lint plugins | sonarjs, boundaries                                   | own micro-cycle; the empirical lint diff is the proof                 |
+| Typed / preset lint plugins | boundaries                                            | own micro-cycle; the empirical lint diff is the proof                 |
 | Emission / output formatter | prettier (runtime formatter), codegen engines         | baseline-capture, then committed-fixture oracle byte-identical        |
 | Data-pipeline vendors       | parser/bundler trios feeding the IR or data model     | pipeline + fixture + drift-test surfaces green; coupled deps together |
 | Product runtime             | SDK/server deps, CLI parsing, TUI stacks              | that surface's own test suite, not another workspace's oracle         |
@@ -230,8 +230,9 @@ major would jump past what consumers declare. Re-run the consumers of every
 forced transitive firsthand. Finish at `pnpm audit` reporting
 zero, but for any residual the owner has accepted as step 0 of the skill body
 says; `docs/engineering/build-system.md` §Dependency updates records those that
-stand. A finding neither cured nor accepted is not finished: it goes to the
-owner.
+stand. A finding that has a cure is cured. One that has none, or whose cure
+crosses a hold that stands, goes to the owner, and is not finished until the
+owner accepts it.
 
 ### 6. GitHub Actions pins
 

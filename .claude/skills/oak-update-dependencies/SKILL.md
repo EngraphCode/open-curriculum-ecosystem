@@ -9,7 +9,7 @@ description: Update npm dependencies by the least mechanism that binds, or run t
 
 ## Applicability
 
-Update npm dependencies deliberately — summon on "dependabot alert", "pnpm audit findings", "raise a security floor", "dep sweep", "bump a dependency", "pnpm override", or any advisory/currency/forced-bump trigger. Core is the mechanism-decision tree (in-range lockfile refresh → package.json bump → override floor, in that order; existing floors are RAISED, never twinned) plus a verification tail proving floors bind and the fix survives a lockfile rebuild. Do NOT use for github-actions version bumps (Dependabot owns those), and never accept a Dependabot npm PR (npm updates land by agent-run sweeps). Failure shapes it prevents: an open floor silently adopting an unreviewed major; loosening or removing a floor to make install pass; crossing a hold (live list in build-system.md); hand-editing pnpm-lock.yaml; trusting one advisory instrument's count as the whole picture. For a `package.json` project outside this estate, the bundled script reports and applies safe upgrades.
+Update npm dependencies deliberately — summon on "dependabot alert", "pnpm audit findings", "raise a security floor", "dep sweep", "bump a dependency", "pnpm override", or any advisory/currency/forced-bump trigger. Core is the mechanism-decision tree (in-range lockfile refresh → package.json bump → override floor, in that order; existing floors are RAISED, never twinned) plus a verification tail proving floors bind and the fix survives a lockfile rebuild. Do NOT use for github-actions version bumps (Dependabot owns those), and never accept a Dependabot npm PR (npm updates land by agent-run sweeps). Failure shapes it prevents: an open floor silently adopting an unreviewed major; loosening or removing a floor to make install pass; crossing a hold that still stands (live list in build-system.md); hand-editing pnpm-lock.yaml; trusting one advisory instrument's count as the whole picture. For a `package.json` project outside this estate, the bundled script reports and applies safe upgrades.
 
 **Governance**: the knowledge home is
 [`docs/engineering/build-system.md` §Dependency updates](../../../docs/engineering/build-system.md)
@@ -156,10 +156,12 @@ the selected version, never the floor:
    selector): an unqualified `parent>child` binds every consumed
    version of that parent, so it cannot isolate one line.
 6. **The fix crosses a hold** (build-system.md §Dependency updates
-   carries the LIVE list — held majors, exact pins, a held minor —
-   each with its lift condition or raising proof; read it, never a
-   remembered copy) → STOP and surface; the recorded condition or
-   proof governs, never the sweep.
+   carries the LIVE list, each with its lift condition or raising
+   proof; read it, never a remembered copy) → for a held major, STOP
+   and surface: its lift is an owner decision. Raise an exact pin or
+   the held minor only when its recorded lift condition is met or its
+   raising proof passes, and show that in the PR; otherwise STOP and
+   surface. The record governs, never the sweep.
 7. **The target version is younger than the configured
    `minimumReleaseAge` floor** (read the value from
    pnpm-workspace.yaml) → two outcomes, both verified first-hand 2026-11-03 on
@@ -217,7 +219,7 @@ a zero-match sweep reads as a confirmed negative.
   not; the alerts stay on, the PRs do not).
 - An unbounded floor adopting the next major unreviewed.
 - Loosening, removing, or twinning a floor to make install pass.
-- Crossing a hold inside a sweep.
+- Crossing a hold that still stands.
 - Hand-editing `pnpm-lock.yaml` (it is pnpm-generated, only).
 - Reading one instrument's zero as done (audit-prod clean while
   Dependabot still shows open alerts, or vice versa).
