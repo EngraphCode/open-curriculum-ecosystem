@@ -101,14 +101,21 @@ export interface RunPreToolUseDispatchOptions {
   readonly loadSnapshot?: (policyUrl: URL) => Promise<PolicySnapshot>;
 }
 
+/** The process's own streams, where none are given. */
+function streamDefaults(options: RunPreToolUseDispatchOptions) {
+  return {
+    stdin: options.stdin ?? process.stdin,
+    stdout: options.stdout ?? process.stdout,
+    stderr: options.stderr ?? process.stderr,
+  };
+}
+
 /**
  * Apply default seams so the orchestrator stays under the complexity cap.
  */
 function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
   return {
-    stdin: options.stdin ?? process.stdin,
-    stdout: options.stdout ?? process.stdout,
-    stderr: options.stderr ?? process.stderr,
+    ...streamDefaults(options),
     policyUrl: options.policyUrl ?? POLICY_URL,
     bashPatterns: options.bashPatterns,
     contentPatterns: options.contentPatterns,
@@ -116,6 +123,7 @@ function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
     readPriorContent:
       options.readPriorContent ?? priorContentReader(diskPriorReadEdge, REQUEST_READ_BUDGET),
     isInOtherRepository: options.isInOtherRepository ?? otherRepositoryTest(REPO_ROOT),
+    primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
     loadSnapshot: options.loadSnapshot ?? loadPolicySnapshot,
   };
 }
@@ -192,7 +200,7 @@ export async function dispatchPreToolUse(
       scopedBlocks: seams.scopedBlocks,
       readPriorContent: seams.readPriorContent,
       isInOtherRepository: seams.isInOtherRepository,
-      primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
+      primaryCheckout: seams.primaryCheckout,
     });
     render(decision, seams.stdout, seams.stderr);
     return { exitCode: 0 };

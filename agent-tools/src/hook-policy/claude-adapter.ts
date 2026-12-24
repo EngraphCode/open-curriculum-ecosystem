@@ -1,4 +1,3 @@
-import { homedir } from 'node:os';
 import { isAbsolute, resolve } from 'node:path';
 
 import { isJsonObject } from '../core/json.js';
@@ -103,7 +102,6 @@ async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDec
   const cwd = payloadCwd(context.hookInput);
   return evaluateBashCommand(command, patterns, () => cloneHasBot(REPO_ROOT), {
     folder: cwd !== undefined && isAbsolute(cwd) ? cwd : undefined,
-    home: homedir,
     primary: context.primaryCheckout,
   });
 }

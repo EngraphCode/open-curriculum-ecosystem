@@ -52,14 +52,8 @@ const probe: RepositoryProbe = {
 async function refusalOf(command: string, folder: string | undefined, root = '/repo') {
   return findBlockedPattern(command, await loadBlockedPatterns(), () => true, {
     folder,
-    home: () => '/repo',
     primary: primaryCheckoutOf(root, probe),
   });
-}
-
-/** A home folder that cannot be read. */
-function noHome(): string {
-  throw new Error('no home folder');
 }
 
 const SWITCH = { match: 'primary-branch-switch' };
@@ -153,8 +147,6 @@ describe('canonical policy: the branch of the primary checkout', () => {
     'git -C /repo switch topic',
     'git -C /repo/docs checkout -b topic',
     'git -C /link switch topic',
-    'git -C ~ switch topic',
-    'git -C "$HOME/docs" switch topic',
     'cd /repo && git switch topic',
     'cd "$lane"; cd /repo && gh pr checkout 12',
     '(cd /repo && git switch topic)',
@@ -175,24 +167,13 @@ describe('canonical policy: the branch of the primary checkout', () => {
   it('reads main as the default branch where the clone does not name one', async () => {
     const unnamed = { ...probe, readText: () => ({ kind: 'absent' as const }) };
     const primary = primaryCheckoutOf('/repo', unnamed);
-    const place = { folder: '/repo', home: () => '/', primary };
+    const place = { folder: '/repo', primary };
     const patterns = await loadBlockedPatterns();
 
     expect(findBlockedPattern('git switch main', patterns, undefined, place)).toBeNull();
     expect(findBlockedPattern('git switch trunk', patterns, undefined, place)).toMatchObject(
       SWITCH,
     );
-  });
-
-  it.each([
-    ['git status', null],
-    ['cd ~/docs && git status', null],
-    ['git switch topic', SWITCH],
-  ])('judges %s where the home folder cannot be read', async (command, expected) => {
-    const place = { folder: '/repo', home: noHome, primary: primaryCheckoutOf('/repo', probe) };
-    const entry = findBlockedPattern(command, await loadBlockedPatterns(), undefined, place);
-
-    expect(entry?.match).toBe(expected?.match);
   });
 
   it('does not call the switch a destructive command, whose siblings to avoid', async () => {

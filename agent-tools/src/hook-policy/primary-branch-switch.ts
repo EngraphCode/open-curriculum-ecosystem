@@ -21,26 +21,11 @@ import type { ShellWord } from '../shell/shell-words.js';
 export interface CommandPlace {
   /** An absolute folder; `undefined` where it is not known. */
   readonly folder: string | undefined;
-  /** Asked only where a word names it, so that a throw touches no other command. */
-  readonly home: () => string;
   readonly primary: PrimaryCheckout;
 }
 
-/** The home folder at the start of a word, as a shell expands it. */
-const HOME = /^(?:~|\$HOME|\$\{HOME\})(?=\/|$)/u;
-
-/** A word with the home folder in place; `undefined` where that is not known. */
-function withHome(text: string, home: () => string): string | undefined {
-  try {
-    return text.replace(HOME, () => home());
-  } catch {
-    return undefined;
-  }
-}
-
 /** The place whose folder a word names, read from another place. */
-function placeNamed(text: string | undefined, at: CommandPlace): CommandPlace {
-  const path = text === undefined ? undefined : withHome(text, at.home);
+function placeNamed(path: string | undefined, at: CommandPlace): CommandPlace {
   if (path === undefined || /[$`*?]|^~/u.test(path)) {
     return { ...at, folder: undefined };
   }
