@@ -1594,7 +1594,7 @@ commit SHA and the closing plan reference.
   identical mechanism — enqueue/record-staged anchored to the primary registry correctly,
   verify-staged read the primary's empty index, intent `34b176e4` self-abandoned
   ("missing: all 9"); landed via the sanctioned plain pathspec commit (`4e684f193`, full
-  hooks green). Second independent seat hitting it strengthens the cure's priority.
+  hooks green).
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-134 — root `pnpm build` does not build `@oaknational/result` (turbo graph gap)
