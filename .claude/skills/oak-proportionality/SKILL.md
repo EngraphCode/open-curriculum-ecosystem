@@ -1,6 +1,6 @@
 ---
 name: oak-proportionality
-description: "Size the work and the instrument before shaping either: too big, too small, wrong weight, wrong level. Use before the decision lenses, when a loop stops converging, when adjacent findings are absorbed not homed, or a decision is routed wrongly."
+description: "Size the work and the instrument before shaping either: too big, too small, wrong weight, wrong level. Use before the decision lenses, when a loop with no gate stalls, when adjacent findings are absorbed not homed, or a decision is routed wrongly."
 ---
 
 <!-- Generated from `.agent/skills/cognition/proportionality/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -178,7 +178,7 @@ Two worked instances have their own file. When one applies, read its file in ful
 
 | Read | When |
 | --- | --- |
-| [`references/worked-instance-unbuilt-tally.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-unbuilt-tally.md) | When a review or other iterative loop has stopped converging, or a seat is about to escalate a question to the owner and you need to test whether it is the owner's to answer. This file holds the worked instance (PR #570) that the gate's level axis and the Domain instances entry on review loops refer to: the step-back predicate and two-class disposition existed but no tally store was built, and two owner escalations that standing word or the seat itself should have answered |
+| [`references/worked-instance-unbuilt-tally.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-unbuilt-tally.md) | When a loop's own checkpoint has called this skill, or a loop whose domain has no instrument has stopped converging, or a seat is about to escalate a question to the owner and you need to test whether it is the owner's to answer. This file holds the worked instance (PR #570) that the gate's level axis and the Domain instances entry on review loops refer to: the step-back predicate and two-class disposition existed but no tally store was built, and two owner escalations that standing word or the seat itself should have answered |
 | [`references/worked-instance-dependency-sweep.md`](../../../.agent/skills/cognition/proportionality/references/worked-instance-dependency-sweep.md) | When a lane that began as a bounded ask (an update, a fix) is growing step by defensible step into a wider engagement, or when deciding whether a further edit to a landed record earns a cycle. This file holds the owner's 2026-07-25 and 2026-09-02 words on scope that the scope axis and the instrument-axis owner form in the gate section echo |
 
 ## The success test

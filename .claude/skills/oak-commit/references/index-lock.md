@@ -16,9 +16,11 @@ catastrophic shape. On a foreign lock:
 2. Diagnose without touching the lock: inspect the process table, the
    commit-queue `list` view, active claims, and `git log` for the live committer.
 3. Where a live git process holds it, wait for that process to end, never on
-   the lock file, then run the ceremony again, alone. Where none holds it, or
-   the one that does hangs, leave the lock and take it to the owner, through
-   the Director where there is one, with the diagnostics.
+   the lock file, then run the ceremony again, alone. Where none holds it, run
+   the ceremony again once, alone: a brief holder may have finished. If git
+   reports the lock again and still no process holds it, or if the process that
+   holds it hangs, leave the lock and the process as they are and take it to
+   the owner, through the Director where there is one, with the diagnostics.
 
 The common holder on the shared primary is a peer's running `git commit`, whose
 hooks run for minutes: wait on the process table (that `git commit` exiting),

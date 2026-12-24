@@ -28,7 +28,6 @@ substantial work — not only the primary checkout:
 ```bash
 pnpm install
 pnpm build
-.agent/setup/install-shellcheck.sh
 ```
 
 `type-check` and `vitest` pass on install alone, and the install's bootstrap
@@ -58,17 +57,18 @@ job goes red with any failed leg and names no cause of its own (a font-loader
 flake read as the diff's fault, 2026-09-25).
 
 The pinned shellcheck lives in the worktree's ignored `.tools/bin`, where the
-shell lint gate looks before `PATH`; `.agent/setup/install-shellcheck.sh` puts
-it there at a new clone or worktree's first setup (where the estate's
-`pnpm install` runs the installer from its `postinstall`, by that; otherwise by
-hand, the lane-setup skill's fourth line). Without it the gate falls back to
+shell lint gate looks before `PATH`. `pnpm install` puts it there at a new clone
+or worktree's first setup, by running `.agent/setup/install-shellcheck.sh` from
+its `postinstall`. If the install says that its bootstrap was skipped, or that
+the pinned shellcheck was not installed or was left to another surface, or if
+the estate's install does not run the installer, run it yourself. Without it the gate falls back to
 the shellcheck on `PATH`, which passes only while that one is the pinned
 version, so every worktree without its own `.tools/bin` fails at once when the
 `PATH` copy is upgraded.
 
-Full fresh-worktree setup is install, build, the pinned shellcheck before the
-first push, AND the Playwright browser install before the browser-test gates
-run.
+Full fresh-worktree setup is install, with the pinned shellcheck in place before
+the first push, build, AND the Playwright browser install before the browser-test
+gates run.
 
 The collaboration substrate is also unseeded on a fresh checkout: the
 instance-tier state files are untracked by design (`.agent/state/README.md`). The

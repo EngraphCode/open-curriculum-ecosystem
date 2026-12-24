@@ -448,7 +448,7 @@ drift. After changing a pattern file, regenerate with
 
 ### Planning (4)
 
-- **Conditional-Trigger Framing Stalls Plans** *(anti-pattern, general)* -- Use this when: Authoring or reviewing plan todos, sequencing, or scope — and a step is framed as 'when X ships', 'depends on future Y', or an unscheduled 'next phase'. → [conditional-trigger-framing-stalls-plans.md](conditional-trigger-framing-stalls-plans.md)
+- **Conditional-Trigger Framing Stalls Plans** *(anti-pattern, general)* -- Use this when: Authoring or reviewing plan todos, sequencing, or scope — and a step is framed as 'when we get to it', 'depends on future Y', or a bare 'next phase', with no gate or tripwire a later agent could observe. → [conditional-trigger-framing-stalls-plans.md](conditional-trigger-framing-stalls-plans.md)
 - **Probe Deployed Surfaces Before Planning** *(anti-pattern, general)* -- Use this when: Authoring or reviewing any plan, owner card, or adjudication about a DEPLOYED surface (a live service, domain, auth realm, vendor integration) — before decisions or questions are drafted. → [probe-deployed-surfaces-before-planning.md](probe-deployed-surfaces-before-planning.md)
 - **Structurally-Identical New Function Drops at Pre-Authoring** *(general)* → [structurally-identical-new-function-pre-authoring-drop.md](structurally-identical-new-function-pre-authoring-drop.md)
 - **Where the System State Is Observable at Plan-Author Time** *(general)* → [where-system-state-is-observable-at-plan-author-time.md](where-system-state-is-observable-at-plan-author-time.md)

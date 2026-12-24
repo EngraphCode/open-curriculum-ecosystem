@@ -3130,3 +3130,11 @@ one instance each, but for the fourth, which is a measurement.
   out?" Three of the twelve went, and one question to the owner went with them. The two mending
   rounds before had taken out none. What it changes: a finished plan is asked this, one work plan
   at a time, by somebody who did not write it.
+
+## 2026-12-24 — the reason for a check, tried on the real tool
+
+- **A check was about to be changed for a reason that was not true** (one instance). It was
+  believed that a header with `!` makes a major version, because the check's file is named
+  `prevent-accidental-major-version`. The real analyser made no release from such a header, and the
+  check's message and the documentation had to be written again. What it changes: before a check is
+  changed for a reason, the reason is tried on the real tool, before anybody builds.
