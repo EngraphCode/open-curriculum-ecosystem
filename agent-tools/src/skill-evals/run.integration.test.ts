@@ -22,6 +22,7 @@ import {
   REPO,
   SCAFFOLD,
   standInBlobId,
+  suiteText,
   type RecordedRun,
 } from './test-helpers/in-memory-seams.js';
 
@@ -251,7 +252,7 @@ describe('runSkillEvals', () => {
       const manifest = manifestOf(h.files);
       const suites = manifestSuitesSchema.parse(getJsonValue(manifest, 'suites'));
       expect(suites.map((suite) => suite.failures)).toEqual([[failure], []]);
-      expect(getJsonValue(manifest, 'schema_version')).toBe('1.4.0');
+      expect(getJsonValue(manifest, 'schema_version')).toBe('1.5.0');
     });
 
     it('records a run that passed with an error as a note beside its suite, never as a failure', () => {
@@ -476,6 +477,18 @@ describe('runSkillEvals: the sibling references a skill links', () => {
       [{ path: '.agent/skills/planning/other/references/rule.md', blob: standInBlobId(rule) }],
     ]);
   });
+});
+
+describe('runSkillEvals keeps the standing of the suite', () => {
+  it.each([{ standing: 'placeholder' }, { standing: 'real' }] as const)(
+    "retains a $standing suite's standing in the manifest",
+    ({ standing }) => {
+      const h = harness();
+      h.files.set(`${REPO}/${options.skill}/evals/evals.json`, suiteText(standing));
+      unwrapOrThrow(runSkillEvals(options, h.seams));
+      expect(getJsonValue(manifestOf(h.files), 'standing')).toBe(standing);
+    },
+  );
 });
 
 describe('runSkillEvals with workspace files', () => {

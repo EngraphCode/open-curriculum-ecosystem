@@ -639,7 +639,9 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
   `skills_expected` (canonical names) can exercise a handoff to it; each expected skill gets its own fired indicator
 - `evals.json` declares the suite's `standing`, trigger examples included: `real` when the suite meets the test under
   Evals in [`skill-canonical-template.md`](../.agent/skills/skill-canonical-template.md), `placeholder` when it does
-  not. A placeholder's pass does not show that the skill helps. A suite with no standing or another value is refused, and
+  not. The run prints the standing on the line of every suite and keeps it in the manifest and the `--json` summary, so
+  a placeholder's pass is not read as approval of the skill; a result kept under a manifest `schema_version` before
+  1.5.0 carries no standing. A suite with no standing or another value is refused, and
   so is a `real` suite with a prompt that names its skill (`/name`, `name skill` or `skill name`, with or without the
   host prefix), since a session without the skill could then only say that it is missing. The skill-form validator
   reads the same file by the same reader, so both refusals also come at a push
@@ -683,7 +685,7 @@ every run that did not pass in the manifest (`suites[].failures`) and prints one
 arm named so a baseline failure reads as one:
 
 ```text
-cases: 3 cases, ablation with-without, USD 1.20, failed runs 2
+cases: 3 cases, ablation with-without, USD 1.20, failed runs 2, suite standing: placeholder (a pass does not show that the skill helps)
   FAIL case-01 with run 2: assertions 2, 4; expected-outcome
   FAIL case-01 without run 1: assertion 3
 ```

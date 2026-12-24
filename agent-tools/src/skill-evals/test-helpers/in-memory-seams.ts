@@ -50,18 +50,22 @@ export interface Harness {
   readonly seams: SkillEvalsSeams;
 }
 
-const fixture = JSON.stringify({
-  skill_name: 'user-value',
-  standing: 'placeholder',
-  evals: [
-    {
-      id: 1,
-      prompt: 'Rework the backlog.',
-      expected_output: 'A model.',
-      assertions: ['A is proposed'],
-    },
-  ],
-});
+/** The text of the harness's one-case suite with the given standing. */
+export function suiteText(standing: 'placeholder' | 'real'): string {
+  return JSON.stringify({
+    skill_name: 'user-value',
+    standing,
+    evals: [
+      {
+        id: 1,
+        prompt: 'Rework the backlog.',
+        expected_output: 'A model.',
+        assertions: ['A is proposed'],
+      },
+    ],
+  });
+}
+const fixture = suiteText('placeholder');
 const triggers = JSON.stringify([{ query: 'Rework these stories.', should_trigger: true }]);
 
 /** The adapter the generator writes: frontmatter with the projected description, a pointer body. */

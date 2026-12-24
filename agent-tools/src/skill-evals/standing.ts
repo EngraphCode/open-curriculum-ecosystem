@@ -39,6 +39,9 @@ const TICK = '`?';
 /** The `standing` of an `evals.json`. */
 export const standingSchema = z.enum(['placeholder', 'real'], { error: STANDING_REFUSAL });
 
+/** Whether a suite's result says anything about the skill. */
+export type SuiteStanding = z.infer<typeof standingSchema>;
+
 /**
  * The first words of a prompt that name the skill, or `undefined`.
  *
