@@ -3,18 +3,14 @@
  *
  * @remarks
  * Pure: the settings, the date and the catalogue of logos are all passed in.
- * The named logo is shown, except that during a holiday the holiday's logo takes
- * its place. `none` always hides the logo column, holiday or not.
+ * There is no logo unless a setting asks for one: an organisation's, a holiday's
+ * while that holiday lasts, or both, when the holiday's takes the place of the
+ * organisation's.
  *
  * @packageDocumentation
  */
 
 import type { Logo } from './logo.js';
-
-/** The `PRACTICE_STATUSLINE_LOGO` value that hides the logo column. */
-const NO_LOGO = 'none';
-/** The `PRACTICE_STATUSLINE_HOLIDAYS` value that turns holiday logos off. */
-const HOLIDAYS_OFF = 'off';
 
 /** A day of any year: `month` counts from 1, so December is 12. */
 export interface CalendarDay {
@@ -22,7 +18,7 @@ export interface CalendarDay {
   readonly day: number;
 }
 
-/** A logo that replaces the chosen one from one day to another, both included. */
+/** A logo that is shown from one day to another, both included, when holidays are on. */
 export interface HolidayOverride {
   readonly logo: Logo;
   readonly from: CalendarDay;
@@ -30,24 +26,25 @@ export interface HolidayOverride {
   readonly to: CalendarDay;
 }
 
-/** The logos there are to choose from. The first is the default. */
+/** The logos there are to choose from. */
 export interface LogoCatalogue {
-  readonly logos: readonly [Logo, ...Logo[]];
+  /** The organisations' logos, each under the name that its setting takes. */
+  readonly orgs: readonly Logo[];
   readonly holidays: readonly HolidayOverride[];
 }
 
 /** The two settings that bear on the choice, as the environment gives them. */
 export interface LogoSettings {
-  /** `PRACTICE_STATUSLINE_LOGO` */
-  readonly logo: string | undefined;
-  /** `PRACTICE_STATUSLINE_HOLIDAYS` */
-  readonly holidays: string | undefined;
+  /** `PRACTICE_STATUSLINE_ORG` */
+  readonly org: string | undefined;
+  /** `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` */
+  readonly enableHolidays: string | undefined;
 }
 
-/** The logo to show, or none, and a warning when the setting named no logo. */
+/** The logo to show, or none, and a warning for each setting that could not be used. */
 export interface LogoChoice {
   readonly logo: Logo | undefined;
-  readonly warning: string | undefined;
+  readonly warnings: readonly string[];
 }
 
 /**
@@ -81,20 +78,29 @@ export function isDuring(
   return dayOrder(from) <= dayOrder(to) ? hasStarted && hasNotEnded : hasStarted || hasNotEnded;
 }
 
-/** The logo a setting names: the default when it is blank, and with a warning when unknown. */
-function namedLogo(setting: string, logos: LogoCatalogue['logos']): LogoChoice {
-  const [defaultLogo] = logos;
-  if (setting === '') {
-    return { logo: defaultLogo, warning: undefined };
+/** The organisation's logo, or a warning when the setting names none of them. */
+function readOrg(setting: string | undefined, orgs: readonly Logo[]): LogoChoice {
+  const org = setting?.trim() ?? '';
+  const logo = orgs.find(({ name }) => name === org);
+  if (org === '' || logo !== undefined) {
+    return { logo, warnings: [] };
   }
-  const logo = logos.find(({ name }) => name === setting);
-  if (logo !== undefined) {
-    return { logo, warning: undefined };
-  }
-  const names = [...logos.map(({ name }) => name), NO_LOGO].join(', ');
+  const names = orgs.map(({ name }) => name).join(', ');
+  const warning = `PRACTICE_STATUSLINE_ORG names no logo — showing none for it; use one of: ${names}`;
+  return { logo, warnings: [warning] };
+}
+
+/** Whether holiday logos are on, and a warning when the setting is neither true nor false. */
+function readEnableHolidays(setting: string | undefined): {
+  readonly enabled: boolean;
+  readonly warnings: readonly string[];
+} {
+  const value = setting?.trim().toLowerCase() ?? '';
+  const warning =
+    'PRACTICE_STATUSLINE_ENABLE_HOLIDAYS must be true or false — holiday logos stay off';
   return {
-    logo: defaultLogo,
-    warning: `PRACTICE_STATUSLINE_LOGO names no logo — using the default; the names are ${names}`,
+    enabled: value === 'true',
+    warnings: ['', 'true', 'false'].includes(value) ? [] : [warning],
   };
 }
 
@@ -104,21 +110,15 @@ function namedLogo(setting: string, logos: LogoCatalogue['logos']): LogoChoice {
  * @param settings - The two environment settings, unset or as given.
  * @param today - The local calendar day.
  * @param catalogue - The logos and holidays to choose from.
- * @returns The logo, or `undefined` for no logo column, and any warning.
+ * @returns The logo, or `undefined` for no logo column, and any warnings.
  */
 export function chooseLogo(
   settings: LogoSettings,
   today: CalendarDay,
   catalogue: LogoCatalogue,
 ): LogoChoice {
-  const setting = settings.logo?.trim() ?? '';
-  if (setting === NO_LOGO) {
-    return { logo: undefined, warning: undefined };
-  }
-  const chosen = namedLogo(setting, catalogue.logos);
-  if (settings.holidays?.trim().toLowerCase() === HOLIDAYS_OFF) {
-    return chosen;
-  }
-  const holiday = catalogue.holidays.find((candidate) => isDuring(candidate, today));
-  return holiday === undefined ? chosen : { ...chosen, logo: holiday.logo };
+  const org = readOrg(settings.org, catalogue.orgs);
+  const { enabled, warnings } = readEnableHolidays(settings.enableHolidays);
+  const holiday = catalogue.holidays.find((candidate) => enabled && isDuring(candidate, today));
+  return { logo: holiday?.logo ?? org.logo, warnings: [...org.warnings, ...warnings] };
 }

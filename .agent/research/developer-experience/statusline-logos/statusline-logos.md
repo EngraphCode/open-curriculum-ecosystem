@@ -3,7 +3,8 @@
 This document records text-glyph renderings of the Oak National Academy acorn
 logo for use in terminals, markdown, READMEs, code comments, status lines, and
 other text-only contexts. How the statusline's Christmas logo was made is in
-[its own section](#the-christmas-logo); the rest of the page is about the acorn.
+[its own section](#the-christmas-logo); the rest of the page is about the
+Oak National Academy logo.
 
 The **SVG is the source of truth**. Every rendering below is produced by
 rasterising that SVG and converting the pixels to glyphs — not by drawing the
@@ -516,8 +517,8 @@ where the logo must be machine-readable.
 
 ## The Christmas logo
 
-The statusline shows a lit fir tree from 1 December to 6 January. It is drawn,
-not converted: there is no source image. Its data is in
+Where holiday logos are turned on, the statusline shows a lit fir tree from
+1 December to 6 January. It is drawn, not converted: there is no source image. Its data is in
 `agent-tools/src/claude/logos/christmas.ts`, which composes the eight frames
 from one scene.
 
@@ -525,10 +526,10 @@ from one scene.
 
 ### What was chosen, and why
 
-- **Size.** Five rows by seven columns, as the default acorn, so the text beside
-  it stays where it was.
+- **Size.** Five rows by seven columns, as the Oak National Academy logo, so the text
+  beside it does not move when one takes the other's place.
 - **Solid blocks for the tree, braille for the snow.** At this size blocks hold
-  their shape and braille scatters, as the acorn work found. Scattered single
+  their shape and braille scatters, as the work above found. Scattered single
   dots are what snow needs, and a braille cell lets a flake fall by less than a
   row. Both sets are drawn one column wide and most fonts carry them.
 - **Fixed colours.** A theme's own yellow or white can vanish on its background,

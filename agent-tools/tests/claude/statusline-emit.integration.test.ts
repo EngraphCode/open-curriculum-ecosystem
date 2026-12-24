@@ -1,7 +1,7 @@
 import type { Logo } from '../../src/claude/logo';
 import { emitStatusline, type EmitDeps } from '../../src/claude/statusline-emit';
 
-const EVERYDAY: Logo = { name: 'everyday', frames: [[[{ text: 'e', ink: 'green' }]]] };
+const ACME: Logo = { name: 'acme', frames: [[[{ text: 'a', ink: 'green' }]]] };
 const FESTIVE: Logo = { name: 'festive', frames: [[[{ text: 'f', ink: 'gold' }]]] };
 
 const PAYLOAD = '{"session_id":"c32a7d1d-a40b-4864-b4cd-bc4332a3e362"}';
@@ -25,7 +25,7 @@ function fakeDeps(): {
       nowIso: () => '2026-08-12T09:00:00.000Z',
       today: () => ({ month: 8, day: 12 }),
       catalogue: {
-        logos: [EVERYDAY],
+        orgs: [ACME],
         holidays: [{ logo: FESTIVE, from: { month: 12, day: 20 }, to: { month: 1, day: 2 } }],
       },
       appendEntry(path, payload, nowIso) {
@@ -97,31 +97,34 @@ describe('emitStatusline', () => {
   });
 });
 
+/** Deps on a day inside the holiday, whose output names the logo. */
+const inHoliday = () => ({
+  ...fakeDeps().deps,
+  render: namedLogo,
+  today: () => ({ month: 12, day: 25 }),
+});
+
 describe('the logo through the composed path', () => {
   it('renders the logo the settings and the day select', () => {
-    const { deps } = fakeDeps();
-    const inHoliday = { ...deps, render: namedLogo, today: () => ({ month: 12, day: 25 }) };
-    expect(emitStatusline(PAYLOAD, { ...deps, render: namedLogo })).toBe('logo=everyday');
-    expect(emitStatusline(PAYLOAD, inHoliday)).toBe('logo=festive');
-    expect(
-      emitStatusline(PAYLOAD, { ...inHoliday, env: { PRACTICE_STATUSLINE_HOLIDAYS: 'off' } }),
-    ).toBe('logo=everyday');
-    expect(
-      emitStatusline(PAYLOAD, { ...inHoliday, env: { PRACTICE_STATUSLINE_LOGO: 'none' } }),
-    ).toBe('logo=undefined');
+    const org = { PRACTICE_STATUSLINE_ORG: 'acme' };
+    const holidays = { PRACTICE_STATUSLINE_ENABLE_HOLIDAYS: 'true' };
+    expect(emitStatusline(PAYLOAD, inHoliday())).toBe('logo=undefined');
+    expect(emitStatusline(PAYLOAD, { ...inHoliday(), env: org })).toBe('logo=acme');
+    expect(emitStatusline(PAYLOAD, { ...inHoliday(), env: { ...org, ...holidays } })).toBe(
+      'logo=festive',
+    );
   });
 
-  it('warns of a name that matches no logo, above the default logo and on a noop payload', () => {
-    const { deps } = fakeDeps();
-    const misnamed = {
-      ...deps,
-      render: namedLogo,
-      env: { PRACTICE_STATUSLINE_LOGO: 'no-such-logo' },
+  it('warns of each logo setting it cannot use, above the statusline and on a noop payload', () => {
+    const misset = {
+      ...inHoliday(),
+      env: { PRACTICE_STATUSLINE_ORG: 'nobody', PRACTICE_STATUSLINE_ENABLE_HOLIDAYS: 'yes' },
     };
-    const lines = emitStatusline(PAYLOAD, misnamed).split('\n');
-    expect(lines[0]).toContain('PRACTICE_STATUSLINE_LOGO');
-    expect(lines[1]).toBe('logo=everyday');
-    expect(emitStatusline('{}', misnamed)).toContain('PRACTICE_STATUSLINE_LOGO');
+    const lines = emitStatusline(PAYLOAD, misset).split('\n');
+    expect(lines[0]).toContain('PRACTICE_STATUSLINE_ORG');
+    expect(lines[1]).toContain('PRACTICE_STATUSLINE_ENABLE_HOLIDAYS');
+    expect(lines[2]).toBe('logo=undefined');
+    expect(emitStatusline('{}', misset)).toContain('PRACTICE_STATUSLINE_ORG');
   });
 });
 

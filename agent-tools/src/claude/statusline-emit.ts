@@ -52,12 +52,18 @@ export function emitStatusline(rawJson: string, deps: EmitDeps): string {
   if (debugLog.kind === 'enabled') {
     deps.appendEntry(debugLog.path, rawJson, deps.nowIso());
   }
-  const { logo, warning: logoWarning } = chooseLogo(
-    { logo: deps.env.PRACTICE_STATUSLINE_LOGO, holidays: deps.env.PRACTICE_STATUSLINE_HOLIDAYS },
+  const { logo, warnings: logoWarnings } = chooseLogo(
+    {
+      org: deps.env.PRACTICE_STATUSLINE_ORG,
+      enableHolidays: deps.env.PRACTICE_STATUSLINE_ENABLE_HOLIDAYS,
+    },
     deps.today(),
     deps.catalogue,
   );
-  const warningPrefix = [debugLog.kind === 'invalid' ? debugLog.warning : undefined, logoWarning]
+  const warningPrefix = [
+    debugLog.kind === 'invalid' ? debugLog.warning : undefined,
+    ...logoWarnings,
+  ]
     .map((warning) => configWarningLine(warning, { red: RED, bold: BOLD, reset: RESET }))
     .join('');
   const plan = planStatuslineExecution(rawJson, {

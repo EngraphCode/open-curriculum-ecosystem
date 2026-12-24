@@ -549,14 +549,13 @@ The Claude Code statusline is rendered by the built adapter
 Code passes on stdin and renders identity, coordination glyphs, model,
 context/usage percentages, and git location. Environment controls:
 
-- `PRACTICE_STATUSLINE_LOGO` — the logo's name: `oak` (default),
-  `christmas`, or `none` (hides the logo column; every present row still
-  renders). A name that matches no logo shows the default and a loud
-  statusline warning.
-- `PRACTICE_STATUSLINE_HOLIDAYS` — set to `off` (case-insensitive) to keep
-  your logo through holidays. Otherwise a holiday's logo takes its place,
-  unless it is `none`: `christmas`, from 1 December to 6 January by the
-  computer's local date.
+- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`.
+  Unset or blank, there is no logo. A name that matches none shows no logo and
+  a loud statusline warning.
+- `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` — `true` shows a holiday's logo while
+  the holiday lasts, in place of the organisation's if there is one: a
+  Christmas tree from 1 December to 6 January, by the computer's local date.
+  Unset, blank or `false`, there are none; any other value is a loud warning.
 - `PRACTICE_STATUSLINE_MOTION` — set to `off`, `static`, `none`, or
   `reduce` (case-insensitive) to hold a logo on its first frame; other
   values leave motion on. A logo moves one frame at each redraw, and only

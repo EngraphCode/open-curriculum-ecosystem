@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Seeded generator for the variants of the `oak` statusline logo (5 rows x 7 cols).
 
-The statusline cycles four acorn marks (frame ids 0-3). Frame 0 is the
-committed owner-decided mark (held verbatim in `agent-tools/src/claude/logos/oak.ts`);
-frames 1-3 are produced here from the acorn SVG with a small seeded sub-cell
+The statusline cycles four renderings of the Oak National Academy logo (frame ids
+0-3). Frame 0 is the committed owner-decided mark (held verbatim in `agent-tools/src/claude/logos/oak.ts`);
+frames 1-3 are produced here from the logo's SVG with a small seeded sub-cell
 sampling-phase offset plus a coverage-threshold jitter, so only marginal dots
 flip — the same mark, gently varied.
 

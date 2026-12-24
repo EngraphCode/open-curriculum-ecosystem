@@ -4,14 +4,14 @@
  *
  * @remarks
  * Reads the JSON object Claude Code passes on stdin and prints the statusline.
- * By default it renders a logo column on the left and the segments to its right:
- * the agent identity (with coordination glyphs), the model, context % and working
- * branch, the working location, and — in a team checkout with linked worktrees —
- * the shared coordination branch on its own row.
+ * It renders the agent identity (with coordination glyphs), the model, context %
+ * and working branch, the working location, and — in a team checkout with linked
+ * worktrees — the shared coordination branch on its own row.
  *
- * The logo is named by `PRACTICE_STATUSLINE_LOGO` (`none` hides the column), and a
- * holiday's logo takes its place unless `PRACTICE_STATUSLINE_HOLIDAYS` is `off`:
- * `logo-choice.ts` decides, and the logos are data in `logos/`.
+ * A logo column stands to the left of these when a setting asks for one:
+ * `PRACTICE_STATUSLINE_ORG` names an organisation's logo, and
+ * `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` turns holiday logos on. `logo-choice.ts`
+ * decides, and the logos are data in `logos/`.
  * Setting `PRACTICE_STATUSLINE_LOG_FILE` to a `*.log` path appends each invocation's
  * raw stdin payload there for diagnosis (see `statusline-debug-log.ts`). The
  * agent-identity name (PDR-027) comes from the built `agent-identity` CLI. Git

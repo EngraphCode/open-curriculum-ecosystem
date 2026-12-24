@@ -1,3 +1,4 @@
+import type { Logo } from '../../src/claude/logo';
 import { BUILT_IN_LOGOS } from '../../src/claude/logos/index';
 import { renderStatusline, type StatuslineParts } from '../../src/claude/statusline-render';
 
@@ -26,10 +27,12 @@ const PARTS: StatuslineParts = {
 const ANSI_CODE = new RegExp(String.raw`${String.fromCodePoint(27)}\[[0-9;]*m`, 'g');
 
 /** The rows of a logo's drawing at a redraw count, without colour: its marks, then its text. */
-const drawnRows = (logo: (typeof BUILT_IN_LOGOS.logos)[number], logoFrame: number): string[] =>
+const drawnRows = (logo: Logo, logoFrame: number): string[] =>
   renderStatusline(PARTS, { logo, logoFrame }).replaceAll(ANSI_CODE, '').split('\n');
 
-describe.each(BUILT_IN_LOGOS.logos.map((logo) => ({ name: logo.name, logo })))(
+const EVERY_LOGO = [...BUILT_IN_LOGOS.orgs, ...BUILT_IN_LOGOS.holidays.map(({ logo }) => logo)];
+
+describe.each(EVERY_LOGO.map((logo) => ({ name: logo.name, logo })))(
   'the $name logo',
   ({ logo }) => {
     const redraws = logo.frames.map((_, counter) => drawnRows(logo, counter));

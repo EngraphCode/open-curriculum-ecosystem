@@ -1,8 +1,8 @@
 /**
- * The Oak acorn logo, the default.
+ * The Oak National Academy logo.
  *
  * @remarks
- * The rows are a faithful conversion of the Oak National Academy acorn SVG via
+ * The rows are a faithful conversion of the Oak National Academy logo's SVG via
  * the rasterise → area-coverage → glyph-pack pipeline documented, with its
  * regeneration recipe, in
  * `.agent/research/developer-experience/statusline-logos/statusline-logos.md`:
@@ -29,7 +29,7 @@ function inGreen(rows: readonly string[]): LogoFrame {
  * Braille patterns (U+2800) have very wide font support.
  *
  * @remarks
- * The first frame is that decided mark. The other three are the same acorn
+ * The first frame is that decided mark. The other three are the same logo
  * gently varied by a few marginal dots: seeded sampling-offset variants of the
  * conversion, produced offline (seeds 1, 2 and 4) by
  * `.agent/research/developer-experience/statusline-logos/generate-oak-variants.py`.

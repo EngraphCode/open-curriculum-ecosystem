@@ -2,8 +2,8 @@
  * The Christmas logo: a lit fir tree under a star, with snow falling round it.
  *
  * @remarks
- * Eight frames of five rows by seven columns, the size of the default `oak`
- * logo. They are composed once, from the scene below, rather than written out:
+ * Eight frames of five rows by seven columns, the size of the `oak` logo.
+ * They are composed once, from the scene below, rather than written out:
  * at each step every light takes the next colour, the snow falls two dots and
  * the star changes shape. After eight steps the snow is back where it began, so
  * the cycle has no seam. How it was designed and checked is in

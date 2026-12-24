@@ -65,8 +65,8 @@ isProject: false
 
 **Last Updated**: 2026-06-16
 **Status**: 🟡 PLANNING (queued — `current/`, not started). Glyph decided
-2026-06-16: a 5×7 sharpened braille acorn is the default (`braille-sharp`, since named
-`oak`); the four smaller acorns are removed (the owner, 2026-12-24) —
+2026-06-16: a 5×7 sharpened braille rendering of the Oak National Academy logo was chosen
+(`braille-sharp`, since named `oak`); the four smaller acorns are removed (the owner, 2026-12-24) —
 see [Owner Decision (2026-06-16)](#owner-decision-2026-06-16--larger-sharpened-mark-becomes-the-default).
 **Scope**: Separate the Claude statusline into three clean layers — statusline setup, a generic reusable logo-column mechanism, and the Oak acorn brand asset as pure data — and remove the standards-loosening in the agent tooling that supports it.
 
@@ -79,9 +79,12 @@ see [Owner Decision (2026-06-16)](#owner-decision-2026-06-16--larger-sharpened-m
   `logo-choice.ts` decides which logo a redraw shows. The neutral home, the shim and the
   soft-fail work are not done.
 - `braille-sharp` below is now named `oak`, and it is the only acorn. The owner, 2026-12-24, of
-  the smaller ones: "you can remove the compact ones, that was an experiment". The settings are
-  `PRACTICE_STATUSLINE_LOGO` and `PRACTICE_STATUSLINE_MOTION`.
-- There is a `christmas` logo, which replaces the chosen one from 1 December to 6 January.
+  the smaller ones: "you can remove the compact ones, that was an experiment".
+- There is no logo by default, and the setting named `OAK_STATUSLINE_LOGO` below is gone (the
+  owner, 2026-12-24: "the default is no logo, a local settings file can overide").
+  `PRACTICE_STATUSLINE_ORG` names an organisation's logo, and
+  `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS=true` turns on holiday logos: a Christmas tree from
+  1 December to 6 January. The motion setting is `PRACTICE_STATUSLINE_MOTION`.
 
 **References**: [`statusline-inputs-research.md`](../../../research/statusline-inputs-research.md)
 — the grounded, source-cited contract for what a Claude Code statusline command

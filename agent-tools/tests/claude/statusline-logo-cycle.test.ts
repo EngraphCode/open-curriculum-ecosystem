@@ -119,6 +119,7 @@ describe('redrawCount', () => {
   });
 
   it.each([
+    { reason: 'there is no logo', frames: 0, motion: undefined, session: 'session-a' },
     { reason: 'the logo has one frame', frames: 1, motion: undefined, session: 'session-a' },
     { reason: 'motion is off', frames: 2, motion: 'off', session: 'session-a' },
     { reason: 'there is no session id', frames: 2, motion: undefined, session: undefined },

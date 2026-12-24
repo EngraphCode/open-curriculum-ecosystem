@@ -98,9 +98,9 @@ state support, and deliberately drops what is absent.
   present; rendered only when the count is non-zero (silence is the
   honest default), and linked only when the register carries a
   `link:` header.
-- **The logo column** — the mark on the left: the Oak acorn by default, a
-  Christmas tree from 1 December to 6 January (see the controls below).
-  Both move one frame at each redraw.
+- **The logo column** — absent unless you ask for it in your own settings: the
+  Oak National Academy logo, and a Christmas tree from 1 December to 6 January
+  (see the controls below). Each moves one frame at each redraw.
 
 #### Why a segment may be absent
 
@@ -119,17 +119,26 @@ placeholders (a genuine `0` is a value and renders as `0%`):
 
 #### Environment controls
 
-Set per-machine in `.claude/settings.local.json` under `env`:
+Set per-machine in `.claude/settings.local.json` under `env`. This one shows
+the Oak National Academy logo, and holiday logos in their season:
 
-- `PRACTICE_STATUSLINE_LOGO` — the logo's name: `oak` (default),
-  `christmas`, or `none` to hide the logo column (the identity,
-  model/usage, and location rows all still render). A name that matches
-  no logo shows the default and a loud statusline warning that lists the
-  names.
-- `PRACTICE_STATUSLINE_HOLIDAYS` — set to `off` (case-insensitive) to keep
-  your logo through holidays. Otherwise a holiday's logo takes its place,
-  unless it is `none`. Christmas, from 1 December to 6 January by the
-  computer's local date, is the only holiday.
+```json
+{
+  "env": {
+    "PRACTICE_STATUSLINE_ORG": "oak",
+    "PRACTICE_STATUSLINE_ENABLE_HOLIDAYS": "true"
+  }
+}
+```
+
+- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`.
+  Unset or blank, there is no logo. A name that matches none shows no logo
+  and a loud statusline warning that lists the names.
+- `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` — `true` (case-insensitive) shows a
+  holiday's logo while the holiday lasts, in place of the organisation's if
+  there is one. Christmas, from 1 December to 6 January by the computer's
+  local date, is the only holiday. Unset, blank or `false`, there are none;
+  any other value renders a loud statusline warning.
 - `PRACTICE_STATUSLINE_MOTION` — set to `off`, `static`, `none`, or
   `reduce` (case-insensitive) to hold the logo on its first frame; other
   values leave motion on. The logo moves only when the statusline is

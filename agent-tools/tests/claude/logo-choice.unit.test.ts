@@ -6,12 +6,12 @@ import {
   type LogoCatalogue,
 } from '../../src/claude/logo-choice';
 
-const EVERYDAY: Logo = { name: 'everyday', frames: [[[{ text: 'e', ink: 'green' }]]] };
-const OTHER: Logo = { name: 'other', frames: [[[{ text: 'o', ink: 'green' }]]] };
+const FIRST: Logo = { name: 'first', frames: [[[{ text: '1', ink: 'green' }]]] };
+const SECOND: Logo = { name: 'second', frames: [[[{ text: '2', ink: 'green' }]]] };
 const FESTIVE: Logo = { name: 'festive', frames: [[[{ text: 'f', ink: 'gold' }]]] };
 
 const CATALOGUE: LogoCatalogue = {
-  logos: [EVERYDAY, OTHER, FESTIVE],
+  orgs: [FIRST, SECOND],
   holidays: [{ logo: FESTIVE, from: { month: 12, day: 20 }, to: { month: 1, day: 2 } }],
 };
 const ORDINARY_DAY = { month: 6, day: 15 };
@@ -54,51 +54,50 @@ describe('localCalendarDay', () => {
   });
 });
 
+/** The choice in the holiday, unless another day is given. */
+const choose = (org?: string, enableHolidays?: string, today = HOLIDAY) =>
+  chooseLogo({ org, enableHolidays }, today, CATALOGUE);
+
 describe('chooseLogo', () => {
-  it.each([undefined, '', '  '])('shows the default, without a warning, for %j', (logo) => {
-    expect(chooseLogo({ logo, holidays: undefined }, ORDINARY_DAY, CATALOGUE)).toEqual({
-      logo: EVERYDAY,
-      warning: undefined,
-    });
+  it.each([undefined, '', '  '])('shows no logo, holiday or not, when both are %j', (unset) => {
+    expect(choose(unset, unset)).toEqual({ logo: undefined, warnings: [] });
+    expect(choose(unset, unset, ORDINARY_DAY)).toEqual({ logo: undefined, warnings: [] });
   });
 
-  it('shows the named logo, a holiday logo included, on any day', () => {
-    const named = (logo: string) =>
-      chooseLogo({ logo, holidays: undefined }, ORDINARY_DAY, CATALOGUE);
-    expect(named(' other ')).toEqual({ logo: OTHER, warning: undefined });
-    expect(named('festive')).toEqual({ logo: FESTIVE, warning: undefined });
+  it('shows the logo of the organisation named', () => {
+    expect(choose(' second ')).toEqual({ logo: SECOND, warnings: [] });
   });
 
-  it('shows the default for an unknown name, with a warning that gives every name', () => {
-    const { logo, warning } = chooseLogo(
-      { logo: 'no-such-logo', holidays: undefined },
-      ORDINARY_DAY,
-      CATALOGUE,
-    );
-    expect(logo).toBe(EVERYDAY);
-    for (const word of ['PRACTICE_STATUSLINE_LOGO', 'everyday', 'other', 'festive', 'none']) {
-      expect(warning).toContain(word);
-    }
+  it.each(['no-such-org', 'festive'])(
+    'shows no logo for %j, with a warning that gives every name',
+    (org) => {
+      const { logo, warnings } = choose(org);
+      expect(logo).toBeUndefined();
+      expect(warnings).toHaveLength(1);
+      for (const word of ['PRACTICE_STATUSLINE_ORG', 'first', 'second']) {
+        expect(warnings[0]).toContain(word);
+      }
+    },
+  );
+
+  it.each(['true', ' TRUE '])('shows the holiday logo in a holiday, org or not, for %j', (on) => {
+    expect(choose(undefined, on)).toEqual({ logo: FESTIVE, warnings: [] });
+    expect(choose('second', on)).toEqual({ logo: FESTIVE, warnings: [] });
   });
 
-  it('puts the holiday logo in place of the chosen one, and keeps the warning', () => {
-    const inHoliday = (logo: string) =>
-      chooseLogo({ logo, holidays: undefined }, HOLIDAY, CATALOGUE);
-    expect(inHoliday('other')).toEqual({ logo: FESTIVE, warning: undefined });
-    expect(inHoliday('no-such-logo').logo).toBe(FESTIVE);
-    expect(inHoliday('no-such-logo').warning).toContain('PRACTICE_STATUSLINE_LOGO');
+  it('goes back to the organisation, or to no logo, when the holiday is over', () => {
+    expect(choose('second', 'true', ORDINARY_DAY).logo).toBe(SECOND);
+    expect(choose(undefined, 'true', ORDINARY_DAY).logo).toBeUndefined();
   });
 
-  it.each(['off', ' OFF '])('keeps the chosen logo in a holiday when holidays are %j', (off) => {
-    expect(chooseLogo({ logo: 'other', holidays: off }, HOLIDAY, CATALOGUE).logo).toBe(OTHER);
+  it('keeps holidays off, without a warning, for false', () => {
+    expect(choose('second', ' False ')).toEqual({ logo: SECOND, warnings: [] });
   });
 
-  it('shows no logo for none, holiday or not', () => {
-    for (const day of [ORDINARY_DAY, HOLIDAY]) {
-      expect(chooseLogo({ logo: 'none', holidays: undefined }, day, CATALOGUE)).toEqual({
-        logo: undefined,
-        warning: undefined,
-      });
-    }
+  it('keeps holidays off, with a warning, for a value that is neither true nor false', () => {
+    const { logo, warnings } = choose('second', 'yes');
+    expect(logo).toBe(SECOND);
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('PRACTICE_STATUSLINE_ENABLE_HOLIDAYS');
   });
 });
