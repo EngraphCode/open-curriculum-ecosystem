@@ -14,7 +14,7 @@ title:
 themes:
   -
 # Where the plan is in its life now.
-# A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too.
+# A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full.
 # `named`: Placed in its strategic plan's order with a one-line intent, and not yet written in full.
 # `written`: Written in full, and not started.
 # `live`: Started, and not ended.
