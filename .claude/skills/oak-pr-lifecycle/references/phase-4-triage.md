@@ -87,9 +87,9 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
      case no such input exercises fails this conjunct and goes to state 3
      as a fixture at pickup, never to state 2 (PR #139, 2026-09-12). Once
      the declared settlement-push budget is spent, broken code is still fixed,
-     in the one push that [the state machine](review-round-state-machine.md)
-     gives it (item 2, "For broken code"), and every other finding goes to
-     state 3 whatever it exercises — the cost gate holds the push for seconds,
+     all that is known of it in one push
+     ([the state machine](review-round-state-machine.md), item 2, "For broken
+     code"), and every other finding goes to state 3 whatever it exercises — the cost gate holds the push for seconds,
      before the check, until the seat has written its decision as one line
      in the local note `.agent/state/collaboration/review-rebudgets.md`
      of the worktree that pushes (the file is ignored by git, so a lane

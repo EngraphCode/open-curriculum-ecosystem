@@ -146,7 +146,7 @@ raised count, cure-worthy count}` — the raised count is every finding
    cure-worthy while the declared settlement-push budget lasts; a
    verified-correct case no such input exercises, and every finding but
    broken code once the budget is spent ("For broken code", further down
-   this item, gives that its one push), is a fixture at pickup — Phase 4's state 3,
+   this item, says how that is fixed), is a fixture at pickup — Phase 4's state 3,
    dispositioned below-bar with the reason and routed as that state
    routes, never a mechanism edit (PR #139, 2026-09-12: reading "verified correct" as
    "cure-worthy by definition" on an instrument over an open input space
@@ -291,7 +291,7 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    twelve rounds on one pull request. A code-class finding is outside this prose pricing: a
    verified defect follows the code-review state machine's own transitions
    (PDR-132's round budget, the step-back arms above, and item 2's
-   specification boundary), and its cures, but for that one push for broken
+   specification boundary), and its cures, but for those of broken
    code, land inside the same declared settlement-push budget — a code loop with no cap ran seven pushes on
    PR #139 (2026-09-12). The budget is enforced at the push: the review
    cost gate (`agent-tools review-cost gate`, in the pre-push hook) prices
