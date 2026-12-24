@@ -416,7 +416,7 @@ plan:state a owl:ObjectProperty ;
 
 plan:why a owl:DatatypeProperty ;
   rdfs:label "why"@en ;
-  skos:definition "Why the work was stopped."@en ;
+  skos:definition "Why the work was stopped, and which of its criteria are not met."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:Closing ) ] ;
   rdfs:range xsd:string .
 

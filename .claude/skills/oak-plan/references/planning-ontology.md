@@ -200,11 +200,12 @@ This is about work plans and delivery plans.
   A Coordinator who does not run the plan then agrees, and the owner is told; where the owner approved
   the criterion, the owner decides.
 - **Work is stopped** by a decision at a step back, before every criterion is met. It says why it was
-  stopped, and what would change that decision. The unmet criteria stay in the file as they are
-  written. The commit that ends it names them, what stays in use and who decided. A Reviewer who
-  did none of the work first confirms that list, that what stays in use is fit to stay, and that
-  stopping is right. Where the owner approved an unmet criterion, the owner decides. Stopped work never
-  meets an edge, and what is taken up again is a new plan, which counts as one.
+  stopped, which criteria are not met, and what would change that decision. The unmet criteria stay in
+  the file as they are written. The commit that ends it names what stays in use and who decided. A
+  Reviewer who did none of the work first confirms which criteria are not met, that what stays in use
+  is fit to stay, and that stopping is right. Where the owner approved an unmet criterion, the owner
+  decides. Stopped work never meets an edge, and what is taken up again is a new plan, which counts as
+  one.
 
 ## Upkeep
 

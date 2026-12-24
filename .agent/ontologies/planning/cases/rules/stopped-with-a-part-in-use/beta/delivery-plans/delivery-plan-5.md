@@ -5,7 +5,7 @@ title: Warnings by telephone
 themes:
   - alerts
 state: stopped
-why: The calls for the first street are in use, and those for the other streets would cost more than they are worth to us
+why: Criterion 2 is not met. The calls for the first street are in use, and those for the other streets would cost more than they are worth to us
 reconsider_when: The telephone company offers calls at no charge
 place: 1
 serves: bd3d7502-1909-4a6b-91c8-0f25d7d1c580

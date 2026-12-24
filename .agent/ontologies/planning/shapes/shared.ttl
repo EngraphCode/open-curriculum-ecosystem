@@ -519,7 +519,7 @@ rule:closing-why a sh:NodeShape ;
       sh:qualifiedValueShape [ sh:class plan:WorkPlanEnding ] ; sh:qualifiedMaxCount 0 ]
     [ sh:path plan:closedAs ; sh:minCount 2 ]
   ) ;
-  sh:message "`closed` with `as: stopped` has one `why`, in words: why the work was stopped. With `as: done` it has none. Add it, mend it or take it out." .
+  sh:message "`closed` with `as: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. With `as: done` it has none. Add it, mend it or take it out." .
 
 rule:closing-reconsider-when a sh:NodeShape ;
   sh:targetObjectsOf plan:closing ;

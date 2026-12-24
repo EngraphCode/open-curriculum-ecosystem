@@ -28,7 +28,7 @@ taken_at: 2026-12-22T12:28:40Z
 closed:
   at: 2026-12-22T12:48:15Z
   as: stopped
-  why: The calls for the first street are in use, and those for the other streets would cost more than they are worth to us
+  why: Criterion 2 is not met. The calls for the first street are in use, and those for the other streets would cost more than they are worth to us
   reconsider_when: The telephone company offers calls at no charge
 ---
 

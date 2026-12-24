@@ -54,7 +54,7 @@ rule:delivery-plan-why a sh:NodeShape ;
       sh:qualifiedValueShape [ sh:class plan:DeliveryPlanState ] ; sh:qualifiedMaxCount 0 ]
     [ sh:path plan:state ; sh:minCount 2 ]
   ) ;
-  sh:message "A delivery plan with `state: stopped` has one `why`, in words: why the work was stopped. One in any other state has none. Add it, mend it or take it out." .
+  sh:message "A delivery plan with `state: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. One in any other state has none. Add it, mend it or take it out." .
 
 rule:delivery-plan-reconsider-when a sh:NodeShape ;
   sh:targetClass plan:DeliveryPlan ;

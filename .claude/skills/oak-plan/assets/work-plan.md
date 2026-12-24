@@ -145,8 +145,8 @@ closed:
   # `done`: Ended with every one of its criteria met.
   # `stopped`: Ended by a decision before every one of its criteria was met.
   as:
-  # Why the work was stopped.
-  # `closed` with `as: stopped` has one `why`, in words: why the work was stopped. With `as: done` it has none. Add it, mend it or take it out.
+  # Why the work was stopped, and which of its criteria are not met.
+  # `closed` with `as: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. With `as: done` it has none. Add it, mend it or take it out.
   why:
   # What would change the decision to stop the work.
   # `closed` with `as: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as "the supplier offers it at no charge", and not "if needed". With `as: done` it has none. Add it, mend it or take it out.

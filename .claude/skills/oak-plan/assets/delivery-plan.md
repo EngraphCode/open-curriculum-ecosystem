@@ -21,8 +21,8 @@ themes:
 # `done`: Ended with every one of its criteria met.
 # `stopped`: Ended by a decision before every one of its criteria was met.
 state:
-# Why the work was stopped.
-# A delivery plan with `state: stopped` has one `why`, in words: why the work was stopped. One in any other state has none. Add it, mend it or take it out.
+# Why the work was stopped, and which of its criteria are not met.
+# A delivery plan with `state: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. One in any other state has none. Add it, mend it or take it out.
 why:
 # What would change the decision to stop the work.
 # A delivery plan with `state: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as "the supplier offers it at no charge", and not "if needed". One in any other state has none. Add it, mend it or take it out.
