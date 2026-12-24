@@ -2,7 +2,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { parsePrTarget, type PrTarget } from '../pr-watch/gh.js';
 import type { ReadPrStateOptions } from '../pr-watch/state-gh.js';
-import type { PrStateReading, PrVerdict } from '../pr-watch/state-types.js';
+import type { PrStateReading } from '../pr-watch/state-types.js';
 import { decideMergeAction, type MergeDecision } from './merge-decision.js';
 import { realFetch } from './github-fetch.js';
 import { readMergeSettings, putMerge } from './merge-github-api.js';
@@ -10,12 +10,17 @@ import { readExecutor } from './merge-read-env.js';
 import { ReadingUnavailableError, translatedReading } from './merge-reading.js';
 import { resolveVerdict, type ResolvedVerdict } from './merge-door-checks.js';
 import { mergeGrounds, noReviewObstacle } from './merge-no-review.js';
+import { refusalBeforeReading, type MergeOutcome } from './merge-outcome.js';
+import { readSignOffGate } from './merge-sign-off.js';
 import { mintForConfig, type MintedToken, type MintSeams } from './mint-for-config.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import type { BotIdentity } from './resolve-identity.js';
 
 /**
- * The `merge-bot merge` execution: mint → read → verdict → gate → merge.
+ * The `merge-bot merge` execution: mint → sign-off class → read → verdict → gate → merge.
+ *
+ * The sign-off class comes first on every look, before the slower readings
+ * and before any write, so a description changed during a wait is read again.
  *
  * Composes pr-watch's reading and verdict (one settlement implementation, never
  * a re-derivation) and merges over merge-bot's own fetch port so the call shape
@@ -52,23 +57,6 @@ export interface MergeExecutionInput {
   readonly seams: MergeExecutionSeams;
 }
 
-/**
- * The execution outcome: merged, or a typed refusal reported by name. BOTH arms
- * carry the verdict's evidence (security H3): an irreversible act records its grounds.
- */
-export type MergeOutcome =
-  | { readonly kind: 'merged'; readonly sha: string; readonly evidence: readonly string[] }
-  | {
-      readonly kind: 'refused';
-      readonly reason: string;
-      /** The verdict as a FIELD, so the poll loop reads it by name, never by parsing prose. */
-      readonly verdictState: PrVerdict['state'];
-      /** Whether the poll loop may outwait this refusal (`merge-decision.ts`); a terminal one ends it. */
-      readonly awaitsSettlement: boolean;
-      readonly evidence: readonly string[];
-      readonly outstandingChecks: ResolvedVerdict['outstandingChecks'];
-    };
-
 function defaultMint(input: MergeExecutionInput): () => Promise<Result<MintedToken, Error>> {
   return () =>
     mintForConfig({ ...input.identity, scope: 'pull-request-merge' }, input.seams.mintSeams ?? {});
@@ -94,15 +82,47 @@ export async function runMergeExecution(
   if (!target.ok) {
     return target;
   }
-  const readReading =
-    input.seams.readReading ?? translatedReading(readExecutor(input.seams.baseEnv ?? process.env));
-  // The bot's own comments are read as local reviews: the account is the app's.
-  const reading = readReading({ target: target.value, localReviewAccount: input.appSlug });
+  const fetchImpl = input.seams.fetchImpl ?? realFetch();
+  return lookAndMerge({ input, target: target.value, token: minted.value.token, fetchImpl });
+}
+
+/** One look at the pull request: its sign-off class, then its state, then the gate on both. */
+async function lookAndMerge(context: {
+  readonly input: MergeExecutionInput;
+  readonly target: PrTarget;
+  readonly token: string;
+  readonly fetchImpl: GithubApiFetch;
+}): Promise<Result<MergeOutcome, Error>> {
+  const { input, target, token, fetchImpl } = context;
+  const { owner, repoName } = input.identity;
+  const { prNumber } = input;
+  const signOff = await readSignOffGate(fetchImpl, token, { owner, repoName, prNumber });
+  if (!signOff.ok) {
+    return doorReadingFailed(signOff.error);
+  }
+  const { gate, headRefOid } = signOff.value;
+  if (gate.kind === 'refuse') {
+    return ok(refusalBeforeReading(gate.reason));
+  }
+  const reading = readState(input, target);
   if (!reading.ok) {
     return reading;
   }
+  if (reading.value.headRefOid !== headRefOid) {
+    return doorReadingFailed(new Error('the head moved after the sign-off class was read'));
+  }
+  const outcome = await gateAndMerge({ input, reading: reading.value, token, fetchImpl });
+  return outcome.ok && outcome.value.kind === 'merged'
+    ? ok({ ...outcome.value, evidence: [...gate.grounds, ...outcome.value.evidence] })
+    : outcome;
+}
 
-  return gateAndMerge({ input, reading: reading.value, token: minted.value.token });
+/** The pull request's state, by pr-watch's reading. */
+function readState(input: MergeExecutionInput, target: PrTarget): Result<PrStateReading, Error> {
+  const readReading =
+    input.seams.readReading ?? translatedReading(readExecutor(input.seams.baseEnv ?? process.env));
+  // The bot's own comments are read as local reviews: the account is the app's.
+  return readReading({ target, localReviewAccount: input.appSlug });
 }
 
 /**
@@ -147,9 +167,9 @@ async function gateAndMerge(context: {
   readonly input: MergeExecutionInput;
   readonly reading: PrStateReading;
   readonly token: string;
+  readonly fetchImpl: GithubApiFetch;
 }): Promise<Result<MergeOutcome, Error>> {
-  const { input, reading, token } = context;
-  const fetchImpl = input.seams.fetchImpl ?? realFetch();
+  const { input, reading, token, fetchImpl } = context;
   const target = { identity: input.identity, prNumber: input.prNumber };
   const obstacle = noReviewObstacle(reading);
   const resolved = await resolveVerdict({

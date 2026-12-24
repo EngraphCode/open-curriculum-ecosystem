@@ -8,6 +8,7 @@ import { ReadingUnavailableError } from './merge-reading.js';
 import { runMergeExecution, type MergeExecutionInput } from './merge.js';
 import { makeInput } from './test-helpers/merge-execution-input.js';
 import { settledReading, SETTLED_HEAD_OID } from './test-helpers/pr-state-reading.js';
+import { SIGN_OFF_URL, signOffAnswer } from './test-helpers/sign-off-answer.js';
 import { makeDoorPort } from './test-helpers/door-port.js';
 
 /**
@@ -35,6 +36,9 @@ function makeFetchPort(input: {
   const calls: { url: string; init?: RequestInit }[] = [];
   const fetchImpl: GithubApiFetch = async (url, init) => {
     calls.push({ url: String(url), init });
+    if (String(url) === SIGN_OFF_URL) {
+      return { status: 200, json: () => Promise.resolve(signOffAnswer()) };
+    }
     if (String(url).endsWith('/pulls/42/merge')) {
       return {
         status: input.mergeStatus ?? 200,
@@ -226,7 +230,9 @@ describe('runMergeExecution', () => {
     const calls: string[] = [];
     const settingsDownFetch: GithubApiFetch = (url) => {
       calls.push(String(url));
-      return Promise.reject(new Error('getaddrinfo ENOTFOUND api.github.com'));
+      return url === SIGN_OFF_URL
+        ? Promise.resolve({ status: 200, json: () => Promise.resolve(signOffAnswer()) })
+        : Promise.reject(new Error('getaddrinfo ENOTFOUND api.github.com'));
     };
 
     const outcome = await runMergeExecution(
@@ -241,8 +247,8 @@ describe('runMergeExecution', () => {
         expect(outcome.value.reason).toContain('MERGED');
       }
     }
-    // Not merely "the merge endpoint was never called": NOTHING was fetched.
-    expect(calls).toHaveLength(0);
+    // Not merely "the merge endpoint was never called": only the sign-off class was fetched.
+    expect(calls).toStrictEqual([SIGN_OFF_URL]);
   });
 });
 

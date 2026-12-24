@@ -7,6 +7,7 @@ import { ReadingUnavailableError } from './merge-reading.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import { makeDoorPort } from './test-helpers/door-port.js';
 import { settledReading } from './test-helpers/pr-state-reading.js';
+import { answeringSignOff } from './test-helpers/sign-off-answer.js';
 
 import { generateKeyPairSync } from 'node:crypto';
 
@@ -95,7 +96,7 @@ function mergeFetch(
       json: () => Promise.resolve({ allow_merge_commit: true }),
     });
   };
-  return { fetchImpl, urls, bodies };
+  return { fetchImpl: answeringSignOff(fetchImpl), urls, bodies };
 }
 
 function runMerge(input: {

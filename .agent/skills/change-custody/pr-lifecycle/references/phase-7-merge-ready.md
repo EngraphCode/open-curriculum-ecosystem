@@ -19,8 +19,11 @@ path, and it is sufficient for class A and class B changes only
 ([`production-change-sign-off`](../../../../rules/production-change-sign-off.md)).
 A class C change (a trust, privacy or request-path boundary) also needs a
 specialist review and the owner's explicit go-ahead for that pull request,
-asked by question prompt and recorded on the pull request. The merge tool
-reads checks, threads and reviewer legs; it cannot read the class. So for a
+asked by question prompt and recorded on the pull request. `merge-bot merge`
+refuses a description that states no class, and a class C or D whose
+description has no line `Owner's go-ahead: <link>`, linking the comment or
+review on the pull request that records it, unless the owner has approved the
+present head; it does not judge the class or read the record. So for a
 class C pull request the seat does not start `merge-bot merge` until the
 go-ahead is on record, stops a run already polling, and says on the pull
 request that the change is held and why. Marking the pull request ready is
