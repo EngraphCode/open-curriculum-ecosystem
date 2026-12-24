@@ -19,10 +19,10 @@ work-in-progress sitting on a checkout of `main`.
 
 ## Action
 
-Branch first. In a checkout that only you use: `git switch -c <branch>` (staged
-and unstaged changes travel with the switch). In the primary checkout, or any
-other that is shared, never switch, because that moves HEAD for everybody who
-works there: cut a worktree (`git fetch origin`, then
+Branch first. In a linked worktree that only you use: `git switch -c <branch>`
+(staged and unstaged changes travel with the switch). In the primary checkout,
+or any other that is shared, never switch, because that moves HEAD for everybody
+who works there: cut a worktree (`git fetch origin`, then
 `git worktree add --no-track .claude/worktrees/<lane> -b <branch> origin/<base>`)
 and make only your own changes again there, reading each file's diff first.
 Commit on the branch and land it by a pull request. Leave the originals where

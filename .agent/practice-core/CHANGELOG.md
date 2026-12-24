@@ -23,6 +23,18 @@ Practice Core package.
 - **What a receiving repo does.** Adopt `roles.md`, PDR-064 and PDR-144, and mend its own texts that
   name a delivery lead or a single owner-interface.
 
+## [open-curriculum-ecosystem] 2026-12-24 — a second consumer makes a refactor due, and is not required
+
+- **The change.** PDR-135 §Admission and placement test: a second independent production consumer
+  makes a move to a more general home due, and code may be factored out at any time, on its design
+  merits. Its losing conditions no longer name the absence of independent reuse. PDR-058 §Surface 2
+  and its non-goals, the rules `consolidate-at-second-consumer` and
+  `closed-shape-design-optionality`, and the directive `principles` say the same.
+- **Why.** The texts told an agent to inline or keep local whatever had one consumer, whatever the
+  merits of the design. The owner approved the principle, and that the other texts be brought into
+  line with it.
+- **What a receiving repo does.** Adopt the two records' text, the two rules and the principle.
+
 ## [open-curriculum-ecosystem] 2026-12-24 — a session commits and pushes its own notes
 
 - **The change.** PDR-011: session-handoff commits and pushes what makes the session's own work and

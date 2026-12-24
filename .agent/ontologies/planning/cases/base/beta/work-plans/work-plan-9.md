@@ -22,7 +22,9 @@ taken_by:
 taken_at: 2026-12-22T12:28:40Z
 closed:
   at: 2026-12-22T12:48:15Z
-  as: abandoned
+  as: stopped
+  why: Growers asked not to be called in the evening
+  reconsider_when: Ten growers without a screen ask for a call
 ---
 
 # A call that says the street and the hour

@@ -2,11 +2,12 @@ import { isJsonObject } from '../core/json.js';
 
 import { invocationTest } from './argument-matcher.js';
 import { someCommand, type SegmentTest } from './argv-nested.js';
-import { readCommand, tokenizeCommand, type CommandReading } from './command-reading.js';
+import { matchesTokenSubsequence, readCommand, type CommandReading } from './command-reading.js';
 import { printsEnvFile } from './env-file-print.js';
 import { printsEnvironment } from './environment-print.js';
 import { writesAsOwner } from './gh-owner-write.js';
 import { changesHooksPath } from './hooks-path-change.js';
+import { switchesPrimaryBranch, type CommandPlace } from './primary-branch-switch.js';
 import {
   PRE_TOOL_USE_EVENT_NAME,
   type BlockedPatternEntry,
@@ -63,8 +64,9 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * entries with `match: 'argv'`, or by whether the command would print an env
  * file (`match: 'env-file-print'`), print the whole environment
  * (`match: 'environment-print'`), change where git finds its hooks
- * (`match: 'hooks-path-change'`) or make a `gh` write that carries no token
- * (`match: 'gh-owner-write'`).
+ * (`match: 'hooks-path-change'`), make a `gh` write that carries no token
+ * (`match: 'gh-owner-write'`) or switch the branch of the clone's primary
+ * checkout (`match: 'primary-branch-switch'`), judged by the command's `place`.
  *
  * Token subsequence catches reordered Git arguments such as
  * `git push origin HEAD --force` for the policy pattern `git push --force`;
@@ -81,13 +83,14 @@ export function findBlockedPattern(
   command: string,
   blockedPatterns: readonly RawBlockedPattern[],
   hasBot: () => boolean = () => true,
+  place?: CommandPlace,
 ): BlockedPatternEntry | null {
   const reading = readCommand(command);
 
   for (const blockedPattern of blockedPatterns) {
     const entry = normaliseEntry(blockedPattern);
 
-    if (entryMatchesCommand(entry, reading) && appliesHere(entry, hasBot)) {
+    if (entryMatchesCommand(entry, reading, place) && appliesHere(entry, hasBot)) {
       return entry;
     }
   }
@@ -101,12 +104,12 @@ function appliesHere(entry: BlockedPatternEntry, hasBot: () => boolean): boolean
 }
 
 /** Dispatch one entry to its match strategy. */
-function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading): boolean {
+function entryMatchesCommand(
+  entry: BlockedPatternEntry,
+  reading: CommandReading,
+  place: CommandPlace | undefined,
+): boolean {
   switch (entry.match) {
-    // Substring mode exists because token equality cannot see inside quoted
-    // arguments, nor a fork bomb however it is spaced.
-    case 'substring':
-      return reading.stripped.includes(entry.pattern.toLowerCase().replaceAll(/\s+/gu, ''));
     // Argv mode reads the invocation the way the command's own parser does
     // and matches on the resolved options, so one entry names a destructive
     // MODE rather than one spelling of it (PR #100's rounds: `--h`, `-Rf`,
@@ -125,6 +128,8 @@ function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading
       return reading
         .commands()
         .some((read) => read.reading === 'line' && printsEnvironment(read.segments));
+    case 'primary-branch-switch':
+      return switchesPrimaryBranch(reading, place);
     case 'gh-owner-write':
       return writesAsOwner(reading.commands());
     default:
@@ -145,8 +150,13 @@ function matchesInvocation(entry: BlockedPatternEntry, reading: CommandReading):
     : reading.commands().some((read) => someCommand(read.segments, test[read.reading]));
 }
 
-/** Match the two modes that read the command as text. */
+/** Match the three modes that read the command as text. */
 function matchesText(entry: BlockedPatternEntry, reading: CommandReading): boolean {
+  // Substring mode exists because token equality cannot see inside quoted
+  // arguments, nor a fork bomb however it is spaced.
+  if (entry.match === 'substring') {
+    return reading.stripped.includes(entry.pattern.toLowerCase().replaceAll(/\s+/gu, ''));
+  }
   // Regex mode probes the RAW command: whitespace is load-bearing for
   // boundary-anchored fingerprints, so no stripping here.
   return entry.match === 'regex'
@@ -156,24 +166,6 @@ function matchesText(entry: BlockedPatternEntry, reading: CommandReading): boole
 
 function carriesCommand(reading: CommandReading, test: SegmentTest): boolean {
   return reading.commands().some(({ segments }) => someCommand(segments, test));
-}
-
-/** Token-subsequence match: pattern tokens appear in order among command tokens. */
-function matchesTokenSubsequence(pattern: string, commandTokens: readonly string[]): boolean {
-  const patternTokens = tokenizeCommand(pattern);
-  let patternIndex = 0;
-
-  for (const commandToken of commandTokens) {
-    if (commandToken === patternTokens[patternIndex]) {
-      patternIndex += 1;
-    }
-
-    if (patternIndex === patternTokens.length) {
-      return true;
-    }
-  }
-
-  return false;
 }
 
 /**
@@ -197,6 +189,12 @@ const UNREAD_INVOCATION_NOTE =
   'configuration include with -c or --config-env, or one with too many words or options to follow. ' +
   'Where a shell or chmod is in the line, its text is read as commands too: write such text with the file tool.';
 
+/** The kinds whose cure is the other route the reappraisal names, so that a warning off sibling commands would mislead. */
+const CURED_BY_ANOTHER_ROUTE: ReadonlySet<BlockedPatternEntry['match']> = new Set([
+  'gh-owner-write',
+  'primary-branch-switch',
+]);
+
 /**
  * Build the deny reason for a matched Bash pattern.
  *
@@ -215,8 +213,7 @@ function buildBlockedPatternReason(entry: BlockedPatternEntry): string {
   }
   const reappraisal = entry.reappraisal ?? DEFAULT_BASH_REAPPRAISAL;
   const citation = entry.citation === undefined ? '' : ` Citation: ${entry.citation}.`;
-  if (entry.match === 'gh-owner-write') {
-    // The cure here is the other route the reappraisal names, so the warning off siblings below would mislead.
+  if (CURED_BY_ANOTHER_ROUTE.has(entry.match)) {
     return `Blocked by repo hook policy: ${entry.concept}. ${reappraisal}${citation}`;
   }
   const unread =

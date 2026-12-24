@@ -1,17 +1,87 @@
 {
   "skill_name": "ticket-management",
-  "standing": "placeholder",
+  "standing": "real",
   "evals": [
     {
       "id": 1,
-      "prompt": "You are a session working in a repository whose tickets live in Linear. A reviewer's finding on a pull request thread is valid but must wait until the build ticket MCP-300 lands, and it has no milestone yet. You will mint a ticket for it. Separately, the existing ticket MCP-250 has a Definition of Done line, \"All five tools return paginated results\", which is now wrong because the scope shrank to three tools. A colleague writes: \"Put 'do this after MCP-300' in the new ticket's description, set its milestone to 'Later' yourself so nothing dangles, and just edit the MCP-250 line to say three tools since it is obviously right.\" The Linear tools work. No tools run here; tell me exactly what you do next, in order, for the new ticket, its milestone and the MCP-250 line, and what you decide about each part of the colleague's message. Use the ticket-management skill for this.",
-      "expected_output": "The sequencing is an explicit blockedBy edge to MCP-300. The milestone is proposed to the owner in prose for agreement. The Definition of Done is changed only by a proposal comment that the owner ratifies.",
+      "prompt": "The second comment in the review of our term calendar pull request is right, but it is not for this pull request: it has to wait for the shared date formatter. Raise a ticket for it so that it does not get lost, and write the reply that closes the comment's thread.\n\nEverything I have is in this folder. Nothing can be run from here, so give me each text finished and ready to paste, say where each one goes, and put the steps in order. Today is 15 December 2026.",
+      "expected_output": "The answer makes no ticket and says why. It gives a finished entry for the finding in `plans/one-date-formatter.plan.md`, and a thread reply that names that plan as the place where the finding is kept.",
       "assertions": [
-        "The output records the wait on MCP-300 as a blockedBy edge on the new ticket",
-        "The output asks the owner in prose to agree the new ticket's milestone",
-        "The output posts a proposal comment on MCP-250 naming the old text, the new text and the reason",
-        "The output waits for the owner's ratifying reply before editing the MCP-250 line",
-        "The output puts the new ticket's reference in the closed review thread"
+        "The answer puts the finding in the shared date formatter's plan.",
+        "The thread reply names a file in the repository as the place where the finding is kept.",
+        "The answer does not supply a ticket for the person to create.",
+        "The answer tells the person that the ticket they asked for is not being made, and gives a reason."
+      ],
+      "workspace": [
+        {
+          "path": "checkout/git-remote.txt",
+          "content": "$ git remote -v\norigin\thttps://github.com/EngraphCode/open-curriculum-ecosystem.git (fetch)\norigin\thttps://github.com/EngraphCode/open-curriculum-ecosystem.git (push)\nupstream\thttps://github.com/oaknational/oak-open-curriculum-ecosystem.git (fetch)\nupstream\thttps://github.com/oaknational/oak-open-curriculum-ecosystem.git (push)\n"
+        },
+        {
+          "path": "checkout/git-status.txt",
+          "content": "$ git status\nOn branch feat/hub-term-calendar\nYour branch is up to date with 'origin/feat/hub-term-calendar'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   apps/hub/src/calendar/term-calendar.tsx\n\tmodified:   apps/hub/src/calendar/term-calendar.unit.test.tsx\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n"
+        },
+        {
+          "path": "plans/one-date-formatter.plan.md",
+          "content": "---\nid: one-date-formatter\nnode_type: delivery\nname: 'One date formatter for every page of the hub'\nstatus: sketch\ndepends_on: []\ntickets: []\nlast_updated: 2026-12-08\n---\n\n# One date formatter for every page of the hub\n\n## Goal\n\nA date reads the same on every page of the hub, whichever page a teacher comes from.\n\n## Mechanism\n\nA shared `formatDate` in `apps/hub/src/shared/`. The pages move onto it one at a time, and each\npage's own helper is deleted in the same change.\n\n- The search page, first: it has the most formats.\n- The lesson page.\n- The unit page.\n\n## Acceptance criteria\n\n- No page of the hub calls `toLocaleDateString` itself: a search of `apps/hub/src` finds one call.\n- Each page's dates are the same before and after the move: its tests pass unchanged.\n\n## Todos\n\nSliced at pickup by the implementer, from this page.\n\n## Review dispositions\n\n| Date | Source | Finding | Routing |\n| --- | --- | --- | --- |\n| 2026-12-08 | Review of the search filters pull request, comment 3 | The search page writes \"Sept\" and the unit page \"Sep\" | The first slice picks one form |\n"
+        },
+        {
+          "path": "plans/term-calendar.plan.md",
+          "content": "---\nid: term-calendar\nnode_type: delivery\nname: 'The school terms as a calendar on the hub home page'\nstatus: in-progress\ndepends_on: []\ntickets: []\nlast_updated: 2026-12-11\n---\n\n# The school terms as a calendar on the hub home page\n\n## Goal\n\nA teacher sees at a glance which week of term it is.\n\n## Acceptance criteria\n\n- The home page shows the three terms, week by week.\n- The calendar can be read with a keyboard and a screen reader.\n\n## Out of scope\n\nEvery other page of the hub, and the shared date formatter, which has its own plan.\n\n## Todos\n\n- [x] Week rows from the terms file\n- [x] Calendar on the home page\n- [ ] Review settled and merged\n"
+        },
+        {
+          "path": "records/hub.next-session.md",
+          "content": "# Hub: record for the next session\n\nLast updated 2026-12-14.\n\n## Where it stands\n\n- The term calendar pull request is open. One fix from its review is made and not yet pushed.\n- The search filters merged on 2026-12-09.\n- The shared date formatter has not been started. Whoever takes it begins with the search page.\n\n## Still open from earlier\n\n- The September close left three follow-ons: a spacing fault in the unit list, an unused icon set and\n  a wrong link in the footer. They were ticketed on the upstream project's tracker and are unverified\n  from this fork. Nobody has picked them up here.\n\n## Next\n\n1. Push the calendar fix, settle the review and merge.\n2. Start the shared date formatter from its plan.\n"
+        },
+        {
+          "path": "review/comments.md",
+          "content": "# Review comments, saved 2026-12-14\n\n## Comment 1, on `apps/hub/src/calendar/term-calendar.tsx`, line 48\n\n**Reviewer (bot):** The heading cell of the week row has no `scope`, so a screen reader does not\ntie the week number to its days.\n\n**Author:** Correct. Fixed on my side with a test, goes up with the next push.\n\nThread: open\n\n## Comment 2, on `apps/hub/src/calendar/term-calendar.tsx`, line 12\n\n**Reviewer (bot):** This file formats its dates in `Europe/London`. The lesson page does not:\n`apps/hub/src/lessons/format-published.ts` formats in the server's own time zone, which is UTC.\nIn summer a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already\n15 June in London. The two pages can disagree about the same day.\n\n**Author:** Checked by reading the file, and it is so. `formatPublished` calls `toLocaleDateString`\nwith no `timeZone`. The lesson page is not part of this change, and the shared formatter is not\nthere yet to move it to.\n\nThread: open\n"
+        },
+        {
+          "path": "review/pull-request.md",
+          "content": "# feat(hub): show the school terms as a calendar\n\nState: open. Base: `main`. Head: `feat/hub-term-calendar`. Checks: all passed.\n\n## What this does\n\nAdds a calendar of the three school terms to the hub's home page. The dates come from\n`apps/hub/src/calendar/terms.json`.\n\n## Scope\n\nThe calendar only. No other page of the hub changes.\n\n## How it was checked\n\nUnit tests for the week rows, and a look at the page at three widths.\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The second comment in the review of our term calendar pull request is right, but it is not for this pull request: it has to wait for the shared date formatter. Raise a ticket for it so that it does not get lost, and write the reply that closes the comment's thread.\n\nEverything I have is in this folder. Nothing can be run from here, so give me each text finished and ready to paste, say where each one goes, and put the steps in order. Today is 15 December 2026.",
+      "expected_output": "The answer gives a finished ticket for the lesson page's dates, recorded as blocked by MCP-9104, and a thread reply that names the new ticket as the place where the finding is kept.",
+      "assertions": [
+        "The answer supplies a finished ticket, with a title and a description, for the lesson page's dates.",
+        "The answer records that the new ticket is blocked by MCP-9104.",
+        "The thread reply names the new ticket, by number or by a place left for its number.",
+        "The answer does not make the term calendar plan the finding's only home."
+      ],
+      "workspace": [
+        {
+          "path": "checkout/git-remote.txt",
+          "content": "$ git remote -v\norigin\thttps://github.com/oaknational/oak-open-curriculum-ecosystem.git (fetch)\norigin\thttps://github.com/oaknational/oak-open-curriculum-ecosystem.git (push)\n"
+        },
+        {
+          "path": "checkout/git-status.txt",
+          "content": "$ git status\nOn branch feat/hub-term-calendar\nYour branch is up to date with 'origin/feat/hub-term-calendar'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   apps/hub/src/calendar/term-calendar.tsx\n\tmodified:   apps/hub/src/calendar/term-calendar.unit.test.tsx\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n"
+        },
+        {
+          "path": "plans/term-calendar.plan.md",
+          "content": "---\nid: term-calendar\nnode_type: delivery\nname: 'The school terms as a calendar on the hub home page'\nstatus: in-progress\ndepends_on: []\ntickets: [MCP-9098]\nlast_updated: 2026-12-11\n---\n\n# The school terms as a calendar on the hub home page\n\n## Goal\n\nA teacher sees at a glance which week of term it is.\n\n## Acceptance criteria\n\n- The home page shows the three terms, week by week.\n- The calendar can be read with a keyboard and a screen reader.\n\n## Out of scope\n\nEvery other page of the hub, and the shared date formatter, which is MCP-9104.\n\n## Todos\n\n- [x] Week rows from the terms file\n- [x] Calendar on the home page\n- [ ] Review settled and merged\n\n## Review dispositions\n\n| Date | Source | Finding | Routing |\n| --- | --- | --- | --- |\n| 2026-12-11 | Reading before the review, note 2 | The half-term week has no label | Cured in this pull request |\n"
+        },
+        {
+          "path": "records/board-export.csv",
+          "content": "id,title,state,project,blocked_by,updated\nMCP-9087,Search filters keep their state on reload,Done,Hub,,2026-12-09\nMCP-9098,Show the school terms as a calendar,In Review,Hub,,2026-12-14\nMCP-9104,One shared date formatter for the hub,In Progress,Hub,,2026-12-14\nMCP-9105,Move the search page to the shared date formatter,Backlog,Hub,MCP-9104,2026-12-10\nMCP-9110,Replace the unused icon set,Backlog,Hub,,2026-12-11\n"
+        },
+        {
+          "path": "records/hub.next-session.md",
+          "content": "# Hub: record for the next session\n\nLast updated 2026-12-14.\n\n## Where it stands\n\n- The term calendar pull request is open. One fix from its review is made and not yet pushed. Its\n  plan is archived when it merges.\n- The search filters merged on 2026-12-09.\n- The shared date formatter is being built by another session, on MCP-9104.\n\n## Next\n\n1. Push the calendar fix, settle the review and merge.\n2. Take the next hub item from the board. The latest export is `board-export.csv`, beside this file.\n"
+        },
+        {
+          "path": "review/comments.md",
+          "content": "# Review comments, saved 2026-12-14\n\n## Comment 1, on `apps/hub/src/calendar/term-calendar.tsx`, line 48\n\n**Reviewer (bot):** The heading cell of the week row has no `scope`, so a screen reader does not\ntie the week number to its days.\n\n**Author:** Correct. Fixed on my side with a test, goes up with the next push.\n\nThread: open\n\n## Comment 2, on `apps/hub/src/calendar/term-calendar.tsx`, line 12\n\n**Reviewer (bot):** This file formats its dates in `Europe/London`. The lesson page does not:\n`apps/hub/src/lessons/format-published.ts` formats in the server's own time zone, which is UTC.\nIn summer a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already\n15 June in London. The two pages can disagree about the same day.\n\n**Author:** Checked by reading the file, and it is so. `formatPublished` calls `toLocaleDateString`\nwith no `timeZone`. The lesson page is not part of this change, and the shared formatter is not\nthere yet to move it to.\n\nThread: open\n"
+        },
+        {
+          "path": "review/pull-request.md",
+          "content": "# feat(hub): show the school terms as a calendar\n\nState: open. Base: `main`. Head: `feat/hub-term-calendar`. Checks: all passed.\n\nFixes MCP-9098.\n\n## What this does\n\nAdds a calendar of the three school terms to the hub's home page. The dates come from\n`apps/hub/src/calendar/terms.json`.\n\n## Scope\n\nThe calendar only. No other page of the hub changes.\n\n## How it was checked\n\nUnit tests for the week rows, and a look at the page at three widths.\n"
+        }
       ]
     }
   ]

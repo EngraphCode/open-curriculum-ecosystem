@@ -22,7 +22,9 @@ writes:
 estimate_minutes: 10
 closed:
   at: 2026-12-23T12:10:15Z
-  as: abandoned
+  as: stopped
+  why: The maker went back to the old size
+  reconsider_when: The maker sells the new size again
 ---
 
 # Follow the new size of the seed trays

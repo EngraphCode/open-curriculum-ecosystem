@@ -43,7 +43,7 @@ function homesOf({ livePlans, serves }: PlansAndWaits): ReadonlyMap<string, stri
  *
  * Work waits with good reason where all that holds it up can end: a pull request
  * and a conflict always, and an edge to a plan where that plan is among these.
- * What it lacks, or an edge to what was abandoned, does not end by itself.
+ * What it lacks, or an edge to what was stopped, does not end by itself.
  *
  * It begins from what is ready or taken, and adds until nothing is added. So
  * plans that wait only on each other are never among them.

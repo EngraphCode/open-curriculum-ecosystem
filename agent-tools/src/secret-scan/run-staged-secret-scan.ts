@@ -29,6 +29,7 @@ const STAGED_SCAN_ARGS = [
   '--staged',
   '--redact=100',
   '--log-level=debug',
+  '--config=.gitleaks.toml',
   '--report-format=json',
   '--report-path=-',
   '.',

@@ -245,7 +245,8 @@ lint 0 errors; `dist` rebuilt; rendered live). Plan:
 **Owner direction (2026-06-29): the logo work is PAUSED.** The
 [`statusline-logo-modularisation.plan.md`](../../../../plans-backlog-2026-07/agent-tooling/current/statusline-logo-modularisation.plan.md)
 three-layer separation (and the cycling→frame-dimension reconciliation recorded
-there) is not the directed focus for now. The live mark on `main` stands as-is.
+there) is not the directed focus for now. Since 2026-12-24 the statusline shows no logo
+unless a person's own settings name one; that plan's "Landed since" list says what changed.
 When the logo work resumes, that plan's grounded-execution-knowledge block (the
 `refreshInterval`/WCAG caveat, the `dist`-rebuild note, the variant seeds) is the
 entry point. The directed focus is the session-state plan track (below).
