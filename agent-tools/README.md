@@ -102,7 +102,7 @@ which work plans are ready, in the order in which to take them up; what blocks e
 others; and what is stated with nobody acting on it. `--map` adds what serves
 what. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them. Work
-is taken when the Coordinator who runs its delivery plan writes `taken_by` and
+is taken when the Coordinator who runs it writes `taken_by` and
 `taken_at` in its file; until then it is ready to everybody who looks. It is a
 command of its own, and no topic of the unified entrypoint, which would
 otherwise load the graph engines for every topic. It reads the rules from

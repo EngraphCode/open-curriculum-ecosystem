@@ -269,4 +269,4 @@ bet put to the owner.
 Upkeep is never split, merged, relabelled or reclassified to fit a tier, a cap or the order. The
 reviewer of upkeep asks: what behaviour that worked before does it restore, or what outside change
 does it answer (a bug fix adds its proof first); can any user now do something they could not
-before; was anything moved to fit a slot, a cap or the order; did it stop at "restored"?
+before; was anything moved to fit a cap or the order; did it stop at "restored"?

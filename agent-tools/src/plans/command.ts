@@ -46,7 +46,7 @@ rules of the planning ontology, and prints what is wrong; what is in progress, a
 what was taken long ago, more than 24 hours or at a time still to come, so that somebody asks; which
 work plans are ready, in the order in which to take them up; what blocks each of the others; and
 what is stated with nobody acting on it. It changes no plan.
-Work is taken when the Coordinator who runs its delivery plan writes \`taken_by\` and \`taken_at\` in
+Work is taken when the Coordinator who runs it writes \`taken_by\` and \`taken_at\` in
 its file. Until then it is ready to everybody who looks.
 While a file cannot be read, no rule is run and no answer is given.
 A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .md. A
