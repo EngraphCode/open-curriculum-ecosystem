@@ -55,8 +55,9 @@ its own. OCE's impact areas (`.agent/plans/impact-areas.md`) are one such list.
 
 A strategic plan points upward only, to its initiative. The map of what serves what is generated from
 upward links, never kept by hand. There is one exception: a delivery plan names its own work plans, by
-`id`, in `stages` and `pull_requests`, and only those that have a file. One with no file yet is told in
-the delivery plan's own text, with what it waits for.
+`id`, in `stages`, `pull_requests` and, where one stage lists more than one work plan, `midpoint`, and
+only those that have a file. One with no file yet is told in the delivery plan's own text, with what it
+waits for.
 
 ## A strategic plan and its delivery plans
 

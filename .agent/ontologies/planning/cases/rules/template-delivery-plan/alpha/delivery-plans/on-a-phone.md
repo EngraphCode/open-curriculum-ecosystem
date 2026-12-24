@@ -70,3 +70,4 @@ The first work plan, "Read one packet on a phone", tests it with a single packet
 ## Settled here
 
 - It is a page in the phone's browser and not an app, because a first-time borrower will not install something to borrow one packet.
+- The search on a phone is a second work plan, with no file yet. It waits for the first, which shows whether the catalogue's words stand alone.
