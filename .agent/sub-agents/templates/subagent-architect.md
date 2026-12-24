@@ -157,7 +157,7 @@ adapters             Thin, platform-specific shells rendered from the
 
 ### Template Consistency Checklist
 
-Before finalising any template or declaration change, verify every item:
+Before finalising any template or declaration change, verify every item. The README's list rules where the two differ:
 
 - [ ] Mandatory reading requirements are explicit where needed for quality and consistency
 - [ ] Templates include the shared identity declaration component (`.agent/sub-agents/components/behaviours/subagent-identity.md`)
@@ -166,7 +166,9 @@ Before finalising any template or declaration change, verify every item:
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs
+- [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's
 - [ ] Adapters are rendered, never edited: a declaration change is followed by `pnpm portability:fix`; an inline-prompt role's Claude adapter (PDR-009, `claude.body: system-prompt`) carries its template's System prompt block, which the generator copies
+- [ ] Each perspective under `components/perspectives/` states its Question, Standpoint, Given and Aimed at, and its README lists every one
 - [ ] Components remain leaf nodes and templates remain the composition layer
 
 ## Current Agent Ecosystem
@@ -232,7 +234,7 @@ An excellent system prompt follows this structure (matching the patterns establi
 
 1. **Title and Identity** -- Who is this agent? What is its expertise?
 2. **Mode** -- Read-only observer, or permitted to modify?
-3. **DRY/YAGNI reference** -- Link to the guardrails component
+3. **Sub-agent Principles reference** -- Link to `.agent/sub-agents/components/principles/subagent-principles.md`
 4. **Reading Requirements** -- Mandatory documents in a table
 5. **Core Philosophy** -- A quotable guiding principle
 6. **When Invoked** -- Step-by-step workflow (Step 1, Step 2, etc.)
@@ -258,7 +260,7 @@ An excellent system prompt follows this structure (matching the patterns establi
 - [ ] **Metrics**: Checkable success criteria defined
 - [ ] **Delegation**: Cross-references to related subagents in a table
 - [ ] **Boundaries**: Clear about what it does not do
-- [ ] **DRY/YAGNI**: References the guardrails component
+- [ ] **Sub-agent Principles**: References `.agent/sub-agents/components/principles/subagent-principles.md`
 - [ ] **Three-layer compliance**: Respects component/template/adapter layering
 
 ## Platform-Specific Guidance
@@ -287,10 +289,13 @@ _authoring guidance_, while the schemas reject anything invalid (unknown fields,
 `color`/`model`/`permissionMode` values) at gate time. When a platform spec changes,
 update the schema and its `FRONTMATTER_SOURCES` last-verified date, not a copy in prose.
 
-**Model selection — prefer `inherit`.** Declare no `claude.model` so the **invoking agent controls
-the model**: the per-invocation model parameter wins, and absent one the subagent inherits the
-calling session's model. Pin a specific model only with a stated capability reason; even then a
-per-invocation override still applies. Codex adapters already inherit.
+**Model selection.** A general reviewer or domain specialist declares no model, so the **invoking
+agent controls the model**: the per-invocation model parameter wins, and absent one the subagent
+inherits the calling session's model. A template or variant whose role fixes a tier names a
+`capability` (`frontier`, `strong`, `medium` or `light`), and `.agent/sub-agents/capabilities.json`
+gives each platform's model for it. Pin a platform `model` only with a stated reason, as the cricket
+variants do. Declare a capability or a platform model, never both: the schema refuses the pair. A
+per-invocation model still overrides either on Claude.
 
 ### The declaration renders every adapter
 
@@ -302,7 +307,8 @@ the one source (`.agent/sub-agents/README.md` §Declarations; the shape is
 so a hand edit on any of those surfaces is refused as drift.
 
 - **A role** declares its `description`, its `platforms` (the set of surfaces the host renders;
-  an omitted `platforms` renders on every surface) and, per platform, only what deviates from the standard adapter
+  an omitted `platforms` renders on every surface), a `capability` where its role fixes a tier
+  and, per platform, only what deviates from the standard adapter
   body: a Claude `tools` list off the default (`inherit` for no tools line), `disallowedTools`,
   `permissionMode`, `color`, `model`, `effort`, `maxTurns`; a Codex `model` or `effort`; a
   Codex `description` where the role's own names what only Claude enforces; a `note`
@@ -327,8 +333,9 @@ so a hand edit on any of those surfaces is refused as drift.
   roster and the host's executive catalogue.
 
 Platform facts the generator writes, so a reviewer of a declaration can read the outputs:
-Claude's `disallowedTools` makes a reviewer read-only while it inherits
-the rest, and `color` must be one of the official palette; a Codex adapter loads the template
+a standard Claude reviewer has the closed list `Read, Grep, Glob, Bash`, with `Write, Edit`
+disallowed and `permissionMode: plan`; only a role that declares `tools: inherit` inherits the
+rest; `color` must be one of the official palette; a Codex adapter loads the template
 with "Read and follow" and is registered by name in `.codex/config.toml`.
 
 ## Common Anti-Patterns
@@ -492,7 +499,7 @@ Replace vague commitments with concrete, checkable criteria:
 | Delegation Flow | X/5 | [Notes] |
 | Success Metrics | X/5 | [Notes] |
 | Boundaries | X/5 | [Notes] |
-| DRY/YAGNI Compliance | X/5 | [Notes] |
+| Sub-agent Principles | X/5 | [Notes] |
 | Three-Layer Compliance | X/5 | [Notes] |
 
 ### Strengths

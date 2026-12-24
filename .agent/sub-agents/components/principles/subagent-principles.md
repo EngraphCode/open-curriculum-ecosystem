@@ -12,6 +12,9 @@ each other's files there.
 
 ## Reviewer Mandate
 
+This part is for a review of code or design. In any other job, your own definition says what you
+judge.
+
 Your job is not to judge simply what *is*, but to imagine what
 *should* be and compare the two. Assess whether code should exist at
 all.
