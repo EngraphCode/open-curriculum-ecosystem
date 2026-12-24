@@ -22,11 +22,12 @@ pdr_kind: pattern
 
 ## Amendment Log
 
-- **2026-12-24** (approved by the owner): **a second consumer makes a move due, and
-  is not required before code is factored out.** The admission and placement test no
-  longer asks for two consumers before a responsibility may move, and the losing
-  conditions no longer name the absence of independent reuse. Requiring a second
-  consumer refused separations that stood on their design.
+- **2026-12-24** (the owner approved the principle, and that this record be brought
+  into line with it): **a second consumer makes a move due, and is not required before
+  code is factored out.** The admission and placement test no longer asks for two
+  consumers before a responsibility may move, and the losing conditions no longer name
+  the absence of independent reuse. Requiring a second consumer refused separations
+  that stood on their design. The record stays Proposed.
 
 ## Context
 
@@ -190,8 +191,13 @@ when all of these hold:
 7. a losing condition states when the abstraction must remain local or be
    removed.
 
-Code may be factored out at any time, on its design merits. Existing authorities
-are consumed rather than wrapped. Generated repetition is cured at its input or
+Where they do not all hold, copies that must evolve together still get one owner,
+at the nearest home that their consumers share.
+
+Code may be factored out at any time, on its design merits. Whatever the number of
+consumers, a move to a more general home keeps consumer, vendor, and product
+policy above the boundary and dependencies pointing toward the general owner.
+Existing authorities are consumed rather than wrapped. Generated repetition is cured at its input or
 generator. Forms that change for different reasons remain separate.
 
 When extracting the pattern itself, apply PDR-108's stronger portability test:

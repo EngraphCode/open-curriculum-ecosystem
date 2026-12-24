@@ -11,13 +11,15 @@ Operationalises the no-duplication principle in
 and [PDR-045 (Workspace-First Investigation Discipline)](../practice-core/decision-records/PDR-045-workspace-first-investigation-discipline.md)
 §Move 2.
 
-Code may be factored out at any time, on its design merits. The **second**
-consumer makes a refactor to one canonical owner due: two copies of a shape that
-must evolve together is one too many.
-For security-critical shapes (validators, auth, path/IO guards) the second
-consumer is the floor, not a soft signal — divergence between copies is a defect
-waiting to happen, and a required quality gate (e.g. duplication density) will
-refuse it.
+Code may be factored out at any time, on its design merits. An extraction that
+only passes calls through is inlined
+([`principles.md` §Refactoring](../directives/principles.md#refactoring)). The
+**second** consumer makes a refactor to one canonical owner due: two copies of a
+shape that must evolve together is one too many.
+For security-critical shapes (validators, auth, path/IO guards) the refactor
+lands with the second consumer, never after it — divergence between copies is a
+defect waiting to happen, and a required quality gate (e.g. duplication density)
+will refuse it.
 
 When adding a second consumer of a type, contract, parser, policy, rule,
 or workflow shape:

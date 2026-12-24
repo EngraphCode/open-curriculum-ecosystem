@@ -12,7 +12,8 @@ Practice Core package.
   and its non-goals, the rules `consolidate-at-second-consumer` and
   `closed-shape-design-optionality`, and the directive `principles` say the same.
 - **Why.** The texts told an agent to inline or keep local whatever had one consumer, whatever the
-  merits of the design. The owner approved the change.
+  merits of the design. The owner approved the principle, and that the other texts be brought into
+  line with it.
 - **What a receiving repo does.** Adopt the two records' text, the two rules and the principle.
 
 ## [open-curriculum-ecosystem] 2026-12-24 — a session commits and pushes its own notes

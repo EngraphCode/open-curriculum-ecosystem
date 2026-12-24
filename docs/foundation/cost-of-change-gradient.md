@@ -211,6 +211,8 @@ when:
   local implementation can be assured at its natural host boundary; and
 - a losing condition says when to keep it local or remove it.
 
+Code may be factored out at any time, on its design merits.
+
 The abstraction loses when consumers change for different reasons, adapters
 recreate the displaced complexity, context-specific branches invade the base,
 or total ownership cost rises.
@@ -236,5 +238,6 @@ to real people.
 - [Foundations first](../architecture/foundations-first.md) — software
   architecture projection and core-building-block quality contract.
 - [TypeScript estate review promotion frame](../../.agent/reports/typescript-estate-consolidation-review/foundational-building-blocks-frame.md)
-  — one evidence programme applying the pattern without owning it.
+  — one evidence programme applying the pattern without owning it, cited for its
+  evidence only: this page says when a move is due.
 - [Vision](../../VISION.md) — why the repository invests in these foundations.

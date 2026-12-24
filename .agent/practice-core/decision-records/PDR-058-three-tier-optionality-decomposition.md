@@ -27,11 +27,12 @@ owner-named reformulation.
 
 ## Amendment Log
 
-- **2026-12-24** (approved by the owner): **wording only; the decision does not
-  change.** Surface 2 governs how open a shape is, and
-  `consolidate-at-second-consumer` governs when a refactor is due. The earlier words
-  said that a second instance forces an extraction, which read as if code could not
-  be factored out before one.
+- **2026-12-24** (the owner approved the principle that a second consumer makes a
+  refactor due, and that this record be brought into line with it): **wording only.**
+  Surface 2 governs how open a shape is, and `consolidate-at-second-consumer` governs
+  when a refactor is due. The earlier words said that a second instance forces the
+  decomposition, and that the rule governs when to extract, which read as if code
+  could not be factored out before one.
 
 - **2026-06-16** (Accepted; decision-debt drain, Skunk hunts Crescent):
   **Surface 2's diagnostic carries an innovation-context precondition.** The

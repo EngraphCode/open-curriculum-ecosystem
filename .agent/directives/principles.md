@@ -551,7 +551,7 @@ this way produces cleaner boundaries and simpler classification.
 - **TDD** — see §Code Design above
 - **NEVER create compatibility layers** - replace old approaches
   with new approaches
-- **A second consumer makes a refactor due** — Code may be factored
+- **[A second consumer makes a refactor due](../rules/consolidate-at-second-consumer.md)** — Code may be factored
   out at any time, on its design merits. An extraction that only
   passes calls through adds indirection and maintenance surface
   without value: inline it.

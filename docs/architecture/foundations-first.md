@@ -90,7 +90,9 @@ Capability Foundations ([ADR-230](./architectural-decisions/230-own-built-algori
 are admitted by owner direction: consumer count does not gate
 their admission, qualification, publication or retention.
 
-Code may be factored out at any time, on its design merits. Different policies remain separate.
+Code may be factored out at any time, on its design merits. Whatever the number
+of consumers, a foundation keeps provider and product policy injected above it
+and its dependencies pointing downward. Different policies remain separate.
 Existing authorities are consumed rather than wrapped. Generated forms are
 fixed at the generator. A `shared` package is never a compromise home for code
 whose responsibilities have not been decomposed.
