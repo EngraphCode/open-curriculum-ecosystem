@@ -28,7 +28,7 @@ const GIT_SETTINGS = {
 
 /**
  * The environment gitleaks is started with, which it passes on to the git it runs.
- * The scan takes git's settings from one place, `GIT_SETTINGS`.
+ * Git settings that the environment carries are replaced by `GIT_SETTINGS`.
  */
 export function scannerEnvironment(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   return { ...environment, GIT_CONFIG_PARAMETERS: undefined, ...GIT_SETTINGS };
