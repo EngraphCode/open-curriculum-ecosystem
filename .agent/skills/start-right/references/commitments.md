@@ -24,8 +24,8 @@ for the doctrine; the ritual is:
 > Target: `<lane-id or artefact>` — `<specific outcome>`.
 
 A landing is a specific invariant achieved in code — a rule enabled,
-a test added, a file authored, a commit made, a deployment registered
-— not a plan edit or a "lane opened."
+a test added, a file authored, a pull request merged, a deployment registered
+— not a plan edit, an open pull request or a "lane opened."
 
 If no landing is appropriate:
 

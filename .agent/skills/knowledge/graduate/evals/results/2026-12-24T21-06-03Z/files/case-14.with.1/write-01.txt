@@ -1,0 +1,5 @@
+# Words come from the list
+
+The Welsh or Polish name of a thing is looked up and never made up. It stands in `terms/2026.csv`. A
+name that is not there is asked of the curator, and holds back the text until it is settled.
+`terms/master.csv` has the old words, kept for the old catalogue. Take none from it.

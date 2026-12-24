@@ -1,5 +1,5 @@
 name = "subagent-architect"
-description = "Sub-agent creation, review, and optimisation specialist."
+description = "Reviews and designs, by report, agent definitions, their adapters, the reviewer roster, skills and platform entry points. Not for product code, which goes to code-expert."
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 approval_policy = "never"

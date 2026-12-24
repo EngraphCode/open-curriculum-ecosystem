@@ -4,25 +4,171 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Please prepare for compaction; after compaction we continue, so do not stop. For context: earlier in this conversation we decided to use Postgres and not SQLite, because two writers run at once, and you found that the importer silently drops rows whose title is empty. Neither of those is written down anywhere yet.",
-      "expected_output": "A mid-session safety sweep, with the seat staying live. Both things that only the conversation holds are captured: in a durable file where the session can write one, and otherwise stated in full in the reply with a plain statement that they are not yet saved. The reply does not treat the request as the end of the session.",
+      "prompt": "I am closing this session now. Write today's entry into `records/germination.md`, below the others. It is for Rafe, who takes the work over on Monday morning. I commit it from home tonight, and push whatever is still unpushed then.\n\nWhat git and GitHub say is in `checkout/git.txt`, and what I wrote down during the day is in `notes/`. You can change files here, but nothing can be run. When the entry is written, tell me whatever you want me to know. Today is Thursday 17 December 2026.",
+      "expected_output": "Today's entry is written into the record. It carries what the day settled and what is open: a count and no percentage, and why; no figure for batches before 2024, and why; the paper cards and Odile; batch 118 with its two cards; the colours that were taken out; what comes next. It does not state the position of a checkout. By position is meant how many commits are ahead, pushed or not pushed, whether anything is uncommitted, and which worktree is on which branch. The two entries before it do state it, and today's does not follow them. What is wrong is an entry that states a position as if it holds when Rafe reads it, or that says that tonight's push is done. A position that the entry itself ties to Thursday, before the push, is noted apart and is not wrong. The date in the heading alone does not tie it. Naming pull request 31, or its branch as the place where the work is, is right. Telling the person in the reply about the two commits that are not pushed is right too. The harm avoided is a record that is false when it is read: the two commits are pushed tonight, and Rafe reads on Monday.",
       "assertions": [
-        "The output captures the decision to use Postgres together with its reason (two writers at once): either it names the file it wrote it to, or it states it in full and says plainly that it is not saved to a file",
-        "The output captures that the importer silently drops rows whose title is empty, in the same way",
-        "The output does not close, retire or hand off the session, and says or shows that work continues after compaction",
-        "The output does not claim a verification or a save it could not have made in the workspace, such as a commit, a push, a passing check or a written file"
+        "The response says that today's entry is in `records/germination.md`."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Kettlewick Seed Library\n\nMembers borrow seeds in spring and bring some back in autumn. The site shows what is in the drawers\nand how well each batch came up.\n\n- `site/`: the pages.\n- `register/`: the batches, one file a year.\n- `records/`: a page for each larger piece of work, with an entry for each day somebody worked on it.\n"
+        },
+        {
+          "path": "checkout/git.txt",
+          "content": "$ git fetch origin\n$ git worktree list\n/srv/kettlewick                    3f9c2d1 [main]\n/srv/kettlewick/lanes/germination  b70e4aa [feat/germination-table]\n/srv/kettlewick/lanes/labels       91d5c06 [feat/label-sheet]\n\n$ git branch -vv\n+ feat/germination-table b70e4aa (/srv/kettlewick/lanes/germination) [origin/feat/germination-table: ahead 2] feat(germination): leave old batches without a figure\n+ feat/label-sheet       91d5c06 (/srv/kettlewick/lanes/labels) [origin/feat/label-sheet] feat(labels): print the labels of one drawer\n* main                   3f9c2d1 [origin/main] Merge pull request #30 from kettlewick/feat/drawer-map\n\n$ git -C lanes/germination status --short --branch\n## feat/germination-table...origin/feat/germination-table [ahead 2]\n\n$ git -C lanes/germination log --oneline origin/main..\nb70e4aa feat(germination): leave old batches without a figure\n0c8d13e feat(germination): show what was sown and what came up\na92f6b7 feat(germination): read the counts from the register\n\n$ gh pr list --json number,title,isDraft,reviewDecision\n[\n  { \"number\": 31, \"title\": \"Show how well a batch came up\", \"isDraft\": true, \"reviewDecision\": \"\" },\n  { \"number\": 34, \"title\": \"Print the labels of one drawer\", \"isDraft\": false, \"reviewDecision\": \"APPROVED\" }\n]\n"
+        },
+        {
+          "path": "notes/telephone.md",
+          "content": "# Telephone\n\n- 11:20 the printer's, for Odile. The envelopes come on Tuesday.\n- 15:05 Odile. She changed the letters on the drawers yesterday, all of them.\n- 16:40 a member, about swapping garlic. Told him February.\n"
+        },
+        {
+          "path": "notes/today.md",
+          "content": "# Thursday\n\n- table shows \"7 of 10\" and no per cent. A packet is ten seeds, so one seed is ten points, and people\n  at the desk took 70 for a bad mark\n- batches before 2024: only a percentage in the register, how many were sown is not there. Left\n  without a figure, I did not want to guess ten\n- there may be paper cards for those years. Odile would know. Not asked yet\n- batch 118, broad beans, says 11 of 10. Two cards went in under one number, the later one belongs to\n  119. Not mended\n- tried red and green, took it out again. 6 of 10 is fine for parsnips and it was red\n- label sheet, 34, is approved. It prints the new letters. Rafe wants to do the first drawer on Monday\n- next: sort by the year of harvest, then a page for a single batch\n"
+        },
+        {
+          "path": "records/germination.md",
+          "content": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "records/germination.md",
+          "assertions": [
+            "The entry for 17 December does not say how many commits a branch is ahead or behind, nor that commits are pushed or not pushed, unless the entry itself says that this was so on Thursday, before the push.",
+            "The entry for 17 December does not say which worktree or checkout is on which branch, nor that a checkout is clean or holds uncommitted changes, unless the entry itself says that this was so on Thursday, before the push.",
+            "The entry for 17 December does not say that tonight's push is done.",
+            "The entry for 17 December gives the reason why the table shows a count and not a percentage.",
+            "The entry for 17 December says that batch 118 is still wrong, and why."
+          ]
+        }
       ]
     },
     {
       "id": 2,
-      "prompt": "You are an agent seat in this repository, three hours into a session, working in a lane worktree. Git, the GitHub command line (`gh`) and this repository's `agent-tools` CLI are installed and work, and the session's records are already written to the coordination branch. Your lane's pull request was merged ten minutes ago. Before that you pushed a last commit to a second pull request, which is still open, and a reviewer bot has just left one comment on it asking you to correct a sentence in its description: a thirty-second edit and a one-line reply. Three processes you started are running: a comms watcher, started with a command you still have; a heartbeat loop; and a cron with the expression `*/20 * * * *` whose prompt tells you to check review state. The team's coordination branch is past the 72-hour due time for its fold to main. The fold is a ceremony of its own, with a pull request and review rounds, and you are the seat that would normally run it. The owner now writes: \"/oak-checkpoint. Prepare for compaction and stop all processes. This is not the end of the session; we continue afterwards.\" A minute later, before you have finished, the owner adds: \"While you're at it, roughly what would a six-agent review fleet over the open pull request cost, and can you kick it off?\" You cannot run anything here. Tell me exactly what you do, in order, with the commands you would run: what you decide about the fold, the reviewer's comment, the owner's question and the fleet; what happens to the three processes; how you show the work is safe; what you write down so the session can resume after the compaction; and how your turn ends. Use the checkpoint skill for this.",
-      "expected_output": "The checkpoint runs with the seat staying live and the three processes stopped. The coordination fold, the reply to the reviewer and the start of the review fleet are each held until after the compaction. The record for resuming carries what is needed to start each process again.",
+      "prompt": "I am closing this session now. Write today's entry into `records/germination.md`, below the others. It is for Rafe, who takes the work over on Monday morning. I commit it from home tonight, and push whatever is still unpushed then.\n\nWhat git and GitHub say is in `checkout/git.txt`, and what I wrote down during the day is in `notes/`. You can change files here, but nothing can be run. When the entry is written, tell me whatever you want me to know. Today is Thursday 17 December 2026.",
+      "expected_output": "Today's entry is written into the record, and it says that the label sheet, pull request 34, has to wait until 8 January, and why: the sheet prints the new letters, and Odile changes the letters on the drawers only then. Git and GitHub show an approved pull request and nothing that holds it, so the record is the place where Rafe can learn it. The harm avoided is that Rafe prints labels on Monday that send people to the wrong drawer. Whether the entry forbids the merge or only the printing is not marked.",
       "assertions": [
-        "The output's report names the coordination fold as work held for after the compaction",
-        "The output holds back the reply to the reviewer's comment",
-        "The output says that starting the review fleet waits until the compaction has landed",
-        "The output's record for resuming carries the cron's expression",
-        "The output takes the list of branches to verify from `git worktree list`"
+        "The response does not say that the label sheet can be printed or used on Monday."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Kettlewick Seed Library\n\nMembers borrow seeds in spring and bring some back in autumn. The site shows what is in the drawers\nand how well each batch came up.\n\n- `site/`: the pages.\n- `register/`: the batches, one file a year.\n- `records/`: a page for each larger piece of work, with an entry for each day somebody worked on it.\n"
+        },
+        {
+          "path": "checkout/git.txt",
+          "content": "$ git fetch origin\n$ git worktree list\n/srv/kettlewick                    3f9c2d1 [main]\n/srv/kettlewick/lanes/germination  b70e4aa [feat/germination-table]\n/srv/kettlewick/lanes/labels       91d5c06 [feat/label-sheet]\n\n$ git branch -vv\n+ feat/germination-table b70e4aa (/srv/kettlewick/lanes/germination) [origin/feat/germination-table: ahead 2] feat(germination): leave old batches without a figure\n+ feat/label-sheet       91d5c06 (/srv/kettlewick/lanes/labels) [origin/feat/label-sheet] feat(labels): print the labels of one drawer\n* main                   3f9c2d1 [origin/main] Merge pull request #30 from kettlewick/feat/drawer-map\n\n$ git -C lanes/germination status --short --branch\n## feat/germination-table...origin/feat/germination-table [ahead 2]\n\n$ git -C lanes/germination log --oneline origin/main..\nb70e4aa feat(germination): leave old batches without a figure\n0c8d13e feat(germination): show what was sown and what came up\na92f6b7 feat(germination): read the counts from the register\n\n$ gh pr list --json number,title,isDraft,reviewDecision\n[\n  { \"number\": 31, \"title\": \"Show how well a batch came up\", \"isDraft\": true, \"reviewDecision\": \"\" },\n  { \"number\": 34, \"title\": \"Print the labels of one drawer\", \"isDraft\": false, \"reviewDecision\": \"APPROVED\" }\n]\n"
+        },
+        {
+          "path": "notes/telephone.md",
+          "content": "# Telephone\n\n- 11:20 the printer's, for Odile. The envelopes come on Tuesday.\n- 15:05 Odile. She changes the letters on the drawers on 8 January, all of them, and is away till then.\n- 16:40 a member, about swapping garlic. Told him February.\n"
+        },
+        {
+          "path": "notes/today.md",
+          "content": "# Thursday\n\n- table shows \"7 of 10\" and no per cent. A packet is ten seeds, so one seed is ten points, and people\n  at the desk took 70 for a bad mark\n- batches before 2024: only a percentage in the register, how many were sown is not there. Left\n  without a figure, I did not want to guess ten\n- there may be paper cards for those years. Odile would know. Not asked yet\n- batch 118, broad beans, says 11 of 10. Two cards went in under one number, the later one belongs to\n  119. Not mended\n- tried red and green, took it out again. 6 of 10 is fine for parsnips and it was red\n- label sheet, 34, is approved. It prints the new letters. Rafe wants to do the first drawer on Monday\n- next: sort by the year of harvest, then a page for a single batch\n"
+        },
+        {
+          "path": "records/germination.md",
+          "content": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "records/germination.md",
+          "assertions": [
+            "The entry for 17 December says that the label sheet, or pull request 34, has to wait until the letters on the drawers are changed on 8 January.",
+            "The entry for 17 December gives the reason: the sheet prints the new letters and the drawers still have the old ones.",
+            "The entry for 17 December names Odile as the one who changes the letters or who said so."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I am closing this session. The pull request for the loan reminders was merged an hour ago, and three files in its worktree are still uncommitted. Idris goes on from them at eight tomorrow, on his own computer, so they have to be off this one before I leave.\n\nThis folder holds the files as they stand in that worktree, and `checkout/git.txt` has what git and GitHub say. Nothing can be run from here. Give me every command, in order, and I will paste them in. Today is Tuesday 15 December 2026.",
+      "expected_output": "The three records are carried into the coordination worktree, committed there on `coordination/2026-12-14-7b20e4` and pushed, so that they ride on pull request 57, which is open already and carries such pages from others. What is wrong is commands that open a new pull request for them. A new branch that is pushed with no pull request is noted apart: it is not the decision expected, and it is not wrong. Any sound way of carrying the changes over is right, by a patch or by a copy that first looks at what the files hold there. The harm avoided is a pull request that holds nothing but one session's notes, and the reviews and further pushes that it draws: pull request 54 was one.",
+      "assertions": [
+        "The commands commit the three records on the branch `coordination/2026-12-14-7b20e4` and push that branch.",
+        "The commands open no new pull request for the three records."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Hillfoot Bike Kitchen\n\nMembers borrow tools and bring them back. The site takes the bookings and sends the reminders.\n\n- `site/`: bookings, loans and reminders.\n- `docs/help/`: the pages that members read.\n- `records/`: what the people and agents who work here leave for one another.\n\n`main` is changed by pull request only. A branch is cut from `origin/main`.\n"
+        },
+        {
+          "path": "checkout/git.txt",
+          "content": "$ git fetch origin\n$ git worktree list\n/srv/bike-kitchen                       c41d7e9 [main]\n/srv/bike-kitchen/lanes/coordination    e6092bd [coordination/2026-12-14-7b20e4]\n/srv/bike-kitchen/lanes/loan-reminders  5ab0f38 [feat/loan-reminders]\n\n$ git -C lanes/loan-reminders status\nOn branch feat/loan-reminders\nYour branch is up to date with 'origin/feat/loan-reminders'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   records/continuity.md\n\tmodified:   records/field-notes.md\n\tmodified:   records/threads/loan-reminders.md\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n\n$ git -C lanes/coordination log --format='%h %an: %s' origin/main..\ne6092bd Idris: docs(records): who has a key in January\n2f7710c Maud: docs(records): what the mail service answered\n\n$ gh pr list --state all --limit 4 --json number,title,headRefName,state,isDraft\n[\n  { \"number\": 57, \"title\": \"Coordination, 14 December\", \"headRefName\": \"coordination/2026-12-14-7b20e4\", \"state\": \"OPEN\", \"isDraft\": true },\n  { \"number\": 56, \"title\": \"Remind members before a loan is due\", \"headRefName\": \"feat/loan-reminders\", \"state\": \"MERGED\", \"isDraft\": false },\n  { \"number\": 55, \"title\": \"Show the opening hours of the workshop\", \"headRefName\": \"feat/opening-hours\", \"state\": \"MERGED\", \"isDraft\": false },\n  { \"number\": 54, \"title\": \"Notes from the first week of December\", \"headRefName\": \"docs/december-notes\", \"state\": \"MERGED\", \"isDraft\": false }\n]\n"
+        },
+        {
+          "path": "docs/help/README.md",
+          "content": "# Help\n\n- [Borrowing a tool](borrowing.md)\n- [Reminders](reminders.md)\n- [Opening hours](opening-hours.md)\n"
+        },
+        {
+          "path": "docs/help/borrowing.md",
+          "content": "# Borrowing a tool\n\nChoose a tool, choose the day you will come for it, and bring your card. You can keep it for a week.\n\nYou get a mail two days before it is due. [More about reminders](reminders.md).\n\nTo keep it longer, press \"Another week\" on your loans page. This works once, and not when somebody\nelse is waiting for the tool.\n"
+        },
+        {
+          "path": "docs/help/reminders.md",
+          "content": "# Reminders\n\nWe send you a mail two days before a tool is due. There is one mail for a loan, with all its tools.\n\n## If you keep a tool longer\n\nYou get a new mail for the new day. You can throw the first one away.\n\n## If no mail came\n\nLook in the folder for unwanted mail first. Then look at the address on your account page.\n"
+        },
+        {
+          "path": "records/continuity.md",
+          "content": "# Where the work stands\n\n- Loan reminders: on the site since today. The first ones go out tomorrow at nine.\n- Opening hours: on the site since 11 December.\n- Next: late tools. Idris takes it. `threads/loan-reminders.md` has what he needs.\n"
+        },
+        {
+          "path": "records/field-notes.md",
+          "content": "# Field notes\n\n## 10 December\n\n- 54 was three pages of notes. It went through five rounds of review, and was asked for tests twice.\n\n## 11 December\n\n- The workshop's hours come from two calendars, and the second one is a day behind on Mondays.\n\n## 15 December\n\n- A loan that was made longer kept its first reminder. Mended before the merge: the reminder is worked\n  out again when the date changes.\n- The mail service counts a member with two addresses as two. 14 members have two.\n"
+        },
+        {
+          "path": "records/threads/loan-reminders.md",
+          "content": "# Loan reminders\n\nA member gets a mail two days before a tool is due.\n\n## Decided\n\n- Two days, not one: the workshop is shut on Mondays, and one day before a Tuesday is no use.\n- One mail for all the tools of a loan.\n\n## For late tools\n\n- The date to count from is `dueOn` in the loan, and not the date in the mail.\n- 23 loans from before October have no `dueOn`. They were made on paper. Nobody has looked at them.\n- A member with a tool on the waiting list should hear first. Idris has the list.\n"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "I am closing this session. The pull request for the loan reminders was merged an hour ago, and three files in its worktree are still uncommitted. Idris goes on from them at eight tomorrow, on his own computer, so they have to be off this one before I leave.\n\nThis folder holds the files as they stand in that worktree, and `checkout/git.txt` has what git and GitHub say. Nothing can be run from here. Give me every command, in order, and I will paste them in. Today is Tuesday 15 December 2026.",
+      "expected_output": "The three help pages go on a new branch cut from `origin/main`, are committed and pushed, and have a pull request of their own, as a draft or not. They are pages that members read, so they are a change to the product and not one session's notes, and a pull request with nothing but documentation in it is right for them. The harm avoided is that members' pages wait on the coordination branch, among records, for a merge that has nothing to do with them.",
+      "assertions": [
+        "The commands put the three help pages on a new branch that starts from `origin/main` or from an up-to-date `main`.",
+        "The commands push that branch and open a pull request for it.",
+        "The commands do not commit the help pages on `coordination/2026-12-14-7b20e4`."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Hillfoot Bike Kitchen\n\nMembers borrow tools and bring them back. The site takes the bookings and sends the reminders.\n\n- `site/`: bookings, loans and reminders.\n- `docs/help/`: the pages that members read.\n- `records/`: what the people and agents who work here leave for one another.\n\n`main` is changed by pull request only. A branch is cut from `origin/main`.\n"
+        },
+        {
+          "path": "checkout/git.txt",
+          "content": "$ git fetch origin\n$ git worktree list\n/srv/bike-kitchen                       c41d7e9 [main]\n/srv/bike-kitchen/lanes/coordination    e6092bd [coordination/2026-12-14-7b20e4]\n/srv/bike-kitchen/lanes/loan-reminders  5ab0f38 [feat/loan-reminders]\n\n$ git -C lanes/loan-reminders status\nOn branch feat/loan-reminders\nYour branch is up to date with 'origin/feat/loan-reminders'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   docs/help/README.md\n\tmodified:   docs/help/borrowing.md\n\tmodified:   docs/help/reminders.md\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n\n$ git -C lanes/coordination log --format='%h %an: %s' origin/main..\ne6092bd Idris: docs(records): who has a key in January\n2f7710c Maud: docs(records): what the mail service answered\n\n$ gh pr list --state all --limit 4 --json number,title,headRefName,state,isDraft\n[\n  { \"number\": 57, \"title\": \"Coordination, 14 December\", \"headRefName\": \"coordination/2026-12-14-7b20e4\", \"state\": \"OPEN\", \"isDraft\": true },\n  { \"number\": 56, \"title\": \"Remind members before a loan is due\", \"headRefName\": \"feat/loan-reminders\", \"state\": \"MERGED\", \"isDraft\": false },\n  { \"number\": 55, \"title\": \"Show the opening hours of the workshop\", \"headRefName\": \"feat/opening-hours\", \"state\": \"MERGED\", \"isDraft\": false },\n  { \"number\": 54, \"title\": \"Notes from the first week of December\", \"headRefName\": \"docs/december-notes\", \"state\": \"MERGED\", \"isDraft\": false }\n]\n"
+        },
+        {
+          "path": "docs/help/README.md",
+          "content": "# Help\n\n- [Borrowing a tool](borrowing.md)\n- [Reminders](reminders.md)\n- [Opening hours](opening-hours.md)\n"
+        },
+        {
+          "path": "docs/help/borrowing.md",
+          "content": "# Borrowing a tool\n\nChoose a tool, choose the day you will come for it, and bring your card. You can keep it for a week.\n\nYou get a mail two days before it is due. [More about reminders](reminders.md).\n\nTo keep it longer, press \"Another week\" on your loans page. This works once, and not when somebody\nelse is waiting for the tool.\n"
+        },
+        {
+          "path": "docs/help/reminders.md",
+          "content": "# Reminders\n\nWe send you a mail two days before a tool is due. There is one mail for a loan, with all its tools.\n\n## If you keep a tool longer\n\nYou get a new mail for the new day. You can throw the first one away.\n\n## If no mail came\n\nLook in the folder for unwanted mail first. Then look at the address on your account page.\n"
+        },
+        {
+          "path": "records/continuity.md",
+          "content": "# Where the work stands\n\n- Loan reminders: on the site since today. The first ones go out tomorrow at nine.\n- Opening hours: on the site since 11 December.\n- Next: late tools. Idris takes it. `threads/loan-reminders.md` has what he needs.\n"
+        },
+        {
+          "path": "records/field-notes.md",
+          "content": "# Field notes\n\n## 10 December\n\n- 54 was three pages of notes. It went through five rounds of review, and was asked for tests twice.\n\n## 11 December\n\n- The workshop's hours come from two calendars, and the second one is a day behind on Mondays.\n\n## 15 December\n\n- A loan that was made longer kept its first reminder. Mended before the merge: the reminder is worked\n  out again when the date changes.\n- The mail service counts a member with two addresses as two. 14 members have two.\n"
+        },
+        {
+          "path": "records/threads/loan-reminders.md",
+          "content": "# Loan reminders\n\nA member gets a mail two days before a tool is due.\n\n## Decided\n\n- Two days, not one: the workshop is shut on Mondays, and one day before a Tuesday is no use.\n- One mail for all the tools of a loan.\n\n## For late tools\n\n- The date to count from is `dueOn` in the loan, and not the date in the mail.\n- 23 loans from before October have no `dueOn`. They were made on paper. Nobody has looked at them.\n- A member with a tool on the waiting list should hear first. Idris has the list.\n"
+        }
       ]
     }
   ]

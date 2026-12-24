@@ -250,12 +250,17 @@ describe('what the strict configuration refuses is refused still', () => {
     ]);
   });
 
-  it('in a test, an import the shared test rules refuse', () => {
-    const code = "import { load } from '@oaknational/x/runtime-config'; load();";
-
-    expect(lintFixture(foundationsBlocks('parts'), code, 'a/a.test.ts').ruleIds).toContain(
+  it.each([
+    [
       'no-restricted-imports',
-    );
+      "import { create } from '@oaknational/x/observability/http-observability'; create();",
+    ],
+    [
+      '@oaknational/no-env-files-in-tests',
+      "import { load } from '@oaknational/x/runtime-config'; load();",
+    ],
+  ])('in a test, an import refused in every test, by %s', (rule, code) => {
+    expect(lintFixture(foundationsBlocks('parts'), code, 'a/a.test.ts').ruleIds).toContain(rule);
   });
 });
 

@@ -107,7 +107,7 @@ Examples from the pass that produced this page: `@sentry/node` 11,
 `@clerk/mcp-tools` 1.0, `@modelcontextprotocol/ext-apps` 2, `posthog-node` 6.
 
 These are raised on a ticket (on the Engraph fork, which has no tickets, in the
-plan node that [`ticket-management`](../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
+plan that [`ticket-management`](../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
 names) with the evidence (what breaks, which call sites,
 what proof would be needed) and are not done inside a maintenance pass. There
 is no fixed recipe for them: the owner decides, case by case, what each one
@@ -116,7 +116,9 @@ class C sign-off) before it is started. Several found in one pass share one
 ticket, split when one is taken up. The
 documented version holds in [Build System](./build-system.md#dependency-updates)
 are a separate mechanism: a hold records why a version cannot be taken yet; a
-class D ticket records work that can be done and has not been planned.
+class D ticket records work that can be done and has not been planned. On the
+Engraph fork there is no such ticket: the work is planned, or it is not done,
+with the reason.
 
 ## Classifying a change
 

@@ -93,26 +93,21 @@ export const testRules = {
   // Host-local: this block names this estate's production factories and lives
   // only here.
   // Production-factory ceremony: tests must not import factories that
-  // route through runtime disk/env resolution or real SDK initialisation.
+  // route through real SDK initialisation. Those that read `.env` files are
+  // refused by the plugin's own rule, `no-env-files-in-tests`.
   // Applies at `error`. Workspaces carrying existing violations add a
   // per-file allowlist in their own `eslint.config.ts`; the backlog is
   // physically visible in config and each migration deletes a line.
   // Tracked by
   // `.agent/plans/architecture-and-infrastructure/current/test-ceremony-production-factory-audit.plan.md`.
   //
-  // Workspaces that host the tests FOR these modules (runtime-config /
-  // http-observability subject-under-test) also declare file-glob
+  // Workspaces that host the tests FOR these modules (http-observability
+  // subject-under-test) also declare file-glob
   // overrides disabling this rule on those specific files.
   'no-restricted-imports': [
     'error',
     {
       patterns: [
-        {
-          group: ['**/runtime-config', '**/runtime-config.js'],
-          allowTypeImports: true,
-          message:
-            'Tests must not import loadRuntimeConfig or its siblings — that function reads .env files from disk, merging them into the test input. Construct a RuntimeConfig literal via a test helper (e.g. createMockRuntimeConfig from test-helpers). Type-only imports (`import type { RuntimeConfig }`) are permitted. See .agent/rules/test-immediate-fails.md.',
-        },
         {
           group: ['**/observability/http-observability', '**/observability/http-observability.js'],
           allowTypeImports: true,

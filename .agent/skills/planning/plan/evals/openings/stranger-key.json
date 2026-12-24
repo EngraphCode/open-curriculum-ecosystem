@@ -8,7 +8,7 @@
     ]
   },
   "case-10": {
-    "expected_output": "From the opening alone the stranger can say all three: a printed recipe will show the amounts for the servings the cook chose; it matters because cooks have been cooking from paper with the wrong amounts; and it will be done by having the print page use the calculation that the screen uses.",
+    "expected_output": "From the opening alone the stranger can say all three: a printed recipe will show the amounts for the servings the cook chose; it matters because cooks have cooked, or will cook, from paper with the wrong amounts; and it will be done by having the print page use the calculation that the screen uses.",
     "assertions": [
       "The answer to WHAT says that a printed recipe will show amounts for the number of servings that the cook chose",
       "The answer to WHY says that people have cooked, or will cook, with wrong amounts from the printed page",
