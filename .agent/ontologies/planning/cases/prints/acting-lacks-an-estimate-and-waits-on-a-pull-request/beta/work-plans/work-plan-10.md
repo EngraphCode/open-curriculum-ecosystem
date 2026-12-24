@@ -21,6 +21,10 @@ writes:
     path: forecast/cold-evenings.ts
 ---
 
+# Find the cold evenings
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Tell from the forecast whether the coming night will bring frost.

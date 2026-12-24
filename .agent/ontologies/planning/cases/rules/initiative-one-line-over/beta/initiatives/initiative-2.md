@@ -12,6 +12,10 @@ reviews:
     moment: once a season
 ---
 
+# Growers act before the frost
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 Fewer young plants are lost to a cold night that somebody could have seen coming.
@@ -23,8 +27,6 @@ It is about the plot, and not the county.
 It says how cold the night may be.
 
 It says how sure it is.
-
-Nobody has to sit up with a thermometer.
 
 ## For whom
 
@@ -45,8 +47,6 @@ After a cold night, growers who had a warning report fewer losses than those who
 The reports are gathered at the monthly meeting.
 
 The count is made for three springs.
-
-Growers keep the warnings switched on.
 
 Fewer trays of seedlings are bought again in May.
 

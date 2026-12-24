@@ -42,6 +42,10 @@ pull_requests:
 edges: []
 ---
 
+# The weather at each school
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A school sees what the weather was where its seeds grew.

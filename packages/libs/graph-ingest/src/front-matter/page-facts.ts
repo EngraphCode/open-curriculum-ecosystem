@@ -1,9 +1,9 @@
 /**
- * What the graph is told about a plan's page: its size, and for each level-two
- * heading whether its section is empty and a digest of its text.
+ * What the graph is told about a plan's page: its size, how it opens, and for
+ * each level-two heading whether its section is empty and a digest of its text.
  *
- * One form of heading counts, a line that starts with `##`, outside a fenced
- * block and a comment.
+ * One form of heading counts, a line that starts with `#` or `##`, outside a
+ * fenced block and a comment.
  *
  * @packageDocumentation
  */
@@ -27,11 +27,16 @@ export interface PageFacts {
   readonly lines: number;
   /** Code points, a line's end counted between two lines and not after the last. */
   readonly characters: number;
+  /** The words of the level-one heading that is the first text of the page, comments passed over. */
+  readonly heading: string | undefined;
+  /** True when text stands above the first section, other than headings and comments. */
+  readonly summary: boolean;
   readonly sections: readonly SectionFacts[];
 }
 
 /** As Markdown has it: up to three spaces before, and a space, a tab or nothing after. */
-const HEADING = /^ {0,3}##(?=[ \t]|$)/u;
+const TITLE_HEADING = /^ {0,3}#(?=[ \t]|$)/u;
+const SECTION_HEADING = /^ {0,3}##(?=[ \t]|$)/u;
 /** Hashes may close a heading too, after a space: `## Job ##` is "Job". */
 const CLOSING_HASHES = /(?:^|\s)#+$/u;
 const LOWER_HEADING = /^ {0,3}#{3,6}(?=[ \t]|$)/u;
@@ -51,19 +56,53 @@ export function readPageFacts(
   const read = readPageLines(page, firstLine);
   const sections = splitSections(read.lines);
   const names = sections.map(({ heading }) => heading);
-  const faults = [...nameFaults(names, new Set(headings)), ...read.faults];
+  const opening = openingOf(read.lines);
+  const mayBeTitle = isEmpty(opening) ? names[0] : undefined;
+  const faults = [...nameFaults(names, new Set(headings), mayBeTitle), ...read.faults];
   if (faults.length > 0) {
     return err(faults);
   }
   return ok({
     lines: read.lines.length,
     characters: Array.from(textOf(read.lines)).length,
+    ...readOpening(opening),
     sections: sections.map(({ heading, lines }) => ({
       heading,
       empty: isEmpty(lines),
       digest: digestOf(lines),
     })),
   });
+}
+
+/** What stands above the first section. */
+function openingOf(lines: readonly PageLine[]): readonly PageLine[] {
+  const end = lines.findIndex((line) => isHeading(line, SECTION_HEADING));
+  return end === -1 ? lines : lines.slice(0, end);
+}
+
+function readOpening(opening: readonly PageLine[]): Pick<PageFacts, 'heading' | 'summary'> {
+  return {
+    heading: titleOf(opening),
+    summary: !isEmpty(opening.filter((line) => !isHeading(line, TITLE_HEADING))),
+  };
+}
+
+function titleOf(opening: readonly PageLine[]): string | undefined {
+  const title = opening.find((line) => isHeading(line, TITLE_HEADING));
+  if (title === undefined) {
+    return undefined;
+  }
+  const above = withoutComments(textOf(opening.slice(0, opening.indexOf(title)))).trim();
+  const words = wordsOf(title, TITLE_HEADING);
+  return above === '' && words !== '' ? words : undefined;
+}
+
+function isHeading({ text, block }: PageLine, mark: RegExp): boolean {
+  return block === undefined && mark.test(text);
+}
+
+function wordsOf({ text }: PageLine, mark: RegExp): string {
+  return text.replace(mark, '').trim().replace(CLOSING_HASHES, '').trim();
 }
 
 interface Section {
@@ -74,9 +113,8 @@ interface Section {
 function splitSections(lines: readonly PageLine[]): readonly Section[] {
   const sections: Section[] = [];
   for (const line of lines) {
-    if (line.block === undefined && HEADING.test(line.text)) {
-      const heading = line.text.replace(HEADING, '').trim().replace(CLOSING_HASHES, '').trim();
-      sections.push({ heading, lines: [] });
+    if (isHeading(line, SECTION_HEADING)) {
+      sections.push({ heading: wordsOf(line, SECTION_HEADING), lines: [] });
     } else {
       sections.at(-1)?.lines.push(line);
     }
@@ -84,10 +122,19 @@ function splitSections(lines: readonly PageLine[]): readonly Section[] {
   return sections;
 }
 
-function nameFaults(names: readonly string[], known: ReadonlySet<string>): readonly PlanFault[] {
+/** @param mayBeTitle - the heading with nothing above it, perhaps the title with a `#` too many */
+function nameFaults(
+  names: readonly string[],
+  known: ReadonlySet<string>,
+  mayBeTitle: string | undefined,
+): readonly PlanFault[] {
   return [...new Set(names)].flatMap((key): readonly PlanFault[] => {
     if (!known.has(key)) {
-      return [{ name: 'unknown-heading', key, message: `No plan has the heading "${key}".` }];
+      const cure =
+        key === mayBeTitle ? ' If it is the title of the plan, write it with one `#`.' : '';
+      return [
+        { name: 'unknown-heading', key, message: `No plan has the heading "${key}".${cure}` },
+      ];
     }
     if (names.indexOf(key) !== names.lastIndexOf(key)) {
       return [{ name: 'repeated-heading', key, message: `The heading "${key}" is repeated.` }];

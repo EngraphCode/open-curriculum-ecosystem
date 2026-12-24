@@ -5,7 +5,7 @@
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: JobCard
-# The name by which people know the plan. It is held here and not repeated on the page.
+# The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter.
 # A job card has exactly one `title`, in words. Put one that is all digits in quotes.
 title:
 # The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out.
@@ -90,6 +90,14 @@ scripted_part:
 # The `replaces` of a job card is the `id` of one earlier job card, and of nothing else. Mend it, or leave it out where there is no such card.
 replaces:
 ---
+
+#
+
+<!--
+The title, the same as `title` above, letter for letter.
+Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
+On a plan that is only named, say of how it will be done only what is known so far.
+-->
 
 ## Why it is not a script
 

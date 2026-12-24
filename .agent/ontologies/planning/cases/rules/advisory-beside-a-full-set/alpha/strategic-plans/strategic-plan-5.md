@@ -21,6 +21,10 @@ reviews:
     moment: before anything is written
 ---
 
+# Seeds that suit a balcony
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 A borrower with a balcony is shown what grows in a pot.

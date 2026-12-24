@@ -26,6 +26,10 @@ writes:
 estimate_minutes: 8
 ---
 
+# Print the list of packets that a search found
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Add a "Print this list" button to the page of search results. It prints the packets found, one to a line, under the words

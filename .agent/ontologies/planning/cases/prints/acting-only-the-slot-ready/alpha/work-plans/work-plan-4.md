@@ -30,6 +30,10 @@ closed:
   as: done
 ---
 
+# Labels that carry the light
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Add a sign for the light to the label that the printer makes.

@@ -17,6 +17,10 @@ writes:
 estimate_minutes: 20
 ---
 
+# A frame for the labels
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Make the change that the title names.

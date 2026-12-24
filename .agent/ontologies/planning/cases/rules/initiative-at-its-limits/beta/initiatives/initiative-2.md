@@ -12,11 +12,13 @@ reviews:
     moment: once a season
 ---
 
+# Growers act before the frost
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
-Fewer young plants are lost to a cold night that somebody could have seen coming.
-
-A grower hears of the frost in the afternoon, while there is still light enough to cover the rows and shut the frames.
+Fewer young plants are lost to a cold night that somebody could have seen coming. A grower hears of the frost in the afternoon, while there is still light enough to cover the rows and shut the frames.
 
 The warning is about the plot itself, and not about the whole county, since a hollow can freeze while a hill does not.
 
@@ -33,8 +35,6 @@ Growers with an open plot and no greenhouse. They have nowhere to carry the tray
 Most of them work in the day, and reach the plot only in the evening or at the end of the week.
 
 Some share a plot with neighbours, and need to agree by the afternoon which of them will go and cover the rows.
-
-Some have no telephone with them on the plot, so the warning also has to reach whoever is at home.
 
 New growers are among them, who do not yet know which of their plants a frost will harm and which it will not. They are the ones who lose the most in their first spring on the plot.
 

@@ -19,6 +19,10 @@ scripted_part:
   place: the shelf and the row
 ---
 
+# Count the packets in a drawer, by hand
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Why it is not a script
 
 Whether two packets stuck together are one or two has to be read from their labels.

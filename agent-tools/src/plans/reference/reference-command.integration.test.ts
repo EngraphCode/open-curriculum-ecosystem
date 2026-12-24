@@ -34,6 +34,8 @@ const LOADER_WORDS = {
   page: '@nest',
   lines: `${PLAN}lineCount`,
   characters: `${PLAN}characterCount`,
+  page_heading: `${PLAN}pageHeading`,
+  page_summary: `${PLAN}pageHasSummary`,
   held_in: { '@id': `${PLAN}heldIn`, '@type': '@id' },
   empty: `${PLAN}empty`,
   digest: `${PLAN}digest`,
@@ -103,7 +105,7 @@ async function treeWithTemplates(): Promise<Tree> {
   return { ...ontology, ...written };
 }
 
-/** The tree with the template of a note, of eleven lines, changed. */
+/** The tree with the template of a note, of nineteen lines, changed. */
 async function withNote(change: (text: string) => string): Promise<Tree> {
   const tree = await treeWithTemplates();
   return { ...tree, [`/repo/${NOTE}`]: change(tree[`/repo/${NOTE}`] ?? '') };
@@ -116,12 +118,12 @@ describe('the comparison of the templates with the ontology', () => {
       line: 8,
       change: (text: string) => text.replace('name', 'nane'),
     },
-    { what: 'one line more at the end', line: 12, change: (text: string) => `${text}More.\n` },
-    { what: 'no end to its last line', line: 11, change: (text: string) => text.trimEnd() },
+    { what: 'one line more at the end', line: 20, change: (text: string) => `${text}More.\n` },
+    { what: 'no end to its last line', line: 19, change: (text: string) => text.trimEnd() },
     {
       what: 'its last line gone',
-      line: 11,
-      change: (text: string) => text.replace(/---\n$/u, ''),
+      line: 19,
+      change: (text: string) => text.replace(/-->\n$/u, ''),
     },
   ];
 
@@ -155,7 +157,7 @@ describe('the comparison of the templates with the ontology', () => {
 
     expect(errors).toStrictEqual([
       expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line 1.`),
-      expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 12.`),
+      expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 20.`),
     ]);
   });
 

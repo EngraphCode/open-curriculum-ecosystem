@@ -11,6 +11,10 @@ reviews:
     moment: once a season
 ---
 
+# Growers share their readings
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 A reading taken in one plot helps the next.

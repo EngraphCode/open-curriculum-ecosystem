@@ -11,6 +11,10 @@ reviews:
     moment: once a season
 ---
 
+# Seeds are kept dry
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 No packet is lost to damp.

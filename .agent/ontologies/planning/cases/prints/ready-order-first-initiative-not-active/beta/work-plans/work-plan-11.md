@@ -21,6 +21,10 @@ writes:
 estimate_minutes: 30
 ---
 
+# Send one message
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Send the warning to each grower once.

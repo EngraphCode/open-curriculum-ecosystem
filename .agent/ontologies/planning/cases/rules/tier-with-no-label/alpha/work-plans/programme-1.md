@@ -29,6 +29,10 @@ closed:
   as: done
 ---
 
+# The words for soil and light
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the list of words that a packet and a search both use.

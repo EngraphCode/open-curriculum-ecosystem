@@ -18,6 +18,10 @@ writes:
 estimate_minutes: 20
 ---
 
+# Turn the lamp blue
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Set the colour of the lamp from the forecast.

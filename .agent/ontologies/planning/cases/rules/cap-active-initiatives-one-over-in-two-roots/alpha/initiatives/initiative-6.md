@@ -11,6 +11,10 @@ reviews:
     moment: once a season
 ---
 
+# Borrowers bring seeds back
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 More of what is lent comes back as new seed.

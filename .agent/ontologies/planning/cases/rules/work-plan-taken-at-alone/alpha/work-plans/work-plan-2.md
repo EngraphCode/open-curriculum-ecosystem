@@ -20,6 +20,10 @@ estimate_minutes: 45
 taken_at: 2026-12-23T12:28:40Z
 ---
 
+# The search itself
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the search over the list of packets.

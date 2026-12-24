@@ -75,6 +75,8 @@ const ADDED_BY_PROGRAM: ReadonlySet<string> = new Set([
   `${PLAN}heldIn`,
   `${PLAN}lineCount`,
   `${PLAN}characterCount`,
+  `${PLAN}pageHeading`,
+  `${PLAN}pageHasSummary`,
 ]);
 
 /** Where a term stands. */

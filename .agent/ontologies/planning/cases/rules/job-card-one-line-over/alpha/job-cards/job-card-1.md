@@ -19,6 +19,10 @@ scripted_part:
   place: the shelf and the row
 ---
 
+# Count the packets in a drawer, by hand
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Why it is not a script
 
 Whether two packets stuck together are one or two has to be read from their labels.
@@ -28,10 +32,6 @@ Two labels in one hand may be two packets.
 They may be one packet that was mended with a second label.
 
 The words on them settle it, and not the number of labels.
-
-A label may be torn, and still say enough.
-
-A label may be whole, and say nothing of what is inside.
 
 Some labels are in a child's writing.
 

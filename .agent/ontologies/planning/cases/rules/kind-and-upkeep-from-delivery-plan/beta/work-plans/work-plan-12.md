@@ -24,6 +24,10 @@ closed:
   as: done
 ---
 
+# Take out the reader that nothing calls
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Take out the older reader of station files, with the package that it brought.

@@ -29,6 +29,10 @@ taken_by:
 taken_at: 2026-12-23T12:20:15Z
 ---
 
+# One picture for each soil
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Add a picture for each soil on the list of words.

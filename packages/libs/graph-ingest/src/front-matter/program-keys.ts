@@ -7,8 +7,17 @@
 
 import type { PageFacts } from './page-facts.js';
 
-const KEYS = ['page', 'lines', 'characters', 'held_in', 'empty', 'digest'] as const;
-const [PAGE, LINES, CHARACTERS, HELD_IN, EMPTY, DIGEST] = KEYS;
+const KEYS = [
+  'page',
+  'lines',
+  'characters',
+  'page_heading',
+  'page_summary',
+  'held_in',
+  'empty',
+  'digest',
+] as const;
+const [PAGE, LINES, CHARACTERS, PAGE_HEADING, PAGE_SUMMARY, HELD_IN, EMPTY, DIGEST] = KEYS;
 
 const PROGRAM_KEYS: ReadonlySet<string> = new Set(KEYS);
 
@@ -21,15 +30,20 @@ type AddedValue = string | number | boolean | { [key: string]: AddedValue };
 /** Give what is added, all of it under the one key `page`. */
 export function addedByProgram(
   repository: string,
-  { lines, characters, sections }: PageFacts,
+  { lines, characters, heading, summary, sections }: PageFacts,
 ): Record<string, AddedValue> {
   const headings = Object.fromEntries(
-    sections.map(({ heading, empty, digest }) => [heading, { [EMPTY]: empty, [DIGEST]: digest }]),
+    sections.map((section) => [
+      section.heading,
+      { [EMPTY]: section.empty, [DIGEST]: section.digest },
+    ]),
   );
   const page = {
     ...headings,
     [LINES]: lines,
     [CHARACTERS]: characters,
+    ...(heading === undefined ? {} : { [PAGE_HEADING]: heading }),
+    [PAGE_SUMMARY]: summary,
     [HELD_IN]: repository,
   };
   return { [PAGE]: page };

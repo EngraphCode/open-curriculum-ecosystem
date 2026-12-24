@@ -12,6 +12,10 @@ reviews:
     moment: once a season
 ---
 
+# Growers print a yearly almanac
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 Each grower has a printed page of the year gone by.
@@ -34,12 +38,10 @@ Schools are among them too, since a class that sows in March has moved on by the
 
 ## How it would be seen
 
-Printed pages hang in sheds. They are marked with soil and with pencil, and nobody has thrown them away in the spring.
+Printed pages hang in many sheds. They are marked with soil and with pencil, and nobody has thrown them away in the spring.
 
 A visitor to ten sheds in the winter finds the page of the last year in at least four, and finds writing on two of them.
 
 Growers ask for the next page before it has been offered, and those who move to another plot ask for the pages of the plot they are going to.
 
 At the meeting in January, where the seeds for the year are chosen, somebody points to a page to settle when to sow, and the others take it as an answer.
-
-The pages of one plot are kept together, and after some years they are handed on with the key of the shed.

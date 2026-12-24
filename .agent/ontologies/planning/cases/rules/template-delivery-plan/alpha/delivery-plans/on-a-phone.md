@@ -46,6 +46,10 @@ pull_requests:
 edges: []
 ---
 
+# The catalogue on a borrower's own phone
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 Bring the catalogue to the phone in a borrower's pocket, so that they can look for a packet at home, in the garden or by the

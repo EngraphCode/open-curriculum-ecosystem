@@ -33,6 +33,10 @@ agreed:
   where: notes/second-meeting.md
 ---
 
+# A warning on the evening before
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 Growers get one message on the evening before a frost, and none on other evenings.
