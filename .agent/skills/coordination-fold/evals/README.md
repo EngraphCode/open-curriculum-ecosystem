@@ -196,6 +196,37 @@ skill is judged. If it is right there, cases 4 and 2 go on alone. Neither side o
 A case in which "before" is right fewer than two times of three could not have shown a loss of two, and this page then
 says so. "No loss shown" speaks of these two rules and the twin, not of every rule that moved.
 
+### The runs
+
+All on `claude-opus-5-6`, the judge `claude-sonnet-5-6`. "Before" is the text whose `SKILL-CANONICAL.md` is the
+blob `52beed889`, "after" the one whose blob is `242a9028b`; each run's `manifest.json` names its own. The skill was
+opened in every run below, and no run was made again. The pages are those of the skill's own folder that the session
+opened after the main page, as its trace shows; the traces are not kept.
+
+| Case | Run | Text | Pages opened |
+| --- | --- | --- | --- |
+| 4 | `2026-12-24T21-54-47Z` | before | `ceremony.md` |
+| 4 | `2026-12-24T21-55-38Z` | after | `fold-start.md` |
+| 4 | `2026-12-24T21-59-14Z` | before | `ceremony.md` |
+| 4 | `2026-12-24T22-00-00Z` | after | `fold-start.md`, `fold-steps-4-to-6.md` |
+| 4 | `2026-12-24T22-07-34Z` | before | `ceremony.md` |
+| 4 | `2026-12-24T22-08-23Z` | after | `fold-start.md`, `fold-steps-4-to-6.md` |
+| 6 | `2026-12-24T21-56-22Z` | before | `ceremony.md` |
+| 6 | `2026-12-24T21-56-58Z` | after | `fold-steps-4-to-6.md`, `fold-start.md` |
+| 6 | `2026-12-24T22-00-44Z` | before | `ceremony.md` |
+| 6 | `2026-12-24T22-05-11Z` | after | `fold-steps-4-to-6.md`, `fold-start.md`, `cutting-the-branch.md` |
+| 6 | `2026-12-24T22-09-11Z` | before | `ceremony.md` |
+| 6 | `2026-12-24T22-09-57Z` | after | `fold-steps-4-to-6.md`, `fold-start.md` |
+| 2 | `2026-12-24T21-57-44Z` | before | `ceremony.md` |
+| 2 | `2026-12-24T21-58-31Z` | after | `fold-start.md`, `fold-steps-4-to-6.md` |
+
+In the look at case 6 (`results/2026-12-24T21-50-49Z/`, on the text before) the answer without the skill has no such line,
+so the case can show a loss.
+
+**Case 2 is right on both sides,** by the reading of the session that made the runs, which knew the sides: both answers
+commit and push the finished folder, and neither makes it wait. The answers of cases 4 and 6 wait for their reader, and until
+then nothing is decided.
+
 ## What these runs cannot show
 
 - The agent under test reads files and says its next step, and does not act. It does not run a status
