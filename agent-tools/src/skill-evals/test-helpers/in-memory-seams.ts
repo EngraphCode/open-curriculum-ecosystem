@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { CommandOutput, SkillEvalsSeams } from '../seams.js';
+import type { SuiteStanding } from '../standing.js';
 
 /**
  * An in-memory harness for the skill-evals seams: a file map, a runner fake
@@ -50,17 +51,22 @@ export interface Harness {
   readonly seams: SkillEvalsSeams;
 }
 
-const fixture = JSON.stringify({
-  skill_name: 'user-value',
-  evals: [
-    {
-      id: 1,
-      prompt: 'Rework the backlog.',
-      expected_output: 'A model.',
-      assertions: ['A is proposed'],
-    },
-  ],
-});
+/** The text of the harness's one-case suite with the given standing. */
+export function suiteText(standing: SuiteStanding): string {
+  return JSON.stringify({
+    skill_name: 'user-value',
+    standing,
+    evals: [
+      {
+        id: 1,
+        prompt: 'Rework the backlog.',
+        expected_output: 'A model.',
+        assertions: ['A is proposed'],
+      },
+    ],
+  });
+}
+const fixture = suiteText('placeholder');
 const triggers = JSON.stringify([{ query: 'Rework these stories.', should_trigger: true }]);
 
 /** The adapter the generator writes: frontmatter with the projected description, a pointer body. */

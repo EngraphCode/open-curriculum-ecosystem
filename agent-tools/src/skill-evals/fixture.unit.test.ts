@@ -15,6 +15,7 @@ import { parseSkillEvalsFixture, parseTriggerValidation } from './fixture.js';
 
 const conformingFixture = JSON.stringify({
   skill_name: 'user-value',
+  standing: 'placeholder',
   evals: [
     {
       id: 1,
@@ -29,7 +30,17 @@ const conformingFixture = JSON.stringify({
 function withWorkspace(workspace: readonly object[]): string {
   return JSON.stringify({
     skill_name: 'plan',
+    standing: 'placeholder',
     evals: [{ id: 1, prompt: 'p', expected_output: 'e', assertions: ['a'], workspace }],
+  });
+}
+
+/** The text of a one-case fixture for `user-value` with the given standing and prompt. */
+function withStanding(standing: unknown, prompt: string): string {
+  return JSON.stringify({
+    skill_name: 'user-value',
+    standing,
+    evals: [{ id: 7, prompt, expected_output: 'e', assertions: ['a'] }],
   });
 }
 
@@ -47,6 +58,7 @@ describe('parseSkillEvalsFixture', () => {
   it('refuses a case without assertions, naming the file', () => {
     const text = JSON.stringify({
       skill_name: 'user-value',
+      standing: 'placeholder',
       evals: [{ id: 1, prompt: 'p', expected_output: 'e', assertions: [] }],
     });
     expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain('evals.json');
@@ -56,13 +68,18 @@ describe('parseSkillEvalsFixture', () => {
     const one = { id: 1, prompt: 'p', expected_output: 'e', assertions: ['a'] };
     const declared = JSON.stringify({
       skill_name: 'plan',
+      standing: 'placeholder',
       evals: [{ ...one, skills_expected: ['user-value', 'specify'] }],
     });
     expect(unwrapOrThrow(parseSkillEvalsFixture(declared)).evals[0]?.skills_expected).toEqual([
       'user-value',
       'specify',
     ]);
-    const empty = JSON.stringify({ skill_name: 'plan', evals: [{ ...one, skills_expected: [] }] });
+    const empty = JSON.stringify({
+      skill_name: 'plan',
+      standing: 'placeholder',
+      evals: [{ ...one, skills_expected: [] }],
+    });
     expect(unwrapErr(parseSkillEvalsFixture(empty)).message).toContain('skills_expected');
   });
 
@@ -133,13 +150,71 @@ describe('parseSkillEvalsFixture', () => {
 
   it('refuses duplicate case ids', () => {
     const one = { id: 1, prompt: 'p', expected_output: 'e', assertions: ['a'] };
-    const text = JSON.stringify({ skill_name: 'user-value', evals: [one, one] });
+    const text = JSON.stringify({
+      skill_name: 'user-value',
+      standing: 'placeholder',
+      evals: [one, one],
+    });
     expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain('duplicate case id 1');
+  });
+
+  it.each([
+    { what: 'no standing', standing: undefined },
+    { what: 'a standing it does not know', standing: 'good' },
+  ])('refuses a suite with $what, naming both values and the page they are on', ({ standing }) => {
+    const { message } = unwrapErr(parseSkillEvalsFixture(withStanding(standing, 'p')));
+    expect(message).toContain('"real"');
+    expect(message).toContain('"placeholder"');
+    expect(message).toContain('.agent/skills/skill-canonical-template.md');
+  });
+
+  it.each([
+    { prompt: 'Run /user-value on this.', words: '/user-value' },
+    { prompt: 'Run /oak-user-value on this.', words: '/oak-user-value' },
+    { prompt: 'Use the user-value skill.', words: 'user-value skill' },
+    { prompt: 'Use the `oak-user-value` skill.', words: 'oak-user-value` skill' },
+    { prompt: 'Follow the skill user-value.', words: 'skill user-value' },
+    { prompt: 'Follow the skill `oak-user-value`.', words: 'skill `oak-user-value' },
+    { prompt: 'User-Value Skill, please.', words: 'User-Value Skill' },
+    { prompt: 'Use the "user-value" skill.', words: 'user-value" skill' },
+    { prompt: 'Use the **user-value** skill.', words: 'user-value** skill' },
+    { prompt: 'Use the _user-value_ skill.', words: 'user-value_ skill' },
+    { prompt: "Follow the skill 'user-value'.", words: "skill 'user-value" },
+    { prompt: 'Follow the skill _user-value_.', words: 'skill _user-value' },
+    { prompt: 'Use the user-value  skill.', words: 'user-value  skill' },
+    { prompt: 'Use the user-value\nskill.', words: 'user-value\nskill' },
+  ])(
+    'refuses a real suite whose prompt is "$prompt", naming the case and the words',
+    ({ prompt, words }) => {
+      const { message } = unwrapErr(parseSkillEvalsFixture(withStanding('real', prompt)));
+      expect(message).toContain('case 7');
+      expect(message).toContain(`"${words}"`);
+    },
+  );
+
+  it.each([
+    { prompt: 'Decide whether this skill change is warranted.' },
+    { prompt: 'Say what the user-value of this story is.' },
+    { prompt: 'Read .agent/skills/planning/user-value/references/a.md first.' },
+    { prompt: 'List the files in .agent/skills/planning/user-value first.' },
+    { prompt: 'Read /user-value.md first.' },
+    { prompt: 'Run /user-value-model on this.' },
+    { prompt: 'Use the end-user-value-model skill.' },
+    { prompt: 'Follow the skill user-value-model.' },
+  ])('accepts a real suite whose prompt is "$prompt"', ({ prompt }) => {
+    const fixture = unwrapOrThrow(parseSkillEvalsFixture(withStanding('real', prompt)));
+    expect(fixture.standing).toBe('real');
+  });
+
+  it('accepts a placeholder whose prompt names its skill', () => {
+    const text = withStanding('placeholder', 'Use the user-value skill.');
+    expect(unwrapOrThrow(parseSkillEvalsFixture(text)).standing).toBe('placeholder');
   });
 
   it('refuses an unknown key, so a misspelt field never passes silently', () => {
     const text = JSON.stringify({
       skill_name: 'user-value',
+      standing: 'placeholder',
       evals: [{ id: 1, prompt: 'p', expected_output: 'e', assertions: ['a'], asserts: [] }],
     });
     expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain('asserts');

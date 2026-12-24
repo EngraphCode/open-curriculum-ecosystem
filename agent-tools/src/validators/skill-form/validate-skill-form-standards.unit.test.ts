@@ -57,6 +57,7 @@ const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
  */
 const RUNNABLE = {
   skill_name: 'a-skill',
+  standing: 'placeholder',
   evals: [
     {
       id: 1,
@@ -473,7 +474,10 @@ describe('findSkillFormFindings: the entry named evals', () => {
     { what: 'empty', text: '' },
     { what: 'led by a byte-order mark', text: `\uFEFF${RUNNABLE_EVALS}` },
     { what: 'without a case', text: JSON.stringify({ ...RUNNABLE, evals: [] }) },
-    { what: 'without the name of its skill', text: JSON.stringify({ evals: RUNNABLE.evals }) },
+    {
+      what: 'without the name of its skill',
+      text: JSON.stringify({ ...RUNNABLE, skill_name: undefined }),
+    },
     { what: 'carrying a key the eval runner does not read', text: EVALS_WITH_METADATA },
   ])('reports an evals.json that is $what, at the path of that file', ({ text }) => {
     const observation = observe({ ...CONFORMING, evals: evalsFolder(text) });

@@ -20,6 +20,7 @@ import {
 const input: ProjectionInput = {
   fixture: {
     skill_name: 'user-value',
+    standing: 'placeholder',
     evals: [
       {
         id: 3,
@@ -59,6 +60,7 @@ const handoff: ProjectionInput = {
   ...input,
   fixture: {
     skill_name: 'user-value',
+    standing: 'placeholder',
     evals: [
       {
         id: 4,
@@ -77,6 +79,7 @@ const withWorkspaces: ProjectionInput = {
   ...input,
   fixture: {
     skill_name: 'user-value',
+    standing: 'placeholder',
     evals: [
       {
         id: 3,

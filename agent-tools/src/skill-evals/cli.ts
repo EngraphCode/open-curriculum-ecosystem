@@ -6,6 +6,7 @@ import { getJsonValue, isJsonObject, parseJsonTextResult } from '../core/json.js
 import { parseSkillEvalsArgs, USAGE, type SkillEvalsArgs } from './args.js';
 import { projectSkillEvals, runSkillEvals, type ProjectOptions, type RunSummary } from './run.js';
 import type { SkillEvalsSeams } from './seams.js';
+import type { SuiteStanding } from './standing.js';
 import { describeFailure, describeNote } from './verdicts.js';
 
 /**
@@ -13,6 +14,8 @@ import { describeFailure, describeNote } from './verdicts.js';
  * runner and retain the evidence, or write the projection for inspection.
  * A run that did not pass is named under its suite, each failed assertion
  * by number; it is evidence, not a refusal, and the exit code is unchanged.
+ * Every suite's line carries the standing, so a placeholder's pass is not
+ * read as approval of the skill.
  * Exit 0 done; exit 1 a named operational refusal; exit 2 usage. The seams
  * are bound by the composition root (the CLI topic), never here.
  *
@@ -49,17 +52,24 @@ function packageVersion(repoRoot: string, seams: SkillEvalsSeams): Result<string
     : err(new Error(`${path} carries no version string`));
 }
 
+/** What a suite's line says of the standing. */
+const STANDING_WORDS: Readonly<Record<SuiteStanding, string>> = {
+  placeholder: 'placeholder (a pass does not show that the skill helps)',
+  real: 'real',
+};
+
 function report(summary: RunSummary, json: boolean, stdout: Writer): number {
   if (json) {
     stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
     return 0;
   }
+  const standing = `, suite standing: ${STANDING_WORDS[summary.standing]}`;
   for (const suite of summary.suites) {
     const partial = suite.partial ? ', PARTIAL' : '';
     const count = suite.failures.length;
     const failed = count === 0 ? '' : `, failed runs ${count}`;
     stdout.write(
-      `${suite.suite}: ${suite.cases.length} cases, ablation ${suite.ablation}, USD ${suite.costUsd.toFixed(2)}${partial}${failed}\n`,
+      `${suite.suite}: ${suite.cases.length} cases, ablation ${suite.ablation}, USD ${suite.costUsd.toFixed(2)}${partial}${failed}${standing}\n`,
     );
     for (const failure of suite.failures) {
       stdout.write(`  FAIL ${describeFailure(failure)}\n`);
