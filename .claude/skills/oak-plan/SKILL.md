@@ -22,6 +22,10 @@ repository's plans, give it `--root <repository>=<whole path>`: the repository's
 bare name, with no owner, and the path of its `.agent/plans/tiers` folder, not of
 its root, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
 
+A plan goes where the plan it serves is: under `tiers/` if that is there, else as
+a `*.plan.md` node. A vision, an initiative, and a plan that `restores` something
+go under `tiers/`.
+
 To write or change a plan under `tiers/`, here or in another repository, take the
 two steps below. Before you write in another repository, read its own rules, in
 its `AGENTS.md` or `CLAUDE.md`: they decide whether you may, and how. Where they
@@ -139,8 +143,7 @@ author of a job card what its work plan links to, and no more.
 
 ## Choose the Node Type First
 
-This section is for a `*.plan.md` node only; the planning ontology gives the
-tiers of a plan under `tiers/`.
+This section is for a `*.plan.md` node only.
 
 Three node types, typed by directory — a node's type never changes and
 its file never moves while live:
@@ -188,9 +191,8 @@ stamp rebuilds a gate on the owner that the ruling forbids (2026-10-02 and
 ## Body Requirements
 
 What every non-trivial `*.plan.md` node must define, what never goes in its body, and what a
-plan for a fresh session holds are in [`references/node-body.md`](../../../.agent/skills/planning/plan/references/node-body.md): read
-it before writing or revising a node's body, and when slicing its work at pickup. A plan under
-`tiers/` has the headings of its template and no others. Nothing internal goes into any plan in a
+plan for a fresh session holds are in [`references/node-body.md`](../../../.agent/skills/planning/plan/references/node-body.md).
+A plan under `tiers/` has the headings of its template and no others. Nothing internal goes into any plan in a
 public repository.
 
 In every plan, ask of each acceptance criterion what result would fail it; if none would, it is a
@@ -215,8 +217,7 @@ especially under coordination rush — never left to review time.
 Plans commit to concrete sequence positions: a named gate, or a falsifiable
 tripwire that a later agent can observe ("when the schema migration lands"),
 never a vague conditional ("when we get to it", a bare "next phase"). Vague
-conditions create the illusion of activation flow while quietly stalling;
-work happens on definite ordering, not imagined event chains. Where
+conditions create the illusion of activation flow while quietly stalling. Where
 genuine schedule uncertainty exists, name it as a real owner decision
 needing resolution now, and put it to the owner as a question. Automatic firing conditions for maintenance/meta items
 whose timing no owner should own, and `depends_on` ordering (which IS
