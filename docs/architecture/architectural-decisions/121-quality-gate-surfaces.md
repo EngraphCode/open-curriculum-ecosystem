@@ -142,7 +142,7 @@ both with `pnpm agent-tools:secret-scan`. Every other routine gate surface uses
 `secrets:scan`, which reads every commit reachable from `HEAD`, any branch or
 any tag, and what each two-parent merge commit itself changed. `secrets:scan`
 and the push hook's scan pass git's `--text`, and refuse a merge of three or more
-parents. The configuration is the
+parents. The commit hook's scan has git show every staged file as text. The configuration is the
 repository's own, `.gitleaks.toml`. In CI the job fails when the scan meets an
 error or reads no commit.
 

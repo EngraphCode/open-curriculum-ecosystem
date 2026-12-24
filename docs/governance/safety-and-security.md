@@ -45,8 +45,8 @@ sub-agent briefs: never ask a sub-agent to "grep the config" when it can
 
 ### Exceptions to the Secret Scan
 
-The repo is scanned with `gitleaks` by the commit hook (what is staged), by the
-push hook and in CI. An example in tracked docs holds a placeholder that does not
+The repo is scanned with `gitleaks` by the commit hook (what is staged, each
+file shown by git as text), by the push hook and in CI. An example in tracked docs holds a placeholder that does not
 look like a token, such as `your_oak_api_key_here`, and a test builds a token-like
 value when it runs. Broad allowlisting is not permitted. An exception that must
 remain is an entry of `.gitleaks.toml`, held as narrowly as it can be, by the rule,

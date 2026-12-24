@@ -94,8 +94,8 @@ git commit -m "refactor: extract validation helper from tool executor"
 Common prefixes: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
 
 The pre-commit hook is light. It refuses a commit on a default branch, scans
-what is staged for secrets, checks formatting and Markdown in the staged
-files, and lints the workspaces changed since `HEAD`. The commit-msg hook
+what is staged for secrets, with git showing every file as text, checks formatting
+and Markdown in the staged files, and lints the workspaces changed since `HEAD`. The commit-msg hook
 refuses a message marked as a breaking change, then runs commitlint on the
 message.
 

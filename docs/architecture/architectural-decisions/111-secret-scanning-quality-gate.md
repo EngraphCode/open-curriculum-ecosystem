@@ -4,8 +4,9 @@
 
 Accepted. Revised 2026-05-10 to align routine gate scope with ADR-121,
 2026-12-23 to state what each scan reads, and 2026-12-24 to add the commit's scan,
-to state the options of the scans in full, to refuse a merge that they cannot read and
-to hold every exception in gitleaks's two files.
+to state the options of the scans in full, to refuse a merge that they cannot read,
+to hold every exception in gitleaks's two files and to have git show every staged file
+as text.
 
 ## Context
 
@@ -48,6 +49,8 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
   secret is easily taken out. The scan reads the index git commits from, that of
   `git commit <path>` and `git commit -a` included. A finding, a scan error or a
   missing `gitleaks` refuses the commit.
+- Have git show every staged file as text in that scan, whatever a `.gitattributes`
+  file says of it.
 - Add a pre-push Husky check that scans the pushed commits and blocks the push on
   a detected secret-like value or a scan error. A push with no new commit passes.
 - Keep allowlisting strict:

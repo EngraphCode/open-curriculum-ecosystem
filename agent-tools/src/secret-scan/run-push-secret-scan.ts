@@ -10,8 +10,7 @@
  * `--text`, name the repository's own configuration, `.gitleaks.toml`, and have
  * gitleaks take no notice of a comment that asks it to leave a line out.
  */
-import { spawnSync } from 'node:child_process';
-
+import type { GitRunOutput } from '../core/repository-paths.js';
 import {
   computePushScanRanges,
   degradedScanWarning,
@@ -23,18 +22,12 @@ export type PushSecretScanArgs = ComputePushScanRangesInput;
 
 /** What the scan of a push needs from its host. */
 export interface PushScanHost {
-  /** What git prints for these arguments; undefined when it fails. */
-  readonly git: (args: readonly string[]) => string | undefined;
+  /** Runs git with these arguments, and gives its status and both its outputs. */
+  readonly git: (args: readonly string[]) => GitRunOutput;
   /** Whether gitleaks finds the range clean: false for a finding or an error. */
   readonly scanRange: (range: string) => boolean;
   /** Prints to the person who pushes. */
   readonly say: (message: string) => void;
-}
-
-/** Run git by name, and give what it prints; undefined when it fails or does not start. */
-export function gitOutput(args: readonly string[]): string | undefined {
-  const result = spawnSync('git', [...args], { encoding: 'utf8' });
-  return result.error === undefined && result.status === 0 ? result.stdout : undefined;
 }
 
 /** The non-empty lines of a git listing, trimmed. */
@@ -54,15 +47,15 @@ function listedLines(stdout: string): string[] {
  * controls, so capturing it is a fact about the call rather than an
  * unexamined buffer.
  */
-export function readConfiguredRemotes(): ConfiguredRemote[] {
-  const names = gitOutput(['remote']);
-  if (names === undefined) {
+export function readConfiguredRemotes(git: PushScanHost['git']): ConfiguredRemote[] {
+  const names = git(['remote']);
+  if (names.status !== 0) {
     // No list means nothing can be treated as scopable — the safe direction:
     // the scan widens and says so, rather than building a glob that matches
     // nothing while reporting success.
     return [];
   }
-  return listedLines(names).map((name) => ({ name, fetchUrl: readFetchUrl(name) }));
+  return listedLines(names.stdout).map((name) => ({ name, fetchUrl: readFetchUrl(name, git) }));
 }
 
 /**
@@ -73,8 +66,9 @@ export function readConfiguredRemotes(): ConfiguredRemote[] {
  * name only, never by a URL — again the direction that widens the scan rather
  * than narrowing it on a guess.
  */
-function readFetchUrl(name: string): string | undefined {
-  return listedLines(gitOutput(['remote', 'get-url', name]) ?? '')[0];
+function readFetchUrl(name: string, git: PushScanHost['git']): string | undefined {
+  const url = git(['remote', 'get-url', name]);
+  return url.status === 0 ? listedLines(url.stdout)[0] : undefined;
 }
 
 /**
@@ -118,10 +112,14 @@ export function parseArgs(
  */
 function unreadableMerges(range: string, git: PushScanHost['git']): string | undefined {
   const listing = git(['rev-list', '--min-parents=3', ...range.split(' ')]);
-  if (listing === undefined) {
-    return 'The secret scan did not run: git could not list the merges among the pushed commits.\n';
+  if (listing.status !== 0) {
+    return (
+      'The secret scan did not run: git could not list the merges among the pushed commits.\n' +
+      `${listing.stderr.trim()}\nNothing is pushed. ` +
+      'If git names a revision it does not have, run git fetch, then push again.\n'
+    );
   }
-  const merges = listedLines(listing).map((commit) => commit.slice(0, 9));
+  const merges = listedLines(listing.stdout).map((commit) => commit.slice(0, 9));
   return merges.length === 0
     ? undefined
     : `The secret scan cannot read a merge of three or more parents: ${merges.join(', ')}.\n` +

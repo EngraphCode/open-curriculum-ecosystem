@@ -13,10 +13,10 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 
+import { gitRunAt, type GitRunOutput } from '../core/repository-paths.js';
 import { resolveTrustedGitleaks } from '../core/trusted-gitleaks.js';
 import { runGitleaks } from './gitleaks-run.js';
 import {
-  gitOutput,
   parseArgs,
   pushedRangeArgs,
   readConfiguredRemotes,
@@ -26,6 +26,11 @@ import { runStagedSecretScan } from './run-staged-secret-scan.js';
 
 function say(message: string): void {
   process.stderr.write(message);
+}
+
+/** Run git where the scan is run. */
+function git(args: readonly string[]): GitRunOutput {
+  return gitRunAt(process.cwd())(args, '');
 }
 
 /** The commit's scan, by the gitleaks at this path. */
@@ -47,7 +52,7 @@ function main(argv: readonly string[]): number {
   }
   const pushed = staged
     ? undefined
-    : parseArgs(argv, (path) => readFileSync(path, 'utf8'), readConfiguredRemotes());
+    : parseArgs(argv, (path) => readFileSync(path, 'utf8'), readConfiguredRemotes(git));
   const gitleaks = resolveTrustedGitleaks();
   if (!gitleaks.ok) {
     say(`${gitleaks.error.message}\n`);
@@ -56,7 +61,7 @@ function main(argv: readonly string[]): number {
   return pushed === undefined
     ? scanStaged(gitleaks.value)
     : runPushSecretScan(pushed, {
-        git: gitOutput,
+        git,
         scanRange: (range) => runGitleaks(gitleaks.value, pushedRangeArgs(range)).passes,
         say,
       });

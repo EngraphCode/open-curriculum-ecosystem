@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import type { GitRunOutput } from '../core/repository-paths.js';
 import type { ConfiguredRemote } from './compute-push-scan-ranges.js';
 import { pushedRangeArgs, runPushSecretScan } from './run-push-secret-scan.js';
 
@@ -30,6 +31,11 @@ const CONFIGURED: readonly ConfiguredRemote[] = [
  */
 const UNKNOWN_URL = 'https://github.com/someone-else/gizmos.git';
 
+/** What a run of git that succeeds gives back. */
+function gitPrints(stdout: string): GitRunOutput {
+  return { status: 0, stdout, stderr: '' };
+}
+
 function run(args: {
   remoteName: string;
   refsText: string;
@@ -51,7 +57,9 @@ function run(args: {
     {
       git: (gitArgs) => {
         asked.push(gitArgs);
-        return args.gitFails ? undefined : (args.wideMerges ?? '');
+        return args.gitFails
+          ? { status: 128, stdout: '', stderr: 'fatal: Invalid revision range\n' }
+          : gitPrints(args.wideMerges ?? '');
       },
       scanRange: (range) => {
         scanned.push(range);
@@ -161,7 +169,7 @@ describe('runPushSecretScan', () => {
         refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${REMOTE}`,
         configuredRemotes: CONFIGURED,
       },
-      { git: () => '', scanRange: () => false, say: () => undefined },
+      { git: () => gitPrints(''), scanRange: () => false, say: () => undefined },
     );
 
     expect(exit).toBe(1);
@@ -173,10 +181,10 @@ describe('runPushSecretScan', () => {
       refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${ZERO}`,
     });
 
-    expect(result.asked).toHaveLength(1);
-    expect(result.asked[0]).toEqual(
-      expect.arrayContaining(['rev-list', '--min-parents=3', LOCAL, '--not', '--remotes=origin']),
-    );
+    // The order counts: `--not` turns round what stands after it.
+    expect(result.asked).toEqual([
+      ['rev-list', '--min-parents=3', LOCAL, '--not', '--remotes=origin'],
+    ]);
   });
 
   it('refuses merges of three or more parents, names each by nine characters and says what to do', () => {
@@ -187,12 +195,13 @@ describe('runPushSecretScan', () => {
     });
 
     expect(result.exit).toBe(1);
+    expect(result.scanned).toEqual([]);
     expect(result.warnings.join('')).toContain(`${'a'.repeat(9)}, ${'b'.repeat(9)}.`);
     expect(result.warnings.join('')).not.toContain('a'.repeat(10));
     expect(result.warnings.join('')).toContain('merge the branches one at a time');
   });
 
-  it('refuses when git cannot list the merges', () => {
+  it("refuses when git cannot list the merges, and gives git's own reason", () => {
     const result = run({
       remoteName: 'origin',
       refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${REMOTE}`,
@@ -200,6 +209,10 @@ describe('runPushSecretScan', () => {
     });
 
     expect(result.exit).toBe(1);
+    expect(result.scanned).toEqual([]);
     expect(result.warnings.join('')).toContain('git could not list');
+    expect(result.warnings.join('')).toContain(
+      '\nfatal: Invalid revision range\nNothing is pushed.',
+    );
   });
 });

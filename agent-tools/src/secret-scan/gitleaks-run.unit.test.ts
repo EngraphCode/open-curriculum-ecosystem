@@ -19,6 +19,18 @@ describe('scannerEnvironment', () => {
       scannerEnvironment({ GIT_INDEX_FILE: '.git/next-index.lock', HOME: 'home' }),
     ).toMatchObject({ GIT_INDEX_FILE: '.git/next-index.lock', HOME: 'home' });
   });
+
+  it('has git show every file as text, whatever a .gitattributes file says of it', () => {
+    const environment = scannerEnvironment({ GIT_ATTR_SOURCE: 'HEAD' });
+
+    expect(environment).toMatchObject({
+      GIT_CONFIG_COUNT: '3',
+      GIT_CONFIG_KEY_2: 'core.attributesFile',
+    });
+    expect(environment.GIT_CONFIG_VALUE_2).toMatch(/[\\/]every-file-as-text\.gitattributes$/u);
+    // The tree with no file in it, whose id is the same in every repository.
+    expect(environment.GIT_ATTR_SOURCE).toMatch(/^4b825dc64/u);
+  });
 });
 
 describe('gitleaksRunPasses', () => {
