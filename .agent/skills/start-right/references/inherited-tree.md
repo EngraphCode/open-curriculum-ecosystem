@@ -19,7 +19,7 @@ the same overstated-foundation claim.
 **When this step fires**: any time at least one team-start broadcast
 reports a non-clean inherited working-tree status. If every team-start
 reports a clean tree, this step is trivial (no gate-runner election;
-proceed directly to move 5 of the First Moves in `team-bootstrap.md`).
+proceed directly to move 6 of the First Moves in `team-bootstrap.md`).
 A solo seat that inherits a non-clean tree is its own gate-runner: it
 holds no election and posts no report, runs the gates as §Running the
 gates says, and takes a non-green result to the user before any source
@@ -111,8 +111,8 @@ gate-state report. The report includes:
   reading of what the failures represent (e.g. _"upstream schema bump
   cascaded into consumer workspaces"_, _"stale codegen artefacts"_,
   _"unrelated peer work-in-progress"_).
-- **Proposed next step**: surface to owner / coordinate a fix plan /
-  proceed (if green).
+- **Proposed next step**: surface to the Director, or to the owner where
+  there is none / coordinate a fix plan / proceed (if green).
 
 The report becomes part of the team's coordination evidence. Other
 agents read it before opening source claims.
@@ -127,8 +127,8 @@ If the gate-state is non-green:
   pre-staged cycle nearly ready to land), the team may coordinate a
   short fix tranche before resuming cycle work.
 - If the failures are cascade-class (e.g. an upstream schema bump that
-  has cascaded across multiple workspaces), the team surfaces to the
-  owner for direction. The cascade-clear path may need a dedicated
+  has cascaded across multiple workspaces), the team surfaces to
+  its Director, or to the owner where it has none, for direction. The cascade-clear path may need a dedicated
   plan; cycle work pauses until the cascade clears.
 - Either path is coordinated through dialogue, not by individual
   agents starting their own remediation in parallel.

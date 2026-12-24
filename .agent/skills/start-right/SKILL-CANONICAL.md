@@ -116,7 +116,7 @@ operation or one plain command per shell call, never a compound heredoc.
 Read and internalise.
 
 1. @.agent/directives/AGENT.md — operational entry point and index
-2. @RULES_INDEX.md — canonical list of always-applied `.agent/rules/*.md`
+2. @RULES_INDEX.md — canonical list of the `.agent/rules/*.md`
    files
 3. @.agent/directives/principles.md — authoritative engineering principles
 4. @.agent/directives/tdd-as-design.md — foundational TDD definition: a test

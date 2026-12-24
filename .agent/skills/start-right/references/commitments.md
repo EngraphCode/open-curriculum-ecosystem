@@ -60,7 +60,7 @@ The suggestion is surfaced **once**, at the moment intent first clears:
   above is declared.
 - Team sessions: after rendezvous resolves and cycle / boundary
   assignment is settled. See
-  [`team-bootstrap.md` First Moves §4](team-bootstrap.md)
+  [`team-bootstrap.md` First Moves, move 6](team-bootstrap.md)
   for the team-shaped invocation point.
 
 Never surface `/rename` in closeout summaries — by then the title

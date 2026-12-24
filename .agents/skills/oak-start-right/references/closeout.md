@@ -45,7 +45,7 @@ work remains in their boundary, and state the claim disposition.
 A seat that armed no heartbeat owes no final one.
 When any other agent closes out cleanly, they MUST emit a final heartbeat event
 with body naming the session-end state and the disposition of their
-heartbeat cron (stopped explicitly, or letting it die with the session).
+heartbeat cron, which they stop before they emit this event.
 This prevents the 10-minute retirement rule from firing false-positive on
 an agent who closed cleanly but whose heartbeat cron stopped emitting.
 Symmetrically, an observer who reads a 10-minute silence MUST apply
@@ -110,8 +110,7 @@ canonical continuity surfaces.
 
 ## Closeout consolidation discipline for failure-mode events
 
-Per ADR-183 §"Skill amendments" closeout discipline, once the
-failure-mode capture substrate is live (both ADR-183 tranches landed),
+Per ADR-183 §"Skill amendments" closeout discipline,
 agents at session close read their OWN session's failure-mode
 comms-events from `.agent/state/collaboration/comms/` and consolidate
 them into field notes / `distilled.md` entries — rather than capturing

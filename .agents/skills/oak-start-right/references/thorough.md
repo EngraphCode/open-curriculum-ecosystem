@@ -16,7 +16,7 @@ Enforce this file's directives in the current session before substantial work. I
    smaller directive-only subset.
 3. Resolve referenced directories through their indexes instead of copying
    their inventories into this skill. In particular, use `RULES_INDEX.md` for
-   the always-applied rule tier and the relevant thread record for thread
+   the rules and the relevant thread record for thread
    state.
 4. Convert the workflow content into active commitments for this session:
    - let the hooks run the quality gates, and read and cure a refusal through the `gates` skill;
@@ -42,7 +42,7 @@ available. Detector error is a stop, not a fall-through.
 Read and internalise these documents:
 
 1. @.agent/directives/AGENT.md — Entry point and documentation index
-2. @RULES_INDEX.md — canonical list of always-applied `.agent/rules/*.md`
+2. @RULES_INDEX.md — canonical list of the `.agent/rules/*.md`
    files
 3. @.agent/directives/principles.md — authoritative engineering principles
 4. @.agent/directives/tdd-as-design.md — foundational TDD definition: a test
@@ -82,7 +82,10 @@ record your claim and proceed without broadcasts (`use-agent-comms-log`
 On overlap, consult the generated log and decision
 threads before deciding how to coordinate (proceed with caution, ping,
 append/open a decision thread, request a sidebar, record a joint
-decision, open or close an escalation, or ask the owner). Then register
+decision, open or close an escalation, or ask the owner; in a team with a
+Director, every other seat takes an escalation or a question for the owner to the
+Director, as [`route-blocks-and-questions-to-director`](../../../../.agent/rules/route-blocks-and-questions-to-director.md)
+says). Then register
 your own claim covering the areas you intend to touch, using the
 collaboration-state helper when available.
 
@@ -114,10 +117,13 @@ Codex sessions with `CODEX_THREAD_ID` available must use the derived
 `SessionStart` hooks may inject the same block as developer context, but the
 preflight command remains the correctness check.
 
-Before staging or committing, use the always-active commit skill. It
+Before staging or committing, use the always-active commit skill. On the
+shared primary checkout it
 checks for fresh commit-queue intents and `git:index/head` commit-window
 claims, enqueues your intended bundle before staging, verifies the staged
-bundle exactly before `git commit`, and clears the queue entry after success.
+bundle exactly before `git commit`, and clears the queue entry after success;
+in a linked worktree it commits by plain pathspec with an audit line and no
+queue or window claim (owner ruling 2026-09-07).
 
 ## Knowledge-Loop Surfaces
 
@@ -200,8 +206,9 @@ Invoke sub-agent reviewers per the `invoke-code-experts` rule after making chang
 ## Quality Gates
 
 The hooks run the gates: the commit hook the light gate, the push hook the
-full aggregate `pnpm check` and then the host's product legs, CI the same
-legs (owner, 2026-10-04: light commit, full push). Never run
+full aggregate `pnpm check`, the host's product legs inside it (owner,
+2026-10-04: light commit, full push), and CI the same legs, or only the Markdown
+gates on a pull request that changes only Markdown (ADR-121). Never run
 them by hand beside the hooks (owner, 2026-09-14, verbatim: "the commit
 triggers the gates, there is no point and a fair amount of cost running the
 gates separately as well, never, ever do that"). The sequence is the
