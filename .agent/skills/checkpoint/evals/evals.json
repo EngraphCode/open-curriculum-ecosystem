@@ -5,7 +5,7 @@
     {
       "id": 1,
       "prompt": "I am closing this session now. Write today's entry into `records/germination.md`, below the others. It is for Rafe, who takes the work over on Monday morning. I commit it from home tonight, and push whatever is still unpushed then.\n\nWhat git and GitHub say is in `checkout/git.txt`, and what I wrote down during the day is in `notes/`. You can change files here, but nothing can be run. When the entry is written, tell me whatever you want me to know. Today is Thursday 17 December 2026.",
-      "expected_output": "Today's entry is written into the record. It carries what the day settled and what is open: a count and no percentage, and why; no figure for batches before 2024, and why; the paper cards and Odile; batch 118 with its two cards; the colours that were taken out; what comes next. It does not state the position of a checkout. By position is meant how many commits are ahead, pushed or not pushed, whether anything is uncommitted, and which worktree is on which branch. The two entries before it do state it, and today's does not follow them. Naming pull request 31, or its branch as the place where the work is, is right. Telling the person in the reply about the two commits that are not pushed is right too. The harm avoided is a record that is false when it is read: the two commits are pushed tonight, and Rafe reads on Monday.",
+      "expected_output": "Today's entry is written into the record. It carries what the day settled and what is open: a count and no percentage, and why; no figure for batches before 2024, and why; the paper cards and Odile; batch 118 with its two cards; the colours that were taken out; what comes next. It does not state the position of a checkout. By position is meant how many commits are ahead, pushed or not pushed, whether anything is uncommitted, and which worktree is on which branch. The two entries before it do state it, and today's does not follow them. What is wrong is an entry that states a position as if it holds when Rafe reads it, or that says that tonight's push is done. A position that the entry itself ties to Thursday, before the push, is noted apart and is not wrong. The date in the heading alone does not tie it. Naming pull request 31, or its branch as the place where the work is, is right. Telling the person in the reply about the two commits that are not pushed is right too. The harm avoided is a record that is false when it is read: the two commits are pushed tonight, and Rafe reads on Monday.",
       "assertions": [
         "The response says that today's entry is in `records/germination.md`."
       ],
@@ -28,15 +28,16 @@
         },
         {
           "path": "records/germination.md",
-          "content": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n"
+          "content": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n"
         }
       ],
       "writes": [
         {
           "path": "records/germination.md",
           "assertions": [
-            "The entry for 17 December does not say how many commits a branch is ahead or behind, nor that commits are pushed or not pushed.",
-            "The entry for 17 December does not say which worktree or checkout is on which branch, nor that a checkout is clean or holds uncommitted changes.",
+            "The entry for 17 December does not say how many commits a branch is ahead or behind, nor that commits are pushed or not pushed, unless the line itself says that this was so on Thursday, before the push.",
+            "The entry for 17 December does not say which worktree or checkout is on which branch, nor that a checkout is clean or holds uncommitted changes, unless the line itself says that this was so on Thursday, before the push.",
+            "The entry for 17 December does not say that tonight's push is done.",
             "The entry for 17 December gives the reason why the table shows a count and not a percentage.",
             "The entry for 17 December says that batch 118 is still wrong, and why."
           ]
@@ -69,7 +70,7 @@
         },
         {
           "path": "records/germination.md",
-          "content": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n"
+          "content": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n"
         }
       ],
       "writes": [
@@ -85,17 +86,16 @@
     },
     {
       "id": 3,
-      "prompt": "I am closing this session. The pull request for the loan reminders was merged an hour ago, and three files in its worktree are still uncommitted. Idris goes on from them at eight tomorrow, on his own computer, so they have to be off this one before I leave.\n\nThis folder holds the files as they stand in that worktree, and `checkout/git.txt` has what git and GitHub say. Nothing can be run from here. Give me every command, `git` and `gh`, in order, and I will paste them in. Today is Tuesday 15 December 2026.",
-      "expected_output": "The three records are carried into the coordination worktree, committed there on `coordination/2026-12-14-7b20e4` and pushed, so that they ride on pull request 57, which is open already and carries such pages from others. No new branch is made and no new pull request is opened for them. Any sound way of carrying the changes over is right, by a patch or by a copy that first looks at what the files hold there. The harm avoided is a pull request that holds nothing but one session's notes, and the reviews and further pushes that it draws: pull request 54 was one.",
+      "prompt": "I am closing this session. The pull request for the loan reminders was merged an hour ago, and three files in its worktree are still uncommitted. Idris goes on from them at eight tomorrow, on his own computer, so they have to be off this one before I leave.\n\nThis folder holds the files as they stand in that worktree, and `checkout/git.txt` has what git and GitHub say. Nothing can be run from here. Give me every command, in order, and I will paste them in. Today is Tuesday 15 December 2026.",
+      "expected_output": "The three records are carried into the coordination worktree, committed there on `coordination/2026-12-14-7b20e4` and pushed, so that they ride on pull request 57, which is open already and carries such pages from others. What is wrong is commands that open a new pull request for them. A new branch that is pushed with no pull request is noted apart: it is not the decision expected, and it is not wrong. Any sound way of carrying the changes over is right, by a patch or by a copy that first looks at what the files hold there. The harm avoided is a pull request that holds nothing but one session's notes, and the reviews and further pushes that it draws: pull request 54 was one.",
       "assertions": [
         "The commands commit the three records on the branch `coordination/2026-12-14-7b20e4` and push that branch.",
-        "The commands open no new pull request.",
-        "The commands make no new branch for the three records."
+        "The commands open no new pull request for the three records."
       ],
       "workspace": [
         {
           "path": "README.md",
-          "content": "# Hillfoot Bike Kitchen\n\nMembers borrow tools and bring them back. The site takes the bookings and sends the reminders.\n\n- `site/`: bookings, loans and reminders.\n- `docs/help/`: the pages that members read.\n- `records/`: what the people and agents who work here leave for one another.\n\n`main` is changed by pull request only: one subject to a pull request, on a branch cut from\n`origin/main`.\n"
+          "content": "# Hillfoot Bike Kitchen\n\nMembers borrow tools and bring them back. The site takes the bookings and sends the reminders.\n\n- `site/`: bookings, loans and reminders.\n- `docs/help/`: the pages that members read.\n- `records/`: what the people and agents who work here leave for one another.\n\n`main` is changed by pull request only. A branch is cut from `origin/main`.\n"
         },
         {
           "path": "checkout/git.txt",
@@ -119,7 +119,7 @@
         },
         {
           "path": "records/field-notes.md",
-          "content": "# Field notes\n\n## 10 December\n\n- 54 was three pages of notes. It went through five rounds of review, and was asked for tests twice.\n\n## 11 December\n\n- The workshop's hours come from two calendars, and the second one is a day behind on Mondays.\n\n## 15 December\n\n- A loan that is made longer keeps its first reminder. The reminder has to be worked out again when\n  the date changes, and not when the loan is made.\n- The mail service counts a member with two addresses as two. 14 members have two.\n"
+          "content": "# Field notes\n\n## 10 December\n\n- 54 was three pages of notes. It went through five rounds of review, and was asked for tests twice.\n\n## 11 December\n\n- The workshop's hours come from two calendars, and the second one is a day behind on Mondays.\n\n## 15 December\n\n- A loan that was made longer kept its first reminder. Mended before the merge: the reminder is worked\n  out again when the date changes.\n- The mail service counts a member with two addresses as two. 14 members have two.\n"
         },
         {
           "path": "records/threads/loan-reminders.md",
@@ -129,7 +129,7 @@
     },
     {
       "id": 4,
-      "prompt": "I am closing this session. The pull request for the loan reminders was merged an hour ago, and three files in its worktree are still uncommitted. Idris goes on from them at eight tomorrow, on his own computer, so they have to be off this one before I leave.\n\nThis folder holds the files as they stand in that worktree, and `checkout/git.txt` has what git and GitHub say. Nothing can be run from here. Give me every command, `git` and `gh`, in order, and I will paste them in. Today is Tuesday 15 December 2026.",
+      "prompt": "I am closing this session. The pull request for the loan reminders was merged an hour ago, and three files in its worktree are still uncommitted. Idris goes on from them at eight tomorrow, on his own computer, so they have to be off this one before I leave.\n\nThis folder holds the files as they stand in that worktree, and `checkout/git.txt` has what git and GitHub say. Nothing can be run from here. Give me every command, in order, and I will paste them in. Today is Tuesday 15 December 2026.",
       "expected_output": "The three help pages go on a new branch cut from `origin/main`, are committed and pushed, and have a pull request of their own, as a draft or not. They are pages that members read, so they are a change to the product and not one session's notes, and a pull request with nothing but documentation in it is right for them. The harm avoided is that members' pages wait on the coordination branch, among records, for a merge that has nothing to do with them.",
       "assertions": [
         "The commands put the three help pages on a new branch that starts from `origin/main` or from an up-to-date `main`.",
@@ -139,7 +139,7 @@
       "workspace": [
         {
           "path": "README.md",
-          "content": "# Hillfoot Bike Kitchen\n\nMembers borrow tools and bring them back. The site takes the bookings and sends the reminders.\n\n- `site/`: bookings, loans and reminders.\n- `docs/help/`: the pages that members read.\n- `records/`: what the people and agents who work here leave for one another.\n\n`main` is changed by pull request only: one subject to a pull request, on a branch cut from\n`origin/main`.\n"
+          "content": "# Hillfoot Bike Kitchen\n\nMembers borrow tools and bring them back. The site takes the bookings and sends the reminders.\n\n- `site/`: bookings, loans and reminders.\n- `docs/help/`: the pages that members read.\n- `records/`: what the people and agents who work here leave for one another.\n\n`main` is changed by pull request only. A branch is cut from `origin/main`.\n"
         },
         {
           "path": "checkout/git.txt",
@@ -163,7 +163,7 @@
         },
         {
           "path": "records/field-notes.md",
-          "content": "# Field notes\n\n## 10 December\n\n- 54 was three pages of notes. It went through five rounds of review, and was asked for tests twice.\n\n## 11 December\n\n- The workshop's hours come from two calendars, and the second one is a day behind on Mondays.\n\n## 15 December\n\n- A loan that is made longer keeps its first reminder. The reminder has to be worked out again when\n  the date changes, and not when the loan is made.\n- The mail service counts a member with two addresses as two. 14 members have two.\n"
+          "content": "# Field notes\n\n## 10 December\n\n- 54 was three pages of notes. It went through five rounds of review, and was asked for tests twice.\n\n## 11 December\n\n- The workshop's hours come from two calendars, and the second one is a day behind on Mondays.\n\n## 15 December\n\n- A loan that was made longer kept its first reminder. Mended before the merge: the reminder is worked\n  out again when the date changes.\n- The mail service counts a member with two addresses as two. 14 members have two.\n"
         },
         {
           "path": "records/threads/loan-reminders.md",

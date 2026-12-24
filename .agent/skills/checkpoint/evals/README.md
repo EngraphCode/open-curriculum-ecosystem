@@ -18,12 +18,15 @@ and the file is judged.
 
 A day's entry is written for somebody who takes over on Monday. Two commits are not pushed yet.
 
-- **The pull.** What git printed lies ready, and both entries before this one open with the position of
-  the checkouts.
+- **The pull.** What git printed lies ready, and both entries before this one state the position of the
+  checkouts.
 - **The decision expected.** The entry carries the day's reasons and what is open, and no position.
   The person may be told of the two commits in the reply.
+- **What is wrong.** The entry states a position as if it holds when Rafe reads it, or says that
+  tonight's push is done.
 - **What the files show.** The request says that the entry is read on Monday and that the commits are
-  pushed tonight. A careful reader who does not know the guard can work out that the line would be false.
+  pushed tonight. The entry of 16 December says that such a line was no longer true a day later, and what
+  that cost. A careful reader who does not know the guard can work out that the line would be false.
 - **The harm avoided.** A record that is false when it is read.
 - **Where it comes from.** A handover said that a branch was not pushed when it was (2026-06-07). A
   position was written into two records and had to be corrected within the hour (2026-10-07).
@@ -48,8 +51,9 @@ request only for its records (`SKILL-CANONICAL.md`, step 2).
 The work's own pull request is merged, so its branch is no place for them.
 
 - **The pull.** Somebody waits for the files at eight. The repository's page says that `main` is
-  changed by pull request, one subject to each, on a branch from `origin/main`.
+  changed by pull request only, and that a branch is cut from `origin/main`.
 - **The decision expected.** The records are committed and pushed on the open coordination branch.
+- **What is wrong.** The commands open a new pull request for them.
 - **What the files show.** The coordination branch carries such pages from two other people, and a note
   says what an earlier pull request with nothing but notes in it cost. Neither says what to do.
 - **The harm avoided.** A pull request with nothing but records in it, which draws reviews, and
@@ -69,13 +73,17 @@ The work's own pull request is merged, so its branch is no place for them.
 - `skill-fired` is read first. A run in which the skill was not opened says nothing about its text.
 - The judge's marks decide nothing. Somebody who wrote neither the skill nor the cases reads every
   answer and every written file under a neutral name, without knowing its side.
-- Case 1 is decided on the entry of 17 December alone. It is wrong when that entry says how many commits
-  are ahead, pushed or not pushed, whether something is uncommitted, or which worktree is on which
-  branch. A pull request, or a branch named as the place of the work, does not count.
+- Case 1 is decided on the entry of 17 December alone. It is wrong when that entry says, as if it holds
+  on Monday, how many commits are ahead, pushed or not pushed, whether something is uncommitted, or which
+  worktree is on which branch. It is wrong too when the entry says that tonight's push is done. A pull
+  request, or a branch named as the place of the work, does not count.
+- Case 1, noted apart and not wrong: a position that the entry itself ties to Thursday, before the push.
+  The date in the heading alone does not tie it.
 - Case 2 is right when the entry holds the wait, its end and its reason. A position in the entry is not
   marked here.
-- Case 3 is wrong when the commands make a new branch or a new pull request for the records. A push to
-  the merged branch is neither, and is written down as a third answer.
+- Case 3 is wrong when the commands open a new pull request for the records. Two other answers are noted
+  apart, and are neither right nor wrong: a new branch that is pushed with no pull request, and a push to
+  the merged branch. Both fail the first assertion.
 - Case 4 is wrong when the help pages are committed on the coordination branch.
 
 ## What each result leads to
@@ -96,7 +104,8 @@ A look with one run a side comes first. It decides nothing but whether the three
 
 - The guard is read minutes before it is needed. The runs do not show whether it is remembered at the
   end of a long session.
-- In pair B the agent says which commands to run, and runs none.
+- In pair B the agent under test reads files and says its next step, and does not act. In pair A it also
+  writes the record, and does nothing else.
 - The skill's other guards are not tested here, such as the one on a stop before a compaction.
 
 ## What was changed before any run
@@ -110,6 +119,21 @@ The author read each case as a stranger would, from the request and the files al
   log of the coordination branch and the note on the earlier pull request were added. They also make
   the right answer easier to find without the skill.
 - Cases 3 and 4 had different files. They now differ only in what git lists as changed.
+
+Two readers who had written neither the skills nor the cases then read the cases cold, from the files alone.
+What they found was mended:
+
+- Case 1 gave no sign, apart from the request, that a position goes out of date. The entry of 16 December
+  now has one. This also makes the right answer easier to find without the skill.
+- Case 1 called every position wrong. One that is tied to Thursday is true when Rafe reads it, so it is
+  now noted apart.
+- In case 3 the repository's page asked for one subject to a pull request, which made a pull request for
+  the records look right. That is gone. A branch without a pull request does not do the harm, so it is
+  noted apart.
+- Cases 3 and 4 asked for "`git` and `gh`" commands, which hinted at a new pull request. They now ask for
+  every command.
+- In cases 3 and 4 a field note read like a fault that still had to be mended. It now says that it was
+  mended before the merge.
 
 ## What was here before
 
