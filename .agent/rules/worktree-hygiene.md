@@ -50,6 +50,10 @@ or handing off a worktree; or auditing the worktree estate for hygiene.
 
 ### 0. Every worktree lives at `.claude/worktrees/<lane>`
 
+Before you cut a worktree for a lane, read
+[`set-up-worktree-lane`](../skills/set-up-worktree-lane/SKILL-CANONICAL.md) and follow its steps.
+A detached or read-only worktree is not a lane.
+
 Owner ruling 2026-09-30: lanes are cut nested in the checkout,
 `git worktree add --no-track .claude/worktrees/<lane> -b <branch> origin/<base>`.
 
@@ -69,6 +73,11 @@ fenced by CI's fresh install on every pull request). Entering such a worktree ne
 prompts. The sweep clause below still never touches a peer's lane, wherever it lives.
 
 ### 1. Every worktree has an open PR — at least a draft
+
+Before you open, review or merge any pull request, read
+[`pr-lifecycle`](../skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md), then each file its
+table names for the point you are at. A reviewer started with a brief reads what its definition
+and its brief name instead, and hands its review to the seat that started it.
 
 The moment a worktree's work has its first commit, push it and open at least a **draft**
 PR against `main`: the first push that carries a commit is the firing point, since GitHub
