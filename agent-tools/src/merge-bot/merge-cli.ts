@@ -46,8 +46,8 @@ import {
 
 const MILLIS_PER_SECOND = 1000;
 
-// A statement of fact, not an imperative: topic-layer stderr is buffered, so
-// this line can land AFTER the merge — the actionable "run it before merging"
+// A statement of fact, not an imperative: a caller that passes no live stderr
+// reads this line only AFTER the merge — the actionable "run it before merging"
 // instruction lives in MERGE_USAGE, which the operator reads pre-flight.
 const SWEEP_NOTE =
   'note: the pr-lifecycle merge-base deletion sweep is NOT discharged by this command.\n';
