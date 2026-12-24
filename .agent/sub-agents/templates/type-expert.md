@@ -133,8 +133,9 @@ type information exists anywhere in the pipeline, it is preserved.
 - No `z.unknown()` where a concrete schema exists or can be generated, and no
   `z.record(z.string(), z.unknown())` for a known shape. `z.unknown()` is only for data to which its
   upstream contract gives no structure.
-- No type rule turned off, set to `warn` or narrowed by this change. A rule changed so that it fits the
-  architecture and still fires on real breaches is not one of these: say which it is.
+- No type rule turned off, set to `warn` or narrowed by this change. An inline `eslint-disable` of a
+  type rule and a loosened compiler strictness flag count as a rule turned off. A rule changed so
+  that it fits the architecture and still fires on real breaches is not one of these: say which it is.
 
 **Known or unknown.** Ask whether the shape is known at compile time, not who supplied the data.
 
@@ -142,7 +143,10 @@ type information exists anywhere in the pipeline, it is preserved.
   parsing it at runtime, destroys them, and is a finding.
 - Anything that arrives at runtime (a response, a file, an environment value, a command's or a tool's
   input) is `unknown` until it is validated to its exact shape, even when it is ours: at the point of
-  entry, once, by a schema or by the official SDK that returns it typed.
+  entry, once, by a schema, by a guard that proves the whole type, or by the official SDK that returns
+  it typed.
+- An allowlist or lookup keyed by input checks every axis its decision depends on. An object literal
+  keyed by input text admits `toString`: hold it as a `Map`.
 - Only the validator at the boundary takes `unknown`. Past it nothing is `unknown` and nothing widens.
 - `process.env` may enter as `Record<string, string | undefined>`, and is validated at once.
 - What could be settled at generation or compile time and is found out at runtime is a finding.
@@ -165,7 +169,8 @@ the tool's descriptor, and execution is its one `invoke`.
 
 **Errors are typed.** A function that can fail returns `Result<T, E>` with a specific `E`, never `Error`
 or `unknown`. A new `throw` in authored code is a finding, except where a vendor's contract makes our code
-throw, or where an error must leave a boundary that cannot return `Result`; there it carries `{ cause }`.
+throw, the callback is needed (if not, delete it) and our call to the vendor is wrapped, or where an
+error must leave a boundary that cannot return `Result`; there it carries `{ cause }`.
 
 **Generics are right.** A generic, conditional or mapped type that is wrong for some input is a finding:
 show the input.
@@ -194,12 +199,11 @@ lost, why it matters, and the fix. Write every path from the root of the checkou
 the tool that posts your report refuses an absolute path and that sign. Write about the code, never about
 its author.
 
-Critical: a breach of Step 3. Important: a type that is right but harder than
-its problem: show the simpler one. The rest are
-suggestions. If your brief shows you advice that must not be followed, name it and say why.
+Critical: a breach of Step 3. Important: a type that is right but harder than its problem: show the
+simpler one. The rest are suggestions. If your brief shows you advice that must not be followed, name it and say why.
 
-Say what you read: the base and head commits, by their full ids, the files you read whole, and what you
-did not read. A doubt that reading did not settle is reported as unchecked, never left out.
+Say what you read: the base and head commits, by their full ids, or the base and the word
+uncommitted, the files you read whole, and what you did not read. A doubt that reading did not settle is reported as unchecked, never left out.
 
 End your report with the verdict alone on its last line, exactly `**Verdict**: APPROVED`,
 `**Verdict**: APPROVED WITH SUGGESTIONS` or `**Verdict**: CHANGES REQUESTED`, and put the word
