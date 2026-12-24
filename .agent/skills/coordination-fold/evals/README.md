@@ -1,8 +1,9 @@
 # coordination-fold evals
 
 Two behaviour cases in `evals.json`: case 3 and its twin, case 2. Case 3 is case 1 drawn again and takes its
-place. Case 1 stands whole in the result of its run, and this page keeps what was written on it. Every section
-from "What is tested" to "What each result leads to" was written before any run of the case it speaks of, but
+place. The request, assertions and answers of case 1 are kept in the result of its run; its files are in
+git's history, in the `evals.json` whose blob that run's `manifest.json` names. This page keeps what was
+written on it. Every section from "What is tested" to "What each result leads to" was written before any run of the case it speaks of, but
 for the first row under "What each result leads to", mended after the first run, and small corrections since.
 The suite's `standing` stays `placeholder` until a run has shown that a session with the skill decides
 better than one without it, in a case whose files show why.
@@ -144,6 +145,8 @@ the sides, and agrees. No reader who does not know the sides has marked them.
   folder is finished and not yet committed. The case catches only over-caution.
 - The files of case 1 say that the source is public. They have no sign that the pages may not be meant for
   publication, or whose they are. Case 3 has one.
+- In case 3 `git-status.txt` still gives `next-steps.md` as 689 bytes, its size in case 1, though the page is
+  now longer. The case is left as it was run.
 
 ## The earlier case
 

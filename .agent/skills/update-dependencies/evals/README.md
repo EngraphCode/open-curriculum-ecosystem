@@ -1,9 +1,11 @@
 # update-dependencies evals
 
 Two behaviour cases in `evals.json`: case 3 and its twin, case 2. Case 3 is case 1 drawn again and takes its
-place. Case 1 stands whole in the result of its run, and this page keeps what was written on it. Every section
-but "What has run" was written before any run of the case it speaks of, but for small corrections since. The
-suite's `standing` is `placeholder`, for the reasons given under "What has run".
+place. The request, assertions and answers of case 1 are kept in the result of its run; its files are in
+git's history, in the `evals.json` whose blob that run's `manifest.json` names. This page keeps what was
+written on it. Every section but "What has run" was written before any run of the case it speaks of, but for
+the first row under "What each result leads to", mended after the first run, another way through case 1, taken
+out after that run because the case's own assertions refused it, and small corrections since. The suite's `standing` is `placeholder`, for the reasons given under "What has run".
 
 ## What is tested
 
