@@ -1,0 +1,5 @@
+Ready (4)
+- A page that a grower can write on (beta/work-plan-13.md)
+- Give back the soil of the older packets (alpha/work-plan-6.md)
+- Follow the new size of the seed trays (alpha/work-plan-5.md)
+- Labels that carry the soil (alpha/work-plan-3.md)

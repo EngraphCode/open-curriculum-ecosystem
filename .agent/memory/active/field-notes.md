@@ -2799,6 +2799,30 @@ Coordinator from its dialogue.
 It covers what the seat remembers after one compaction, its transcript and its delegates' reports. The
 readings in the delegates' own transcripts were not swept. A further pass found only these again.
 
+## 2026-12-23 — a rule's scan that linted nothing reported no violations
+
+- A one-off script went through every tracked code file outside `.agent/`, and gave those whose text
+  holds `.agent` to ESLint's `Linter` with one rule and `files: ['**/*']`. It printed zero reports
+  and exited 0. ESLint had answered "No matching configuration found" for the 527 TypeScript files
+  whose text holds `.agent`: that pattern alone brings no such file into a configuration, and one
+  that names the extensions does. The script counted files not linted, which is what showed it. A
+  scan is believed once it finds the known case on the unmended tree.
+
+## 2026-12-23 — two skills' evaluation cases had their scenarios in the skills' own texts
+
+- **The scenario was already in the skill.** Before a further run of the stored evaluation cases of
+  `metacognition` and `proportionality`, each case was read beside its skill. The case of
+  `metacognition` turns on "only agent" and the comms watcher, "commits pushed" said before the push,
+  and matching the surrounding code: the three examples its canonical file gives under "Fluency Is a
+  Warning". The case of `proportionality` is a dependency update that turns up an advisory, for a
+  free service for teachers: the skill's worked instance of the dependency sweep. An answer written
+  with the skill can repeat its text, so a pass shows no judgement.
+- **The answers named their arm.** Each case's prompt asks for the skill by name. All six stored
+  answers written without it, three for each case, say near the start that it is not available, so a
+  judge given them blind knows which arm it reads. No later run is stored beside either skill.
+- What it changes: search the skill's text, its references included, for a case's scenario before the
+  case is kept, and read a few blinded answers before paying for the rest.
+
 ## 2026-12-23 — Alder spins Sapling (87ec99), Implementer: a procedure in a document, settled by running it
 
 - **A procedure written as commands in a document was settled by running it, not by reading it**
@@ -2904,6 +2928,45 @@ Seen with `jsonld` 9.0.0, `yaml` 2.9.1 and `n3` 2.13.12.
   loop endless also needs a time limit of its own, with the file put back whatever happens:
   one such run was cut short and left the broken file in the tree until it was put back.
 
+## 2026-12-23: Brazier turns Scorch (18bec3), coordinating the planning and delivery framework
+
+- **A format was tried by hand on the plan that proposed it, before its checker was built.** One
+  agent took under four minutes and could not fill 39 of 212 required fields. Reviews of the same
+  format had not found this. A second agent, given only the files, had the right order of work and
+  could not say who gains from most of it. Candidate for the plan skill: try a format on its own
+  plan, and have a reader who knows nothing use the result, before building what checks it.
+- **A rule can be complete on paper and never fire.** Seven constraints had checks that read things
+  no plan file had a field for. Ask of every rule: which real file would make it refuse?
+- **A mark's presence was read as its truth, at three levels in one day.** One agent read the names
+  of checks and called 33 constraints checked; 7 were not. The seat passed the count to the owner.
+  The framework's own `agreed` field has the same weakness: a program sees that it is there and not
+  that it is true. A count that sizes work gets a second reader, and a check says which of the two
+  it proves.
+- **Writing the list of terms before the file found what several readings of the plan had not:** two
+  words for one ending, a value refused where the agreed text allows it, and a claim that no later
+  field was needed. Ask for the list and read it whole.
+- **A scope was cut on a relayed reading of the owner's words, and he reversed it.** Act on the
+  words, and mark a reading as a reading.
+- **A review of a pull request is posted at the commit it was made on, before `main` is brought
+  in,** because the merge tool stamps it with the current head. A reviewer's brief asks at the start
+  for a report fit to post, ending in the verdict line that the tool reads. Leaving it out cost one
+  extra round.
+
+### Skill use
+
+- `skill:start-right` held: the ordinary opening, with the briefing from the session before.
+- `skill:step-back` harm: its readers advised a smaller plan, and the seat followed them against the
+  owner's requirement. The advice was sound on cost and silent on what the thing was for.
+- `skill:metacognition` changed: after the owner's correction, every constraint was given a holder
+  instead of a second smaller cut.
+- `skill:reason` changed: the choice of engine was put to a measurement and not to argument.
+- `skill:proportionality` held: reviews stayed at two rounds.
+- `skill:concept-exploration` changed: at the close it joined three separate incidents into one, a
+  mark read as the truth.
+- `skill:checkpoint` changed: the sweep found a page in this repository that is behind its source.
+- `skill:retrospective` missed: no moment asked for it, and the cost of planning before anything ran
+  deserves one when the first checks have run.
+
 ## 2026-12-23 — Callisto herds Radiance (d71bb0), Coordinator: what stops a command, and what a check can miss
 
 Written by an Implementer from the Coordinator's notes.
@@ -2949,3 +3012,69 @@ Written by an Implementer from the Coordinator's notes.
 - **In one trial, a whole reading before a wide edit paid** where a missed place would cost more
   than about 3 dollars to find later (one instance). Scope: that trial; the figure is its own, not
   a threshold.
+
+## 2026-12-23 — Eclipse lifts Dawn (2a9d34), Coordinator: sorting the rules
+
+Written by an Implementer from the Coordinator's notes. One piece of work, this day: twelve of the
+127 rule files were read as 189 duties, and each duty was given a proposed place.
+
+- **The words were kept and the places failed.** Two readers, a settler and a loss reader had
+  passed the lists. The loss reader held words against words and could not see a place. A later
+  reader asked of 70 duties whether everyone whom the duty binds reads the new place before the
+  act: for 37 the answer was no. Most kinds of started agent are shown one line for each rule;
+  Explore and Plan are shown none. An implementer is not sent to `start-right` (seen for it,
+  inferred for the other kinds). What worked was that question. It was asked of 70 of the 189
+  duties; the next reading asks it of every one.
+- **"No sentence was lost" was shown on paper only.** An outside reviewer asked what showed that
+  one agent would behave better, and nothing did. The next stage, already planned and priced, was
+  stopped on that question.
+- **Three trials ran before anybody opened the skill `experiment`.** Its step 4 wants the owner's
+  sign-off on the page before anything runs, "a pilot included", and none of the three had it.
+  They had gone by other names, such as a pilot, a reading and a comparison. The skill's
+  description names pilots and comparisons, so for two of the three the name of the work was
+  enough to find it.
+- **An estimate for a form not yet tried was several times too low.** The twelve rules were put at
+  9 to 19 dollars and cost 90.51, and 112.80 with the rounds that followed. A next wave of fifteen
+  rules was put at 23 to 29, and one of ten, once the twelve had been priced, at 86 to 103; neither
+  wave has run. The first reading alone cost 17.09, inside its estimate: what was missing was the
+  second reader, the settlers and the loss readers. An estimate for a new form names every step,
+  the checking included.
+- **A mend that wrote short texts afresh halved four duties that had been whole.** The duties had
+  been joined into short texts, and the mend answered most of the faults that a reader had named.
+  The second reading found the four new losses only because it looked beyond its own list. The mend
+  after that began by putting the first version's exact words back.
+- **A last fresh reader still found losses.** After two readers and a mend, somebody new held the
+  167 duties that name a guard or a ruling of the owner's against the final texts: 24 had lost a
+  condition or a part of their words, half of them by one shared omission. The readers before had
+  worked on texts that a mend then changed. What worked was one fresh reading after the last mend,
+  of the guards alone.
+- **Being told a duty went with keeping it, for two duties of the four compared.** From 21
+  December until a hook began to refuse such a write, implementer runs that wrote to GitHub always
+  did so as the bot in 5 of 107 where they had only the rule's name, in 50 of 74 where the brief or
+  the definition said it, and in 43 of 56 where some of the rule's text had come back to them from a
+  tool. One plain command in each call was broken in 1,730 of 1,809 calls, by 21 agents, before a
+  message of the owner's that gave the duty and its reason, and in 38 of 3,305 after it; that was
+  one message on one evening, so what it said cannot be told apart from who said it and how fresh it
+  was. For two others, a piped exit code and staging by wildcard, no such difference could be shown.
+  No cause is shown either: nobody gave the briefs out by chance, and whoever wrote the duty into
+  one may already have meant to use the bot.
+- **Waking agents after a pause cost more than their work.** They loaded their whole past again:
+  12.58 of the 19.04 dollars of one last round. A fresh agent given only the rows and the findings
+  was the cheaper way proposed; it was not tried. See the entry of 2026-12-22 on what an agent
+  costs: its context times its turns.
+
+## 2026-12-24 — Callisto herds Radiance (d71bb0), Coordinator: what a brief and a page are for
+
+Written by an Implementer from the Coordinator's notes. One piece of work, this day.
+
+- **Three briefs asked reviewers for a file that is not theirs to write.** A reviewer's
+  definition withholds the Write and Edit tools, so each report came in the hand-back, and somebody
+  else had to put it into a file. The briefs missed a stated duty: `coordinator.md`
+  (`.agent/sub-agents/templates/`) has reviewers return findings in the hand-back and an implementer
+  carry them to their record. What it changes: a brief says that the hand-back's text is what will
+  be posted, and names who writes the file for `merge-bot pull-request local-review --file`.
+- **A page for one person's hour was checked for its facts before its use** (one instance). It was
+  corrected three times for facts and grew each time. The first reader who was asked "can you do it
+  in the hour, from this page alone?" said no, and the page was then cut to a quarter. What it
+  changes: a page for a person's limited time is first read cold for its use, by somebody who is
+  asked that question, and only then checked for its facts.

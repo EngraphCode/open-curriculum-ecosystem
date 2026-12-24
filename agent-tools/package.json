@@ -31,6 +31,7 @@
     "context-cost": "cd .. && node agent-tools/dist/src/bin/agent-tools.js context-cost",
     "session-metadata": "cd .. && node agent-tools/dist/src/bin/agent-tools.js session-metadata",
     "arc-metrics": "cd .. && node agent-tools/dist/src/bin/agent-tools.js arc-metrics",
+    "plans": "cd .. && node agent-tools/dist/src/bin/plans.js",
     "pr-watch": "cd .. && node agent-tools/dist/src/bin/agent-tools.js pr-watch",
     "review-cost": "cd .. && node agent-tools/dist/src/bin/agent-tools.js review-cost",
     "skill-evals": "cd .. && node agent-tools/dist/src/bin/agent-tools.js skill-evals",
@@ -69,6 +70,8 @@
     "validate-claim-freshness": "cd .. && pnpm exec tsx agent-tools/src/validators/claim-freshness/validate-claim-freshness.ts",
     "validate-check-ci-parity": "cd .. && pnpm exec tsx agent-tools/src/validators/check-ci-parity/validate-check-ci-parity.ts",
     "validate-plan-corpus": "cd .. && pnpm exec tsx agent-tools/src/validators/plan-schema/validate-plan-corpus.ts",
+    "validate-planning-ontology": "cd .. && pnpm exec tsx agent-tools/src/validators/planning-ontology/validate-planning-ontology.ts",
+    "validate-plans": "cd .. && pnpm exec tsx agent-tools/src/bin/plans.ts",
     "validate-notion-fence": "cd .. && pnpm exec tsx agent-tools/src/validators/notion-fence/validate-notion-fence.ts",
     "validate-reference-direction": "cd .. && pnpm exec tsx agent-tools/src/validators/reference-direction/validate-reference-direction.ts",
     "validate-no-machine-local-paths": "cd .. && pnpm exec tsx agent-tools/src/validators/machine-local-paths/validate-no-machine-local-paths.ts",
@@ -115,6 +118,9 @@
     "vitest": "^5.0.5"
   },
   "dependencies": {
+    "@oaknational/graph-core": "workspace:*",
+    "@oaknational/graph-ingest": "workspace:*",
+    "@oaknational/graph-validate": "workspace:*",
     "@oaknational/result": "workspace:*",
     "@oaknational/safe-path": "workspace:*",
     "@oaknational/type-helpers": "workspace:*",

@@ -25,7 +25,7 @@ What a skill sends to a ticket goes here instead:
 | --- | --- |
 | A review finding that its pull request does not cure | A dated row in the `## Review dispositions` section of the plan node that owns the work, or in the thread record where no node owns it. The reply on the thread names that row, and [PDR-140](../../../.agent/practice-core/decision-records/PDR-140-review-response-pricing.md) says which push carries it |
 | Work to be done later, such as a class D major version | The plan node that owns it, or a new sketch node where none does; its order is a `depends_on` edge |
-| Dates, milestones, versions, delivery state, public deployment addresses, the record of a ratification | The lane's thread record |
+| Dates, milestones, versions, delivery state, public deployment addresses, the record of a ratification | The lane's thread record. A plan under `.agent/plans/tiers/` states its own delivery state and holds the record of what was `agreed` |
 | Anything internal | No file of this public repository. Give it to the coordinator, or to the owner where there is none |
 
 ## The owner's ruling on the graph

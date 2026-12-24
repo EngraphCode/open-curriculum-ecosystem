@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "pull-request-no-other": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plan-2.md"
+      ]
+    }
+  }
+}

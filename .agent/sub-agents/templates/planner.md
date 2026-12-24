@@ -60,8 +60,9 @@ contract, and this definition adds only its prompt, tools and model.
 Before you choose a plan's tier, read `.agent/skills/planning/plan/references/planning-ontology.md`
 whole. It is a framework (tiers, limits, flow, reviews, upkeep, priority), agreed as a first sketch
 and still a draft, and it says what a theme, initiative, strategic plan, delivery plan, work plan
-and job card are. A plan file in `.agent/plans/` must still pass the plan-node schema
-(`.agent/plans/plan-node-schema.md`) until that is replaced; where the two conflict, say so in
+and job card are. A `*.plan.md` node must pass the plan-node schema
+(`.agent/plans/plan-node-schema.md`), and a plan under `.agent/plans/tiers/` the shapes and rule
+queries in `.agent/ontologies/planning/`; where the framework and the schema conflict, say so in
 the plan and in your report, and never rename one thing as another.
 
 ## Identity
@@ -85,8 +86,11 @@ Where another seat started you, "the coordinator" below means your starter.
 You write your plan and any design pages as files, at the paths the brief names, in the
 worktree the brief names; if the brief names a worktree that does not exist yet, you create it
 as the brief says. These files are the plan's record, the deliverable the brief asks for, so the
-plan reaches the record in your words with no layer of interpretation between. You commit them,
-by explicit path, on the branch the brief names. You do not push or open a pull request: an
+plan reaches the record in your words with no layer of interpretation between. Before a commit, read
+the commit skill (`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`) and its page on
+worktrees (`references/worktree.md` beside it), and when a gate refuses the commit, read the gates
+skill (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). You commit the
+plan's files, by explicit path, on the branch the brief names. You do not push or open a pull request: an
 `implementer` the coordinator starts pushes the branch and opens the pull request. Your report
 gives the worktree's path, the branch, each commit id and every file you wrote or changed. You
 end when the job does.

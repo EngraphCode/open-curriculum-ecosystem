@@ -34,6 +34,8 @@ export interface PageFacts {
 
 /** As Markdown has it: up to three spaces before, and a space, a tab or nothing after. */
 const HEADING = /^ {0,3}##(?=[ \t]|$)/u;
+/** Hashes may close a heading too, after a space: `## Job ##` is "Job". */
+const CLOSING_HASHES = /(?:^|\s)#+$/u;
 const LOWER_HEADING = /^ {0,3}#{3,6}(?=[ \t]|$)/u;
 
 /**
@@ -77,7 +79,7 @@ function splitSections(lines: readonly PageLine[]): readonly Section[] {
   const sections: Section[] = [];
   for (const line of lines) {
     if (line.block === undefined && HEADING.test(line.text)) {
-      const heading = line.text.replace(HEADING, '').trim();
+      const heading = line.text.replace(HEADING, '').trim().replace(CLOSING_HASHES, '').trim();
       sections.push({ heading, start: line, lines: [] });
     } else {
       sections.at(-1)?.lines.push(line);

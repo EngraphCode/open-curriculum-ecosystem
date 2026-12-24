@@ -5,12 +5,13 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this whole before choosi
 ## Status
 
 A draft: the owner agreed it as a first sketch, and it is incomplete. It is a framework that
-planning is held to. It is prose only until its planned step brings it to structured data, as
+planning is held to. Its structured form, which
 [PDR-145](../../../../practice-core/decision-records/PDR-145-schemas-and-ontologies-are-structured-data.md)
-requires. That form is to be OWL, SHACL and SPARQL in Turtle.
+requires, is in `.agent/ontologies/planning/`: its shapes and rule queries are the one source of the
+constraints on a plan under `.agent/plans/tiers/`.
 
-A plan file in `.agent/plans/` still has to pass the
-[plan-node schema](../../../../plans/plan-node-schema.md) until that is replaced. The two differ
+A `*.plan.md` node has to pass the
+[plan-node schema](../../../../plans/plan-node-schema.md) instead. The framework and that schema differ
 on these terms; where a plan meets one, say so, and never rename one thing as another:
 
 - A strategic plan is completable here; the schema, and the skill's own table of node types, call it

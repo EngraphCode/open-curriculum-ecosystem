@@ -7,10 +7,12 @@ pdr_kind: governance
 **Status**: Accepted (owner-directed, 2026-12-20); amended 2026-12-20 — the file moves to
 `.agent/sub-agents/`, beside the agent definitions, and stays a Core member; amended 2026-12-22
 (owner-directed): clause 6 names the work the Director does itself; amended 2026-12-23
-(owner-directed): clause 6 adds the merge of a finished pull request; amended 2026-12-23: the
-Coordinator, one for each lane, takes the Director's place in clauses 1 and 6, with the Lead
-Coordinator as its variant, and the delivery lead goes (the owner approved that day that no Director
-role is defined and that the delivery lead is dropped; the wording is agents')
+(owner-directed): clause 6 adds the merge of a finished pull request; amended 2026-12-24: the
+Coordinator, one for each lane, takes the Director's place in clauses 1 and 6 and in the rationale,
+with the Lead Coordinator as its variant, and the delivery lead goes, because several Coordinators
+now work side by side, which a contract for one Director did not allow for (the owner approved on
+2026-12-23 that no Director role is defined and that the delivery lead is dropped; the wording is
+agents')
 **Date**: 2026-12-20
 **Supersedes**: [PDR-071](PDR-071-coordinator-allocates-without-gating.md),
 [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md),

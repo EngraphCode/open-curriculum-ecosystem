@@ -19,7 +19,12 @@ scoped to the steps the retiring seat itself can execute, steps 2–6
 with Moment 1 interleaved; step 7 is the receiver's Moment 2;
 amended 2026-09-25 — the intersection starts on the owner's call,
 never on a context reading, per PDR-063;
-amended 2026-12-22 — both moments may be direct messages)
+amended 2026-12-22 — both moments may be direct messages;
+amended 2026-12-24 — the seat handed over is the Coordinator of
+`.agent/sub-agents/roles.md`, no longer the Director, because several
+Coordinators now work side by side, one for each lane (the owner
+approved on 2026-12-23 that no Director role is defined; the wording
+is agents'))
 **Related**:
 `.agent/sub-agents/roles.md`
 (the roles; the coordinator handed over here is the Coordinator defined there);

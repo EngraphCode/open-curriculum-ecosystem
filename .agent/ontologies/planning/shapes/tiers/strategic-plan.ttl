@@ -1,0 +1,146 @@
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# The rules of the strategic plan: its fields, its sections, and nothing of another tier. What is inside a part,
+# such as a review, is in ../shared.ttl.
+
+rule:strategic-plan a sh:NodeShape ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:property
+    rule:strategic-plan-title ,
+    rule:strategic-plan-themes ,
+    rule:strategic-plan-state ,
+    rule:strategic-plan-place ,
+    rule:strategic-plan-serves ,
+    rule:strategic-plan-criteria ,
+    rule:strategic-plan-reviews ,
+    rule:strategic-plan-agreed ,
+    rule:strategic-plan-section-outcome ,
+    rule:strategic-plan-section-not-done ,
+    rule:strategic-plan-section-who-gains ,
+    rule:strategic-plan-section-when-it-stops ,
+    rule:strategic-plan-section-settled-here ,
+    rule:strategic-plan-section-generated .
+
+# ================================================================ the front matter
+
+rule:strategic-plan-title a sh:PropertyShape ;
+  sh:path plan:title ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:string ;
+  sh:message "A strategic plan has exactly one `title`, in words. Put one that is all digits in quotes." .
+
+# Whether a name is on the list is the rule theme-not-listed.
+rule:strategic-plan-themes a sh:PropertyShape ;
+  sh:path ( plan:hasTheme [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+  sh:nodeKind sh:IRI ;
+  sh:message "One of the `themes` is not a name. Write each as a name from the repository's list of themes, or take it out." .
+
+rule:strategic-plan-state a sh:PropertyShape ;
+  sh:path plan:state ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:class plan:StrategicPlanState ;
+  sh:message "A strategic plan has exactly one `state`: sketch, active or closed." .
+
+rule:strategic-plan-place a sh:PropertyShape ;
+  sh:path plan:place ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:integer ;
+  sh:minInclusive 1 ;
+  sh:message "A strategic plan has exactly one `place`, a whole number from 1 up: its place among the strategic plans of its initiative." .
+
+# A sketch may have an appetite and need not. A plan whose `state` is missing or wrong is no sketch.
+rule:strategic-plan-appetite a sh:NodeShape ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:or (
+    [ sh:path plan:state ; sh:hasValue plan:sketch ]
+    [ sh:path plan:appetite ; sh:minCount 1 ]
+  ) ;
+  sh:node [
+    sh:property [
+      sh:path plan:appetite ;
+      sh:maxCount 1 ;
+      sh:datatype xsd:integer ;
+      sh:minInclusive 1 ;
+      sh:maxInclusive 4
+    ]
+  ] ;
+  sh:message "A strategic plan has one `appetite`, a whole number from 1 to 4: how many delivery plans it may have. Only a plan with `state: sketch` may leave it out." .
+
+rule:strategic-plan-serves a sh:PropertyShape ;
+  sh:path plan:serves ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:class plan:Initiative ;
+  sh:message "A strategic plan serves exactly one initiative. Write in `serves` the `id` of that initiative, and of no other plan and no theme." .
+
+rule:strategic-plan-criteria a sh:PropertyShape ;
+  sh:path plan:hasCriterion ;
+  sh:minCount 1 ;
+  sh:message "A strategic plan has no `criteria`. Give it at least one, with its `id`, `text`, `accepted` and `proofs`." .
+
+rule:strategic-plan-reviews a sh:PropertyShape ;
+  sh:path plan:hasReview ;
+  sh:minCount 1 ;
+  sh:message "A strategic plan has no `reviews`. Give it at least one, with its `perspective`, `reviewer` and `moment`." .
+
+rule:strategic-plan-agreed a sh:PropertyShape ;
+  sh:path plan:agreed ;
+  sh:maxCount 1 ;
+  sh:message "A strategic plan has at most one `agreed`. Keep the one that holds now." .
+
+# ================================================================ the sections of the page
+
+rule:strategic-plan-section-outcome a sh:PropertyShape ;
+  sh:path plan:outcome ;
+  sh:minCount 1 ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "The heading `## Outcome` is missing, or nothing stands under it. Write there the one outcome that is bet on." .
+
+rule:strategic-plan-section-not-done a sh:PropertyShape ;
+  sh:path plan:notDone ;
+  sh:minCount 1 ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "The heading `## Not done` is missing, or nothing stands under it. Write there what is left out on purpose, with the reason." .
+
+rule:strategic-plan-section-who-gains a sh:PropertyShape ;
+  sh:path plan:whoGains ;
+  sh:minCount 1 ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "The heading `## Who gains` is missing, or nothing stands under it. Write there each user, and what they can then do." .
+
+rule:strategic-plan-section-when-it-stops a sh:PropertyShape ;
+  sh:path plan:whenItStops ;
+  sh:minCount 1 ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "The heading `## When it stops` is missing, or nothing stands under it. Write there what would end the bet." .
+
+rule:strategic-plan-section-settled-here a sh:PropertyShape ;
+  sh:path plan:settledHere ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "Nothing stands under the heading `## Settled here`. Write there each decision that this plan makes, with its reason, or take the heading out." .
+
+rule:strategic-plan-section-generated a sh:PropertyShape ;
+  sh:path plan:generated ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "Nothing stands under the heading `## Generated`. Write there the list that a program makes, between its markers, or take the heading out." .
+
+# ================================================================ nothing else
+
+# What a program adds to every plan is allowed: rdf:type, plan:heldIn, plan:lineCount, plan:characterCount.
+rule:strategic-plan-no-other a sh:NodeShape ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:title plan:hasTheme plan:state plan:place plan:appetite plan:serves
+    plan:hasCriterion plan:hasReview plan:agreed
+    plan:outcome plan:notDone plan:whoGains plan:whenItStops plan:settledHere plan:generated
+  ) ;
+  sh:message "A strategic plan holds a field or a heading of another tier. It has `title`, `themes`, `state`, `place`, `appetite`, `serves`, `criteria`, `reviews` and `agreed`, and the headings Outcome, Not done, Who gains, When it stops, Settled here and Generated. Take out whatever else is there." .

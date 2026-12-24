@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "strategic-plan-appetite": {
+      "severity": "error",
+      "places": [
+        "alpha/strategic-plan-3.md"
+      ]
+    }
+  }
+}

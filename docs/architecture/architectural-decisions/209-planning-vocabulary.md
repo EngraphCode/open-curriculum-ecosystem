@@ -44,6 +44,13 @@ are realised in this repo as follows:
 > by its coherence surface plus the intent that spans it (`.agent/sub-agents/roles.md`
 > §Lanes) and spans one or more delivery plans and tickets,
 > which are its steps.
+>
+> **Amended 2026-12-24 (plans under `tiers/`):** a **plan** is now either a
+> `*.plan.md` node, as above, or a file under `.agent/plans/tiers/`, governed
+> by the shapes and rule queries in `.agent/ontologies/planning/`. That Linear
+> projects delivery state holds of `*.plan.md` nodes alone, because the plans
+> under `tiers/` state it themselves. This entry records a fact, and claims no
+> ruling of the owner.
 
 - **Collection** — a domain grouping under `.agent/plans/<collection>/`, with its own README and
   roadmap (ADR-117).

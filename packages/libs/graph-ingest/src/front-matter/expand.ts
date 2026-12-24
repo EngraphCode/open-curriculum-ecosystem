@@ -17,11 +17,8 @@ import {
   type JsonLdObject,
 } from '@oaknational/graph-core/jsonld';
 import { err, ok, type Result } from '@oaknational/result';
-// The default import is the one plain `node` can link: jsonld is CommonJS. It is
-// spelled in braces because `import jsonld from 'jsonld'` makes
-// `import-x/no-named-as-default-member` warn at each use of a `jsonld` member.
-import { default as jsonld } from 'jsonld';
 
+import { jsonLdRuntime } from '../json-ld-runtime.js';
 import { toError } from '../to-error.js';
 import { unrealDate } from './real-dates.js';
 import type { FrontMatterMap, FrontMatterNode } from './types.js';
@@ -41,7 +38,7 @@ export interface ExpandedPlan {
 }
 
 /** An empty list; a word that was made into no address; a date, or a date and time, that there is not; a time with no zone. */
-export type Loss = 'list' | 'word' | 'date' | 'time' | 'zone';
+export type Loss = 'list' | 'word' | 'date' | 'time' | 'fraction' | 'zone';
 
 export interface ExpandFailure {
   readonly message: string;
@@ -73,7 +70,7 @@ export async function expandPlan(
     '@context': [context, { '@base': `${base}${id}` }],
   };
   try {
-    const document = await jsonld.expand(plan, OPTIONS);
+    const document = await jsonLdRuntime.expand(plan, OPTIONS);
     const found = { addresses: new Set<string>(), losses: new Set<Loss>() };
     for (const node of document) {
       readExpanded(node, '', found);

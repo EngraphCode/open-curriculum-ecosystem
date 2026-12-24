@@ -1,0 +1,20 @@
+{
+  "rows": [
+    9,
+    133
+  ],
+  "breaks": {
+    "cap-inactive-initiatives": {
+      "severity": "warning",
+      "places": [
+        "all plans"
+      ]
+    },
+    "cap-inactive-initiatives-by-two": {
+      "severity": "error",
+      "places": [
+        "all plans"
+      ]
+    }
+  }
+}

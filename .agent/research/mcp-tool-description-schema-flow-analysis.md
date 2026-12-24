@@ -2,7 +2,7 @@
 
 **Date**: November 18, 2024  
 **Scope**: OpenAPI Schema → SDK Generation → MCP Server Registration  
-**Status**: Research & Analysis Complete
+**Status**: History. For the present design read the code, starting with the generator in `packages/sdks/oak-sdk-codegen/code-generation/typegen/mcp-tools/`.
 
 ---
 

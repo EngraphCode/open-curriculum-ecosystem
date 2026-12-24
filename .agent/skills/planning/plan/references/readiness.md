@@ -13,9 +13,11 @@ is otherwise found at review, after the work.
 The owner, 2026-12-13, verbatim: "Building is not designing, designing happens first, then a
 decision compete implementation plan with acceptance criteria and a definition of done, then
 building work happens according to that plan, then review." A brief that leaves a design
-choice to the builder ("choose how to build it") hands the builder the design. In that case
-the builder made the choice under the estate's rules alone, and the owner's word then removed
-the whole mechanism it had built. A choice of mechanism belongs in the design, and the plan names it before the brief goes out.
+choice to the builder ("choose how to build it") hands the builder the design. The
+owner's words came of such a case, the first units of a library of low-level building blocks:
+the builder, left to find the design, had each value checked again at runtime at every step, a
+choice it made under the estate's rules alone, and the owner's word then removed that whole
+mechanism. A choice of mechanism belongs in the design, and the plan names it before the brief goes out.
 Where a delivery node is authored by its implementer at pickup, the mechanism is already
 fixed in the ratified strategic node or design it serves; a delivery node that would choose
 one goes back for ratification before the build. Prediction: no builder's mechanism is removed by the owner
@@ -33,7 +35,9 @@ State in the plan where the
 shape, landing-path, and vendor-literal clauses fire.
 
 Ratification itself is the owner's act: present the sketch, receive the
-word, land the stamp with `ratified_where` pointing at it. The
+word, land the stamp of a `*.plan.md` node with `ratified_where` pointing
+at it, or, in a plan under `.agent/plans/tiers/`, `agreed` with the time
+(`at`) and the place where the word is (`where`). The
 precedent for one numbered list taking one word is PR #959's "Ratify all
 thirteen", 2026-09-03, on the estate's earlier one-word precedent over an
 enumerated scope.

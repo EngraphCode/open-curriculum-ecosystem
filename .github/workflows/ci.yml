@@ -24,6 +24,7 @@ name: CI
 #   install            — warms the pnpm store cache
 #     static-checks    — needs install (no build): format, markdown, shell, validators,
 #                        and the agent-tools unit tests, which read the repository's Markdown
+#     planning-ontology — needs install (no build): the cases of the planning ontology
 #     change-scope     — needs install (no build): is this pull request Markdown-only?
 #       schema-drift   — needs change-scope: ADVISORY verdict
 #         schema-drift-status — needs schema-drift: ADVISORY, publishes the commit status
@@ -33,8 +34,8 @@ name: CI
 #         knip-depcruise — needs build: unused-code + dependency-direction checks
 #         browser-tests  — needs build: e2e, ui, a11y, widget suites (Playwright)
 # On a Markdown-only pull request every job under `change-scope` skips, so only
-# secret-scan, install, static-checks and change-scope run, then the
-# run-quality-gates fan-in. Pushes to `main` run every job.
+# secret-scan, install, static-checks, planning-ontology and change-scope run,
+# then the run-quality-gates fan-in. Pushes to `main` run every job.
 
 on:
   push:
@@ -55,10 +56,11 @@ concurrency:
 
 # Permissions are declared per job (least privilege; Sonar githubactions:S8264):
 # the checkout jobs get `contents: read`, the aggregator needs none. The jobs
-# that run turbo also take `id-token: write`: the Turbo remote cache is reached
-# by GitHub OIDC (the setup-turborepo-remote-cache-action exchanges the job's
-# OIDC token for a short-lived Vercel token, sets TURBO_TOKEN and TURBO_TEAM for
-# the following steps, and revokes the token when the job ends), so no
+# that run turbo, but for planning-ontology, also take `id-token: write`: the
+# Turbo remote cache is reached by GitHub OIDC (the
+# setup-turborepo-remote-cache-action exchanges the job's OIDC token for a
+# short-lived Vercel token, sets TURBO_TOKEN and TURBO_TEAM for the following
+# steps, and revokes the token when the job ends), so no
 # long-lived TURBO_TOKEN secret is read here.
 
 jobs:
@@ -139,8 +141,8 @@ jobs:
 
   # Whether this pull request is a Markdown-only change: every changed path a
   # Markdown (`.md`) file, at any depth. Such a pull request runs only the
-  # gates that check Markdown (secret-scan and static-checks), and the jobs
-  # that need this one skip. The verdict is computed from the diff, never
+  # gates that check Markdown (secret-scan, static-checks and
+  # planning-ontology), and the jobs that need this one skip. The verdict is computed from the diff, never
   # declared: on a pull request the checkout is the merge commit, so
   # `HEAD^1..HEAD` is exactly what the pull request changes against its base.
   # Every other event leaves the output empty, and an empty output runs every
@@ -221,6 +223,24 @@ jobs:
       # were built by the install's bootstrap.
       - name: Unit-test agent-tools
         run: pnpm --filter @oaknational/agent-tools test
+
+  # The cases of the planning ontology: each rule is run over an invented set of
+  # plans, and the list of themes is held to its page. A job of its own, so that no
+  # other check waits for it. It does not need `change-scope`: the cases and the
+  # list of themes are Markdown, so it runs on a Markdown-only pull request too.
+  # It runs turbo without the remote cache, and so takes no `id-token: write`.
+  planning-ontology:
+    name: planning-ontology
+    permissions:
+      contents: read
+    needs: install
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - name: Run the cases of the planning ontology
+        run: pnpm planning-ontology:check
 
   # Warms the Turbo remote cache (sdk-codegen + build) so the build-dependent
   # jobs below get a FULL TURBO cache hit instead of rebuilding. Skipped on a
@@ -595,6 +615,7 @@ jobs:
       - install
       - change-scope
       - static-checks
+      - planning-ontology
       - build
       - schema-drift
       - schema-drift-status

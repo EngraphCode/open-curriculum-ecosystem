@@ -1,0 +1,47 @@
+# The slot that a work plan takes in a delivery plan, where it restores something. It is a query and no
+# shape, since it asks whether any delivery plan, in any repository that was read, is live.
+#
+# On every work plan, a slot is that of one delivery plan, and does not stand beside `serves`. On one with
+# no `closed`, that delivery plan is live, and one that restores has a slot while there is a live one. A
+# slot with neither `serves` nor `restores` is the fault of work-plan-parent.
+#
+# Each plan gives one row. A message is a whole text, so it is never left without a value.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:WorkPlan .
+  OPTIONAL { ?subject plan:closing ?closing }
+  BIND(!BOUND(?closing) AS ?open)
+  BIND(EXISTS { ?subject plan:takesSlotOf ?any . ?subject plan:serves ?parent } AS ?besideServes)
+  BIND(EXISTS {
+    ?subject plan:takesSlotOf ?one , ?other .
+    FILTER(!sameTerm(?one, ?other))
+  } AS ?two)
+  BIND(EXISTS {
+    ?subject plan:takesSlotOf ?wrong .
+    FILTER NOT EXISTS { ?wrong a plan:DeliveryPlan }
+  } AS ?wrongTier)
+  BIND(EXISTS {
+    ?subject plan:takesSlotOf ?ended .
+    FILTER NOT EXISTS { ?ended plan:state plan:live }
+  } AS ?notLive)
+  BIND(EXISTS {
+    ?subject plan:restores ?thing .
+    ?live a plan:DeliveryPlan ; plan:state plan:live .
+    FILTER NOT EXISTS { ?subject plan:takesSlotOf ?none }
+  } AS ?missing)
+  FILTER(?besideServes || ?two || ?wrongTier || (?open && (?notLive || ?missing)))
+  BIND(sh:Violation AS ?severity)
+  BIND(IF(?besideServes,
+      "A work plan with `serves` has no `takes_slot_of`, since it counts in the delivery plan that it serves. Take out `takes_slot_of`, or take out `serves` where the work plan restores something.",
+    IF(?two,
+      "A work plan takes the slot of one delivery plan, and this one has more than one `takes_slot_of`. Keep one.",
+    IF(?wrongTier,
+      "The `takes_slot_of` of a work plan is the `id` of one delivery plan, and of nothing else. Write that of a delivery plan with `state: live`.",
+    IF(?notLive,
+      "This work plan is not closed, and its `takes_slot_of` is a delivery plan that is not live. If its `state` is misspelt, mend that first. Write the `id` of one with `state: live` or, where none is live, take out `takes_slot_of` and `number`.",
+      "This work plan has `restores`, and a delivery plan is live, so it takes a slot of one. Add `takes_slot_of`, with the `id` of a delivery plan that has `state: live`, and a `number`."
+    )))) AS ?message)
+}

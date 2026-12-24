@@ -1,0 +1,21 @@
+{
+  "rows": [
+    41,
+    47,
+    133
+  ],
+  "breaks": {
+    "appetite-reached": {
+      "severity": "warning",
+      "places": [
+        "beta/strategic-plan-2.md"
+      ]
+    },
+    "cap-appetite": {
+      "severity": "warning",
+      "places": [
+        "beta/strategic-plan-2.md"
+      ]
+    }
+  }
+}

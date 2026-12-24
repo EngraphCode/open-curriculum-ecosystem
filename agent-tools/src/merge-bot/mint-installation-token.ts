@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 import { parseWithSchema } from '../core/schema-parse.js';
 import { err, ok, type Result } from '@oaknational/result';
+import { readTokenAnswer, type TokenAnswer } from './mint-token-answer.js';
 import type { TokenPermissions } from './token-scopes.js';
 
 /**
@@ -26,11 +27,6 @@ const JWT_BACKDATE_SECONDS = 60;
 const JWT_LIFETIME_SECONDS = 540;
 
 const INSTALLATION_SCHEMA = z.object({ id: z.number().int().positive() });
-
-const INSTALLATION_TOKEN_SCHEMA = z.object({
-  token: z.string().min(1),
-  expires_at: z.string().min(1),
-});
 
 /**
  * GitHub's error-body shape. Only `message` is relied on, and only to enrich
@@ -212,7 +208,7 @@ export async function mintInstallationToken(input: {
   readonly permissions: TokenPermissions;
   readonly apiBaseUrl?: string;
   readonly fetchImpl: GithubApiFetch;
-}): Promise<Result<{ token: string; expiresAt: string }, Error>> {
+}): Promise<Result<TokenAnswer, Error>> {
   const base = input.apiBaseUrl ?? 'https://api.github.com';
   const sent = await sendGithubRequest(
     input.fetchImpl,
@@ -238,13 +234,5 @@ export async function mintInstallationToken(input: {
     );
   }
   const body = await readJsonBody(response, 'POST /app/installations/{id}/access_tokens');
-  if (!body.ok) {
-    return body;
-  }
-  const parsed = parseWithSchema({
-    label: 'POST /app/installations/{id}/access_tokens',
-    schema: INSTALLATION_TOKEN_SCHEMA,
-    value: body.value,
-  });
-  return parsed.ok ? ok({ token: parsed.value.token, expiresAt: parsed.value.expires_at }) : parsed;
+  return body.ok ? readTokenAnswer(body.value) : body;
 }

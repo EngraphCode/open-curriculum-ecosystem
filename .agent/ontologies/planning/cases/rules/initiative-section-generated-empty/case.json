@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "initiative-section-generated": {
+      "severity": "error",
+      "places": [
+        "beta/initiative-5.md"
+      ]
+    }
+  }
+}

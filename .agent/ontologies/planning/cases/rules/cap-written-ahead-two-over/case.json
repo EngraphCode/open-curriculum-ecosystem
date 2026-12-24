@@ -1,0 +1,20 @@
+{
+  "rows": [
+    44,
+    133
+  ],
+  "breaks": {
+    "cap-written-ahead": {
+      "severity": "warning",
+      "places": [
+        "alpha/strategic-plan-1.md"
+      ]
+    },
+    "cap-written-ahead-by-two": {
+      "severity": "error",
+      "places": [
+        "alpha/strategic-plan-1.md"
+      ]
+    }
+  }
+}

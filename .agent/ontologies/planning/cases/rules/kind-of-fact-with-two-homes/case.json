@@ -1,0 +1,13 @@
+{
+  "rows": [
+    131
+  ],
+  "breaks": {
+    "kind-two-homes": {
+      "severity": "error",
+      "places": [
+        "in no plan (https://example.org/oce/planning#jobToDo)"
+      ]
+    }
+  }
+}

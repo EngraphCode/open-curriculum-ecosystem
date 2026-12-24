@@ -1,0 +1,4 @@
+In progress (0 live delivery plans)
+- Under no live delivery plan
+  - The search itself (alpha/work-plan-2.md): taken by sample-agent-2 (Implementer) since 2026-12-23T12:28:40Z
+  - Find the cold evenings (beta/work-plan-10.md): taken by sample-agent-5 (Implementer) since 2026-12-23T12:32:15Z

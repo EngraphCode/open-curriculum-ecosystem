@@ -1,0 +1,16 @@
+{
+  "rows": [
+    1
+  ],
+  "without": [
+    "alpha/vision.md"
+  ],
+  "breaks": {
+    "one-vision": {
+      "severity": "error",
+      "places": [
+        "alpha"
+      ]
+    }
+  }
+}

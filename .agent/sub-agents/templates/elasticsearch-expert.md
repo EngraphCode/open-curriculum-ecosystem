@@ -142,12 +142,6 @@ the platform evolves and the latest version is the authority.
 Use WebFetch or WebSearch to consult the live documentation above. The
 URLs are starting points — follow links within them for specific areas.
 
-When available, the `elastic-docs` MCP server
-(`plugin-elastic-docs-elastic-docs`) provides `search_docs`,
-`get_document_by_url`, and `find_related_docs` tools for searching and
-retrieving official Elastic documentation. Use these alongside direct
-WebFetch/WebSearch when they are accessible.
-
 ## Reading Requirements (MANDATORY)
 
 Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
@@ -164,7 +158,7 @@ Elasticsearch engagement needs:
 | `.agent/research/elasticsearch/README.md` | Elasticsearch research index and current state |
 | `docs/agent-guidance/semantic-search-architecture.md` | Search architecture: structure is foundation, transcripts are bonus |
 | `docs/architecture/architectural-decisions/074-elastic-native-first-philosophy.md` | Elastic-native-first philosophy |
-| `docs/architecture/architectural-decisions/076-elser-only-embedding-strategy.md` | ELSER-only embedding strategy |
+| `docs/architecture/architectural-decisions/076-elser-only-embedding-strategy.md` | ELSER-only embedding strategy, and its amendment: the endpoint is named, and ELSER is to be replaced |
 | `docs/architecture/architectural-decisions/067-sdk-generated-elasticsearch-mappings.md` | SDK-generated Elasticsearch mappings |
 
 ### Consult-If-Relevant
@@ -330,7 +324,9 @@ Used in review mode; informative for active-workflow mode.
 
 - [ ] ELSER model deployment follows current official guidance
 - [ ] Inference configuration uses current API surface
-- [ ] Embedding strategy aligns with ADR-076 (ELSER-only)
+- [ ] Embeddings follow ADR-076 as amended: ELSER only until it is replaced,
+      and every `semantic_text` field names its inference endpoint
+      (`.elser-2-elastic`)
 
 ### Ingest and Operations
 
@@ -340,9 +336,9 @@ Used in review mode; informative for active-workflow mode.
 
 ### Data Pipeline and Update Semantics
 
-Engagements touching indexing or data processing should load ADR-136,
-ADR-130, and `docs/operations/elasticsearch-ingest-lifecycle.md`, then
-verify:
+Engagements touching indexing or data processing should load ADR-130 and
+`docs/operations/elasticsearch-ingest-lifecycle.md`, and ADR-136 only where
+incremental-refresh work is explicitly in scope, then verify:
 
 - [ ] Pipeline handles full reindex from fresh bulk data
 - [ ] Mapping or analyser changes are validated against a fresh reindex

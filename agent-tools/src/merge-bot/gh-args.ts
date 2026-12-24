@@ -1,8 +1,9 @@
-import { err, ok, type Result } from '@oaknational/result';
+import { ok, type Result } from '@oaknational/result';
 import { typeSafeHasOwn, typeSafeKeys } from '@oaknational/type-helpers';
 
 import { printable } from '../pr-watch/printable.js';
 import { GH_COMMANDS, type GhCommand, type GhCommandName, type OptionKind } from './gh-commands.js';
+import { readValue, refusal, severalValuesHint } from './gh-values.js';
 
 /**
  * The argv contract of `merge-bot gh`: an optional `--repo`, an optional
@@ -33,26 +34,6 @@ export interface GhRequest {
 export const BODY_FLAG = '--body-file';
 
 const NUMBER = /^[1-9]\d*$/u;
-
-/** What a value of each kind looks like, and how a refusal says so. */
-const VALUES: Readonly<
-  Record<Exclude<OptionKind, 'switch'>, { readonly shape: RegExp; readonly is: string }>
-> = {
-  text: { shape: /^[^]*$/u, is: 'a value' },
-  branch: { shape: /^[^\s-]\S*$/u, is: 'the name of a branch' },
-  file: { shape: /^(?!-$)[^]+$/u, is: 'the path of a file (not -, standard input)' },
-  labels: { shape: /^[^]+$/u, is: 'labels with commas between them' },
-  logins: {
-    shape: /^@?[\w-]+(?:\/[\w.-]+)?(?:,@?[\w-]+(?:\/[\w.-]+)?)*$/u,
-    is: 'logins with commas between them',
-  },
-  fields: { shape: /^[A-Za-z]+(?:,[A-Za-z]+)*$/u, is: 'field names with commas between them' },
-  commit: { shape: /^[0-9a-f]{40}$/u, is: 'a full commit id of 40 characters' },
-};
-
-function refusal(message: string): Result<never, Error> {
-  return err(new Error(message));
-}
 
 /** Whether a word is gh's own way to name a repository, which stands elsewhere here. */
 function namesRepo(word: string): boolean {
@@ -116,26 +97,6 @@ function kindOf(name: GhCommandName, flag: string): Result<OptionKind, Error> {
     : ok(kind);
 }
 
-/**
- * An option's value, once it looks like one of its kind. A separate word that
- * begins with `-` is a forgotten value, never one that anyone meant.
- */
-function readValue(
-  flag: string,
-  kind: Exclude<OptionKind, 'switch'>,
-  joined: string | undefined,
-  next: string | undefined,
-): Result<string, Error> {
-  if (joined === undefined && next?.startsWith('-') === true) {
-    return refusal(
-      `${flag} needs a value, got "${printable(next)}"; one that begins with - is joined: ${flag}=<value>`,
-    );
-  }
-  const value = joined ?? next;
-  const { shape, is } = VALUES[kind];
-  return value !== undefined && shape.test(value) ? ok(value) : refusal(`${flag} needs ${is}`);
-}
-
 /** Read the option at the head of `words`; `used` is how many words it takes. */
 function readOption(
   name: GhCommandName,
@@ -171,9 +132,9 @@ function readOptions(
     }
     const { option, used } = read.value;
     if (options.some((given) => given.name === option.name)) {
-      return refusal(
-        `${option.name} is given more than once; several labels or logins go in one value, with commas between them`,
-      );
+      const kind = kindOf(name, option.name);
+      const hint = kind.ok ? severalValuesHint(kind.value) : '';
+      return refusal(`${option.name} is given more than once${hint}`);
     }
     options.push(option);
     at += used;

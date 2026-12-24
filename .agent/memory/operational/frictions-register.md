@@ -4954,7 +4954,8 @@ has not read the code behind any of them.
 - **Candidate cure**: `edit --pr <n> --body-file <path>` (and `--title`), with the refusals
   `open` already has for an empty file.
 - **Target surface**: agent-tools `merge-bot`.
-- **Status**: open (one instance).
+- **Status**: closed 2026-12-24: `merge-bot gh -- pr edit` takes `--title` and `--body-file`
+  as the bot (`agent-tools/src/merge-bot/gh-commands.ts`).
 - **Owner direction status**: unsolicited (a seat's observation).
 
 ### F-306 — `claims heartbeat` required `--now`, and its failure is easy to miss (2026-11-28)
@@ -5129,7 +5130,7 @@ consolidating seat has not reproduced any of them.
 - **Target surface**: the hook policy's command matcher.
 - **Second instance**: 2026-12-10 (Lichen spins Canopy, `157846`): the same refusal of a
   `grep` for the eval tool's name; a pattern with one letter in brackets passed.
-- **Status**: open (one instance).
+- **Status**: open (two instances).
 - **Owner direction status**: unsolicited.
 
 ### F-316 — `validate-no-machine-local-paths` fails on a tracked file deleted from the tree but not from the index (2026-11-30)
@@ -5157,7 +5158,7 @@ consolidating seat has not reproduced any of them.
   place by the identity that opened it.
 - **Candidate cure**: not chosen.
 - **Target surface**: `merge-bot pull-request`.
-- **Status**: open (one instance).
+- **Status**: closed 2026-12-24 by `merge-bot gh -- pr edit --body-file`, as F-305.
 - **Owner direction status**: unsolicited.
 
 ### F-318 — `pr state` reads an outstanding review request on the head as unowed (2026-12-10)
@@ -5184,7 +5185,8 @@ consolidating seat has not reproduced any of them.
 - **Candidate cure**: skip the lane count when the head being opened is a `coordination/`
   branch.
 - **Target surface**: `merge-bot pull-request open`.
-- **Status**: open (one instance).
+- **Status**: closed 2026-12-24: since `4d36a1921` the open reports the lane count and refuses
+  no pull request on it (`agent-tools/src/merge-bot/pull-request-open.ts`).
 - **Owner direction status**: unsolicited.
 
 ### F-320 — `skill-use report --session` takes one id, so a forked session reports in parts (2026-12-12)
