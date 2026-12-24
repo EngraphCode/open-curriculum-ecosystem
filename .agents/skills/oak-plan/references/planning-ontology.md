@@ -119,7 +119,9 @@ is done, the command prints the work as ready while what it needs is not there.
 - **One parent.** Each delivery plan serves exactly one strategic plan and names which of its criteria
   it advances. One for upkeep serves instead what it restores or keeps, but for a batch of maintenance,
   which serves the strategic plan that it keeps and need not name a criterion (see Upkeep). At its step
-  back a delivery plan records what checkable evidence about its strategic plan's criteria changed.
+  back a delivery plan records who has now done what they could not do before, and did not build it, or
+  what the work showed that changes what is done next. Either is an advance; a criterion that only came
+  nearer is none.
 - **Appetite.** At most four delivery plans, fixed when the strategic plan is written. It may be set
   lower and is never raised. When a strategic plan is split, what the owner is shown says how many
   delivery plans the whole has started, how many its parts now ask for in all, and whether that is
