@@ -184,7 +184,8 @@ owner is at the keyboard.
    entry prompt waited, so the switch met a dead watcher. After ANY
    residency switch, verify each monitor first-hand and re-arm inside
    the worktree by the resident arm above; an n=1 seat covers the gap
-   with `comms list --since <boundary>` sweeps at boundaries. A session
+   at each boundary with the `comms list` sweep of
+   [`comms-all-channels-watcher`](comms-all-channels-watcher.md). A session
    RESTORE is the harsher sibling: it resets cwd to the primary and
    removes every background task (watcher, pr-watch alike), so re-arm
    before reading the stream (2026-09-02).
