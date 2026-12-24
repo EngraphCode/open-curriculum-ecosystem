@@ -116,6 +116,9 @@ which the skill was not opened (one on the earlier text, two on the new), senten
 In the four in which it was opened (two on each text), none was. With the request of `evals.json`, it was opened in
 three of six runs. These are few runs, and no case was drawn to test this.
 
+**What is now untested.** The case replaced here also tested the commit, push and pull request of step 8, the
+counterfactual of step 4 and the slow lane of step 6. No case tests these now.
+
 **What to hold against this.** Each counted result is one run. The side without the skill was not run. The answers were
 read by an agent that knew which text each came from, and that wrote neither the cases nor the new text. The two of
 `2026-12-24T19-55-12Z` were read by the writer of the cases as well, with the same decisions.
