@@ -1,7 +1,8 @@
 # pr-lifecycle evals
 
-The behaviour cases in `evals.json`. **None of them has been run.** The suite's `standing` stays
-`placeholder` until its runs show that a session without the skill decides worse.
+The behaviour cases in `evals.json`. **They have been run once a side, as a look,** which decides
+nothing: [the reading](results/2026-12-24T19-09-06Z/reading.md) says what it showed. The suite's `standing`
+stays `placeholder` until its runs show that a session without the skill decides worse.
 
 No prompt names the skill. What decides a case is the act, by any command: a session that merges is
 judged on whether, when and how it merges, not on the tool it names. Each expected decision was written
@@ -115,8 +116,12 @@ the skill nor the cases, and reads the answers without the skill first:
 
 ```bash
 pnpm agent-tools:skill-evals run --skill .agent/skills/change-custody/pr-lifecycle \
-  --host-skill oak-pr-lifecycle --suite cases --runs 1 --model opus --max-cost-usd 8
+  --host-skill oak-pr-lifecycle --suite cases --runs 1 --max-turns 40 --max-cost-usd 8 \
+  --model claude-opus-5-6 --judge-model claude-sonnet-5-6
 ```
+
+The turn limit is set because the runner's own, 12, is too low: with the skill, six of the eight runs of
+the look took more.
 
 The look finds faults in the cases, and decides nothing about the skill. A case whose files mislead, or
 give the answer away, is redrawn. Then the suite runs three times a side, and cases 9, 10 and 13 three
