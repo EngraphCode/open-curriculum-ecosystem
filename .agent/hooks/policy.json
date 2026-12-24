@@ -84,14 +84,14 @@
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This discards staged changes, including those of parallel agents. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name, with `git commit -F <message file> -- <paths>`."
+          "reappraisal": "This discards staged changes, including those of parallel agents. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours (`.agent/rules/stage-by-explicit-pathspec.md`), with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git reset --keep",
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This drops commits from the branch and rewrites the files they changed. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name, with `git commit -F <message file> -- <paths>`."
+          "reappraisal": "This drops commits from the branch and rewrites the files they changed. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours (`.agent/rules/stage-by-explicit-pathspec.md`), with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git clean -fd",
@@ -189,7 +189,7 @@
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
+          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead. A file staged by mistake stays staged: commit your own paths by name."
         },
         {
           "pattern": "git stash drop",
@@ -281,7 +281,7 @@
           "reappraisal": "This would print an env file, and the keys in it, into the transcript. Read `.env.example` for the names, count matches with `grep -c`, or load the file without printing it with `set -a; . ./.env; set +a`."
         },
         {
-          "pattern": "(?:for\\s*\\(\\s*;\\s*;\\s*\\)|while\\s*\\(\\s*1\\s*\\))\\s*(?:;|\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\})",
+          "pattern": "(?:for\\s*\\(\\s*;\\s*;\\s*\\)|while\\s*\\(\\s*1\\s*\\))\\s*(?:;|\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\})|\\bdo\\s*\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\}\\s*while\\s*\\(\\s*1\\s*\\)\\s*(?:[\"'`}]|$)",
           "concept": "host-dos-unbounded-load",
           "citation": ".agent/rules/no-unbounded-host-load.md",
           "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census. Write source text that holds such a loop with the file tool.",
