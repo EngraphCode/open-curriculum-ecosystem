@@ -5,7 +5,7 @@ import { isJsonObject } from '../core/json.js';
 import type { PolicyRouteContext } from './dispatcher.js';
 import type { PolicyDecision } from './evaluate.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
-import type { FileAct } from './protected-files.js';
+import type { ActAt } from './protected-files.js';
 import { removalsIn } from './protected-removal.js';
 import type { ContentChange, ProtectedFiles } from './types.js';
 
@@ -18,12 +18,6 @@ function isSubagentCall(hookInput: unknown): boolean {
   return isJsonObject(hookInput) && 'agent_id' in hookInput;
 }
 
-/** A path, and what a call does there. */
-interface ActAt {
-  readonly path: string | undefined;
-  readonly act: FileAct;
-}
-
 /** The refusal of the first act that the list holds something against. */
 function refusalOf(
   acts: readonly ActAt[],
@@ -34,7 +28,7 @@ function refusalOf(
     return undefined;
   }
   for (const { path, act } of acts) {
-    const finding = path === undefined ? path : context.findProtected(path, files.paths, act);
+    const finding = context.findProtected(path, files.paths, act);
     if (finding !== undefined) {
       return { kind: 'deny-protected-file', finding, files };
     }
@@ -47,7 +41,7 @@ function refusalOf(
  * included. Who acts is asked first: for a main session neither the list nor the
  * disk is read, so a malformed list never stops the session that would mend it.
  */
-export async function subagentRefusal(
+export async function subagentEditRefusal(
   changes: readonly ContentChange[],
   context: PolicyRouteContext,
 ): Promise<PolicyDecision | undefined> {
@@ -57,6 +51,7 @@ export async function subagentRefusal(
   const files = unwrapPolicySection((await context.getSnapshot()).protectedFiles);
   const acts = changes
     .flatMap(({ filePath, movedFromPath }) => [filePath, movedFromPath])
+    .filter((path) => path !== undefined)
     .map((path): ActAt => ({ path, act: 'write' }));
   return refusalOf(acts, files, context);
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  ADVICE,
   answerTo,
   BESIDE,
   CHECKOUTS,
@@ -17,7 +18,7 @@ import {
   type HookPayload,
 } from './test-helpers/protected-files-layout.js';
 
-/** The canonical policy against edits of the files that no subagent changes. No tool is run. */
+/** The guard against edits of the files that no subagent changes. No tool is run. */
 
 const edit = (filePath: string) => ({
   cwd: REPO,
@@ -85,7 +86,7 @@ const UNPLACED_CALLS: readonly (readonly [string, HookPayload, string])[] = [
   ],
 ];
 
-describe('canonical policy: the files that no subagent changes', () => {
+describe('the guard on edits: the files that no subagent changes', () => {
   it.each(REFUSED)('refuses a subagent: %s', async (_case, payload, name) => {
     const { exitCode, reasons } = await answerTo({ ...payload, ...SUBAGENT });
 
@@ -101,7 +102,7 @@ describe('canonical policy: the files that no subagent changes', () => {
 
       expect(reasons).toHaveLength(1);
       expect(reasons[0]).toContain(`where \`${name}\` lies cannot be told`);
-      expect(reasons[0]).not.toContain('one of the texts');
+      expect(reasons[0]).not.toContain(ADVICE);
     },
   );
 
@@ -162,10 +163,10 @@ describe('canonical policy: the files that no subagent changes', () => {
     expect(reasons[0]).toContain('`AGENTS.md`');
   });
 
-  it('tells the subagent how to report what it would have changed', async () => {
+  it('tells the subagent what to do instead, in the words of the policy', async () => {
     const { reasons } = await answerTo({ ...edit(`${REPO}/AGENTS.md`), ...SUBAGENT });
 
-    expect(reasons[0]).toContain('PRACTICE-CORE-FINDING:');
+    expect(reasons[0]).toContain(`${ADVICE} Citation: PDR-003.`);
   });
 
   it.each([
@@ -183,28 +184,25 @@ describe('canonical policy: the files that no subagent changes', () => {
       ' AGENTS.md',
       'AGENTS.md ',
     ].map((path) => ({ paths: ['CLAUDE.md', path], message: 'm', citation: 'c' })),
-  ])(
-    'with the list malformed as %j, stops the edits of a subagent alone, and no command',
-    async (section) => {
-      const text = JSON.stringify({
-        hooks: {
-          preToolUse: { blocked_patterns: [] },
-          preToolUseContent: { blocked_patterns: [], protected_files: section },
-        },
-      });
-      const free = edit(`${REPO}/docs/x.md`);
-      const build = { tool_name: 'Bash', tool_input: { command: 'pnpm agent-tools:build' } };
+  ])('with the list malformed as %j, stops the edits of a subagent alone', async (section) => {
+    const text = JSON.stringify({
+      hooks: {
+        preToolUse: { blocked_patterns: [] },
+        preToolUseContent: { blocked_patterns: [], protected_files: section },
+      },
+    });
+    const free = edit(`${REPO}/docs/x.md`);
+    const build = { tool_name: 'Bash', tool_input: { command: 'pnpm agent-tools:build' } };
 
-      const stopped = await answerTo({ ...free, ...SUBAGENT }, text);
-      expect(stopped).toMatchObject({ exitCode: 2, reasons: [] });
-      expect(stopped.errors).toContain('.agent/hooks/policy.json');
-      expect(await answerTo(free, text)).toMatchObject(PASSED);
-      expect(await answerTo({ ...build, ...SUBAGENT }, text)).toMatchObject(PASSED);
-      expect(await answerTo(build, text)).toMatchObject(PASSED);
-      const removal = { cwd: REPO, tool_name: 'Bash', tool_input: { command: 'rm AGENTS.md' } };
-      expect(await answerTo({ ...removal, ...SUBAGENT }, text)).toMatchObject(PASSED);
-    },
-  );
+    const stopped = await answerTo({ ...free, ...SUBAGENT }, text);
+    expect(stopped).toMatchObject({ exitCode: 2, reasons: [] });
+    expect(stopped.errors).toContain('.agent/hooks/policy.json');
+    expect(await answerTo(free, text)).toMatchObject(PASSED);
+    expect(await answerTo({ ...build, ...SUBAGENT }, text)).toMatchObject(PASSED);
+    expect(await answerTo(build, text)).toMatchObject(PASSED);
+    const removal = { cwd: REPO, tool_name: 'Bash', tool_input: { command: 'rm docs/x.md' } };
+    expect(await answerTo({ ...removal, ...SUBAGENT }, text)).toMatchObject(PASSED);
+  });
 
   it('refuses nothing under a policy with no list', async () => {
     const text = JSON.stringify({ hooks: { preToolUseContent: { blocked_patterns: [] } } });

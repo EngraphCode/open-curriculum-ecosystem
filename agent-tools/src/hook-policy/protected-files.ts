@@ -5,7 +5,8 @@
  *
  * @remarks
  * A path is judged as it is written and where it really lies, links followed,
- * and without regard to letter case. A file in another repository, or in none,
+ * and without regard to letter case; for a removal the last link is not
+ * followed, since the link itself is what goes. A file in another repository, or in none,
  * is not on the list. Where the checkout cannot be told (a relative path with no
  * folder to place it, a `.git` entry that cannot be read), a path is held when
  * any part of it reads as an entry of the list; a written path whose real place
@@ -24,13 +25,19 @@ import { climb, repositoryIdentity } from './repository-identity.js';
 import { diskRepositoryProbe, type RepositoryProbe } from './repository-probe.js';
 
 /** What a call does at a path. */
-export type FileAct =
+type FileAct =
   /** It writes the file there, through a link. */
   | 'write'
   /** It deletes or moves what stands there, a link itself included, and a folder with all it holds. */
   | 'remove'
   /** It puts another file in the place of what stands there. */
   | 'replace';
+
+/** A path, placed where it can be, and what a call does there. */
+export interface ActAt {
+  readonly path: string;
+  readonly act: FileAct;
+}
 
 /**
  * What the list holds against an act at a path, or `undefined` when it holds nothing.
@@ -71,12 +78,18 @@ export function protectedFileTest(
   repoRoot: string,
   probe: RepositoryProbe = diskRepositoryProbe,
 ): FindProtected {
-  const repositoryAt = (top: string | undefined) =>
-    top === undefined ? undefined : repositoryIdentity(join(top, '.git'), probe);
+  // One call can name many paths of one checkout, whose repository is read once.
+  const repositories = new Map<string, string | undefined>();
+  const repositoryAt = (top: string): string | undefined => {
+    if (!repositories.has(top)) {
+      repositories.set(top, repositoryIdentity(join(top, '.git'), probe));
+    }
+    return repositories.get(top);
+  };
 
   const inCheckout = (path: string, top: string | undefined, paths: readonly string[]) => {
     const own = repositoryAt(repoRoot);
-    const holder = repositoryAt(top);
+    const holder = top === undefined ? undefined : repositoryAt(top);
     if (top === undefined || holder === undefined || own === undefined) {
       return unplacedName(path, paths);
     }

@@ -9,7 +9,7 @@ import { evaluateBashCommand, evaluateContentChanges, type PolicyDecision } from
 import { extractContentChanges, resolveContentPair } from './hook-input.js';
 import { REPO_ROOT } from './policy-loader.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
-import { subagentRefusal, subagentRemovalRefusal } from './subagent-refusal.js';
+import { subagentEditRefusal, subagentRemovalRefusal } from './subagent-refusal.js';
 import type { ScopedContentBlockGroup } from './types.js';
 
 /**
@@ -148,7 +148,7 @@ async function evaluateContentRoute(context: PolicyRouteContext): Promise<Policy
     priorFilePath: placePath(change.priorFilePath, cwd),
     movedFromPath: placePath(change.movedFromPath, cwd),
   }));
-  const refusal = await subagentRefusal(placedFiles, context);
+  const refusal = await subagentEditRefusal(placedFiles, context);
   if (refusal !== undefined) {
     return refusal;
   }

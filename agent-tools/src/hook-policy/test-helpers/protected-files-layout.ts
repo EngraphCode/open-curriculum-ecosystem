@@ -8,7 +8,7 @@ import { PreToolUseDenyResponseSchema } from '../types.js';
 import { posixPath } from './posix-path.js';
 
 /**
- * The guard over the canonical policy and a literal layout, for the files that no
+ * The guard over a literal policy and a literal layout, for the files that no
  * subagent changes: the primary checkout, a worktree inside it, one beside it,
  * another repository, a folder in no repository, a checkout whose `.git` cannot
  * be read, and links into a protected folder and out of it. No tool is run.
@@ -17,7 +17,7 @@ import { posixPath } from './posix-path.js';
  */
 
 export const REPO = '/srv/repo';
-export const INSIDE = '/srv/repo/.claude/worktrees/lane';
+const INSIDE = '/srv/repo/.claude/worktrees/lane';
 export const BESIDE = '/srv/lane';
 export const OTHER = '/srv/other';
 export const SCRATCH = '/srv/scratch';
@@ -80,7 +80,7 @@ const probe: RepositoryProbe = {
 
 export const SUBAGENT = { agent_id: 'a1b2c3', agent_type: 'implementer' };
 
-/** Each entry of the canonical list, by a file it covers. */
+/** Each entry of the policy's list below, by a file it covers. */
 export const PROTECTED = [
   'AGENTS.md',
   'CLAUDE.md',
@@ -90,6 +90,31 @@ export const PROTECTED = [
   '.agent/sub-agents/roles.md',
   '.claude/rules/x.md',
 ];
+
+/** What the policy below tells a subagent to do instead. */
+export const ADVICE = 'Hand the change to the Coordinator.';
+
+const POLICY = JSON.stringify({
+  hooks: {
+    preToolUse: { blocked_patterns: [] },
+    preToolUseContent: {
+      blocked_patterns: [],
+      protected_files: {
+        paths: [
+          'AGENTS.md',
+          'CLAUDE.md',
+          '.agent/practice-core/',
+          '.agent/directives/',
+          '.agent/rules/',
+          '.agent/sub-agents/roles.md',
+          '.claude/rules/',
+        ],
+        message: ADVICE,
+        citation: 'PDR-003',
+      },
+    },
+  },
+});
 
 /** A hook's input, as a harness sends it. */
 export interface HookPayload {
@@ -129,7 +154,7 @@ async function* stdinOf(payload: HookPayload): AsyncGenerator<Buffer> {
 }
 
 /** What the guard answers to a call. */
-export async function answerTo(payload: HookPayload, policyText?: string): Promise<GuardAnswer> {
+export async function answerTo(payload: HookPayload, policyText = POLICY): Promise<GuardAnswer> {
   const out: string[] = [];
   const errors: string[] = [];
   const { exitCode } = await dispatchPreToolUse(claudePolicyRoutes, renderClaudeDecision, {
@@ -140,8 +165,7 @@ export async function answerTo(payload: HookPayload, policyText?: string): Promi
     isInOtherRepository: () => false,
     primaryCheckout: { holds: () => false, defaultBranch: () => 'main' },
     findProtected: protectedFileTest(REPO, probe),
-    loadSnapshot: (url) =>
-      loadPolicySnapshot(url, policyText === undefined ? undefined : async () => policyText),
+    loadSnapshot: (url) => loadPolicySnapshot(url, async () => policyText),
   });
   const reasons = out.map(
     (line) =>

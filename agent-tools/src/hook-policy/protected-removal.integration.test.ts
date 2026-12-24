@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  ADVICE,
   answerTo,
   BESIDE,
   CHECKOUTS,
@@ -17,7 +18,7 @@ import {
 } from './test-helpers/protected-files-layout.js';
 
 /**
- * The canonical policy against commands that delete or move the files that no
+ * The guard against commands that delete or move the files that no
  * subagent changes. Every row is a string given to the guard; none is run.
  */
 
@@ -61,6 +62,10 @@ const REFUSED: readonly (readonly [string, string])[] = [
   ['git mv docs/AGENTS.md .', 'AGENTS.md'],
   ['mv docs/rules .agent/', '.agent/rules'],
   ['cd .agent && rm rules/x.md', RULE],
+  ['(cd docs && ls) && git rm .agent/rules/x.md', RULE],
+  ['(cd /srv/scratch && (cd docs; ls); ls); rm .agent/rules/x.md', RULE],
+  ['(cd docs); (cd .agent; (rm rules/x.md))', RULE],
+  ['(cd .agent && (cd rules && ls) && rm rules/x.md)', RULE],
   ['cd .agent/rules; git status; git mv x.md y.md', RULE],
   ['git -C .agent rm rules/x.md', RULE],
   ['git -C .agent -C rules mv x.md ../../docs/x.md', RULE],
@@ -112,13 +117,11 @@ const FREE = [
   'git mv .agent/skills/a/SKILL-CANONICAL.md .agent/skills/b/SKILL-CANONICAL.md',
   'git mv .agent/skills/rules .agent/skills/directives',
   'mv notes.md .agent/',
-  'mv drafts/* .agent/',
-  'mv drafts/* .',
   'mv docs/a.md .',
   'cp .agent/rules/x.md docs/x.md',
   'cat AGENTS.md > docs/x.md; rm docs/y.md',
   'rm docs/x.md && cat .agent/rules/x.md',
-  'rm docs/x.md 2> .agent/rules/x.md',
+  '(cd .agent/rules && ls) && rm notes.md',
   'echo rm AGENTS.md',
   "rg 'rm AGENTS.md' docs",
   'grep -rn rm AGENTS.md .agent/rules',
@@ -128,15 +131,13 @@ const FREE = [
   'git log -- .agent/rules/x.md | head',
   'git add -- .agent/rules/x.md',
   'git worktree remove .claude/worktrees/lane',
-  'rm "$file"',
-  'mv docs/CLAUDE.md "$scratch"',
   'rm "$scratch/x.md" ~/x.md',
   'cd "$scratch" && rm -r out && rm notes.md',
   'cd /srv/scratch && rm AGENTS.md && rm -r .agent',
   'cd /srv/other && git rm .agent/rules/x.md CLAUDE.md',
 ];
 
-describe('canonical policy: commands that delete or move the files that no subagent changes', () => {
+describe('the guard on commands: those that delete or move the files that no subagent changes', () => {
   it.each(REFUSED)('refuses a subagent: %s', async (command, name) => {
     for (const top of CHECKOUTS) {
       const { exitCode, reasons } = await answerTo({ ...bash(command, top), ...SUBAGENT });
@@ -144,8 +145,7 @@ describe('canonical policy: commands that delete or move the files that no subag
       expect(exitCode).toBe(0);
       expect(reasons, top).toHaveLength(1);
       expect(reasons[0]).toContain(`a subagent does not change \`${name}\``);
-      expect(reasons[0]).toContain('PRACTICE-CORE-FINDING:');
-      expect(reasons[0]).toContain('hand it to the Coordinator');
+      expect(reasons[0]).toContain(ADVICE);
     }
   });
 
@@ -163,7 +163,7 @@ describe('canonical policy: commands that delete or move the files that no subag
       const { reasons } = await answerTo({ ...bash(command, SCRATCH), ...SUBAGENT });
 
       expect(reasons[0]).toContain(`where \`${RULE}\` lies cannot be told`);
-      expect(reasons[0]).not.toContain('one of the texts');
+      expect(reasons[0]).not.toContain(ADVICE);
     },
   );
 

@@ -2,11 +2,11 @@ import { isAbsolute, resolve } from 'node:path';
 
 import { commandOf } from './command-reading.js';
 import { readGitGlobalOptions } from './git-global-reading.js';
-import type { ShellWord } from '../shell/shell-words.js';
+import type { ShellWord, Subshell } from '../shell/shell-words.js';
 
 /**
  * The folder each command of a line runs in, followed through the line (`cd`,
- * `git -C`). A folder is absolute, or `undefined` where it is not known.
+ * `git -C`); a `cd` in a sub-shell ends with it. A folder is absolute, or `undefined` where it is not known.
  *
  * @packageDocumentation
  */
@@ -33,12 +33,23 @@ export function placedCommands(
   segments: readonly (readonly ShellWord[])[],
   start: string | undefined,
 ): readonly PlacedCommand[] {
-  let folder = start;
+  // Each shell of the line keeps its own folder; a sub-shell starts in the folder of the one around it.
+  const folders = new Map<Subshell | undefined, string | undefined>([[undefined, start]]);
+  const folderIn = (shell: Subshell | undefined): string | undefined => {
+    let known = shell;
+    while (!folders.has(known)) {
+      known = known?.outer;
+    }
+    return folders.get(known);
+  };
   return segments.map((words) => {
     const { name, args } = commandOf(words);
+    const shell = words[0]?.subshell;
+    let folder = folderIn(shell);
     if (/^(?:cd|pushd|popd)$/u.test(name)) {
       folder = folderNamed(args.findLast(({ text }) => !/^[-+]/u.test(text))?.text, folder);
     }
+    folders.set(shell, folder);
     return { words, name, args, folder };
   });
 }
