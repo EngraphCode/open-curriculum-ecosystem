@@ -18,13 +18,19 @@ The machine-enforced contract of a `*.plan.md` node is the
 runs at the push hook and in CI. A plan under `.agent/plans/tiers/` is governed
 by the shapes and rule queries in `.agent/ontologies/planning/`;
 `pnpm agent-tools:plans` checks it and prints what is ready. For another
-repository's plans, give it `--root <repository>=<whole path>`.
+repository's plans, give it `--root <repository>=<whole path>`: the repository's
+bare name, with no owner, and the path of its `.agent/plans/tiers` folder, not of
+its root, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
 
 To write or change a plan there:
 
 1. For a new plan, copy its tier's template, such as `assets/work-plan.md`, into
    the tier's folder, which the [planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md)
-   gives with its size, and fill it in. A plan that has closed stays where it is.
+   gives with its size, and fill it in. Name the file in small letters with hyphens,
+   ending in plain `.md`; a work plan takes its delivery plan's file name and its own
+   number, such as `planning-ontology-4-02.md`. Links go by `id`, never by file name.
+   A new work plan is also added to its delivery plan: its `id` in `stages`, and in
+   one of `pull_requests`. A plan that has closed stays where it is.
 2. Before each commit that changes a plan, stage every change under that
    repository's `.agent/plans/tiers/`. Then run `pnpm agent-tools:plans` in this
    checkout, with `--root` as above for another repository's plans: without it,
