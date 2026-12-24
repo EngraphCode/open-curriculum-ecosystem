@@ -17,8 +17,8 @@ exact standing `HUSKY=0` ruling recorded in
 1. Check the proposed message by hand against the constraints enumerated in
    Before You Draft in the skill's main file: its step 4 table of the preset's rules (the type
    list, the 100-character limits on the header and on each body and footer line,
-   the subject and footer rules and the first `footer-leading-blank` trap); the
-   second trap, in `footer-trap-amend.md`; and, for every message, the marks of a
+   the subject and footer rules); both
+   `footer-leading-blank` traps, in `footer-trap-amend.md`; and, for every message, the marks of a
    breaking change, step 5 in `change-kinds.md`. Measure the
    length limits with a tool the host already has, never by eye, and one that counts
    characters: `awk` can count bytes, and then reports an accented line as too long. This

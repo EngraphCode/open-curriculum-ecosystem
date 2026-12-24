@@ -38,9 +38,8 @@ a Codex one.
    never substitutes for this canonical watcher: any session that opens a
    watcher on an ArcAngel channel MUST also be running this all-channels
    canonical comms watcher, unless the direct-messaging exemption above
-   applies.** ArcAngel carries dialogue only. Heartbeats,
-   comms-carried commit intents, owner gates, and team-bootstrap events live
-   on the canonical stream; claims are a separate
+   applies.** ArcAngel carries dialogue only. Heartbeats, owner
+   gates, and team-bootstrap events live on the canonical stream; claims are a separate
    canonical coordination surface that still needs its own read. A
    session tailing only ArcAngel is therefore blind to coordination that
    matters (see

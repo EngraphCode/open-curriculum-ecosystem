@@ -1677,7 +1677,7 @@ commit SHA and the closing plan reference.
   (`agent-tools/src/commit-queue/git.ts`), so a staged rename is its deletion and its addition,
   and an intent that names both paths verifies and commits both.
   `agent-tools/smoke-tests/commit-queue-worktree.smoke.ts` lands such a commit. The commit
-  skill's `primary-queue.md` says to name both.
+  skill's `worktree.md` says to name both.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-138 — commit-queue reuses the coordination-home root for worktree git operations

@@ -64,7 +64,7 @@ Mechanical Refusals](../directives/agent-collaboration.md)).
 
 `.agent/` paths are shared Practice and coordination state. Active claims on
 `.agent` files require visible consultation, but they are not commit blockers:
-agents may sweep `.agent` updates into commits so handoff, plan, claim, queue,
+agents may sweep `.agent` updates into commits so handoff, plan, claim,
 thread, and generated communication state does not stay permanently dirty.
 
 If the whole-repo gate is broken by a minor issue, fix the minor issue

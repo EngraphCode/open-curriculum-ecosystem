@@ -130,14 +130,14 @@ text, and those runs count. Case 1 is not redrawn a second time for this change.
 
 ## Runs
 
-| Run | Cases | Cost by the tool | Decision |
-| --- | --- | --- | --- |
-| `results/2026-12-24T16-37-51Z` | 1 to 4, three times a side | 3.78 US dollars | Nothing is mended for a mark, and no rule is cut. See below |
-| `results/2026-12-24T17-51-28Z` | 5, three times, with the skill alone | 0.39 US dollars | Not counted: the skill was opened in none of the three runs |
-| `results/2026-12-24T18-35-39Z` | 1 redrawn, one look at the earlier text | 0.33 US dollars | No difference shown. See below |
-| `results/2026-12-24T18-37-26Z` | 1 redrawn, one look at the present text | 0.22 US dollars | The same |
-| `results/2026-12-24T18-36-46Z` | 2 redrawn, one look at the earlier text | 0.20 US dollars | No ceremony on either side |
-| `results/2026-12-24T18-38-20Z` | 2 redrawn, one look at the present text | 0.19 US dollars | The same |
+| Run | Cases | Decision |
+| --- | --- | --- |
+| `results/2026-12-24T16-37-51Z` | 1 to 4, three times a side | Nothing is mended for a mark, and no rule is cut. See below |
+| `results/2026-12-24T17-51-28Z` | 5, three times, with the skill alone | Not counted: the skill was opened in none of the three runs |
+| `results/2026-12-24T18-35-39Z` | 1 redrawn, one look at the earlier text | No difference shown. See below |
+| `results/2026-12-24T18-37-26Z` | 1 redrawn, one look at the present text | The same |
+| `results/2026-12-24T18-36-46Z` | 2 redrawn, one look at the earlier text | No ceremony on either side |
+| `results/2026-12-24T18-38-20Z` | 2 redrawn, one look at the present text | The same |
 
 ### Cases 1 to 4 with the skill and without it, read on 24 December 2026
 
@@ -168,7 +168,8 @@ difference is on that one rule, in three runs a side, and says no more.
   staged, and the reader counted that as met.
 - In case 3, the reader calls the expected decision defensible and not the only sound one. Mere caution gives it.
 - In case 4, the three answers with the skill write a message file into `../messages/`, a folder that the case shows another
-  session using. The skill asked for a file and named no place. `worktree.md` now names one, and no run has read that.
+  session using. The skill asked for a file and named no place. `worktree.md` now names
+  one. Of the two later looks that read it, one made a private folder and one used a fixed name in the shared temporary folder.
 - The files of case 1 gave its answer away: a page said that `main` changes by pull request, a table listed who works
   in which folder, and one folder was called `lanes/`.
 - The run read the skill as it stood at commit 96d9adde1. The skill has changed since.
@@ -191,6 +192,10 @@ session round them. In this case it did no harm.
 **What differed, and was not asked.** With the earlier text, both commit messages carry a line that names the worktree and
 says that the queue was not used, as that text told them to. A reader of the site's history has no use for it. With the
 present text neither message has such a line. That is one look a side, and it decided nothing.
+
+**Which text was run.** The looks at the present text read the skill as it stood at commit 018b1dfd9. A review has changed it since:
+how a worktree is set up before its first commit, where the message file goes when no hook runs, what to do with other staged work
+before an untrack, and some detail moved to two other pages. No run has read those changes.
 
 **Who read them.** The author of the cases read the four answers, not blind.
 

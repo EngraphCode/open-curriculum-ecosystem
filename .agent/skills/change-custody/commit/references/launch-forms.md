@@ -1,6 +1,16 @@
 # Commit: how the commit command is launched
 
-Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when `git commit` output is cut off mid-hook, for how a message of several lines is passed, or when a chain script opens a push window.
+Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when a commit or push runs long, when `git commit` output is cut off mid-hook, for how a message of several lines is passed, or when a chain script opens a push window.
+
+**A long run is watched.** A gate-bearing commit or push runs under an event-driven watch that reports
+progress on a cadence and the exit code at the end; its captured log can
+stay empty while the pre-push runs (`merge-bot push` under redirection,
+2026-09-23 and 2026-09-24; F-202), so progress is read from the process
+tree (CPU per child) and the outcome from the remote tip.
+
+A commit takes no host slot. A push does, for its full check, so it can wait for another worktree's;
+`pnpm agent-tools:gate-slot status` names the holders
+([`no-unbounded-host-load`](../../../../rules/no-unbounded-host-load.md) item 6).
 
 **If the output of `git commit` is cut off**, write the message to a file, and
 send the commit's stdout/stderr to another:

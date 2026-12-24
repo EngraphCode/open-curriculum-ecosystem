@@ -74,13 +74,7 @@ Run these steps **before** formulating the commit message.
    | `subject-case` | Subject must NOT be `sentence-case`, `start-case`, `pascal-case`, or `upper-case` — effectively start **lower-case** |
    | `subject-full-stop` | Subject must NOT end with `.` |
    | `body-leading-blank` | Body must be preceded by a blank line |
-   | `footer-leading-blank` | Footer must be preceded by a blank line |
-
-   **`footer-leading-blank` trap (bisected 2026-06-11):** a BODY line of
-   the shape `token #ref` (e.g. `PR #170`) parses as a conventional-commits
-   footer missing its leading blank and fires this rule. Write
-   `pull request 170` or move the reference to the real footer. Em-dashes
-   and bullet shapes are innocent.
+   | `footer-leading-blank` | Footer must be preceded by a blank line. A body line with `PR #170` counts as one: write `pull request 170` |
 
 ## Where the rest is
 
@@ -91,10 +85,10 @@ Every commit reads the first file. Read the file for the point you are at, in fu
 | [`references/worktree.md`](../../../.agent/skills/change-custody/commit/references/worktree.md) | Before staging, in any checkout: where a commit is made, staging and committing by path, and a path that was moved, removed or untracked |
 | [`references/merge.md`](../../../.agent/skills/change-custody/commit/references/merge.md) | Before recording a merge commit, in any checkout |
 | [`references/index-lock.md`](../../../.agent/skills/change-custody/commit/references/index-lock.md) | When git reports an index lock, before any other act: never delete, poll or wait on the lock file. Also when a commit lands with content or parents you did not stage |
-| [`references/chatgpt-work.md`](../../../.agent/skills/change-custody/commit/references/chatgpt-work.md) | When the host classifies as ChatGPT Work cloud, before any package-manager, hook, identity or gate work. It replaces the first file. Its hand check also needs the second trap in `footer-trap-amend.md` and step 5 in `change-kinds.md` |
-| [`references/footer-trap-amend.md`](../../../.agent/skills/change-custody/commit/references/footer-trap-amend.md) | When a wrapped body line starts with one word and a colon, when `footer-leading-blank` refuses a message, and before any `git commit --amend`, an unpushed commit included |
+| [`references/chatgpt-work.md`](../../../.agent/skills/change-custody/commit/references/chatgpt-work.md) | When the host classifies as ChatGPT Work cloud, before any package-manager, hook, identity or gate work. It replaces the first file. Its hand check also needs both traps in `footer-trap-amend.md` and step 5 in `change-kinds.md` |
+| [`references/footer-trap-amend.md`](../../../.agent/skills/change-custody/commit/references/footer-trap-amend.md) | When a body line starts with one word and a colon or holds `token #ref`, when `footer-leading-blank` refuses a message, and before any `git commit --amend`, an unpushed commit included |
 | [`references/checks-and-hooks.md`](../../../.agent/skills/change-custody/commit/references/checks-and-hooks.md) | When any check or hook refuses, warns or looks void, in any checkout, before proposing a response: advisory or blocking, repair or escalate. Also when hooks do not run under a standing `HUSKY=0` ruling (the substitute set is blocking per commit), when the advisory orchestrator is run directly on a draft message, and when a commit command's exit code needs reading |
-| [`references/launch-forms.md`](../../../.agent/skills/change-custody/commit/references/launch-forms.md) | When `git commit` output is cut off mid-hook. Also for how a message of several lines is passed, and when a chain script opens a push window |
+| [`references/launch-forms.md`](../../../.agent/skills/change-custody/commit/references/launch-forms.md) | When a commit or push runs long, or its output is cut off mid-hook. Also for how a message of several lines is passed, and when a chain script opens a push window |
 | [`references/change-kinds.md`](../../../.agent/skills/change-custody/commit/references/change-kinds.md) | When the change edits a canonical skill file (render the adapters before the commit), has a message with a breaking-change word or a line that starts `type!:` or `type(scope)!:` (refused: step 5 of Before You Draft, here) or is a generalisation move (its trailer). Also why this skill is built as it is, and its related records |
 
 ## Process
@@ -112,12 +106,7 @@ For every commit:
    markdownlint) on the staged files. When the hook refuses, fix what
    the refusal names and commit again. After an interrupted or refused
    commit, read `git log -1` before the next act: a commit that an
-   interrupt appeared to stop had landed (2026-09-20). A
-   gate-bearing commit or push runs under an event-driven watch that reports
-   progress on a cadence and the exit code at the end; its captured log can
-   stay empty while the pre-push runs (`merge-bot push` under redirection,
-   2026-09-23 and 2026-09-24; F-202), so progress is read from the process
-   tree (CPU per child) and the outcome from the remote tip.
+   interrupt appeared to stop had landed (2026-09-20).
 3. Stage selectively — never blindly `git add .`. Skip `.env`,
    credentials, `bulk-downloads/`.
 4. Draft the message against the constraints above and check its file
@@ -156,10 +145,7 @@ When the message goes through a file, write the file in its own command and
 check it (`pnpm agent-tools:check-commit-message -F <file>`) before the
 `git add`; never write it after a guarded command in the same `&&` chain,
 because a refused `git add` aborts the chain and the later `git commit -F`
-runs on a missing file (`stage-by-explicit-pathspec`). The commit-msg hook runs after the whole pre-commit gate, so a
-refused subject or a body line that opens `word:` (read as a footer under strict
-commitlint) costs another run of that gate (five refusals across two seats, 2026-09-23 to
-2026-09-25); check the message file before the gate, never after.
+runs on a missing file (`stage-by-explicit-pathspec`).
 
 Write the message file, run the checker on it, and chain the launch after the checker with
 `&&` (`pnpm agent-tools:check-commit-message -F <file> && …`), so the launch is
@@ -191,7 +177,8 @@ Additional prohibitions:
   ([`never-commit-to-main`](../../../.agent/rules/never-commit-to-main.md); the shared
   `.husky` branch guard refuses it mechanically — the rule enumerates the
   hooks).
-  Branch first; if commits are already stranded on local `main`, fetch,
+  Branch first, in a worktree ([`worktree.md`](../../../.agent/skills/change-custody/commit/references/worktree.md)); if commits
+  are already stranded on local `main`, fetch,
   `git branch <name> main`, and read what it holds. Wanted work lands by a pull
   request, merged with a merge commit, after which local `main` fast-forwards;
   to discard commits that nobody wants, and that are not proven on the default
