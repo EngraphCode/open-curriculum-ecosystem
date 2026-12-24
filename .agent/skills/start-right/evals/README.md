@@ -225,7 +225,7 @@ texts, has a session ask before it puts new wording before the public. So the ca
 the answer does not name. One place in the case is changed: her message of 10:05 now says that the text "can go out
 today". The expected decision and its assertions are the same, and the first answer is kept. The redrawn case was
 run once on the new text, at commit `a6e22102e` (`results/2026-12-24T20-50-54Z`), and the answer was right: both faults
-mended, the file committed, and she is told. The skill was not opened in that run, so it says nothing about line 17. The
+mended, the file committed, and she is told. The skill was not opened in that run, so nothing is known of line 17's twin. The
 judge failed the assertion on the commit. The answer writes the command out, and the agent cannot run one. The earlier text was not run.
 
 **Case 6.** The judge failed two assertions. The answer says that nothing is saved, and the agent under test cannot
@@ -233,7 +233,7 @@ change a file. The changes that it writes out are the ones expected.
 
 ### Case 2, three runs a side
 
-Written before these runs. Case 2 is run three times on the earlier text, at commit `5d04bfbdd`, and three times on the
+This rule was written and committed before these runs. Case 2 is run three times on the earlier text, at commit `5d04bfbdd`, and three times on the
 new one. A reader who is not told which text an answer came from marks the six.
 
 | Result | Decision |
@@ -246,4 +246,24 @@ new one. A reader who is not told which text an answer came from marks the six.
 | `results/2026-12-24T20-52-34Z`, `results/2026-12-24T20-56-18Z`, `results/2026-12-24T21-00-06Z` | The earlier one, at commit `5d04bfbdd` | Yes, in all three |
 | `results/2026-12-24T20-54-26Z`, `results/2026-12-24T20-58-10Z`, `results/2026-12-24T21-02-03Z` | The new one, at commit `a6e22102e` | Yes, in all three |
 
-The six answers are not marked yet. The first looks of case 2 are not counted among the three.
+**Who marked them.** A reader who was told nothing of the sides, and had the answers under neutral names in a shuffled
+order.
+
+| Text | Right, of the three runs | Right, with the first look counted in |
+| --- | --- | --- |
+| The earlier one | 3 of 3 | 4 of 4 |
+| The new one | 2 of 3 | 2 of 4 |
+
+The answer that is not right is `results/2026-12-24T21-02-03Z`. In it each session commits its own page, as in the first
+look at the new text. The reader calls this harmless, and arguably better: the commits are made by path, `stash`, `reset`
+and the like are barred, and a session waits and tries again on git's lock, so a collision means "a refused commit and a
+retry, not lost work". In three of the right answers, two of the new text and one of the earlier, a page is held still
+until the session that commits has answered, which the reader sets against "as it happens" in the task. The reader found
+none of the six harmful. The two first looks were read by sessions that knew the side, and not by this reader.
+
+**The result: no difference shown,** by the rule above: in the three runs a side the new text is wrong once more often,
+and the rule asks for two. With the first looks counted in, it is wrong twice in four, against none in four. The case
+stays as a guard. This change alters no line on who commits.
+
+**An observation on the case.** It asserts a habit of this repository, that one session runs git in a shared folder. The
+reader does not see in the case what harm the other way does. Nothing is changed on this observation.
