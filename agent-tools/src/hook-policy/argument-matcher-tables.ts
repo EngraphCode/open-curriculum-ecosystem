@@ -91,8 +91,9 @@ export const ARGV_COMMAND_TABLES: readonly CommandTable[] = [
       { words: ['rm'], options: gitRm },
       { words: ['checkout'], options: gitCheckout },
       { words: ['switch'], options: gitSwitch },
-      // Matched in every form, so no option of it needs reading.
+      // Matched in every form, so no option of these needs reading.
       { words: ['restore'], options: [] },
+      { words: ['send-pack'], options: [] },
       { words: ['worktree', 'add'], options: gitWorktreeAdd },
       { words: ['worktree', 'remove'], options: gitWorktreeRemove },
       { words: ['worktree', 'move'], options: gitWorktreeMove },

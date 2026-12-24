@@ -375,7 +375,7 @@ graph LR
   handoff/consolidation split
 - **Collaboration state** (`.agent/state/collaboration/`) — host-local
   operational state for Practice-owned agent-to-agent coordination concepts:
-  shared communication log, active claims, advisory commit queue, closed claim
+  shared communication log, active claims, closed claim
   history, decision threads, sidebars, joint decisions, and owner escalations.
   Start-right reads it before edits, a checkpoint closes the agent's own
   lifecycle entries, and `graduate` audits stale or unresolved state.
@@ -385,9 +385,8 @@ graph LR
   entry. Shared-state knowledge surfaces (field notes, distilled, patterns,
   thread records, repo-continuity, comms log, conversations, escalations,
   claims) are ALWAYS writable and ALWAYS commit-includable regardless of
-  any active claim — deliberate anti-log-jam tradeoff. The commit queue /
-  `git:index/head` window is the serialisation mechanism, not the claim.
-  (See PDR-026 amendment 2026-04-29.)
+  any active claim — deliberate anti-log-jam tradeoff. Each lane commits in
+  its own worktree. (See PDR-026 amendment 2026-04-29.)
 - **Plans** (`.agent/plans/`) — what is intended, and how it will be done. The host's
   planning skill says which kinds of plan there are, and when work under one may start.
   Every non-trivial plan states the outcome sought, the impact it should create, and the
@@ -412,7 +411,7 @@ graph LR
 | `.agent/practice-core/`                                                    | Practice Core package: plasmid trinity, entry points, changelog, provenance, and required directories (`decision-records/` for portable Practice governance / PDRs / universal patterns, `incoming/` for the Practice Box) |
 | `.agent/plans/`                                                            | Plans, of the kinds that the host's planning skill gives, and their templates                                                                                   |
 | `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — knowledge loop (field notes, distilled, patterns); continuous during sessions; read at session start. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
-| `.agent/state/`                                                            | Live host-local state for operational coordination; collaboration state records shared log entries, active claims, advisory commit queue, closed claim history, decision threads, sidebars, joint decisions, and escalations. |
+| `.agent/state/`                                                            | Live host-local state for operational coordination; collaboration state records shared log entries, active claims, closed claim history, decision threads, sidebars, joint decisions, and escalations. |
 | `.agent/experience/`                                                       | Experiential records across sessions                                                                                                                            |
 | `.agent/skills/`                                                           | Canonical skills — session workflows and passive capabilities (platform-agnostic)                                                                               |
 | `.agent/sub-agents/`                                                       | The roles (`roles.md`, a member of the Core package, always present) and the agent definitions that instantiate them: components and templates (optional until installed) |

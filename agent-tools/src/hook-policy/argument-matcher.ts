@@ -1,6 +1,10 @@
 import type { OptionSpec } from './argv-option-spec.js';
 import { someCommand, type SegmentTest } from './argv-nested.js';
-import { collectInvocationArguments, isRunByFind } from './argv-options.js';
+import {
+  collectInvocationArguments,
+  isRunByFind,
+  type InvocationArguments,
+} from './argv-options.js';
 import {
   findCommandTable,
   findSubcommandTable,
@@ -83,7 +87,7 @@ const MAX_GIT_READINGS = 8;
 function locateOptions(
   words: readonly ShellWord[],
   commandIndex: number,
-  spec: ArgvPatternSpec,
+  spec: InvocationName,
 ): Located {
   const table = findCommandTable(spec.command);
   const sub = table === undefined ? undefined : findSubcommandTable(table, spec.subcommand);
@@ -118,29 +122,34 @@ function locateOptions(
  */
 const MAX_COMMAND_WORDS = 8;
 
+/** Judges what one invocation carries. */
+type ArgumentsTest = (given: InvocationArguments) => boolean;
+
+/** The command and subcommand of an invocation to look for. */
+type InvocationName = Pick<ArgvPatternSpec, 'command' | 'subcommand'>;
+
+/** Whether an invocation carries every option and operand that the pattern names. */
+function carriesNamed({ required, operands: named = [] }: ArgvPatternSpec): ArgumentsTest {
+  return ({ present, operands }) =>
+    required.every((name) => present.has(name)) &&
+    operands.length >= named.length &&
+    named.every((wanted) => operands.some((given) => meetsOperand(wanted, given)));
+}
+
 function invocationMatches(
   words: readonly ShellWord[],
   index: number,
-  spec: ArgvPatternSpec,
+  spec: InvocationName,
+  test: ArgumentsTest,
 ): boolean {
   const located = locateOptions(words, index, spec);
   if (located === 'refused') {
     return true;
   }
   const runByFind = isRunByFind(words.slice(0, index));
-  return located.some(({ options, argumentsStart }) => {
-    const { present, operands } = collectInvocationArguments(
-      words.slice(argumentsStart),
-      options,
-      runByFind,
-    );
-    const named = spec.operands ?? [];
-    return (
-      spec.required.every((name) => present.has(name)) &&
-      operands.length >= named.length &&
-      named.every((wanted) => operands.some((given) => meetsOperand(wanted, given)))
-    );
-  });
+  return located.some(({ options, argumentsStart }) =>
+    test(collectInvocationArguments(words.slice(argumentsStart), options, runByFind)),
+  );
 }
 
 /**
@@ -155,20 +164,24 @@ function isSubcommandOf(words: readonly ShellWord[], index: number): boolean {
 }
 
 /**
- * Whether the segment invokes the spec's command with its required options,
+ * Whether the segment invokes the spec's command with arguments that pass the test,
  * reading from any of the first few words whose basename is the command
  * (after `sudo`, `xargs`, `find -exec`, …) and is not another known
  * command's subcommand. A later twin of the command name that is really an
  * operand (`rm -- rm -rf x` deletes three files) can over-match; PDR-044
  * licenses that cost, and it is the deny direction.
  */
-function invocationInSegment(words: readonly ShellWord[], spec: ArgvPatternSpec): boolean {
+function invocationInSegment(
+  words: readonly ShellWord[],
+  spec: InvocationName,
+  test: ArgumentsTest,
+): boolean {
   let tried = 0;
   for (const [index, word] of words.entries()) {
     if (basename(word.text) !== spec.command || isSubcommandOf(words, index)) {
       continue;
     }
-    if (tried >= MAX_COMMAND_WORDS || invocationMatches(words, index, spec)) {
+    if (tried >= MAX_COMMAND_WORDS || invocationMatches(words, index, spec, test)) {
       return true;
     }
     tried += 1;
@@ -188,8 +201,18 @@ export function invocationTest(pattern: string): Readonly<Record<LineReading, Se
   if (spec === null) {
     return null;
   }
-  const line: SegmentTest = (words) => invocationInSegment(receivedWords(words), spec);
-  return { line, text: (words) => line(words) || invocationInSegment(words, spec) };
+  const test = carriesNamed(spec);
+  const line = invocationMeeting(spec.command, spec.subcommand, test);
+  return { line, text: (words) => line(words) || invocationInSegment(words, spec, test) };
+}
+
+/** The test that one simple command invokes this command and subcommand with arguments that pass `test`. */
+export function invocationMeeting(
+  command: string,
+  subcommand: readonly string[],
+  test: ArgumentsTest,
+): SegmentTest {
+  return (words) => invocationInSegment(receivedWords(words), { command, subcommand }, test);
 }
 
 /**
