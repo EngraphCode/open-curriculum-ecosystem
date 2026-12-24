@@ -119,7 +119,7 @@ conversations / escalations / sidebars as the durable provenance they are.**
 
 | Layer | Purpose | Surfaces |
 | --- | --- | --- |
-| **Directives** (`.agent/directives/`) | Doctrine — read-and-internalise; sets stance | `AGENT.md`, `principles.md`, `testing-strategy.md`, `validation-strategy.md`, `metacognition.md`, `orientation.md`, and the host's own directives |
+| **Directives** (`.agent/directives/`) | Doctrine — read-and-internalise; sets stance | `AGENT.md`, `principles.md`, `testing-strategy.md`, `validation-strategy.md`, `orientation.md`, and the host's own directives |
 | **Memory** (this directory) | Persistent content — read and written; distinguished by mode | `active/`, `operational/`, `executive/` |
 | **Reference** (`.agent/reference/`) | Library — read-to-learn about a matter | the Practice reference documents (its README is the index) |
 | **Practice Core** (`.agent/practice-core/`) | Portable Practice doctrine — travels cross-repo | trinity, PDRs, schemas, incoming/ |

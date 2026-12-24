@@ -114,19 +114,22 @@ too. Write to it whenever you learn something worth recording:
 
 The primary checkout holds the default branch, so no capture is written there:
 it goes at once in the worktree of the session's work, or in the coordination
-worktree when one is live. With neither, cut a coordination branch in a
-worktree (`.agent/rules/coordination-branch-rotation.md`, clause 3). An append
-made in the primary has no carrier and stops its next fast-forward
-(2026-12-10). Prediction: no fast-forward of the primary stops on an append;
-falsifier: one such stop.
+worktree when one is live. With no such worktree, it goes on the branch of the
+work, or on the live coordination branch; where there is neither, cut a
+coordination branch in a worktree
+(`.agent/rules/coordination-branch-rotation.md`, clause 3). An append made in
+the primary has no carrier and stops its next fast-forward (2026-12-10).
+Prediction: no fast-forward of the primary stops on an append; falsifier: one
+such stop.
 
 In a coordination worktree that several seats share, capture stays immediate
 (the file is the buffer) and the commit stays batched: a candidate rides
 whichever seat's records commit next stages the file by pathspec, and
 that commit's message names the blocks it carries with their authors,
 the committing seat's own and its peers' alike. Check each append as it
-lands, with the two commands that `.agent/rules/lint-after-edit.md` gives (one
-unlinted append stopped a fold's push, 2026-09-27).
+lands, with the formatter and markdownlint by name, as
+`.agent/rules/lint-after-edit.md` gives them (one unlinted append stopped a
+fold's push, 2026-09-27).
 
 ## What to Log
 
