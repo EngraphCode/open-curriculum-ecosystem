@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "work-plan-taken-at": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plan-2.md"
+      ]
+    }
+  }
+}

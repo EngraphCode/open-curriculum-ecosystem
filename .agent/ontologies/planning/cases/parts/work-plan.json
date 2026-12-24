@@ -1,0 +1,932 @@
+[
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "id",
+    "change": "remove",
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "id",
+    "change": { "set": "e3c81d8b-c7a9-4258-b159-28e15e44055" },
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "id",
+    "change": { "set": ["e3c81d8b-c7a9-4258-b159-28e15e440555", "0b8f6c1e-5a1d-4c57-9d0e-3f1f5f0f7a21"] },
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "type",
+    "change": "remove",
+    "breaks": {
+      "known-type": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "type",
+    "change": { "set": "Plna" },
+    "breaks": {
+      "known-type": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "type",
+    "change": { "set": ["WorkPlan", "Plna"] },
+    "breaks": {
+      "known-type": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "title",
+    "change": "remove",
+    "breaks": {
+      "work-plan-title": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "title",
+    "change": { "set": 7 },
+    "breaks": {
+      "work-plan-title": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "title",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "work-plan-title": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "themes",
+    "change": { "set": [7] },
+    "breaks": {
+      "work-plan-themes": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "number",
+    "change": "remove",
+    "breaks": {
+      "work-plan-number": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "number",
+    "change": { "set": "five" },
+    "breaks": {
+      "work-plan-number": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "number",
+    "change": { "set": [5, 8] },
+    "breaks": {
+      "work-plan-number": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "serves",
+    "change": "remove",
+    "breaks": {
+      "work-plan-parent": { "severity": "error", "places": ["alpha/work-plan-5.md"] },
+      "work-plan-number": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "serves",
+    "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235" },
+    "breaks": {
+      "work-plan-serves": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "serves",
+    "change": { "set": ["775b34a8-836c-4a8e-8536-da2eeefd235b", "038b3b4c-c922-4dc2-a621-9a9987e9c488"] },
+    "breaks": {
+      "work-plan-serves": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "restores",
+    "change": "remove",
+    "breaks": {
+      "work-plan-parent": { "severity": "error", "places": ["alpha/work-plan-6.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "restores",
+    "change": { "set": "64a5e430-2125-4d4c-84c5-9847f9ec7a3#c1" },
+    "breaks": {
+      "work-plan-restores": { "severity": "error", "places": ["alpha/work-plan-6.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "restores",
+    "change": { "set": ["64a5e430-2125-4d4c-84c5-9847f9ec7a36#c1", "3b0f5592-6614-4a1f-93d7-4a8a19f5bc55#c1"] },
+    "breaks": {
+      "work-plan-restores": { "severity": "error", "places": ["alpha/work-plan-6.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "takes_slot_of",
+    "change": "remove",
+    "breaks": {
+      "work-plan-takes-slot-of": { "severity": "error", "places": ["alpha/work-plan-6.md"] },
+      "work-plan-number": { "severity": "error", "places": ["alpha/work-plan-6.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "takes_slot_of",
+    "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235" },
+    "breaks": {
+      "work-plan-takes-slot-of": { "severity": "error", "places": ["alpha/work-plan-6.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "takes_slot_of",
+    "change": { "set": ["775b34a8-836c-4a8e-8536-da2eeefd235b", "6b7f3d19-b0fd-43c6-8a35-753da01ae174"] },
+    "breaks": {
+      "work-plan-takes-slot-of": { "severity": "error", "places": ["alpha/work-plan-6.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "kind",
+    "change": "remove",
+    "breaks": {
+      "work-plan-kind": { "severity": "error", "places": ["alpha/work-plan-6.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "kind",
+    "change": { "set": "chore" },
+    "breaks": {
+      "work-plan-kind": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-3.md",
+    "part": "kind",
+    "change": { "set": ["new work", "bug fix"] },
+    "breaks": {
+      "work-plan-kind": { "severity": "error", "places": ["alpha/work-plan-3.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "upkeep",
+    "change": "remove",
+    "breaks": {
+      "work-plan-upkeep": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "upkeep",
+    "change": { "set": [{ "changed_outside": "One change outside" }, { "changed_outside": "Another change outside" }] },
+    "breaks": {
+      "work-plan-upkeep": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "upkeep.source",
+    "change": { "set": 7 },
+    "breaks": {
+      "upkeep-source": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "upkeep.source",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "upkeep-source": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "upkeep.rating",
+    "change": { "set": 7 },
+    "breaks": {
+      "upkeep-rating": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "upkeep.rating",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "upkeep-rating": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "upkeep.changed_outside",
+    "change": "remove",
+    "breaks": {
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "upkeep.changed_outside",
+    "change": { "set": 7 },
+    "breaks": {
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "upkeep.changed_outside",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "beta/work-plan-12.md",
+    "part": "upkeep.unused",
+    "change": "remove",
+    "breaks": {
+      "upkeep-changed-outside": { "severity": "error", "places": ["beta/work-plan-12.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "beta/work-plan-12.md",
+    "part": "upkeep.unused",
+    "change": { "set": 7 },
+    "breaks": {
+      "upkeep-unused": { "severity": "error", "places": ["beta/work-plan-12.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "beta/work-plan-12.md",
+    "part": "upkeep.unused",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "upkeep-unused": { "severity": "error", "places": ["beta/work-plan-12.md [upkeep]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria",
+    "change": "remove",
+    "breaks": {
+      "work-plan-criteria": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.id",
+    "change": "remove",
+    "breaks": {
+      "criterion-id": { "severity": "error", "places": ["alpha/work-plan-5.md [criteria]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.id",
+    "change": { "set": "c1" },
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.id",
+    "change": { "set": ["#c1", "#c2"] },
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.text",
+    "change": "remove",
+    "breaks": {
+      "criterion-text": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.text",
+    "change": { "set": 7 },
+    "breaks": {
+      "criterion-text": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.text",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "criterion-text": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.proofs",
+    "change": "remove",
+    "breaks": {
+      "criterion-proofs": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.proofs.0.kind",
+    "change": "remove",
+    "breaks": {
+      "proof-kind": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.proofs.0.kind",
+    "change": { "set": "guess" },
+    "breaks": {
+      "proof-kind": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.proofs.0.kind",
+    "change": { "set": ["test", "measurement"] },
+    "breaks": {
+      "proof-kind": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.proofs.0.shows",
+    "change": "remove",
+    "breaks": {
+      "proof-shows": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.proofs.0.shows",
+    "change": { "set": 7 },
+    "breaks": {
+      "proof-shows": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "criteria.0.proofs.0.shows",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "proof-shows": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-1.md",
+    "part": "criteria.0.proofs.1.reader",
+    "change": "remove",
+    "breaks": {
+      "proof-reader": { "severity": "error", "places": ["alpha/work-plan-1.md [proofs]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-1.md",
+    "part": "criteria.0.proofs.1.reader",
+    "change": { "set": 7 },
+    "breaks": {
+      "proof-reader": { "severity": "error", "places": ["alpha/work-plan-1.md [proofs]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-1.md",
+    "part": "criteria.0.proofs.1.reader",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "proof-reader": { "severity": "error", "places": ["alpha/work-plan-1.md [proofs]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews",
+    "change": "remove",
+    "breaks": {
+      "work-plan-reviews": { "severity": "error", "places": ["alpha/work-plan-6.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.perspective",
+    "change": "remove",
+    "breaks": {
+      "review-perspective": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.perspective",
+    "change": { "set": 7 },
+    "breaks": {
+      "review-perspective": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.perspective",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "review-perspective": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.reviewer",
+    "change": "remove",
+    "breaks": {
+      "review-reviewer": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.reviewer",
+    "change": { "set": 7 },
+    "breaks": {
+      "review-reviewer": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.reviewer",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "review-reviewer": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.moment",
+    "change": "remove",
+    "breaks": {
+      "review-moment": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.moment",
+    "change": { "set": 7 },
+    "breaks": {
+      "review-moment": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.moment",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "review-moment": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.pull_request",
+    "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#A" },
+    "breaks": {
+      "review-pull-request": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-6.md",
+    "part": "reviews.0.pull_request",
+    "change": { "set": ["https://example.org/gamma/pull/12", "https://example.org/gamma/pull/13"] },
+    "breaks": {
+      "review-pull-request": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "edges",
+    "change": "remove",
+    "breaks": {
+      "work-plan-edges": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-3.md",
+    "part": "edges.0.kind",
+    "change": "remove",
+    "breaks": {
+      "edge-kind": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-3.md",
+    "part": "edges.0.kind",
+    "change": { "set": "blocking" },
+    "breaks": {
+      "edge-kind": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-3.md",
+    "part": "edges.0.kind",
+    "change": { "set": ["ordering", "interface"] },
+    "breaks": {
+      "edge-kind": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-3.md",
+    "part": "edges.0.plan",
+    "change": "remove",
+    "breaks": {
+      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-3.md",
+    "part": "edges.0.plan",
+    "change": { "set": "b8493f11-230b-4f6b-b850-c750efcf43a" },
+    "breaks": {
+      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-3.md",
+    "part": "edges.0.plan",
+    "change": { "set": ["b8493f11-230b-4f6b-b850-c750efcf43ad", "613eff72-6630-4ad6-b00a-1a1110db64ee"] },
+    "breaks": {
+      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-7.md",
+    "part": "edges.0.pull_request",
+    "change": "remove",
+    "breaks": {
+      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-7.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-7.md",
+    "part": "edges.0.pull_request",
+    "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#B" },
+    "breaks": {
+      "edge-pull-request": { "severity": "error", "places": ["alpha/work-plan-7.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-7.md",
+    "part": "edges.0.pull_request",
+    "change": { "set": ["775b34a8-836c-4a8e-8536-da2eeefd235b#B", "https://example.org/gamma/pull/12"] },
+    "breaks": {
+      "edge-pull-request": { "severity": "error", "places": ["alpha/work-plan-7.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-3.md",
+    "part": "edges.0.result",
+    "change": "remove",
+    "breaks": {
+      "edge-result": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-3.md",
+    "part": "edges.0.result",
+    "change": { "set": 7 },
+    "breaks": {
+      "edge-result": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-3.md",
+    "part": "edges.0.result",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "edge-result": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "writes",
+    "change": "remove",
+    "breaks": {
+      "work-plan-writes": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "writes.0.repository",
+    "change": "remove",
+    "breaks": {
+      "write-repository": { "severity": "error", "places": ["alpha/work-plan-5.md [writes]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "writes.0.repository",
+    "change": { "set": 7 },
+    "breaks": {
+      "write-repository": { "severity": "error", "places": ["alpha/work-plan-5.md [writes]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "writes.0.repository",
+    "change": { "set": ["alpha", "gamma"] },
+    "breaks": {
+      "write-repository": { "severity": "error", "places": ["alpha/work-plan-5.md [writes]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "writes.0.path",
+    "change": "remove",
+    "breaks": {
+      "write-path": { "severity": "error", "places": ["alpha/work-plan-5.md [writes]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "writes.0.path",
+    "change": { "set": 7 },
+    "breaks": {
+      "write-path": { "severity": "error", "places": ["alpha/work-plan-5.md [writes]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "writes.0.path",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "write-path": { "severity": "error", "places": ["alpha/work-plan-5.md [writes]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-4.md",
+    "part": "writes.1.search",
+    "change": "remove",
+    "breaks": {
+      "write-path": { "severity": "error", "places": ["alpha/work-plan-4.md [writes]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-4.md",
+    "part": "writes.1.search",
+    "change": { "set": 7 },
+    "breaks": {
+      "write-search": { "severity": "error", "places": ["alpha/work-plan-4.md [writes]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-4.md",
+    "part": "writes.1.search",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "write-search": { "severity": "error", "places": ["alpha/work-plan-4.md [writes]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "estimate_minutes",
+    "change": "remove",
+    "breaks": {
+      "work-plan-estimate-minutes": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "estimate_minutes",
+    "change": { "set": "ten" },
+    "breaks": {
+      "work-plan-estimate-minutes": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "estimate_minutes",
+    "change": { "set": [10, 20] },
+    "breaks": {
+      "work-plan-estimate-minutes": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_by",
+    "change": "remove",
+    "breaks": {
+      "work-plan-taken-at": { "severity": "error", "places": ["alpha/work-plan-2.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_by",
+    "change": { "set": [{ "role": "Implementer", "agent": "sample-agent-2" }, { "role": "Implementer", "agent": "sample-agent-3" }] },
+    "breaks": {
+      "work-plan-taken-by": { "severity": "error", "places": ["alpha/work-plan-2.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_by.role",
+    "change": "remove",
+    "breaks": {
+      "taken-by-role": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_by.role",
+    "change": { "set": 7 },
+    "breaks": {
+      "taken-by-role": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_by.role",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "taken-by-role": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_by.agent",
+    "change": "remove",
+    "breaks": {
+      "taken-by-agent": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_by.agent",
+    "change": { "set": 7 },
+    "breaks": {
+      "taken-by-agent": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_by.agent",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "taken-by-agent": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_at",
+    "change": "remove",
+    "breaks": {
+      "work-plan-taken-at": { "severity": "error", "places": ["alpha/work-plan-2.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_at",
+    "change": { "set": "yesterday" },
+    "breaks": {
+      "bad-value": { "severity": "error", "places": ["alpha/work-plan-2.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_at",
+    "change": { "set": "2026-12-23T12:28:40" },
+    "breaks": {
+      "bad-value": { "severity": "error", "places": ["alpha/work-plan-2.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_at",
+    "change": { "set": ["2026-12-23T12:28:40Z", "2026-12-23T12:38:40Z"] },
+    "breaks": {
+      "work-plan-taken-at": { "severity": "error", "places": ["alpha/work-plan-2.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-1.md",
+    "part": "closed",
+    "change": { "set": [{ "at": "2026-12-23T10:52:15Z", "as": "done" }, { "at": "2026-12-23T10:58:15Z", "as": "done" }] },
+    "breaks": {
+      "work-plan-closed": { "severity": "error", "places": ["alpha/work-plan-1.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-1.md",
+    "part": "closed.at",
+    "change": "remove",
+    "breaks": {
+      "closing-at": { "severity": "error", "places": ["alpha/work-plan-1.md [closed]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-1.md",
+    "part": "closed.at",
+    "change": { "set": "yesterday" },
+    "breaks": {
+      "bad-value": { "severity": "error", "places": ["alpha/work-plan-1.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-1.md",
+    "part": "closed.at",
+    "change": { "set": ["2026-12-23T10:52:15Z", "2026-12-23T10:58:15Z"] },
+    "breaks": {
+      "closing-at": { "severity": "error", "places": ["alpha/work-plan-1.md [closed]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-1.md",
+    "part": "closed.as",
+    "change": "remove",
+    "breaks": {
+      "closing-as": { "severity": "error", "places": ["alpha/work-plan-1.md [closed]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-1.md",
+    "part": "closed.as",
+    "change": { "set": "finished" },
+    "breaks": {
+      "closing-as": { "severity": "error", "places": ["alpha/work-plan-1.md [closed]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-1.md",
+    "part": "closed.as",
+    "change": { "set": ["done", "abandoned"] },
+    "breaks": {
+      "closing-as": { "severity": "error", "places": ["alpha/work-plan-1.md [closed]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "## Job",
+    "change": "remove",
+    "breaks": {
+      "work-plan-section-job": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "## Inputs",
+    "change": "remove",
+    "breaks": {
+      "work-plan-section-inputs": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "## Proof first",
+    "change": "remove",
+    "breaks": {
+      "work-plan-section-proof-first": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "## Who gains",
+    "change": "remove",
+    "breaks": {
+      "work-plan-section-who-gains": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-5.md",
+    "part": "## When it stops",
+    "change": "remove",
+    "breaks": {
+      "work-plan-section-when-it-stops": { "severity": "error", "places": ["alpha/work-plan-5.md"] }
+    }
+  }
+]

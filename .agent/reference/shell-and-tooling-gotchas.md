@@ -187,7 +187,7 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **zsh does not word-split unquoted variables** (third monitor-recipe
   instance — the row is now owed): `for c in $CLAIMS` iterates ONCE with
   the whole string; four GraphQL ids went as one malformed argument.
-  Iterate literal values or `printf '%s\n' … | while read`. Sibling:
+  Write the items out, or put a `while read` loop in a script file. Sibling:
   `${PIPESTATUS[0]}` is a bashism that expands EMPTY in zsh (whose array is
   the lowercase, 1-based `pipestatus`) — the piped-exit trap in a fourth
   costume.
@@ -393,8 +393,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   linted the whole tree, so its verdict said nothing about the named files.
   Literal paths, one variable per file. Recurred 2026-10-14: `prettier --check $FILES` and
   `markdownlint` over an unsplit zsh variable printed their success lines over zero files; the
-  proof is the count line ("Linting: N files"); split with `set --` or `$(cat list)`, and BSD
-  `xargs` has no `-a`.
+  proof is the count line ("Linting: N files"). Write the items out, or put the work in a
+  script file and run that file by one plain command. BSD `xargs` has no `-a`.
 - **`validate-markdown-links` reads a link from a tracked source to an
   untracked new file as broken** and labels it
   `tracked-source-to-untracked-target` (2026-09-03): a new ADR plus its

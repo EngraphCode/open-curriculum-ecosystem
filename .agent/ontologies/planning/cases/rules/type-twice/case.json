@@ -1,0 +1,37 @@
+{
+  "rows": [
+    106
+  ],
+  "breaks": {
+    "known-type": {
+      "severity": "error",
+      "places": [
+        "beta/initiative-5.md"
+      ]
+    },
+    "one-vision": {
+      "severity": "error",
+      "places": [
+        "beta"
+      ]
+    },
+    "vision-repository": {
+      "severity": "error",
+      "places": [
+        "beta/initiative-5.md"
+      ]
+    },
+    "vision-section-the-vision": {
+      "severity": "error",
+      "places": [
+        "beta/initiative-5.md"
+      ]
+    },
+    "vision-no-other": {
+      "severity": "error",
+      "places": [
+        "beta/initiative-5.md"
+      ]
+    }
+  }
+}

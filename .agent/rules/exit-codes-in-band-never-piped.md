@@ -20,7 +20,9 @@ discipline held for expensive chains gets skipped.
 
 ## Action
 
-- Capture the command's own status in-band, bound directly to it:
+- For a direct call, run the command alone, with no pipe, and read the exit
+  code that the tool reports. In a script file, capture the command's own
+  status in-band, bound directly to it:
 
   ```bash
   rc=0; cmd > <scratch>/<name>.out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; cat <scratch>/<name>.out; (exit $rc)
@@ -32,10 +34,10 @@ discipline held for expensive chains gets skipped.
   The agent adapters carry a short form of this rule, rendered from
   `SHELL_LINES` in `agent-tools/src/subagent-declarations/standard-adapter-body.ts`,
   so a change to one is made to both.
-- For backgrounded or gated commands, print a named in-band marker
-  (`PUSH_EXIT:$?`, `SEND_EXIT:$?`, `WORKFLOW_EXIT:$?`) on its own line
+- For backgrounded or gated commands in a script file, print a named in-band
+  marker (`PUSH_EXIT:$?`, `SEND_EXIT:$?`, `WORKFLOW_EXIT:$?`) on its own line
   and READ it before claiming the effect happened.
-- Chain an edit to its commit with `&&`, print a sentinel from the script,
+- In a script file, chain an edit to its commit with `&&`, print a sentinel,
   and read the task's output for `Traceback` before trusting it: a
   backgrounded edit script followed by a commit on `;` committed the
   unedited file when the script's assertion failed, and a grep for the
@@ -74,7 +76,7 @@ discipline held for expensive chains gets skipped.
   to a file of that command's own in the session scratchpad, OVERWRITTEN by its
   reruns (no timestamped variants, no historic accumulation) and never shared
   with a command that may run beside it, whose exit code would then be read as
-  this one's; append the exit code inside it, then
+  this one's; in a script file, append the exit code inside it; then
   read or grep the file. Decide what the run must yield (exit code, first
   failure line, summary counts) before invoking it, and structure the one
   run to capture that.
@@ -96,7 +98,7 @@ discipline held for expensive chains gets skipped.
   `head`-swallowed failure recurs, promote the clause to a hook policy on
   the pipe shape.
 - **Propagate as well as print** when a wrapper (harness task, Monitor,
-  background shell) will summarise the invocation:
+  background shell) will summarise the invocation, in a script file:
   `cmd; rc=$?; echo "CMD_EXIT:$rc"; exit $rc`. The bare in-band echo
   makes the SHELL exit 0, so the harness notification reads
   "completed (exit 0)" over a failed command — the in-band discipline
@@ -114,12 +116,13 @@ discipline held for expensive chains gets skipped.
   verification stays read-the-remote-tip).
 - **Success markers bury failures too.** `X && echo OK` hides X's
   non-zero exit inside a block that simply prints nothing; run the check
-  as its own command and print its exit explicitly (a commit-message
+  as its own command and read its exit (a commit-message
   pre-check failed silently inside an `&&` chain and the gate caught it a
   minute later, 2026-08-19). A check that prints its reading and does not
   gate is the same hole from the other side: a header-length check printed
   104 and the commit ran into the hook (2026-10-14); bind the act to the
-  check's exit (`check && act`), never to its printed line.
+  check's exit, never to its printed line: in a direct call, act only after
+  reading that exit; in a script file, `check && act`.
 - **API writes: a status code is not a write, and loop silence is not
   success.** A REST review-request call returned 201 twice and minted no
   `review_requested` event; a `curl -sf | jq` loop swallowed four
@@ -143,4 +146,5 @@ the estate-wide traction cure (PDR-098 recurrence-despite-home).
 
 Behavioural at command-composition time. The structural cure candidate —
 a gate-runner helper that owns capture — is legitimate future tooling;
-until it exists, the in-band capture shape above is mandatory.
+until it exists, a direct call runs the command alone, and a script file
+uses the in-band capture shape above.

@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "vision-section-the-vision": {
+      "severity": "error",
+      "places": [
+        "beta/vision.md"
+      ]
+    }
+  }
+}

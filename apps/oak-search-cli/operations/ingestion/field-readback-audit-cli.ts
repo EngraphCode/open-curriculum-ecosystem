@@ -15,7 +15,7 @@ export interface FieldReadbackCliArgs {
  * Default field-gap ledger path, interpreted relative to the repo root.
  */
 export const DEFAULT_FIELD_READBACK_LEDGER_PATH =
-  '.agent/plans/semantic-search/archive/completed/field-gap-ledger.json';
+  'apps/oak-search-cli/operations/ingestion/field-gap-ledger.json';
 
 function parsePositiveInteger(value: string, argName: string): number {
   const parsedNumber = Number(value);

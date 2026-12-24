@@ -1,0 +1,18 @@
+{
+  "rows": [
+    29
+  ],
+  "breaks": {
+    "theme-not-listed": {
+      "severity": "error",
+      "places": [
+        "beta/vision.md",
+        "beta/initiative-5.md",
+        "beta/strategic-plan-4.md",
+        "alpha/delivery-plan-3.md",
+        "alpha/work-plan-5.md",
+        "alpha/job-card-2.md"
+      ]
+    }
+  }
+}

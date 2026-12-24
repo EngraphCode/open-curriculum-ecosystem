@@ -1,0 +1,13 @@
+{
+  "rows": [
+    33
+  ],
+  "breaks": {
+    "delivery-plan-state": {
+      "severity": "error",
+      "places": [
+        "beta/delivery-plan-6.md"
+      ]
+    }
+  }
+}

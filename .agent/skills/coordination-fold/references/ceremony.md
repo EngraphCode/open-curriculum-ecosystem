@@ -97,16 +97,20 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    in a worktree, when a session has records and no branch of work to put them on
    ([`cutting-the-branch.md`](cutting-the-branch.md)). Until then, records go on the
    branch of the work they belong to.
-   In the coordination worktree, which holds the folded branch, read its name and
-   the default branch's tip after the merge:
+   The two blocks below are one act, a proof and what it reads. Put both, in this
+   order, in one script file, and run that file by one plain command in the
+   coordination worktree, which holds the folded branch. The first block reads that
+   branch's name and the default branch's tip after the merge, and prints them:
 
    ```bash
+   set -euo pipefail
    FOLDED="$(git branch --show-current)"
    NAME="$(git ls-remote --symref origin HEAD | sed -n 's#^ref: refs/heads/\(.*\)\tHEAD$#\1#p')"
    git fetch origin "${NAME}:refs/remotes/origin/${NAME}"
    git remote set-head origin --auto
    DEFAULT="$(git symbolic-ref --short refs/remotes/origin/HEAD)"
    BASE="$(git rev-parse "$DEFAULT")"
+   echo "folded: $FOLDED base: $BASE"
    ```
 
    The folded branch (`$FOLDED`) is deleted once its local tip and its remote
@@ -121,6 +125,7 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    else
      PROBE=$?
    fi
+   echo "probe: $PROBE (0: on the remote, 2: gone)"
    if [ "$PROBE" -eq 0 ]; then
      git fetch origin "+refs/heads/${FOLDED}:refs/remotes/origin/${FOLDED}" &&
        git merge-base --is-ancestor "$FOLDED" "$BASE" &&
@@ -134,17 +139,17 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    ```
 
    The probe exits 0 when the branch is on the remote, 2 when it is gone,
-   and anything else on a failed read; the `if` captures that status, so a
-   shell with errexit set still reaches the absent path. The block exits 0
+   and anything else on a failed read; the `if` captures that status, so
+   the script, which has errexit set, still reaches the absent path. The script exits 0
    only when the proof holds, and any other status stops the deletion. A branch gone
    from the remote counts as deleted: its stale tracking ref is pruned, and
    only the local proof runs. The coordination worktree still holds the folded
    branch, and git refuses to delete a branch that is checked out, so once the
    proof holds, and immediately before the delete, that worktree detaches:
-   `git switch --detach "$BASE"`, run in it. The detach is announced on the stream
+   `git switch --detach <base>`, with the base that the script printed, run in it. The detach is announced on the stream
    first and made when no seat has said it is mid-commit there. It carries
    uncommitted files across, and refuses rather than overwrite one. Then delete
-   the branch locally by plain branch deletion, and, when the probe found it,
+   the branch locally by plain branch deletion, and, when the script printed `probe: 0`,
    remotely by the bot's API delete
    (`DELETE repos/{owner}/{repo}/git/refs/heads/<branch>`; a
    `git push --delete` runs the full pre-push gate), each read back

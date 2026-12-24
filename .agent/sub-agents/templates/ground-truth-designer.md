@@ -277,7 +277,7 @@ A successful ground truth design or review:
 
 - `.agent/skills-under-assessment/ground-truth-design/SKILL-CANONICAL.md` - Full methodology
 - `apps/oak-search-cli/src/lib/search-quality/ground-truth/GROUND-TRUTH-GUIDE.md` - Complete guide
-- `.agent/plans/semantic-search/archive/completed/ground-truth-redesign-plan.md` - Archived redesign plan (completed reference)
+- `.agent/plans-old-archive/semantic-search/archive/completed/ground-truth-redesign-plan.md` - Archived redesign plan (completed reference)
 
 ---
 

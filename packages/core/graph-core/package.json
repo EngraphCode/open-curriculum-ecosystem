@@ -53,6 +53,7 @@
     "lint:fix": "eslint --fix .",
     "type-check": "tsc -p tsconfig.lint.json --noEmit",
     "test": "vitest run",
+    "test:e2e": "node smoke-tests/published-subpaths.smoke.ts",
     "test:watch": "vitest"
   },
   "dependencies": {

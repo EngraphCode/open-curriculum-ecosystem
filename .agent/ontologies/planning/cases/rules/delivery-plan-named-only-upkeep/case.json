@@ -1,0 +1,17 @@
+{
+  "rows": [],
+  "breaks": {
+    "delivery-plan-named-only": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plan-3.md"
+      ]
+    },
+    "delivery-plan-upkeep": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plan-3.md"
+      ]
+    }
+  }
+}

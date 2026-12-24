@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "work-plan-upkeep": {
+      "severity": "error",
+      "places": [
+        "beta/work-plan-12.md"
+      ]
+    }
+  }
+}

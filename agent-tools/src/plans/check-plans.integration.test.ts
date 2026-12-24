@@ -1,0 +1,21 @@
+/** Proves, from source and with both engines, what a check says where the fault is in no plan. */
+
+import { unwrapOrThrow } from '@oaknational/result';
+import { describe, expect, it } from 'vitest';
+
+import { readOntology } from './build-graph.js';
+import { checkPlans } from './check-plans.js';
+import { NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';
+
+const ontology = unwrapOrThrow(readOntology(ontologyFiles));
+
+describe('a check of plans', () => {
+  it('cannot be made under a repository name that the loader refuses, and names it', async () => {
+    const plans = plansOf().map((plan) => ({ ...plan, repository: 'al pha' }));
+
+    const result = await checkPlans({ repositories: ['al pha'], plans }, ontology, NOW);
+
+    expect(result).toMatchObject({ ok: false, error: { name: 'bad-repository' } });
+    expect(!result.ok && result.error.message).toContain('"al pha"');
+  });
+});

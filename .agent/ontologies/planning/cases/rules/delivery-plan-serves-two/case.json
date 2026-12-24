@@ -1,0 +1,13 @@
+{
+  "rows": [
+    35
+  ],
+  "breaks": {
+    "delivery-plan-serves": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plan-3.md"
+      ]
+    }
+  }
+}

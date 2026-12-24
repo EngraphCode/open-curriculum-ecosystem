@@ -95,15 +95,15 @@ Every commit reads one of the first two files, by checkout. Read the file for th
 | [`references/chatgpt-work.md`](../../../.agent/skills/change-custody/commit/references/chatgpt-work.md) | When the host classifies as ChatGPT Work cloud, before any package-manager, queue, hook, identity or gate work. It replaces the first two files. Its hand check also needs the second trap in `footer-trap-amend.md` and step 5 in `change-kinds.md` |
 | [`references/footer-trap-amend.md`](../../../.agent/skills/change-custody/commit/references/footer-trap-amend.md) | When a wrapped body line starts with one word and a colon, when `footer-leading-blank` refuses a message, and before any `git commit --amend`, an unpushed commit included |
 | [`references/checks-and-hooks.md`](../../../.agent/skills/change-custody/commit/references/checks-and-hooks.md) | When any check or hook refuses, warns or looks void, in any checkout, before proposing a response: advisory or blocking, repair or escalate. Also when hooks do not run under a standing `HUSKY=0` ruling (the substitute set is blocking per commit), when the advisory orchestrator is run directly on a draft message, and when a commit command's exit code needs reading |
-| [`references/launch-forms.md`](../../../.agent/skills/change-custody/commit/references/launch-forms.md) | When `git commit` output is cut off mid-hook, or `commit-queue -- commit` fails: no other route lands that commit. Also when the message goes on stdin (the HEREDOC form), and when a chain script opens a push window |
+| [`references/launch-forms.md`](../../../.agent/skills/change-custody/commit/references/launch-forms.md) | When `git commit` output is cut off mid-hook, or `commit-queue -- commit` fails: no other route lands that commit. Also for how a message of several lines is passed, and when a chain script opens a push window |
 | [`references/change-kinds.md`](../../../.agent/skills/change-custody/commit/references/change-kinds.md) | When the change edits a canonical skill file (render the adapters before the commit), touches version-bearing files (step 5 of Before You Draft is here) or is a generalisation move (its trailer). Also why this skill is built as it is, and its related records |
 
 ## Process
 
 Before opening the four-move protocol (`primary-queue.md`):
 
-1. `git status` — see all changes; `git diff --staged && git diff` —
-   understand what will be committed.
+1. `git status`, `git diff --staged`, then `git diff`, each in a call of
+   its own — understand what will be committed.
 2. Do not run the quality gates before or beside the commit: the
    commit's own hook is the gate (owner, 2026-09-14, verbatim: "the
    commit triggers the gates, there is no point and a fair amount of
@@ -171,9 +171,7 @@ refused subject or a body line that opens `word:` (read as a footer under strict
 commitlint) costs another run of that gate (five refusals across two seats, 2026-09-23 to
 2026-09-25); check the message file before the gate, never after.
 
-Check the header before the commit is launched: it is at most 100 characters
-(`header-max-length`) and its subject starts lower-case (`subject-case`). Write the
-message file, run the checker on it, and chain the launch after the checker with
+Write the message file, run the checker on it, and chain the launch after the checker with
 `&&` (`pnpm agent-tools:check-commit-message -F <file> && …`), so the launch is
 gated on the checker's exit code and never on the file existing: a file that
 exists can still hold a message the hook refuses.

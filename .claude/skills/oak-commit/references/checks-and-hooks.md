@@ -92,17 +92,11 @@ The `commit-queue commit` workflow invokes the advisory orchestrator
 internally during move 3. Run the orchestrator directly only when
 iterating on a draft message *before* the bundle is staged — for
 example, to confirm a header obeys `header-max-length` without
-attempting a real commit:
+attempting a real commit. Write the draft to a file, its body wrapped at
+~100 chars to satisfy `body-max-line-length`, then check that file:
 
 ```bash
-pnpm agent-tools:check-commit-skill-advisories -F - <<'EOF'
-type(scope): short subject starting lowercase
-
-Body paragraph explaining motivation and context. Wrap at ~100 chars
-to satisfy body-max-line-length.
-
-Co-Authored-By: <name> <email>
-EOF
+pnpm agent-tools:check-commit-skill-advisories -F <message-file>
 ```
 
 If the orchestrator reports a violation, classify the signal before

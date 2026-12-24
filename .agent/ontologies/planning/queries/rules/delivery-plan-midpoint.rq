@@ -1,0 +1,50 @@
+# The midpoint of a delivery plan is the boundary of its two stages. Only where there is one stage, with
+# more than one work plan, does the field `midpoint` say which of them it follows. That a work plan in a
+# stage serves this plan is held by delivery-plan-stages.
+# A plan that is only named has no `midpoint` at all, which delivery-plan-named-only holds alone.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan .
+  FILTER NOT EXISTS {
+    ?subject plan:state plan:named .
+    FILTER NOT EXISTS {
+      ?subject plan:state ?other .
+      FILTER(?other != plan:named)
+    }
+  }
+  {
+    ?subject plan:stages ?stages .
+    ?stages rdf:first ?stage ;
+      rdf:rest rdf:nil .
+    ?stage rdf:rest*/rdf:first ?one , ?another .
+    FILTER(?one != ?another)
+    FILTER NOT EXISTS { ?subject plan:midpoint ?midpoint }
+    BIND("A delivery plan of one stage with more than one work plan has a `midpoint`: the `id` of the work plan that it follows." AS ?message)
+  } UNION {
+    ?subject plan:midpoint ?midpoint .
+    FILTER NOT EXISTS {
+      ?subject plan:stages ?stages .
+      ?stages rdf:first ?stage ;
+        rdf:rest rdf:nil .
+      ?stage rdf:rest*/rdf:first ?one , ?another .
+      FILTER(?one != ?another)
+    }
+    BIND("Only a delivery plan of one stage with more than one work plan has a `midpoint`. With two stages it is their boundary. Take the field out." AS ?message)
+  } UNION {
+    ?subject plan:midpoint ?midpoint , ?second .
+    FILTER(?midpoint != ?second)
+    BIND("A delivery plan has at most one `midpoint`. Keep one work plan." AS ?message)
+  } UNION {
+    ?subject plan:midpoint ?midpoint .
+    FILTER NOT EXISTS {
+      ?midpoint a plan:WorkPlan .
+      ?subject plan:stages/rdf:rest*/rdf:first/rdf:rest*/rdf:first ?midpoint .
+    }
+    BIND("The `midpoint` is not a work plan in the `stages` of this delivery plan. Write the `id` of the work plan there that it follows." AS ?message)
+  }
+  BIND(sh:Violation AS ?severity)
+}

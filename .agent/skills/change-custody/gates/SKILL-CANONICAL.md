@@ -65,6 +65,7 @@ turbo run --continue sdk-codegen                            # host slot: regener
 turbo run --continue build type-check lint test test:e2e   # the family's gate leg, every workspace
 turbo run --continue test:ui test:widget test:a11y test:widget:ui test:widget:a11y   # host slot
 pnpm mutate:foundations       # the mutation tests of packages/foundations
+pnpm planning-ontology:check  # the cases of the planning ontology
 pnpm knip:gate
 pnpm depcruise
 pnpm portability:check
