@@ -196,7 +196,7 @@ a brief.
 
 ## Design Principles
 
-- DRY: keep shared guidance in components/templates, not duplicated across agent prompts.
+- DRY: keep shared guidance in components/templates, not duplicated across agent prompts. One exception: a template may carry a whole copy of a text from `components/`, because an agent often does not open a page its prompt names; the copy is changed with its home.
 - YAGNI: only introduce abstractions/components that solve real, current duplication.
 
 ## Template Consistency Checklist
