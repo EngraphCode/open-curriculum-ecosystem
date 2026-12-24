@@ -96,6 +96,26 @@ describe('runMergeExecution, the sign-off class', () => {
     },
   );
 
+  it.each(['C', 'D'])('says how to go on where class %s was too high', async (name) => {
+    expect(await refusalOf({ body: `Sign-off class ${name}: the proxy.` })).toContain(
+      'If the class is lower, correct that line.',
+    );
+  });
+
+  it('refuses a class with another beside it: names the letter, and says what to write', async () => {
+    const reason = await refusalOf({ body: 'Sign-off class A for the scripts, C for the proxy.' });
+
+    expect(reason).toContain('unclear');
+    expect(reason).toContain('class A, and then the letter C');
+    expect(reason).toContain('State one class, the highest, on a line of its own');
+  });
+
+  it("refuses the template's placeholder for the reason, and asks for the reason", async () => {
+    const reason = await refusalOf({ body: 'Sign-off class: A, because REASON' });
+
+    expect(reason).toContain('gives no reason for sign-off class A');
+  });
+
   it('merges class C on a linked go-ahead, and says that the link was not read', async () => {
     const { outcome } = await mergeWith({ body: `${CLASS_C}\n\nOwner's go-ahead: ${RECORD}` });
 

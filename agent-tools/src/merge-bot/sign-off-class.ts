@@ -3,14 +3,25 @@
  * (`docs/engineering/production-change-sign-off.md`): the class, and the link
  * to the record of the owner's go-ahead. Pure: text in, reading out.
  *
- * The forms read are those the descriptions already use. What a reader of the
- * rendered page does not see as the author's own statement is left out: a
- * hidden comment, a code block, a quotation.
+ * What a reader of the rendered page does not see as the author's own
+ * statement is left out: a code block, a quotation, a list item not ticked, a
+ * hidden comment.
  */
 
 /** The four classes, lowest first. */
 const SIGN_OFF_CLASSES = ['A', 'B', 'C', 'D'] as const;
 export type SignOffClass = (typeof SIGN_OFF_CLASSES)[number];
+
+/**
+ * The reading: one class stated; none, or a choice left open; class A or B
+ * with another, higher class named beside it; or a class whose reason is still
+ * the pull request template's placeholder.
+ */
+export type SignOffStatement =
+  | { readonly kind: 'stated'; readonly name: SignOffClass }
+  | { readonly kind: 'none' }
+  | { readonly kind: 'unclear'; readonly name: SignOffClass; readonly other: string }
+  | { readonly kind: 'no-reason'; readonly name: SignOffClass };
 
 /** The pull request a go-ahead must be for. */
 export interface GoAheadTarget {
@@ -19,89 +30,119 @@ export interface GoAheadTarget {
   readonly prNumber: number;
 }
 
+/** Code, in which `<!--` opens no comment. */
+const CODE = /```[\s\S]*?(?:```|$)|`[^`\n]*`/gu;
 const HIDDEN_COMMENT = /<!--[\s\S]*?(?:-->|$)/gu;
-const FENCE = /^\s*(?:```|~~~)/u;
-const LINE_MARKER = /^\s*(?:[-+*]|\d+\.|#{1,6})\s+/u;
+const FENCE = /^\s*(`{3,}(?!.*`)|~{3,})/u;
+const QUOTED_OR_UNTICKED = /^\s*(?:>|[-+*]\s+\[ \])/u;
+const LIST_MARK = /^(?:[-+*]|\d+[.)]|\[x\])\s+/iu;
+const HEADING_MARK = /^#{1,6}\s+/u;
+const WORDS = /sign[\s\u2010\u2011-]?off/giu;
+const WORDS_ALONE = /^sign-off(?:\s+class)?:?$/iu;
 
-/** The class stated at the start of a sentence, and what follows the letter. */
-const STATEMENT = /(?:^|[.!?]\s+)[Ss]ign-?off:?\s+[Cc]lass:?\s+([A-D])\b(.*)/u;
-/** A line that is only the words, as a heading is: the class is on the next line. */
-const HEADING = /^sign-?off(?:\s+class)?:?$/iu;
-const CLASS_UNDER_HEADING = /^[Cc]lass:?\s+([A-D])\b(.*)/u;
-const LETTER_UNDER_HEADING = /^([A-D])(\s*(?:[.,:;(–—-].*)?)$/u;
-/** Another class offered straight after the letter: a choice, not a statement. */
-const ANOTHER_CLASS = /^\s*(?:,\s*or\b|[,/–-]|or\b|and\b|to\b)\s*(?:class\s+)?[A-D]\b/u;
+/** A statement opens a line or a sentence; the space before the letter is captured. */
+const STATEMENT = /(?:^(?:# )?|[.!?]\s+)sign-off:?\s+class:?(\s+)(?:class:?\s+)?(?=[A-D]\b)/gimu;
+/** On a line below the words the letter ends its line or stands before a mark: "A reviewer read it" is no class. */
+const LETTER_ALONE = /^.[ \t]*(?:[.,:;(–—\n-]|$)/u;
+/** Another class offered straight after the letter: a choice left open. */
+const ANOTHER_CLASS = /^\s*(?:,\s*or\b|[,/–—-]|or\b|and\b|to\b)\s*(?:class\s+)?([B-D])\b/iu;
+const PLACEHOLDER = /^,?\s*because REASON\b/u;
+const HIGHER_CLASS = /\b(?:[CD]|[Cc]lass:?\s+[cd])\b/u;
 
-const GO_AHEAD = /^(?:the\s+)?(?:repository\s+)?(?:owner['’]s\s+)?go-ahead:\s*(\S.*)$/iu;
-const LINK_OPENING = /^(?:\[[^\]]*\]\(|<)/u;
+const GO_AHEAD = /^(?:the\s+)?(?:repository\s+)?(?:owner['’]s\s+)?go-ahead:\s*(\S+)$/iu;
 const CONVERSATION_LINK =
-  /^https:\/\/github\.com\/([^/\s]+)\/([^/\s]+)\/(?:pull|issues)\/(\d+)#(?:issuecomment-|pullrequestreview-|discussion_r)\d+/u;
+  /^<?(https:\/\/github\.com\/([^/\s]+)\/([^/\s]+)\/(?:pull|issues)\/(\d+)#(?:issuecomment-|pullrequestreview-|discussion_r)\d+)>?\.?$/iu;
 
-/** The description's own lines, without list, heading and bold marks, blank lines dropped. */
-function statementLines(description: string): readonly string[] {
-  const lines: string[] = [];
-  let fenced = false;
-  for (const raw of description.replaceAll(HIDDEN_COMMENT, '').split(/\r?\n/u)) {
-    if (FENCE.test(raw)) {
-      fenced = !fenced;
-      continue;
-    }
-    const line = raw.replace(LINE_MARKER, '').replaceAll('*', '').trim();
-    if (!fenced && line !== '') {
-      lines.push(line);
-    }
+/** One line without list, bold and code marks. A heading, and a line that is only the words, opens with "# ". */
+function plainLine(raw: string): string {
+  let line = raw.trim();
+  while (LIST_MARK.test(line)) {
+    line = line.replace(LIST_MARK, '');
   }
-  return lines;
+  const heading = HEADING_MARK.test(line);
+  line = line
+    .replace(HEADING_MARK, '')
+    .replaceAll(/[*`]/gu, '')
+    .replaceAll(WORDS, 'sign-off')
+    .trim();
+  return heading || WORDS_ALONE.test(line) ? `# ${line}` : line;
 }
 
-/** The class a match states, or undefined when it leaves a choice open. */
-function classOf(match: RegExpExecArray | null): SignOffClass | undefined {
-  return match === null || ANOTHER_CLASS.test(match[2] ?? '')
-    ? undefined
-    : SIGN_OFF_CLASSES.find((name) => name === match[1]);
+/** The author's own lines; what is not the author's statement leaves a blank one. */
+function authorsLines(description: string): readonly string[] {
+  const shown = description
+    .replaceAll(CODE, (code) => code.replaceAll('<!--', ''))
+    .replaceAll(HIDDEN_COMMENT, '');
+  let fence: string | undefined;
+  return shown.split(/\r?\n/u).map((raw) => {
+    const mark = FENCE.exec(raw)?.[1];
+    if (fence !== undefined) {
+      fence = mark?.startsWith(fence) === true ? undefined : fence;
+      return '';
+    }
+    fence = mark;
+    return mark !== undefined || QUOTED_OR_UNTICKED.test(raw) ? '' : plainLine(raw);
+  });
 }
 
-function classUnderHeading(line: string): SignOffClass | undefined {
-  return classOf(CLASS_UNDER_HEADING.exec(line) ?? LETTER_UNDER_HEADING.exec(line));
+/** The stretches a statement speaks for: a section headed by the words is one, and elsewhere each paragraph. */
+function passages(description: string): readonly string[] {
+  return authorsLines(description)
+    .join('\n')
+    .split(/^(?=# )/mu)
+    .flatMap((section) =>
+      /^# .*sign-off\b/iu.test(section) ? [section] : section.split(/\n{2,}/u),
+    );
+}
+
+/** Each statement: its class, or undefined where none is settled on, and the rest of its passage. */
+function statements(passage: string) {
+  return [...passage.matchAll(STATEMENT)].map((match) => {
+    const text = passage.slice(match.index + match[0].length);
+    const letter = text.charAt(0).toUpperCase();
+    const rest = text.slice(1);
+    const other = ANOTHER_CLASS.exec(rest)?.[1]?.toUpperCase() ?? letter;
+    const settled =
+      other === letter && (match[1]?.includes('\n') === false || LETTER_ALONE.test(text));
+    return { name: SIGN_OFF_CLASSES.find((name) => settled && name === letter), rest };
+  });
 }
 
 /**
- * The sign-off class the description states, or undefined when it states
- * none. Where it states several, the highest: a change in more than one class
- * takes the highest.
+ * The sign-off class the description states. Where it states several, the
+ * highest: a change in more than one class takes the highest.
  */
-export function statedSignOffClass(description: string): SignOffClass | undefined {
-  const lines = statementLines(description);
-  const stated = new Set(
-    lines.map((line, index) =>
-      HEADING.test(line)
-        ? classUnderHeading(lines[index + 1] ?? '')
-        : classOf(STATEMENT.exec(line)),
-    ),
+export function readSignOffClass(description: string): SignOffStatement {
+  const found = passages(description).flatMap(statements);
+  const name = SIGN_OFF_CLASSES.findLast((candidate) =>
+    found.some((statement) => statement.name === candidate),
   );
-  return SIGN_OFF_CLASSES.findLast((name) => stated.has(name));
-}
-
-/** The link that opens a go-ahead line's text, when it is to this pull request's conversation. */
-function conversationLink(text: string, target: GoAheadTarget): string | undefined {
-  const match = CONVERSATION_LINK.exec(text.replace(LINK_OPENING, ''));
-  if (match === null) {
-    return undefined;
+  if (name === undefined) {
+    return { kind: 'none' };
   }
-  const [link, owner, repoName, prNumber] = match;
-  const linked = `${owner}/${repoName}#${prNumber}`.toLowerCase();
-  const wanted = `${target.owner}/${target.repoName}#${String(target.prNumber)}`.toLowerCase();
-  return linked === wanted ? link : undefined;
+  if (found.some(({ rest }) => PLACEHOLDER.test(rest))) {
+    return { kind: 'no-reason', name };
+  }
+  const other = found.map(({ rest }) => HIGHER_CLASS.exec(rest)?.[0].at(-1)).find(Boolean);
+  return name === 'C' || name === 'D' || other === undefined
+    ? { kind: 'stated', name }
+    : { kind: 'unclear', name, other: other.toUpperCase() };
 }
 
 /**
  * The link on the description's line "Owner's go-ahead: <link>", when it is to
- * a comment or a review on this pull request; undefined otherwise. The link
- * stands straight after the colon, so that a line saying the go-ahead is
- * awaited, with a link to the question, is not read as one given.
+ * a comment or a review on this pull request; undefined otherwise. The line
+ * holds the bare link and nothing else, so that a go-ahead that was only asked
+ * for is not read as one given.
  */
 export function goAheadLink(description: string, target: GoAheadTarget): string | undefined {
-  return statementLines(description)
-    .map((line) => conversationLink(GO_AHEAD.exec(line)?.[1] ?? '', target))
-    .find((link) => link !== undefined);
+  const wanted = `${target.owner}/${target.repoName}#${String(target.prNumber)}`.toLowerCase();
+  for (const line of authorsLines(description)) {
+    const text = GO_AHEAD.exec(line)?.[1] ?? '';
+    const [, link, owner, repoName, prNumber] = CONVERSATION_LINK.exec(text) ?? [];
+    if (`${owner}/${repoName}#${prNumber}`.toLowerCase() === wanted) {
+      return link;
+    }
+  }
+  return undefined;
 }

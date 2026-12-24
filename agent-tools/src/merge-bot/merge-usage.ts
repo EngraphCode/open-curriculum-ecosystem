@@ -48,12 +48,13 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   notReported list is empty wherever the rules were not read.
   The sign-off class comes first. It is read from the pull request's
   description before each look, and nothing is posted or merged without it:
-  a description that states none is refused, and so is class C or D with no
-  go-ahead of the owner on record. The record is a line in the description,
-  "Owner's go-ahead: <link>", with a link to a comment or review on this
-  pull request, or the approval of the present head by the owner that the
-  code-owners file's * line names. The command checks that the link is
-  there; it does not read what it says, or judge whether the class is right.
+  a description that states none, or more than one that differ, is refused,
+  and so is class C or D with no go-ahead of the owner on record. The record
+  is a line in the description, "Owner's go-ahead: <link>", with the bare link
+  to a comment or review on this pull request and nothing after it, or the
+  approval of the present head by the owner that the code-owners file's * line
+  names. The command checks that the link is there; it does not read what it
+  says, or judge whether the class is right.
   The reviews are read from the pull request, and the command is told
   none: a review in progress is waited for (a running review check, a live
   agent run, a round asked of a bot or a person), a review of any commit of

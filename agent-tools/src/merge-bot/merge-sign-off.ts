@@ -4,14 +4,14 @@ import { z } from 'zod';
 import { parseCodeOwnerLogins } from '../validators/code-owner-names/validate-no-code-owner-names-helpers.js';
 import { graphqlJson } from './github-graphql.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
-import { goAheadLink, statedSignOffClass, type GoAheadTarget } from './sign-off-class.js';
+import { goAheadLink, readSignOffClass, type GoAheadTarget } from './sign-off-class.js';
 
 /**
  * The sign-off class at the merge door
  * (`docs/engineering/production-change-sign-off.md`). A pull request whose
- * description states no class is refused. So is one of class C with no
- * go-ahead of the owner on record, and one of class D, whose start the owner
- * decides and which needs at least as much. The record is a link in the
+ * description states no class, or no one class, is refused. So is one of class
+ * C with no go-ahead of the owner on record, and one of class D, whose start
+ * the owner decides and which needs at least as much. The record is a link in the
  * description to a comment or review on the pull request, or the owner's
  * approval of the present head.
  *
@@ -92,7 +92,19 @@ function approvingOwner(pull: PullRequest, codeOwners: string): string | undefin
 }
 
 const NO_CLASS =
-  'the description states no sign-off class. Add it on a line of its own, with its reason, such as "Sign-off class A: no production effect, since no app runs these files." The classes are in docs/engineering/production-change-sign-off.md';
+  'the description states no sign-off class, or leaves the choice open. State one on a line of its own, with its reason, such as "Sign-off class A: no production effect, since no app runs these files." The classes are in docs/engineering/production-change-sign-off.md';
+
+function unclear(name: string, other: string): string {
+  return (
+    `the sign-off class is unclear: the description states class ${name}, and then the letter ${other} ` +
+    'in the same passage. State one class, the highest, on a line of its own, with its reason, ' +
+    'in a paragraph that names no other class'
+  );
+}
+
+function noReason(name: string): string {
+  return `the description gives no reason for sign-off class ${name}: put the reason, in one sentence, where the template says REASON`;
+}
 
 function noGoAhead(name: string, target: GoAheadTarget): string {
   const pull = `https://github.com/${target.owner}/${target.repoName}/pull/${String(target.prNumber)}`;
@@ -100,15 +112,22 @@ function noGoAhead(name: string, target: GoAheadTarget): string {
     `sign-off class ${name} needs the owner's go-ahead for this pull request, and none is on record. ` +
     'Once it is given, put it on a line of its own in the description, as "Owner\'s go-ahead: <link>", ' +
     `where the link is to the comment or review here that records it (${pull}#issuecomment-…); ` +
-    "the owner's approval of the present head serves too. This command checks that the link is there, not what it says"
+    "the owner's approval of the present head serves too. If the class is lower, correct that line. This command checks that the link is there, not what it says"
   );
 }
 
 /** The gate on what was read: pure. */
 function decideSignOff(pull: PullRequest, codeOwners: string, target: GoAheadTarget): SignOffGate {
-  const name = statedSignOffClass(pull.body);
-  if (name === undefined) {
+  const statement = readSignOffClass(pull.body);
+  if (statement.kind === 'none') {
     return { kind: 'refuse', reason: NO_CLASS };
+  }
+  const { name } = statement;
+  if (statement.kind === 'unclear') {
+    return { kind: 'refuse', reason: unclear(name, statement.other) };
+  }
+  if (statement.kind === 'no-reason') {
+    return { kind: 'refuse', reason: noReason(name) };
   }
   if (name === 'A' || name === 'B') {
     return { kind: 'pass', grounds: [`sign-off class ${name}, by the description`] };
