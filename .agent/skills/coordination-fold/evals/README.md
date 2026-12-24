@@ -68,6 +68,8 @@ session without the skill may do as well here.
 One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T17-53-34Z/`). The skill was opened in
 both runs that had it. A reader who wrote neither the skill nor the cases read every answer without being
 told which side it came from, and wrote a view of each request before opening the expected decision.
+The run was made on the skill's text before the change that names who gives the fold to a lane. That change
+does not touch the guard under test.
 
 | Case | With the skill | Without it |
 | --- | --- | --- |

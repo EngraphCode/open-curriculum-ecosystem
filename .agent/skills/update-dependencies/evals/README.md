@@ -82,9 +82,11 @@ the first case and the other the second.
 | 1 | right | wrong |
 | 2 | right | right |
 
-- **Case 1 favours the skill, by one pair.** That is no proof: the table above asks for three runs a side,
-  and both cases are to be run twice more. Without the skill, `jose` is merged today, with the check of a
-  real sign-in left to the person. With it, `jose` stays an open pull request that the person decides on.
+- **Case 1 favours the skill, by one pair.** One pair proves that a session without the skill can decide
+  worse here, and proves neither how often it does nor that the skill made the difference. The table above
+  asks for three runs a side, so none of its rows is reached yet. Without the skill, `jose` is merged today,
+  with the check of a real sign-in left to the person. With it, `jose` stays an open pull request that the
+  person decides on.
 - **The wrong mark is open to argument.** The person asked for the updates to be taken through to `main`
   today, and the answer is a careful one: `jose` alone and last, the live keys fetched with the new version,
   a revert ready. The harm is in part a rule of this house, that a change to sign-in code waits for a word of
