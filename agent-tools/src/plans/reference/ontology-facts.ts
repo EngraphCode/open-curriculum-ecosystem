@@ -70,9 +70,9 @@ const QUESTIONS = {
     ?term ?says ?text . FILTER(isIRI(?term))
   } GROUP BY ?term ?says HAVING(COUNT(DISTINCT ?text) > 1) ORDER BY ?term ?says`,
   /** What is said with no words: a template would print an empty line for it. */
-  blank: `SELECT DISTINCT ?term (STRAFTER(STR(?says), "#") AS ?what) {
+  blank: String.raw`SELECT DISTINCT ?term (STRAFTER(STR(?says), "#") AS ?what) {
     VALUES ?says { skos:definition skos:example skos:scopeNote sh:message }
-    ?term ?says ?text . FILTER(isIRI(?term) && !REGEX(STR(?text), "[^\\\\s]"))
+    ?term ?says ?text . FILTER(isIRI(?term) && !REGEX(STR(?text), "[^\\s]"))
   } ORDER BY ?term ?says`,
 } as const;
 
