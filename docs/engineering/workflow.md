@@ -36,11 +36,11 @@ When changing system behaviour, update tests at the same level first:
 | ----------------------- | ------------------------------------------- |
 | Pure function behaviour | Unit tests (`*.unit.test.ts`)               |
 | Integration behaviour   | Integration tests (`*.integration.test.ts`) |
-| System behaviour        | E2E checks (validators, not tests)          |
+| System behaviour        | E2E checks (out-of-process tests)           |
 
-An E2E check today is a `*.e2e.test.ts` file that the `test:e2e` runner reaches. Both
-names are defects under the IO invariant that the recovery plan retires; until it does, a new
-check goes where that live runner sees it.
+A protocol or CLI E2E check is a `*.e2e.test.ts` file in the workspace's `e2e-tests/`
+directory, run by its `test:e2e`. A Playwright check goes where the workspace's Playwright
+config says.
 
 See [Testing Strategy](../../.agent/directives/testing-strategy.md) for full details.
 

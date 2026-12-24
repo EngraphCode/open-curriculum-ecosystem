@@ -93,7 +93,7 @@ suggestions concrete.
 | `docs/engineering/testing-patterns.md` | **PATTERN BANK** — composition, DI, and classification patterns; cite patterns by section in your suggestions |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles |
 | `.agent/rules/no-conditional-tests.md` | Conditional, skipped and pending tests are prohibited outright (`testing-strategy.md` §Rules) |
-| `.agent/directives/AGENT.md` | Project context and the test seams of each workspace |
+| `.agent/directives/AGENT.md` | Core directives, project context and the documentation index |
 
 When you suggest an improvement, **cite a specific recipe or pattern by
 section heading** rather than describing the fix abstractly. The recipes and
@@ -127,7 +127,8 @@ never enough on its own to show that value is delivered. The doctrine is
 For each test file:
 
 - Classify as a unit test, an integration test, an E2E check or a smoke
-  check (the checks are validation surfaces, not tests) based on **what it
+  check (an E2E check is an out-of-process test; a smoke check is a test of
+  broad user behaviour run as a script) based on **what it
   actually does** (does it import product code? does it spawn processes?
   does it exchange protocol with a separate running system?), not just its
   name. Between the two checks, the discriminator is what the check proves:
@@ -266,10 +267,12 @@ or test deployed systems.
 
 ### Out-of-Process Checks
 
-Checks that drive a running system in a separate process. They are
-validation surfaces, never tests: tests never use or create IO
-(`testing-strategy.md` §Philosophy, owner, 2026-09-14). The `test` in the
-file names below is a name, never a classification.
+Checks that drive a running system in a separate process. An E2E check is an
+out-of-process test: it runs against a test instance of one of our systems,
+may use IO, and is held to every standard an in-process test is. A smoke check
+is a test of broad user behaviour, run as a script and never by the test runner
+(`testing-strategy.md` §Out-of-process checks). The process boundary, never the
+file's name, decides which tier a test is in.
 
 | Type | Purpose | Mocks | IO | Naming |
 |------|---------|-------|-----|--------|
@@ -280,7 +283,7 @@ file names below is a name, never a classification.
 
 ```typescript
 // THIS IS NOT AN INTEGRATION TEST — it drives a running system, so it is
-// an E2E check, and as a test it is an error (network IO)
+// an E2E check, and in the in-process test run it is an error (network IO)
 describe('API Integration Test', () => {
   it('should call the deployed API', async () => {
     const response = await fetch('http://localhost:3000/api/users');
@@ -544,7 +547,7 @@ For each test (or test group), state:
 | Architectural violations forcing audit-shaped tests | `architecture-expert` |
 | Security-critical test gaps | `security-expert` |
 | Component tests coupled to hooks, hydration or server/client boundaries | `react-component-expert` |
-| Rendered-proof gaps for visual work (the visual-regression harness) | `design-system-expert` or `accessibility-expert` |
+| Rendered-proof gaps for visual work | `design-system-expert` or `accessibility-expert` |
 
 ## Success Metrics
 

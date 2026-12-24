@@ -39,9 +39,9 @@ unit, integration, and E2E levels.
 
 ## TDD At All Levels
 
-TDD applies to unit tests, integration tests and E2E checks (an E2E check
-drives a running system and is a validation surface, not a test; where this
-file says "E2E test", read E2E check). Each level specifies the
+TDD applies to unit tests, integration tests and E2E checks (an E2E check is
+an out-of-process test: it drives a test instance of one of our systems, and
+"E2E test" in this file means the same thing). Each level specifies the
 desired behaviour before implementation changes at that same level.
 
 ### Unit Test TDD
@@ -172,11 +172,10 @@ If tests lag behind code at any level, TDD was not followed at that level.
 ## Red Specs And File Naming
 
 Write red-phase specs that describe not-yet-implemented system behaviour as
-E2E checks, not in `*.unit.test.ts` files. Today an E2E check is a
-`*.e2e.test.ts` file that the `test:e2e` runner reaches: both names are
-defects under the IO invariant that the recovery plan retires, and until it
-does a new check goes where that live runner sees it (testing-strategy.md
-§Development Workflow). The pre-commit hook runs no
+E2E checks, not in `*.unit.test.ts` files. A protocol or CLI E2E check is a
+`*.e2e.test.ts` file in the workspace's `e2e-tests/` directory, run by its
+`test:e2e`; a Playwright check goes where the workspace's Playwright config
+says (testing-strategy.md §Development Workflow). The pre-commit hook runs no
 tests and no type-check, so a red spec can be committed. The pre-push hook and CI
 run the `test` task and `test:e2e` alike, so every spec must be green before
 push/merge unless the owner explicitly authorises staged WIP.
