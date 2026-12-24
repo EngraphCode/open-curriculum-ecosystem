@@ -1,7 +1,7 @@
-# Plans of the planning ontology
+# This repository's plans
 
-This repository's own plans, one file each: vision, initiatives, strategic plans,
-delivery plans, work plans and job cards.
+One file for each plan: the vision, the initiatives, the strategic plans, the
+delivery plans, the work plans and the job cards.
 
 The [planning ontology](../../skills/planning/plan/references/planning-ontology.md)
 says what each kind of plan is for, and the shapes and rule queries in

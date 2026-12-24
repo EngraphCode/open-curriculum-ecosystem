@@ -52,7 +52,7 @@ new detailed OCE nodes remain sketches until properly ratified._
 | `strategic/` | Strategic nodes |
 | `delivery/` | Delivery plans (steps of the live lanes) |
 | `runbooks/` | Operational procedures |
-| `tiers/` | Plans governed by the shapes and rule queries in `.agent/ontologies/planning/` (created with its first member) |
+| [`tiers/`](tiers/README.md) | Plans governed by the shapes and rule queries in `.agent/ontologies/planning/` |
 | [`templates/`](templates/README.md) | The three authoring templates, each opening with its ratification block |
 | `archive/` | Terminal plans (completed or abandoned, each with its disposition); a superseded `*.plan.md` node keeps its place and names its successor (the schema's status axis) |
 

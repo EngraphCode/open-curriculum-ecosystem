@@ -110,8 +110,8 @@ otherwise load the graph engines for every topic. It reads the rules from
 
 `pnpm repo-validators:check` runs the same command from source over this
 repository's own plans in the new form, in `.agent/plans/tiers`. An error in one
-fails the check, and a tripwire does not. While that folder is not there, it says
-so and passes.
+fails the check, and a tripwire does not. While that folder holds no plan, it
+says so and passes.
 
 ## CLI Norms
 
