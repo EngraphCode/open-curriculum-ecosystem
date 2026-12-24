@@ -1,0 +1,82 @@
+# Plan: a repair, an advisory or maintenance
+
+Part of [the `plan` skill](../SKILL.md). Read this before you place work that puts right, protects or keeps something that is already in use, and when you find something that nobody asked about.
+
+## Where to begin
+
+1. **Is anybody being harmed now?** Then end that first, in the quickest safe way, such as going back to the version that worked. It waits for no plan. Whoever has to approve a change to the live thing still does. Plan only what is left after it.
+2. **Has the owner paused the thing?** Then the work waits, and gets no plan. Leave its signal where it is.
+3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 2 of the skill.
+4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
+5. **Is it upkeep at all?** Use the test in the next section.
+6. **Place it** by the table.
+
+| The work                                           | What it points to                                                                  |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| One repair, or the answer to one advisory          | A work plan that `restores`                                                        |
+| A repair too large for one work plan               | A delivery plan that `restores`. Its work plans serve it                           |
+| Maintenance that a live plan's own work needs      | An ordinary work plan, which `serves` that delivery plan                           |
+| A batch of maintenance the size of a delivery plan | A delivery plan that `serves` the strategic plan that it keeps, while that is open |
+| Other maintenance of one thing                     | A work plan that `restores`                                                        |
+
+- **`restores` names one thing:** a criterion of a strategic plan that has `accepted: true`, as `<id of the plan>#c1`, whether that plan is open or closed; or the thing in use, as its web address or `pkg:npm/<name>`.
+- **A work plan that `restores`** states its own `kind` and its own `reviews`, and has no `number`. A job card for a step of it serves that work plan.
+- **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. Written in full, it need not name a criterion in `advances`. While it is only `named`, the command still asks for one.
+- **Upkeep bigger than one delivery plan** goes to the owner. There is no standing initiative or plan for upkeep.
+
+## What is upkeep, and what is new work
+
+**Upkeep** keeps a delivered thing doing what it was accepted to do, without changing its intent or its acceptance criteria. It has three classes:
+
+- **A critical advisory:** a published advisory, rated critical, on something in use. Its priority covers only the smallest change that removes the exposure.
+- **A bug fix:** behaviour that worked before is broken, whatever broke it, unless a plan that is still running did.
+- **Maintenance:** something outside changed after the thing was accepted, which the work names, and the accepted behaviour still holds; or the work removes what nothing uses.
+
+**New work** changes what a thing is for, or what its users can do, agents and maintainers included. A feature is new work, and so is correcting a misalignment of intent that is already built.
+
+**The test:** does the work change what the thing is for, or what its users can do? If not, it is upkeep. The Coordinator who runs the item says which it is, and of which class, and not the agent that does it. Where the answer depends on wording, it goes to the owner before the work starts.
+
+## What it takes
+
+- **An item the size of a work plan takes no place in any delivery plan,** so it goes ahead also when every live one is full. It takes one of the four agents of the Coordinator who runs it, and has two fixes and reruns of its own. Maintenance that a live plan needs is the exception: it is one of that plan's twelve.
+- **An item the size of a delivery plan takes one of the three live places.**
+- **Where no agent or no live place is free,** the lowest-priority live work yields, at the end of the work plan or job card in hand. A delivery plan that yields stays `live`, since no state says that it waits, and the command warns when more than three are.
+- But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
+
+## The order of priority
+
+1. **Harm** to people that is happening now is outside the planning structure. Removing it is always first, wherever the thing belongs.
+2. **Critical advisories, then bug fixes,** before every initiative.
+3. **The initiatives, in the order of their `priority`.** The planning framework's is first. In each, maintenance, then features. Inward-facing work counts as features.
+4. **What reaches no initiative,** maintenance first.
+
+A repair of the planning framework waits where a feature would remove what it repairs.
+
+The order guides judgement. Work in hand finishes the work plan or job card that it is on, then yields.
+
+## When the cause is not known
+
+A work plan leaves nothing to decide, so a mend cannot be planned before its cause is known.
+
+- **If finding it is short,** and the mend will then leave no choice, finding it is the first step of the one job.
+- **Otherwise finding it is a job of its own.** Its criterion is that something, such as a test, fails now and passes on the version that worked, and that the cause is named. Until that is done, the mend is a line under "Settled here" in the plan that finds the cause. Whoever ends that plan makes the file for the mend.
+
+## Something found, with no outside signal
+
+**Work that somebody should do is done now, placed in a plan, or not done, with the reason.** "Done now" is for work that needs no new yes, and for one job no larger than a work plan. Its commit says what shows that it is done, and who checked it. What needs a second job is placed in a plan.
+
+Two things are not yet work:
+
+- **An issue** is something that may be wrong and that nobody has judged. Note what was seen, the evidence, and the role that will judge it. If that is done at the end of a delivery plan, it stands in that plan's `issues`, once the plan is written in full; if at another point, on the page that it is about. When it is judged, it becomes work or is dropped.
+- **An idea** is a line on the page of its subject that begins `Idea for` and names an initiative. It is looked at when that initiative is next planned, and lapses if nobody takes it up then.
+
+**The same thing repaired a third time is a step back.** Removing the cause is a bet, and is put to the owner.
+
+## Judgement, not machinery
+
+Upkeep is never split, merged, relabelled or reclassified to fit a tier, a cap or the order. The reviewer of upkeep asks:
+
+- What behaviour that worked before does it restore, or what outside change does it answer? A bug fix adds its proof first.
+- Can any user now do something that they could not before?
+- Was anything moved to fit a cap or the order?
+- Did it stop at "restored"?
