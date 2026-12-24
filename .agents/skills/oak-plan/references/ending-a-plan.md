@@ -4,7 +4,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you end a work plan, a
 
 ## Before the end
 
-Somebody who did none of the work reads each criterion, with its proof run as it is written. If one is not met, the plan is not `done`, and there are three ways on:
+A Reviewer who did none of the work reads each criterion, with its proof run as it is written. If one is not met, the plan is not `done`, and there are three ways on:
 
 - **Meet it.** The work stays open until every criterion is met, unless it is stopped.
 - **Have the criterion or its proof taken out or loosened,** by new wording too. That needs a Reviewer who neither planned nor built the work, who has assessed it critically and found that it was not appropriate. The owner is then told. Where the owner approved the criterion, the owner decides.

@@ -33,8 +33,9 @@ Green checks do not show that pages, messages and other repositories' plans stil
    - It says what to do next in every situation that sets it off, and not only what is wrong.
    - It advises nothing that another rule or the page refuses, and offers no easy way round a limit.
    - It is true of the new rule: the number, the words, and which plans it speaks of.
-6. **Mend the page** (`references/planning-ontology.md`). It says what the check now does: what is refused, what is only
-   a warning, and which plans are left alone.
+6. **Mend the core's table of tiers (step 2) and the command's own messages.** They say what the check now does: what is
+   refused, what is only a warning, and which plans are left alone. Where `references/planning-ontology.md` explains what
+   has changed, mend it too.
 7. **Where the words an author works from have changed, have somebody use them** who has only those words: the template,
    the page or the message. Have the plan that they write checked. Whoever wrote the words cannot see what they omit.
 8. **Before the merge, run the rules over all those plans again. After it, move the commit that each repository's CI

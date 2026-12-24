@@ -105,7 +105,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 ### 7. Have it agreed
 
-**Show the owner only a plan with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first, as the rule `invoke-code-experts` says. Write `agreed` only from the owner's answer. Work under an agreed plan, and upkeep, need no yes of their own.
+**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first, as the rule `invoke-code-experts` says. Write `agreed` only from the owner's answer. Work under an agreed plan, and upkeep, need no yes of their own.
 
 ### 8. Change it, and end it
 
