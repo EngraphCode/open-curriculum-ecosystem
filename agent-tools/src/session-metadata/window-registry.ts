@@ -46,6 +46,14 @@ const WINDOW_REGISTRY = new Map<string, number>([
   // nine of them, fell between 355,000 and 368,000. The figure is the size in
   // force from that date; `claude-fable-5-1` above is left as observed.
   ['claude-fable-5-2', 400_000],
+  // Added 2026-12-24. The figure is the default window Claude Code compacts to,
+  // as for `claude-fable-5-2`, and not the model's limit of one million tokens.
+  // https://code.claude.com/docs/en/model-config says of current models with a
+  // native 1M window, Opus 4.7 and later among them: "`auto` is 400K" and
+  // "compaction runs at about 367K tokens". Sessions of this model, whose
+  // transcripts record the bare id, agree: most of their automatic compactions
+  // from 2026-12-22 to 2026-12-24 fell between 363,000 and 379,000.
+  ['claude-opus-5-6', 400_000],
 ]);
 
 /**
