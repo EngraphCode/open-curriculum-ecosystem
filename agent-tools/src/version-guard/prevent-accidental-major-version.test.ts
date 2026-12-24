@@ -131,30 +131,39 @@ describe('runPreventAccidentalMajorVersion', () => {
     {
       cause: 'a `!` before the colon',
       message: 'feat(agent-tools)!: a breaking thing',
-      reasons: { makesNoRelease: true, makesMajorVersion: false },
+      told: { makesNoRelease: true, makesMajorVersion: false, writeWithoutMark: true },
     },
     {
       cause: 'a BREAKING CHANGE footer',
       message: 'feat: a thing\n\nBREAKING CHANGE: drops the old API',
-      reasons: { makesNoRelease: false, makesMajorVersion: true },
+      told: { makesNoRelease: false, makesMajorVersion: true, writeWithoutMark: false },
     },
-  ])('gives only the reason that fits the cause: $cause', ({ message, reasons }) => {
-    const writeError = vi.fn<(line: string) => void>();
+    {
+      cause: 'both marks',
+      message: 'feat!: a thing\n\nBREAKING CHANGE: drops the old API',
+      told: { makesNoRelease: true, makesMajorVersion: true, writeWithoutMark: true },
+    },
+  ])(
+    'gives the reasons and advice that fit the cause, and no other: $cause',
+    ({ message, told }) => {
+      const writeError = vi.fn<(line: string) => void>();
 
-    runPreventAccidentalMajorVersion({
-      commitMsgFile: '/repo/.git/COMMIT_EDITMSG',
-      gitDir: GIT_DIR,
-      realpath,
-      readFile: () => message,
-      writeError,
-    });
+      runPreventAccidentalMajorVersion({
+        commitMsgFile: '/repo/.git/COMMIT_EDITMSG',
+        gitDir: GIT_DIR,
+        realpath,
+        readFile: () => message,
+        writeError,
+      });
 
-    const printed = writeError.mock.calls.flat().join('\n');
-    expect({
-      makesNoRelease: /makes no release/u.test(printed),
-      makesMajorVersion: /makes a major version/u.test(printed),
-    }).toEqual(reasons);
-  });
+      const printed = writeError.mock.calls.flat().join('\n');
+      expect({
+        makesNoRelease: /makes no release/u.test(printed),
+        makesMajorVersion: /makes a major version/u.test(printed),
+        writeWithoutMark: /without '!'/u.test(printed),
+      }).toEqual(told);
+    },
+  );
 
   it('allows an empty (not-yet-written) commit message', () => {
     const result = runPreventAccidentalMajorVersion({

@@ -3,7 +3,7 @@
 /**
  * `commit-msg` hook (wired in `.husky/commit-msg`) that refuses a commit message
  * marked as a breaking change. A BREAKING CHANGE footer makes a major version;
- * a header with `!` before the colon makes no release.
+ * a header with `!` before the colon makes no release by itself.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -128,7 +128,7 @@ function printErrorCause(
 
   if (hasBangCommit) {
     writeError(`Your commit message has '!' before the colon (feat!: or feat(scope)!:).`);
-    writeError(`By itself, a header like that makes no release, so the change would not go out.`);
+    writeError(`By itself, a header like that makes no release.`);
     writeError('');
   }
 }
@@ -136,7 +136,7 @@ function printErrorCause(
 function printErrorAdvice(hasBangCommit: boolean, writeError: (line: string) => void): void {
   writeError(`${YELLOW}To commit this change:${RESET}`);
   if (hasBangCommit) {
-    writeError(`• Write the header without '!' (feat: or feat(scope):)`);
+    writeError(`• Write it without '!' before the colon (feat: or feat(scope):)`);
   }
   writeError(`• Describe the breaking change in the body, in words other than BREAKING CHANGE`);
   writeError('');
