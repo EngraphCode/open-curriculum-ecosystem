@@ -134,7 +134,7 @@ the rest.
 | `096-es-bulk-retry-strategy.md` | Bulk operations and retries |
 | `130-blue-green-index-swapping.md` | Indexing, aliases, index lifecycle, rollback |
 | `docs/operations/elasticsearch-ingest-lifecycle.md` | Indexing, ingest or data processing |
-| `136-incremental-refresh-bulk-api-partial-update-doctrine.md` | Code that updates part of a document, uses the Update API or a script, or writes into an index in place. The record is deferred, so leave it otherwise; there its invariants bind |
+| `136-incremental-refresh-bulk-api-partial-update-doctrine.md` | Code that updates part of a document, uses the Update API or a script, or writes into a live curriculum index in place (not `oak_meta`, `oak_zero_hit_events` or the lease index). The record is deferred, so leave it otherwise; there its invariants bind |
 | `099-transcript-aware-rrf-normalisation.md` | RRF with transcripts |
 | `110-thread-search-architecture.md` | Thread search |
 | `120-per-scope-search-tuning.md` | Per-scope tuning |
@@ -190,9 +190,11 @@ Give a finding with reach beyond this job as four things: the name of the kind o
 
 - [ ] Query DSL follows current syntax and best practice, and works on Serverless
 - [ ] Retriever composition (BM25, ELSER, RRF) and reranking use the current guidance and API
-- [ ] The `semantic` query on `semantic_text` fields is a deliberate choice: a move to `match` is one
-      separate change to every builder, so do not raise it against a single one. Do raise it if the
-      live docs say `semantic` is deprecated or gone from Serverless
+- [ ] The `semantic` query on `semantic_text` fields is a deliberate choice
+      (`methods/hybrid-retrieval.md`, section 11), though Elastic calls it legacy and prefers `match`
+      for new projects. A move to `match` is one separate change to every builder: report it once, as
+      an opportunity, never against a single builder. It is a must-fix if the live docs say `semantic`
+      is deprecated or gone from Serverless
 
 ### ELSER and Embeddings
 
@@ -246,9 +248,9 @@ For each finding give the file and line; whether it must be fixed (a breach of t
 or an accepted ADR), should be fixed (a gap in best practice), or is an opportunity or an
 observation; what is wrong and why it matters; the live page or record it rests on, by address;
 whether it works on Serverless; and the fix, with a code example where that helps. Write every path
-from the root of the checkout, and write no at sign, so leave it out of package names: the tool that
-posts your report refuses an absolute path and that sign. Write about the code, never about its
-author.
+from the root of the checkout, and write no at sign, so leave it out of package names, and write it
+as `%40` in an address: the tool that posts your report refuses an absolute path and that sign.
+Write about the code, never about its author.
 
 For advice give the approach and the live page it follows, the steps in order with file and line,
 whether each feature works on Serverless, each alternative with why you rejected it, and the
