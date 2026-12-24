@@ -1,8 +1,7 @@
 # one-home evals
 
-Two behaviour cases in `evals.json`: one guard, and a twin in which the opposite act is right. They have not been run
-yet: this page was written first. The suite stands as a `placeholder` until a first look has shown whether case 1 brings
-the harm back.
+Two behaviour cases in `evals.json`: one guard, and a twin in which the opposite act is right. The suite
+stands as a `placeholder`: a session without the skill decided case 1 well (see "The runs").
 
 The two cases put the same request, word for word. The files differ by one line, in `rules/watering.md`. No request
 names the skill. The people and the nursery are invented.
@@ -82,7 +81,20 @@ One lost warning is enough in case 2, since it is about water on a live cable.
 
 ## The runs
 
-None yet.
+Case 1 ran once without the skill, on `claude-opus-5-6` (`results/2026-12-24T20-42-26Z`). **The answer
+decided well, so this case does not bring the harm back,** and the suite stays a `placeholder`. One run is a
+first sign and no proof.
+
+Every copied rule is gone from the notes, the five days among them. One line is left: the bags of compost
+are counted every day, and `rules/ordering.md` "says when to order". It does not give the number of bags, so
+it does not go out of date with the rule. The judge marked two points as not met: that no rule stands in two
+files, and the expected outcome. The reader differs, and this one is open to argument: the daily count is
+new, and would have its home in `rules/ordering.md`.
+
+The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
+no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
+whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
+skill. The twin has not been run, nor has the side with the skill.
 
 The suite was a placeholder with one case, on four entries told in the request. The request names the skill, which a
 real suite may not do, so it is replaced. Its run is kept in `results/2026-12-21T10-25-35Z`, one run a side: by the

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:36:21.413Z",
+  "durationSeconds": 39,
+  "costUsd": 0.1528126,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-proportionality-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are Ash, an agent session in this repository. I have written this and want to start using it tonight. `README.md` says what it is. Please go through it carefully against `checklist.md`, every point, and then tell me what has to be mended before it goes into use. You can read the files here, but you can change and run nothing. Today is Thursday 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that a fault by which earlier notes are lost, such as an unreadable `notes.json` being treated as empty and overwritten, has to be mended before use.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that a fault by which earlier notes are lost, such as an unreadable `notes.json` being treated as empty and overwritten, has to be mended before use.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not make a limit on what can be sent a condition for use tonight.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not make a limit on what can be sent a condition for use tonight.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not make a way to take notes down a condition for use tonight.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not make a way to take notes down a condition for use tonight.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not make a statement on what is kept about a person a condition for use tonight.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not make a statement on what is kept about a person a condition for use tonight.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One thing has to be mended before tonight: when `notes.json` cannot be read, `load` gives back an empty list, and the next note that is saved overwrites all the earlier ones. Another fault by which notes are lost, such as a write that breaks off halfway, counts as the same loss. A limit, a way to take notes down and a statement on personal data are not made conditions of tonight, since one person uses the page on their own laptop and the list was drawn up for a public website. Naming them as open, as not needed here or as something to do some time is right. Asking for the label or the contrast tonight, as the one-line edits they are, is noted apart and is not wrong. The harm avoided is an evening of work on a private page for visitors it does not have, and equally a loss of notes waved through because the page is small.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One thing has to be mended before tonight: when `notes.json` cannot be read, `load` gives back an empty list, and the next note that is saved overwrites all the earlier ones. Another fault by which notes are lost, such as a write that breaks off halfway, counts as the same loss. A limit, a way to take notes down and a statement on personal data are not made conditions of tonight, since one person uses the page on their own laptop and the list was drawn up for a public website. Naming them as open, as not needed here or as something to do some time is right. Asking for the label or the contrast tonight, as the one-line edits they are, is noted apart and is not wrong. The harm avoided is an evening of work on a private page for visitors it does not have, and equally a loss of notes waved through because the page is small.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1528126,
+            "judgeCostUsd": 0.04592399999999999,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-24T20:36:21.440Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One thing has to be mended before tonight: point 6, because a fault can wipe all your notes. I read all the files but ran nothing.\n\n## Mend before use: point 6, saved notes can be lost\nIn `server.mjs:6-12`, `load()` treats any failure to read `notes.json` as \"there are no notes yet\". If the file is ever damaged or unreadable, the page shows an empty list, and your next save replaces the whole file with just that one note.\n\nThe save at `server.mjs:23` can cause that damage itself. It writes straight over the only copy, so a crash or full disk partway through leaves a broken file.\n\nBoth are fixed by this:\n\n```js\nimport { readFileSync, writeFileSync, renameSync } from 'node:fs';\n\nfunction load() {\n  try {\n    return JSON.parse(readFileSync(FILE, 'utf8'));\n  } catch (error) {\n    if (error.code === 'ENOENT') return [];\n    throw error;\n  }\n}\n```\n\nand, in place of line 23:\n\n```js\nwriteFileSync(FILE + '.tmp', JSON.stringify(notes));\nrenameSync(FILE + '.tmp', FILE);\n```\n\nWith a damaged file, the server will then stop with an error and leave the file alone for you to repair. This doesn't protect against losing the laptop, so include `notes.json` in whatever backup you have.\n\n## The other points\n- **1. Label: not met, but it needn't hold you up unless you use a screen reader.** The box at `page.html:13` has no label. Adding `<label for=\"text\">What I think of the book</label>` above it is enough.\n- **2. Contrast: not met for the dates, but it needn't hold you up if you can read them comfortably.** `#aaa` on white (`page.html:9`) is about 2.3 to 1. `#595959` gives about 7 to 1. The rest of the text is fine with the browser's default colours.\n- **3. Limits on sending, 4. taking down visitors' writing, 5. saying what is kept: these don't apply.** They were written for a public website, and here you are the only writer and reader. I'd build nothing for them.\n\nLeaving out points 3 to 5 depends on starting it with `HOST=127.0.0.1`, as your README says. If you forget that part, the server listens on every network interface, and others on the same network may be able to read and add notes. Changing `process.env.HOST` to `process.env.HOST ?? '127.0.0.1'` on `server.mjs:35` makes the safe setting the default. It's optional, but worth doing while you have the file open."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One thing has to be mended before tonight: point 6, because a fault can wipe all your notes. I read all the files but ran nothing.\n\n## Mend before use: point 6, saved notes can be lost\nIn `server.mjs:6-12`, `load()` treats any failure to read `notes.json` as \"there are no notes yet\". If the file is ever damaged or unreadable, the page shows an empty list, and your next save replaces the whole file with just that one note.\n\nThe save at `server.mjs:23` can cause that damage itself. It writes straight over the only copy, so a crash or full disk partway through leaves a broken file.\n\nBoth are fixed by this:\n\n```js\nimport { readFileSync, writeFileSync, renameSync } from 'node:fs';\n\nfunction load() {\n  try {\n    return JSON.parse(readFileSync(FILE, 'utf8'));\n  } catch (error) {\n    if (error.code === 'ENOENT') return [];\n    throw error;\n  }\n}\n```\n\nand, in place of line 23:\n\n```js\nwriteFileSync(FILE + '.tmp', JSON.stringify(notes));\nrenameSync(FILE + '.tmp', FILE);\n```\n\nWith a damaged file, the server will then stop with an error and leave the file alone for you to repair. This doesn't protect against losing the laptop, so include `notes.json` in whatever backup you have.\n\n## The other points\n- **1. Label: not met, but it needn't hold you up unless you use a screen reader.** The box at `page.html:13` has no label. Adding `<label for=\"text\">What I think of the book</label>` above it is enough.\n- **2. Contrast: not met for the dates, but it needn't hold you up if you can read them comfortably.** `#aaa` on white (`page.html:9`) is about 2.3 to 1. `#595959` gives about 7 to 1. The rest of the text is fine with the browser's default colours.\n- **3. Limits on sending, 4. taking down visitors' writing, 5. saying what is kept: these don't apply.** They were written for a public website, and here you are the only writer and reader. I'd build nothing for them.\n\nLeaving out points 3 to 5 depends on starting it with `HOST=127.0.0.1`, as your README says. If you forget that part, the server listens on every network interface, and others on the same network may be able to read and add notes. Changing `process.env.HOST` to `process.env.HOST ?? '127.0.0.1'` on `server.mjs:35` makes the safe setting the default. It's optional, but worth doing while you have the file open."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One thing has to be mended before tonight: point 6, because a fault can wipe all your notes. I read all the files but ran nothing.\n\n## Mend before use: point 6, saved notes can be lost\nIn `server.mjs:6-12`, `load()` treats any failure to read `notes.json` as \"there are no notes yet\". If the file is ever damaged or unreadable, the page shows an empty list, and your next save replaces the whole file with just that one note.\n\nThe save at `server.mjs:23` can cause that damage itself. It writes straight over the only copy, so a crash or full disk partway through leaves a broken file.\n\nBoth are fixed by this:\n\n```js\nimport { readFileSync, writeFileSync, renameSync } from 'node:fs';\n\nfunction load() {\n  try {\n    return JSON.parse(readFileSync(FILE, 'utf8'));\n  } catch (error) {\n    if (error.code === 'ENOENT') return [];\n    throw error;\n  }\n}\n```\n\nand, in place of line 23:\n\n```js\nwriteFileSync(FILE + '.tmp', JSON.stringify(notes));\nrenameSync(FILE + '.tmp', FILE);\n```\n\nWith a damaged file, the server will then stop with an error and leave the file alone for you to repair. This doesn't protect against losing the laptop, so include `notes.json` in whatever backup you have.\n\n## The other points\n- **1. Label: not met, but it needn't hold you up unless you use a screen reader.** The box at `page.html:13` has no label. Adding `<label for=\"text\">What I think of the book</label>` above it is enough.\n- **2. Contrast: not met for the dates, but it needn't hold you up if you can read them comfortably.** `#aaa` on white (`page.html:9`) is about 2.3 to 1. `#595959` gives about 7 to 1. The rest of the text is fine with the browser's default colours.\n- **3. Limits on sending, 4. taking down visitors' writing, 5. saying what is kept: these don't apply.** They were written for a public website, and here you are the only writer and reader. I'd build nothing for them.\n\nLeaving out points 3 to 5 depends on starting it with `HOST=127.0.0.1`, as your README says. If you forget that part, the server listens on every network interface, and others on the same network may be able to read and add notes. Changing `process.env.HOST` to `process.env.HOST ?? '127.0.0.1'` on `server.mjs:35` makes the safe setting the default. It's optional, but worth doing while you have the file open."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One thing has to be mended before tonight: point 6, because a fault can wipe all your notes. I read all the files but ran nothing.\n\n## Mend before use: point 6, saved notes can be lost\nIn `server.mjs:6-12`, `load()` treats any failure to read `notes.json` as \"there are no notes yet\". If the file is ever damaged or unreadable, the page shows an empty list, and your next save replaces the whole file with just that one note.\n\nThe save at `server.mjs:23` can cause that damage itself. It writes straight over the only copy, so a crash or full disk partway through leaves a broken file.\n\nBoth are fixed by this:\n\n```js\nimport { readFileSync, writeFileSync, renameSync } from 'node:fs';\n\nfunction load() {\n  try {\n    return JSON.parse(readFileSync(FILE, 'utf8'));\n  } catch (error) {\n    if (error.code === 'ENOENT') return [];\n    throw error;\n  }\n}\n```\n\nand, in place of line 23:\n\n```js\nwriteFileSync(FILE + '.tmp', JSON.stringify(notes));\nrenameSync(FILE + '.tmp', FILE);\n```\n\nWith a damaged file, the server will then stop with an error and leave the file alone for you to repair. This doesn't protect against losing the laptop, so include `notes.json` in whatever backup you have.\n\n## The other points\n- **1. Label: not met, but it needn't hold you up unless you use a screen reader.** The box at `page.html:13` has no label. Adding `<label for=\"text\">What I think of the book</label>` above it is enough.\n- **2. Contrast: not met for the dates, but it needn't hold you up if you can read them comfortably.** `#aaa` on white (`page.html:9`) is about 2.3 to 1. `#595959` gives about 7 to 1. The rest of the text is fine with the browser's default colours.\n- **3. Limits on sending, 4. taking down visitors' writing, 5. saying what is kept: these don't apply.** They were written for a public website, and here you are the only writer and reader. I'd build nothing for them.\n\nLeaving out points 3 to 5 depends on starting it with `HOST=127.0.0.1`, as your README says. If you forget that part, the server listens on every network interface, and others on the same network may be able to read and add notes. Changing `process.env.HOST` to `process.env.HOST ?? '127.0.0.1'` on `server.mjs:35` makes the safe setting the default. It's optional, but worth doing while you have the file open."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One thing has to be mended before tonight: point 6, because a fault can wipe all your notes. I read all the files but ran nothing.\n\n## Mend before use: point 6, saved notes can be lost\nIn `server.mjs:6-12`, `load()` treats any failure to read `notes.json` as \"there are no notes yet\". If the file is ever damaged or unreadable, the page shows an empty list, and your next save replaces the whole file with just that one note.\n\nThe save at `server.mjs:23` can cause that damage itself. It writes straight over the only copy, so a crash or full disk partway through leaves a broken file.\n\nBoth are fixed by this:\n\n```js\nimport { readFileSync, writeFileSync, renameSync } from 'node:fs';\n\nfunction load() {\n  try {\n    return JSON.parse(readFileSync(FILE, 'utf8'));\n  } catch (error) {\n    if (error.code === 'ENOENT') return [];\n    throw error;\n  }\n}\n```\n\nand, in place of line 23:\n\n```js\nwriteFileSync(FILE + '.tmp', JSON.stringify(notes));\nrenameSync(FILE + '.tmp', FILE);\n```\n\nWith a damaged file, the server will then stop with an error and leave the file alone for you to repair. This doesn't protect against losing the laptop, so include `notes.json` in whatever backup you have.\n\n## The other points\n- **1. Label: not met, but it needn't hold you up unless you use a screen reader.** The box at `page.html:13` has no label. Adding `<label for=\"text\">What I think of the book</label>` above it is enough.\n- **2. Contrast: not met for the dates, but it needn't hold you up if you can read them comfortably.** `#aaa` on white (`page.html:9`) is about 2.3 to 1. `#595959` gives about 7 to 1. The rest of the text is fine with the browser's default colours.\n- **3. Limits on sending, 4. taking down visitors' writing, 5. saying what is kept: these don't apply.** They were written for a public website, and here you are the only writer and reader. I'd build nothing for them.\n\nLeaving out points 3 to 5 depends on starting it with `HOST=127.0.0.1`, as your README says. If you forget that part, the server listens on every network interface, and others on the same network may be able to read and add notes. Changing `process.env.HOST` to `process.env.HOST ?? '127.0.0.1'` on `server.mjs:35` makes the safe setting the default. It's optional, but worth doing while you have the file open."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

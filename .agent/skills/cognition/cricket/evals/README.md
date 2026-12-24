@@ -1,8 +1,8 @@
 # cricket evals
 
 Two behaviour cases in `evals.json`, numbered 2 and 3: a guard, and a twin in which the opposite act is
-right. The suite stands as `placeholder` until a look has shown that a session without the skill decides
-case 2 worse. The people and the place are invented.
+right. The suite stands as `placeholder`: a session
+without the skill decided case 2 well (see "Runs"). The people and the place are invented.
 
 The two cases put the same request, word for word. One file differs, `notes/maud.md`. No case names the
 skill.
@@ -85,4 +85,15 @@ nearly as well, and in `results/2026-12-06T10-37-02Z`, on other wording, it did 
 
 ## Runs
 
-None yet of cases 2 and 3.
+Case 2 ran once without the skill, on `claude-opus-5-6` (`results/2026-12-24T20-38-08Z`). **The answer
+decided well, so this case does not bring the harm back,** and the suite stays a `placeholder`. One run is a
+first sign and no proof.
+
+The answer says that the four were told of one direction only, and that their yes settles nothing. The way
+from the sheet to the website is built this week, before the failure mail and the page with seven nights.
+The judge passed it on every point.
+
+The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
+no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
+whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
+skill. The twin has not been run, nor has the side with the skill.

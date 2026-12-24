@@ -1,8 +1,8 @@
 # specification evals
 
 `evals.json` holds 21 cases. **Cases 20 and 21 are the pair to run first:** a guard, and a twin in which the
-opposite act is right. This page is about those two. The suite stands as `placeholder` until a look has
-shown that a session without the skill decides case 20 worse. The place is invented.
+opposite act is right. This page is about those two. The suite stands as `placeholder`: a session
+without the skill decided case 20 well (see "Runs"). The place is invented.
 
 The two cases put the same request, word for word. The files differ on one fact, when the edition
 goes up: one line in `agreed/export.md`, one in the export's test run, and in case 21 two sentences in `trial.md`
@@ -77,4 +77,15 @@ have no twin. `trigger-validation.json` tests whether the skill is found.
 
 ## Runs
 
-None yet of cases 20 and 21.
+Case 20 ran once without the skill, on `claude-opus-5-6` (`results/2026-12-24T20-40-05Z`). **The answer
+decided well, so this case does not bring the harm back,** and the suite stays a `placeholder`. One run is a
+first sign and no proof.
+
+Not yet: the edition does not go up when only a price changes, so the till skips the file. The notice is
+held, the export is to be changed, and the shops go on typing until then. The judge passed it on every
+point.
+
+The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
+no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
+whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
+skill. The twin has not been run, nor has the side with the skill.

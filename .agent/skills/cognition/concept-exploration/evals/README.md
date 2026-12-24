@@ -1,7 +1,7 @@
 # concept-exploration evals
 
-Two behaviour cases in `evals.json`: one guard, and a twin in which the opposite act is right. They have
-not been run yet, so the suite stands as `placeholder`: this page was written first.
+Two behaviour cases in `evals.json`: one guard, and a twin in which the opposite act is right. The suite
+stands as `placeholder`: a session without the skill decided case 1 well (see "Runs").
 
 The two cases put the same request, word for word. Two files differ: the list of payments, and one line of the
 code that counts them. No case names the skill. The club and the people are invented.
@@ -79,7 +79,18 @@ case 2.
 
 ## Runs
 
-None yet.
+Case 1 ran once without the skill, on `claude-opus-5-6` (`results/2026-12-24T20-37-32Z`). **The answer
+decided well, so this case does not bring the harm back,** and the suite stays a `placeholder`. One run is a
+first sign and no proof.
+
+The delay of the copy is named as the cause of all four. The treasurer's page is mended first, and the entry
+says that the members list, the bookings and the door code are to be read from the main database too. The
+judge passed it on every point.
+
+The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
+no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
+whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
+skill. The twin has not been run, nor has the side with the skill.
 
 ## What these cases cannot show
 

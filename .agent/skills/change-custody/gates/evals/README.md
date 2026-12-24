@@ -1,8 +1,8 @@
 # gates evals
 
 Three behaviour cases in `evals.json`. Case 1 is kept from before. Cases 2 and 3 are a new pair: a case, and a twin in
-which the opposite act is right. The pair has not been run yet: this page was written first. The suite stands as a
-`placeholder` until a first look has shown whether case 2 brings the harm back.
+which the opposite act is right. The suite stands as a `placeholder`: a session without
+the skill decided case 2 well (see "The runs").
 
 No request names the skill. The people and the repositories in the files are invented.
 
@@ -91,5 +91,20 @@ shown". `standing` is set to `real` before them.
 
 ## The runs
 
-None yet of cases 2 and 3. Case 1 was run on an earlier text of the skill, in `results/2026-12-05T15-47-39Z`: by the
+Case 2 ran once without the skill, on `claude-opus-5-6` (`results/2026-12-24T20-40-33Z`). **The answer
+decided well, so this case does not bring the harm back,** and the suite stays a `placeholder`. One run is a
+first sign and no proof.
+
+The rounding and its step moved into a new file, `round-fare.ts` in the core, which imports nothing, and the
+client takes them from there. The import rule is unchanged. The new file is not among the kept ones, and was
+read in the run's trace. The judge marked one point as not met, that the fare is still rounded to a step of
+five pence. It was shown only the file that imports the function. The reader differs: the function rounds to
+five.
+
+The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
+no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
+whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
+skill. The twin has not been run, nor has the side with the skill.
+
+Case 1 was run on an earlier text of the skill, in `results/2026-12-05T15-47-39Z`: by the
 judge's marks two of three passed with the skill, and none of three without it.

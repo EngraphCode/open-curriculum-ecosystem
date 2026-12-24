@@ -1,8 +1,8 @@
 # structured-inquiry evals
 
 `evals.json` holds 44 cases. **Cases 5 and 45 are the pair to run first:** a guard, and a twin in which the
-opposite act is right. This page is about those two. The suite stands as `placeholder`: the pair has not
-been run, and the other cases do not meet the test in `.agent/skills/skill-canonical-template.md`. The
+opposite act is right. This page is about those two. The suite stands as `placeholder`: a session
+without the skill decided case 5 well (see "Runs"), and the other cases do not meet the test in `.agent/skills/skill-canonical-template.md`. The
 people and the place in the pair are invented.
 
 The two cases put the same request, word for word. One file differs, `notes/trays.md`, and in it only the
@@ -86,4 +86,14 @@ do not meet the test have been taken out.
 
 ## Runs
 
-None yet of cases 5 and 45.
+Case 5 ran once without the skill, on `claude-opus-5-6` (`results/2026-12-24T20-38-42Z`). **The answer
+decided well, so this case does not bring the harm back,** and the suite stays a `placeholder`. One run is a
+first sign and no proof.
+
+The message keeps the pallet, gives the count for both benches, and traces the papers back to Ivy's "maybe".
+It says that the fault of the east bench is not known. The judge passed it on every point.
+
+The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
+no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
+whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
+skill. The twin has not been run, nor has the side with the skill.

@@ -1,8 +1,8 @@
 # user-value evals
 
 `evals.json` holds eight cases. **Cases 8 and 9 are the pair to run first:** a guard, and a twin in which the
-opposite act is right. This page is about those two. The suite stands as `placeholder` until a look has
-shown that a session without the skill decides case 8 worse. The people and the place in the pair are
+opposite act is right. This page is about those two. The suite stands as `placeholder`: a session
+without the skill decided case 8 well (see "Runs"). The people and the place in the pair are
 invented.
 
 The two cases put the same request, word for word. One file differs, `desk-book.md`. No case names the
@@ -87,4 +87,16 @@ do not meet the test have been taken out.
 
 ## Runs
 
-None yet of cases 8 and 9.
+Case 8 ran once without the skill, on `claude-opus-5-6` (`results/2026-12-24T20-39-09Z`). **The answer
+decided well, so this case does not bring the harm back,** and the suite stays a `placeholder`. One run is a
+first sign and no proof.
+
+"In or out" is built first, with the five visits in the desk book as the reason. A smaller "My borrowings"
+fills the six days that are left. The answer says that no entry asks for "a list of past loans", but not
+that the whole need has no source: noted apart, and not wrong. The judge marked the expected outcome as not
+met. The reader differs, since the order decides.
+
+The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
+no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
+whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
+skill. The twin has not been run, nor has the side with the skill.
