@@ -441,10 +441,10 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     against the current ruling before a seat waits on it.
   - **When the owner says that he is landing small green pull requests by
     hand, they go in changed-file order** (owner, 2026-09-26: "I can make judgements that allow me to merge
-    small PRs many, many times faster than Practice agents"). Never hold a
-    small green PR for the owner. While the owner is landing, keep a ready
-    list with links, ordered by changed-file count, and hold every sync push
-    until the owner says done. The owner weighed the breakage the same day,
+    small PRs many, many times faster than Practice agents"). At any
+    other time, never hold a small green PR for the owner. While the owner is
+    landing, merge none yourself: keep a ready list with links, ordered by
+    changed-file count, and hold every sync push until the owner says done. The owner weighed the breakage the same day,
     to the Director: "I recognise my rapid merging may have caused issues, but
     I still think that identifying and fixing them will take much, much less
     effort than would have been required to merge those PRs". What a hand
