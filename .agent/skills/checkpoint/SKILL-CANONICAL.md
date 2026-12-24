@@ -62,11 +62,8 @@ protocol; checkpoint supplies the depth of the record it freezes.
 A seat never infers the session's end from a finished task or an ambiguous boundary; it stands down
 at the owner's word. A Coordinator may also close its own lane, on the condition that
 [`start-right` §Closeout Contract](../start-right/references/closeout.md#closeout-contract) gives
-under "When a Coordinator may close", a Lead Coordinator's sign-off included. Two Codex seats
-wrapped early and rearmed on correction: "Owner clarified this
-is ongoing ideation, not session end" and "The 10:17Z heartbeat-end and closeout were premature and
-are superseded" (the owner's corrections relayed by Badger seeks Hush, event e40ae685 of 2026-09-23,
-and Forge herds Vapor, event 5c30f92a of 2026-09-24).
+under "When a Coordinator may close", a Lead Coordinator's sign-off included. The two early closes
+behind this are in [`references/origin.md`](references/origin.md).
 
 ## Where the rest is
 
