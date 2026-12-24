@@ -10,7 +10,8 @@
  * pnpm portability:check
  * pnpm portability:fix   # regenerate the rule projections, the sub-agent adapters
  *                        # and the Codex registry's blocks: write missing and
- *                        # drifted ones, remove stale ones
+ *                        # drifted ones, remove stale ones; and rewrite each
+ *                        # template's copies of shared components that differ
  * ```
  *
  * Exit code 0 means all checks pass; exit code 1 means at least one issue was
@@ -29,6 +30,7 @@ import {
   RULES_INDEX_PATH,
   SURFACE_MATRIX_PATH,
 } from './validate-portability-helpers.js';
+import { COMPONENT_RULES } from './component-bindings.js';
 import {
   exists,
   extractFrontmatter,
@@ -100,8 +102,13 @@ writtenPaths.push(...ruleProjections.written);
 // hand-kept head — are rendered from each template's frontmatter declaration and
 // compared byte for byte; `--fix` regenerates them. The adapter files and the registry tail
 // are generated whole; the registry head above the first block is the host's own settings,
-// kept verbatim (closure item 6, 2b-ii).
-const subagentProjections = await validateSubagentProjections(fixMode, projectionFs);
+// kept verbatim (closure item 6, 2b-ii). The templates' copies of shared components are held to
+// their sources first, by the rules in `component-bindings.ts`.
+const subagentProjections = await validateSubagentProjections(
+  fixMode,
+  projectionFs,
+  COMPONENT_RULES,
+);
 issues.push(...subagentProjections.issues);
 writtenPaths.push(...subagentProjections.written);
 const removedProjections = [...ruleProjections.removed, ...subagentProjections.removed];
