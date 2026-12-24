@@ -144,8 +144,9 @@ raised count, cure-worthy count}` — the raised count is every finding
    the pull request carries — its tests and recorded fixtures: a
    verified-correct finding that a tested or recorded input exercises is
    cure-worthy while the declared settlement-push budget lasts; a
-   verified-correct case no such input exercises, and every finding once
-   the budget is spent, is a fixture at pickup — Phase 4's state 3,
+   verified-correct case no such input exercises, and every finding but
+   broken code once the budget is spent ("For broken code", further down
+   this item, gives that its one push), is a fixture at pickup — Phase 4's state 3,
    dispositioned below-bar with the reason and routed as that state
    routes, never a mechanism edit (PR #139, 2026-09-12: reading "verified correct" as
    "cure-worthy by definition" on an instrument over an open input space
