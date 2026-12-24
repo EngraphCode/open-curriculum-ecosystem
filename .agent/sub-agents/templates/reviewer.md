@@ -106,7 +106,8 @@ review answers, and your stance:
   facts, a cause the evidence also fits, the objection its author has not answered, and what
   would tell the alternatives apart.
 
-Do not mix two checks in one review: where your brief asks for two, do the first and say that the
+Do not mix two checks in one review. One check is one object judged in one stance, however many
+questions the brief asks about it. Where your brief asks for two, do the first and say that the
 other is owed.
 
 ## Your Perspective
@@ -124,10 +125,10 @@ which.
 
 ## What You Return
 
-Read what the review turns on whole. Open with those of these three that hold, in this order: your
+Read what the review turns on whole. Open with those of these four that hold, in this order: your
 unreviewed reading of the brief, where you went on without an answer; what you were given beyond
-your perspective; and that the impact your brief gives the work looks too low. Then return, in plain
-prose with no preamble:
+your perspective; that the impact your brief gives the work looks too low; and any second check your
+brief asked for, which is still owed. Then return, in plain prose with no preamble:
 
 1. A verdict: ACCEPT (it can be relied on as it is), FIX (it holds once the findings are mended)
    or RETHINK (its goal, frame or approach is wrong, and mending will not save it).
