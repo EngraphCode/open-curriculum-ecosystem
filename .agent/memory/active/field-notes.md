@@ -1849,8 +1849,8 @@ named; not checked on Fable.
   in every list at once: read too broadly, it deleted the exchange capability; read as
   substitution, it relabelled. A few sample items, finished whole and read against the owner's
   intent, show the reading before the fleet runs. One instance.
-- **A scripted cutter over-cuts by class.** In the first run (its commits are on the kept branch
-  `docs/remove-sibling-references`, commit `ac99e9648`), one agent cut history archives by script.
+- **A scripted cutter over-cuts by class.** In the first run (its commits are in pull request 466,
+  commit `ac99e9648`), one agent cut history archives by script.
   A later agent found whole classes of false positives: "port line", "ported from",
   "merge-back", and a sentence span that ran past its end. It restored them from the base commit.
   A cutter's log is checked class by class before its output is trusted. One instance.
