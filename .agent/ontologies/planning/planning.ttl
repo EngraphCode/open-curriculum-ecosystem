@@ -241,7 +241,7 @@ plan:criticalAdvisory a plan:WorkKind ;
 
 plan:bugFix a plan:WorkKind ;
   rdfs:label "bug fix"@en ;
-  skos:definition "Upkeep that restores accepted behaviour that no longer works, whatever broke it. The behaviour was accepted before the plan began: putting right the plan's own work is not a bug fix."@en .
+  skos:definition "Upkeep that restores behaviour that worked before and no longer does, whatever broke it. The behaviour worked before the plan began: putting right the plan's own work is not a bug fix."@en .
 
 plan:maintenance a plan:WorkKind ;
   rdfs:label "maintenance"@en ;
@@ -452,7 +452,7 @@ plan:serves a owl:ObjectProperty ;
 
 plan:restores a owl:ObjectProperty ;
   rdfs:label "restores"@en ;
-  skos:definition "What a bug fix or a critical advisory puts right, in place of a parent: an accepted criterion of a strategic plan or, for an advisory, the thing in use that is exposed. A plan has either this or `serves`, and not both."@en ;
+  skos:definition "What upkeep puts right or keeps, in place of a parent: an accepted criterion of a strategic plan, or the thing in use. A plan has either this or `serves`, and not both."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range [ a owl:Class ; owl:unionOf ( plan:Criterion plan:RunThing ) ] .
 
@@ -536,7 +536,7 @@ plan:reader a owl:DatatypeProperty ;
 
 plan:advances a owl:ObjectProperty ;
   rdfs:label "advances"@en ;
-  skos:definition "A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved. The `id` of each criterion stands under `criteria` in the file of the strategic plan that this plan serves. A plan with `serves` has at least one, and a plan without it has none."@en ;
+  skos:definition "A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved. The `id` of each criterion stands under `criteria` in the file of the strategic plan that this plan serves. A plan with `serves` has at least one, but one of maintenance need not have any. A plan without `serves` has none."@en ;
   skos:example "- <the id of the strategic plan>#c1"@en ;
   rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Criterion .
 
