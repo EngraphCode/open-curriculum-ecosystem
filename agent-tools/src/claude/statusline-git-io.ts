@@ -29,6 +29,7 @@ import {
   toGitExit,
   type GitExit,
   type GitOutcome,
+  type GitSpawnResult,
 } from './statusline-git-location.js';
 
 /** The git facts a single statusline render needs. */
@@ -214,7 +215,21 @@ function runGit(cwd: string, args: readonly string[]): string | undefined {
  * Invoke git by name against a directory and capture the raw exit for
  * classification ({@link toGitExit} names a git that never started), never
  * a render crash.
+ *
+ * `--no-optional-locks` goes with every call: without it `git status` may take
+ * the index lock to refresh the index, and a checkout can be shared by several
+ * sessions.
+ *
+ * @param run - Starts the process; a test passes a fake.
  */
-function spawnGit(cwd: string, args: readonly string[]): GitExit {
-  return toGitExit(spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8' }));
+export function spawnGit(
+  cwd: string,
+  args: readonly string[],
+  run: (
+    command: string,
+    args: readonly string[],
+    options: { readonly encoding: 'utf8' },
+  ) => GitSpawnResult = spawnSync,
+): GitExit {
+  return toGitExit(run('git', ['--no-optional-locks', '-C', cwd, ...args], { encoding: 'utf8' }));
 }
