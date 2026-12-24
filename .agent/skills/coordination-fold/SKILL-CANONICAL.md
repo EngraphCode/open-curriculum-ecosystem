@@ -117,8 +117,9 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
 memory surfaces, the class
 [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
 clause 4 names. At the trigger check, read the commits since the cut: a work product with its
-own review contract (a report, a source change, a plan under active edit) belongs in a
-lane of its own, which the Lead gives to a Coordinator at claim time. One found already on the
+own review contract (a report, a source change, a plan under active edit) belongs on a
+branch of its own, in the lane whose work it is; where no lane has it, the Lead gives it to one at
+claim time. One found already on the
 branch is never re-cut out of history; the fold PR names it in §Scope and declares the class
 PDR-140 §Decision gives it: a served document or a plan under active edit is prose-class
 and carries the intake (a served document: records-class, verification point merge); a

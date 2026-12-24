@@ -343,7 +343,7 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   worked on as normal by the team"; for Dependabot, "Team lands green ones".
   The goal is "aiming for zero while useful value is still created and
   merged", because "a static zero means no useful work is happening". A seat
-  the owner names alone is its own Coordinator: it routes and it executes, and
+  the owner names alone has no Coordinator: it routes and it executes, and
   its limit is one open pull request across the repositories. On a
   repository where other people and their bots hold open pull requests, the
   limit counts the seat's own (the owner's words: "Count only my own"); those
