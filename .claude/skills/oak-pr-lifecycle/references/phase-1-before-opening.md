@@ -32,7 +32,8 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before a pull request
    owner's 2026-08-31 ruling now is
    (`.agent/claude-harness-integrations/cloud-environment.md`, which scopes it,
    relies on CI as the gate and names the in-session validation it keeps), and so
-   does a push of Markdown alone, by [its own route](#a-markdown-only-push). The identity route for a push is
+   does a push of Markdown alone, by [its own route](#a-markdown-only-push), which
+   runs only the secret scan and the review cost gate. The identity route for a push is
    `bot-identity-on-third-party-systems`, which evaluates the ChatGPT Work
    cloud profile first: a detected Work cloud session pushes as
    [`cloud-environment-routing.md`](../../../../.agent/skills/references/cloud-environment-routing.md#chatgpt-work-cloud-profile)

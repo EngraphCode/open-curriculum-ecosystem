@@ -1120,7 +1120,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   records folders too: a push was refused on 18 dead links in reports, the plans backlog,
   patterns and research after a pass of the repository validators was taken for it
   (2026-12-06).
-- **Copilot reviews a draft's first push.** A draft opened on a commit holding only scripts
+- **Copilot reviews a draft's first push, where the repository's rules and the organisation's
+  policy make it.** A draft opened on a commit holding only scripts
   and records drew a first round about those, and no reviewer read the change until a review
   of the tip was requested. Open the draft on the head that carries the change, or request a
   review of the tip (2026-12-06).
@@ -1141,8 +1142,8 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **After a merge that changes a tool, the primary's built copy is stale** until it is
   reinstalled and rebuilt; the fast-forward alone leaves the old build reading the new files
   (2026-12-10).
-- **Copilot reviews draft pull requests here** (the ruleset's `copilot_code_review` carries
-  `review_draft_pull_requests: true`). A monitor that watches checks does not see a review, so a
+- **Copilot reviews draft pull requests by itself where the ruleset's `copilot_code_review`
+  carries `review_draft_pull_requests: true`** and the organisation's policy allows it. A monitor that watches checks does not see a review, so a
   draft's reviews are harvested like a ready pull request's: one Copilot thread on a draft went
   unread and was right (2026-12-11).
 - **Knip: an explicit workspace `entry` replaces the default entries,** so `src/index.ts` is

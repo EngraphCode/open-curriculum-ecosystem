@@ -50,7 +50,7 @@ comment time or the comment's own `commit_id`.
 **Disposition format — the recorded fields the tally reads (the
 `pr-tally` node's todo 3, 2026-09-12).** Every reply or comment that
 dispositions a finding is signed as `isSignedSelfReply` in
-`agent-tools/src/pr-watch/reviewer-legs.ts` already defines, unchanged:
+`agent-tools/src/pr-watch/signed-self-reply.ts` already defines, unchanged:
 its final line begins with an em dash and ends with the seat's
 `(<six lowercase hex>)` prefix or the token form
 `(<six lowercase hex>-<three hex, either case>)`, nothing after it. It
@@ -72,7 +72,7 @@ lowercase hex characters, bare or inside a code span), `Routed to <home>`, or
 count reads the marker only, so a disposition whose sentence lacks the verb
 is still counted there. On a body-only line a `·` closes the item and the
 disposition sentence follows it, as in `· item 1 of 3 · Cured in SHA:<sha>`;
-`pr tally` keys the line by its reference. A reply on a review thread inherits the thread's head and
+the tally, which has no command yet, keys the line by its reference. A reply on a review thread inherits the thread's head and
 anchor from the harvest. A finding that lives only in a review body (a
 Copilot suppressed item, a Codex body item) has no thread, so its
 disposition is an issue comment carrying ONE LINE PER FINDING: the marker,
@@ -578,8 +578,9 @@ patch-id --verbatim` of each commit's diff from GitHub's compare
    UNANSWERED leg above says what ends it). PDR-140's loop discipline
    governs each leg's rounds like any other's. How a reviewer's leg binds
    a tip, first-hand on 2026-09-09/10 across nine landings: Copilot
-   reviews the FIRST push and any tip the bot explicitly requests it on
-   (below); the Codex connector's own text lists its triggers as open,
+   reviews any tip the bot explicitly requests it on (below), and the FIRST
+   push only where the repository's rules and the organisation's policy make
+   it; the Codex connector's own text lists its triggers as open,
    ready-for-review and an `@codex review` comment — a push is not among
    them, and #147's integration head (pushed 2026-09-15 ~15:3xZ) drew no
    review in the fourteen minutes before an `@codex review` comment, though
@@ -605,24 +606,14 @@ patch-id --verbatim` of each commit's diff from GitHub's compare
    person a review is requested of, or the author of a real review. A reviewer whose review of an earlier commit is
    in owes nothing on a later tip until a round is asked of them. A
    subagent review of any kind,
-   adversarial included, posted on the pull request with every finding
-   dispositioned and reported back to the seat is a review leg, BOUND TO
-   THE SHA IT REVIEWED exactly as the vendor leg is bound per tip: the
-   posted review names the head it read; the landing premises record that
-   sha and every push since; and those pushes may carry only cures of the
-   posted findings, the tip sync (a pure one; a sync that changes the pull
-   request's own diff is other content) and landing-defect cures (a red required
-   check) — a push carrying any other content needs a fresh leg on the new
-   head (#117 and #113 landed that way on 2026-09-10, each with a posted
-   Opus review and Copilot; #116's adversarial leg read 39e9cc36f and the
-   four pushes after it were its cures, the sync and one landing defect). The tool counts the reviews the pull
-   request shows (`expected-reviewers.ts`), so the subagent leg is the
-   MERGING SEAT's own recomputation — the posted review and its dispositions
-   named on the landing premises, the same seat-side check item 5 names for
-   the tally state. With no review the door refuses; the seat requests a
+   adversarial included, is a review leg when it is posted with
+   `merge-bot pull-request local-review` (above) and every finding is
+   dispositioned on the pull request. A push that changes the content, a
+   cure included, unbinds it: where the pull request rests on it alone, the
+   new head needs a new one, and a reason for no review is refused. With no
+   review the door refuses; the seat requests a
    review where its assessment of risk calls for one, and otherwise merges
-   with `--no-review-reason-file`; a machine-checked subagent-leg input is the named
-   follow-up on the agent-tools-watch-commands node. **A reviewer silent
+   with `--no-review-reason-file`. **A reviewer silent
    on EVERY pull request at once is that
    vendor's availability, never a pull-request shape**: read its own
    notice on the pull request or ask one question — did any pull request
@@ -755,9 +746,10 @@ create` on such a branch exits non-zero with "a pull request for branch …
    reason; a leg it reads OWED (a review of this tip is due and has not
    bound) waits for it. Every pull request, whatever paths it changes, lands
    only through the front door with every reviewer's leg as the tool reads
-   it on the tip — SATISFIED or UNOWED, or the posted subagent review where
-   a vendor is unavailable and a review was wanted (item 3's owner ruling of
-   2026-09-10). `merge-bot merge` holds every pull request to one verdict:
+   it on the tip — SATISFIED or UNOWED, or, where no reviewer on GitHub has
+   reviewed or is asked, a subagent review posted with `merge-bot
+   pull-request local-review` that binds the tip (item 3, with the owner
+   ruling of 2026-09-10). `merge-bot merge` holds every pull request to one verdict:
    every reported check green, required by the base branch's rules or not
    (a review running as a check is waited for); on the bot's own pull
    request, every context those rules require green BY NAME, read from the
@@ -853,8 +845,9 @@ create` on such a branch exits non-zero with "a pull request for branch …
   check-runs-only read shows green with a required context pending or failed.
   Derive the required list from `/rules/branches/<base>` and read each name across BOTH
   `/commits/{sha}/check-runs` AND `/commits/{sha}/status`.
-- **A review-request 201 is not a registration.** The REST
-  `requested_reviewers` POST's 201 response omits the Copilot handle and
+- **A review-request 201 is not a registration.** Copilot is asked with
+  `merge-bot pull-request request-review`; a `requested_reviewers` POST for
+  it under a bot token registers nothing, though it answers 201, and
   the roster read is ambiguous in both directions (Copilot leaves it the
   moment it starts). Verify via the issue TIMELINE's `review_requested`
   events, which fire within seconds of the call. Cap identical REST
@@ -865,9 +858,9 @@ create` on such a branch exits non-zero with "a pull request for branch …
   past a landed review); the timeline WRITE can trail a read by up to a
   minute, so one short retry precedes any "dropped" verdict (a seat read
   "no fresh event" seconds after a fire, diagnosed a dead path and routed
-  the leg away while the first fire had in fact bound); and re-requesting
-  an already-pending reviewer is a silent no-op that mimics a drop, so
-  check for a pending request before diagnosing one. There are no
+  the leg away while the first fire had in fact bound); and
+  `request-review` refuses a request while one is pending, so read the
+  refusal before diagnosing a drop. There are no
   proven-requester seats and no seat-specific lore (owner, 2026-08-12:
   "it's a cli call, there is nothing special about you calling rather than
   someone else") — a fire with no timeline event gets an instance

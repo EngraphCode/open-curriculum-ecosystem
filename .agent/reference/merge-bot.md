@@ -17,13 +17,15 @@ your credential:
   the GitHub UI merge button are already blocked by red required checks and
   open threads. **You do not need a merge bot.** Merge normally; arming auto-merge
   at a settled review (`gh pr merge <n> --auto --merge`) is always allowed
-  and recommended.
+  and recommended. An agent arms only at settled-READY under a Director's
+  grant (PDR-131, decision 2).
 - **Bypass-capable credentials (any actor on the ruleset's bypass list, which
   can include admins) silently skip required checks on DIRECT merges** — no flag,
   no warning (a plain merge once landed behind a red Sonar gate this way).
   For these credentials the Practice's standing rules are: `--admin` is always banned;
   direct `--merge` is banned; land work by **arming auto-merge at a settled
-  review** (the arm path never exercises bypass), or by **merging as the
+  review** (the arm path never exercises bypass; an agent arms only under
+  the grant above), or by **merging as the
   merge bot**, which every rule GitHub enforces physically binds, except a
   code-owner review gate held in a separate ruleset that lists the bot as a
   bypass actor (next section).
@@ -488,7 +490,7 @@ on the tip completes after the request.
 
 **At most one review request per settlement push, and only for a stated reason.** A review round is spent by a
 request, and on a repository without an on-push review ruleset every
-request is the seat's own act under the operator's credential: PR #62 took
+request is the seat's own act: PR #62 took
 twenty-one explicit Copilot requests in four hours, one every ten to twelve
 minutes, while PDR-140 sat in the estate unapplied (2026-09-15). Request
 the review at most once per push that settles a round (a cure, a shape change), and
