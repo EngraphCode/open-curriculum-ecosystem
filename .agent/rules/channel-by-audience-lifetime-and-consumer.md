@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: In team sessions, choose the channel for every cross-seat message by its audience, lifetime and mechanical consumer — native session messaging for dialogue between two live seats on one machine, Practice comms for state and record (liveness, claims, intents, verdicts, blockers, anything a third seat, the owner or a successor must see), ARC only where native messaging cannot reach. A decision reached over a fast channel lands in its durable home (claim intent, commit message, thread record, plan of record, field notes) when it is acted on. Owner-directed 2026-09-13.
+description: In team sessions, choose the channel for every cross-seat message by its audience, lifetime and mechanical consumer — native session messaging for dialogue between two live seats that it reaches, Practice comms for state and record (liveness, claims, intents, verdicts, blockers, anything a third seat, the owner or a successor must see), ARC only where native messaging cannot reach. A decision reached over a fast channel lands in its durable home (claim intent, commit message, thread record, plan of record, field notes) when it is acted on. Owner-directed 2026-09-13.
 trigger: session:team — every cross-seat send
 ---
 
@@ -30,7 +30,7 @@ is already open:
    liveness detector, the curation pipeline's tagged captures)?
 
 - **Native session messaging** (the harness's session-to-session send) carries **dialogue
-  between two live seats on one machine**: a question and its answer, a routing bundle, "ready
+  between two live seats that it reaches**: a question and its answer, a routing bundle, "ready
   for review", "your claim overlaps mine", a pointer to a durable record. Audience: the other
   seat only. Lifetime: the moment. Consumer: none. It is fast and cheap because nothing else
   needs it.

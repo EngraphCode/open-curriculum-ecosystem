@@ -164,8 +164,8 @@ embedded here in the doctrine it enacts):
    that fact lived, 2026-09-17; a token grep cannot see it); the
    index-table row count is unchanged; the link-reference count is unchanged;
    `markdownlint` is clean. An *empty dropped-token set is the proof* — the "I kept
-   everything" assertion is not (the loss-detector mirrors the `semantic-merge` skill
-   §Verify and
+   everything" assertion is not (the loss-detector mirrors the step "Verify
+   losslessness" of the `semantic-merge` skill and
    [PDR-119](../practice-core/decision-records/PDR-119-agent-memory-as-an-event-graph-with-renderers.md)).
 
 ## Continuity Questions

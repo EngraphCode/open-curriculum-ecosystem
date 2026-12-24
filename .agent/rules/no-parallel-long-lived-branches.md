@@ -38,8 +38,9 @@ day or any second coordination-shaped branch.
   branch (`coordination/<name>`), which carries the live coordination-surface
   estate (session records, continuity documents, reports) to `main` through
   normal PRs. It is kept CURRENT, not divergent: after every `main` update it
-  merges `main` back in (`git merge origin/<default-branch>`, conflicts resolved as
-  semantic unions — pure addition, both lineages conserved). A second
+  merges `main` back in (`git merge --no-commit --no-ff origin/<default-branch>`,
+  each memory or state file that both sides changed read whole before the commit,
+  conflicts resolved as semantic unions — pure addition, both lineages conserved). A second
   coordination-shaped branch is a defect; supersede or merge it the day it is
   noticed. PDR-127 (the team-branch coordination protocol) governs how work
   coordinates AROUND the one sanctioned rolling branch — scope claims,

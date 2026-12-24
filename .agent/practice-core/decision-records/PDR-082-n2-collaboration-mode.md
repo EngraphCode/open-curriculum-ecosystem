@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-082: n=2 Collaboration Mode (Lightweight Protocol for Two-Agent Teams)
 
-**Status**: Adopted (amended 2026-09-24, 2026-12-06 and 2026-12-22 — see Amendment Log)
+**Status**: Adopted (amended 2026-09-24, 2026-12-06, 2026-12-22 and 2026-12-24 — see Amendment Log)
 **Date**: 2026-05-25
 **Adopted**: 2026-06-15
 **Related**:
@@ -167,7 +167,7 @@ below the overhead cost:
 - **Dialogue channel ≡ native session messaging where both seats can use it**
   (amended 2026-09-13, owner-directed). The pairwise dialogue this mode
   routed through an ARC channel travels by the harness's session-to-session
-  send when both seats are on one machine and platform; ARC keeps its place
+  send when that send reaches both seats; ARC keeps its place
   for cross-platform pairs and for a dialogue whose transcript is itself the
   record. What must still land on comms — the retain-set above — is unchanged;
   the channel rule and its conservation clause live in
@@ -390,6 +390,12 @@ consumer-presence generalisation reached two instances and graduated as
 described under Adoption.
 
 ## Amendment Log
+
+### 2026-12-24 — native messaging is bounded by its reach, not by the machine
+
+The dialogue-channel bullet gave native session messaging to two seats on one machine and platform.
+The bound is whether it reaches both seats, as the channel rule and the `comms-channels` skill have
+it; the owner's words of 2026-09-13 name no machine. What must land on comms is unchanged.
 
 ### 2026-12-22 — no watcher or heartbeat where every seat can be messaged directly
 

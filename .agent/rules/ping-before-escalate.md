@@ -24,8 +24,8 @@ lands.
 
 This rule covers detection events that the PDR-078 §4 exemption
 windows (coordinator-transfer grace, marshal-cycle contiguous
-execution, sub-agent dispatch verdict-synthesis) do not already
-suppress; the exemptions are first-class structural suppressors,
+execution, sub-agent dispatch verdict-synthesis, owner-word
+stand-down) do not already suppress; the exemptions are first-class structural suppressors,
 and this rule's discipline is the per-broadcaster pre-check for
 events the exemptions leave permissible.
 
