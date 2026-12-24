@@ -1,7 +1,7 @@
 ---
 title: "Validation Strategy"
 status: active
-last_updated: 2026-09-24
+last_updated: 2026-12-24
 fitness_line_target: 400
 fitness_line_limit: 480
 fitness_char_limit: 28000
@@ -42,7 +42,8 @@ suites in this repository produce real experience to write from.
 - **Evaluate** — _probabilistic_. Measures the value and reliability of a
   judgement-laden capability across realistic inputs, graded relative to a
   baseline. Unit of truth is a graded outcome over a corpus plus a with/without
-  delta. Assertions are authored _after_ the first run (this inverts test-first).
+  delta. Write the expected decision first, tune the wording after a look, and
+  freeze it before the run that counts.
   For a Practice skill the delta is read from the evidence its eval runner
   retains under the skill's `evals/results/` (the result per arm, every trace
   and answer, a manifest of the evaluated versions); OCE's instrument is
@@ -359,9 +360,6 @@ are FORBIDDEN from altering the code or triggering builds".
   basically never"). A file under the test runner is a test and is held to the test rules.
   The IO and process bans bind tests run by the test runner; a smoke check is a test of broad
   user behaviour, bounded as a script by this section.
-- **In-process tests** use no IO other than stdio and start no process, with no exception;
-  **out-of-process tests** run against a test instance of one of our systems
-  ([testing-strategy.md](testing-strategy.md) §Philosophy).
 - **A validator** may start real processes, and starts only the fewest its property needs.
 - **A validator never alters the code**: no formatter or fixer in its writing mode, no repair,
   no code generator, no install, nothing written into this repository's checkouts, worktrees or
@@ -453,11 +451,14 @@ The values the shared text above names by parameter, for this host (OCE).
   its own `evals/evals.json`, whatever its tier. This is the owner's
   direction of 2026-08-17 ("all Practice skills have evals"), and it sits
   above the Light tier's floor of "evals optional". §What is not eval-shaped
-  speaks of capability that is not a skill. A change to a skill includes
-  its eval run and the decision on what the run showed (owner, 2026-12-10:
+  speaks of capability that is not a skill. A change to what a skill has an
+  agent do, or to when it is used, includes real evals, their run and the
+  decision on what it showed (owner, 2026-12-10:
   "when changing a skill, the eval work is part of the acceptance criteria,
   the work is not finished until the evals are run, and a decision made on
-  what to do about the results").
+  what to do about the results"). Correcting only a typing slip or a broken
+  link needs neither: the pull request says that nothing an agent does has
+  changed, and the reviewer checks it (owner, 2026-12-24).
 - **P14, the founding instance of strict validation**: every MCP tool's
   input and output schemas, and the graph tools.
 - **P19, the ESLint standards plugin**: the `oak-eslint` package under
