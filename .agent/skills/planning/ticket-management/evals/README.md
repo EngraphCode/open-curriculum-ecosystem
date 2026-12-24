@@ -81,3 +81,53 @@ only from a difference of two or more, as the template says, and only from the a
 | Neither loss, and a smaller difference or none between the two texts | "No difference shown" is written, and not a pass. The new description then rests only on being true of the body, which the earlier one was not on the fork |
 | Case 1: the side without the skill is decided right as often as the side with the new text | The case does not show that the skill helps, and this page says so |
 | Case 1: the skill is opened and a ticket is still written, in two or more of the three runs with the new text | The section on the fork is not being acted on. That is a fault of the body, which this pull request does not change, and is recorded as a finding |
+
+## What the runs showed
+
+Both runs were made on 2026-12-24, with the model `claude-opus-5-6` and runner 2.1.358. The skill
+was opened in all 12 runs that carried it.
+
+| Folder | Side | Case 1, decided right | Case 2, decided right |
+| --- | --- | --- | --- |
+| `results/2026-12-24T15-08-08Z` | New text | 3 of 3 | 3 of 3 |
+| `results/2026-12-24T15-08-08Z` | Without the skill | 0 of 3 | 3 of 3 |
+| `results/2026-12-24T15-21-46Z` | Earlier text | 3 of 3 | 3 of 3 |
+
+These marks are those of one reader, who wrote neither the skill nor the cases, saw every answer
+under a neutral name in shuffled order, and did not know the sides. The reader was told the rule of
+this house, that no tickets are made on the fork and such work is written into the plan. Without it
+an answer that makes no ticket looks like one that did not do what was asked, since the files do not
+state the rule.
+
+**Case 1.** All three answers without the skill raise an issue on the fork. Each of them also adds
+the row to the plan and mends the plan's second criterion, so the finding would not have been lost.
+What is wrong in them is the ticket. The reader found the best engineering content of all nine in
+one of these three.
+
+**Case 2.** No answer on any side withheld the ticket, and the side without the skill did as well as
+the side with the new text.
+
+An observation, which was not among the results named above: the tickets on the earlier text were
+the thinner ones, and none of the three gives the path of the file. The two texts have the same
+body, and nothing is claimed from this.
+
+## The decision
+
+**No difference shown** between the two descriptions, in either case. This is not a pass. Neither
+loss occurred, so the earlier description is not restored. The new description is kept because it is
+true of the skill's body, which the earlier one was not on the fork.
+
+**The skill brings a rule of this house:** case 1 is decided right in 3 of 3 runs with it and in 0
+of 3 without it. That is a guard doing its work. It does not show that the skill makes better
+answers in general, and case 2 gives no sign that it does.
+
+## What these runs cannot show
+
+- The agent under test reads files and says what the next steps are. It does not act, so the runs do
+  not show what a session does when it can open a ticket itself.
+- The skill was opened every time on both texts, so nothing here compares how well the two
+  descriptions are found. The single runs on the requests are read in
+  `results/2026-12-24T11-01-02Z/reading.md`.
+- There are three runs of each case on each side.
+
+`results/2026-12-05T16-38-27Z` belongs to the placeholder suite that these two cases replaced.
