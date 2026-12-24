@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Before any edit in a session, list intended areas and scan active-claims.json for overlap. On overlap, consult the shared communication log and decide how to coordinate before proceeding. Then register the session's own claim. Before staging or committing, use the advisory commit queue and a short-lived git:index/head claim. Advisory, not refusal.
+description: Before any edit in a session, list intended areas and scan active-claims.json for overlap. On overlap, consult the shared communication log and decide how to coordinate before proceeding. Then register the session's own claim. Advisory, not refusal.
 ---
 
 # Register Active Areas At Session Open
@@ -73,61 +73,11 @@ file. If the issue is larger than a mechanical repair, surface it as the
 highest-priority next item. Never narrow gate scope to staged files as the
 answer.
 
-## Commit-window claims
+## Writing a claim
 
-This section governs the SHARED PRIMARY checkout only (owner ruling 2026-09-07,
-verbatim: "The commit queue was created to stop git operations colliding, that is
-not necessary for work in separate worktrees"). A lane in its own linked worktree
-commits by plain pathspec with an audit line in the message and opens neither a
-queue intent nor a `git:index/head` claim; the commit skill's scope paragraph
-carries the mechanics.
-
-Before staging or committing on the shared primary, repeat the consultation step for the shared git
-transaction surface and the advisory commit queue
-(`pnpm agent-tools:commit-queue -- list`). If a fresh queue entry is
-ahead of yours, coordinate rather than racing the index. If no fresh
-`git:index/head` claim exists, register a short-lived claim entry under
-`claims[]`:
-
-```json
-{
-  "claim_id": "<uuid-v4>",
-  "agent_id": {
-    "agent_name": "<name>",
-    "platform": "<platform>",
-    "model": "<model>",
-    "session_id_prefix": "<prefix>"
-  },
-  "thread": "<thread-slug>",
-  "areas": [
-    {
-      "kind": "git",
-      "patterns": ["index/head"]
-    }
-  ],
-  "claimed_at": "<iso-8601-now>",
-  "freshness_seconds": 900,
-  "intent": "Stage and commit <summary>.",
-  "notes": "Pathspecs: <paths>; gates: <state>; peer claims: <summary>."
-}
-```
-
-Append a shared-log entry when the claim opens, then use
-`pnpm agent-tools:commit-queue --` to enqueue the intended file bundle before
-staging, record the staged-bundle fingerprint after staging, verify exact
-ownership before `git commit`, and clear the queue entry after success. If
-another fresh `git:index/head` claim exists, coordinate rather than racing the
-git lock.
-
-The queue verifies the staged bundle. The real pre-commit hook still lints the
-changed workspaces as they stand in the working tree, and the pre-push hook
-checks the whole tree; if either fails, fix small whole-tree issues immediately or
-abandon the queue with a named highest-priority recovery plan for larger
-breakage.
-
-Claim, heartbeat, close, stale-archive, and commit-queue mutations should use
-the collaboration-state transaction helper, directly or through the commit
-skill:
+A commit needs no claim of its own: each lane commits in its own worktree.
+Open, heartbeat, close and archive claims with the collaboration-state
+transaction helper:
 
 ```bash
 pnpm agent-tools:collaboration-state -- claims open|heartbeat|close|archive-stale ...
@@ -189,8 +139,7 @@ Enumerate structurally, not from memory:
 2. Read the plan body the landing target points at; list every file path,
    plan slug, ADR number, or workspace it names.
 3. Add any incidental areas you anticipate touching (config files,
-   adjacent rules, etc.). Add a `git:index/head` area only when you are
-   ready to stage or commit.
+   adjacent rules, etc.).
 4. Group the list into entries shaped per the schema's `area` definition:
    `{ kind, patterns }`. `kind` is `files | workspace | plan | adr | git`;
    `patterns` is an array of globs / slugs / numbers.
@@ -214,9 +163,7 @@ slug, `areas` array, `claimed_at`, `freshness_seconds` (default 14400 = 4
 hours), optional `heartbeat_at`, `sidebar_open` (whether a sidebar is
 open against the claim), `intent` prose, and optional `notes` (a legacy
 `intent_to_commit` pointer may survive on pre-MCP-612 rows; no live writer
-sets it — queue linkage is the store entry's own `claim_id`). Commit-window claims normally use
-`areas.kind: "git"` with `patterns: ["index/head"]` and
-`freshness_seconds: 900`.
+sets it).
 
 **Single-level claim model**: there is no `exclusive` vs `advisory` field.
 All claims are advisory; strength of signal is communicated via the `intent`
