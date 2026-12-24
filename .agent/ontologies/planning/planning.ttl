@@ -341,6 +341,10 @@ plan:stepsOfRoutine a plan:KindOfFact ;
   rdfs:label "steps of a routine"@en ;
   skos:definition "The exact steps by which a routine piece of work is carried out."@en .
 
+plan:useOfSession a plan:KindOfFact ;
+  rdfs:label "use of a session"@en ;
+  skos:definition "When one session ran, for what kind of work, how long it worked, what it used, and which plan it served."@en .
+
 plan:Vision plan:isHomeOf plan:purposeOfRepository .
 plan:Initiative plan:isHomeOf plan:impactWanted .
 plan:StrategicPlan plan:isHomeOf plan:betMade .
