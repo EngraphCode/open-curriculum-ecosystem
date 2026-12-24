@@ -290,13 +290,11 @@ from the root:
 Collaboration state lives under
 [`state/collaboration/`](state/collaboration/). It is this repo's local
 operational instance of Practice-owned coordination concepts: shared log
-entries, active claims, the per-intent commit-queue store beside them
-(machine-local since registry schema 1.4.0), closed claim history,
+entries, active claims, closed claim history,
 decision threads, sidebars, joint decisions, and escalations. The
 at-a-glance channel register lives in
 [`memory/executive/agent-collaboration-channels.md`](memory/executive/agent-collaboration-channels.md).
-`start-right` reads collaboration state before edits, the commit skill
-opens/closes `git:index/head` claims before staging or committing,
+`start-right` reads collaboration state before edits,
 `checkpoint`'s session handoff closes the agent's own active state, and
 `graduate` audits stale or unresolved entries.
 
@@ -424,7 +422,7 @@ Representative execution surfaces:
 | `~/.practice/profile/` (home directory, not in this repository; may not exist)               | The operator profile: `index.md` for the operator everywhere, `repos/<scope-key>.md` for this line, `machines/<machine-key>.md` for the host. Contract: [`practice-core/schemas/operator-profile.schema.json`](practice-core/schemas/operator-profile.schema.json); check with `pnpm profile:check`; sync with `pnpm profile:sync pull` at session open and `pnpm profile:sync push --message` after any write made on the operator's word ([PDR-141](practice-core/decision-records/PDR-141-operator-profile-in-the-home-directory.md)) |
 | [`.agent/plans/`](plans/)                                                                     | The `*.plan.md` nodes (ADR-216) — strategic, delivery, and runbook nodes, born-sketch until owner-ratified, with the schema contract and per-type templates; completed nodes under `archive/`; and under `tiers/` the plans governed by `.agent/ontologies/planning/` |
 | [`.agent/memory/`](memory/)                                                                   | Three-mode memory: [`active/`](memory/active/) (knowledge loop — field notes, distilled, patterns, archive), [`operational/`](memory/operational/) (continuity — repo-continuity, registers, threads), [`executive/`](memory/executive/) (contracts — artefact inventory, reviewer catalogue, platform-adapter matrix). See [`memory/README.md`](memory/README.md). |
-| [`.agent/state/`](state/)                                                                     | Live coordination state — shared communication log, active claims + the per-intent `commit-queue/` store, closed claims, decision threads, sidebars, joint decisions, and escalations |
+| [`.agent/state/`](state/)                                                                     | Live coordination state — shared communication log, active claims, closed claims, decision threads, sidebars, joint decisions, and escalations |
 | [`.agent/experience/`](experience/)                                                           | Experiential records across sessions                                        |
 | [`.agent/sub-agents/`](sub-agents/)                                                           | The roles (`roles.md`, a Core member), the guidance on roles and agents, and the agent definitions (components, templates) |
 | [`.agent/skills/`](skills/)                                                                   | Canonical skills (platform-agnostic)                                        |

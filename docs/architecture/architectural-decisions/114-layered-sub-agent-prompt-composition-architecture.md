@@ -106,6 +106,8 @@ The cause is not known. These counts are of files opened, not of instructions fo
 
 **What went.** Those three files. What agents still need of them is in components of its own.
 
+**On whose word.** The human engineer agreed to these words on 2026-12-24, 19:39:04 UTC.
+
 ## References
 
 - `.agent/sub-agents/README.md`

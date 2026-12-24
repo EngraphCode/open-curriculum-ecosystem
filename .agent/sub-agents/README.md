@@ -196,7 +196,7 @@ a brief.
 
 ## Design Principles
 
-- DRY: keep shared guidance in components/templates, not duplicated across agent prompts.
+- DRY: keep shared guidance in components/templates, not duplicated across agent prompts. One exception: `pnpm portability:fix` copies a text that binds several agents from its component into each template that it binds, because an agent often does not open a page its prompt names. Edit the component, never the copy.
 - YAGNI: only introduce abstractions/components that solve real, current duplication.
 
 ## Template Consistency Checklist

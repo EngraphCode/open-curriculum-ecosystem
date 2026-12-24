@@ -121,7 +121,9 @@ is done, the command prints the work as ready while what it needs is not there.
   which serves the strategic plan that it keeps and need not name a criterion (see Upkeep). At its step
   back a delivery plan records what checkable evidence about its strategic plan's criteria changed.
 - **Appetite.** At most four delivery plans, fixed when the strategic plan is written. It may be set
-  lower and is never raised. Delivery plans started count, stopped ones included.
+  lower and is never raised. When a strategic plan is split, what the owner is shown says how many
+  delivery plans the whole has started, how many its parts now ask for in all, and whether that is
+  still worth it. Delivery plans started count, stopped ones included.
 - **One at a time.** One delivery plan per strategic plan is live, and at most three are live across
   all strategic plans; only the next is written in full. Work plans within a live delivery plan run
   in parallel, within its width. Each ends with the strategic plan's step back: continue, reshape or stop.
@@ -149,11 +151,12 @@ is done, the command prints the work as ready while what it needs is not there.
 - A sketch may leave out `appetite`, and nothing else that an active strategic plan must have. So from
   the start it has its criteria with their proofs, at least one review, and text under Outcome, Not
   done, Who gains and When it stops.
-- An active initiative may hold sketch strategic plans, its next bets in order, at most two.
+- An active initiative may hold sketch strategic plans, its next bets in order.
 - At most two initiatives are not active. An initiative that is not active holds only sketch
   strategic plans, at most two.
 
-So no initiative can carry speculative work or become a list of later.
+When an initiative is next planned, each sketch that nobody now means to carry out is taken out, and
+the owner is told.
 
 ## When the plans cannot fit
 
@@ -185,9 +188,9 @@ tension that is causing incomplete work to proliferate.
   - Where neither can be done, nothing names it yet (see [Links](#links)).
 - **Stages.** At most two, their boundary the midpoint step back. Where more would be needed, the plan
   is split and the split is reviewed.
-- **Splitting.** A delivery plan written over the ceiling is split along conceptual boundaries into
-  at least two, iterating until each fits. Maintenance arriving in a live delivery plan follows
-  "Where an item goes".
+- **Splitting.** A job that is there twice, or that serves no criterion, is first taken out, when a
+  Reviewer who wrote none of the plan agrees. A delivery plan still over the ceiling is split along
+  conceptual boundaries into at least two, iterating until each fits.
 
 ## When a criterion is missed
 
@@ -200,8 +203,7 @@ This is about work plans and delivery plans.
   run as it is written.
 - **A criterion or its proof is taken out or loosened**, by new wording too, only when a Reviewer who
   neither planned nor built the work has assessed it critically and found that it was not appropriate.
-  A Coordinator who does not run the plan then agrees, and the owner is told; where the owner approved
-  the criterion, the owner decides.
+  The owner is then told; where the owner approved the criterion, the owner decides.
 - **Work is stopped** by a decision at a step back, before every criterion is met. It says why it was
   stopped, which criteria are not met, and what would change that decision. The unmet criteria stay in
   the file as they are written. The commit that ends it names what stays in use and who decided. A
@@ -262,9 +264,10 @@ The order guides judgement. Work in hand finishes the work plan or job card it i
    size of a delivery plan serves the strategic plan that it keeps, while that is open, and counts
    against its appetite with no recorded advance.
 
-An item found with no outside signal is, at once, a step in a live plan, put to the owner, or not
-done with the reason. The same thing repaired a third time is a step back: removing the cause is a
-bet put to the owner.
+An item found with no outside signal is done now, placed in a plan, or not done, with the reason.
+Done now is for work that needs no new yes, and for one job no larger than a work plan, whose commit
+says what shows that it is done and who checked it. What needs a second job is placed in a plan. The
+same thing repaired a third time is a step back: removing the cause is a bet put to the owner.
 
 ### Judgement, not machinery
 

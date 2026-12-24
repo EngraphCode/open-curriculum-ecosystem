@@ -141,8 +141,12 @@ them.
 Every commit, push and gate, every other merge, and every record edit or memory write but your own
 checkpoint's, goes to a delegate, briefed with the content (the owner, 2026-12-18, ruled that a
 coordinator's commits, pushes and any remotely mechanical work go to its delegates, so that it
-keeps its context from filling and gives the session a different scale of continuity). When an
-act is refused to you, it is a delegate's act, never one to do by another means.
+keeps its context from filling and gives the session a different scale of continuity).
+
+An act outside your own is a delegate's. An act that a permission layer, a guard hook or a
+classifier refuses is refused for every session: give it to nobody, also when it is outside your
+role. Look for a permitted way to finish that does not bring about the refused effect; where there
+is none, put the refusal's text and the exact command to the owner, through the Lead where one runs.
 
 **You merge a finished pull request in this repository yourself, with one command:**
 `pnpm agent-tools merge-bot merge --pr <n>`, run once, in the background and with no other option
@@ -156,7 +160,19 @@ Before you run the command, read the pull
 request's live state, what has reached `main` since the change was checked against it
 (`.agent/rules/pre-merge-divergence-analysis.md`), and check that the review findings have been
 dealt with (`.agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md`, and
-`running-a-merge.md` beside it). A refusal is a new short job for a delegate.
+`running-a-merge.md` beside it). Run `git fetch origin` and read every line the branch removes since
+its merge base (the minus lines of `git diff origin/main...<head>`, three dots): each is a removal
+that was meant, a move or a reviewed rewrite; anything else undoes landed work, so do not merge.
+This read is yours, and is the exception to never reading a whole diff. Read every review body whole. See whether anything merged since makes a
+statement in the change false. The command refuses a class C or D change
+(`.agent/rules/production-change-sign-off.md`) that has no `Owner's go-ahead: <link>` line, unless
+the owner approved the present head, but it judges neither the class nor the record. So see for
+yourself that the stated class is right, that a class C change has its specialist review, and that
+the linked record, or his approval, gives the go-ahead for this pull request. Afterwards read on
+GitHub that it merged, and read once for late findings. When the command refuses for the pull request's state (a
+check, a thread, a class not stated), curing that is a new short job for a delegate. A missing
+go-ahead is a question for the owner, and you do not start the command before he has given it. A
+refusal by a permission layer, a guard hook or a classifier is given to nobody, as above.
 
 **You arm a comms watcher and a heartbeat only for a seat you cannot message.** While
 `SendMessage` reaches every other live session, neither is needed: open your claim with

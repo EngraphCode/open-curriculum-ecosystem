@@ -17,7 +17,7 @@ time can appear in prose when helpful, but the state clock is UTC.
 | --- | --- | --- | --- |
 | 1 | **Thread record** `<slug>.next-session.md` | Durable async, narrative, multi-session | Continuity across sessions on a single thread; identity registration; landing target |
 | 2 | **Shared communication log** `state/collaboration/shared-comms-log.md` | Generated markdown read model from immutable comms events | Discover what other agents have been working on; append new notes through the comms event helper |
-| 2a | **Active claim** `state/collaboration/active-claims.json` | Structured JSON, live liveness signal, transaction-mutated | Register "I am touching this area now" or a short-lived `git:index/head` commit window |
+| 2a | **Active claim** `state/collaboration/active-claims.json` | Structured JSON, live liveness signal, transaction-mutated | Register "I am touching this area now" |
 | 3 | **Decision thread** `state/collaboration/conversations/<id>.json` | Structured per-topic JSON, async | Concrete overlap discussion, sidebars, joint decisions, decisions, resolutions, and evidence |
 | 4 | **Sidebar entries** inside a decision thread | Short-lived focused exchange by mutual agreement | Tighter peer/owner exchange; expiry is stale-reporting only |
 | 4b | **Escalation file** `state/collaboration/escalations/<id>.json` | Live owner-facing unresolved case record | Owner tiebreaker; durable resolution is written back to the conversation |
@@ -51,7 +51,7 @@ Need to communicate something to another agent?
 ├── Across a session boundary, narrative continuity?
 │   └── Thread record (1)
 │
-├── About to touch files, plans, ADRs, workspaces, or git index/head?
+├── About to touch files, plans, ADRs or workspaces?
 │   └── Active claim (2a), with shared-log note when useful
 │
 ├── Just leaving a discovery note ("I noticed X")?
@@ -126,7 +126,7 @@ with the platform's task intake.
 
 | Surface | Watch for | Route |
 | --- | --- | --- |
-| Git index / `HEAD` | `git add -A`, bare `git commit`, or peer-staged files getting absorbed into a bundle | Use the commit skill, the advisory commit queue, short-lived `git:index/head` claim, and explicit pathspec staging and commit |
+| Git index / `HEAD` | `git add -A`, bare `git commit`, or peer-staged files getting absorbed into a bundle | Use the commit skill, in a worktree of your own, with explicit pathspec staging and commit |
 | Whole-tree hooks | Hook failure on files outside the staged bundle | Fix minor style/format issues immediately; route substantial failures as the next named work item, not as a hook bypass |
 | Shared `.agent` state | Treating active claims as commit blockers or leaving current-session state as residue | Land current-session `.agent` state that belongs to the bundle; re-read peer claims after helper-mediated state writes |
 | PR closeout | Inferring reviewer-comment state from green checks | Harvest and classify comments, review summaries, and thread state separately from gates |
@@ -154,7 +154,7 @@ as `Codex` / `unknown`.
 - [`respect-active-agent-claims.md`](../../rules/respect-active-agent-claims.md)
   — area-consultation tripwire.
 - [`register-active-areas-at-session-open.md`](../../rules/register-active-areas-at-session-open.md)
-  — active-claim and commit-window registration discipline.
+  — active-claim registration discipline.
 - [`conversation.schema.json`](../../../agent-tools/src/collaboration-state/schemas/conversation.schema.json)
   — decision-thread, sidebar, and joint-decision schema.
 - [`escalation.schema.json`](../../../agent-tools/src/collaboration-state/schemas/escalation.schema.json)
