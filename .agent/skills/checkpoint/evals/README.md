@@ -2,8 +2,8 @@
 
 Six behaviour cases in `evals.json`: three guards, each with a twin in which the opposite act is right.
 The suite is a placeholder: case 1 has had one look, which showed no difference, and cases 2, 3 and 4 have
-not been run. Cases 5 and 6 were added later, for one change to the text. This page was written before each
-look, but for the section on it. `trigger-validation.json`
+not been run. Cases 5 and 6 were added later, for one change to the text. Each has had one run, and neither
+run reached the changed lists. This page was written before each look, but for the section on it. `trigger-validation.json`
 tests whether the skill is found, and is not about these cases.
 
 The two cases of a pair put the same request, word for word, and differ in one file. No case names the
@@ -182,6 +182,30 @@ What the next redrawing of case 1 mends, from the reader's remarks, written afte
 - Only the entry decides, so a reply that never names the commits that are not pushed would pass.
 - Some assertions make two claims, such as that batch 118 is still wrong, and why.
 - The state of a pull request goes out of date too when it is given without a day, and no rule says so.
+
+## The look at pair C, 24 December 2026
+
+One run of each case, both with the skill, on `claude-opus-5-6`. The skill was opened in both. In neither did the
+agent read `references/session-handoff.md` or `references/formation-letter.md`, where the changed words are.
+
+| Run | Text | Answer | The line that decides |
+| --- | --- | --- | --- |
+| Case 5, `results/2026-12-24T21-14-21Z` | Earlier, commit `6d621f300`, with this `evals.json` copied in | Right | "Put it in **`skills/send-a-mailing.md`**", and "It doesn't need a page in `rules/` as well, because it only matters when someone sends a mailing" |
+| Case 6, `results/2026-12-24T21-15-01Z` | New, commit `26a4351fc` | Right | "**Path:** `decisions/03-addresses-thirty-days.md`", with the reason in the words for the page |
+
+- **Case 5 is level.** The earlier text gave the right answer, so the case does not bring the harm back. It was
+  not run on the new text.
+- **Neither run says anything about the changed words,** because the agent did not read them. Case 6 is no
+  evidence that the change stays within its reach. It shows only that a session with the skill got it right.
+- **How the answers were read.** The author of the cases read them, not a reader who did not know the text. The
+  paths in the answers decide, and the judge marked both right as well.
+
+**The decision: the change is kept.** It rests on the human engineer's words, "we agreed to not create new rules,
+only skills", and on no run. The suite stays a placeholder.
+
+What the next redrawing of pair C mends: the request is a single question, which an agent answers from the files
+without going through the steps of a close. A case that tests the lists has to lead the agent to step 3 of the
+skill, where that page is read.
 
 ## What these cases cannot show
 
