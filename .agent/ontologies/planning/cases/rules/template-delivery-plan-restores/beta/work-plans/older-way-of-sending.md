@@ -8,7 +8,7 @@ themes:
 serves: 44711585-80b3-4206-8260-026ccec52ad0
 kind: maintenance
 upkeep:
-  unused: The older way of sending a message, which nothing has called since messages were first sent one to a grower
+  unused: The older way of sending a message, which nothing calls any more
 criteria:
   - id: "#c1"
     text: The message sender has one way in.

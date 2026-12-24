@@ -7,7 +7,7 @@ themes:
 serves: e3c81d8b-c7a9-4258-b159-28e15e440555
 kind: maintenance
 upkeep:
-  unused: The notes on the drawers that were taken away when the longer trays came, which nobody opens now
+  unused: The notes on the drawers that were taken away when the longer trays came, which are of no use to anybody now
 writes:
   - repository: alpha
     path: drawers/notes.txt

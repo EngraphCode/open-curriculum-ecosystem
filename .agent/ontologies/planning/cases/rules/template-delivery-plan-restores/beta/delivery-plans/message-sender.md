@@ -4,7 +4,7 @@ type: DeliveryPlan
 title: Nobody else can send messages in the service's name
 themes:
   - alerts
-state: live
+state: written
 restores: https://example.org/beta/message-sender
 kind: critical advisory
 upkeep:

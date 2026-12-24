@@ -37,7 +37,8 @@ replaces: a7791e52-961a-430f-8a6f-95cf71e0fc9a
 
 An agent will count the packets in one tray of the new size, and write the count down. The new trays hold two rows, and a packet
 that lies across both is read twice, so the count that served the older trays now comes out too high. A script finds each label
-that stands in both rows, the agent says whether it is one packet or two, and then writes the count.
+that stands in both rows, the agent says whether it is one packet or two, and then writes the count. It is
+used in place of the card that counted by the drawer.
 
 ## Why it is not a script
 

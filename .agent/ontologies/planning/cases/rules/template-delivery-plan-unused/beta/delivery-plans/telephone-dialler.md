@@ -66,3 +66,8 @@ plan, "Remove the dialler and its voice", tests it by a day of sample warnings w
 ## When it stops
 
 It stops if anything in use turns out to ring a grower.
+
+## Settled here
+
+- `advances` names the warning before a frost because a plan that serves must name a criterion. This work
+  brings none nearer.

@@ -11,7 +11,7 @@ serves: dca1197f-daae-4b49-8666-23d39a457c53
 criteria:
   - id: "#c1"
     text: A station can measure how wet the soil beside it is.
-    accepted: true
+    accepted: false
     proofs:
       - kind: measurement
         shows: Over two weeks at three stations, the reading and a finger in the soil agree on at least nine days in ten.

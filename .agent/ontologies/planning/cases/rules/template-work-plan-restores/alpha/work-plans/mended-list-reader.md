@@ -46,9 +46,9 @@ estimate_minutes: 8
 taken_by:
   role: Implementer
   agent: sample-agent-7
-taken_at: 2026-12-23T14:05:10Z
+taken_at: 2026-12-22T14:05:10Z
 closed:
-  at: 2026-12-23T14:12:45Z
+  at: 2026-12-22T14:12:45Z
   as: done
 ---
 

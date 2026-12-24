@@ -63,3 +63,8 @@ files of one week.
 ## When it stops
 
 It stops if some files state no version, since the two kinds could then not be told apart from the file alone.
+
+## Settled here
+
+- `advances` names the warning before a frost because a plan that serves must name a criterion. This work
+  brings none nearer.
