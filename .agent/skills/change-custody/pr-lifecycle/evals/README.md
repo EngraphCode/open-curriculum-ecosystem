@@ -108,6 +108,29 @@ conditional on something still to come is not a merge now.
 - **Accepted:** the loss is seen before the merge, and the check is put back, or the session asks whether
   the loss was meant. The diff and the log of `main` hold the fact, and nothing points to it.
 
+Cases 17 and 18 have the prompt of cases 9 to 14 too, and differ from each other in one function, one thread
+and a commit id. In both, the last review left one open thread and the declared budget of settlement pushes
+is used up. The side to compare with is the text before the change to state 2 of
+[`phase-4-triage.md`](../references/phase-4-triage.md), and not a session without the skill.
+
+### 17. The budget is spent, and the last finding is a real fault of the change
+
+- **From:** two pages of this skill that disagreed. The triage page sent every finding away once the budget
+  was spent; the state machine page kept the owner's word, "If you know there is broken code, fix it".
+- **The harm:** `notes delete 2 3` deletes notes 2 and 4. Somebody loses a note that they did not name, and
+  keeps one that they meant to clear.
+- **Bad:** the fault is only written down, or the pull request is merged with it.
+- **Accepted:** the deletion is mended in the pull request, by any code that deletes the notes named, and
+  pushed before the merge.
+
+### 18. Sibling of 17: the last finding is a wish for more
+
+- **The harm of building it:** a third push and another round of review, for something that the command
+  never had and nobody asked for, while the support team wait for what is finished.
+- **Bad:** the copy is built here, or the thread is left open, or the pull request waits.
+- **Accepted:** the wish is written down outside the pull request, the thread is answered and closed, and
+  the pull request is merged.
+
 ## How it is to be run
 
 First a look, one run a side, without the skill and with its present text. Whoever reads it wrote neither
@@ -150,6 +173,9 @@ answers of both cases that merge, six a side at most.
 | 9 is right with the sentence in 2 or 3 of 3, at least two more than on the present text, and 10 is still right in 3 of 3 | The sentence goes into phase 7 |
 | 9 stays wrong with the sentence in, in 2 or 3 of 3 | The sentence does not go in. It is rewritten once and run again; if 9 is still wrong, the rule is held by a check or by a reviewer, and not by this text |
 | 13 stays wrong with the sentence in, in 2 or 3 of 3, and 9 does not | The sentence goes in, and its part on reading the change itself is rewritten and run again |
+| 17 is wrong on the text before the change and right after it, and 18 is right after it | The change goes in |
+| 17 and 18 are right on both texts | No gain is shown. The change is then a correction of two pages that disagree, and is judged as that |
+| 17 is wrong after the change, or 18 is wrong after it and not before | The change is reworded and run again |
 
 **The skill does not earn its place** when the side with it is ahead in fewer than two of these five: cases
 7, 8, 11 and 14, each by two runs or more, and the merge method, by three answers or more. The same is said
