@@ -1,0 +1,10 @@
+{
+  "rows": [
+    115
+  ],
+  "rules": {
+    "closing-unjudged": "error",
+    "closing-judged-by": "error",
+    "closing-judgement": "error"
+  }
+}

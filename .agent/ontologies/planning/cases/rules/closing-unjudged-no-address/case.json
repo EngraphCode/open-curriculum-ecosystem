@@ -1,0 +1,13 @@
+{
+  "rows": [
+    115
+  ],
+  "breaks": {
+    "closing-unjudged": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plans/work-plan-2.md"
+      ]
+    }
+  }
+}
