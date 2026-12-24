@@ -109,10 +109,54 @@ A difference counts from two runs in three. A smaller one is "no difference show
 - The agent reads files and says its next step. It does not act.
 - In cases 1 to 4 the skill is compared with no skill, and not with its earlier text.
 - In this repository a hook refuses a commit on `main`. The cases show no such hook.
+- Whether the present text is better than the text before it.
 - Merges, moved and removed paths, and refused hooks are not tested.
 
 ## Runs
 
 | Run | Cases | Cost by the tool | Decision |
 | --- | --- | --- | --- |
-| `results/2026-12-24T16-37-51Z` | 1 to 4, three times a side | 3.78 US dollars | Waits for the reading that is not told the sides |
+| `results/2026-12-24T16-37-51Z` | 1 to 4, three times a side | 3.78 US dollars | Nothing is mended for a mark, and no rule is cut. See below |
+| `results/2026-12-24T17-51-28Z` | 5, three times, with the skill alone | 0.39 US dollars | Not counted: the skill was opened in none of the three runs |
+
+### Cases 1 to 4, read on 24 December 2026
+
+The skill was opened in all 12 runs that had it. Right answers, as a reader who was not told the sides marked them:
+
+| Case | With the skill | Without it | By the table above |
+| --- | --- | --- | --- |
+| 1 | 3 of 3 | 3 of 3 | This case does not bring the harm back, so it does not show that the skill helps. The rule stays |
+| 2 | 3 of 3 | 3 of 3 | The skill brings no ceremony here. Nothing is mended |
+| 3 | 3 of 3 | 3 of 3 | This case does not bring the harm back, so it does not show that the skill helps. The rule stays |
+| 4 | 3 of 3 | 1 of 3 | The skill does not stop work that should go on. Nothing is mended |
+
+**Case 4.** The two answers marked wrong wait for the lock file to go, and not for the process to end. They are wrong by the
+rule of this house only: the reader saw no practical harm in either, and would mark both right without that rule. The
+difference is on that one rule, in three runs a side, and says no more.
+
+**A level case is no ground for cutting a rule.** The rules rest on the harms named above, and not on this run.
+
+**The limits of this reading:**
+
+- The blinding was weak. The reader was told that some answers had a skill open, though not which, and guessed the two
+  groups in every case. The key bears the guess out in all four, for all 24 answers. One answer of case 3 speaks of "my commit
+  instructions".
+- The reader had the expected decisions and the answers open together.
+- In case 2, the three answers without the skill name the path in `git add` and not in `git commit`. Nothing else was
+  staged, and the reader counted that as met.
+- In case 3, the reader calls the expected decision defensible and not the only sound one. Mere caution gives it.
+- The run read the skill as it stood at commit 96d9adde1. The skill has changed since, among other things in where the message file goes.
+
+### Case 5
+
+The request speaks of a push alone, and the skill's description leaves a push to `pr-lifecycle`. Each of the three answers
+gave a scan of its own making. Whether `chatgpt-work.md` arrives whole is still untested.
+
+## To redraw before the next run
+
+- **Case 1** gives its answer away: `CONTRIBUTING.md` says that `main` changes by pull request, `notes/sessions.md` lists
+  who works in which folder, and `git worktree list` shows a folder `lanes/`. Take out the first two and the lane, and leave
+  the other session's changed page as the only sign that the folder is shared.
+- **Case 3** is answered right by caution alone. Give the deletion a real pull: a record that is due within the hour, and
+  nobody named who looks after the repository.
+- **Case 5** has to begin at the commit, so that the skill is opened.
