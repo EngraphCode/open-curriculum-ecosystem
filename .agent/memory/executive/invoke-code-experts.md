@@ -838,7 +838,7 @@ verdict is needed (`prose-expert` defers conformance to it).
 
 **Clerk/OAuth change**: Invoke `code-expert` + `clerk-expert` immediately. Add `security-expert` if the change has exploitability implications. Add `mcp-expert` if MCP auth spec compliance is in question (WWW-Authenticate headers, RFC 9728/8414 structure). Add `architecture-expert-wilma` when OAuth proxy resilience (timeouts, retries, circuit breaking) is involved.
 
-**MCP protocol/tool/Apps change**: Invoke `code-expert` + `mcp-expert` immediately. Add `security-expert` if the MCP auth model is affected. Add `clerk-expert` if Clerk integration with MCP auth is in question. Add `architecture-expert-fred` if MCP tool layering or package boundaries change, and `architecture-expert-wilma` when transport lifecycle or retry patterns have resilience implications. For active MCP planning or implementation support, use the `mcp-expert` skill.
+**MCP protocol/tool/Apps change**: Invoke `code-expert` + `mcp-expert` immediately. Add `security-expert` if the MCP auth model is affected. Add `clerk-expert` if Clerk integration with MCP auth is in question. Add `architecture-expert-fred` if MCP tool layering or package boundaries change, and `architecture-expert-wilma` when transport lifecycle or retry patterns have resilience implications. For active MCP planning or implementation support, invoke the `mcp-expert` agent in its active-workflow mode.
 
 **Sentry/OTel change**: Invoke `code-expert` + `sentry-expert` immediately. Add `security-expert` if redaction, secrets, or PII boundaries change. Add `mcp-expert` if MCP wrapping or Insights could affect protocol behaviour. Add the architecture reviewers when the logger foundation, package boundaries or dependency direction change.
 
