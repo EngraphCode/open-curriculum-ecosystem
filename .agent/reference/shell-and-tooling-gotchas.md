@@ -524,7 +524,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   (2026-09-08 and 2026-09-09). The installation holds the permission (read as
   held on 2026-09-11; the merge-bot reference document cites two bot re-runs of
   2026-09-12 in OCE) and a `workflow-dispatch` mint succeeds (2026-09-25), so
-  mint that scope for a re-run; the empty-commit re-trigger is retired.
+  mint that scope for a re-run; where the grant is held, the empty-commit
+  re-trigger is retired.
 - **`apt` fetching Google's chrome-stable index returned "Hash Sum mismatch" at
   the Playwright install step** — three consecutive `browser-tests` reds in
   sixteen minutes (2026-09-09): an external-mirror class; re-run after it
