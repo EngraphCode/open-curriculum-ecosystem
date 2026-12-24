@@ -28,7 +28,7 @@ describe('scannerEnvironment', () => {
       GIT_CONFIG_KEY_2: 'core.attributesFile',
     });
     expect(environment.GIT_CONFIG_VALUE_2).toMatch(/[\\/]every-file-as-text\.gitattributes$/u);
-    // The tree with no file in it, whose id is the same in every repository.
+    // The tree with no file in it, whose id is the same in every SHA-1 repository.
     expect(environment.GIT_ATTR_SOURCE).toMatch(/^4b825dc64/u);
   });
 });
