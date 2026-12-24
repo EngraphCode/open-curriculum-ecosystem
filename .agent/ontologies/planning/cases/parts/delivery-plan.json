@@ -1092,5 +1092,85 @@
     "breaks": {
       "delivery-plan-state": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
     }
+  },
+  {
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
+    "part": "issues",
+    "change": {
+      "set": [{ "evidence": "notes/clay-search.md", "reader": "Reviewer (strong)" }]
+    },
+    "breaks": {
+      "issue-seen": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [issues]"] }
+    }
+  },
+  {
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
+    "part": "issues",
+    "change": {
+      "set": [{ "seen": ["A search for clay also lists packets for sand", "The list is slow to appear on the desk computer"], "evidence": "notes/clay-search.md", "reader": "Reviewer (strong)" }]
+    },
+    "breaks": {
+      "issue-seen": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [issues]"] }
+    }
+  },
+  {
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
+    "part": "issues",
+    "change": {
+      "set": [{ "seen": "A search for clay also lists packets for sand", "reader": "Reviewer (strong)" }]
+    },
+    "breaks": {
+      "issue-evidence": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [issues]"] }
+    }
+  },
+  {
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
+    "part": "issues",
+    "change": {
+      "set": [{ "seen": "A search for clay also lists packets for sand", "evidence": ["notes/clay-search.md", "notes/desk-computer.md"], "reader": "Reviewer (strong)" }]
+    },
+    "breaks": {
+      "issue-evidence": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [issues]"] }
+    }
+  },
+  {
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
+    "part": "issues",
+    "change": {
+      "set": [{ "seen": "A search for clay also lists packets for sand", "evidence": "notes/clay-search.md" }]
+    },
+    "breaks": {
+      "issue-reader": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [issues]"] }
+    }
+  },
+  {
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
+    "part": "issues",
+    "change": {
+      "set": [{ "seen": "A search for clay also lists packets for sand", "evidence": "notes/clay-search.md", "reader": ["Reviewer (strong)", "Coordinator"] }]
+    },
+    "breaks": {
+      "issue-reader": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [issues]"] }
+    }
+  },
+  {
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
+    "part": "issues",
+    "change": {
+      "set": [{ "seen": "A search for clay also lists packets for sand", "evidence": "notes/clay-search.md", "reader": "Reviewer (strong)", "title": "A name of its own" }]
+    },
+    "breaks": {
+      "issue-no-other": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [issues]"] }
+    }
+  },
+  {
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
+    "part": "issues",
+    "change": {
+      "set": [{ "seen": "A search for clay also lists packets for sand", "evidence": "notes/clay-search.md", "reader": "Reviewer (strong)" }]
+    },
+    "breaks": {
+      "delivery-plan-named-only": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
+    }
   }
 ]

@@ -1,7 +1,9 @@
 # ADR-137: Specialist Operational Tooling Layer
 
 **Status**: Accepted. Amended 2026-05-10 to align with the unified
-`*-expert` model from ADR-129.
+`*-expert` model from ADR-129. Amended 2026-12-24, as the human engineer
+approved on that date: the reference to ADR-129 no longer names the retired
+triplet.
 **Date**: 2026-03-13
 **Related**: [ADR-129 (Domain Specialist Capability Pattern)](129-domain-specialist-capability-pattern.md), [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md)
 
@@ -94,7 +96,7 @@ Agents parse structured data far more reliably than human-readable text. JSON ou
 
 ## References
 
-- [ADR-129: Domain Specialist Capability Pattern](129-domain-specialist-capability-pattern.md) — the triplet this extends
+- [ADR-129: Domain Specialist Capability Pattern](129-domain-specialist-capability-pattern.md) — the pattern this extends
 - `apps/oak-search-cli` — existing Elasticsearch operational tooling (partial)
 - `https://github.com/clerk/cli` — official Clerk CLI (in development)
 - `@clerk/backend` — Clerk Backend SDK for custom tooling

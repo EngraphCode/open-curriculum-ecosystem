@@ -72,6 +72,8 @@ participant in the repository's canonical Practice and agentic tools.
 
 ## Participating agent identities
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | Thistle rides Canopy | copilot | gpt-5.6-sol | 494337 | design authority and live evidence author | 2026-07-24 | 2026-07-24 |

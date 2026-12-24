@@ -1,7 +1,7 @@
 # What is in progress: each work plan that is taken and not closed, with who holds it and since when.
 #
-# ?under is the live delivery plan that it is counted in: one that it serves, or whose slot it takes. It has
-# no value where there is none.
+# ?under is the live delivery plan that it is counted in, which is one that it serves. It has no value
+# where there is none, as for a work plan that restores something.
 #
 # ?longAgo is true for a work plan that somebody has to ask about: one taken for more than 24 hours, and at
 # once one whose `taken_at` lies ahead of the present, since that time is wrong. At 24 hours to the second it
@@ -32,7 +32,7 @@ WHERE {
     GROUP BY ?plan
   }
   OPTIONAL {
-    ?plan plan:serves|plan:takesSlotOf ?under .
+    ?plan plan:serves ?under .
     ?under a plan:DeliveryPlan ;
       plan:state plan:live .
   }

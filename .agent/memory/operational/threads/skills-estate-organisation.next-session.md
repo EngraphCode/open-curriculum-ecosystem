@@ -907,6 +907,8 @@ Inherited as written; nothing in the tree recomputes them.
 
 ## Identity table
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | Agent | Platform | Model | Prefix | Role / outcome | First | Last |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Skylark hunts Nimbus` | `claude-code` | `claude-fable-5` | `e856d5` | skills-lane implementer — seat pre-warmed cold-paused, resumed at owner word; WS0 opened (working record + plan execution structure + Director collaboration) | 2026-08-02 | 2026-08-03 |

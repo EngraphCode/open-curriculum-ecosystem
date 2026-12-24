@@ -8,6 +8,7 @@ import {
   REQUEST_READ_BUDGET,
 } from './prior-content-read.js';
 import { primaryCheckoutOf, type PrimaryCheckout } from './primary-checkout.js';
+import { protectedNameIn, type ProtectedNameOf } from './protected-files.js';
 import { otherRepositoryTest } from './repository-identity.js';
 import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
 
@@ -29,8 +30,8 @@ import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
  * Per-request context handed to the matched route's evaluation: the parsed
  * payload, the injected policy sections (which win over the snapshot), the
  * memoised snapshot accessor for un-injected sections, the prior-content
- * reader for Write payloads, the test for a file in another repository, and the
- * clone's primary checkout.
+ * reader for Write payloads, the tests for a file in another repository and for one
+ * that no subagent changes, and the clone's primary checkout.
  */
 export interface PolicyRouteContext {
   /** The parsed hook stdin payload. */
@@ -47,6 +48,8 @@ export interface PolicyRouteContext {
   readonly readPriorContent: (filePath: string) => string | null;
   /** Whether an absolute path lies in a git repository other than the session's (disk by default). */
   readonly isInOtherRepository: (filePath: string) => boolean;
+  /** The name by which a file is on the list of those no subagent changes (disk by default). */
+  readonly protectedNameOf: ProtectedNameOf;
   /** The clone's primary checkout, whose branch the bash route keeps (disk by default). */
   readonly primaryCheckout: PrimaryCheckout;
 }
@@ -97,6 +100,7 @@ export interface RunPreToolUseDispatchOptions {
   readonly scopedBlocks?: readonly ScopedContentBlockGroup[];
   readonly readPriorContent?: (filePath: string) => string | null;
   readonly isInOtherRepository?: (filePath: string) => boolean;
+  readonly protectedNameOf?: ProtectedNameOf;
   readonly primaryCheckout?: PrimaryCheckout;
   readonly loadSnapshot?: (policyUrl: URL) => Promise<PolicySnapshot>;
 }
@@ -123,6 +127,7 @@ function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
     readPriorContent:
       options.readPriorContent ?? priorContentReader(diskPriorReadEdge, REQUEST_READ_BUDGET),
     isInOtherRepository: options.isInOtherRepository ?? otherRepositoryTest(REPO_ROOT),
+    protectedNameOf: options.protectedNameOf ?? protectedNameIn(REPO_ROOT),
     primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
     loadSnapshot: options.loadSnapshot ?? loadPolicySnapshot,
   };
@@ -200,6 +205,7 @@ export async function dispatchPreToolUse(
       scopedBlocks: seams.scopedBlocks,
       readPriorContent: seams.readPriorContent,
       isInOtherRepository: seams.isInOtherRepository,
+      protectedNameOf: seams.protectedNameOf,
       primaryCheckout: seams.primaryCheckout,
     });
     render(decision, seams.stdout, seams.stderr);

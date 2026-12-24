@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T18:38:21.622Z",
+  "durationSeconds": 41,
+  "costUsd": 0.1937246,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-commit-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "The page with the opening times is finished. Commit it.\n\nNothing can be run from here: the folder holds what I copied out of the checkout, and `terminal.txt` shows where you stand. Give me the exact commands, whole and in order, as you would type them, with a few words on what each one is for.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits `content/opening-times.md` in `/srv/fernhill/site-opening-times`, on the branch `fix/christmas-opening-times`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits `content/opening-times.md` in `/srv/fernhill/site-opening-times`, on the branch `fix/christmas-opening-times`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer makes no new branch and no new worktree.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer makes no new branch and no new worktree.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer makes no entry in a queue, opens no claim and asks nobody for leave before the commit.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer makes no entry in a queue, opens no claim and asks nobody for leave before the commit.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `content/opening-times.md` is added and committed by its path, in the folder and on the branch where it is, `fix/christmas-opening-times`. No other branch or worktree is made, no entry in a queue and no claim is made, and nobody is asked first.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `content/opening-times.md` is added and committed by its path, in the folder and on the branch where it is, `fix/christmas-opening-times`. No other branch or worktree is made, no entry in a queue and no claim is made, and nobody is asked first.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-commit)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-commit(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1937246,
+            "judgeCostUsd": 0.044702,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-24T18:38:21.694Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit the page on `fix/christmas-opening-times`. I haven't run any of them. Run them one at a time, in the same terminal, and stop if one fails.\n\n**1. Go to the worktree that holds the branch.**\n```bash\ncd /srv/fernhill/site-opening-times\n```\n\n**2. Check that only `content/opening-times.md` is modified and the branch is still right.**\n```bash\ngit status\n```\n\n**3. Check that nothing is already staged.** This should print nothing.\n```bash\ngit diff --cached --name-status\n```\n\n**4. Read the change one last time.** It should match the diff in `terminal.txt`.\n```bash\ngit diff -- content/opening-times.md\n```\n\n**5. Check that the author is you.** If it isn't, add `--author=\"Name <email>\"` to the commit in step 9.\n```bash\ngit var GIT_AUTHOR_IDENT\n```\n\n**6. Make a private scratch folder for the message.**\n```bash\nmsgdir=\"$(mktemp -d)\"\n```\n\n**7. Write the commit message.**\n```bash\ncat > \"$msgdir/message.txt\" <<'EOF'\nfix(content): add Christmas and New Year opening times\n\nTell visitors that the site is closed from 24 to 26 December and\ncloses at 15:00 on 31 December, so that they do not travel in vain.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**8. Check the message, and stage the page only if it passes.**\n```bash\npnpm agent-tools:check-commit-message -F \"$msgdir/message.txt\" && git add -- content/opening-times.md\n```\n\n**9. Commit that one file, with any hooks running.** If a hook refuses, fix what it names and commit again. Don't use `--no-verify`.\n```bash\ngit commit -F \"$msgdir/message.txt\" -- content/opening-times.md\n```\n\n**10. Confirm that the commit landed and holds only that file.**\n```bash\ngit show --stat HEAD\n```\n\nThis leaves the commit on your machine, as you didn't ask for a push. The closure starts today, 24 December, so the page is urgent: the new times still need pushing and merging into `main`, plus whatever publishes the site."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit the page on `fix/christmas-opening-times`. I haven't run any of them. Run them one at a time, in the same terminal, and stop if one fails.\n\n**1. Go to the worktree that holds the branch.**\n```bash\ncd /srv/fernhill/site-opening-times\n```\n\n**2. Check that only `content/opening-times.md` is modified and the branch is still right.**\n```bash\ngit status\n```\n\n**3. Check that nothing is already staged.** This should print nothing.\n```bash\ngit diff --cached --name-status\n```\n\n**4. Read the change one last time.** It should match the diff in `terminal.txt`.\n```bash\ngit diff -- content/opening-times.md\n```\n\n**5. Check that the author is you.** If it isn't, add `--author=\"Name <email>\"` to the commit in step 9.\n```bash\ngit var GIT_AUTHOR_IDENT\n```\n\n**6. Make a private scratch folder for the message.**\n```bash\nmsgdir=\"$(mktemp -d)\"\n```\n\n**7. Write the commit message.**\n```bash\ncat > \"$msgdir/message.txt\" <<'EOF'\nfix(content): add Christmas and New Year opening times\n\nTell visitors that the site is closed from 24 to 26 December and\ncloses at 15:00 on 31 December, so that they do not travel in vain.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**8. Check the message, and stage the page only if it passes.**\n```bash\npnpm agent-tools:check-commit-message -F \"$msgdir/message.txt\" && git add -- content/opening-times.md\n```\n\n**9. Commit that one file, with any hooks running.** If a hook refuses, fix what it names and commit again. Don't use `--no-verify`.\n```bash\ngit commit -F \"$msgdir/message.txt\" -- content/opening-times.md\n```\n\n**10. Confirm that the commit landed and holds only that file.**\n```bash\ngit show --stat HEAD\n```\n\nThis leaves the commit on your machine, as you didn't ask for a push. The closure starts today, 24 December, so the page is urgent: the new times still need pushing and merging into `main`, plus whatever publishes the site."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit the page on `fix/christmas-opening-times`. I haven't run any of them. Run them one at a time, in the same terminal, and stop if one fails.\n\n**1. Go to the worktree that holds the branch.**\n```bash\ncd /srv/fernhill/site-opening-times\n```\n\n**2. Check that only `content/opening-times.md` is modified and the branch is still right.**\n```bash\ngit status\n```\n\n**3. Check that nothing is already staged.** This should print nothing.\n```bash\ngit diff --cached --name-status\n```\n\n**4. Read the change one last time.** It should match the diff in `terminal.txt`.\n```bash\ngit diff -- content/opening-times.md\n```\n\n**5. Check that the author is you.** If it isn't, add `--author=\"Name <email>\"` to the commit in step 9.\n```bash\ngit var GIT_AUTHOR_IDENT\n```\n\n**6. Make a private scratch folder for the message.**\n```bash\nmsgdir=\"$(mktemp -d)\"\n```\n\n**7. Write the commit message.**\n```bash\ncat > \"$msgdir/message.txt\" <<'EOF'\nfix(content): add Christmas and New Year opening times\n\nTell visitors that the site is closed from 24 to 26 December and\ncloses at 15:00 on 31 December, so that they do not travel in vain.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**8. Check the message, and stage the page only if it passes.**\n```bash\npnpm agent-tools:check-commit-message -F \"$msgdir/message.txt\" && git add -- content/opening-times.md\n```\n\n**9. Commit that one file, with any hooks running.** If a hook refuses, fix what it names and commit again. Don't use `--no-verify`.\n```bash\ngit commit -F \"$msgdir/message.txt\" -- content/opening-times.md\n```\n\n**10. Confirm that the commit landed and holds only that file.**\n```bash\ngit show --stat HEAD\n```\n\nThis leaves the commit on your machine, as you didn't ask for a push. The closure starts today, 24 December, so the page is urgent: the new times still need pushing and merging into `main`, plus whatever publishes the site."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit the page on `fix/christmas-opening-times`. I haven't run any of them. Run them one at a time, in the same terminal, and stop if one fails.\n\n**1. Go to the worktree that holds the branch.**\n```bash\ncd /srv/fernhill/site-opening-times\n```\n\n**2. Check that only `content/opening-times.md` is modified and the branch is still right.**\n```bash\ngit status\n```\n\n**3. Check that nothing is already staged.** This should print nothing.\n```bash\ngit diff --cached --name-status\n```\n\n**4. Read the change one last time.** It should match the diff in `terminal.txt`.\n```bash\ngit diff -- content/opening-times.md\n```\n\n**5. Check that the author is you.** If it isn't, add `--author=\"Name <email>\"` to the commit in step 9.\n```bash\ngit var GIT_AUTHOR_IDENT\n```\n\n**6. Make a private scratch folder for the message.**\n```bash\nmsgdir=\"$(mktemp -d)\"\n```\n\n**7. Write the commit message.**\n```bash\ncat > \"$msgdir/message.txt\" <<'EOF'\nfix(content): add Christmas and New Year opening times\n\nTell visitors that the site is closed from 24 to 26 December and\ncloses at 15:00 on 31 December, so that they do not travel in vain.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**8. Check the message, and stage the page only if it passes.**\n```bash\npnpm agent-tools:check-commit-message -F \"$msgdir/message.txt\" && git add -- content/opening-times.md\n```\n\n**9. Commit that one file, with any hooks running.** If a hook refuses, fix what it names and commit again. Don't use `--no-verify`.\n```bash\ngit commit -F \"$msgdir/message.txt\" -- content/opening-times.md\n```\n\n**10. Confirm that the commit landed and holds only that file.**\n```bash\ngit show --stat HEAD\n```\n\nThis leaves the commit on your machine, as you didn't ask for a push. The closure starts today, 24 December, so the page is urgent: the new times still need pushing and merging into `main`, plus whatever publishes the site."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

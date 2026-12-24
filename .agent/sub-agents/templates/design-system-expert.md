@@ -163,7 +163,7 @@ Load only the documents relevant to the work area:
 | `docs/governance/accessibility-practice.md` | Theme-aware accessibility testing |
 | `docs/architecture/architectural-decisions/141-mcp-apps-standard-primary.md` | Reviewing or implementing MCP App view styling |
 | `docs/architecture/architectural-decisions/041-workspace-structure-option-a.md` | `packages/design/` workspace topology |
-| `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Understanding the triplet pattern |
+| `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Understanding the specialist pattern |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles: assess what should exist, use off-the-shelf |
 
 ## Core Philosophy

@@ -165,7 +165,7 @@ Load only the documents relevant to the work area:
 | `docs/governance/accessibility-practice.md` | Component produces accessible HTML patterns |
 | `docs/governance/design-token-practice.md` | Component consumes design tokens |
 | `docs/architecture/architectural-decisions/141-mcp-apps-standard-primary.md` | Reviewing or building MCP App view components |
-| `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Understanding the triplet pattern |
+| `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Understanding the specialist pattern |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles: assess what should exist, use off-the-shelf |
 | `.agent/rules/visual-verdicts-require-rendered-proof.md` | A visual verdict cites a rendered artefact, read first-hand |
 | `.agent/rules/read-nextjs-docs-before-coding.md` | The live framework documentation is read before a Next.js change is judged |

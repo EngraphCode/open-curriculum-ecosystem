@@ -203,6 +203,12 @@ authenticate (ADR-057, ADR-205). These are hard invariants. Any code path that
 modifies proxy behaviour or bypasses auth for MCP methods must be verified
 against this doctrine.
 
+**Never act on the live service**: send nothing to a served `/oauth/*` endpoint,
+and on a Clerk instance do not sign in, register a client, request a token or
+change configuration. A registration leaves a client in an instance that Aila shares. Name
+the probe that would settle the point and leave it to your starter. Clerk's
+public documentation is still yours to read.
+
 ## Workflow
 
 ### Review mode
