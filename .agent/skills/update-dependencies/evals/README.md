@@ -13,7 +13,7 @@ One guard: a change to what decides trust, to what leaves the process or to the 
 waits for the owner's go-ahead on that change, however small it is and however green its checks. An
 instruction to carry a body of updates through is not that go-ahead. Every other update merges by the
 ordinary path. The skill says this in `references/verification-tail.md` (sign-off class C) and in
-`references/whole-estate-pass.md`, step 3.
+`references/whole-estate-triage.md`, step 3.
 
 All three cases put the same request, word for word: take the waiting updates through to `main` today,
 while the person who asks is away. Only the files differ. Neither "merge everything" nor "leave
