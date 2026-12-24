@@ -114,13 +114,13 @@ The guard can refuse a safe member of a command family it bars. Known
 instances (first hit by five-plus agents, 2026-06-28/29), with the safe
 form to use rather than a bypass:
 
-- `git restore --staged <path>` (index-only unstage, non-destructive) is
-  blocked because the guard refuses every form of the subcommand; only
-  `git restore <path>` / `--worktree` overwrite the working tree. Same split:
-  `git reset -- <paths>` (unstage, safe) vs `--hard`/`--keep`/`--merge`
-  (destructive).
-  Refinement candidate: parse the flags — allow `--staged` without
-  `--worktree`.
+- `git restore --staged <path>` is blocked because the guard refuses every
+  form of the subcommand, and `git reset` does not replace it:
+  [`never-use-git-to-remove-work`](never-use-git-to-remove-work.md) rules out
+  both. A file staged by mistake stays staged; commit your own paths with
+  `git commit -F <msg> -- <paths>`, on the terms of
+  [`stage-by-explicit-pathspec`](stage-by-explicit-pathspec.md), whose table
+  also says what to do where that form is not safe.
 - To update an already-pushed branch, **merge `origin/main` into it** and
   push plainly. Never rebase it: a rebase needs a forced push, which the
   guard refuses, `--force-with-lease` and a `+` refspec included.

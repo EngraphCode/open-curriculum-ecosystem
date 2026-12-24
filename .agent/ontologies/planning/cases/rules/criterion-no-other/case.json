@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "criterion-no-other": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plans/work-plan-5.md"
+      ]
+    }
+  }
+}

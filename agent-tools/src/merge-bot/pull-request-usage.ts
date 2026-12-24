@@ -69,13 +69,17 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     read. Commit what the reviewer is to read before the review starts: no
     commit id is true of uncommitted work. Of an earlier commit of the pull
     request the review is posted as that, the done line naming the head
-    too; it counts for the head only if the content is the same.
-    Each run posts one comment; the latest by each reviewer speaks. Bound
-    to the head, it settles a pull request no reviewer on GitHub is asked
+    too; an approval counts only if its content is the same; a change
+    request blocks either way.
+    Each run posts one comment; the latest by each reviewer speaks. Readers
+    who work side by side each get their own --reviewer name, since the
+    later one speaks for the name. A review
+    bound to the head settles a pull request no reviewer on GitHub is asked
     for or reviewing (merge-bot merge), once no review run is live and the
     runs were read in full. A reviewer
-    whose latest bound review is CHANGES REQUESTED blocks the merge; a push
-    unbinds it. The report ENDS with its one verdict line, from column
+    whose latest bound review is CHANGES REQUESTED blocks the merge, and a
+    push does not end the block: a later review of the head by the same
+    reviewer does. The report ENDS with its one verdict line, from column
     zero: "**Verdict**: APPROVED", "**Verdict**: APPROVED WITH SUGGESTIONS"
     or "**Verdict**: CHANGES REQUESTED"; a reviewer whose template ends
     with a Status line is briefed to end with this line instead.

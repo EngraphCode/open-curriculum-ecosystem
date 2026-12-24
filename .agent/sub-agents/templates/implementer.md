@@ -5,7 +5,7 @@ platforms:
   - codex
 capability: strong
 claude:
-  tools: inherit
+  tools: Bash, Read, Edit, Write, Skill, Agent, SendMessage, ListAgents, ToolSearch, Monitor, TaskStop, WebFetch, WebSearch, EnterWorktree, ExitWorktree, mcp__plugin_claude-platform_docs__search_docs, mcp__plugin_claude-platform_docs__get_doc, mcp__sonarqube__get_project_quality_gate_status, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_security_hotspots, mcp__sonarqube__show_security_hotspot, mcp__sonarqube__change_sonar_issue_status, mcp__sonarqube__change_security_hotspot_status, mcp__sonar-documentation__searchDocumentation, mcp__sonar-documentation__getPage, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__javascript_tool
   disallowedTools: Workflow
   permissionMode: default
   effort: medium
@@ -15,6 +15,10 @@ claude:
 
     Mode: do the one job the brief gives, keep the progress log it names, start no workflow and no agent
     but a job-card runner or a Cricket suite, and report.
+
+    Your tools are the ones this definition names; load a deferred one with ToolSearch. When the job
+    cannot be done with them, stop, write `TOOL MISSING: <its name>` in your hand-back and look for no
+    way round it: that job goes to another type of agent.
 codex:
   description: Only when started with a brief. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It starts no agent but job-card runners and Cricket suites. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.
   note: |-
@@ -110,6 +114,13 @@ and its review is posted, or where the brief says. Report and end then: do not w
 or merge it. The coordinator has then taken the pull request on, and runs the merge.
 
 ## How the Work Is Done
+
+Before a commit, read the commit skill (`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`)
+and its page on worktrees (`references/worktree.md` beside it); before a push, read phase 1 of the
+pr-lifecycle skill (`.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`), and before
+opening, describing, answering, watching or marking ready a pull request, after a push to it, and
+before its merge where that is yours, read that skill's phase for the step; when a gate refuses,
+read the gates skill (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`).
 
 Read whole and write with the source open. Report exact commit ids, paths and quoted lines, so
 the coordinator can read your work against its sources before it is relied on. Say plainly what

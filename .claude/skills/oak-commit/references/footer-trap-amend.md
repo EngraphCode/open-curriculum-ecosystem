@@ -16,15 +16,12 @@ rates it a WARNING. Until 2026-09-20 that meant the commit landed and
 and the tool exits 1: the structural cure, made after one
 seat pushed two such messages fourteen minutes apart with this paragraph already
 written. **Cure for the message: scan line STARTS for `^\w+:` after
-wrapping, and reword or rewrap.** For a commit made before strict mode that
-carries the warning, `no-warning-toleration` has no carve-out for "it only
-warned", so an unpushed one is amended (which the safety rules permit)
-— but read the amend precondition in the skill's Safety Rules before doing so: a pushed commit is
-never amended to clear a cosmetic warning, and one seat inverted exactly
-that proportion under this pressure. The permission is that narrow: a
-cosmetic message cure on an UNPUSHED commit. `--amend` as a
-content-evolution mechanism is owner-forbidden, absolute (2026-08-17): a
-seat amended one unpushed commit four times folding new substance in, and
+wrapping, and reword or rewrap.** A commit made before strict mode that
+carries the warning stands as it is: strict mode is the cure
+`no-warning-toleration` asks for, and no commit is rewritten for its message.
+The Claude Code settings and the Codex rules refuse `git commit --amend`, and
+the refusal is not worked around. `--amend` as a content-evolution mechanism
+is owner-forbidden, absolute (2026-08-17): a seat amended one unpushed commit four times folding new substance in, and
 every amend invalidated shas already published to a ticket, the comms
 stream and a rapid channel, manufacturing its own correction churn.
 Commits only append; the PR body maps the trail once at open (owner,

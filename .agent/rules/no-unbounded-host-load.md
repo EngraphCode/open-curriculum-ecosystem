@@ -118,8 +118,13 @@ again.**
    `EAGAIN` line, is a host reading, not a content defect** (2026-09-29):
    stray ignored entries under a validated surface (a statusline's `.logs`
    directories under `.agent/rules/`) fail a portability check, and a
-   process burst fails a spawn. Relocate the stray entries to the session
-   scratchpad, never delete them, and read the process family
+   process burst fails a spawn. Read the age and the owner of a stray entry
+   first ([`never-use-git-to-remove-work`](never-use-git-to-remove-work.md)):
+   move only what is your own, to the session scratchpad; leave any other
+   where it is, and push your own commits from a clean worktree
+   ([`worktree-hygiene`](worktree-hygiene.md) §8, "A foreign dirty primary"). Report the path, size, age
+   and origin of either. Never delete one.
+   Read the process family
    (`ps -o pid,ppid,comm`) before any kill; a kill by name can take a
    peer's gate. List by pid and command name, never the full command
    line: `pgrep -fl` printed another tool's credentials (2026-09-28);

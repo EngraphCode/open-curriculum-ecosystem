@@ -45,10 +45,11 @@ import type { HarvestedComment } from './state-conversation.js';
  *
  * A review whose commit is neither the head nor among the pull request's
  * listed commits is of a commit a rewritten history dropped: it is read as
- * dropped, and binds nothing, as a push unbinds any review. A review of
- * the head is never read as dropped, whatever the listing holds. Whether a commit of the
- * pull request binds the head, exactly or by content, is the verdict's
- * question (`local-review-verdict.ts`). Pure.
+ * dropped, and binds nothing; a change request among them still blocks. A
+ * review of the head is never read as dropped, whatever the listing holds.
+ * Whether a commit of the pull request binds the head, exactly or by
+ * content, and what a change request blocks, are the verdict's questions
+ * (`local-review-verdict.ts`). Pure.
  *
  * @packageDocumentation
  */

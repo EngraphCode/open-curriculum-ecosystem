@@ -1,0 +1,13 @@
+# An event says that it started itself, or that it continues itself.
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX usage: <https://example.org/oce/usage-events#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  VALUES (?property ?message) {
+    (usage:startedBy "started_by")
+    (usage:continues "continues")
+  }
+  ?subject ?property ?subject .
+  BIND(sh:Violation AS ?severity)
+}

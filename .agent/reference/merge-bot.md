@@ -17,13 +17,15 @@ your credential:
   the GitHub UI merge button are already blocked by red required checks and
   open threads. **You do not need a merge bot.** Merge normally; arming auto-merge
   at a settled review (`gh pr merge <n> --auto --merge`) is always allowed
-  and recommended.
+  and recommended. An agent arms only at settled-READY under a Director's
+  grant (PDR-131, decision 2).
 - **Bypass-capable credentials (any actor on the ruleset's bypass list, which
   can include admins) silently skip required checks on DIRECT merges** — no flag,
   no warning (a plain merge once landed behind a red Sonar gate this way).
   For these credentials the Practice's standing rules are: `--admin` is always banned;
   direct `--merge` is banned; land work by **arming auto-merge at a settled
-  review** (the arm path never exercises bypass), or by **merging as the
+  review** (the arm path never exercises bypass; an agent arms only under
+  the grant above), or by **merging as the
   merge bot**, which every rule GitHub enforces physically binds, except a
   code-owner review gate held in a separate ruleset that lists the bot as a
   bypass actor (next section).
@@ -113,8 +115,13 @@ local reviews the bot posted among them:
     speaks for it, a change request winning a tie; a reviewer whose latest
     is `CHANGES REQUESTED` refuses the merge as `CHANGES-REQUESTED`. A
     block guards against accident, not against the poster: whoever holds
-    the bot's credentials can post a later review. A push unbinds a local
-    review, and one of a commit a rewritten history dropped binds nothing.
+    the bot's credentials can post a later review.
+  - A push does not end a change request. One on an earlier commit, or on a
+    commit a rewritten history dropped, refuses as `CHANGES-REQUESTED` until
+    a local review of the head is posted after it by the same reviewer
+    (`--reviewer`), whichever agent ran it; that review then speaks. The
+    refusal names the reviewer, the commit and what ends it. Any other local
+    review a push has unbound, or of a dropped commit, binds nothing.
   - One by the bot that is edited, minimised or misshapen refuses as
     `UNCLASSIFIED-EVIDENCE` until a local review of the head is posted
     after it by the reviewer its head names, or, where its head names
@@ -138,7 +145,8 @@ local reviews the bot posted among them:
   requested or is under way, and a refusal with a reason given says which:
   a reviewer in the set (a review landed, or one requested of a bot or a
   person and unfinished); a local review, bound to the head or not (post
-  one for the head, and the pull request merges as reviewed); a review
+  one for the head with `merge-bot pull-request local-review`; a change
+  request is ended only by its own reviewer's); a review
   requested of a team and pending; a review-run listing not read in full;
   a review run live, a reviewer's review check pending (queued or running)
   on the tip, or a summary comment whose Code Review row reads running; a
@@ -183,8 +191,11 @@ The bot's writes on a pull request's conversation are one typed command,
 opening a draft, commenting, replying on a review thread, resolving a
 thread, marking a draft ready, closing with a reason. Pushes where the
 estate's identity contract names the bot as the transport are
-`merge-bot push`. For the bot writes no typed command carries yet (editing a
-title or body, update-branch, a request to a human reviewer), mint a token and use it:
+`merge-bot push`. Editing a title, a body or labels, requesting a person's
+review, and a write in another repository the bot is installed on are
+`merge-bot gh` (§Running a gh command as the bot below). For the bot writes no
+command carries yet (update-branch, a standalone inline review comment), mint a
+token and use it:
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
@@ -209,9 +220,10 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 
 | scope                  | permissions                                                   | for                                                                           |
 | ---------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `pull-request-work`    | `pull_requests: write`, `contents: write`, `workflows: write` | update-branch, push, PR create/edit (what `merge-bot pull-request open` mints) |
-| `pull-request-conversation` | `pull_requests: write` | comment, review reply, thread resolution, the ready mark, the close, a local review (what `merge-bot pull-request` mints for those verbs) |
-| `pull-request-merge`   | `pull_requests: write`, `contents: write`                     | the merge act alone (what `merge-bot merge` mints itself)                     |
+| `pull-request-work`    | `pull_requests: write`, `contents: write`, `workflows: write` | update-branch, push, PR create (what `merge-bot pull-request open` mints) |
+| `pull-request-conversation` | `pull_requests: write` | comment, review reply, thread resolution, the ready mark, the close, a local review (what `merge-bot pull-request` mints for those verbs); a pull request's edit (`merge-bot gh -- pr edit`) |
+| `pull-request-read`    | `pull_requests: read`                                         | reading a pull request and its conversation (what `merge-bot gh -- pr view` mints) |
+| `pull-request-merge`   | `pull_requests: write`, `contents: write`                     | the merge act (what `merge-bot merge` mints itself); in another repository, `merge-bot gh -- pr merge`, `merge-bot gh -- pr create` and `merge-bot gh -- pr ready`                     |
 | `code-scanning-alerts` | `security_events: read`                                       | reading code-scanning alerts                                                  |
 | `workflow-dispatch`    | `actions: write`                                              | dispatching a workflow; re-running a failed job                               |
 | `branch-retire`        | `contents: write`                                             | deleting a merged branch ref (what `merge-bot retire` mints itself)           |
@@ -263,10 +275,12 @@ permissions investigation.
   lane routes the mechanical key-turn to the Director as proxy — judgment
   stays with the lane seat.
 
-`pull-request-work` is wider than PR create/edit needs: only merge, push and
-update-branch need `contents`/`workflows`. The conversation writes (comments,
-review replies, thread resolution, the ready mark, the close, a local
-review) are `pull-request-conversation`, `pull_requests: write` alone,
+`pull-request-work` is wider than several of its uses need. Merge, push and
+update-branch need `contents: write`, and so does a ready mark, except on the
+bot's own draft in a public repository. Push and update-branch need
+`workflows: write` where they change a workflow file. The conversation
+writes (comments, review replies, thread resolution, the close, a local
+review, a pull request's edit) are `pull-request-conversation`, `pull_requests: write` alone,
 since 2026-10-29: the MCP-391 split, made at the review of `merge-bot pull-request` and proved
 on that command's own pull request, the GraphQL mutations included. Read
 `pull-request-work` as honest for the span as named.
@@ -279,12 +293,21 @@ fails the _mint_ with `HTTP 422`, so a mint that succeeded followed by that
 problems: a ruleset refusing a merge is this design working as intended, and
 rate limits return 403 too.
 
-`workflows: write` is needed only by `gh pr update-branch`, which writes the
+`workflows: write` is needed by `gh pr update-branch`, which writes the
 merge commit onto the **head** branch; GitHub refuses that write when the
 merge touches `.github/workflows/**` without it — which is why the setup
 steps below treat Workflows as non-optional. Merging a pull request does not
-need it; the observations behind that, and behind every other scope member,
-live in `token-scopes.ts` beside the decisions they justify.
+need it as a rule; the observations behind that, and behind every other scope
+member, live in `token-scopes.ts` beside the decisions they justify.
+
+One merge has been refused for want of it (seen once, 2026-12-23): the branch
+and `main` had both changed the same workflow file, and GitHub answered `403`,
+"refusing to allow a GitHub App to create or update workflow … without
+`workflows` permission". What worked: fetch, merge `origin/main` into the branch
+(never rebase), so that the merged file equals the branch's own, push, let the
+checks run, have the new head reviewed (a local review is posted with
+`--commit <new head>`), then run the same merge command again. Nobody widens the
+token for it or merges under a person's name.
 
 `.github/merge-bot.json` is the **single authority** for which app is this
 clone's bot (`appSlug`, `appId`, `repo`). It is **per-checkout and never
@@ -411,13 +434,15 @@ Any PR mutation performed **by an agent** runs under the bot token, so the
 platform record itself says which actions were a human's and which were an
 agent's: opening PRs, editing titles/descriptions, commenting, replying to
 review threads, resolving threads, requesting reviewers, arming, merging.
-The conversation writes are the typed command, which mints the token itself:
+The conversation writes and the edits are typed commands, which mint the token
+themselves:
 
 ```bash
 pnpm agent-tools merge-bot pull-request open --branch <name> --title <text> --body-file <path>
 pnpm agent-tools merge-bot pull-request reply --pr <n> --comment <id> --body-file <path>
 pnpm agent-tools merge-bot pull-request resolve --pr <n> --thread <node-id>
 pnpm agent-tools merge-bot pull-request request-review --pr <n>
+pnpm agent-tools merge-bot gh -- pr edit <n> --body-file <path>
 ```
 
 Reads may use any credential — attribution matters for writes. Agents keep
@@ -471,7 +496,7 @@ on the tip completes after the request.
 
 **At most one review request per settlement push, and only for a stated reason.** A review round is spent by a
 request, and on a repository without an on-push review ruleset every
-request is the seat's own act under the operator's credential: PR #62 took
+request is the seat's own act: PR #62 took
 twenty-one explicit Copilot requests in four hours, one every ten to twelve
 minutes, while PDR-140 sat in the estate unapplied (2026-09-15). Request
 the review at most once per push that settles a round (a cure, a shape change), and
@@ -655,6 +680,58 @@ pnpm agent-tools merge-bot retire --branch <name>
   (`worktree-hygiene` §6), is refused here and deleted singly, its tip
   recorded and read again just before, as §6 says.
 
+## Running a gh command as the bot
+
+`merge-bot gh` runs one `gh` command as the bot, in one plain line with no
+command substitution:
+
+```bash
+pnpm agent-tools merge-bot gh -- pr edit <n> --body-file <path>
+pnpm agent-tools merge-bot gh --repo <owner>/<name> -- pr comment <n> --body-file <path>
+```
+
+It mints the token itself, for the one repository, and gives it to `gh` alone.
+Without `--repo` the repository is the clone's own. Once `gh` has run, its
+output and its exit code are the command's. If `gh` was not run, a line that
+begins `merge-bot gh:` says why, and the exit code is 1 when something failed,
+2 when the command was typed wrongly and 3 when it is refused here.
+
+- **A closed list.** It runs `pr view`, `pr create`, `pr edit`, `pr comment`,
+  `pr ready` and `pr merge`, each with its own list of options, written in
+  full. `merge-bot gh --help` prints both, from the list the parser reads. The
+  options are listed because an allowed command has options that do something
+  else: `--jq` can read `gh`'s environment, which holds the token. `gh api` is
+  not on the list for the same reason, and because it can make any write.
+- **The scope is fixed by the command.** There is no `--scope`; the help shows
+  the scope of each command. `pr ready` holds `contents: write` beside
+  `pull_requests: write`: GitHub has been seen to refuse the second alone,
+  except for the bot's own draft in a public repository.
+- **A view of a private repository names its fields**, as in
+  `pr view <n> --json title,body,files`. The view's token reads pull requests
+  alone, and there GitHub refuses it the commits and the state of the checks,
+  which the plain view asks for.
+- **The text that was checked is the text sent.** The body file is read once,
+  and `gh` gets a copy of that text in a private directory. The caller's path
+  never reaches `gh`.
+- **Never the signed-in person.** A value without a token's shape stops before
+  `gh` starts, and `gh` gets a fresh configuration directory of its own, where
+  it finds no login. Of the caller's environment it gets the paths, the locale
+  and the network settings, and no other token, host or debug switch.
+- **The other actions come first.** In the clone's own repository `pr create`,
+  `pr comment`, `pr ready`, `pr merge` and a review request to Copilot are
+  refused, each with the name of the `merge-bot` action that does it. That
+  action makes checks that `gh` does not make. An earlier name of the
+  repository is recognised where the clone's file states the present one:
+  GitHub's answer to the mint gives the present name, and an answer that names
+  no repository stops the command.
+- **A merge elsewhere** needs `--merge` and `--match-head-commit` with the full
+  id of the commit that was judged, so a later push is not merged with it. The
+  rulesets of that repository bind the bot as they do for any merge. The merge
+  is made by the `gh` client, so its known limit on a blocked pull request
+  holds here: see "Why the REST endpoint, not the `gh pr merge` client" above.
+- **One pull request, by its number.** An address or a branch could name
+  another repository.
+
 ## Writing on a pull request's conversation
 
 `merge-bot pull-request <verb>` makes the bot's writes on a pull request's
@@ -703,7 +780,10 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
 - Each verb mints the scope it needs and no wider (`token-scopes.ts`):
   `open` the `pull-request-work` span (its branch read needs `contents`);
   `comment`, `reply`, `resolve`, `ready`, `close` and `local-review` the
-  `pull-request-conversation` scope, `pull_requests: write` alone.
+  `pull-request-conversation` scope, `pull_requests: write` alone. That is
+  enough for `ready` on the bot's own draft in a public repository. GitHub has
+  been seen to refuse it in a private repository, and on a draft that somebody
+  else opened.
 - `local-review` posts a reviewer's report under the fixed head the merge
   command reads as a local review (a first line
   `**Local review (agent comment)**`, the reviewer, `**Reviewed commit:**`
@@ -730,8 +810,8 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   short (250 at most) and the commit is neither in it nor the head, it
   fails (exit 1).
   Neither posts anything. A review of an earlier commit is posted as that:
-  the done line names the head too, and the review counts for the head only
-  if the content is the same. Reading the report for anything else
+  the done line names the head too; an approval counts only if its content
+  is the same, and a change request blocks either way. Reading the report for anything else
   private before posting is the poster's duty: it goes on the pull request
   whole.
 - `dispatch-workflow` dispatches `.github/workflows/<file-name>` on the

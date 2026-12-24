@@ -1,11 +1,13 @@
 # Plan: the frontmatter contract
 
-Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when filling the node's frontmatter. Also when the plan awaits a decision from the owner.
+Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when filling the frontmatter of a `*.plan.md` node. Also when such a node awaits a decision from the owner.
 
 ## Frontmatter Contract (validator-enforced)
 
-- `serves` — the node this plan serves (delivery plans name their
-  strategic node; strategic nodes name the goal above them). Enumerate a
+- `serves` — the node or strategic choice this plan serves (delivery plans
+  name their strategic node; strategic nodes name a published
+  strategic-choice ID from `docs/strategy`; a runbook names a strategic
+  node, or leaves `serves` out where it is a standing estate procedure). Enumerate a
   strategic node's delivery plans by searching `serves:`, never by a
   hand-kept list.
 - `impact_areas` — the product areas the plan changes, drawn from the
@@ -20,4 +22,4 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this when filling the no
 A decision the plan awaits from the owner is a sentence in the plan's body
 that names the decision. Before writing one, name the standing ruling, ADR or
 lens that would resolve it; if one exists the plan carries the enforcement
-story instead. Owner silence is never converted into a shipped decision.
+story instead.

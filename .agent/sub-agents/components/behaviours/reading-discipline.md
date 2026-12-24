@@ -1,6 +1,6 @@
 # Reading Discipline
 
-All file paths in sub-agent templates are relative to the repository root.
+The file paths in sub-agent templates are relative to the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.
 
 ## Universal Reading Requirements
 
@@ -8,7 +8,7 @@ Every agent MUST read and internalise these documents before performing any revi
 
 | Document | Purpose |
 |----------|---------|
-| `.agent/directives/AGENT.md` | Core directives, documentation index, and sub-agent roster |
+| `.agent/directives/AGENT.md` | Core directives, the documentation index and the pointer to the reviewer roster |
 | `.agent/directives/principles.md` | Authoritative project rules and quality expectations |
 
 These are in addition to any domain-specific documents listed in each template's Reading Requirements table.

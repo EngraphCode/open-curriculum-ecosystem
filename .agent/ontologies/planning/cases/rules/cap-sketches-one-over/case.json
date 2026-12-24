@@ -1,0 +1,14 @@
+{
+  "rows": [
+    52,
+    133
+  ],
+  "breaks": {
+    "cap-sketches": {
+      "severity": "warning",
+      "places": [
+        "alpha/initiatives/initiative-1.md"
+      ]
+    }
+  }
+}

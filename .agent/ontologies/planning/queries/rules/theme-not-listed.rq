@@ -1,0 +1,29 @@
+# A plan carries a theme that is not on the list of the repository that holds the plan. A repository
+# with no list has no theme, and the message then says so. Only a theme written as a name is judged, which
+# the loader makes an address: a member of another kind, such as a number, breaks the `themes` rule of the
+# plan's tier.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:heldIn ?repository ;
+    plan:hasTheme/rdf:rest*/rdf:first ?theme .
+  FILTER(isIRI(?theme))
+  FILTER NOT EXISTS {
+    ?theme skos:inScheme ?list .
+    ?list plan:themesOf ?repository .
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(EXISTS { ?anyList plan:themesOf ?repository } AS ?hasList)
+  BIND(REPLACE(STR(?theme), "^https://example[.]org/oce/theme/", "") AS ?name)
+  BIND(IF(!?hasList,
+    "The repository that holds this plan has no list of themes yet, so leave `themes` out.",
+    COALESCE(
+      CONCAT("The theme `", ?name, "` is not on the list of themes of the repository that holds this plan. Use a name from that list in `themes`, or take this one out."),
+      "One of the `themes` is not on the list of the repository that holds this plan. Use a name from that list, or take it out."
+    )
+  ) AS ?message)
+}

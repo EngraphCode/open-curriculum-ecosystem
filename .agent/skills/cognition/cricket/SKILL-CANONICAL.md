@@ -108,7 +108,7 @@ Supply every role with the same six fields:
 1. **OBJECTIVE FRAME** — the controlling objective, in two labelled blocks: `SOURCES:`,
    the owner's latest words on it and the governing plan node's todo lines, quoted verbatim
    with the file and commit they were read at, with a todo's status only where a source
-   states it, attributed to that source (a plan node stores no execution state), and every
+   states it, attributed to that source (a `*.plan.md` node stores no execution state), and every
    hold the owner has placed quoted verbatim, never summarised as "no holds"; and
    `READING:`, the invoker's reading of them (the goal; one measure per direction or part of
    the goal, each with its method line; each owner word mapped to its owning todo, status
@@ -192,8 +192,9 @@ shared-runtime admission failure. Never silently replace it with Sol, Terra, or 
 - Two legs that agree are a verdict; on any opposite pair from a reduced suite, the remaining
   legs of the full suite run before either verdict is acted on (the owner, 2026-10-04: "when
   we run a reduced Cricket suite and they give opposite results, follow up with the remainder
-  of the full Cricket suite"). A question that survives the lenses goes to the owner as a card
-  and, when he may be away, as a push notification of one line (the owner, the same day: "I
+  of the full Cricket suite"). A question that survives the lenses goes to the owner, through the
+  sitting Director where there is one, as a card and, when he may be away, as a push
+  notification of one line (the owner, the same day: "I
   have enabled push notifications, so next time you have a question it should reach my mobile
   device").
 - In a team session, send a split panel to the sitting Director with the complete verdicts and

@@ -84,14 +84,14 @@
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This discards staged changes, including those of parallel agents. Undo a commit with a new one (`git revert <commit>`), and unstage a file with `git reset -- <path>`."
+          "reappraisal": "This discards staged changes, including those of parallel agents. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name, with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git reset --keep",
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This drops commits from the branch and rewrites the files they changed. Undo a commit with a new one (`git revert <commit>`), and unstage a file with `git reset -- <path>`."
+          "reappraisal": "This drops commits from the branch and rewrites the files they changed. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name, with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git clean -fd",

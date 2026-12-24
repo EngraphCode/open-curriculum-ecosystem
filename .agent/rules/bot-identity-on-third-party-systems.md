@@ -212,15 +212,25 @@ the first hop. Confirm the id from the API, never from prose:
   draft ready, closing** — the typed front door, which mints the token itself
   and refuses by type (`pnpm agent-tools merge-bot pull-request <verb>`;
   `.agent/reference/merge-bot.md` §Writing on a pull request's conversation).
-  **Every other bot-credential row of the map** (editing a title or body, a
-  standalone inline review comment, update-branch): a minted installation
-  token exported as `GH_TOKEN` for the `gh` invocation. **Assign it first and
-  stop if the mint fails** — never the `GH_TOKEN=$(…) gh …` prefix form:
+  **Editing a title, a body, labels or reviewers, and a listed `gh pr` command
+  in another repository**: `pnpm agent-tools merge-bot gh`, which mints the
+  token itself, gives it to `gh` alone and never runs as the signed-in person.
+  `merge-bot gh --help` prints the commands it runs:
+
+  ```bash
+  pnpm agent-tools merge-bot gh -- pr edit <n> --body-file <path>
+  pnpm agent-tools merge-bot gh --repo <owner>/<name> -- pr comment <n> --body-file <path>
+  ```
+
+  **Every other bot-credential row of the map** (a standalone inline review
+  comment, update-branch): a minted installation token exported as `GH_TOKEN`
+  for the `gh` invocation. **Assign it first and stop if the mint fails** —
+  never the `GH_TOKEN=$(…) gh …` prefix form:
 
   ```bash
   token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
   [ ${#token} -ge 20 ] || exit 1
-  GH_TOKEN="$token" gh pr edit <n> --body-file …
+  GH_TOKEN="$token" gh api -X PUT repos/<org>/<repo>/pulls/<n>/update-branch
   ```
 
   A prefix substitution cannot fail fast. When the mint fails — a bad
@@ -344,7 +354,7 @@ noun.
 | A **standalone** inline review comment or thread reply (`POST …/pulls/<n>/comments`, `POST …/pulls/comments/<id>/replies`) | bot | not a review submission: it discharges no request and sets no review state |
 | An ordinary PR or issue comment (`POST …/issues/<n>/comments`) | bot | as above — a comment is a write, not a review |
 | Requesting or re-requesting a review **from a human** | bot | an ordinary mutating write, accepted from the bot installation token |
-| Requesting a review **from Copilot** | the bot where the host's merge-bot reference records its request registering, else the operator's credential | the endpoint accepts `copilot-pull-request-reviewer[bot]` from the app's pull-request-work token (201), and whether the request then registers differs by installation; the host's reference records which holds, and the timeline's `review_requested` event proves each request (the requested-reviewers list never shows the bot reviewer); where the bot's request does not register, the operator's credential makes it under the 2026-08-06 grant below |
+| Requesting a review **from Copilot** | the bot where the host's merge-bot reference records its request registering, else the operator's credential | the bot asks with `merge-bot pull-request request-review`; a `requested_reviewers` POST for Copilot under a bot token registers nothing. Whether GitHub accepts the bot's request differs by installation; the host's reference records which holds, and the timeline's `review_requested` event proves each request (the requested-reviewers list never shows the bot reviewer); where the bot's request does not register, the operator's credential makes it under the 2026-08-06 grant below |
 | Commits and pushes | the estate's identity contract, which a tracked host surface records (the lane set-up skill's identity step) | where the contract names the bot, the mechanics above; where it names the operator's shared identity, the model trailer carries the attribution |
 | PR creation, merges, thread resolutions, label and state edits, and every other `gh api -X POST/PATCH/DELETE` | bot | the closed default: nothing reaches the operator's credential except a row above |
 
@@ -408,19 +418,17 @@ carry.
   verbatim, stays on record: "there is standing permission to use my/user
   credentials for requesting reviews from copilot." Where the bot's own
   request registers, the grant has nothing to license: the bot requests
-  Copilot AS ITSELF with the REST `requested_reviewers` endpoint under the
-  app's pull-request-work token (201; `review_requested Copilot` fires on
-  the timeline, and the requested-reviewers list never shows the bot
-  reviewer). Where the host's merge-bot reference records that an
-  installation's request does not register, this grant is the route, and the
-  operator's credential makes the same call. The worked commands, each
+  Copilot AS ITSELF with `merge-bot pull-request request-review`
+  (`review_requested` fires on the timeline, and the requested-reviewers
+  list never shows the bot reviewer). Where the host's merge-bot reference
+  records that an installation's request does not register, this grant is the
+  route, and the operator's credential makes the request. The worked commands, each
   bound to its credential (a bare `gh api` would take whatever the keyring
   holds):
 
   ```bash
-  # As the bot, after tripwire 3's preflight on $token:
-  GH_TOKEN="$token" gh api -X POST repos/<org>/<repo>/pulls/<n>/requested_reviewers \
-    -f "reviewers[]=copilot-pull-request-reviewer[bot]"
+  # As the bot (the command mints its own token):
+  pnpm agent-tools merge-bot pull-request request-review --pr <n>
   # Under the grant, where the host's merge-bot reference records that the
   # bot's request does not register. `gh auth token` prints an exported
   # GH_TOKEN, and without --user the active account's token, so the

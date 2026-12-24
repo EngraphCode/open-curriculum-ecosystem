@@ -4,7 +4,9 @@
 
 Accepted. Amended 2026-05-10 to clarify that graph substrate workspace
 topology is outside this SDK decomposition ADR and remains governed by proposed
-ADR-173 until accepted.
+ADR-173 until accepted. Amended 2026-12-24 to name the present consumers of
+workspace 4: the stdio app was removed on 2026-04-12
+([ADR-128](128-stdio-workspace-retirement-and-http-transport-consolidation.md)).
 
 ## Context
 
@@ -236,7 +238,9 @@ auth, middleware, MCP tool execution.
 - API pipeline artifacts (output of workspace 2)
 - Public API exports (./client, ./mcp, ./validation, etc.)
 
-**Consumers**: MCP server apps (stdio, streamable-http).
+**Consumers**: the MCP server app
+(`oak-curriculum-mcp-streamable-http`), the search CLI
+(`oak-search-cli`) and the `oak-curriculum-hub` demo.
 Search SDK no longer depends on this workspace (F7, 2026-02-26);
 shared synonym/vocabulary functions moved to the generation
 workspace (`@oaknational/sdk-codegen/synonyms`).

@@ -1,0 +1,135 @@
+/**
+ * The plans under one root or several, each with the name of its repository.
+ *
+ * @packageDocumentation
+ */
+
+import path from 'node:path';
+
+import type { PlanText } from '@oaknational/graph-ingest/front-matter';
+import { err, ok, type Result } from '@oaknational/result';
+
+import { errorCodeOf } from '../core/error-code.js';
+import {
+  LEFT_BY_MACOS,
+  readFolder,
+  readTree,
+  type PlanFileSystem,
+  type ReadError,
+} from './file-system.js';
+
+/** A repository's name, and the folder that holds its plans. */
+export interface Root {
+  readonly repository: string;
+  readonly folder: string;
+}
+
+/** Plans, and the name of every repository read, one that holds no plan among them. */
+export interface PlanSet {
+  readonly repositories: readonly string[];
+  readonly plans: readonly PlanText[];
+}
+
+/** Letters, digits, hyphens, dots and underscores, starting with a letter or a digit. */
+const REPOSITORY_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
+
+function badName(message: string): Result<never, ReadError> {
+  return err({ name: 'bad-root-name', message });
+}
+
+/** Refuse names that cannot end a repository's address, and a name given twice. */
+export function judgeNames(repositories: readonly string[]): Result<undefined, ReadError> {
+  const seen = new Set<string>();
+  for (const name of repositories) {
+    if (!REPOSITORY_NAME.test(name)) {
+      return badName(
+        `"${name}" cannot name a repository. Use letters, digits, hyphens, dots and underscores, starting with a letter or a digit.`,
+      );
+    }
+    if (seen.has(name)) {
+      return badName(`"${name}" names two roots. Give each root a name of its own.`);
+    }
+    seen.add(name);
+  }
+  return ok(undefined);
+}
+
+/** What a root may hold beside its plans: words about them, and what macOS writes into a folder. */
+const PASSED_OVER: ReadonlySet<string> = new Set(['README.md', LEFT_BY_MACOS]);
+
+const isPlan = (name: string): boolean =>
+  name.toLowerCase().endsWith('.md') && !PASSED_OVER.has(name);
+
+/** Why something in a root is refused, when it is no plan and is not passed over. */
+const whyNoPlan = (name: string): string | undefined =>
+  PASSED_OVER.has(name)
+    ? undefined
+    : 'is no plan, which is a file whose name ends in .md. Rename it if it is a plan, or move it out of the root.';
+
+/** Say of a root that is no folder whose it is, and what to give in its place. */
+function asRootError(repository: string, error: ReadError): ReadError {
+  const code = error.cause === undefined ? undefined : errorCodeOf(error.cause);
+  return code === 'ENOENT' || code === 'ENOTDIR'
+    ? {
+        ...error,
+        name: 'missing-root',
+        message: `The root "${repository}": ${error.message} Give the folder that holds its plans.`,
+      }
+    : error;
+}
+
+async function readRoot(
+  { repository, folder }: Root,
+  fileSystem: PlanFileSystem,
+): Promise<Result<readonly PlanText[], ReadError>> {
+  const there = await readFolder(fileSystem, folder);
+  if (!there.ok) {
+    return err(asRootError(repository, there.error));
+  }
+  const files = await readTree(fileSystem, folder, isPlan, whyNoPlan);
+  return files.ok ? ok(files.value.map((file) => ({ repository, ...file }))) : files;
+}
+
+/**
+ * Read every plan under each root: each file, at any depth, whose name ends in
+ * `.md` in any capitals, but a `README.md`. A `.DS_Store` is passed over too, and
+ * anything else is refused, since it may be a plan saved under another ending.
+ *
+ * The names of the roots are judged before anything is read. The first root or
+ * file that cannot be read ends the reading, since a part of the plans would be
+ * judged as if it were all of them.
+ */
+export async function readRoots(
+  roots: readonly Root[],
+  fileSystem: PlanFileSystem,
+): Promise<Result<PlanSet, ReadError>> {
+  const repositories = roots.map(({ repository }) => repository);
+  const names = judgeNames(repositories);
+  if (!names.ok) {
+    return names;
+  }
+  const plans: PlanText[] = [];
+  for (const root of roots) {
+    const read = await readRoot(root, fileSystem);
+    if (!read.ok) {
+      return read;
+    }
+    plans.push(...read.value);
+  }
+  return ok({ repositories, plans });
+}
+
+/** Read each folder in a folder as the root of a repository of that name. */
+export async function readRepositories(
+  folder: string,
+  fileSystem: PlanFileSystem,
+): Promise<Result<PlanSet, ReadError>> {
+  const entries = await readFolder(fileSystem, folder);
+  if (!entries.ok) {
+    return entries;
+  }
+  const roots = entries.value
+    .filter(({ isDirectory }) => isDirectory)
+    .map(({ name }) => ({ repository: name, folder: path.join(folder, name) }));
+  return readRoots(roots, fileSystem);
+}

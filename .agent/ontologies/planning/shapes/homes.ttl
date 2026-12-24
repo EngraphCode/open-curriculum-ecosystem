@@ -1,0 +1,20 @@
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Rules on the ontology itself and on its themes, and not on any plan.
+
+# One home for each kind of fact. What is at fault is the kind of fact, and not either of its homes.
+rule:kind-two-homes a sh:PropertyShape ;
+  sh:targetClass plan:KindOfFact ;
+  sh:path [ sh:inversePath plan:isHomeOf ] ;
+  sh:maxCount 1 ;
+  sh:message "A kind of fact has one home. Say that one type of document alone is the home of this kind." .
+
+# A theme has no life of its own: it is a category that plans carry, and only plans have a state.
+rule:theme-no-state a sh:PropertyShape ;
+  sh:targetClass skos:Concept ;
+  sh:path plan:state ;
+  sh:maxCount 0 ;
+  sh:message "A theme has no state. Take the state off the theme, and give it to a plan that carries the theme." .

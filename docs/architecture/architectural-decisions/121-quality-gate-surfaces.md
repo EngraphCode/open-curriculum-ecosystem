@@ -49,41 +49,42 @@ skips it by the owner's ruling on Markdown-only pushes.
 
 ### Coverage matrix
 
-| Check              | pre-commit         | pre-push | CI workflow  | pnpm check                    |
-| ------------------ | ------------------ | -------- | ------------ | ----------------------------- |
-| secrets:scan       | --                 | Yes      | Yes          | Yes                           |
-| sdk-codegen        | --                 | Yes      | Yes          | Yes                           |
-| build              | --                 | Yes      | Yes          | Yes                           |
-| format-check       | Staged files       | Yes      | Yes          | Yes (format-check:root)       |
-| markdownlint       | Staged files       | Yes      | Yes          | Yes (markdownlint-check:root) |
-| subagents:check    | --                 | Yes      | Yes          | Yes                           |
-| portability:check  | --                 | Yes      | Yes          | Yes                           |
-| skills:check       | --                 | Yes      | Yes          | Yes                           |
-| encoding:check     | --                 | Yes      | Yes          | Yes                           |
-| knip (knip:gate)   | --                 | Yes      | Yes          | Yes                           |
-| depcruise          | --                 | Yes      | Yes          | Yes                           |
-| repo-validators    | --                 | Yes      | Yes          | Yes                           |
-| docs-validators    | --                 | Yes      | Yes          | Yes                           |
-| type-check         | --                 | Yes      | Yes          | Yes                           |
-| lint               | Changed workspaces | Yes      | Yes          | Yes                           |
-| lint:shell         | --                 | Yes      | Yes          | Yes                           |
-| lint:runtime-only  | --                 | Yes      | Yes          | Yes                           |
-| test               | --                 | Yes      | Yes          | Yes                           |
-| mutate:foundations | --                 | Yes      | Yes          | Yes                           |
-| test:widget        | --                 | Yes      | Yes          | Yes                           |
-| test:widget:ui     | --                 | Yes      | Yes          | Yes                           |
-| test:widget:a11y   | --                 | Yes      | Yes          | Yes                           |
-| test:e2e           | --                 | Yes      | Yes          | Yes                           |
-| test:ui            | --                 | Yes      | Yes          | Yes                           |
-| test:a11y          | --                 | Yes      | Yes          | Yes                           |
-| review cost gate   | --                 | Yes      | --           | --                            |
-| windows-basic      | --                 | --       | Yes          | --                            |
-| SonarCloud         | --                 | --       | PR analysis  | --                            |
-| CodeQL             | --                 | --       | Own workflow | --                            |
-| dependency-review  | --                 | --       | PR advisory  | --                            |
-| Vercel deployment  | --                 | --       | PR status    | --                            |
-| preview-serves     | --                 | --       | Own workflow | --                            |
-| schema-drift       | --                 | --       | advisory     | --                            |
+| Check                   | pre-commit         | pre-push | CI workflow  | pnpm check                    |
+| ----------------------- | ------------------ | -------- | ------------ | ----------------------------- |
+| secrets:scan            | --                 | Yes      | Yes          | Yes                           |
+| sdk-codegen             | --                 | Yes      | Yes          | Yes                           |
+| build                   | --                 | Yes      | Yes          | Yes                           |
+| format-check            | Staged files       | Yes      | Yes          | Yes (format-check:root)       |
+| markdownlint            | Staged files       | Yes      | Yes          | Yes (markdownlint-check:root) |
+| subagents:check         | --                 | Yes      | Yes          | Yes                           |
+| portability:check       | --                 | Yes      | Yes          | Yes                           |
+| skills:check            | --                 | Yes      | Yes          | Yes                           |
+| encoding:check          | --                 | Yes      | Yes          | Yes                           |
+| knip (knip:gate)        | --                 | Yes      | Yes          | Yes                           |
+| depcruise               | --                 | Yes      | Yes          | Yes                           |
+| repo-validators         | --                 | Yes      | Yes          | Yes                           |
+| docs-validators         | --                 | Yes      | Yes          | Yes                           |
+| type-check              | --                 | Yes      | Yes          | Yes                           |
+| lint                    | Changed workspaces | Yes      | Yes          | Yes                           |
+| lint:shell              | --                 | Yes      | Yes          | Yes                           |
+| lint:runtime-only       | --                 | Yes      | Yes          | Yes                           |
+| test                    | --                 | Yes      | Yes          | Yes                           |
+| mutate:foundations      | --                 | Yes      | Yes          | Yes                           |
+| planning-ontology:check | --                 | Yes      | Yes          | Yes                           |
+| test:widget             | --                 | Yes      | Yes          | Yes                           |
+| test:widget:ui          | --                 | Yes      | Yes          | Yes                           |
+| test:widget:a11y        | --                 | Yes      | Yes          | Yes                           |
+| test:e2e                | --                 | Yes      | Yes          | Yes                           |
+| test:ui                 | --                 | Yes      | Yes          | Yes                           |
+| test:a11y               | --                 | Yes      | Yes          | Yes                           |
+| review cost gate        | --                 | Yes      | --           | --                            |
+| windows-basic           | --                 | --       | Yes          | --                            |
+| SonarCloud              | --                 | --       | PR analysis  | --                            |
+| CodeQL                  | --                 | --       | Own workflow | --                            |
+| dependency-review       | --                 | --       | PR advisory  | --                            |
+| Vercel deployment       | --                 | --       | PR status    | --                            |
+| preview-serves          | --                 | --       | Own workflow | --                            |
+| schema-drift            | --                 | --       | advisory     | --                            |
 
 ### Rationale for exclusions
 
@@ -288,7 +289,8 @@ and the existing splits stay.
   downstream jobs install offline), `static-checks` (`format-check:root`,
   `markdownlint-check:root`, `lint:runtime-only`, `lint:shell` after the pinned
   shellcheck install (§Pinned system binaries), `subagents:check`, `portability:check`,
-  `repo-validators:check`, `docs-validators:check`, `skills:check`, `encoding:check`), `build` (`sdk-codegen` + `build`, warms the Turbo
+  `repo-validators:check`, `docs-validators:check`, `skills:check`, `encoding:check`), `planning-ontology`
+  (`planning-ontology:check`), `build` (`sdk-codegen` + `build`, warms the Turbo
   remote cache), `unit-tests` (`type-check`, `lint`, `test`, `mutate:foundations`), `knip-depcruise`
   (`knip:gate`, `depcruise`),
   `browser-tests` (the Playwright suites, with the browser download cached and
@@ -302,7 +304,7 @@ and the existing splits stay.
   nothing, so no PR-controlled code ever runs beside the status token).
 - On a Markdown-only pull request, one where every changed path is a Markdown
   (`.md`) file at any depth, CI runs only the gates that check Markdown:
-  `secret-scan`, `install`, `static-checks` and `change-scope`. The `change-scope`
+  `secret-scan`, `install`, `static-checks`, `planning-ontology` and `change-scope`. The `change-scope`
   job computes the verdict from the merge commit's diff against the base tip;
   `build`, `schema-drift` and `windows-basic` need it and skip under that verdict,
   and `unit-tests`, `knip-depcruise`, `browser-tests` and `schema-drift-status`
@@ -358,3 +360,4 @@ and the existing splits stay.
 | 2026-12-23 | A push whose every file is Markdown may skip the pre-push hook, by the owner's ruling of that day, with the secret scan and the review cost gate run by hand before it. The CI gate set is unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | 2026-12-23 | A push of Markdown alone that skips the pre-push hook may also hold a merge of the default branch, by the owner's ruling of that day, when the merge had no conflict, nothing was edited in it and the branch itself changes only Markdown. The CI gate set is unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | 2026-12-23 | Restated §Secret scanning scope: `secrets:scan` reads every commit reachable from `HEAD`, a branch or a tag, each two-parent merge's own changes included, and CI's `secret-scan` fails when the scan meets an error or reads no commit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| 2026-12-23 | Added `planning-ontology:check` to `pnpm check`, and to CI as a job of its own, `planning-ontology`: the cases of the planning ontology and its list of themes. In `static-checks` the run took the job past its limit of ten minutes. The job runs on a Markdown-only pull request too, since the cases and the list are Markdown.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |

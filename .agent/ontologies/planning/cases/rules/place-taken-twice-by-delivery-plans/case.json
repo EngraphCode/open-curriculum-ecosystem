@@ -1,0 +1,14 @@
+{
+  "rows": [
+    5
+  ],
+  "breaks": {
+    "place-taken-twice": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-3.md",
+        "alpha/delivery-plans/delivery-plan-8.md"
+      ]
+    }
+  }
+}

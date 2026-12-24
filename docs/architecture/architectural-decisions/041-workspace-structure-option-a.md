@@ -30,7 +30,9 @@ Adopt Option A (conventional) with clear directories:
   - foundation libs (`env-resolution`, `logger`, `search-contracts`;
     dated amendment 2026-07-31 per ADR-221 obligation 4: `graph-ingest`
     and `graph-project` classify as foundation libs — transport-agnostic
-    substrate, no vendor adapter nature; dated amendment 2026-08-09:
+    substrate, no vendor adapter nature; dated amendment 2026-12-23:
+    `graph-validate` is a foundation lib on the same ground; dated
+    amendment 2026-08-09:
     `fidelity-review` classifies as a foundation lib — the demo apps'
     shared fidelity capture/diff/report core, extracted when its second
     consumer arrived, depending on core packages and npm only. It is

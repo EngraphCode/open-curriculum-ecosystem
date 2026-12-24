@@ -94,7 +94,7 @@ End with one status: `validated`, `provisional`, `inconclusive`, `insufficient-e
 
 ### 8. Handoff and world-return
 
-Produce an Evidence and Method Plan, coverage/dependence map, execution DAG, evidence-quality criteria, stopping and escalation conditions, and method-report contracts. Hand specialised subdesigns to the appropriate execution or experimental-design skills.
+Produce an Evidence and Method Plan, coverage/dependence map, execution DAG, evidence-quality criteria, stopping and escalation conditions, and method-report contracts. Hand specialised subdesigns to the appropriate execution skill or experiment stage.
 
 Define how later observations will return: owner, review cadence, baseline, expected signals, observation, consequence and monitoring scales, time horizons, thresholds, decision consequences, defeaters, and reopening rules. Planning ends only when results can be interpreted and routed onward.
 

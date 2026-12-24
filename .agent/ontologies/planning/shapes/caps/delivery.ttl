@@ -1,0 +1,99 @@
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# How many delivery plans there may be, and which strategic or delivery plan may have plans below it.
+#
+# Each cap is two rules. The one with the cap's name warns at one over; the one that ends in `-by-two` is
+# an error at two over, where both fire. A count runs once across every repository that was read.
+#
+# A plan that restores serves no strategic plan, so it is in no count of one. It counts in all that are
+# live.
+#
+# Four rules, and the `-by-two` of each cap among them, are queries in ../../queries/rules/. cap-appetite and
+# appetite-reached compare a count with a field, and cap-work-plans counts over two fields at once, which no
+# shape here can do. cap-live-in-all names the plans that it counted, which the fixed message of a shape
+# cannot.
+
+# ================================================================ in one strategic plan
+
+rule:cap-delivery-plans a sh:PropertyShape ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path [ sh:inversePath plan:serves ] ;
+  sh:qualifiedValueShape [ sh:class plan:DeliveryPlan ] ;
+  sh:qualifiedMaxCount 4 ;
+  sh:severity sh:Warning ;
+  sh:message "More than 4 delivery plans serve this strategic plan, whatever their `state`. Take out one that is only named, join two, or move work to another strategic plan." .
+
+rule:cap-delivery-plans-by-two a sh:PropertyShape ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path [ sh:inversePath plan:serves ] ;
+  sh:qualifiedValueShape [ sh:class plan:DeliveryPlan ] ;
+  sh:qualifiedMaxCount 5 ;
+  sh:severity sh:Violation ;
+  sh:message "At least 6 delivery plans serve this strategic plan, whatever their `state`, and the cap is 4. Take out those that are only named, join some, or move work to another strategic plan." .
+
+rule:cap-written-ahead a sh:PropertyShape ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path [ sh:inversePath plan:serves ] ;
+  sh:qualifiedValueShape [
+    sh:class plan:DeliveryPlan ;
+    sh:property [ sh:path plan:state ; sh:hasValue plan:written ]
+  ] ;
+  sh:qualifiedMaxCount 1 ;
+  sh:severity sh:Warning ;
+  sh:message "More than 1 delivery plan of this strategic plan has `state: written`. Only the next one is written in full before it is live. Cut a later one back to `state: named`." .
+
+rule:cap-written-ahead-by-two a sh:PropertyShape ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path [ sh:inversePath plan:serves ] ;
+  sh:qualifiedValueShape [
+    sh:class plan:DeliveryPlan ;
+    sh:property [ sh:path plan:state ; sh:hasValue plan:written ]
+  ] ;
+  sh:qualifiedMaxCount 2 ;
+  sh:severity sh:Violation ;
+  sh:message "At least 3 delivery plans of this strategic plan have `state: written`, and the cap is 1. Only the next one is written in full before it is live. Cut the later ones back to `state: named`." .
+
+rule:cap-live-in-strategic-plan a sh:PropertyShape ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path [ sh:inversePath plan:serves ] ;
+  sh:qualifiedValueShape [
+    sh:class plan:DeliveryPlan ;
+    sh:property [ sh:path plan:state ; sh:hasValue plan:live ]
+  ] ;
+  sh:qualifiedMaxCount 1 ;
+  sh:severity sh:Warning ;
+  sh:message "More than 1 delivery plan of this strategic plan has `state: live`. Finish one before another goes live." .
+
+rule:cap-live-in-strategic-plan-by-two a sh:PropertyShape ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path [ sh:inversePath plan:serves ] ;
+  sh:qualifiedValueShape [
+    sh:class plan:DeliveryPlan ;
+    sh:property [ sh:path plan:state ; sh:hasValue plan:live ]
+  ] ;
+  sh:qualifiedMaxCount 2 ;
+  sh:severity sh:Violation ;
+  sh:message "At least 3 delivery plans of this strategic plan have `state: live`, and the cap is 1. Finish some until 1 is live." .
+
+# ================================================================ what may have no plan below it yet
+
+rule:sketch-with-delivery-plans a sh:NodeShape ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:or (
+    [ sh:not [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:sketch ] ]
+    [ sh:path [ sh:inversePath plan:serves ] ;
+      sh:qualifiedValueShape [ sh:class plan:DeliveryPlan ] ; sh:qualifiedMaxCount 0 ]
+  ) ;
+  sh:message "A strategic plan with `state: sketch` has no delivery plans yet, and at least one serves this one. Take that delivery plan out, or make the strategic plan `active` once it is agreed." .
+
+# A work plan that takes a slot of a named plan is the fault of work-plan-takes-slot-of.
+rule:named-with-work-plans a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:not [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ] ]
+    [ sh:path [ sh:inversePath plan:serves ] ;
+      sh:qualifiedValueShape [ sh:class plan:WorkPlan ] ; sh:qualifiedMaxCount 0 ]
+  ) ;
+  sh:message "A delivery plan with `state: named` has no work plans yet, and at least one serves this one. Take that work plan out, or write the delivery plan in full and change its `state`." .

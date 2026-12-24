@@ -38,9 +38,10 @@ manual version bumping.
 | `BREAKING CHANGE:` (in body/footer)                        | Major (x.0.0) |
 | `release:` (automation only)                               | No bump       |
 
-Breaking changes require the `BREAKING CHANGE:` footer: the analyser's
+Only the `BREAKING CHANGE:` footer makes a major version: the analyser's
 parser (`conventional-changelog-angular`) does not recognise the `type!:`
-shorthand, and the commit-msg hook blocks `!` commits anyway.
+shorthand. The commit-msg hook refuses both. A deliberate major version is a
+person's decision.
 
 Every work-commit type permitted by commitlint triggers at least a patch
 release, so every deployment from `main` carries a distinct version. The
@@ -61,7 +62,7 @@ The pipeline:
 1. CI runs on every push to `main`
 2. `semantic-release` analyses commits since the last release
 3. If at least one commit matches one of the release rules above (a mapped
-   type, or a breaking-change marker on any type), it:
+   type, or a `BREAKING CHANGE:` footer on any type), it:
    - Determines the next version
    - Updates `CHANGELOG.md`
    - Updates `package.json` version

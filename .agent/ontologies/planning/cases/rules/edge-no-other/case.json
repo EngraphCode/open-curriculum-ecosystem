@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "edge-no-other": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-2.md [edges]"
+      ]
+    }
+  }
+}

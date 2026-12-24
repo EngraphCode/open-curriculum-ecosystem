@@ -2,8 +2,9 @@
 
 **Audience**: working agents (Claude Code, Codex) and human reviewers driving quality remediation across this monorepo.
 
-**Status**: living knowledge document. Last updated 2026-07-30 by Glowworm
-spins Pewter during the MCP-411 rate-limiter removal.
+**Status**: living knowledge document. Last updated 2026-12-24: the Sonar
+example calls were checked against the tools' schemas, except `analyze_code_snippet`,
+which the server did not list that day.
 
 This document captures the operational knowledge for driving repo quality up using three coupled tools — SonarCloud (with the Sonar MCP), CodeQL (via GitHub), and Sentry (with the Sentry MCP) — and the discipline that turns each tool's signal into a fix at source — since the owner's 2026-09-08 ruling the one outcome for every finding, with the two exceptions (the MCP server's rate-limiting alerts, and S4036 at a binary invoked by name) stated in the disposition policy.
 
@@ -50,10 +51,10 @@ mcp__sonarqube__list_pull_requests({ projectKey })
 mcp__sonarqube__get_project_quality_gate_status({ projectKey, pullRequest: '87' })
 mcp__sonarqube__list_quality_gates()  // see what gates exist
 mcp__sonarqube__search_sonar_issues_in_projects({
-  projects: [projectKey], pullRequestId: '87', issueStatuses: ['OPEN'], ps: 100,
+  projectKeys: [projectKey], pullRequest: '87', issueStatuses: ['OPEN'], pageSize: 100,
 })
 mcp__sonarqube__search_security_hotspots({
-  projectKey, pullRequest: '87', status: ['TO_REVIEW'], ps: 100,
+  projectKey, pullRequest: '87', status: 'TO_REVIEW', pageSize: 100,
 })
 ```
 
@@ -141,7 +142,7 @@ mcp__sonarqube__search_duplicated_files({ projectKey, pullRequest })
 mcp__sonarqube__get_file_coverage_details({ key, pullRequest })
   // line-by-line coverage, including partially covered branches
 
-mcp__sonarqube__show_rule({ ruleKey })
+mcp__sonarqube__show_rule({ key })
   // detailed rule definition + remediation guidance
 
 mcp__sonarqube__analyze_code_snippet({ snippet, language })
@@ -355,7 +356,7 @@ gh pr view <number> --json statusCheckRollup,headRefOid
 mcp__sonarqube__get_project_quality_gate_status({ projectKey, pullRequest })
 mcp__sonarqube__list_quality_gates()
 mcp__sonarqube__search_sonar_issues_in_projects({ ..., issueStatuses: ['OPEN'] })
-mcp__sonarqube__search_security_hotspots({ ..., status: ['TO_REVIEW'] })
+mcp__sonarqube__search_security_hotspots({ ..., status: 'TO_REVIEW' })
 gh api 'repos/<org>/<repo>/code-scanning/alerts?ref=<branch>'
 ```
 

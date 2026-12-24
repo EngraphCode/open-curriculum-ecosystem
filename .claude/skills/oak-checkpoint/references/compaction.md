@@ -47,7 +47,8 @@ resume the seat verifies by the task list and re-arms only what is absent.
 
 **The programme the owner asks for before a compaction ends with the report, and then the turn
 ends.** "Prepare for compaction, then we continue" means the owner and the seat continue
-together at the owner's next message, which says what continues. If the compaction lands
+together at the owner's next message, which says what continues. A hand-back that arrives after
+the records are written is added to them before the turn ends. If the compaction lands
 before the report, the seat finishes the records, gives the report and ends the turn there.
 A compaction that arrives unasked in the middle of work is resumed from as usual.
 

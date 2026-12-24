@@ -1,5 +1,6 @@
 # MCP Inspector OAuth Testing Findings
 
+**Status**: History. The statements that discovery methods correctly bypass auth are superseded by ADR-113.
 **Date**: 2025-11-25  
 **Inspector Version**: v0.17.2  
 **Transport**: Streamable HTTP via Proxy

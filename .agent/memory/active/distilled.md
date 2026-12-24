@@ -4,7 +4,7 @@ fitness_line_limit: 180
 fitness_char_limit: 12000
 fitness_line_length: 100
 drain_strategy: "Extract settled entries to permanent docs (ADRs, PDRs, governance, READMEs, skills, role templates, checks, code)"
-merge_class: curated-learning-register
+merge_class: index-narrative-tables
 fitness_content_role: drainable-buffer
 fitness_rationale: >-
   Lowered 2026-05-25 after owner-requested processing through `oak-consolidate-docs`.
