@@ -56,7 +56,8 @@ an incoming engineer's design, or evidence that does not yet exist.
   made in the owning plan or thread record; what that section reserves for the
   owner is asked at the moment it gates the work — not a standing open question.
 - **A design decision that just needs a session** (candidate options exist; it
-  only needs the time to choose) → an exploration / research plan in `plans/`.
+  only needs the time to choose) → a work plan of the delivery plan that needs the
+  answer.
 - **Learned doctrine awaiting a home** → [`pending-graduations.md`](pending-graduations.md).
 - **A resolved question** → remove it; its answer lives in the permanent home it
   produced (the PDR / ADR / plan / decision), which is the record that it was

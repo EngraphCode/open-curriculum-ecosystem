@@ -278,7 +278,7 @@ from the root:
 | Command                           | Purpose                                                 |
 | --------------------------------- | ------------------------------------------------------- |
 | `pnpm portability:check` / `:fix` | Canonical ↔ adapter parity; `:fix` regenerates adapters |
-| `pnpm subagents:check`            | Expert adapter coverage across platforms                |
+| `pnpm subagents:check`            | Sub-agent templates and adapters; component size limits |
 | `pnpm practice:fitness`           | Four-field fitness frontmatter on governed files        |
 | `pnpm practice:vocabulary`        | Canonical fitness frontmatter keys                      |
 | `pnpm skills:check`               | Skill adapter drift                                     |

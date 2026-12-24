@@ -195,11 +195,9 @@ refactoring. They should be deleted or rewritten as descriptions.
   rule surface operationalising this directive (the skip
   prohibition lives in `testing-strategy.md` §Rules).
 - `docs/engineering/testing-tdd-recipes.md` — recipe-level worked
-  examples of the cycle at each scale; loaded by the test-expert
-  on every invocation.
+  examples of the cycle at each scale.
 - `docs/engineering/testing-patterns.md` — composition and DI
-  patterns that make tests describable rather than audit-shaped;
-  loaded by the test-expert on every invocation.
+  patterns that make tests describable rather than audit-shaped.
 
 ## What This Directive Is Not
 

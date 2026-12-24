@@ -1,11 +1,13 @@
 ---
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
+# Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
+# In the summary, the change is what the routine leaves behind, and how is its steps in one sentence.
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: JobCard
-# The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter.
+# The name by which people know the plan. To a reader who knows nothing else of the plan, it says what the plan does or, on a vision, what the repository is for. It is also the heading at the top of the page, letter for letter.
 # A job card has exactly one `title`, in words. Put one that is all digits in quotes.
 title:
 # The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out.
@@ -15,14 +17,14 @@ themes:
 # The plan's parent, at the tier above, for the sake of which it exists. A delivery plan or a work plan has either this or `restores`, and not both. What a plan is served by is worked out from these links, and never written except to place a work plan in a stage, at the midpoint or in a pull request.
 # A job card has exactly one `serves`: the `id` of a work plan, and of nothing else. Look for a missing one, for a second one, for a plan of another tier, or for a file name in its place.
 serves:
-# Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own.
+# Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds, and so does that plan's `upkeep`. A job card states its own.
 # A job card states exactly one `kind` of its own: new work, critical advisory, bug fix or maintenance.
 # `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
 # `critical advisory`: Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure.
 # `bug fix`: Upkeep that restores behaviour that worked before and no longer does, whatever broke it. The behaviour worked before the plan began: putting right the plan's own work is not a bug fix.
 # `maintenance`: Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses.
 kind:
-# The fact that calls for this work, when it is a critical advisory or maintenance.
+# The fact that calls for this work, when it is a critical advisory or maintenance. It stands in the same plan as the `kind` that it explains. A work plan that leaves `kind` to its delivery plan leaves this out too, and that plan's reason holds for it.
 # A job card of `kind: critical advisory` or `kind: maintenance` has one `upkeep`, its reason. One of any other kind, or with no `kind`, has none. Add it, or take it out.
 upkeep:
   # Where the advisory is published.

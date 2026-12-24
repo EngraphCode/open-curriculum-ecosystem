@@ -88,6 +88,11 @@ describe('whom the line names', () => {
     expect(lineFor(folder)).toBe('needs you: Asks, Wants leave, Sandboxed, Has a worker');
   });
 
+  it('does not name a session whose turn ended with a shell command still running', () => {
+    const shell = file(2, { name: 'Shell', status: 'shell' });
+    expect(lineFor(folderOf(OWN_FILE, shell, asking(3, 'Asks')))).toBe('needs you: Asks');
+  });
+
   it('names its own session too', () => {
     expect(lineFor(folderOf(asking(1, 'Mine', { sessionId: OWN_ID })))).toBe('needs you: Mine');
   });

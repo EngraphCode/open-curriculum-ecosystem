@@ -22,7 +22,7 @@ names no library. A path with no first folder is under `agent-tools/src/`.
 
 - **A new command** follows the rules as far as the present code allows. The shared parts that some rules
   name are not built yet; do not build a private copy of one.
-- **An existing command** is brought into line only by a ratified plan.
+- **An existing command** is brought into line only by a plan that may start, as the skill `plan` says.
 - **Where a rule works badly,** say so where the work is, and the rule is changed here. Do not work round it.
 - **Where a directive, a standing decision record or an owner ruling says otherwise,** that text holds until it
   is amended.

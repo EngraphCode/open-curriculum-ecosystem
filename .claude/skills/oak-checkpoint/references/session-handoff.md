@@ -192,10 +192,10 @@ shared worktree changes hands,
    `PDR-026` (`.agent/practice-core/decision-records/PDR-026-per-session-landing-commitment.md`).
    If the target landed:
 
-   > Landed: `<outcome>` — `<evidence link>` (commit SHA, test,
-   > artefact path).
+   > Landed: `<outcome>` — `<evidence link>` (merged pull request
+   > with its merge commit, test, artefact path).
 
-   If the target did not land:
+   If the target did not land, as when its pull request is still open:
 
    > `<what was attempted>` — `<what prevented>` — `<what next
    > session re-attempts>`.
@@ -214,8 +214,8 @@ shared worktree changes hands,
 
    If the session was a declared exception (deep consolidation,
    Core-trinity refinement, or root-cause investigation), record the
-   exception's shape-specific artefact (consolidation commit,
-   trinity diff, investigation report).
+   exception's shape-specific artefact (merged consolidation,
+   merged trinity change, investigation report).
 
    An unlanded case MUST propagate to step 2's `Next safe step` so
    the commitment persists across the session boundary.
