@@ -143,7 +143,7 @@ const config: KnipConfig = {
         'src/validators/planning-reference/validate-planning-reference.ts',
         'src/validators/usage-events/validate-usage-events.ts',
         'src/validators/workspace-config-isolation/validate-workspace-config-isolation.ts',
-        'src/validators/notion-fence/validate-notion-fence.ts',
+        'src/validators/private-workspace-links/validate-no-private-workspace-links.ts',
         'src/validators/reference-direction/validate-reference-direction.ts',
         'src/validators/machine-local-paths/validate-no-machine-local-paths.ts',
         'src/validators/core-adr-citations/validate-core-adr-citations.ts',

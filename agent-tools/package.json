@@ -76,7 +76,7 @@
     "validate-planning-reference:fix": "cd .. && pnpm exec tsx agent-tools/src/validators/planning-reference/validate-planning-reference.ts --fix",
     "validate-usage-events": "cd .. && pnpm exec tsx agent-tools/src/validators/usage-events/validate-usage-events.ts",
     "validate-plans": "cd .. && pnpm exec tsx agent-tools/src/bin/plans.ts",
-    "validate-notion-fence": "cd .. && pnpm exec tsx agent-tools/src/validators/notion-fence/validate-notion-fence.ts",
+    "validate-no-private-workspace-links": "cd .. && pnpm exec tsx agent-tools/src/validators/private-workspace-links/validate-no-private-workspace-links.ts",
     "validate-reference-direction": "cd .. && pnpm exec tsx agent-tools/src/validators/reference-direction/validate-reference-direction.ts",
     "validate-no-machine-local-paths": "cd .. && pnpm exec tsx agent-tools/src/validators/machine-local-paths/validate-no-machine-local-paths.ts",
     "validate-core-adr-citations": "cd .. && pnpm exec tsx agent-tools/src/validators/core-adr-citations/validate-core-adr-citations.ts",

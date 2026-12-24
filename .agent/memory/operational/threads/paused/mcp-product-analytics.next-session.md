@@ -73,7 +73,7 @@ temporary operational state.
 4. The
    [26 July probe report](../../../../research/telemetry-and-understanding/2026-07-26-posthog-mcp-pre-execution-probes.md)
    for dated vendor behaviour evidence.
-5. Linear for delivery state and Notion for consultation state.
+5. Linear for delivery state.
 
 Older explorations and PR #477 are lineage only. They never override the
 ratified plan or ADR.
