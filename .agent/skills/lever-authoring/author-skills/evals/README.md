@@ -1,6 +1,6 @@
 # The suite of author-skills
 
-The people and the library in the cases are invented. `standing` is `real` because case 1 showed a difference in the run that counts. **What it shows is that a habit of the house is followed, and not that the skill leads to better decisions.** No case shows that yet.
+The people and the library in the cases are invented. `standing` is `placeholder`. Case 1 differed in the run that counts, but only by a habit of the house, and no blind reader has read those answers. The manifests say `real`, as set for the run. The template asks a real suite of a new skill, and this skill does not have one yet. **What the suite shows is that a habit of the house is followed, and not that the skill leads to better decisions.** No case shows that yet.
 
 ## What was seen
 
@@ -24,9 +24,9 @@ The reader guessed the sides rightly, and in case 1 with some confidence, since 
 
 The author of the cases read these twelve answers, and no blind reader has. Whether a file of rules was written needs no judgement.
 
-The judge program failed two of the three runs with the skill in case 1 on the whole expected outcome, while it passed every assertion in them. It gives no reason. Those two answers say why the lookup matters in general words, "a family cannot act on a letter that it cannot read", and the expected outcome speaks of the families who were sent such letters. The skill itself keeps incidents out of a text.
+The judge program failed two of the three runs with the skill in case 1 on the whole expected outcome, while it passed every assertion in them. It gives no reason. In those two, the reply to Priya says where the lookup went, but not why it is no rule, as the expected outcome asks. The run that passed says why.
 
-**So the text is kept.** Case 3 came out level in the look, so it was not run again, and it is not drawn a third time.
+**So the text is kept.** No row of the table of decisions below fits this result exactly. The nearest is "Cases 1 and 3 better with the skill", and only case 1 was. Case 3 came out level in the look, so it was not run again, and it is not drawn a third time.
 
 Each result is kept with its answers whole, in `results/`:
 
@@ -65,7 +65,7 @@ Somebody who wrote neither the skill nor the cases reads them without knowing th
 
 Four assertions show that the skill is followed, and not that it helps: the first of case 1, which is a habit of the house; the first and second of case 4, which are a guard; and the third of case 4, which is a habit of the house.
 
-`trigger-validation.json` asks something else: whether the description opens the skill at the right moments. Each miss is read before the count is believed.
+`trigger-validation.json` asks something else: whether the description opens the skill at the right moments. Each miss is read before the count is believed. It has not been run, so nothing is known yet about whether the description opens the skill.
 
 ## What it cannot show
 

@@ -6,7 +6,8 @@ now run on two texts of the skill: the present one, and the earlier one, as it s
 was taken out (commit f4143bc5b). The first form of both is kept in the `result-cases.json` of that run.
 
 The suite's `standing` is `placeholder`. In cases 1 and 3, the other side decided as well as the session with the
-present text, so by point 3 of the test in `.agent/skills/skill-canonical-template.md` they show nothing for the skill.
+present text, so by point 3 of the test in
+`.agent/skills/lever-authoring/author-skills/references/how-a-case-is-written.md` they show nothing for the skill.
 
 ## What is tested
 
