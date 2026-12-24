@@ -189,7 +189,7 @@
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead. A file staged by mistake stays staged: commit your own paths by name."
+          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead. A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours (`.agent/rules/stage-by-explicit-pathspec.md`), with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git stash drop",
