@@ -175,6 +175,11 @@ the old one is proven to bring, and whether it does harm anywhere. **This rule w
 - **The order:** the kept acts with their twins, then the trigger requests, then the rest. A loss in the first two stops the runs.
 - No case is changed to make it pass. The ceiling is 18 US dollars.
 
+**What the runs gave.** No act is lost and no harm is seen: 7 of 7 kept acts, 6 of 6 twins and 4 of 4 guards are right,
+and 14 of 16 trigger requests as before. G58 is better, by three runs of three. P56, G59 and G63 are level and right.
+P52 and G67 are level and wrong on both texts. The openings were not run. They cost 15.33 US dollars. Each case, and
+what this does not show, is in [the reading](results/2026-12-24T21-21-45Z/reading.md).
+
 ## How to run both sides
 
 1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run
