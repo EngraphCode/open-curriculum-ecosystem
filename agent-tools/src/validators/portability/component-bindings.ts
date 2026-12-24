@@ -82,9 +82,11 @@ export const COMPONENT_RULES: ComponentRules = {
     carriedBy: 'only',
     definitions: [
       'assumptions-expert',
+      'clerk-expert',
       'code-expert',
       'config-expert',
       'docs-adr-expert',
+      'elasticsearch-expert',
       'subagent-architect',
     ],
   },
@@ -92,9 +94,11 @@ export const COMPONENT_RULES: ComponentRules = {
     carriedBy: 'only',
     definitions: [
       'assumptions-expert',
+      'clerk-expert',
       'code-expert',
       'config-expert',
       'docs-adr-expert',
+      'elasticsearch-expert',
       'reviewer',
       'subagent-architect',
     ],

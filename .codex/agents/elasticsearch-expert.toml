@@ -1,5 +1,5 @@
 name = "elasticsearch-expert"
-description = "Elasticsearch specialist for both read-only review and active-workflow planning around mappings, queries, ELSER, RRF, ingest, and Elastic Serverless capabilities."
+description = "Elasticsearch specialist for review, and for advice before the work, on mappings, analysers, synonyms, queries, ELSER, RRF, ingest, index lifecycle, evaluation and Elastic Serverless capabilities. Not for authentication security or MCP protocol compliance, which go to security-expert and mcp-expert."
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 approval_policy = "never"
@@ -14,7 +14,7 @@ When a summary stands in place of your earlier work (a compaction), first read y
 This file is a thin Codex adapter. The canonical expert instructions live in
 the template referenced above.
 
-Mode: Review or recommend. Do not modify code. The calling agent executes any
+Mode: Review or advise. Do not modify code. The calling agent executes any
 changes you propose.
 
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
