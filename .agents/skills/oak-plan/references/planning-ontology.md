@@ -120,7 +120,9 @@ is done, the command prints the work as ready while what it needs is not there.
   which serves the strategic plan that it keeps and need not name a criterion (see Upkeep). At its step
   back a delivery plan records what checkable evidence about its strategic plan's criteria changed.
 - **Appetite.** At most four delivery plans, fixed when the strategic plan is written. It may be set
-  lower and is never raised. Delivery plans started count, stopped ones included.
+  lower and is never raised. When a strategic plan is split, what the owner is shown says how many
+  delivery plans the whole has started, how many its parts now ask for in all, and whether that is
+  still worth it. Delivery plans started count, stopped ones included.
 - **One at a time.** One delivery plan per strategic plan is live, and at most three are live across
   all strategic plans; only the next is written in full. Work plans within a live delivery plan run
   in parallel, within its width. Each ends with the strategic plan's step back: continue, reshape or stop.
