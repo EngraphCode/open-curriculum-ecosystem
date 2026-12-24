@@ -19,10 +19,16 @@ a full plan, or about a fault that is noted.**
 text did worse than the key in cases 21, 23 and 25. That is one run a case, so it says only that the cases can
 show a gain.
 
-**Runs on changed words so far: cases 23 and 24, on the words on stopped work, three runs a side.** Case 23 came
+**Cases 23 and 24 have been run on the words on stopped work, three runs a side.** Case 23 came
 out right in none of three on the earlier text and in all three on the new. Its twin, case 24, was right in all
-six. [The reading](../results/2026-12-24T15-36-22Z/reading.md) gives the verdicts and their limits. No run has been
-made on changed words for cases 21, 22, 25 and 26, and nothing here says that any words on them help.
+six. [The reading](../results/2026-12-24T15-36-22Z/reading.md) gives the verdicts and their limits.
+
+**Cases 21 and 22 have been run on two changes.** On the words on what upkeep serves, three runs a side,
+[no difference was shown](../results/2026-12-24T16-24-01Z/reading.md): case 21 was wrong in all six, and case 22 right in
+all six. On the words that give a repair no place in a plan, case 21 was wrong in all three on the earlier text and
+[right in all three on the new](../results/2026-12-24T18-54-11Z/reading.md), and case 22 was right in all six.
+
+No run on changed words is recorded here for cases 25 and 26, and nothing here says that any words on them help.
 
 **Cases 27 and 28, on the words for a fault that is noted, one run a side:** right on both sides, so no difference is
 shown. [The reading](../results/2026-12-24T18-42-58Z/reading.md) says what that is worth. The earlier text is right in

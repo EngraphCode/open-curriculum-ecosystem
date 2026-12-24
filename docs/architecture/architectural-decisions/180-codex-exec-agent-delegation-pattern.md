@@ -30,6 +30,10 @@ loaded skill and its adapters are no longer generated. It sits with the other Si
 `.agent/skills-under-assessment/sif/instruments/codex-helper/`, to be assessed with Sif as a whole. §4's
 statements that the skill is active and generated as a cross-tool adapter describe the state
 before that date. The `codex exec` delegation pattern this record decides is unchanged.
+**Amended**: 2026-12-24, as the human engineer approved on that date — §2 no longer gives the lack
+of a second consumer as a reason for deferring the richer surface, because code may be factored out
+at any time and a second consumer makes that due. The size is the reason that stays, and the
+deferral stands.
 
 ## Context
 
@@ -114,7 +118,7 @@ timeout, sandbox flag forwarding, and JSONL progress streaming;
 `extract`/`validate-brief` subcommands) was scoped but deferred during this
 ADR's experiment. The implementation was structurally large enough to fight
 the repo's complexity discipline (50-line function limit, 250-line file
-limit, complexity ≤8) for a feature that has no second consumer yet.
+limit, complexity ≤8).
 The deeper design exploration lives in
 `codex-exec-cli-deep-dive.plan.md`.
 Promotion of that plan is the trigger for adding `run`/`extract`/

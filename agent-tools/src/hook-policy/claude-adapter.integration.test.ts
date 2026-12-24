@@ -32,6 +32,7 @@ function contextFor(
     scopedBlocks: undefined,
     readPriorContent: () => null,
     isInOtherRepository: () => false,
+    primaryCheckout: { holds: () => false, defaultBranch: () => 'main' },
     ...overrides,
   };
 }
@@ -183,6 +184,25 @@ describe('bash route evaluation', () => {
       kind: 'deny-bash-pattern',
       entry: { pattern: 'git push --force' },
     });
+  });
+
+  it.each([
+    [{ cwd: '/repo' }, 'deny-bash-pattern'],
+    [{ cwd: '/lane' }, 'allow'],
+    [{}, 'allow'],
+  ])('judges a branch switch by the working directory of the payload: %j', async (cwd, kind) => {
+    const context = contextFor(
+      { tool_input: { command: 'git switch topic' }, ...cwd },
+      {
+        bashPatterns: [{ pattern: '<switch>', match: 'primary-branch-switch' }],
+        primaryCheckout: {
+          holds: (folder) => folder === '/repo',
+          defaultBranch: () => 'main',
+        },
+      },
+    );
+
+    await expect(bashRoute.evaluate(context)).resolves.toMatchObject({ kind });
   });
 });
 
