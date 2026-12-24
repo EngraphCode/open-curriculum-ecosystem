@@ -83,7 +83,7 @@ a Codex one.
    boundary assignment via comms (§1 cycle-overlap coordination rule
    and singleton-lane coordination rule).
 5. **Verify the inherited working-tree state with ONE elected
-   gate-runner**, never the Director (`inherited-tree.md` — required whenever any agent's team-start reports
+   gate-runner**, never the Coordinator (`inherited-tree.md` — required whenever any agent's team-start reports
    a non-clean inherited tree). One agent runs the relevant gates against
    the inherited state and posts a gate-state report to comms; all other
    agents wait for that report before opening source claims. No agent
@@ -94,7 +94,7 @@ a Codex one.
    The team-shaped intent-clarity moment is **coordination-resolution**
    (immediately after move 4 settles cycle / boundary assignment and
    move 5 reports a green inherited tree, or after the team has
-   coordinated a non-green response with its Director, or with the owner
+   coordinated a non-green response with its Coordinator, or with the owner
    where it has none), not session-open as in solo sessions. The rename must be surfaced BEFORE any
    significant implementation, source claim, or staging operation in
    move 7.
