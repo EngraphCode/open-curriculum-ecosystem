@@ -4,13 +4,14 @@
  *
  * @remarks
  * Reads the JSON object Claude Code passes on stdin and prints the statusline.
- * By default it renders a logo-column block with the Oak acorn mark on the left
- * and the segments to its right: the agent identity (with coordination glyphs),
- * the model, context % and working branch, the working location, and — in a team
- * checkout with linked worktrees — the shared coordination branch on its own row.
+ * It renders the agent identity (with coordination glyphs), the model, context %
+ * and working branch, the working location, and — in a team checkout with linked
+ * worktrees — the shared coordination branch on its own row.
  *
- * The logo style is read from `PRACTICE_STATUSLINE_LOGO` (`braille-sharp` default;
- * `braille`/`quad`/`sextant` alternatives; `none` for the two-line layout).
+ * A logo column stands to the left of these when a setting asks for one:
+ * `PRACTICE_STATUSLINE_ORG` names an organisation's logo, and
+ * `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` turns holiday logos on. `logo-choice.ts`
+ * decides, and the logos are data in `logos/`.
  * Setting `PRACTICE_STATUSLINE_LOG_FILE` to a `*.log` path appends each invocation's
  * raw stdin payload there for diagnosis (see `statusline-debug-log.ts`). The
  * agent-identity name (PDR-027) comes from the built `agent-identity` CLI. Git
@@ -38,12 +39,14 @@ import { fileURLToPath } from 'node:url';
 import { sessionIdPrefix } from '../collaboration-state/identity.js';
 import { parseCollaborationRegistry } from '../collaboration-state/state-parsers.js';
 import { type CollaborationRegistry } from '../collaboration-state/types.js';
-import { resolveLogoStyle } from './logo.js';
+import { localCalendarDay } from './logo-choice.js';
+import { type Logo } from './logo.js';
+import { BUILT_IN_LOGOS } from './logos/index.js';
 import { appendDebugLogEntry } from './statusline-debug-log.js';
 import { emitStatusline, type RenderInputs } from './statusline-emit.js';
 import { createFsFrameStore, LOGO_FRAME_STATE_DIR } from './statusline-frame-store.js';
 import { gatherGitFacts } from './statusline-git-io.js';
-import { isMotionDisabled, readAndAdvanceFrame } from './statusline-logo-cycle.js';
+import { redrawCount } from './statusline-logo-cycle.js';
 import { renderStatusline } from './statusline-render.js';
 import { gatherOwnerJobs } from './statusline-owner-jobs-io.js';
 import {
@@ -67,17 +70,18 @@ process.stdin.on('end', () => {
     emitStatusline(stdinBuffer, {
       env: process.env,
       nowIso: () => new Date().toISOString(),
+      today: () => localCalendarDay(new Date()),
+      catalogue: BUILT_IN_LOGOS,
       appendEntry: appendDebugLogEntry,
       render: renderFromInputs,
     }),
   );
 });
 
-function renderFromInputs(inputs: RenderInputs): string {
+function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string {
   const cwd = inputs.cwd ?? process.cwd();
   const identity = deriveIdentity(inputs.seed);
   const git = gatherGitFacts(cwd);
-  const logo = resolveLogoStyle(process.env.PRACTICE_STATUSLINE_LOGO);
   return renderStatusline(
     {
       identity,
@@ -102,7 +106,15 @@ function renderFromInputs(inputs: RenderInputs): string {
       ...gatherOwnerJobs(git.primaryRoot),
       effortLevel: inputs.effortLevel,
     },
-    { logo, logoFrame: resolveLogoFrame(logo, inputs.seed) },
+    {
+      logo,
+      logoFrame: redrawCount(
+        logo?.frames.length ?? 0,
+        process.env.PRACTICE_STATUSLINE_MOTION,
+        inputs.seed,
+        createFsFrameStore(LOGO_FRAME_STATE_DIR),
+      ),
+    },
   );
 }
 
@@ -116,28 +128,6 @@ function secondsUntil(resetsAtEpochSeconds: number | undefined): number | undefi
   return resetsAtEpochSeconds === undefined
     ? undefined
     : resetsAtEpochSeconds - Math.floor(Date.now() / 1000);
-}
-
-/**
- * Resolve the per-session render counter for the logo cycle. Only `braille-sharp`
- * cycles, and only when motion is not disabled and a session id is present; every
- * other case pins frame 0 and writes no state.
- *
- * @param logo - The resolved logo style.
- * @param sessionId - The Claude Code `session_id` (the `seed` input).
- * @returns The render counter to pass to the renderer.
- */
-function resolveLogoFrame(
-  logo: ReturnType<typeof resolveLogoStyle>,
-  sessionId: string | undefined,
-): number {
-  if (logo !== 'braille-sharp' || sessionId === undefined) {
-    return 0;
-  }
-  if (isMotionDisabled(process.env.PRACTICE_STATUSLINE_MOTION)) {
-    return 0;
-  }
-  return readAndAdvanceFrame(createFsFrameStore(LOGO_FRAME_STATE_DIR), sessionId);
 }
 
 function deriveIdentity(seed: string | undefined): string | undefined {

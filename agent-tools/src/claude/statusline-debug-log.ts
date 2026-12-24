@@ -107,28 +107,23 @@ export function resolveDebugLogConfig(
 }
 
 /**
- * The loud one-line warning for an `invalid` config, empty otherwise.
+ * The loud one-line warning about a setting.
  *
  * @remarks
- * Kept beside the resolver so the two halves of the fail-loud contract are
- * one tested unit: the adapter writes this line before ANY other outcome —
- * including a noop payload — because an operator who set the variable must
- * never read silence as "the harness sent nothing".
+ * The adapter writes this line before ANY other outcome — including a noop
+ * payload — because an operator who set a variable wrongly must never read
+ * silence as "the harness sent nothing".
  *
- * @param config - The resolved configuration.
+ * @param warning - What is wrong with the setting.
  * @param ansi - The escape sequences the adapter renders with (injected so
  * the formatter stays pure and the test asserts placement, not codes).
- * @returns The newline-terminated warning line, or `''` when there is
- * nothing to warn about.
+ * @returns The newline-terminated warning line.
  */
-export function invalidConfigWarningLine(
-  config: DebugLogConfig,
+export function configWarningLine(
+  warning: string,
   ansi: { readonly red: string; readonly bold: string; readonly reset: string },
 ): string {
-  if (config.kind !== 'invalid') {
-    return '';
-  }
-  return `${ansi.red}${ansi.bold}⚠ statusline: ${config.warning}${ansi.reset}\n`;
+  return `${ansi.red}${ansi.bold}⚠ statusline: ${warning}${ansi.reset}\n`;
 }
 
 /**

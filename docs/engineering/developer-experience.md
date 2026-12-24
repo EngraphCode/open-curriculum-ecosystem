@@ -98,8 +98,9 @@ state support, and deliberately drops what is absent.
   present; rendered only when the count is non-zero (silence is the
   honest default), and linked only when the register carries a
   `link:` header.
-- **The Oak logo column** — the acorn mark on the left (animated for
-  the default style; see the controls below).
+- **The logo column** — absent unless you ask for it in your own settings: the
+  Oak National Academy logo, and a Christmas tree from 1 December to 6 January
+  (see the controls below). Each moves one frame at each redraw.
 
 #### Why a segment may be absent
 
@@ -118,15 +119,31 @@ placeholders (a genuine `0` is a value and renders as `0%`):
 
 #### Environment controls
 
-Set per-machine in `.claude/settings.local.json` under `env`:
+Set per-machine in `.claude/settings.local.json` under `env`. This one shows
+the Oak National Academy logo, and holiday logos in their season:
 
-- `PRACTICE_STATUSLINE_LOGO` — logo style: `braille-sharp` (default),
-  `braille-sharp-compact`, `braille`, `quad`, `sextant`, or `none` to
-  hide the logo column (the identity, model/usage, and location rows
-  all still render).
+```json
+{
+  "env": {
+    "PRACTICE_STATUSLINE_ORG": "oak",
+    "PRACTICE_STATUSLINE_ENABLE_HOLIDAYS": "true"
+  }
+}
+```
+
+- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`.
+  Unset or blank, there is no logo. A name that matches none shows no logo
+  and a loud statusline warning that lists the names.
+- `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` — `true` (case-insensitive) shows a
+  holiday's logo while the holiday lasts, in place of the organisation's if
+  there is one. Christmas, from 1 December to 6 January by the computer's
+  local date, is the only holiday. Unset, blank or `false`, there are none;
+  any other value renders a loud statusline warning.
 - `PRACTICE_STATUSLINE_MOTION` — set to `off`, `static`, `none`, or
-  `reduce` (case-insensitive) to disable the logo animation cycle;
-  other values leave motion on.
+  `reduce` (case-insensitive) to hold the logo on its first frame; other
+  values leave motion on. The logo moves only when the statusline is
+  redrawn: on session events, and on the `refreshInterval` timer in
+  `.claude/settings.json`.
 - `PRACTICE_STATUSLINE_LOG_FILE` — the diagnosis log: a path ending `.log`
   (absolute, or relative to the project directory in `CLAUDE_PROJECT_DIR`)
   makes the adapter append one timestamped line per invocation carrying

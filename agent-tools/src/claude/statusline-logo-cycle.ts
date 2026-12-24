@@ -2,11 +2,11 @@
  * Per-session logo-frame cycling for the Claude Code statusline.
  *
  * @remarks
- * The statusline re-runs once per render event (new assistant message, compact,
- * mode change — debounced ~300 ms) and freezes when the conversation is idle.
- * Stepping the braille-sharp cycle one frame per render therefore gives a gentle,
- * self-limiting variation that stops on idle (no autonomous motion), suppressible
- * via `PRACTICE_STATUSLINE_MOTION`.
+ * A logo moves only when the statusline is redrawn: on each session event (a new
+ * assistant message, compaction, a mode change; at most one every 300 ms) and on
+ * the timer that `statusLine.refreshInterval` sets in `.claude/settings.json`.
+ * Each redraw steps the logo by one frame, so it goes on moving, slowly, while
+ * the conversation is idle. `PRACTICE_STATUSLINE_MOTION` holds it still.
  *
  * "One frame per render" needs a counter that survives the stateless per-render
  * process, persisted **per session** (keyed on `session_id`) so two windows never
@@ -112,4 +112,27 @@ export function readAndAdvanceFrame(store: FrameCounterStore, sessionId: string)
   const counter = parseFrameCounter(store.read(sessionId));
   store.write(sessionId, String(counter + 1));
   return counter;
+}
+
+/**
+ * The redraw count to draw a logo at. A logo with one frame has nothing to
+ * cycle: it, disabled motion and an absent session id each hold the first frame,
+ * and none of them reads or writes the store.
+ *
+ * @param frameCount - How many frames the logo has.
+ * @param motion - The raw `PRACTICE_STATUSLINE_MOTION` value.
+ * @param sessionId - The Claude Code `session_id`, when there is one.
+ * @param store - The injected counter store.
+ * @returns The session's redraw count, or 0 to hold the first frame.
+ */
+export function redrawCount(
+  frameCount: number,
+  motion: string | undefined,
+  sessionId: string | undefined,
+  store: FrameCounterStore,
+): number {
+  if (frameCount <= 1 || sessionId === undefined || isMotionDisabled(motion)) {
+    return 0;
+  }
+  return readAndAdvanceFrame(store, sessionId);
 }
