@@ -1,0 +1,58 @@
+[
+  {
+    "query": "We work in the Engraph fork. A reviewer found a real fault that this pull request will not fix. Where do I write it down so that it is not lost?",
+    "should_trigger": true
+  },
+  {
+    "query": "This is the Engraph fork. The move to the next major version of the test library has to wait until January. Where does that work go until then?",
+    "should_trigger": true
+  },
+  {
+    "query": "I was about to open a Linear issue for this, but we are on the Engraph fork. What do I do instead?",
+    "should_trigger": true
+  },
+  {
+    "query": "On the Engraph fork, where do we keep the release date and the version number for this piece of work?",
+    "should_trigger": true
+  },
+  {
+    "query": "The board has ninety cards, and only the person who made them can find anything. Sort it out.",
+    "should_trigger": true
+  },
+  {
+    "query": "The change to the booking form is approved. Put its steps in order, with a test for each, before anybody starts.",
+    "should_trigger": false
+  },
+  {
+    "query": "The reviewer left six comments on my pull request. Answer them and get it merged.",
+    "should_trigger": false
+  },
+  {
+    "query": "I ran the wrong command twice today because two scripts have almost the same name. Write down what we learned from it.",
+    "should_trigger": false
+  },
+  {
+    "query": "We are stopping for today. Make sure that the next person can pick up where we left off.",
+    "should_trigger": false
+  },
+  {
+    "query": "Raise a ticket for the slow search page, and make it wait for the index rebuild.",
+    "should_trigger": true
+  },
+  {
+    "query": "Three tickets on the board are still waiting for work that finished last week. Put them right.",
+    "should_trigger": true
+  },
+  {
+    "query": "This job is too big for one ticket. Split it into a parent and children, each small enough for one person.",
+    "should_trigger": true
+  },
+  {
+    "query": "We are on the Engraph fork, and the change to the booking form is approved. Put its steps in order before anybody starts.",
+    "should_trigger": false
+  },
+  {
+    "query": "This is the Engraph fork. Pull request 212 closes ticket BOOK-12, and its checks are green. Please merge it.",
+    "should_trigger": false
+  }
+]

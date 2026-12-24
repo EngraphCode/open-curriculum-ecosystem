@@ -45,7 +45,10 @@ const GITFILE = /^gitdir: ([^\r\n]+)[\r\n]*$/u;
  * The first directory, from `start` upward, that `found` names something for,
  * within {@link MAX_CLIMB} steps; `undefined` at the filesystem root or the cap.
  */
-function climb<T>(start: string, found: (directory: string) => T | undefined): T | undefined {
+export function climb<T>(
+  start: string,
+  found: (directory: string) => T | undefined,
+): T | undefined {
   let directory = start;
   for (let step = 0; step < MAX_CLIMB; step += 1) {
     const result = found(directory);

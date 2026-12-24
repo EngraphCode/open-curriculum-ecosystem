@@ -1,18 +1,18 @@
-import { basename, dirname, posix } from 'node:path';
+import { posix } from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { Ablation } from './args.js';
 import {
-  finalAnswerOf,
   parseRunnerResult,
-  planEvidenceCopies,
   scrubMachinePaths,
-  type EvidenceCopy,
   type PathReplacement,
   type RunnerResult,
 } from './evidence.js';
 import type { SuiteRecord } from './manifest.js';
+import type { DeclaredWrites } from './project.js';
+import { WRITE_GRANT } from './prompt-file.js';
+import { retainEvidence } from './retain.js';
 import type { SkillEvalsSeams } from './seams.js';
 import { plannedOnly } from './unplanned.js';
 import { runFailures, runNotes } from './verdicts.js';
@@ -61,15 +61,11 @@ function ablationFor(options: SuiteOptions, suite: SuiteName): Ablation {
   return suite === 'cases' ? options.ablation : 'none';
 }
 
-/** The runner's argv for one suite; `--scaffold` only when its selected cases declare workspace files. */
-function runnerArgs(
-  options: SuiteOptions,
-  pluginDir: string,
-  suite: SuiteName,
-  resultPath: string,
-  scaffold: boolean,
-): readonly string[] {
-  const scaffoldFlag = scaffold ? ['--scaffold'] : [];
+/** The runner's argv for one suite; `--scaffold` only when its selected cases declare workspace files, the grant of Write and Edit only when one of them writes. */
+function runnerArgs(input: SuiteRun, resultPath: string): readonly string[] {
+  const { options, pluginDir, suite } = input;
+  const scaffoldFlag = input.scaffold ? ['--scaffold'] : [];
+  const grant = input.writes.size > 0 ? WRITE_GRANT : [];
   const ceiling =
     options.maxCostUsd === undefined ? [] : ['--max-cost-usd', String(options.maxCostUsd)];
   const judge = options.judgeModel === undefined ? [] : ['--judge-model', options.judgeModel];
@@ -95,61 +91,8 @@ function runnerArgs(
     ...judge,
     ...model,
     ...scaffoldFlag,
+    ...grant,
   ];
-}
-
-/** The runner's scaffold root for a trace at `<root>/out/trace.jsonl`, or undefined when the path is not that shape. */
-function scaffoldRootOf(tracePath: string): string | undefined {
-  const root = dirname(dirname(tracePath));
-  return basename(root).startsWith('e-') && basename(dirname(tracePath)) === 'out'
-    ? root
-    : undefined;
-}
-
-function retainOne(
-  copy: EvidenceCopy,
-  outDir: string,
-  replacements: readonly PathReplacement[],
-  seams: SkillEvalsSeams,
-): Result<void, Error> {
-  const trace = seams.readText(copy.tracePath);
-  if (!trace.ok) {
-    return trace;
-  }
-  if (trace.value === undefined) {
-    return err(new Error(`the runner named a trace that is absent: ${copy.tracePath}`));
-  }
-  const written = seams.writeText(
-    posix.join(outDir, copy.traceTarget),
-    scrubMachinePaths(trace.value, replacements),
-    false,
-  );
-  if (!written.ok) {
-    return written;
-  }
-  const answer = `${scrubMachinePaths(finalAnswerOf(trace.value), replacements)}\n`;
-  const answerWritten = seams.writeText(posix.join(outDir, copy.answerTarget), answer, false);
-  if (!answerWritten.ok) {
-    return answerWritten;
-  }
-  const root = scaffoldRootOf(copy.tracePath);
-  return root === undefined ? ok(undefined) : seams.removeDir(root);
-}
-
-/** Retain every run's trace and answer, removing each runner scaffold once its trace is copied. */
-function retainEvidence(
-  result: RunnerResult,
-  outDir: string,
-  replacements: readonly PathReplacement[],
-  seams: SkillEvalsSeams,
-): Result<void, Error> {
-  for (const copy of planEvidenceCopies(result)) {
-    const retained = retainOne(copy, outDir, replacements, seams);
-    if (!retained.ok) {
-      return retained;
-    }
-  }
-  return ok(undefined);
 }
 
 /** What executing one suite needs. */
@@ -162,6 +105,8 @@ export interface SuiteRun {
   readonly cases: readonly string[];
   /** Whether the runner is asked to run the cases' scaffold scripts. */
   readonly scaffold: boolean;
+  /** The files the suite's cases are to write. */
+  readonly writes: DeclaredWrites;
   readonly replacements: readonly PathReplacement[];
 }
 
@@ -200,13 +145,7 @@ function readResult(
 /** Run one suite, retain its evidence under `outDir`, and describe it for the manifest. */
 export function executeSuite(input: SuiteRun): Result<SuiteRecord, Error> {
   const resultFile = `result-${input.suite}.json`;
-  const args = runnerArgs(
-    input.options,
-    input.pluginDir,
-    input.suite,
-    posix.join(input.pluginDir, resultFile),
-    input.scaffold,
-  );
+  const args = runnerArgs(input, posix.join(input.pluginDir, resultFile));
   const exitCode = invokeRunner(input, args);
   if (!exitCode.ok) {
     return exitCode;
@@ -223,12 +162,7 @@ export function executeSuite(input: SuiteRun): Result<SuiteRecord, Error> {
   if (!resultWritten.ok) {
     return resultWritten;
   }
-  const retained = retainEvidence(
-    result.value.parsed,
-    input.outDir,
-    input.replacements,
-    input.seams,
-  );
+  const retained = retainEvidence(input, result.value.parsed);
   if (!retained.ok) {
     return retained;
   }
@@ -246,5 +180,6 @@ export function executeSuite(input: SuiteRun): Result<SuiteRecord, Error> {
     partial: result.value.parsed.partial === true || exitCode.value === 2,
     failures: runFailures(result.value.parsed, scrub),
     notes: runNotes(result.value.parsed, scrub),
+    written: retained.value,
   });
 }
