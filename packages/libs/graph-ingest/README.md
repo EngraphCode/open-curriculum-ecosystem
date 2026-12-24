@@ -67,7 +67,8 @@ address given as a context is refused.
   but for the comments below. These are refused: a value left empty; an empty list that would leave no statement; a number that
   would not come back as it was typed (`007`, `4.0`, `1e-7`); an anchor, an alias
   or a tag of YAML; and a date or a time that there is not, or a time without its
-  zone, where the context gives the field that type.
+  zone or with more than nine digits after the point, where the context gives the
+  field that type.
 - **Comments.** YAML ends an unquoted text at a space and `#`, so
   `title: Mend issue #12` is refused: put the text in quotes. `#` with text hard
   against it, as in `#12`, is refused wherever YAML would take it for a comment. A
