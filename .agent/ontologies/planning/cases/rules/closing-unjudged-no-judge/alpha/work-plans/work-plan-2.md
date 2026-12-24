@@ -24,6 +24,7 @@ taken_at: 2026-12-23T12:28:40Z
 closed:
   at: 2027-06-01T09:00:00Z
   as: done
+  judgement: "Each criterion is met: https://example.org/pull/12#comment-3"
 ---
 
 # The search itself

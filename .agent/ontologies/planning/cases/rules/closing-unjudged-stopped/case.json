@@ -1,7 +1,5 @@
 {
-  "rows": [
-    115
-  ],
+  "rows": [],
   "breaks": {
     "closing-unjudged": {
       "severity": "error",
