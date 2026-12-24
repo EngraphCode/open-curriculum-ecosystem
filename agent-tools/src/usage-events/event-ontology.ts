@@ -8,26 +8,23 @@ import path from 'node:path';
 
 import type { JsonLdContext } from '@oaknational/graph-core/jsonld';
 import type { Quad } from '@oaknational/graph-core/term';
-import { parseTurtle } from '@oaknational/graph-ingest/turtle';
 import { check, type RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { getJsonValue, isJsonObject, parseJsonTextResult } from '../core/json.js';
+import { readTurtle, toRuleQuery } from '../plans/build-graph.js';
 import { noRuleIn, type CouldNotRunError } from '../plans/command-result.js';
 import {
-  LEFT_BY_MACOS,
   readOne,
-  readTree,
   type PlanFileSystem,
   type ReadError,
   type TextFile,
 } from '../plans/file-system.js';
+import { QUERY_ENDING, readRuleFolder } from '../plans/read-ontology.js';
 import { RULE_BASE } from './vocabulary.js';
 
 /** Where the ontology is, from the repository's root. */
 export const ONTOLOGY_FOLDER = '.agent/ontologies/usage-events';
-
-const QUERY_ENDING = '.rq';
 
 /** The ontology, read once for any number of events. */
 export interface EventOntology {
@@ -54,41 +51,13 @@ function readContext({ path: file, text }: TextFile): Result<JsonLdContext, Coul
     : err({ name: 'bad-context', message: `${file} has no @context that is an object.` });
 }
 
-function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], CouldNotRunError> {
-  const quads: Quad[] = [];
-  for (const { path: file, text } of files) {
-    const parsed = parseTurtle(text);
-    if (!parsed.ok) {
-      const { error } = parsed;
-      const why =
-        error.kind === 'turtle-syntax'
-          ? error.message
-          : `a ${error.termType} cannot be the ${error.position} of a statement`;
-      return err({ name: 'bad-turtle', message: `${file}: ${why}` });
-    }
-    quads.push(...parsed.value.dataset);
-  }
-  return ok(quads);
-}
-
-/** A query has the name of its file. */
-function toRuleQuery({ path: file, text }: TextFile): RuleQuery {
-  return { rule: `${RULE_BASE}${path.posix.basename(file, QUERY_ENDING)}`, text };
-}
-
-/** Read a folder of rules. What is no rule there is refused, since it may be one under another ending. */
+/** Read a folder of rules, which has to hold one at least. */
 async function readRules(
   fileSystem: PlanFileSystem,
   folder: string,
   ending: string,
 ): Promise<Result<readonly TextFile[], CouldNotRunError>> {
-  const files = await readTree(
-    fileSystem,
-    folder,
-    (name) => name.endsWith(ending),
-    (name) =>
-      name === LEFT_BY_MACOS ? undefined : `is no rule: each file there ends in ${ending}.`,
-  );
+  const files = await readRuleFolder(fileSystem, folder, ending);
   return files.ok && files.value.length === 0 ? err(noRuleIn(folder)) : files;
 }
 
@@ -148,7 +117,7 @@ export async function readEventOntology(
         context: context.value,
         terms: terms.value,
         shapes: shapes.value,
-        ruleQueries: queries.value.map(toRuleQuery),
+        ruleQueries: queries.value.map((file) => toRuleQuery(file, RULE_BASE)),
       })
     : queries;
 }
