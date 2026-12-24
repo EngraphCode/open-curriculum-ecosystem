@@ -92,9 +92,9 @@ branch from becoming the new branch's upstream.
 
 The draft pull request opens under the bot's identity straight after the first
 records commit is pushed, because GitHub refuses a pull request with no commits
-ahead of its base (2026-09-27). Then post the branch's name on the canonical
-comms stream, so that a second session with records uses this branch and cuts no
-other.
+ahead of its base (2026-09-27). Then tell every other live seat the
+branch's name, by direct message or on the canonical comms stream, so that a second
+session with records uses this branch and cuts no other.
 
 ## When this fires
 

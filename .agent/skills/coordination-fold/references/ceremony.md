@@ -44,24 +44,30 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    printed order before committing. Continuity records are edited in the
    coordination worktree by every seat while the fold snapshots them: each later
    edit re-dirties it, so the closing seat commits the continuity records LAST, and
-   an edit made after the merge goes by a lane pull request. A settings file the harness rewrites is
+   an edit made after the fold's merge goes on the branch of its writer's work, or on
+   the next coordination branch; a deletion that waited for the fold goes by its own
+   pull request, as the skill's core says. A settings file the harness rewrites is
    held out of the sweep until its contract is verified or the owner rules on it;
    each hold is its own — a later harness rewrite is a new hold, never a
    continuation of an earlier one — and the hold's outcome (verified, or ruled and
    landed) is recorded on the live snapshot in the Director's handoff, never here.
-5. Commit the fold entry on the folding branch, by pathspec, then push with a 600s
+5. Commit the fold entry on the folding branch, by pathspec, then push by the route
+   [`pr-lifecycle` phase 1](../../change-custody/pr-lifecycle/references/phase-1-before-opening.md)
+   gives (item 2, or its block for a push of Markdown alone), with a 600s
    timeout; exit codes in-band and unpiped — a piped `$?` reads the pipe's tail,
    not the push.
    The fold entry is a dated block under Next Safe Steps in the tracked continuity
-   index (`.agent/memory/operational/repo-continuity.md`), the pickup path for any
+   index (`.agent/memory/operational/repo-continuity.md`), where it replaces the last
+   fold's block; it is the pickup path for any
    checkout, since the machine-local record is finer grain that a seat elsewhere
    cannot read (a reviewer found the pickup map unreachable when the journal had
    stopped two days earlier, 2026-09-08). It is a few lines of state, the fold's
    pull request and the product-gravity line, and never a narrative of the fold:
    every sentence written here is a claim the fold's reviewers price. It carries no
    merge sha, which does not exist when it is written.
-6. Mark the branch's draft PR ready as the fold PR, under BOT identity
-   (mint per merge-bot discipline).
+6. Mark the branch's draft PR ready as the fold PR with
+   `pnpm agent-tools merge-bot pull-request ready --pr <n>`, which acts as the
+   bot and mints its own token.
    The body carries the **product-gravity line** (rule Action 3):
    `moved for teachers: … / moved for the Practice: …` — honest, no
    quota, drift made glanceable. The description uses the template's §Scope
@@ -79,11 +85,14 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    request does: every reported check green, required by the default
    branch's rules or not; every status context those rules require green by
    name, read from the rules at run time; zero unresolved review threads;
-   MERGEABLE; one review of any commit of the pull request; no requested
+   MERGEABLE; one review of any commit of the pull request, or a local
+   review bound to its head; no requested
    review unfinished (the merge boundary's first condition,
    [`pr-lifecycle`](../../change-custody/pr-lifecycle/references/review-round-state-machine.md)
    item 5). A fold that nobody has reviewed is
-   refused, and the seat obtains one review
+   refused unless the seat gives its reason for none
+   (`--no-review-reason-file`); where the fold's complexity justifies a
+   review, the seat obtains one
    ([`pr-lifecycle`](../../change-custody/pr-lifecycle/references/phase-2-description.md)
    Phase 2's review request policy: a GitHub review on an assessment of
    risk, a local review where one can be made). Each finding is
@@ -146,15 +155,16 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    only the local proof runs. The coordination worktree still holds the folded
    branch, and git refuses to delete a branch that is checked out, so once the
    proof holds, and immediately before the delete, that worktree detaches:
-   `git switch --detach <base>`, with the base that the script printed, run in it. The detach is announced on the stream
-   first and made when no seat has said it is mid-commit there. It carries
-   uncommitted files across, and refuses rather than overwrite one. Then delete
-   the branch locally by plain branch deletion, and, when the script printed `probe: 0`,
-   remotely by the bot's API delete
-   (`DELETE repos/{owner}/{repo}/git/refs/heads/<branch>`; a
-   `git push --delete` runs the full pre-push gate), each read back
-   absent. A tip that reads unmerged holds commits made after the merge:
-   surface it, never delete it. They go by a lane pull request, from a branch
+   `git switch --detach <base>`, with the base that the script printed, run in it. Every other live seat is told
+   first, and the detach is made when none has said it is mid-commit there. It carries
+   uncommitted files across, and refuses rather than overwrite one. Then run
+   `pnpm agent-tools merge-bot retire --branch <folded branch>` in it: it proves
+   each name of the branch merged, deletes the remote branch as the bot and then
+   the local one, and reads the remote back
+   ([`deletions-never-ride-a-push`](../../../rules/deletions-never-ride-a-push.md)).
+   A tip that reads unmerged holds commits made after the merge, or the fold was
+   merged by a squash: surface it, never delete it. Commits made after the merge
+   go by a lane pull request, from a branch
    cut at that tip, and the folded branch is deleted once that has merged and
    the proof holds (four record commits reached a folded branch after the owner merged its
    fold PR by hand, 2026-09-26; one instance). After the merge, nothing is
@@ -185,12 +195,12 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    tooling (renders, watchers, sends) is one contract behind — cosmetic for
    render-time formats, load-bearing the day a change alters event files (worked
    instance 2026-08-01: cross-branch format skew read as read-model drift).
-10. **Refresh every branch-labelled surface**: stop the heartbeat loop that carries
-    the folded branch's `--branch` label, and re-arm it with the branch the seat
-    works on next; append the fold entry, now with the merge sha, to the Director
-    seated block, where a Director is seated; broadcast the fold on the canonical
-    comms stream, so that every seat knows the branch is gone and where its records
-    go. Then read the fold's clock from the API, never from the seat's sense of time:
+10. **Refresh every branch-labelled surface**: where a heartbeat loop is armed, stop
+    the one that carries the folded branch's `--branch` label, and re-arm it with the
+    branch the seat works on next; append the fold entry, now with the merge sha, to the Director
+    seated block, where a Director is seated; tell every other live seat of
+    the fold, by direct message or on the canonical comms stream, so that each knows
+    the branch is gone and where its records go. Then read the fold's clock from the API, never from the seat's sense of time:
     `pnpm --silent agent-tools coordination fold-clock --pr <fold PR>`
     prints one line (the ready-mark, checks green on the same required
     contexts the door reads, each vendor round, the merge, every interval in
