@@ -3,6 +3,8 @@
  * that a session sees, with the computer's readings injected. Finding the
  * primary checkout with git, and reading the file, are not proved here.
  */
+import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { gatherSessionMarks, type SessionMarksReadings } from './statusline-session-marks-io.js';
@@ -37,16 +39,16 @@ const COLOUR = new RegExp(String.raw`${String.fromCodePoint(27)}\[[0-9;]*m`, 'g'
 
 /** A computer whose one `lead.txt` is in the primary checkout that the project's worktree belongs to. */
 const computerWith = (leadFile: string): SessionMarksReadings => ({
-  primaryCheckoutOf: () => '/work/primary',
+  primaryCheckoutOf: () => '/srv/primary',
   readText: (path) =>
-    new Map([['/work/primary/.agent/state/collaboration/lead.txt', leadFile]]).get(path),
+    new Map([[join('/srv/primary', '.agent/state/collaboration/lead.txt'), leadFile]]).get(path),
 });
 
 /** The whole statusline that a session sees, without its colours. */
 const statuslineOf = (
   sessionPrefix: string | undefined,
   readings: SessionMarksReadings,
-  projectDir: string | undefined = '/work/worktree',
+  projectDir: string | undefined = '/srv/worktree',
 ): string =>
   renderStatusline({
     ...PARTS,
@@ -124,7 +126,7 @@ describe('the marks for the Lead and for a finished job', () => {
   });
 
   it('shows no mark when there is no file', () => {
-    const noFile = { primaryCheckoutOf: () => '/work/primary', readText: () => undefined };
+    const noFile = { primaryCheckoutOf: () => '/srv/primary', readText: () => undefined };
     expect(statuslineOf('a1b2c3', noFile)).toBe(unmarked('a1b2c3'));
   });
 
@@ -139,7 +141,7 @@ describe('the marks for the Lead and for a finished job', () => {
     const plain = renderStatusline({ ...parts, sessionMarks: undefined });
     for (const sessionMarks of [
       gatherSessionMarks(undefined, 'a1b2c3', readings),
-      gatherSessionMarks('/work/worktree', undefined, readings),
+      gatherSessionMarks('/srv/worktree', undefined, readings),
     ]) {
       expect(renderStatusline({ ...parts, sessionMarks })).toBe(plain);
     }

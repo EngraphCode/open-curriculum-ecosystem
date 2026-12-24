@@ -76,8 +76,9 @@ state support, and deliberately drops what is absent.
     (be collision-aware);
   - 🪶 — a live ArcAngel rapid-comms channel involves this session.
 
-  Two marks may follow the name: `Lead` on the Lead Coordinator's own session, and `finished: <job>` on a session whose job the
-  Lead Coordinator has signed off. See
+  Two marks may follow the name: `Lead` on the Lead Coordinator's own
+  session, and `finished: <job>` on a session whose job the Lead Coordinator
+  has signed off. See
   [Where the two marks come from](#where-the-two-marks-come-from).
 
 - **Model and usage row** — the model name, then the usage gauges:
