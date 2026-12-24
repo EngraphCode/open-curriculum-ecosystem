@@ -10,6 +10,7 @@ import {
   type ArgvPatternSpec,
 } from './argv-pattern.js';
 import { readGitGlobalOptions } from './git-global-reading.js';
+import { receivedWords } from './received-words.js';
 import { basename } from '../shell/interpreter-script.js';
 import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 
@@ -158,9 +159,11 @@ function isSubcommandOf(words: readonly ShellWord[], index: number): boolean {
  * (after `sudo`, `xargs`, `find -exec`, …) and is not another known
  * command's subcommand. A later twin of the command name that is really an
  * operand (`rm -- rm -rf x` deletes three files) can over-match; PDR-044
- * licenses that cost, and it is the deny direction.
+ * licenses that cost, and it is the deny direction. A redirection and its target
+ * are the shell's wherever they stand, so they are taken out before anything is read.
  */
-function invocationInSegment(words: readonly ShellWord[], spec: ArgvPatternSpec): boolean {
+function invocationInSegment(given: readonly ShellWord[], spec: ArgvPatternSpec): boolean {
+  const words = receivedWords(given);
   let tried = 0;
   for (const [index, word] of words.entries()) {
     if (basename(word.text) !== spec.command || isSubcommandOf(words, index)) {

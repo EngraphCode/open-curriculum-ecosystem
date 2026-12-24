@@ -5,6 +5,7 @@ import {
   addLiteral,
   endSegment,
   endWord,
+  endWordAtRedirection,
   endWordBeforeRedirection,
   lastCharacter,
   startScan,
@@ -141,7 +142,7 @@ function scanHeredoc(command: string, index: number, state: ScanState): number |
   const [heredoc, next] = operator;
   state.heredocs.push(heredoc);
   // The operator is its own token, so `rm<<EOT -rf` is `rm` `<<EOT` `-rf`.
-  endWord(state);
+  endWordAtRedirection(state);
   state.words.push({ text: (heredoc.stripTabs ? '<<-' : '<<') + heredoc.delimiter, nested: [] });
   return next;
 }

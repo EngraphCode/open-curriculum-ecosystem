@@ -124,7 +124,8 @@ Failure semantics:
   What `argv` sees: the words as the command receives them (quotes removed,
   so `rm '-rf'` is a forced removal and `"rm -rf"` is one word that invokes
   nothing; the ANSI-C `$'…'` form is a quote whose escapes are decoded; a
-  backslash-newline continues the line); one shell segment at a time
+  backslash-newline continues the line; a redirection and its target are the
+  shell's, so neither is an operand, wherever it stands); one shell segment at a time
   (`&&`, `||`, `|`, `;`, `&`, newline, a bare parenthesis — so a function
   body and a brace group on their own lines are read, while a here-document
   body is the command's data and is dropped, except the substitutions the
