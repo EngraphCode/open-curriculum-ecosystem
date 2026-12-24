@@ -1,0 +1,47 @@
+{
+  "rows": [
+    7,
+    129
+  ],
+  "breaks": {
+    "over-size": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-2.md",
+        "alpha/delivery-plans/delivery-plan-3.md",
+        "alpha/delivery-plans/delivery-plan-4.md",
+        "alpha/initiatives/initiative-4.md",
+        "alpha/strategic-plans/strategic-plan-3.md",
+        "alpha/work-plans/work-plan-8.md",
+        "beta/initiatives/initiative-3.md",
+        "beta/strategic-plans/strategic-plan-4.md"
+      ]
+    },
+    "page-summary": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-2.md",
+        "alpha/delivery-plans/delivery-plan-3.md",
+        "alpha/delivery-plans/delivery-plan-4.md",
+        "alpha/initiatives/initiative-4.md",
+        "alpha/strategic-plans/strategic-plan-3.md",
+        "alpha/work-plans/work-plan-8.md",
+        "beta/initiatives/initiative-3.md",
+        "beta/strategic-plans/strategic-plan-4.md"
+      ]
+    },
+    "page-title": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-2.md",
+        "alpha/delivery-plans/delivery-plan-3.md",
+        "alpha/delivery-plans/delivery-plan-4.md",
+        "alpha/initiatives/initiative-4.md",
+        "alpha/strategic-plans/strategic-plan-3.md",
+        "alpha/work-plans/work-plan-8.md",
+        "beta/initiatives/initiative-3.md",
+        "beta/strategic-plans/strategic-plan-4.md"
+      ]
+    }
+  }
+}

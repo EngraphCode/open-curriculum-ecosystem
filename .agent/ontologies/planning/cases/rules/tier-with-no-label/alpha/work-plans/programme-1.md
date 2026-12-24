@@ -24,9 +24,6 @@ taken_by:
   role: Implementer
   agent: sample-agent-1
 taken_at: 2026-12-23T10:28:40Z
-closed:
-  at: 2026-12-23T10:52:15Z
-  as: done
 ---
 
 # The words for soil and light

@@ -102,8 +102,8 @@ direction for claim adoption, buffer-drain ownership, and any
 
 ### Peers and the Director
 
-Agents collaborate as reasoning peers. Where a Director (also called the
-coordinator) is held, its role and the routing between seats are defined in
+Agents collaborate as reasoning peers, Coordinators of different lanes among
+them. Where a Coordinator is held, its role and the routing between seats are defined in
 [`.agent/sub-agents/roles.md`](../sub-agents/roles.md); where none is held,
 peers coordinate with each other and each seat is the owner-interface.
 

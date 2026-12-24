@@ -440,7 +440,7 @@ this way produces cleaner boundaries and simpler classification.
   read-side dual is the pattern `timing-artefact-read-as-state`.
 - **At most one holder, and for continuously owned authority exactly
   one** - a singleton-authority state never has two holders. A
-  continuously owned authority (a coordinator role, a document root's
+  continuously owned authority (a live lane's Coordinator, a document root's
   theme, a shared index between windows' owner) has exactly one holder at
   all times, never zero; a windowed authority (a commit window on
   `git:index/head`) has one holder while it is open and none between
