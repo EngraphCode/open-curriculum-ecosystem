@@ -2,11 +2,11 @@
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
-# For a plan that is only named, keep `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, and, where it serves, `place` and `advances`, and of the headings only Intent.
+# For a plan that is only named, keep `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, and, where it serves, `place` and `advances`, and of the page only the title, the summary and Intent.
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: DeliveryPlan
-# The name by which people know the plan. It is held here and not repeated on the page.
+# The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter.
 # A delivery plan has exactly one `title`, in words. Put one that is a number in quotes.
 title:
 # The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out.
@@ -177,10 +177,18 @@ edges:
     result:
 ---
 
+#
+
+<!--
+The title, the same as `title` above, letter for letter.
+Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
+On a plan that is only named, how is what is known so far.
+-->
+
 ## Intent
 
 <!--
-What the delivery plan sets out to bring about.
+What the delivery plan takes on and what it leaves to others, beyond what the summary says. On a plan that is only named, also what is open and what it waits for.
 A delivery plan has a section `## Intent` with text in it, also when it is only named. Add the heading, or write the text under it.
 -->
 

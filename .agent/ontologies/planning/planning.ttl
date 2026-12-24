@@ -53,7 +53,7 @@ plan:StrategicPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
 plan:DeliveryPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
   rdfs:label "Delivery plan"@en ;
   skos:definition "The steering of a set of work plans. It delivers a result its users can use, or evidence that changes the decision to continue, reshape or stop its strategic plan."@en ;
-  skos:scopeNote "For a plan that is only named, keep `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, and, where it serves, `place` and `advances`, and of the headings only Intent."@en .
+  skos:scopeNote "For a plan that is only named, keep `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, and, where it serves, `place` and `advances`, and of the page only the title, the summary and Intent."@en .
 
 plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
   rdfs:label "Work plan"@en ;
@@ -383,7 +383,7 @@ plan:JobCard plan:maxLines 60 ; plan:maxCharacters 4000 .
 
 plan:title a owl:DatatypeProperty ;
   rdfs:label "title"@en ;
-  skos:definition "The name by which people know the plan. It is held here and not repeated on the page."@en ;
+  skos:definition "The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter."@en ;
   rdfs:domain plan:Plan ; rdfs:range xsd:string .
 
 plan:number a owl:DatatypeProperty ;
@@ -774,7 +774,7 @@ plan:theVision a owl:ObjectProperty ;
 
 plan:changeWanted a owl:ObjectProperty ;
   rdfs:label "The change wanted"@en ;
-  skos:definition "What would be different in the world."@en ;
+  skos:definition "What would be different in the world, in the detail that the summary leaves out."@en ;
   rdfs:domain plan:Initiative ; rdfs:range plan:Section .
 
 plan:forWhom a owl:ObjectProperty ;
@@ -789,7 +789,7 @@ plan:howSeen a owl:ObjectProperty ;
 
 plan:outcome a owl:ObjectProperty ;
   rdfs:label "Outcome"@en ;
-  skos:definition "The one result on which the strategic plan bets."@en ;
+  skos:definition "The one result on which the strategic plan bets, stated closely enough to judge whether it was reached. The summary gives it in short."@en ;
   rdfs:domain plan:StrategicPlan ; rdfs:range plan:Section .
 
 plan:notDone a owl:ObjectProperty ;
@@ -811,7 +811,7 @@ plan:whenItStops a owl:ObjectProperty ;
 
 plan:intent a owl:ObjectProperty ;
   rdfs:label "Intent"@en ;
-  skos:definition "What the delivery plan sets out to bring about."@en ;
+  skos:definition "What the delivery plan takes on and what it leaves to others, beyond what the summary says. On a plan that is only named, also what is open and what it waits for."@en ;
   rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Section .
 
 plan:riskiestAssumption a owl:ObjectProperty ;
@@ -821,7 +821,7 @@ plan:riskiestAssumption a owl:ObjectProperty ;
 
 plan:job a owl:ObjectProperty ;
   rdfs:label "Job"@en ;
-  skos:definition "What the Implementer is to do."@en ;
+  skos:definition "What the Implementer is to do, step by step where the order matters. The summary gives it in short."@en ;
   rdfs:domain plan:WorkPlan ; rdfs:range plan:Section .
 
 plan:inputs a owl:ObjectProperty ;

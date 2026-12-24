@@ -2,8 +2,9 @@
  * The text of a tier's template, from its entries.
  *
  * Every value is left empty, since the loader refuses an empty value and names its line, where a
- * sample would pass and stay. What an author is told of a field or a heading is the ontology's: words
- * that do not make it clear are mended there, and never here.
+ * sample would pass and stay. What an author is told of a field or a section is the ontology's: words
+ * that do not make it clear are mended there, and never here. The words of the opening are here, since
+ * they are the same for every tier.
  *
  * @packageDocumentation
  */
@@ -14,6 +15,17 @@ const HEAD = [
   'Fill in every value left empty, or take out the field, the entry or the heading where its words let you.',
   'Then take out these comments and those of the page.',
   'Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.',
+];
+/** The title and the summary. The heading is left empty, so a template that nobody filled in is refused. */
+const OPENING = [
+  '',
+  '#',
+  '',
+  '<!--',
+  'The title, the same as `title` above, letter for letter.',
+  'Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.',
+  'On a plan that is only named, how is what is known so far.',
+  '-->',
 ];
 /** `id` is RDF's own, so the ontology has no words for it. */
 const ID_WORDS = 'A random UUID in lower case, written once, such as `uuidgen` gives.';
@@ -78,7 +90,7 @@ function headingLines(heading: TemplateEntry): readonly string[] {
   return ['', `## ${heading.word}`, '', '<!--', ...wordsOf(heading), '-->'];
 }
 
-/** Write the template of a tier: its front matter, with the words of each field above it, and its headings. */
+/** Write the template of a tier: its front matter, with the words of each field above it, its opening, and its headings. */
 export function renderTemplate({ type, note, fields, headings }: TierEntries): string {
   const head = [...HEAD, ...(note === undefined ? [] : [note]), ID_WORDS];
   const lines = [
@@ -88,6 +100,7 @@ export function renderTemplate({ type, note, fields, headings }: TierEntries): s
     `type: ${type}`,
     ...fields.flatMap(fieldLines),
     '---',
+    ...OPENING,
     ...headings.flatMap(headingLines),
   ];
   return `${lines.join('\n')}\n`;

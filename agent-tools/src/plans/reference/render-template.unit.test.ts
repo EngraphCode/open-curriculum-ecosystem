@@ -109,6 +109,14 @@ agreed:
   where:
 ---
 
+#
+
+<!--
+The title, the same as \`title\` above, letter for letter.
+Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
+On a plan that is only named, how is what is known so far.
+-->
+
 ## Why grow it
 
 <!--
@@ -133,7 +141,7 @@ const BARE: TierEntries = {
 };
 
 describe('the text of a template', () => {
-  it('has every field with its words above it, and then every heading', () => {
+  it('has every field with its words above it, then the opening, and then every heading', () => {
     expect(renderTemplate(GARDEN)).toBe(GARDEN_TEXT);
   });
 
