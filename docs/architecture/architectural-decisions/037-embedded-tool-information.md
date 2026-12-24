@@ -4,6 +4,11 @@
 
 Superseded by ADR-038 - Compilation-Time Revolution
 
+## Amendment Log
+
+- **2025-10-28**: one `invoke` and Zod schemas replaced the two-executor pattern
+  that Resolution named ([ADR-038](038-compilation-time-revolution.md), Amendment Log).
+
 ## Context
 
 The MCP (Model Context Protocol) server needs to map tool names to SDK operations while preserving complete type information. Previous approaches attempted to maintain separate mapping structures (MCP_TOOL_MAP, TOOL_EXECUTORS, PARAM_VALIDATORS) but encountered fundamental TypeScript limitations:
@@ -154,7 +159,7 @@ TypeScript cannot narrow correlated union types through dynamic dispatch. When a
 This ADR has been superseded by ADR-038: Compilation-Time Revolution, which solves the TypeScript limitation by:
 
 1. **Embedding all validation logic** at compile time into each tool file
-2. **Using a two-executor pattern** that handles unknown → validated → executed flow
+2. **Validating, then calling one `invoke`**: the unknown → validated → executed flow
 3. **Eliminating dynamic dispatch** entirely - each tool knows its exact path/method
 4. **Achieving zero type assertions** through compile-time code generation
 

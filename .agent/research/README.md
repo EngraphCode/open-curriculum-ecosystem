@@ -134,7 +134,7 @@ Research on AI integration, MCP tools, and agent patterns.
 | └─ [safety-patterns.md](aila-modular-extraction/safety-patterns.md) | Content safety | |
 | [mcp_agent_guidance_provision.md](mcp_agent_guidance_provision.md) | MCP agent guidance | Tool descriptions for AI agents |
 | [public-alpha-teacher-workflows-concept-exploration.md](public-alpha-teacher-workflows-concept-exploration.md) | Public-alpha teacher workflows through MCP | Natural-language entry, agent-facing workflow delivery, teacher authority, and a localisation gradient |
-| [mcp-sdk-type-reuse-investigation.md](mcp-sdk-type-reuse-investigation.md) | MCP SDK types | |
+| [mcp-sdk-type-reuse-investigation.md](mcp-sdk-type-reuse-investigation.md) | MCP SDK types (history) | |
 | [mcp-tool-description-schema-flow-analysis.md](mcp-tool-description-schema-flow-analysis.md) | Tool schema flow (history) | |
 | [openai_claude_gemini_apps_sdk_comparison.md](openai_claude_gemini_apps_sdk_comparison.md) | AI SDK comparison | OpenAI, Claude, Gemini patterns |
 | [openai-app-ui.research.md](openai-app-ui.research.md) | OpenAI app UI | |

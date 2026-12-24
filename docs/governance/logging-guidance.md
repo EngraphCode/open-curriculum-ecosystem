@@ -296,7 +296,7 @@ const logger = new UnifiedLogger({
 **When to use:**
 
 - Node.js backend services
-- Stdio MCP server (file logging required)
+- A stdio MCP server, if one is built (file logging required); the repository has none today
 - CLI tools and scripts
 - Any code that needs file logging
 
@@ -380,50 +380,6 @@ export function createHandler(logger: Logger) {
       res.status(500).json({ error: 'Internal server error' });
     }
   };
-}
-```
-
-### Stdio Server Pattern
-
-Correlation IDs are generated per tool invocation. Pass to all operations:
-
-```typescript
-import { generateCorrelationId, createChildLogger } from './correlation.js';
-import { normalizeError, startTimer } from '@oaknational/logger/node';
-
-async function executeTool(toolName: string, args: unknown, config: RuntimeConfig) {
-  // Generate correlation ID for this execution
-  const correlationId = generateCorrelationId();
-
-  // Create child logger
-  const toolLogger = createChildLogger(logger, correlationId, config);
-
-  // Start timing
-  const timer = startTimer();
-
-  toolLogger.info('Tool execution started', { toolName, correlationId });
-
-  try {
-    const result = await actualToolExecution(toolName, args);
-    const duration = timer.end();
-
-    toolLogger.info('Tool execution completed', {
-      toolName,
-      correlationId,
-      duration: duration.formatted,
-      durationMs: duration.ms,
-    });
-
-    return result;
-  } catch (error) {
-    const duration = timer.end();
-    toolLogger.error('Tool execution failed', normalizeError(error), {
-      toolName,
-      correlationId,
-      duration: duration.formatted,
-    });
-    throw error;
-  }
 }
 ```
 
@@ -894,7 +850,7 @@ import {
   type Timer,
 } from '@oaknational/logger';
 
-// Node.js sinks (Stdio server, CLI tools)
+// Node.js sinks (CLI tools)
 import { createNodeStdoutSink, createNodeFileSink } from '@oaknational/logger/node';
 ```
 

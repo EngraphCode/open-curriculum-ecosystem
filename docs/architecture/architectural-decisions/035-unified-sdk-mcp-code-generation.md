@@ -4,6 +4,13 @@
 
 Accepted - Enhanced by ADR-038 (Compilation-Time Revolution)
 
+## Amendment Log
+
+- **2025-10-28**: one `invoke` and Zod schemas replaced the two-executor pattern
+  ([ADR-038](038-compilation-time-revolution.md), Amendment Log).
+- **2026-04-12**: the stdio workspace that References pointed to was removed
+  ([ADR-128](128-stdio-workspace-retirement-and-http-transport-consolidation.md)).
+
 ## Context
 
 The MCP server and SDK were treating code generation as separate concerns, leading to:
@@ -138,7 +145,7 @@ The principles of this ADR remain valid and have been successfully implemented t
 The unified generation pipeline now produces:
 
 1. **Self-contained tool files** with embedded validation
-2. **Two-executor pattern** for type-safe execution
+2. **One `invoke` per tool**, which a generated runtime calls with validated arguments
 3. **Complete type definitions** with no runtime dependencies
 4. **Zero type assertions** throughout the system
 
@@ -159,4 +166,3 @@ The unified generation pipeline now produces:
 - Data-driven refinement: `.agent/plans/data-driven-mcp-code-generation.md`
 - Compilation-time plan: `.agent/plans/compilation-time-revolution-plan.md`
 - Logger pattern: `ecosystem/histoi/histos-logger/src/log-levels.ts`
-- MCP server: `ecosystem/psycha/oak-curriculum-mcp-stdio/`

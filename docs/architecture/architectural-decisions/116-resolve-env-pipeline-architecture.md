@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (Revised 2026-02-26; Amended 2026-05-10)
+Accepted (Revised 2026-02-26; Amended 2026-04-12 and 2026-05-10)
 
 **Supersedes**: [ADR-016 (dotenv for configuration)](016-dotenv-for-configuration.md)
 
@@ -17,6 +17,10 @@ Accepted (Revised 2026-02-26; Amended 2026-05-10)
 > bridge for unmigrated consumers, removed once every consumer migrates.
 > Warnings-channel handling rides on the typed sink list rather than a
 > separate mode value.
+>
+> **Amendment note (2026-04-12)**: The standalone stdio workspace, one
+> consumer of this pipeline, was removed
+> ([ADR-128](128-stdio-workspace-retirement-and-http-transport-consolidation.md)).
 >
 > **Revision note (2026-02-26)**: Expanded to five-source hierarchy with
 > app-root discovery via `findAppRoot` (nearest `package.json`). This
@@ -105,7 +109,7 @@ This eliminates runtime type checks for Clerk key presence throughout the applic
 
 When validation fails on a Vercel deployment (`processEnv.VERCEL === '1'`), the error message includes deployment-specific guidance listing only the keys that actually caused validation failures (extracted from the Zod issue paths) and directing the developer to configure them in the Vercel project settings (Settings → Environment Variables). Keys that are absent but optional are reported in the general diagnostics for context but excluded from the actionable Vercel guidance.
 
-Callers that require a repo root (STDIO server, smoke tests, build-time scripts) check the return value and fail-fast with a context-appropriate error message.
+Callers that require a repo root check the return value and fail-fast with a context-appropriate error message.
 
 ## Rationale
 
@@ -133,7 +137,7 @@ Callers that require a repo root (STDIO server, smoke tests, build-time scripts)
 - `findRepoRoot()` and `findAppRoot()` add filesystem traversal at startup (mitigated: only called once, traversal is bounded)
 - The `superRefine` pattern for conditional keys requires Zod-specific knowledge
 - Dual `readEnv` (legacy, throws) and `resolveEnv` (new, returns Result) paths coexist during migration
-- Callers that genuinely require a repo root (STDIO server, build scripts) must check `findRepoRoot`'s return value and provide their own error handling
+- Callers that genuinely require a repo root must check `findRepoRoot`'s return value and provide their own error handling
 
 ## Implementation
 
@@ -142,7 +146,6 @@ Callers that require a repo root (STDIO server, smoke tests, build-time scripts)
 - **Shared schemas**: `packages/core/env/src/schemas/index.ts`
 - **HTTP env schema**: `apps/oak-curriculum-mcp-streamable-http/src/env.ts`
 - **Runtime config**: `apps/oak-curriculum-mcp-streamable-http/src/runtime-config.ts`
-- **STDIO runtime config**: `apps/oak-curriculum-mcp-stdio/src/runtime-config.ts`
 
 ### Migration from ADR-016
 

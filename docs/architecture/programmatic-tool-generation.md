@@ -228,16 +228,6 @@ packages/sdks/oak-sdk-codegen/
 apps/oak-curriculum-mcp-streamable-http/src/handlers.ts
 ```
 
-### Historical note
-
-Earlier examples that referenced:
-
-- `apps/oak-curriculum-mcp-stdio/scripts/generate-tools.ts`
-- `apps/oak-curriculum-mcp-stdio/src/tools/generated/tools.generated.ts`
-- `apps/oak-curriculum-mcp-stdio/src/tools/handlers/tool-handler.ts`
-
-describe a previous layout and are no longer current.
-
 ## Benefits
 
 ### 1. Automatic API Adaptation
@@ -339,9 +329,9 @@ if (!result.ok) {
 1. Update generator templates in
    `packages/sdks/oak-sdk-codegen/code-generation/typegen/mcp-tools/`.
 2. Run `pnpm sdk-codegen`.
-3. Verify app registration surfaces (`stdio/src/tools/index.ts`,
-   `streamable-http/src/handlers.ts`) still consume generated contracts without
-   manual overrides.
+3. Verify the app registration surface
+   (`apps/oak-curriculum-mcp-streamable-http/src/handlers.ts`) still consumes
+   generated contracts without manual overrides.
 4. Run quality gates and schema-first execution checks.
 
 ## Testing Strategy

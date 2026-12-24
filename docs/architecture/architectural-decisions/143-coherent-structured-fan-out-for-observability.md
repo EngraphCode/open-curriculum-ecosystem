@@ -18,6 +18,10 @@ use `SENTRY_MODE` until their env schemas and wiring are migrated.
 > set-shaped per this ADR; ADR-171 makes the configuration boundary
 > match. Fixture mode is an orthogonal tee, not a member of the sink
 > set: any `(sinks, fixtures)` combination is a valid runtime.
+>
+> **Amendment note (2026-04-12)**: the standalone stdio workspace, which this
+> ADR left out of scope as deprecated, was removed
+> ([ADR-128](128-stdio-workspace-retirement-and-http-transport-consolidation.md)).
 
 **Related**: [ADR-051 (OpenTelemetry-Compliant Single-Line JSON Logging)](051-opentelemetry-compliant-logging.md), [ADR-078 (Dependency Injection for Testability)](078-dependency-injection-for-testability.md), [ADR-128 (Retire the Standalone STDIO Workspace)](128-stdio-workspace-retirement-and-http-transport-consolidation.md), [ADR-129 (Domain Specialist Capability Pattern)](129-domain-specialist-capability-pattern.md), [ADR-160 (Non-Bypassable Redaction Barrier as Principle)](160-non-bypassable-redaction-barrier-as-principle.md), [ADR-171 (Observability Configuration — Orthogonal Sinks and Fixtures Axes)](171-observability-configuration-orthogonal-axes.md)
 
@@ -51,8 +55,7 @@ The actual product surface in scope is narrower:
 
 1. the HTTP MCP server is the canonical MCP runtime,
 2. the Search CLI is the canonical operational runtime,
-3. the standalone STDIO workspace is deprecated and must not drive new
-   architectural work per ADR-128.
+3. there is no standalone STDIO workspace, per ADR-128.
 
 We therefore need the simplest architecture that still establishes an excellent
 long-term foundation. The governing principle for this work is:
@@ -183,9 +186,6 @@ The foundational observability adoption scope for this phase is:
 1. `apps/oak-curriculum-mcp-streamable-http`
 2. `apps/oak-search-cli`
 
-The deprecated standalone stdio workspace is explicitly out of scope for new
-observability investment.
-
 ## Options Considered
 
 ### Option A: Coherent structured fan-out
@@ -287,9 +287,7 @@ The implementation is expected to:
    observability sink and fixture axes,
 4. fail closed when live Sentry config is invalid,
 5. keep `SENTRY_SEND_DEFAULT_PII` effectively pinned to `false` in v1,
-6. treat the HTTP server and Search CLI as the adoption targets,
-7. leave the deprecated standalone stdio workspace untouched except for any
-   unavoidable compile-preserving compatibility edits.
+6. treat the HTTP server and Search CLI as the adoption targets.
 
 ## Related Documentation
 
