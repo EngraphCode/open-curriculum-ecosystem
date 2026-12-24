@@ -22,9 +22,12 @@ A plan goes where the plan it serves is: under `tiers/` if that is there, else a
 a `*.plan.md` node. A vision, an initiative, and a plan that `restores` something
 go under `tiers/`. A work plan serves only a delivery plan under `tiers/`: a
 `*.plan.md` delivery node has none, and lists any slices of its work in its own
-body, as Todos. Where no plan exists that the work can truly serve, and it restores
+body, as Todos.
+
+Where a plan needs a parent, none exists that it can truly serve, and it restores
 nothing, write no plan file, name no false parent, and put the question of its
-place to the owner.
+place to the owner. A vision, an initiative and a standing runbook need none; a
+strategic `*.plan.md` node serves a published strategic choice.
 
 Before you write in another repository, read its own rules, in its `AGENTS.md` or
 `CLAUDE.md`: they decide whether you may, and how. Where they do not let you,
