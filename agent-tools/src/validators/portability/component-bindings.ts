@@ -80,7 +80,13 @@ export const COMPONENT_RULES: ComponentRules = {
   },
   'behaviours/evidence-of-a-finding': {
     carriedBy: 'only',
-    definitions: ['assumptions-expert', 'code-expert', 'config-expert', 'docs-adr-expert'],
+    definitions: [
+      'assumptions-expert',
+      'code-expert',
+      'config-expert',
+      'docs-adr-expert',
+      'subagent-architect',
+    ],
   },
   'behaviours/finding-with-reach': {
     carriedBy: 'only',
@@ -90,6 +96,7 @@ export const COMPONENT_RULES: ComponentRules = {
       'config-expert',
       'docs-adr-expert',
       'reviewer',
+      'subagent-architect',
     ],
   },
   'behaviours/unfinished-work': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
