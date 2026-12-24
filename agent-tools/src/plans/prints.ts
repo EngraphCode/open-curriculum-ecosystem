@@ -19,6 +19,7 @@ const FAULT_FILES: ReadonlySet<string> = new Set(['errors.txt', 'tripwires.txt']
 export const PRINT_FILES: readonly string[] = [
   ...FAULT_FILES,
   'in-progress.txt',
+  'taken-long-ago.txt',
   'ready.txt',
   'not-ready.txt',
   'nobody-acting.txt',
@@ -55,6 +56,7 @@ function upToRule({ place, part, title, heldBy, rule, severity }: PlanFault): Pl
 /** The sections of the answers, whose lines are compared whole. */
 function answerSections({
   inProgress,
+  takenLongAgo,
   ready,
   notReady,
   nobodyActing,
@@ -62,6 +64,7 @@ function answerSections({
 }: AnswerSections): readonly (readonly [string, PrintedSection])[] {
   return [
     ['in-progress.txt', { lines: inProgress, endsAtRule: false }],
+    ['taken-long-ago.txt', { lines: takenLongAgo, endsAtRule: false }],
     ['ready.txt', { lines: ready, endsAtRule: false }],
     ['not-ready.txt', { lines: notReady, endsAtRule: false }],
     ['nobody-acting.txt', { lines: nobodyActing, endsAtRule: false }],

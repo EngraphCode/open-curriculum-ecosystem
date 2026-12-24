@@ -18,11 +18,10 @@ SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
 SELECT ?plan ?title (1 AS ?open) (0 AS ?taken) (0 AS ?closed) WHERE {
   ?plan a plan:DeliveryPlan ; plan:title ?title }`,
   'taken.rq': `${PREFIX}
-SELECT ?plan ?title (CONCAT("Ash since ", STR(?at)) AS ?detail) ?under WHERE {
-  ?plan plan:takenAt ?at ; plan:title ?title ; plan:serves ?under }`,
+SELECT ?plan ?title (CONCAT("Ash since ", STR(?at)) AS ?detail) (?at < <urn:value:now> AS ?longAgo) ?under
+WHERE { ?plan plan:takenAt ?at ; plan:title ?title ; plan:serves ?under }`,
   'acting.rq': `${PREFIX}
-SELECT ?plan ?title ("stale" AS ?reason) (CONCAT("Ash since ", STR(?at)) AS ?detail) WHERE {
-  ?plan plan:takenAt ?at ; plan:title ?title . FILTER(?at < <urn:value:now>) }`,
+SELECT ?plan ?title WHERE { ?plan a plan:StrategicPlan ; plan:title ?title }`,
   'serves.rq': `${PREFIX}
 SELECT ?plan ?title ?top ?parent ?order ?slot WHERE {
   ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent }

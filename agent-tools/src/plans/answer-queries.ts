@@ -21,7 +21,7 @@ import { XSD_DATE_TIME } from './vocabulary.js';
 /** Where the answer queries are, from the repository's root. */
 const ANSWERS_FOLDER = `${ONTOLOGY_FOLDER}/queries/answers`;
 
-/** Each query by the name of its file. `acting` alone asks for the time. */
+/** Each query by the name of its file. `taken` alone asks for the time. */
 const QUERY_NAMES = [
   'candidates',
   'blocked-missing',
@@ -84,7 +84,7 @@ export function askAnswers(
   const time = { now: literal(now, namedNode(XSD_DATE_TIME)) };
   const rows = new Map<QueryName, readonly Row[]>();
   for (const [name, query] of queries) {
-    const found = select(graph.value, query, name === 'acting' ? time : {});
+    const found = select(graph.value, query, name === 'taken' ? time : {});
     if (!found.ok) {
       const { name: error, message } = found.error;
       return err({ name: error, message: `${name}.rq: ${message}`, cause: found.error });

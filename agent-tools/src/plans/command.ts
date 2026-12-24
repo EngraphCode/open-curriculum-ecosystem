@@ -43,8 +43,9 @@ const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder>]... [
 
 Prints which folder each repository's plans are read from. Then it checks the plan files against the
 rules of the planning ontology, and prints what is wrong; what is in progress, and who has taken it;
-which work plans are ready, in the order in which to take them up; what blocks each of the others;
-and what is stated with nobody acting on it. It changes no plan.
+what was taken long ago, more than 24 hours or at a time still to come, so that somebody asks; which
+work plans are ready, in the order in which to take them up; what blocks each of the others; and
+what is stated with nobody acting on it. It changes no plan.
 Work is taken when the Coordinator who runs its delivery plan writes \`taken_by\` and \`taken_at\` in
 its file. Until then it is ready to everybody who looks.
 While a file cannot be read, no rule is run and no answer is given.
@@ -134,9 +135,10 @@ async function answerLines(
   if (!answers.ok) {
     return answers;
   }
-  const { inProgress, ready, notReady, nobodyActing, map } = printAnswers(answers.value);
-  const sections = [inProgress, ready, notReady, nobodyActing, ...(withMap ? [map] : [])];
-  return ok(sections.flatMap((lines) => ['', ...lines]));
+  const { map, ...always } = printAnswers(answers.value);
+  const { inProgress, takenLongAgo, ready, notReady, nobodyActing } = always;
+  const sections = [inProgress, takenLongAgo, ready, notReady, nobodyActing];
+  return ok([...sections, ...(withMap ? [map] : [])].flatMap((lines) => ['', ...lines]));
 }
 
 /** What a check of plans leaves behind: the roots, what is wrong, and the answers where the rules ran. */

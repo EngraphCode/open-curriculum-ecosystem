@@ -1,6 +1,7 @@
 /**
- * What is in progress, which work is ready, what blocks the rest, and what is
- * stated with nobody acting on it: the rows of the answer queries, joined.
+ * What is in progress, what was taken long ago, which work is ready, what blocks
+ * the rest, and what is stated with nobody acting on it: the rows of the answer
+ * queries, joined.
  *
  * What a query already says is not judged again here.
  *
@@ -11,13 +12,11 @@ import type { Row } from '@oaknational/graph-validate';
 import { ok, type Result } from '@oaknational/result';
 
 import {
-  readActing,
   readLivePlan,
   readNamed,
   readRows,
   readServes,
   readTaken,
-  type ActingRow,
   type AnswerError,
   type LivePlan,
   type NamedPlan,
@@ -70,12 +69,14 @@ export interface NotReady {
 /** A plan that is stated, and why nobody acts on it. */
 export interface NobodyActing {
   readonly plan: PlanName;
-  readonly why: ActingRow['why'] | StillPlan['why'];
+  readonly why: { readonly reason: 'no-live-plan' } | StillPlan['why'];
 }
 
 /** What is in progress, the answers to the two questions, and the map. */
 export interface Answers {
   readonly inProgress: InProgress;
+  /** What somebody has to ask about; it is in progress too. */
+  readonly takenLongAgo: readonly TakenWork[];
   /** In the order in which the work is to be taken up. */
   readonly ready: readonly PlanName[];
   readonly notReady: readonly NotReady[];
@@ -89,7 +90,7 @@ interface ReadAnswers {
   readonly blocked: readonly BlockedRow[];
   readonly livePlans: readonly LivePlan[];
   readonly taken: readonly TakenRow[];
-  readonly acting: readonly ActingRow[];
+  readonly acting: readonly NamedPlan[];
   readonly serves: readonly ServesRow[];
 }
 
@@ -110,7 +111,7 @@ function readAll(rows: AnswerRows, origins: Origins): Result<ReadAnswers, Answer
   if (!taken.ok) {
     return taken;
   }
-  const acting = readRows(rows.acting, (row) => readActing(row, origins));
+  const acting = readRows(rows.acting, (row) => readNamed(row, 'acting.rq', origins));
   if (!acting.ok) {
     return acting;
   }
@@ -154,7 +155,11 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
   if (!read.ok) {
     return read;
   }
-  const { acting, serves } = read.value;
+  const { acting, serves, taken } = read.value;
+  const unserved = acting.map(({ name }): NobodyActing => ({
+    plan: name,
+    why: { reason: 'no-live-plan' },
+  }));
   const candidates = new Map(read.value.candidates.map(({ address, name }) => [address, name]));
   const blocked = read.value.blocked.filter(({ plan }) => candidates.has(plan));
   const held = new Set(blocked.map(({ plan }) => plan));
@@ -170,9 +175,10 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
   });
   return ok({
     inProgress: inProgressOf(read.value),
+    takenLongAgo: taken.filter(({ longAgo }) => longAgo).map(toWork),
     ready: ready.map(([, name]) => name),
     notReady: blocked.flatMap(toNotReady),
-    nobodyActing: [...acting.map(({ name, why }) => ({ plan: name, why })), ...still],
+    nobodyActing: [...unserved, ...still],
     map: mapOf(serves),
   });
 }

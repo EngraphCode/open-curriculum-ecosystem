@@ -1,54 +1,17 @@
-# What is stated with nobody acting, as far as one plan shows it.
-#
-# `stale`: a work plan, of any delivery plan or of none, taken for more than 60 minutes and not closed. At
-# 60 minutes to the second it is not yet stale. It is taken when it has `taken_by`, and without a
-# `taken_at` nothing says for how long. Where a rule is broken and it has two times, the later counts. One
-# whose `taken_at` lies ahead of the present is stale too: that time is a slip, and by the 60 minutes alone
-# it would stay hidden until an hour after it. Taken at the present moment, it is not stale.
-#
-# `no-live-plan`: an active strategic plan that no live delivery plan serves. One that restores a criterion
-# of it does not serve it.
-#
-# ?detail is always a whole text for `stale`, also where a rule is broken and the agent or role is missing.
+# What is stated with nobody acting, as far as one plan shows it: an active strategic plan that no live
+# delivery plan serves. One that restores a criterion of it does not serve it.
 PREFIX plan: <https://example.org/oce/planning#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-SELECT DISTINCT ?plan ?title ?reason ?detail
+SELECT ?plan (MIN(?anyTitle) AS ?title)
 WHERE {
-  {
-    {
-      SELECT ?plan (MAX(?time) AS ?takenAt)
-      WHERE {
-        ?plan a plan:WorkPlan ;
-          plan:takenAt ?time .
-        FILTER NOT EXISTS { ?plan plan:closing ?closing }
-      }
-      GROUP BY ?plan
-    }
-    FILTER(<urn:value:now> - ?takenAt > "PT60M"^^xsd:dayTimeDuration || ?takenAt > <urn:value:now>)
-    ?plan plan:takenBy ?holder .
-    OPTIONAL { ?holder plan:agent ?agent }
-    OPTIONAL { ?holder plan:role ?role }
-    BIND("stale" AS ?reason)
-    BIND(CONCAT(
-      COALESCE(STR(?agent), "an agent with no name"),
-      " (", COALESCE(STR(?role), "no role given"), ")",
-      " since ", STR(?takenAt)
-    ) AS ?detail)
-  } UNION {
-    ?plan a plan:StrategicPlan ;
-      plan:state plan:active .
-    FILTER NOT EXISTS {
-      ?live a plan:DeliveryPlan ;
-        plan:state plan:live ;
-        plan:serves ?plan .
-    }
-    BIND("no-live-plan" AS ?reason)
+  ?plan a plan:StrategicPlan ;
+    plan:state plan:active .
+  FILTER NOT EXISTS {
+    ?live a plan:DeliveryPlan ;
+      plan:state plan:live ;
+      plan:serves ?plan .
   }
-  OPTIONAL {
-    SELECT ?plan (MIN(?anyTitle) AS ?title)
-    WHERE { ?plan plan:title ?anyTitle }
-    GROUP BY ?plan
-  }
+  OPTIONAL { ?plan plan:title ?anyTitle }
 }
-ORDER BY ?reason ?plan ?detail
+GROUP BY ?plan
+ORDER BY ?plan

@@ -227,11 +227,11 @@ describe('the expected answers', () => {
 - ${DELIVERY_PLAN}: 1 not taken, 0 taken
   - ${WORK_PLAN}: taken by Ash since 2026-01-01T09:00:00Z
 `,
+    'taken-long-ago.txt': `Taken long ago: ask (1)\n- ${WORK_PLAN}: taken by Ash since 2026-01-01T09:00:00Z, and not closed\n`,
     'ready.txt': `Ready (1)\n- ${WORK_PLAN}\n`,
     'not-ready.txt': 'Not ready (0)\nnone\n',
-    'nobody-acting.txt': `Stated with nobody acting (2)
+    'nobody-acting.txt': `Stated with nobody acting (1)
 - ${DELIVERY_PLAN}: has ready work and nothing taken
-- ${WORK_PLAN}: taken by Ash since 2026-01-01T09:00:00Z, and not closed
 `,
     'map.txt': `What serves what (2)\n- Restores\n  - ${DELIVERY_PLAN}\n    - ${WORK_PLAN}\n`,
   };
@@ -249,11 +249,9 @@ describe('the expected answers', () => {
 
   it('are asked for at the time of the case', async () => {
     const before = { ...passes, now: '2025-01-01T09:00:00Z' };
-    const acting = `Stated with nobody acting (1)\n- ${DELIVERY_PLAN}: has ready work and nothing taken`;
+    const none = { 'taken-long-ago.txt': 'Taken long ago: ask (0)\nnone' };
 
-    expect(await run(answerCase(before, { 'nobody-acting.txt': acting }))).toMatchObject({
-      exitCode: 0,
-    });
+    expect(await run(answerCase(before, none))).toMatchObject({ exitCode: 0 });
   });
 
   it('are refused in a case that gives no time', async () => {

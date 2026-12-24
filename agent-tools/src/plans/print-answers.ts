@@ -80,7 +80,7 @@ function edgeLine(
   return { rank, text, other: blocker.other.place, result: result ?? '' };
 }
 
-/** What is said of a plan that nobody acts on, but for one that is taken, which also says by whom. */
+/** What is said of a plan that nobody acts on. */
 const ACTING_WORDS = {
   'ready-not-taken': 'has ready work and nothing taken',
   'nothing-moving': 'has open work, with nothing ready and nothing taken',
@@ -88,9 +88,6 @@ const ACTING_WORDS = {
     'its work is all closed, and it is still live: close it, or write the work that is missing',
   'no-live-plan': 'is active and has no live delivery plan',
 } as const;
-
-const actingText = (why: NobodyActing['why']): string =>
-  why.reason === 'stale' ? `taken by ${why.detail}, and not closed` : ACTING_WORDS[why.reason];
 
 const lineOf = (plan: PlanName, text: string): string => onOneLine(`- ${planText(plan)}: ${text}`);
 
@@ -112,13 +109,24 @@ function notReadyLines(rows: readonly NotReady[]): readonly string[] {
   return eachOnce(lines);
 }
 
-function actingLines(rows: readonly NobodyActing[]): readonly string[] {
+/** By the plan's place, then by the line. */
+function linesByPlace(
+  rows: readonly { readonly plan: PlanName; readonly text: string }[],
+): readonly string[] {
   const lines = rows
-    .map(({ plan, why }) => ({ place: plan.place, line: lineOf(plan, actingText(why)) }))
+    .map(({ plan, text }) => ({ place: plan.place, line: lineOf(plan, text) }))
     .toSorted((a, b) => inOrder(a.place, b.place) || inOrder(a.line, b.line))
     .map(({ line }) => line);
   return eachOnce(lines);
 }
+
+const actingLines = (rows: readonly NobodyActing[]): readonly string[] =>
+  linesByPlace(rows.map(({ plan, why }) => ({ plan, text: ACTING_WORDS[why.reason] })));
+
+const longAgoLines = (work: readonly TakenWork[]): readonly string[] =>
+  linesByPlace(
+    work.map(({ plan, detail }) => ({ plan, text: `taken by ${detail}, and not closed` })),
+  );
 
 /** By the work plan's place, one level in. */
 function takenLines(work: readonly TakenWork[]): readonly string[] {
@@ -172,6 +180,7 @@ function mapSection({ initiatives, restoring }: Answers['map']): readonly string
 /** The sections of the answers, each with its heading and its count as the first line. */
 export interface AnswerSections {
   readonly inProgress: readonly string[];
+  readonly takenLongAgo: readonly string[];
   readonly ready: readonly string[];
   readonly notReady: readonly string[];
   readonly nobodyActing: readonly string[];
@@ -180,10 +189,11 @@ export interface AnswerSections {
 
 /** The answers, each section by itself. */
 export function printAnswers(answers: Answers): AnswerSections {
-  const { inProgress, ready, notReady, nobodyActing, map } = answers;
+  const { inProgress, takenLongAgo, ready, notReady, nobodyActing, map } = answers;
   const readyLines = ready.map((plan) => onOneLine(`- ${planText(plan)}`));
   return {
     inProgress: inProgressSection(inProgress),
+    takenLongAgo: section('Taken long ago: ask', longAgoLines(takenLongAgo)),
     ready: section('Ready', readyLines),
     notReady: section('Not ready', notReadyLines(notReady)),
     nobodyActing: section('Stated with nobody acting', actingLines(nobodyActing)),

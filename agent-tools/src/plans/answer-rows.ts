@@ -45,17 +45,12 @@ export interface LivePlan extends NamedPlan {
   readonly closed: number;
 }
 
-/** What is stated with nobody acting on it, as `acting.rq` gives it. */
-export interface ActingRow {
-  readonly name: PlanName;
-  readonly why:
-    { readonly reason: 'stale'; readonly detail: string } | { readonly reason: 'no-live-plan' };
-}
-
 /** A work plan that is taken and not closed, as `taken.rq` gives it. */
 export interface TakenRow extends NamedPlan {
   /** Who holds it, in what role, and since when. */
   readonly detail: string;
+  /** Whether somebody has to ask about it: `taken.rq` has the limit. */
+  readonly longAgo: boolean;
   /** The live delivery plan that it is counted in, where there is one. */
   readonly under: string | undefined;
 }
@@ -139,26 +134,6 @@ export function readLivePlan(row: Row, origins: Origins): Result<LivePlan, Answe
     : ok({ ...named.value, open, taken, closed });
 }
 
-/** Read a row of `acting.rq`. */
-export function readActing(row: Row, origins: Origins): Result<ActingRow, AnswerError> {
-  const named = readNamed(row, 'acting.rq', origins);
-  if (!named.ok) {
-    return named;
-  }
-  const { name } = named.value;
-  const reason = textOf(row, 'reason');
-  if (reason === 'no-live-plan') {
-    return ok({ name, why: { reason } });
-  }
-  if (reason !== 'stale') {
-    return badRow('acting.rq', `the ?reason "${reason ?? ''}", which is none of its keys`);
-  }
-  const detail = textOf(row, 'detail');
-  return detail === undefined
-    ? badRow('acting.rq', 'the ?reason "stale" and no ?detail')
-    : ok({ name, why: { reason, detail } });
-}
-
 /** Read a row of `taken.rq`. */
 export function readTaken(row: Row, origins: Origins): Result<TakenRow, AnswerError> {
   const named = readNamed(row, 'taken.rq', origins);
@@ -166,9 +141,13 @@ export function readTaken(row: Row, origins: Origins): Result<TakenRow, AnswerEr
     return named;
   }
   const detail = textOf(row, 'detail');
-  return detail === undefined
-    ? badRow('taken.rq', 'no ?detail')
-    : ok({ ...named.value, detail, under: textOf(row, 'under') });
+  if (detail === undefined) {
+    return badRow('taken.rq', 'no ?detail');
+  }
+  const longAgo = textOf(row, 'longAgo');
+  return longAgo === 'true' || longAgo === 'false'
+    ? ok({ ...named.value, detail, longAgo: longAgo === 'true', under: textOf(row, 'under') })
+    : badRow('taken.rq', 'neither true nor false in ?longAgo');
 }
 
 /** Read a row of `serves.rq`. */

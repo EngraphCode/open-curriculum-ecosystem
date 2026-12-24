@@ -42,6 +42,7 @@ describe('what is ready and what is not', () => {
   it('says none where there is nothing', () => {
     expect(print({})).toStrictEqual({
       inProgress: ['In progress (0 live delivery plans)', 'none'],
+      takenLongAgo: ['Taken long ago: ask (0)', 'none'],
       ready: ['Ready (0)', 'none'],
       notReady: ['Not ready (0)', 'none'],
       nobodyActing: ['Stated with nobody acting (0)', 'none'],
@@ -147,12 +148,13 @@ describe('what is ready and what is not', () => {
 /** A live delivery plan, with the counts of its work: not taken, taken and closed. */
 const live = (plan: string, open: string, taken = '0', closed = '0'): Row =>
   rowOf({ plan: at(plan), title: `The ${plan}`, open, taken, closed });
-/** A work plan that is taken, in a live delivery plan or in none. */
-const held = (plan: string, detail: string, under?: string): Row =>
+/** A work plan that is taken, in a live delivery plan or in none, and not long ago. */
+const held = (plan: string, detail: string, under?: string, longAgo = 'false'): Row =>
   rowOf({
     plan: at(plan),
     title: `The ${plan}`,
     detail,
+    longAgo,
     ...(under !== undefined && { under: at(under) }),
   });
 
@@ -188,6 +190,41 @@ describe('what is in progress', () => {
   });
 });
 
+describe('what was taken long ago', () => {
+  it('is by place, says by whom and since when, and is still in progress', () => {
+    const { inProgress, takenLongAgo, nobodyActing } = print({
+      livePlans: [live('d', '0', '2')],
+      taken: [
+        held('g', 'Elm', undefined, 'true'),
+        held('f', 'Yew', 'd'),
+        held('e', 'Ash (Implementer) since 2026-12-23T12:28:40Z', 'd', 'true'),
+      ],
+    });
+
+    expect(takenLongAgo).toStrictEqual([
+      'Taken long ago: ask (2)',
+      '- The e (alpha/e.md): taken by Ash (Implementer) since 2026-12-23T12:28:40Z, and not closed',
+      '- The g (alpha/g.md): taken by Elm, and not closed',
+    ]);
+    expect(inProgress).toContain(
+      '  - The e (alpha/e.md): taken by Ash (Implementer) since 2026-12-23T12:28:40Z',
+    );
+    expect(nobodyActing).toStrictEqual(['Stated with nobody acting (0)', 'none']);
+  });
+
+  it('names a work plan once, where two live delivery plans count it', () => {
+    const { takenLongAgo } = print({
+      livePlans: [live('d', '0', '1'), live('e', '0', '1')],
+      taken: [held('f', 'Yew', 'd', 'true'), held('f', 'Yew', 'e', 'true')],
+    });
+
+    expect(takenLongAgo).toStrictEqual([
+      'Taken long ago: ask (1)',
+      '- The f (alpha/f.md): taken by Yew, and not closed',
+    ]);
+  });
+});
+
 describe('what is stated with nobody acting', () => {
   const inD = (plan: string): Row => servesRow(plan, { parent: at('d') });
   const inSlot = (plan: string): Row => servesRow(plan, { slot: at('d') });
@@ -199,21 +236,14 @@ describe('what is stated with nobody acting', () => {
   /** Another live delivery plan, `e`, in which `h` is taken. */
   const other = { livePlans: [live('e', '0', '1')], taken: [held('h', 'Oak', 'e')] };
 
-  it('gives what the query finds, by place', () => {
-    const acting = [
-      rowOf({ plan: at('b'), title: 'The b', reason: 'no-live-plan' }),
-      rowOf({
-        plan: at('a'),
-        title: 'The a',
-        reason: 'stale',
-        detail: 'Ash (Implementer) since 2026-12-23T12:28:40Z',
-      }),
-    ];
+  it('gives the strategic plans of the query among the delivery plans, by place', () => {
+    const acting = [candidate('g'), candidate('b')];
 
-    expect(print({ acting }).nobodyActing).toStrictEqual([
-      'Stated with nobody acting (2)',
-      '- The a (alpha/a.md): taken by Ash (Implementer) since 2026-12-23T12:28:40Z, and not closed',
+    expect(print({ acting, livePlans: [live('d', '1')] }).nobodyActing).toStrictEqual([
+      'Stated with nobody acting (3)',
       '- The b (alpha/b.md): is active and has no live delivery plan',
+      NOTHING_MOVING,
+      '- The g (alpha/g.md): is active and has no live delivery plan',
     ]);
   });
 
@@ -398,7 +428,8 @@ describe('a row that a query has filled wrongly', () => {
     ['a wait for nothing', { blocked: [blocked('a', { reason: 'ordering' })] }, '?other'],
     ['no count', { livePlans: [rowOf({ plan: at('d'), open: '1' })] }, 'live-plans.rq'],
     ['nobody who holds it', { taken: [rowOf({ plan: at('a') })] }, 'taken.rq'],
-    ['nobody named', { acting: [rowOf({ plan: at('a'), reason: 'stale' })] }, '?detail'],
+    ['no word on long ago', { taken: [rowOf({ plan: at('a'), detail: 'Ash' })] }, '?longAgo'],
+    ['no plan that nobody acts on', { acting: [rowOf({ title: 'x' })] }, 'acting.rq'],
     ['an odd place in the map', { serves: [servesRow('a', { top: 'odd' })] }, '?top'],
   ])('is an error, and no answer: %s', (_, rows, said) => {
     const answers = answersOf(rowsOf(rows), origins);
