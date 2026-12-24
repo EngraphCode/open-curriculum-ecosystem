@@ -48,7 +48,7 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   notReported list is empty wherever the rules were not read.
   The sign-off class comes first. It is read from the pull request's
   description before each look, and nothing is posted or merged without it:
-  a description that states none, or more than one that differ, is refused,
+  a description that states none, or an unclear one, is refused,
   and so is class C or D with no go-ahead of the owner on record. The record
   is a line in the description, "Owner's go-ahead: <link>", with the bare link
   to a comment or review on this pull request and nothing after it, or the

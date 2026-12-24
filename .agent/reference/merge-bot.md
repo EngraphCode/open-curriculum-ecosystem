@@ -258,7 +258,7 @@ permissions investigation.
   Before anything else, `merge-bot merge` reads the class from the pull
   request's description
   ([`production-change-sign-off`](../rules/production-change-sign-off.md)). It
-  refuses a description that states none, or more than one that differ,
+  refuses a description that states none, or an unclear one,
   whoever or whatever opened the pull request. It refuses class C (a trust,
   privacy or request-path boundary) and class D with no go-ahead of the owner
   on record. The record is a line in the description, `Owner's go-ahead:

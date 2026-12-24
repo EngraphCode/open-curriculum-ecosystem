@@ -129,7 +129,7 @@ class D ticket records work that can be done and has not been planned.
 - State the class in the pull request description, with the reason in one
   sentence, such as "Sign-off class A: no production effect, since no app runs
   these files." `merge-bot merge` refuses a description that states none, or
-  more than one that differ.
+  an unclear one.
 
 ## What this page does not decide
 

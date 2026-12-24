@@ -20,7 +20,7 @@ path, and it is sufficient for class A and class B changes only
 A class C change (a trust, privacy or request-path boundary) also needs a
 specialist review and the owner's explicit go-ahead for that pull request,
 asked by question prompt and recorded on the pull request. `merge-bot merge`
-refuses a description that states no class, or more than one that differ, and
+refuses a description that states no class, or an unclear one, and
 a class C or D whose description has no line `Owner's go-ahead: <link>`,
 holding only the bare link to the comment or review on the pull request that
 records it, unless the owner has approved the present head; it does not judge
