@@ -224,6 +224,18 @@ three new answers to case 4, laid among the three "before" answers under new nam
 - What this can show: whether this one guard arrives again. The mend was made for this case, so a good result says
   nothing of the other guards that moved.
 
+**The runs of the mended text,** at `ed368907f`, on the same model. The skill and `references/verification-tail.md`
+were opened in every run. The marks of case 4 are owed by the reader, so no result is given for it yet.
+
+| Case | Right | Result | Pages opened beside `verification-tail.md` |
+| --- | --- | --- | --- |
+| 4 | not marked yet, 3 runs | `results/2026-12-24T22-01-28Z/` | `release-age.md` in all three, `external-projects.md` in two; no page of the pass in any |
+| 2 | 1 of 1 | `results/2026-12-24T22-06-05Z/` | `release-age.md` |
+
+- Case 2 is read as in the first round: by the writer of this page, knowing the text, and by the judge.
+- All four sessions looked for the sign-off rule that the main page now links. A run holds the skill without the
+  repository's rules, so none could open it.
+
 ## What these cases cannot show
 
 - The agent under test reads files and says its next step, and does not act.
