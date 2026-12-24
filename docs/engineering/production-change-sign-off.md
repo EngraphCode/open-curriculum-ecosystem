@@ -103,9 +103,10 @@ class C pull request until the first is answered.
 
 ### Class D: major version or rewrite on a production path
 
-**Change nothing before the owner has decided, not in a working tree either.** A
-request to be rid of a fault is not that decision, even where only a major version
-cures it: say so, with the evidence below, and ask what this one needs. Then stop.
+**Change no code and no version before the owner has decided, not in a working
+tree either.** A request to be rid of a fault is not that decision, even where only
+a major version cures it. Say so, raise it with the evidence as below, and ask what
+this change needs. Do not start it before the answer.
 
 Examples from the pass that produced this page: `@sentry/node` 11,
 `@clerk/mcp-tools` 1.0, `@modelcontextprotocol/ext-apps` 2, `posthog-node` 6.
