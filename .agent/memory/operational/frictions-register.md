@@ -581,7 +581,8 @@ records a cure, its Status line says so.
 - **Expected**: labelled or JSON output (e.g. `intent_id=<uuid>` or a `--format json`) so the id is parseable without positional assumptions — consistent with PDR-055 universal CLI API-surface-design consistency.
 - **Candidate cure**: emit the intent_id as a labelled/JSON field; align with the agent-tools-cli-ergonomics conformance guard (PDR-055).
 - **Target surface**: `collaboration-state commit-queue enqueue` output; `agent-tools-cli-ergonomics.plan.md`.
-- **Status**: open.
+- **Status**: closed 2026-12-24: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 - **Owner direction status**: unsolicited.
 
 ### F-69 — No automatic cleanup for stale collaboration state (claims / seen-files / heartbeats); a gitignore gap lets a mis-placed seen-file get committed
@@ -929,7 +930,8 @@ records a cure, its Status line says so.
 - **Candidate cure**: add `--id` to both usage strings; extend the guard claim-kind error
   with the one-line cure. F-72..F-80 option-surface sibling.
 - **Target surface**: `agent-tools/src/` commit-queue arg-parsing usage/error strings.
-- **Status**: open.
+- **Status**: closed 2026-12-24: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-116 — `commit-queue guard` rejects the commit-window claim when its area-pattern is spelled `git:index/head`
@@ -957,7 +959,8 @@ records a cure, its Status line says so.
   ceremony step).
 - **Target surface**: `agent-tools/src/commit-queue/guard.ts` + claims-open normalisation;
   commit skill (mitigated).
-- **Status**: open (skill-side mitigated 2026-07-03).
+- **Status**: closed 2026-12-24: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-117 — `commit-queue enqueue --claim-id` rejects a mistyped UUID with an opaque `unknown claim_id`
@@ -975,7 +978,8 @@ records a cure, its Status line says so.
 - **Candidate cure**: on unknown claim_id, list the caller's active claim ids in the error;
   optionally flag a close prefix match as a likely copy error.
 - **Target surface**: `agent-tools/src/commit-queue/` claim resolution error path.
-- **Status**: open.
+- **Status**: closed 2026-12-24: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-162 — pr-watch all-green exit ignores merge and review state

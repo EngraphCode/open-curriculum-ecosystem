@@ -7,7 +7,7 @@ overview: >-
   local-machine ephemera that never enters version control; it leaves the
   flat active-claims.json for per-intent event files (the comms-store shape)
   with a 1-hour TTL, and list/status become views over the directory.
-status: ratified
+status: archived
 ratified_by: Jim Cresswell (owner)
 ratified_date: 2026-09-08
 ratified_where: "PR #85 (2026-09-08), whose body quotes the owner's card answer verbatim: 'Ratify 22, 23 and 25; hold 21 and 24'"
@@ -17,10 +17,17 @@ impact_areas:
 tickets:
   - MCP-612
 depends_on: []
-last_updated: 2026-09-08
+last_updated: 2026-12-24
 ---
 
 # Commit queue as machine-local ephemera
+
+## Disposition (archived 2026-12-24)
+
+Delivered on 2026-09-04 (PR #38), and since withdrawn: the withdrawal was approved. Every lane commits by path
+in a worktree with an index of its own. The command was removed, and then the store with its readers. The
+follow-ups below end with them, except 3, 4 and the scan home in 7: those concern the tests, a claims file
+that cannot be moved, and the scan from a linked worktree. They still hold, and have no plan of their own.
 
 ## Why this node exists
 
