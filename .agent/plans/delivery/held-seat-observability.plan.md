@@ -93,7 +93,10 @@ such a prompt shows on the session that started the agent, and
 sessions that had a `promptedAt`, it was within ten seconds of the last message
 typed there. The other three had had, since they started, only messages from
 other sessions and reports from their own tasks. So `promptedAt` says when a
-person last wrote to a session.
+person last wrote to a session. Later that day, under Claude Code 2.1.358, two
+sessions had the status `shell`, each with a shell command that it had started in
+the background still running after its turn had ended, so `shell` is a known
+status that waits for nobody, as `busy` and `idle` are.
 
 **A file's age is not a fault.** `updatedAt` changes with the status, not on a
 timer: one session had been `busy` for over three hours with a file as old as
@@ -250,7 +253,7 @@ After, by the holder of the roles: `start-right`'s `claims-and-identity.md` and
 Step 1a:
 
 1. **A session that waits is named.** `repo-safe`: of sessions that are `busy`,
-   `idle`, `waiting` for each of the four reasons and `waiting` for
+   `idle`, `shell`, `waiting` for each of the four reasons and `waiting` for
    `dialog open`, the line names four. A session whose process has ended is not
    named, nor is one whose number now belongs to a process with another start. A name
    with an escape character renders without it. With nobody waiting, no start is
