@@ -182,7 +182,7 @@ replacement (`replace-dont-bridge`), and any step that turns a gate off, even fo
 
 For a plan under `.agent/plans/tiers/`, recommend no heading that its tier does not have
 (`.agent/ontologies/planning/shapes/tiers/`), and no text that takes it past its tier's size
-(`.agent/skills/planning/plan/references/planning-ontology.md`, Tiers). A build-vs-buy attestation
+(the table in step 2 of `.agent/skills/planning/plan/SKILL-CANONICAL.md`). A build-vs-buy attestation
 goes under a heading that the tier has.
 
 ### Step 4: Assess seven areas

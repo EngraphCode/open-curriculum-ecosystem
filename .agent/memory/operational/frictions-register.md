@@ -22,7 +22,8 @@ behaviour, candidate cure, target surface, and current status.
 
 **This is a capture surface, not an execution plan.** An item is done now,
 placed in a plan, or not done, with the reason, as
-[the planning ontology](../../skills/planning/plan/references/planning-ontology.md#where-an-item-goes) says.
+[the `plan` skill's page on upkeep](../../skills/planning/plan/references/upkeep.md#something-found-with-no-outside-signal)
+says.
 
 Owner standing direction (Pelagic, event `2dbd74f6` 2026-05-05): *"any
 friction with agent tooling should always be noted so the tooling and

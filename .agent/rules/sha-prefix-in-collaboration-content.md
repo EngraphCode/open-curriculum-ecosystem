@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Writing a git commit SHA into any collaboration surface — comms events, shared-comms-log, conversations, escalations, handoffs, claim/commit-queue notes, field notes, thread records, repo-continuity, plan bodies: write its first nine characters, e.g. Landed PDR-073: 6ebaae581; the secret scan can refuse a full one. Not for permanent docs (ADRs, PDRs, rules) — SHAs never belong there, per no-moving-targets-in-permanent-docs."
+description: "Writing a git commit SHA into any collaboration surface — comms events, shared-comms-log, conversations, escalations, handoffs, claim notes, field notes, thread records, repo-continuity, plan bodies: write its first nine characters, e.g. Landed PDR-073: 6ebaae581; the secret scan can refuse a full one. Not for permanent docs (ADRs, PDRs, rules) — SHAs never belong there, per no-moving-targets-in-permanent-docs."
 trigger: surface:collaboration-state
 globs:
   - .agent/state/collaboration/**
@@ -30,7 +30,6 @@ The rule applies to agent-authored content in collaboration state:
 - `.agent/memory/operational/threads/*.md` — thread records
 - `.agent/memory/operational/repo-continuity.md` — continuity surface
 - Plan body markdown under `.agent/plans/**/*.plan.md`
-- Commit-queue intent `notes` field (in `active-claims.json`)
 
 Permanent docs (ADRs, PDRs, governance docs, principles,
 testing-strategy, rules) remain governed by the

@@ -51,7 +51,7 @@ the prose), and write a one-page replacement scoped to a single
 signal class:
 
 1. **End it, don't delete it.** End the old plan as the skill
-   [`plan`](../../../skills/planning/plan/references/completion.md)
+   [`plan`](../../../skills/planning/plan/SKILL-CANONICAL.md)
    says for its kind, so the audit trail remains.
 2. **Port evidence, not prose.** Carry across security reviews,
    sink-trace findings, owner-approved dismissal evidence, and

@@ -1,12 +1,12 @@
 ---
 classification: core
-description: Every piece of collaboration functionality (monitor, heartbeat, broadcast, claim, commit-queue ceremony, directed event) is justified only by the value it provides in the current context. A monitor is awareness — keep it while it has a consumer; repetitive low-value emission is ceremony — drop it. Name the consumer that relies on the output before reaching for the mechanism.
+description: Every piece of collaboration functionality (monitor, heartbeat, broadcast, claim, directed event) is justified only by the value it provides in the current context. A monitor is awareness — keep it while it has a consumer; repetitive low-value emission is ceremony — drop it. Name the consumer that relies on the output before reaching for the mechanism.
 ---
 
 # Collaboration Functionality Is Value-Contingent
 
 Every piece of collaboration functionality — a monitor, a heartbeat, a
-broadcast, a claim, the commit-queue ceremony, a directed event, a status
+broadcast, a claim, a directed event, a status
 report — earns its place only by the value it provides **in the current
 context**. None is unconditional. The cost is real (tokens, owner-visible
 notifications, agent turns); the justification is the consumer that relies
@@ -17,7 +17,7 @@ on what the functionality produces, here and now.
 - **Awareness** is passively knowing the team's state: the all-channels
   comms watcher, a working-tree watcher, a git-state watcher. Awareness is
   the cheap precondition for responding in time: a role whose value depends
-  on timely response (the commit warden) is blind without it. When the comms
+  on timely response (the seat that runs git in the coordination worktree) is blind without it. When the comms
   watcher is needed is
   [`comms-all-channels-watcher`](comms-all-channels-watcher.md)'s to say.
 - **Behaviour** is the valuable response to what awareness surfaces: gate
