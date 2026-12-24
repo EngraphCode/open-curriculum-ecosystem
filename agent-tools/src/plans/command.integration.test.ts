@@ -226,8 +226,11 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
     expect(output[3]).toMatch(/^- alpha\/a\.md: no-front-matter: /u);
   });
 
-  it('says how to read the plans of another repository where its own has none, and ends with 0', async () => {
-    const { exitCode, output } = await runPlans({});
+  it.each([
+    ['no folder for them', {}],
+    ['only a page about them', { '/repo/.agent/plans/tiers/README.md': '# Plans' }],
+  ])('says how to read the plans of another repository where its own has %s', async (_, files) => {
+    const { exitCode, output } = await runPlans(files);
 
     expect(exitCode).toBe(0);
     expect(output.join('\n')).toMatch(

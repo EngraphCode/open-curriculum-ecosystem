@@ -29,7 +29,7 @@ import { inOrder } from './in-order.js';
 import { printAnswers } from './print-answers.js';
 import { onOneLine, printCheck } from './print.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
-import { readRoots, type Root } from './read-roots.js';
+import { readRoots, type PlanSet, type Root } from './read-roots.js';
 
 /** What the command is run with. */
 export interface PlansCommandInput extends CommandInput {
@@ -155,18 +155,18 @@ async function report(
   return { exitCode: hasError ? 1 : 0, output, errors: [] };
 }
 
-async function checkRoots(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
+async function checkPlanSet(
+  plans: PlanSet,
+  asked: Asked,
+  input: PlansCommandInput,
+): Promise<CommandResult> {
   const { cwd, fileSystem, now } = input;
-  const plans = await readRoots(asked.roots, fileSystem);
-  if (!plans.ok) {
-    return couldNotRun(plans.error);
-  }
   const files = await readOntologyFiles(cwd, fileSystem);
   const ontology = files.ok ? readOntology(files.value) : files;
   if (!ontology.ok) {
     return couldNotRun(ontology.error);
   }
-  const checked = await checkPlans(plans.value, ontology.value, now);
+  const checked = await checkPlans(plans, ontology.value, now);
   if (!checked.ok) {
     return couldNotRun(checked.error);
   }
@@ -175,15 +175,29 @@ async function checkRoots(asked: Asked, input: PlansCommandInput): Promise<Comma
     : report(checked.value, asked, input);
 }
 
+async function checkRoots(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
+  const plans = await readRoots(asked.roots, input.fileSystem);
+  return plans.ok ? checkPlanSet(plans.value, asked, input) : couldNotRun(plans.error);
+}
+
 const NO_PLANS = `This repository has no plans in \`${OWN_ROOT.folder}\`. For another repository's, give \`--root <repository>=<whole path>\`.`;
 
-/** Check the plans of the repository itself, which may have none in the new form yet. */
+/** Check the plans of the repository itself, which may have none yet, nor the folder for them. */
 async function checkOwnRoot(asked: Asked, input: PlansCommandInput): Promise<CommandResult> {
   const folder = path.join(input.cwd, OWN_ROOT.folder);
+  const none: CommandResult = { exitCode: 0, output: [NO_PLANS], errors: [] };
   const there = await readFolder(input.fileSystem, folder);
-  return !there.ok && there.error.name === 'missing-file'
-    ? { exitCode: 0, output: [NO_PLANS], errors: [] }
-    : checkRoots({ ...asked, roots: [{ ...OWN_ROOT, folder, given: OWN_ROOT.folder }] }, input);
+  if (!there.ok && there.error.name === 'missing-file') {
+    return none;
+  }
+  const roots = [{ ...OWN_ROOT, folder, given: OWN_ROOT.folder }];
+  const plans = await readRoots(roots, input.fileSystem);
+  if (!plans.ok) {
+    return couldNotRun(plans.error);
+  }
+  return plans.value.plans.length === 0
+    ? none
+    : checkPlanSet(plans.value, { ...asked, roots }, input);
 }
 
 /** Run the command. */
