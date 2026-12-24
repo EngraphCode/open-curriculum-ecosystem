@@ -1,5 +1,5 @@
 /**
- * Swallow EPIPE on the process stdout stream. Long-lived streaming commands
+ * Swallow EPIPE on the process's stdout or stderr stream. Long-lived streaming commands
  * (`comms watch`) write into a supervisor-owned pipe; when the supervisor
  * dies harshly (the F-101 SIGKILL class) the reader end closes and the next
  * write surfaces as an asynchronous `'error'` event that would otherwise
