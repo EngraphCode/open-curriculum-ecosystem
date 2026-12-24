@@ -240,7 +240,7 @@ Every skill has evals. That means:
    answers decides where one can. A person, or a session that wrote neither the
    skill nor the cases, reads the rest, on both sides.
 8. **The decision is written: keep, change or restore.** With three runs a
-   side, a difference of less than two is not read. Two or more is a reason to
+   side, a difference of less than two counts for nothing. Two or more is a reason to
    read the answers, not proof: moving a skill's text, with no word changed,
    has shifted one case by three and another by two
    (`.agent/skills/change-custody/pr-lifecycle/evals/README.md`). The decision
