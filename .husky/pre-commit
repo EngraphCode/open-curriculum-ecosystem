@@ -28,13 +28,13 @@ fi
 
 echo "📝 Checking formatting on staged files..."
 if ! pnpm agent-tools:repo-check prettier-staged; then
-  echo "❌ Formatting issues found! Run 'pnpm format:root', then stage the changes."
+  echo "❌ Formatting issues found! In Markdown, first reword any line of prose that begins with \"+\": the formatter makes it a list item. Then run 'pnpm format:root' and stage the changes."
   exit 1
 fi
 
 echo "🔍 Running markdownlint on staged Markdown files..."
 if ! pnpm agent-tools:repo-check markdownlint-staged; then
-  echo "❌ Markdownlint issues found! Run 'pnpm markdownlint:root', then stage the changes."
+  echo "❌ Markdownlint issues found! Mend each line named above. Give a bare fence its language, or \`text\`. Reword a line of prose by hand: the fixer, 'pnpm markdownlint:root', would make it a list item. Then stage the changes."
   exit 1
 fi
 
