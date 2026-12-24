@@ -49,7 +49,9 @@ const OWN_H = /^(?:auth|config|repo (?:create|edit|new))\b/u;
 const NAMES_REPOSITORY = /^(?:-R|--repo(?:=|$))/u;
 
 /** The command and subcommand among gh's arguments, past the repository option, and what follows from the first other option on. */
-function readSubcommand(args: readonly string[]): [command: string, sub: string, rest: string[]] {
+export function readSubcommand(
+  args: readonly string[],
+): [command: string, sub: string, rest: string[]] {
   const option = args.findIndex((text) => text.startsWith('-') && !NAMES_REPOSITORY.test(text));
   const head = option === -1 ? args : args.slice(0, option);
   const words = head.filter(

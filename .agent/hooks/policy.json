@@ -288,6 +288,13 @@
           "reappraisal": "This deletes a branch without proving its commits landed. Delete a merged branch with `git branch -d` or `pnpm agent-tools merge-bot retire --branch <name>`; when either refuses, read its reason; keep the branch and report it."
         },
         {
+          "pattern": "<switch the branch of the primary checkout>",
+          "match": "primary-branch-switch",
+          "concept": "primary-checkout-branch-switch",
+          "citation": ".agent/rules/never-commit-to-main.md",
+          "reappraisal": "The clone's primary checkout stays on the default branch, because a switch there changes the files under every session that uses it, and `git checkout <path>` overwrites a file there. To undo an edit, edit the file. Work in a worktree of your own (the skill `set-up-worktree-lane`), or read another commit with `git show <commit>:<path>`. A return to the default branch, by its name, is allowed. If you are working in a linked worktree, name it in the command: `git -C <worktree> switch …`, or `cd <worktree> && gh pr checkout …`."
+        },
+        {
           "pattern": "gh <write>",
           "match": "gh-owner-write",
           "concept": "owner-credential-write",

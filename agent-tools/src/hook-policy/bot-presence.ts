@@ -1,6 +1,6 @@
-import { basename, dirname, join } from 'node:path';
+import { join } from 'node:path';
 
-import { gitDirectoriesAt } from './repository-identity.js';
+import { primaryCheckoutAt } from './primary-checkout.js';
 import { diskRepositoryProbe, type RepositoryProbe } from './repository-probe.js';
 import { MERGE_BOT_CONFIG_RELATIVE_PATH } from '../merge-bot/repo-config.js';
 
@@ -12,16 +12,6 @@ import { MERGE_BOT_CONFIG_RELATIVE_PATH } from '../merge-bot/repo-config.js';
  * @packageDocumentation
  */
 
-/** The clone's primary checkout: the directory that holds its common `.git`; `undefined` where that cannot be read. */
-function primaryCheckout(repoRoot: string, probe: RepositoryProbe): string | undefined {
-  const entry = probe.gitEntry(repoRoot);
-  if (entry !== 'directory' && entry !== 'file') {
-    return undefined;
-  }
-  const { common } = gitDirectoriesAt(repoRoot, entry, probe);
-  return common !== undefined && basename(common) === '.git' ? dirname(common) : undefined;
-}
-
 /**
  * Whether the clone holding `repoRoot` has a merge bot. Only a primary checkout
  * that is found and holds no config reads as a clone without one: any unknown
@@ -31,6 +21,6 @@ export function cloneHasBot(
   repoRoot: string,
   probe: RepositoryProbe = diskRepositoryProbe,
 ): boolean {
-  const primary = primaryCheckout(repoRoot, probe);
+  const primary = primaryCheckoutAt(repoRoot, probe);
   return primary === undefined || probe.entryExists(join(primary, MERGE_BOT_CONFIG_RELATIVE_PATH));
 }
