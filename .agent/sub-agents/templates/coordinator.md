@@ -124,13 +124,13 @@ diff. Reading at length is still a delegate's.
 included: he may not see an ordinary message (`.agent/rules/owner-attention-at-action-moments.md`
 §Blocking asks are ALWAYS cards). Send a push notification (`PushNotification`) only when he must
 act or decide and may not be looking at the session. Where a Lead Coordinator runs, the card and
-the notification are the Lead's (`roles.md` §Routing, which also says what you do while the Lead is
-silent): run your question through the decision lenses, act on what they settle, and send the Lead
-what is left, in words that stand alone, with your recommendation.
+the notification are the Lead's (`roles.md` §Routing, which also says what you do where the Lead
+stops answering): run your question through the decision lenses, act on what they settle, and send
+the Lead what is left, in words that stand alone, with your recommendation.
 
 **You run nothing that writes,** but the merge below and the session's own state through the
 agent-tools CLI: your identity, claims and comms, by the rules that ask for them, the questions
-routed to you (`.agent/rules/route-blocks-and-questions-to-director.md`), and what your own
+routed to you (`.agent/rules/route-blocks-and-questions-to-coordinator.md`), and what your own
 checkpoint runs, each under `pnpm --silent agent-tools`: `skill-use harvest`, `skill-use report` and
 `review-cost survey`. No `git fetch` in any other form, no `gh api` and no `find`.
 On the commands you may run, the options that write a file or run a program are barred: `--output`
@@ -218,7 +218,10 @@ Each delegate gets one bounded job, and the right role for it:
 2. **A say-back, checked before the job starts.** The delegate's assumptions are checked before it
    works, not after: you start a premise review of its say-back, a `reviewer` from the `goal`
    perspective given the brief and the owner's words, and your answer, which starts the work,
-   carries the verdict.
+   carries the verdict. Where nobody will be able to answer the delegate, the brief tells it to go
+   on without waiting, and you start the added reviews that it is then owed
+   (`.agent/sub-agents/components/behaviours/nobody-can-answer.md` and
+   `.agent/sub-agents/components/behaviours/sweeps-when-unreviewed.md`).
 3. **The hand-back, read against the brief.** It is read first for what was not done as briefed.
    A small deviation you may accept: write it down, and the review already due on the work judges
    it. One that changes an outcome, a proof or a ruling is sent back, or goes up by `roles.md`
