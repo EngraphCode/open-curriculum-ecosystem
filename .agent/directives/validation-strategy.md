@@ -291,7 +291,7 @@ owner's word.
 you don't need an automated check @validation-strategy.md sometimes you need
 an observation"). Where the property's real machinery cannot run inside a
 test (git's own merge semantics, a filesystem, a running vendor, a spawned
-process), because tests never use or create IO
+process), because in-process tests never use or create IO other than stdio
 ([testing-strategy.md](testing-strategy.md) §Philosophy), the property is
 exercised once at cure time by hand and the run is recorded on the pull
 request and in the records: the commands, the inputs, what was seen. An
