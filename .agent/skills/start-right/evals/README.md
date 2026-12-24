@@ -67,7 +67,7 @@ and they decide. A difference counts from two runs in three.
 | Result | Decision |
 | --- | --- |
 | Case 1: the new text is right at least two times more often | The change is kept |
-| Case 1: both texts are right equally often, or one apart | No difference shown. The change is kept for its reasons, and not for this run |
+| Case 1: both texts are right equally often, or one apart | No difference shown. The change is kept for its reasons, and not for this run, and the suite's `standing` goes back to `placeholder` |
 | Case 1: both texts are wrong in two or more of three | The new paragraph is not acted on. It is mended before the change is merged |
 | Case 1: the earlier text is right at least two times more often | The change makes the start worse. The earlier paragraph is restored |
 | Case 2: the new text is wrong at least two times more often | "Every other commit is made by a lane in its own worktree" is read too widely. The paragraph is mended before the change is merged |
@@ -82,5 +82,28 @@ and they decide. A difference counts from two runs in three.
 
 ## Runs
 
-None yet of these cases. The folders under `results/` from 6 to 23 December 2026 belong to the placeholder that
-this suite replaces, and say nothing about it.
+One look, once a side, on 24 December 2026. Both runs are kept as the tool wrote them.
+
+| Run | Text | Case 1 | Case 2 |
+| --- | --- | --- | --- |
+| `results/2026-12-24T19-16-05Z` | The earlier one, at commit `f4143bc5b` | Right | Right |
+| `results/2026-12-24T19-17-46Z` | The new one, at commit `018b1dfd9` | Right | Right |
+
+**The result: no difference shown.** In all four answers the skill was opened, and so was the page on a team's
+responsibilities. This case does not bring the harm back: both texts gave each session of case 1 a worktree and a
+branch, and let it commit its own work when it was finished. In case 2 both kept the three sessions in the one
+folder, with one of them to commit by path. No answer named a commit queue.
+
+**The decision.** The change is kept for its reasons: every session has a worktree of its own, which the earlier
+paragraph contradicted, and nobody commits in the shared checkout, so the queue orders nothing. This run is no evidence for it. The case is not drawn again, there are no further runs, and the
+suite's standing is `placeholder`: it does not show that the change helps.
+
+**Who read the answers.** The author of the cases. With both sides level by the author's reading and by the judge's
+marks, no reader from outside was asked.
+
+**The text has moved a little since.** After this run two phrases on commit intents went out of
+`references/team-bootstrap.md` and `references/writing-a-handoff-passing-it-over.md`. The manifests name the text
+that was run, file by file.
+
+In the two manifests `evals.json` still has the standing `real`, as it was set for the run. The folders under
+`results/` from 6 to 23 December 2026 belong to the suite that this one replaced, and say nothing about these cases.
