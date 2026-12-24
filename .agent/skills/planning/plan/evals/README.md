@@ -3,7 +3,7 @@
 Four behaviour cases in `evals.json`, 15, 19, 20 and 21, and sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
-and when to act, ask or look something up in [`whose-word/`](whose-word/README.md), which has not been run.
+and when to act, ask or look something up in [`whose-word/`](whose-word/README.md), which has been run once a case, without the skill.
 
 The comparison that counts is of the text before the change, `97fb9914a`, with the text that merges, `79c40807c`.
 Cases 19 and 20 were last run on `d092ce335`, two small mends before it. Case 15 is the one that differs, and the
