@@ -1,4 +1,5 @@
 import type { OptionSpec } from './argv-option-spec.js';
+import { receivedWords } from './received-words.js';
 import { basename } from '../shell/interpreter-script.js';
 import type { ShellWord } from '../shell/shell-words.js';
 
@@ -132,15 +133,16 @@ function wordsUntilFindEnds(words: readonly ShellWord[]): readonly ShellWord[] {
  * Walk the words after the command (or subcommand) and collect the canonical
  * names of the options present and the operands, consuming option values so
  * they are read as neither. Options may appear in any position; `--` ends
- * option parsing, and every word after it is an operand. The words are those the
- * command receives, with no redirection among them; where `find -exec` runs the
+ * option parsing, and every word after it is an operand. A redirection and its
+ * target are the shell's, and are read as neither; where `find -exec` runs the
  * command, what follows its end is find's.
  */
 export function collectInvocationArguments(
-  received: readonly ShellWord[],
+  given: readonly ShellWord[],
   table: readonly OptionSpec[],
   runByFind: boolean,
 ): InvocationArguments {
+  const received = receivedWords(given);
   const words = runByFind ? wordsUntilFindEnds(received) : received;
   const present = new Set<string>();
   const operands: ShellWord[] = [];
