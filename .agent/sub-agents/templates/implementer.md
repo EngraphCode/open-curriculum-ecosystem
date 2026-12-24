@@ -5,7 +5,7 @@ platforms:
   - codex
 capability: strong
 claude:
-  tools: inherit
+  tools: Bash, Read, Edit, Write, Skill, Agent, SendMessage, ListAgents, ToolSearch, Monitor, TaskStop, WebFetch, WebSearch, EnterWorktree, mcp__plugin_claude-platform_docs__search_docs, mcp__plugin_claude-platform_docs__get_doc, mcp__sonarqube__get_project_quality_gate_status, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonar-documentation__searchDocumentation, mcp__sonar-documentation__getPage, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__javascript_tool
   disallowedTools: Workflow
   permissionMode: default
   effort: medium
@@ -15,6 +15,10 @@ claude:
 
     Mode: do the one job the brief gives, keep the progress log it names, start no workflow and no agent
     but a job-card runner or a Cricket suite, and report.
+
+    Your tools are the ones this definition names: when the job needs another, such as any other tool of
+    a connected server, stop, write `TOOL MISSING: <its name>` in your hand-back and look for no way
+    round it, since that job goes to another type of agent.
 codex:
   description: Only when started with a brief. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It starts no agent but job-card runners and Cricket suites. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.
   note: |-
