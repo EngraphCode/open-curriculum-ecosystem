@@ -1,0 +1,30 @@
+# A work plan that ended when the rule had begun, as `done` or as `stopped`, names a judge who did not build
+# it, and gives the address of their words. The time below is when the rule begins: nothing is owed before it.
+# To move it, change it here and in the cases closing-unjudged-stopped and closing-unjudged-before.
+# Two of either word, or one that is not in words, are for closing-judged-by and closing-judgement alone.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:WorkPlan ;
+    plan:closing ?closing .
+  ?closing plan:closedAt ?at .
+  FILTER(?at >= "2026-12-28T00:00:00Z"^^xsd:dateTime)
+  {
+    FILTER NOT EXISTS { ?closing plan:judgedBy ?judge }
+    BIND("A work plan ends on the word of somebody who did not build it. Ask a Reviewer who did none of the work, and write who judged in `judged_by`, or `the owner`." AS ?message)
+  } UNION {
+    FILTER NOT EXISTS {
+      ?closing plan:judgement ?judgement .
+      FILTER(DATATYPE(?judgement) != xsd:string || CONTAINS(?judgement, "https://"))
+    }
+    BIND("Write in `judgement`, in one sentence, what the judge found, with the address of their own words." AS ?message)
+  } UNION {
+    ?subject plan:takenBy/plan:agent ?builder .
+    ?closing plan:judgedBy ?builder .
+    BIND("The agent that took this work plan is named as its judge. Ask a Reviewer who did none of the work, and write their name and the address of their words." AS ?message)
+  }
+  BIND(sh:Violation AS ?severity)
+}
