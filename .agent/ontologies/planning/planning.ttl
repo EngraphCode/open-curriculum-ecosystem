@@ -227,7 +227,7 @@ plan:done a plan:DeliveryPlanState , plan:WorkPlanEnding ;
 
 plan:abandoned a plan:DeliveryPlanState , plan:WorkPlanEnding ;
   rdfs:label "abandoned"@en ;
-  skos:definition "Ended without every one of its criteria met, for whatever reason."@en .
+  skos:definition "Ended by a decision, because what it was for is no longer wanted, and nothing that it made is in use. Work that is in use or still wanted, and misses a criterion, has not ended: it stays open."@en .
 
 # ---------------------------------------------------------------- kinds of work
 
@@ -700,7 +700,7 @@ plan:closedAt a owl:DatatypeProperty ;
 
 plan:closedAs a owl:ObjectProperty ;
   rdfs:label "closed as"@en ;
-  skos:definition "Whether the work plan ended with its criteria met."@en ;
+  skos:definition "How the work plan ended."@en ;
   rdfs:domain plan:Closing ; rdfs:range plan:WorkPlanEnding .
 
 # ---------------------------------------------------------------- the job card
