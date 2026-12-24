@@ -32,8 +32,9 @@ on these terms; where a plan meets one, say so, and never rename one thing as an
 | Work plan      | Execution: decision complete, measurable criteria, proofs first, carried out by one Implementer.                                                                                                           | Completable                                                          | Ten minutes of implementation, a tripwire; an estimate over it is split along conceptual lines into at least two, iterating until each fits  |
 | Job card       | A closed list of steps for the lightest tier: open recognition, never open choice.                                                                                                                         | Immutable, replaceable                                               | Split by disjoint write sets                                                                                                   |
 
-The Coordinator keeps two of these limits, and no program checks them: at most four at once, and the
-ten minutes of a work plan. The ten minutes are those of its one Implementer, from its start until its
+These limits are the Coordinator's to keep, and no program checks them: at most four at once, the ten
+minutes of a work plan, the length of an initiative, and the two caps on fixes and reruns (see "Size
+and splitting of a delivery plan"). The ten minutes are those of its one Implementer, from its start until its
 own proofs pass, less the wait for the premise check. An estimate over ten is split before the start.
 A run that passes ten finishes what is in hand and is then a step back, never a stop.
 
@@ -99,9 +100,10 @@ tension that is causing incomplete work to proliferate.
 - **Width.** At most four agents run at once under any one calling agent, whether it is on the
   strong tier or the frontier tier: work plans under a delivery lead, job cards under an Implementer.
   The Coordinator keeps this limit, and no program checks it.
-- **Waiting.** Work that waits for something outside its plan, such as a person's yes, takes an edge
-  of `kind: ordering` to the draft pull request that will record it, with `result` saying what is
-  waited for; `pnpm agent-tools:plans` then prints it as not ready until the edge is taken out.
+- **Waiting.** A work plan that waits for something outside its plan, such as a person's yes, takes an
+  edge of `kind: ordering` to the draft pull request that will record it, with `result` saying what is
+  waited for; `pnpm agent-tools:plans` then prints it as not ready until the edge is taken out. On a
+  delivery plan, such an edge holds back every work plan that serves it.
 - **Stages.** At most two, their boundary the midpoint step back. Where more would be needed, the plan
   is split and the split is reviewed.
 - **Splitting.** A delivery plan written over the ceiling is split along conceptual boundaries into
