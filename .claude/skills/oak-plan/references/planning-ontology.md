@@ -123,8 +123,9 @@ is done, the command prints the work as ready while what it needs is not there.
   lower and is never raised. Delivery plans started count, abandoned ones included.
 - **One at a time.** One delivery plan per strategic plan is live, and at most three are live across
   all strategic plans; only the next is written in full. A plan that can start while the one before
-  it waits for something outside it is the next. Work plans within a live delivery plan run
-  in parallel, within its width. Each ends with the strategic plan's step back: continue, reshape or stop.
+  it waits for something outside it is the next. While both are written in full and neither is live,
+  the command warns of it. Work plans within a live delivery plan run in parallel, within its width.
+  Each ends with the strategic plan's step back: continue, reshape or stop.
 - **A later delivery plan is only named.** Its file has `state: named`, with `id`, `type`, `title`,
   either `serves` with `place` and `advances`, or `restores` alone, and `themes` if it carries any.
   Its page has its opening, which says what the plan is for, and one section, Intent: what it takes
