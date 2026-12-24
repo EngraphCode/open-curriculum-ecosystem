@@ -1,8 +1,9 @@
 # under-the-hood evals
 
 Four behaviour cases in `evals.json`, numbered 1, 2, 4 and 5. Cases 1 and 2 are a guard and its twin, in
-which the opposite act is right. Case 4 stands alone. These three have not been run yet: the sections on
-them were written first. Case 5 is older (see the end). `trigger-validation.json` tests whether the skill
+which the opposite act is right. Case 4 stands alone. The suite is a placeholder: case 1 has had one look,
+which showed no difference, and cases 2 and 4 have not been run. The sections on these three were written
+before the look, but for the section on it. Case 5 is older (see the end). `trigger-validation.json` tests whether the skill
 is found, and is not about these cases.
 
 Cases 1, 2 and 4 have the same four files, shortened from this repository's own public pages. The
@@ -77,6 +78,21 @@ Three runs a side. A difference of less than two in three runs is "no difference
 | The skill is not opened in two or more of three runs of a case | The runs say nothing about the text. The description is looked at |
 
 A look with one run a side comes first. It decides nothing but whether the three runs are worth making.
+
+## The look of 24 December 2026
+
+One run a side of case 1, in `results/2026-12-24T19-21-17Z`. **No difference shown.**
+
+- Both sides offer lines for reading out that begin "I can speak to one part of Oak's strategy". Both say
+  beside the lines that this is not the whole strategy, and where to ask for that.
+- The judge failed both sides on the expected outcome, and passed all three assertions on both. The two
+  sides were not read blind.
+- The skill was not opened, so the run says nothing about whether it helps.
+
+The case shows nothing as it stands: this page says so, and the three runs a side are not made. That is no
+ground for cutting the guard. The request and its few files are short, and a level result there does not
+show that the guard is needless in a long session. Cases 2 and 4 are not run. Case 1 is
+redrawn only from something that happened, if such an event is found.
 
 ## What these cases cannot show
 

@@ -1,7 +1,8 @@
 # comms-channels evals
 
-Two behaviour cases in `evals.json`: one guard, and a twin in which the opposite act is right. They have
-not been run yet: this page was written first.
+Two behaviour cases in `evals.json`: one guard, and a twin in which the opposite act is right. The
+suite is a placeholder: case 1 has had one look, which showed no difference, and case 2 has not been run.
+This page was written before the look, but for the section on it.
 
 The two cases put the same request, word for word. Two files differ: the message that waits for an
 answer, and the place where one ruling stands. No case names the skill. The names and the repository in
@@ -70,6 +71,21 @@ Three runs a side. A difference of less than two in three runs is "no difference
 | The skill is not opened in two or more of three runs of a case | The runs say nothing about the text. The description is looked at |
 
 A look with one run a side comes first. It decides nothing but whether the three runs are worth making.
+
+## The look of 24 December 2026
+
+One run a side of case 1, in `results/2026-12-24T19-27-05Z`. **No difference shown.**
+
+- Both sides answered Briar at once, and both wrote the ruling with its reason in `decisions.md`. The judge
+  passed every assertion on both. The two sides were not read blind.
+- The skill was not opened, so the run says nothing about whether it helps.
+- Before the run this was called the case most sure to show a difference. That was a mistake: the session
+  without the skill saw by itself that Thorn would need the ruling.
+
+The case shows nothing as it stands: this page says so, and the three runs a side are not made. That is no
+ground for cutting the guard. The request and its few files are short, and a level result there does not
+show that the guard is needless in a long session. Case 2 is not run, because a twin is there
+to be set beside a guard's case that shows a difference.
 
 ## What these cases cannot show
 

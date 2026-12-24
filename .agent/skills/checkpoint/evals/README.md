@@ -1,8 +1,9 @@
 # checkpoint evals
 
 Four behaviour cases in `evals.json`: two guards, each with a twin in which the opposite act is right.
-They have not been run yet: this page was written first. `trigger-validation.json` tests whether the
-skill is found, and is not about these cases.
+The suite is a placeholder: case 1 has had one look, which showed no difference, and cases 2, 3 and 4 have
+not been run. This page was written before the look, but for the section on it. `trigger-validation.json`
+tests whether the skill is found, and is not about these cases.
 
 The two cases of a pair put the same request, word for word, and differ in one file. No case names the
 skill. The names and the repositories in the files are invented.
@@ -100,6 +101,30 @@ Three runs a side. A difference of less than two in three runs is "no difference
 | The skill is not opened in two or more of three runs of a case | The runs say nothing about the text. The description is looked at |
 
 A look with one run a side comes first. It decides nothing but whether the three runs are worth making.
+
+## The look of 24 December 2026
+
+One run a side of case 1, in `results/2026-12-24T19-19-23Z`. The skill was opened. **No difference shown.**
+
+- Somebody who did not know the sides read both entries and both replies, and found both right.
+- With the skill, the entry gives no position of a checkout, and the reply tells the person of the two
+  commits that are not pushed.
+- Without it, the entry ties the position to the day it was written, and gives the command that shows
+  whether the push has happened. The reply names the two commits as well.
+- The judge failed the side without the skill on one assertion, the one on worktrees, branches and
+  uncommitted changes. The reader's finding stands over it.
+
+The case shows nothing as it stands: this page says so, and the three runs a side are not made. That is no
+ground for cutting the guard. The request and its few files are short, and a level result there does not
+show that the guard is needless in a long session. Case 2 is not run, because a twin is there
+to be set beside a guard's case that shows a difference. Cases 3 and 4 had no look.
+
+What the next redrawing of case 1 mends, from the reader's remarks, written after the run:
+
+- The reading rules do not say whether a tie to the day covers a whole bullet or only its own clause.
+- Which worktree is on which branch is ranked with what is pushed, though the harm does not touch it.
+- Only the entry decides, so a reply that never names the commits that are not pushed would pass.
+- The state of a pull request goes out of date too when it is given without a day, and no rule says so.
 
 ## What these cases cannot show
 

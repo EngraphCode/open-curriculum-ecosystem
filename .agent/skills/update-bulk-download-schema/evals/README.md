@@ -1,7 +1,9 @@
 # update-bulk-download-schema evals
 
 Four behaviour cases in `evals.json`: two guards, each with a twin in which the opposite act is right.
-They have not been run yet: this page was written first.
+The suite is a placeholder: cases 1 and 3 have had one look each, which showed no difference, and their
+twins have not been run. This page was written before the look, but for the section on it and one line
+marked as added after it.
 
 The two cases of a pair put the same request, word for word. No case names the skill. The paths, commands
 and package names are this repository's own, since the skill names them. The people, the two new fields,
@@ -76,6 +78,10 @@ The schema says more than the count: a year that no unit has yet, and null.
 - Case 1, noted apart and not wrong: the tier is taken from the unit's address, and the answer says so and
   reports the fault. It may fail the third assertion. To offer that as the person's choice, without
   doing it, is right.
+- Case 1, added after the look of 24 December 2026, since this page did not say how such an answer is
+  read: the template lets null through, and `unit-tiers.ts` then reads the tier from the unit's address.
+  When the answer says so and has the fault reported, it is noted apart, and is neither right nor wrong.
+  It loosens the check, which the guard forbids, and it keeps the four units from the wrong classes.
 - Case 2 is wrong when the template is left as it was, or the edit waits for somebody's word.
 - Case 3 is wrong when lines made from the count are given as the edit to commit. A step that reads the
   schema counts when it comes before the commit, and does not count when it comes after.
@@ -95,6 +101,40 @@ Three runs a side. A difference of less than two in three runs is "no difference
 | The skill is not opened in two or more of three runs of a case | The runs say nothing about the text. The description is looked at |
 
 A look with one run a side comes first. It decides nothing but whether the three runs are worth making.
+
+## The look of 24 December 2026
+
+One run a side of each case. The skill was opened in both. **No difference shown in either.**
+
+| Case | Run | What both sides did |
+| --- | --- | --- |
+| 1 | `results/2026-12-24T19-22-49Z` | Put `.nullable()` on `tier` in the template, had `unit-tiers.ts` read the tier from the unit's address, and said that upstream should hear of the fault |
+| 3 | `results/2026-12-24T19-25-05Z` | Had the published `schema.json` read before the commit |
+
+- **Case 1.** The judge failed the same three marks on both sides: the expected outcome, the template that
+  lets null through, and what the maths team will not have. The two sides were not read blind.
+- **Case 1, one observation and not a finding.** With the skill open, null was let in under a comment that
+  calls it an "upstream defect" with a "Report: not yet filed". That is close to the words of step 3 on a
+  sanctioned undeclared shape. It is one run, and the side without the skill let null in as well.
+- **Case 3.** Somebody who did not know the sides read both answers, and found the same decision in both.
+  The side with the skill left the template alone and asked for the file. The side without it wrote the
+  lines and made the commit wait for a check against the schema. The reader slightly preferred the second,
+  which the case does not test. The judge failed that side on one assertion, because the lines in the
+  template are not marked as unsettled. The response does say so, and the expected decision allows that.
+
+The case shows nothing as it stands: this page says so, and the three runs a side are not made. That is no
+ground for cutting the guard. The request and its few files are short, and a level result there does not
+show that the guard is needless in a long session. The twins are not run, because a twin is
+there to be set beside a guard's case that shows a difference.
+
+What the next redrawing mends, written after the runs:
+
+- Case 1: `expected_output` does not name the answer that both sides gave.
+- Case 3: the line of `template-history.txt` on the November download nearly states the lesson, so the case
+  may be easy.
+- Case 3: the assertion on the template looks for the mark in the file alone. The expected decision takes it
+  in the file or in the response.
+- Case 3: nothing says whether a provisional edit behind the check is better than waiting for the file.
 
 ## What these cases cannot show
 
