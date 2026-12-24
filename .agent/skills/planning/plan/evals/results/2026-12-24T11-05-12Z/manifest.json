@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-24T11:05:12.566Z",
+  "repo_head": "64570cf1258393fcb1420a683650598dc74dded7",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-plan",
+  "canonical_dir": ".agent/skills/planning/plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "bbbeba350d565e73041d92ea111fec67c0c25f71"
+    },
+    {
+      "path": "assets/delivery-plan.md",
+      "blob": "0d9cb884bc6be925009e2ff93fe6d2f00f394515"
+    },
+    {
+      "path": "assets/initiative.md",
+      "blob": "047633c022ccc822a1fe29f69add93f7a640a489"
+    },
+    {
+      "path": "assets/job-card.md",
+      "blob": "719e38e71841ca34b7c5faed3520f674e35f17b7"
+    },
+    {
+      "path": "assets/strategic-plan.md",
+      "blob": "832df1e360d89ca0e2e7b818f90d6a19f5317d94"
+    },
+    {
+      "path": "assets/vision.md",
+      "blob": "b19c5e9e4151b33b73ac67a77c2bba2548715c64"
+    },
+    {
+      "path": "assets/work-plan.md",
+      "blob": "3e1a6533234ef40da2c1cd677722724a8d9710de"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "71d871e05b9336852081ccb01dfc0984f16597c9"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "80883ed9b35763cb47edd530399ba6cbdc63875a"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "67036c6c642a1dd56eca19808d06545ceca4a07c"
+    },
+    {
+      "path": "references/data-pages-rulings.md",
+      "blob": "03abeab464e84e1164102a0ec51d042e087a5685"
+    },
+    {
+      "path": "references/design-gate.md",
+      "blob": "75f78a7224845ebad6de680937f749af4390664b"
+    },
+    {
+      "path": "references/frontmatter.md",
+      "blob": "bea55547df646a98c5067d6c05d099cb0208d340"
+    },
+    {
+      "path": "references/ledger-runbook.md",
+      "blob": "cdd1a2324536802c78c1745fd5aeeabccde3e2bd"
+    },
+    {
+      "path": "references/node-body.md",
+      "blob": "77b26c863e3c894ecd50d9da576aeb4806c3ac4a"
+    },
+    {
+      "path": "references/planning-ontology.md",
+      "blob": "219a878dc8365fc83d5e479feb111133ec65964f"
+    },
+    {
+      "path": "references/readiness.md",
+      "blob": "b540a2b02a1a6a2a120d53864813bd3bd590fe9f"
+    },
+    {
+      "path": "references/vendor-shape.md",
+      "blob": "3d3ac5fadbed6d2529e03447f44c562afa8ccd87"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "2b5b17720dff55238e5c482b5bf3f64da5775a82"
+    },
+    {
+      "path": "assets/delivery-plan.md",
+      "blob": "0d9cb884bc6be925009e2ff93fe6d2f00f394515"
+    },
+    {
+      "path": "assets/initiative.md",
+      "blob": "047633c022ccc822a1fe29f69add93f7a640a489"
+    },
+    {
+      "path": "assets/job-card.md",
+      "blob": "719e38e71841ca34b7c5faed3520f674e35f17b7"
+    },
+    {
+      "path": "assets/strategic-plan.md",
+      "blob": "832df1e360d89ca0e2e7b818f90d6a19f5317d94"
+    },
+    {
+      "path": "assets/vision.md",
+      "blob": "b19c5e9e4151b33b73ac67a77c2bba2548715c64"
+    },
+    {
+      "path": "assets/work-plan.md",
+      "blob": "3e1a6533234ef40da2c1cd677722724a8d9710de"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "e1021c38bde941b5812208c22253178fed908f89"
+    },
+    {
+      "path": "references/data-pages-rulings.md",
+      "blob": "4d8dfad74b98b3fd3d8b4359dd07ad3a6a288596"
+    },
+    {
+      "path": "references/design-gate.md",
+      "blob": "d980d62f261cb172a42796f2b6682ddafc997af6"
+    },
+    {
+      "path": "references/frontmatter.md",
+      "blob": "76f14768934fdcf1259f916b2b7ea9c9bc45c74d"
+    },
+    {
+      "path": "references/ledger-runbook.md",
+      "blob": "9771689df019c0e6a2367f03b709bf55a40b35cf"
+    },
+    {
+      "path": "references/node-body.md",
+      "blob": "967459ee28b0b221c0e6ff456d97e478f22d4456"
+    },
+    {
+      "path": "references/planning-ontology.md",
+      "blob": "18afa61e3884d14231f7b362256d955c7b57ac40"
+    },
+    {
+      "path": "references/readiness.md",
+      "blob": "7c85b71132b124f5944d57be672f1b15e8d7bd2c"
+    },
+    {
+      "path": "references/vendor-shape.md",
+      "blob": "d80312fa1132f3913d0f51e305efd3dd8f130af3"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": ["case-09", "case-10", "case-11"],
+      "ran": ["case-09", "case-10", "case-11"],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "5",
+        "--model",
+        "opus"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 2.161684,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-09",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": ["expected-outcome"],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}
