@@ -1,3 +1,4 @@
+import { homedir } from 'node:os';
 import { isAbsolute, resolve } from 'node:path';
 
 import { isJsonObject } from '../core/json.js';
@@ -92,13 +93,19 @@ function matchesCompatStringShape(hookInput: unknown): boolean {
 
 /**
  * Evaluate the payload as a Bash command: injected `bashPatterns` win, and
- * only an un-injected section touches the memoised snapshot.
+ * only an un-injected section touches the memoised snapshot. The command runs in
+ * the payload's working directory, which can be another checkout than the hook's.
  */
 async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDecision> {
   const command = extractBashCommand(context.hookInput);
   const patterns =
     context.bashPatterns ?? unwrapPolicySection((await context.getSnapshot()).bashPatterns);
-  return evaluateBashCommand(command, patterns, () => cloneHasBot(REPO_ROOT));
+  const cwd = payloadCwd(context.hookInput);
+  return evaluateBashCommand(command, patterns, () => cloneHasBot(REPO_ROOT), {
+    folder: cwd !== undefined && isAbsolute(cwd) ? cwd : undefined,
+    home: homedir,
+    primary: context.primaryCheckout,
+  });
 }
 
 /**

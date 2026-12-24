@@ -7,6 +7,7 @@ import {
   priorContentReader,
   REQUEST_READ_BUDGET,
 } from './prior-content-read.js';
+import { primaryCheckoutOf, type PrimaryCheckout } from './primary-checkout.js';
 import { otherRepositoryTest } from './repository-identity.js';
 import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
 
@@ -28,7 +29,8 @@ import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
  * Per-request context handed to the matched route's evaluation: the parsed
  * payload, the injected policy sections (which win over the snapshot), the
  * memoised snapshot accessor for un-injected sections, the prior-content
- * reader for Write payloads, and the test for a file in another repository.
+ * reader for Write payloads, the test for a file in another repository, and the
+ * clone's primary checkout.
  */
 export interface PolicyRouteContext {
   /** The parsed hook stdin payload. */
@@ -45,6 +47,8 @@ export interface PolicyRouteContext {
   readonly readPriorContent: (filePath: string) => string | null;
   /** Whether an absolute path lies in a git repository other than the session's (disk by default). */
   readonly isInOtherRepository: (filePath: string) => boolean;
+  /** The clone's primary checkout, whose branch the bash route keeps (disk by default). */
+  readonly primaryCheckout: PrimaryCheckout;
 }
 
 /**
@@ -93,6 +97,7 @@ export interface RunPreToolUseDispatchOptions {
   readonly scopedBlocks?: readonly ScopedContentBlockGroup[];
   readonly readPriorContent?: (filePath: string) => string | null;
   readonly isInOtherRepository?: (filePath: string) => boolean;
+  readonly primaryCheckout?: PrimaryCheckout;
   readonly loadSnapshot?: (policyUrl: URL) => Promise<PolicySnapshot>;
 }
 
@@ -187,6 +192,7 @@ export async function dispatchPreToolUse(
       scopedBlocks: seams.scopedBlocks,
       readPriorContent: seams.readPriorContent,
       isInOtherRepository: seams.isInOtherRepository,
+      primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
     });
     render(decision, seams.stdout, seams.stderr);
     return { exitCode: 0 };
