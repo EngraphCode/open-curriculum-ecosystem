@@ -34,22 +34,33 @@ function run(args: {
   remoteName: string;
   refsText: string;
   configuredRemotes?: readonly ConfiguredRemote[];
+  /** What git prints for the merges of three or more parents in a range. */
+  wideMerges?: string;
+  gitFails?: boolean;
 }): {
   exit: number;
+  asked: (readonly string[])[];
   scanned: string[];
   warnings: string[];
 } {
+  const asked: (readonly string[])[] = [];
   const scanned: string[] = [];
   const warnings: string[] = [];
   const exit = runPushSecretScan(
     { ...args, configuredRemotes: args.configuredRemotes ?? CONFIGURED },
-    (range) => {
-      scanned.push(range);
-      return true;
+    {
+      git: (gitArgs) => {
+        asked.push(gitArgs);
+        return args.gitFails ? undefined : (args.wideMerges ?? '');
+      },
+      scanRange: (range) => {
+        scanned.push(range);
+        return true;
+      },
+      say: (message) => warnings.push(message),
     },
-    (message) => warnings.push(message),
   );
-  return { exit, scanned, warnings };
+  return { exit, asked, scanned, warnings };
 }
 
 describe('pushedRangeArgs', () => {
@@ -60,6 +71,7 @@ describe('pushedRangeArgs', () => {
       expect.arrayContaining([
         '--redact=100',
         '--log-level=debug',
+        '--ignore-gitleaks-allow',
         `--log-opts=--remerge-diff --text --no-color ${range}`,
       ]),
     );
@@ -149,10 +161,45 @@ describe('runPushSecretScan', () => {
         refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${REMOTE}`,
         configuredRemotes: CONFIGURED,
       },
-      () => false,
-      () => undefined,
+      { git: () => '', scanRange: () => false, say: () => undefined },
     );
 
     expect(exit).toBe(1);
+  });
+
+  it('asks git for the merges of three or more parents among the commits it scans', () => {
+    const result = run({
+      remoteName: 'origin',
+      refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${ZERO}`,
+    });
+
+    expect(result.asked).toHaveLength(1);
+    expect(result.asked[0]).toEqual(
+      expect.arrayContaining(['rev-list', '--min-parents=3', LOCAL, '--not', '--remotes=origin']),
+    );
+  });
+
+  it('refuses merges of three or more parents, names each by nine characters and says what to do', () => {
+    const result = run({
+      remoteName: 'origin',
+      refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${REMOTE}`,
+      wideMerges: `${'a'.repeat(40)}\n${'b'.repeat(40)}\n`,
+    });
+
+    expect(result.exit).toBe(1);
+    expect(result.warnings.join('')).toContain(`${'a'.repeat(9)}, ${'b'.repeat(9)}.`);
+    expect(result.warnings.join('')).not.toContain('a'.repeat(10));
+    expect(result.warnings.join('')).toContain('merge the branches one at a time');
+  });
+
+  it('refuses when git cannot list the merges', () => {
+    const result = run({
+      remoteName: 'origin',
+      refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${REMOTE}`,
+      gitFails: true,
+    });
+
+    expect(result.exit).toBe(1);
+    expect(result.warnings.join('')).toContain('git could not list');
   });
 });

@@ -107,6 +107,7 @@ the rule. Take the value out, stage the file again and commit again. Without
 
 The pre-push hook is full. On a push that sends commits it runs `gitleaks detect` over
 those commits, each two-parent merge's own changes included, to scan for secrets, then the review cost gate, then `pnpm check`.
+It refuses a merge of three or more parents, and names it: merge the branches one at a time.
 
 Without gitleaks the push is refused too, with the same message as at the commit.
 

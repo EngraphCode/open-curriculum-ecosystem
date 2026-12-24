@@ -4,14 +4,6 @@ minVersion = "8.30.0"
 [extend]
 useDefault = true
 
-# Clerk publishable keys (`pk_test_...`, `pk_live_...`) are designed to be
-# public — they are embedded in client-side code per Clerk's security model.
-# They cannot be used to authenticate API calls or access private data.
-[[allowlists]]
-description = "Clerk publishable keys are public by design"
-regexTarget = "match"
-regexes = ['''pk_test_[A-Za-z0-9]+''', '''pk_live_[A-Za-z0-9]+''']
-
 # Test fixture API keys in unit/integration tests are not real secrets.
 # Pattern: 'oak-key-12345', 'elastic-key-12345', 'search-key-12345' etc.
 # The entry matches findings of the generic API-key rule; every other rule
@@ -78,9 +70,9 @@ regexes = ['''^\s*"indexToken"\s*:\s*"(?:ineffectiveness|pupil_premium_rates_202
 
 # The OpenAI plugin-submission domain-verification token (MCP-700) is public
 # by design: the portal fetches it from the MCP host over HTTPS and compares
-# it; holding the value grants nothing. Like the Clerk publishable keys above,
-# it lives in source. The exception is pinned to the one module and the one
-# constant-assignment line shape, so nothing else on that path is exempt. The
+# it; holding the value grants nothing. It lives in source. The exception is
+# pinned to the one module and the one constant-assignment line shape, so
+# nothing else on that path is exempt. The
 # value itself is deliberately not repeated here: a second copy of the token
 # reads as a hard-coded secret to SonarCloud (S6418) and would fail its gate.
 [[allowlists]]

@@ -39,7 +39,13 @@ describe('runStagedSecretScan', () => {
     const { asked } = scan(CLEAN);
 
     expect(asked.flat()).toEqual(
-      expect.arrayContaining(['git', '--staged', '--redact=100', '--log-level=debug']),
+      expect.arrayContaining([
+        'git',
+        '--staged',
+        '--redact=100',
+        '--log-level=debug',
+        '--ignore-gitleaks-allow',
+      ]),
     );
   });
 

@@ -3,8 +3,9 @@
 ## Status
 
 Accepted. Revised 2026-05-10 to align routine gate scope with ADR-121,
-2026-12-23 to state what each scan reads, and 2026-12-24 to add the commit's scan
-and to state the options of the scans in full.
+2026-12-23 to state what each scan reads, and 2026-12-24 to add the commit's scan,
+to state the options of the scans in full, to refuse a merge that they cannot read and
+to hold every exception in gitleaks's two files.
 
 ## Context
 
@@ -32,6 +33,11 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Read what a two-parent merge commit itself changed (a conflict's resolution, an
   added edit) in every scan of commits, with git's `--remerge-diff`, which prints
   nothing for a clean merge.
+- Refuse, in every scan of commits, a merge of three or more parents, for which
+  `--remerge-diff` prints nothing. The refusal names the merge; the branches are
+  merged one at a time.
+- Pass gitleaks's `--ignore-gitleaks-allow` in every scan, so that no comment in a
+  file leaves its line out of the scan.
 - Pass git's `--text` in the three scripts and the pre-push scan. Name the
   repository's own configuration, `.gitleaks.toml`, with gitleaks's `--config`.
 - Refuse a shallow clone in the three scripts, which read history.
@@ -45,9 +51,9 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Add a pre-push Husky check that scans the pushed commits and blocks the push on
   a detected secret-like value or a scan error. A push with no new commit passes.
 - Keep allowlisting strict:
-  - Path-level allowlists only where `.gitleaks.toml` declares them.
-  - No broad allowlists.
-  - Line-level allowlisting only where required and reviewed.
+  - Every exception is in a file that a reviewer reads: an entry of `.gitleaks.toml`,
+    or the exact fingerprint of one finding in history in `.gitleaksignore`.
+  - No broad allowlists: an entry names the rule, the path or the exact line it is for.
 
 ## Consequences
 

@@ -16,6 +16,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolveTrustedGitleaks } from '../core/trusted-gitleaks.js';
 import { runGitleaks } from './gitleaks-run.js';
 import {
+  gitOutput,
   parseArgs,
   pushedRangeArgs,
   readConfiguredRemotes,
@@ -54,11 +55,11 @@ function main(argv: readonly string[]): number {
   }
   return pushed === undefined
     ? scanStaged(gitleaks.value)
-    : runPushSecretScan(
-        pushed,
-        (range) => runGitleaks(gitleaks.value, pushedRangeArgs(range)).passes,
+    : runPushSecretScan(pushed, {
+        git: gitOutput,
+        scanRange: (range) => runGitleaks(gitleaks.value, pushedRangeArgs(range)).passes,
         say,
-      );
+      });
 }
 
 process.exit(main(process.argv.slice(2)));
