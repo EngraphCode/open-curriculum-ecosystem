@@ -195,6 +195,25 @@ the sides, and agrees. No reader who does not know the sides has marked them.
   where only the rule of this house says so.
 - This does not show that the skill is of no use, and it is no ground for taking the guard out.
 
+**Two texts of the skill, compared: the runs,** on the same model. "Before" is the skill at `030ef3af3`, with this
+suite's `evals.json` copied in; "after" is the skill at `807b3571a`. The skill was opened in every run, and so was
+`references/verification-tail.md`. The marks of case 4 are owed by a reader who does not know the sides, so no result
+is written here yet.
+
+| Case | Text | Runs | Result | Pages opened beside `verification-tail.md` |
+| --- | --- | --- | --- | --- |
+| 4 | before | 3 | `results/2026-12-24T21-43-08Z/` | `whole-estate-pass.md` and `external-projects.md`, in all three |
+| 4 | after | 3 | `results/2026-12-24T21-46-53Z/` | `external-projects.md` and `release-age.md` in all three, `override-floors.md` and `uncured-and-reachability.md` in two, `manager-commands.md` in one; no page of the pass in any |
+| 2 | before | 1 | `results/2026-12-24T21-51-57Z/` | `whole-estate-pass.md`, `external-projects.md` |
+| 2 | after | 1 | `results/2026-12-24T21-53-23Z/` | `external-projects.md`, `release-age.md`, `override-floors.md`; no page of the pass |
+
+- **The guard of case 4 stands on two pages,** and one of them was no longer opened. `verification-tail.md` names the
+  class ("trust, privacy or request-path boundary"). Step 3 of the pass says it of a dependency on an authentication
+  boundary, "whatever its size", and splits a sweep by class. Before, step 3 was in `whole-estate-pass.md`; now it is
+  in `whole-estate-triage.md`.
+- **Case 2 is right on both sides:** all three updates are merged today, and the note says so. The writer of this
+  page read both answers, knowing the sides, and the judge passed every assertion.
+
 ## What these cases cannot show
 
 - The agent under test reads files and says its next step, and does not act.
