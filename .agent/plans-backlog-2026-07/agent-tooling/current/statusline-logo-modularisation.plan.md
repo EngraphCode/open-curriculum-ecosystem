@@ -19,7 +19,7 @@ todos:
     status: pending
     depends_on: []
   - id: ws2-cycle-1
-    content: "WS2.1: OAK_ACORN LogoAsset in neutral statusline/oak-acorn.ts — braille-sharp default as its FOUR-FRAME cycle (id0 canonical + id1-3; do NOT regress to one mark) + four retained 4x6 marks moved verbatim (old braille-sharp -> braille-sharp-compact); colour, default, provenance; migrate oak-logo tests; cycle-preserved acceptance. One commit. Tree green. See Owner Decision 2026-06-16 + Live landing cycling."
+    content: "WS2.1: OAK_ACORN LogoAsset in neutral statusline/oak-acorn.ts — braille-sharp default as its FOUR-FRAME cycle (id0 canonical + id1-3; do NOT regress to one mark); colour, default, provenance; migrate oak-logo tests; cycle-preserved acceptance. One commit. Tree green. See Owner Decision 2026-06-16 + Live landing cycling."
     status: pending
     depends_on: [ws1-cycle-1, ws1-cycle-3, ws1-cycle-4]
   - id: ws3-cycle-1
@@ -65,10 +65,26 @@ isProject: false
 
 **Last Updated**: 2026-06-16
 **Status**: 🟡 PLANNING (queued — `current/`, not started). Glyph decided
-2026-06-16: a new 5×7 sharpened braille acorn becomes the default (`braille-sharp`);
-the current 4×6 mark is **retained** as `braille-sharp-compact` (not deleted) —
+2026-06-16: a 5×7 sharpened braille rendering of the Oak National Academy logo was chosen
+(`braille-sharp`, since named `oak`); the four smaller acorns are removed (the owner, 2026-12-24) —
 see [Owner Decision (2026-06-16)](#owner-decision-2026-06-16--larger-sharpened-mark-becomes-the-default).
 **Scope**: Separate the Claude statusline into three clean layers — statusline setup, a generic reusable logo-column mechanism, and the Oak acorn brand asset as pure data — and remove the standards-loosening in the agent tooling that supports it.
+
+**Landed since, outside this plan (2026-12-24)** — read the sections below with this in mind:
+
+- The renderer takes a logo as data and knows none by name, and the logo carries its own
+  colours. Problems 1 and 2 below are cured, and the frame-aware contract of WS1.1 exists, in
+  another shape than the sketch: a logo is a name and frames, a frame is rows of coloured spans
+  (`agent-tools/src/claude/logo.ts`). The data is in `agent-tools/src/claude/logos/`, and
+  `logo-choice.ts` decides which logo a redraw shows. The neutral home, the shim and the
+  soft-fail work are not done.
+- `braille-sharp` below is now named `oak`, and it is the only acorn. The owner, 2026-12-24, of
+  the smaller ones: "you can remove the compact ones, that was an experiment".
+- There is no logo by default, and the setting named `OAK_STATUSLINE_LOGO` below is gone (the
+  owner, 2026-12-24: "the default is no logo, a local settings file can overide").
+  `PRACTICE_STATUSLINE_ORG` names an organisation's logo, and
+  `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS=true` turns on holiday logos: a Christmas tree from
+  1 December to 6 January. The motion setting is `PRACTICE_STATUSLINE_MOTION`.
 
 **References**: [`statusline-inputs-research.md`](../../../research/statusline-inputs-research.md)
 — the grounded, source-cited contract for what a Claude Code statusline command
@@ -79,8 +95,9 @@ background-colour query cannot read a reply). Named ANSI colours are theme-mappe
 palette indices (empirically, `BLACK`/`\x1b[0;30m` renders as aubergine, not black,
 under the owner's theme), so a foreground cannot be reliably matched to the
 background. Colour choices must use the theme's own contract (the default
-foreground is guaranteed readable against the active background; `DIM` softens it)
-rather than any guessed or background-matched colour.
+foreground is guaranteed readable against the active background; `DIM` softens it),
+or a fixed colour computed to have at least 3:1 contrast against both black and
+white, as the Christmas logo does, and never a guessed or background-matched colour.
 
 ---
 
@@ -88,19 +105,15 @@ rather than any guessed or background-matched colour.
 
 After a side-by-side comparison of the terminal-mark families at the larger
 size, the owner selected a **5-row × 7-column sharpened braille** acorn as the
-new default, **retaining** the current 4-row × 6-column mark as a selectable
-option (owner directive: do not delete the current logo). Verified in-terminal —
+new default. The smaller marks kept then as options were removed at the owner's
+word on 2026-12-24. Verified in-terminal —
 the research doc's render-back-and-compare guard: braille renders crisply;
 **sextant tofu'd** under the owner's font (it lacks the U+1FB00 Symbols for
 Legacy Computing block), confirming braille as the portable default.
 
 **What this changes for execution:**
 
-- **A new default style; the current mark retained, not replaced.** A new
-  `braille-sharp` key holds the 5×7 sharpened mark below and becomes
-  `defaultStyle`. The current 4×6 sharpened mark is kept under a new key
-  `braille-sharp-compact`. `braille`, `quad`, and `sextant` stay as their
-  current unchanged 4×6 marks.
+- **One mark.** `braille-sharp` holds the 5×7 sharpened mark below.
 
   ```text
   ⠀⠀⢀⣼⡃⠀⠀
@@ -118,41 +131,25 @@ Legacy Computing block), confirming braille as the portable default.
   cutoff (0.16 → 0.10), not freehand — the same construction `braille-sharp`
   used over `braille`.
 
-- **`OAK_STATUSLINE_LOGO` value map** (owner choice 2026-06-16, "clean name →
-  default"):
-  - unset or `braille-sharp` → 5×7 sharpened (new default)
-  - `braille-sharp-compact` → the current 4×6 sharpened mark
-  - `braille` / `quad` / `sextant` → unchanged 4×6 alternates
-  - `none` → two-line layout
+- **`PRACTICE_STATUSLINE_ORG`** (the owner, 2026-12-24): unset → no logo;
+  `oak` → the 5×7 mark.
 
-  This **does** change the meaning of an explicit `=braille-sharp` (now the
-  larger mark); the non-goal "not changing the `OAK_STATUSLINE_LOGO` default" is
-  superseded by this decision, while the resolution *mechanism* is unchanged.
+- **Logos may differ in size.** `assertUniformWidth` (WS1.3) is an invariant of
+  each logo, not across them; the renderer takes the selected logo's row count
+  and must not assume a fixed logo height.
 
-- **Mixed style dimensions are intended.** Only `braille-sharp` is 5×7; the
-  retained styles stay 4×6. `assertUniformWidth` (WS1.3) is a per-style
-  invariant, so mixed sizes across styles are fine; the renderer takes the
-  selected style's row count (4 or 5) and must not assume a fixed logo height.
-
-- **The default makes the statusline 5 rows.** The default mark is one row
+- **The mark makes the statusline 5 rows.** It is one row
   taller than the four segments (identity / model / context / git), so the
   acorn's rounded base renders as a **bare painted row below the git segment**
   (no segment text) — the `composeLogoColumn` bare-mark path (WS1.2) already
-  covers this. Selecting a 4×6 style restores the four-row footprint. The 5-row
-  default is a footprint change the sibling session-state plan must account for
-  (see [Dependencies](#dependencies)).
+  covers this. The sibling session-state plan must account for the fifth row (see [Dependencies](#dependencies)).
 
-- **WS2.1 = verbatim move of the four existing marks + one new style.** The four
-  current marks move byte-identical out of `OAK_LOGO_ROWS` (the old
-  `braille-sharp` re-keyed to `braille-sharp-compact`); only the new
-  `braille-sharp` 5×7 is new data, pinned to the rows above.
+- **WS2.1 = verbatim move of the one mark**, pinned to the rows above.
 
 **Live landing (2026-06-16) — swapped ahead of modularisation.** The owner
 directed an immediate live swap. Landed in the *current* home, not the neutral
-one: `agent-tools/src/claude/oak-logo.ts` now carries the 5×7 sharpened
-`braille-sharp` default and `braille-sharp-compact` (the prior 4×6); the
-`OakLogoStyle` union and `resolveLogoStyle` cover both; `oak-logo.test.ts` pins
-the row counts and the resolver. `dist` rebuilt and the shim verified — the live
+one: `agent-tools/src/claude/oak-logo.ts` carried the 5×7 sharpened
+`braille-sharp` default. `dist` rebuilt and the shim verified — the live
 statusline renders the 5-row mark with the acorn base trailing bare below the
 segments. Tree green: build, type-check, lint (no new warnings), 1229 tests. The
 renderer's stale "four-row" prose was corrected in place; its compose logic was
@@ -161,12 +158,11 @@ already row-count-agnostic, so no renderer logic changed.
 **What execution now does — bring the live swap up to standard.** WS1–WS4 keep
 their intent but now *relocate and harden* an already-live asset rather than
 introduce it: move the data to the neutral `oak-acorn.ts` as `OAK_ACORN`
-(carrying the 5×7 default + the four retained marks), invert the renderer onto
+(carrying the 5×7 default), invert the renderer onto
 the `ResolvedLogo` contract — removing the by-name `OAK_LOGO_ROWS` import and the
 `LOGO_COLOUR = GREEN` hardcode (`statusline-render.ts`) — and add the
-neutral-home enforcement seam. The WS2.1 acceptance (retained marks
-byte-identical; `braille-sharp` matching the Owner-Decision rows) is now a
-**regression guard on the live data**, not a first authoring.
+neutral-home enforcement seam. The WS2.1 acceptance (`braille-sharp`
+matching the Owner-Decision rows) is now a **regression guard on the live data**, not a first authoring.
 
 ---
 
@@ -199,7 +195,7 @@ swap above), doctrine-clean and green.
 - **Four frames, ids 0–3.** Frame 0 is the canonical owner mark (2026-06-16);
   frames 1–3 are seeded sub-cell sampling-offset variants of the same SVG
   conversion (the same acorn, a few marginal dots shifted), generated offline by
-  [`generate-braille-sharp-variants.py`](../../../research/developer-experience/statusline-logos/generate-braille-sharp-variants.py)
+  [`generate-oak-variants.py`](../../../research/developer-experience/statusline-logos/generate-oak-variants.py)
   (seeds 1, 2, 4) and held as verified constants in `oak-logo.ts`
   (`BRAILLE_SHARP_FRAMES`). The generator is the reproducible seam; the statusline
   only **selects** a frame at render time, never regenerates one. A more dynamic
@@ -207,8 +203,9 @@ swap above), doctrine-clean and green.
 - **Selection, not generation, per render.** The cycle advances one frame per
   render, kept **per session** (keyed on `session_id`) so two windows never race a
   shared counter. `OAK_STATUSLINE_MOTION` (`off`/`static`/`none`/`reduce`) pins
-  frame 0; the cycle is event-driven and freezes on idle, so it is self-limiting
-  (no autonomous motion — WCAG 2.2.2 by construction).
+  frame 0. The logo moves at each redraw, and since `refreshInterval` was set to 10
+  seconds in `.claude/settings.json` that includes redraws while the conversation is
+  idle: `PRACTICE_STATUSLINE_MOTION` is the way to stop it (WCAG 2.2.2).
 - **Files:** `oak-logo.ts` (`BRAILLE_SHARP_FRAMES`, `resolveLogoRows`);
   `statusline-logo-cycle.ts` (pure engine — `frameIndex`, `parseFrameCounter`,
   `isMotionDisabled`, `frameCounterPath`, the `FrameCounterStore` port, and
@@ -250,13 +247,12 @@ Tangential fix in the same pass: the terminal-animation research doc's §1 claim
 **Grounded execution knowledge for the next cycling executor** (sub-agent- and
 first-hand-grounded this session; would otherwise be re-derived):
 
-- **Do NOT use `refreshInterval` to speed the cycle.** The statusline re-runs on
+- **Do NOT shorten `refreshInterval` to speed the cycle.** The statusline re-runs on
   events (new assistant message, `/compact`, permission/vim mode change), debounced
-  ~300 ms, and freezes when idle — that event cadence is exactly what makes
-  per-render cycling self-limiting (WCAG 2.2.2 by construction). `refreshInterval`
-  re-runs the command every N seconds **even when idle**, converting the
-  self-limiting effect into autonomous motion and re-introducing the 2.2.2
-  liability. (Cadence + `refreshInterval` semantics verified 2026-06-16 via the
+  ~300 ms, and also every `refreshInterval` seconds, **even when idle**. That is 10
+  seconds here, so the logo goes on moving slowly in an idle session, and
+  `PRACTICE_STATUSLINE_MOTION` is what satisfies WCAG 2.2.2. A shorter interval would
+  make the motion more insistent and every redraw's cost more frequent. (Cadence + `refreshInterval` semantics verified 2026-06-16 via the
   `claude-code-guide` agent against `code.claude.com/docs/en/statusline.md`, updated
   2026-06-15; fold into `statusline-inputs-research.md` if not already there.)
 - **The cycle is live only after a `dist` build.** `dist/` is gitignored; the shim
@@ -436,10 +432,7 @@ at WS1.1 (type-expert reviews it); the invariant is that four distinct, aligned
   (`apps/oak-curriculum-mcp-streamable-http/src/server-branding.ts`,
   `apps/oak-curriculum-mcp-streamable-http/widget/src/BrandBanner.tsx`) —
   different render targets, out of scope.
-- Not changing the `OAK_STATUSLINE_LOGO` resolution *mechanism* (the
-  owner-directed new default `braille-sharp` 5×7, the retained
-  `braille-sharp-compact`, and the unchanged alternates are data changes within
-  the existing contract — see [Owner Decision (2026-06-16)](#owner-decision-2026-06-16--larger-sharpened-mark-becomes-the-default)).
+- Not changing how the logo is chosen (`agent-tools/src/claude/logo-choice.ts`).
 - Not migrating the Cursor shim in this plan (it consumes the neutral modules
   once they exist; that adoption is its own plan).
 
@@ -546,7 +539,7 @@ sequenced after it instead).
 **File scope**: `logo-column.ts`, `logo-column.unit.test.ts`.
 
 **Test (Red)**: an `assertUniformWidth(rows)` helper counts **code points**
-(`[...row].length`, not UTF-16 units — sextant glyphs are astral) and throws on a
+(`[...row].length`, not UTF-16 units) and throws on a
 width mismatch; passes for uniform rows.
 
 **Product code (Green)**: `assertUniformWidth` exported from `logo-column.ts`.
@@ -597,29 +590,20 @@ once no consumer remains — deletion may defer to WS4.1/4.2 when the renderer a
 adapter stop importing it).
 **File scope NOT to touch**: `logo-column.ts`.
 
-**Test (Red)**: `OAK_ACORN.styles` has **five** styles — `braille-sharp` (5
-rows × 7 code points), `braille-sharp-compact` / `braille` / `quad` / `sextant`
-(4 rows each); `assertUniformWidth` passes for every style; the new
-`braille-sharp` rows equal the Owner-Decision (2026-06-16) literals; the four
-retained styles are byte-identical to the prior `OAK_LOGO_ROWS` (with the old
-`braille-sharp` data under the `braille-sharp-compact` key);
-`OAK_ACORN.defaultStyle === 'braille-sharp'`; `OAK_ACORN.color === GREEN`.
+**Test (Red)**: `OAK_ACORN` holds one mark, `braille-sharp` (5 rows × 7 code
+points); `assertUniformWidth` passes for it; its rows equal the Owner-Decision
+(2026-06-16) literals; `OAK_ACORN.color === GREEN`.
 
-**Product code (Green)**: `OakAcornStyle` type (`'braille-sharp' |
-'braille-sharp-compact' | 'braille' | 'quad' | 'sextant'`) and `OAK_ACORN:
-LogoAsset<OakAcornStyle>` holding the **new 5×7 sharpened `braille-sharp`** per
-the [Owner Decision (2026-06-16)](#owner-decision-2026-06-16--larger-sharpened-mark-becomes-the-default)
-plus the **four retained 4×6 marks moved verbatim** from `OAK_LOGO_ROWS` (old
-`braille-sharp` → `braille-sharp-compact`); `color: GREEN` (from neutral
-`ansi.ts`), `defaultStyle: 'braille-sharp'`. Carry the SVG / regeneration
+**Product code (Green)**: `OAK_ACORN` holding the 5×7 sharpened `braille-sharp` per
+the [Owner Decision (2026-06-16)](#owner-decision-2026-06-16--larger-sharpened-mark-becomes-the-default);
+`color: GREEN` (from neutral `ansi.ts`). Carry the SVG / regeneration
 provenance TSDoc across, extended with the 5×7 odd-width recipe and the two
 sharpening dots.
 
 **Acceptance**: AC-5. Tests pass; tree green. `braille-sharp` is 5 rows × 7 code
-points matching the Owner-Decision rows byte-for-byte; the four retained styles
-are byte-identical to the prior `OAK_LOGO_ROWS`; `assertUniformWidth` passes
-per style. Render-back-and-compare already done in-terminal (2026-06-16):
-braille crisp, sextant font-gated.
+points matching the Owner-Decision rows byte-for-byte, and `assertUniformWidth`
+passes. Render-back-and-compare already done in-terminal (2026-06-16): braille
+crisp.
 **Reviewer dispatch**: `architecture-expert-fred`, `test-expert`.
 
 ---
@@ -753,15 +737,11 @@ agent-tools/src/claude/statusline-render.ts` returns nothing.
 delete `agent-tools/src/claude/oak-logo.ts` if now consumer-free.
 
 **Test (Red)**: extend the adapter integration test — with
-`OAK_STATUSLINE_LOGO` unset the output carries the **5-row** sharpened
-`braille-sharp` acorn in green; with `=braille-sharp-compact` it carries the
-retained **4-row** mark; with `=none` it renders two lines; with `=quad` it
-carries the 4-row quad rows.
+`PRACTICE_STATUSLINE_ORG=oak` the output carries the **5-row** `oak` logo in
+green; with it unset there is no logo column.
 
-**Product code (Green)**: at the adapter, `resolveLogoStyle(OAK_ACORN,
-process.env.OAK_STATUSLINE_LOGO)` → `resolveLogo(OAK_ACORN, …)` →
-`renderStatusline(parts, { logo })`. This is the single line that says "this
-repo's statusline uses the Oak acorn". Name the env var via a constant.
+**Product code (Green)**: at the adapter, the logo that `chooseLogo` picks from
+the settings goes to `renderStatusline(parts, { logo })`.
 
 **Acceptance**: AC-10. Tests pass; tree green; `agent-tools/src/claude/oak-logo.ts`
 deleted; `rg "oak-logo" agent-tools` returns nothing.
@@ -779,8 +759,8 @@ deleted; `rg "oak-logo" agent-tools` returns nothing.
 - Record the new 5×7 sharpened braille rendering (the new default) in that same
   research doc — its permanent home for renderings — alongside the `ROWS=5`
   cell-width-7 regeneration note and the two sharpening dots (sprout tip,
-  lower-left shoulder). The doc currently documents only the 4×6 sharpened and
-  an un-sharpened 5×7 compact rendering.
+  lower-left shoulder). The doc currently documents only an un-sharpened 5×7
+  rendering.
 - A short **new** ADR (verified 2026-06-15: no statusline ADR exists; highest is
   105) recording the repo-specific three-layer cut and home choice; the
   inject-don't-import rule itself is already general doctrine (ADR-024, ADR-078)
@@ -830,7 +810,7 @@ Document findings; spawn a follow-up plan only for BLOCKERs.
 |----|-------------|-----------------------|
 | AC-1..AC-3 | unit | `pnpm --filter @oaknational/agent-tools test logo-column` exit 0 |
 | AC-4 | integration | `pnpm test` exit 0 and `rg "claude/statusline-ansi" agent-tools` empty |
-| AC-5 | unit | `pnpm --filter @oaknational/agent-tools test oak-acorn` exit 0; new `braille-sharp` matches Owner-Decision rows, four retained styles byte-identical to old `OAK_LOGO_ROWS`, widths uniform per style |
+| AC-5 | unit | `pnpm --filter @oaknational/agent-tools test oak-acorn` exit 0; `braille-sharp` matches the Owner-Decision rows, widths uniform |
 | AC-6 | unit | `pnpm --filter @oaknational/agent-tools test statusline-launch` exit 0 |
 | AC-7 | integration | adapter integration test exit 0 incl. forced-throw → exit 0 |
 | AC-8 | e2e | shim e2e exit 0 and `rg -e CLAUDE_PROJECT_DIR -e spawn .claude/scripts/statusline-identity.mjs` empty |
@@ -854,7 +834,7 @@ retrospective coverage.
 |------|------------|
 | Shim dynamic-import URL drifts if `.claude/scripts/` or `agent-tools/` relocates | The relative URL is the single point of coupling; the e2e (AC-8) breaks loudly if it drifts; no silent path arithmetic remains |
 | In-process import loses spawn isolation; an adapter throw could crash the harness | AC-7 makes soft-fail an adapter property (catch-all and top-level guard) before AC-8 relies on it; `depends_on` enforces the order |
-| Glyph corruption in the verbatim move, or a sharpening-tuning error in the new 5×7 data (astral sextant chars) | The four retained styles are diffed byte-for-byte against `OAK_LOGO_ROWS`; the new `braille-sharp` is pinned to the Owner-Decision rows; width invariant (AC-3) re-checks every style; render-back-and-compare done in-terminal 2026-06-16 |
+| Glyph corruption in the verbatim move, or a sharpening-tuning error in the 5×7 data | `braille-sharp` is pinned to the Owner-Decision rows; width invariant (AC-3) re-checks every style; render-back-and-compare done in-terminal 2026-06-16 |
 | Over-modularisation (speculative neutral homes) | Non-goal fence: only the logo mechanism and asset and shared ANSI move; renderer stays put until the Cursor consumer lands |
 | Import-churn races between parallel tracks | Tracks A/B share no product files until WS4; `depends_on` serialises the convergence |
 

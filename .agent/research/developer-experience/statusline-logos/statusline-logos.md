@@ -1,8 +1,10 @@
-# Oak Acorn Logo — Text Renderings
+# Statusline Logos — Text Renderings
 
 This document records text-glyph renderings of the Oak National Academy acorn
 logo for use in terminals, markdown, READMEs, code comments, status lines, and
-other text-only contexts.
+other text-only contexts. How the statusline's Christmas logo was made is in
+[its own section](#the-christmas-logo); the rest of the page is about the
+Oak National Academy logo.
 
 The **SVG is the source of truth**. Every rendering below is produced by
 rasterising that SVG and converting the pixels to glyphs — not by drawing the
@@ -510,3 +512,54 @@ carries its own semantics and is not the Oak acorn.
 
 The SVG is the accessible, scalable source and should be used in any context
 where the logo must be machine-readable.
+
+---
+
+## The Christmas logo
+
+Where holiday logos are turned on, the statusline shows a lit fir tree from
+1 December to 6 January. It is drawn, not converted: there is no source image. Its data is in
+`agent-tools/src/claude/logos/christmas.ts`, which composes the eight frames
+from one scene.
+
+![The eight frames of the Christmas logo beside sample statusline text, on a dark and on a light background](christmas-frames.png)
+
+### What was chosen, and why
+
+- **Size.** Five rows by seven columns, as the Oak National Academy logo, so the text
+  beside it does not move when one takes the other's place.
+- **Solid blocks for the tree, braille for the snow.** At this size blocks hold
+  their shape and braille scatters, as the work above found. Scattered single
+  dots are what snow needs, and a braille cell lets a flake fall by less than a
+  row. Both sets are drawn one column wide and most fonts carry them.
+- **Fixed colours.** A theme's own yellow or white can vanish on its background,
+  and the statusline cannot learn which background it has. The tree, star, trunk
+  and snow use colours from the fixed 256-colour palette whose contrast ratio is
+  at least 3:1 on both black and white. White snow was therefore not possible.
+- **Bright colours only on the tree.** The lights and the middle of the star are
+  brighter than that rule allows, so they are painted only on a ground the logo
+  paints itself. White lights were tried and dropped: on a white background they
+  looked like holes in the tree.
+
+| Colour | Palette index | Against black | Against white |
+| --- | --- | --- | --- |
+| Fir (tree) | 28 | 4.5:1 | 4.7:1 |
+| Gold (star) | 136 | 6.3:1 | 3.3:1 |
+| Bark (trunk) | 130 | 4.5:1 | 4.7:1 |
+| Frost (snow) | 67 | 5.6:1 | 3.8:1 |
+
+### How it moves
+
+The logo moves only when the statusline is redrawn: on session events, and on
+the `refreshInterval` timer. Each redraw changes the colour of every light,
+drops the snow by two dots and changes the star. After eight redraws it is back
+at the start with no jump. The terminal cannot be asked to animate it alone,
+because Claude Code's statusline strips the blink attribute
+([observed 2026-06-16](terminal-animation-without-redraw/terminal-animation-techniques.md#result-observed-2026-06-16)).
+
+### How it was checked
+
+Every frame was rendered by the real statusline renderer, its colour codes
+turned into HTML on a fixed grid of cells, and photographed in a browser on a
+dark and on a light background: that is the picture above. A terminal draws the
+same cells with its own font, so the thin gaps between rows may differ.
