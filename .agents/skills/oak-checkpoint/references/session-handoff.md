@@ -288,7 +288,7 @@ shared worktree changes hands,
      active claims.
    - Continuity strategy, rules, or process ->
      `.agent/directives/continuity-practice.md`.
-   - Settled architecture or Practice governance -> ADR / PDR / rule /
+   - Settled architecture or Practice governance -> ADR / PDR / skill /
      permanent doc.
    - Historical closeout prose -> archive or git history, unless it still
      changes the next safe step.
@@ -338,7 +338,7 @@ shared worktree changes hands,
    no stable permanent home yet, add or refine a compact entry in
    `.agent/memory/active/distilled.md` (`.agent/memory/active/distilled.md`)
    with its source session and routing/disposition. If the lesson is
-   stable and naturally belongs in an ADR, PDR, rule, governance doc, or
+   stable and naturally belongs in an ADR, PDR, skill, governance doc, or
    pattern, route it through step 6b / 7a instead of parking it in
    `distilled.md`.
 
