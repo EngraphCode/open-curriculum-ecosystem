@@ -1,0 +1,32 @@
+# A plan has at most the lines, and at most the characters, that planning.ttl gives for its tier. The front
+# matter is not counted. Blank lines and comments are. A plan that has ended is counted too, since it is still
+# read. Cut what is said twice, or split the plan; a vision is only cut, since a repository has one.
+#
+# This is a query because it compares a number on the plan with a number on the plan's tier. The counts are
+# the loader's. A plan that is over in both gives two findings. A tier with no limit passes every plan here,
+# and breaks tier-with-no-size. The message names the tier by the last part of its IRI, which is what an
+# author writes in `type`. No label is read, so a tier with none is held to its limits too.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a ?tier .
+  {
+    ?subject plan:lineCount ?count .
+    ?tier plan:maxLines ?most .
+    BIND("lines" AS ?unit)
+  } UNION {
+    ?subject plan:characterCount ?count .
+    ?tier plan:maxCharacters ?most .
+    BIND("characters" AS ?unit)
+  }
+  FILTER(?count > ?most)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT(
+    "The page has ", STR(?count), " ", ?unit, ", and the most for the tier `", REPLACE(STR(?tier), "^.*#", ""),
+    "` is ", STR(?most), ". Cut what is said twice, or split the plan; a vision is only cut, since a repository ",
+    "has one. This limit is never waived. The front matter is not counted. Comments are counted too: take out ",
+    "those you do not need."
+  ) AS ?message)
+}
