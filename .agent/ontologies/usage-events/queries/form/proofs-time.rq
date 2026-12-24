@@ -1,0 +1,13 @@
+# The proofs passed before the event starts, or after it ends.
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX usage: <https://example.org/oce/usage-events#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject usage:proofsPassedAt ?passed ;
+    usage:startedAt ?start ;
+    usage:endedAt ?end .
+  FILTER(?start > ?passed || ?passed > ?end)
+  BIND("proofs_passed_at" AS ?message)
+  BIND(sh:Violation AS ?severity)
+}
