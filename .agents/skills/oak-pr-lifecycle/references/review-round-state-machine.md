@@ -767,7 +767,7 @@ create` on such a branch exits non-zero with "a pull request for branch …
    non-bot shapes remain: the explicit
    `gh pr merge --merge` command, run by a person whose credential cannot
    bypass the ruleset, or ARMING auto-merge — permitted
-   exactly and only **at settled-READY under a Director grant**
+   exactly and only **at settled-READY under your Coordinator's grant**
    (PDR-131, 2026-07-20; arming before settlement remains forbidden —
    the old flat prohibition was born when arming happened at PR-open,
    pre-settlement). The arm moment carries this same recomputed gate;
@@ -807,7 +807,7 @@ create` on such a branch exits non-zero with "a pull request for branch …
    waits on the owner unless the owner has explicitly said to wait (owner
    ruling 2026-09-03, quoted in Phase 7).
    **In a coordinated drive, the settled-round predicate binds GRANTS,
-   not just merges**: a routing seat (Director) grants MERGE-ELIGIBILITY
+   not just merges**: a routing seat (the Coordinator) grants MERGE-ELIGIBILITY
    — the predicate verdict, never a queue position (serial one-at-a-time
    slots and bump-gap waits retired 2026-07-20, PDR-131: merge concurrency
    between eligible PRs is free; quality binds at settled-READY, and the
