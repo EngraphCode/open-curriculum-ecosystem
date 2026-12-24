@@ -33,7 +33,7 @@ resolution is sufficient.
 
 ## Phase 1: Measure the Divergence
 
-Run the commands in [Phase 1 of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#phase-1-measure-the-divergence),
+Run the commands in [Phase 1 of the workflow](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#phase-1-measure-the-divergence),
 which measure each side from the fork point.
 
 Understand the scale before planning. A 10-file merge and a 700-file merge
@@ -43,7 +43,7 @@ need different levels of rigour.
 
 ### 2a. Dry-run merge for text conflicts
 
-Follow [2a of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2a-text-conflicts-dry-run-merge),
+Follow [2a of the workflow](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#2a-text-conflicts-dry-run-merge),
 its check for a merge already open included.
 
 Capture the full output — it shows both content conflicts and
@@ -51,14 +51,14 @@ modify/delete conflicts.
 
 ### 2b. Find files changed on both sides
 
-List them with the command in [2b of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2b-files-changed-on-both-sides).
+List them with the command in [2b of the workflow](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#2b-files-changed-on-both-sides).
 
 Files in this intersection are the risk zone — even if they auto-merge, they
 may have semantic conflicts.
 
 ### 2c. Find files the other branch deleted
 
-List them with the command in [2c of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2c-deleted-file-cascade-analysis).
+List them with the command in [2c of the workflow](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#2c-deleted-file-cascade-analysis).
 
 For each deleted file, grep your branch for imports of it. Files that
 auto-merge cleanly but import a deleted module will fail at type-check time
@@ -248,20 +248,19 @@ Work in dependency order:
    parameters added
 6. **Stale file cleanup** — delete files, fix imports, renumber collisions
 7. **Regenerate lockfile** — `pnpm install`
-8. **Verify** — `pnpm type-check` catches most merge errors
 
 ## Phase 7: Verify and Review
 
-1. Run `pnpm type-check` immediately after resolving all conflicts — this
-   catches the silent breaks that gap analysis predicted
-2. Run `pnpm lint:fix` — catches structural issues
-3. Run `pnpm test` — catches behavioural regressions
-4. Run characterisation tests — confirms your branch's wiring survived
-5. Run no full gate by hand: the push hook's `pnpm check` is the verdict on the
-   merge, and the reviewers read once steps 1 to 4 are green
-6. Invoke specialist reviewers on the merge result
-7. Commit the merge, then verify its two parents, as steps 7 and 8 of
-   [the workflow's Phase 7](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#phase-7-verify-and-review)
+1. Run characterisation tests, by their own files — confirms your branch's wiring survived
+2. Run no gate by hand, type-check, lint and the whole test run included: the push hook's
+   `pnpm check` and CI are the verdict on the merge, and nothing merges until they are
+   green. The reviewers read once step 1 is green. The commit hook runs no type-check and
+   no tests, so until the push nothing has checked the merge: push before you build on it.
+   Where no push is coming yet and a decision or further work rests on a check, run by hand
+   the checks that decide it, and no others
+3. Invoke specialist reviewers on the merge result
+4. Commit the merge, then verify its two parents, as steps 4 and 5 of
+   [the workflow's Phase 7](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#phase-7-verify-and-review)
    say
 
 ## Checklist
@@ -291,7 +290,7 @@ Use this checklist to ensure nothing is missed:
 - [ ] Adapted non-conflicting files that need new parameters
 - [ ] Cleaned up stale files, imports, and numbering
 - [ ] Regenerated lockfile
-- [ ] Steps 1 to 4 of Phase 7 green, and no full gate run by hand
+- [ ] Step 1 of Phase 7 green, and no gate run by hand but as step 2 allows
 - [ ] Invoked specialist reviewers on the merge result
 - [ ] Committed the merge, with no path given
 - [ ] Verified merge commit parent shape and target-branch ancestry
