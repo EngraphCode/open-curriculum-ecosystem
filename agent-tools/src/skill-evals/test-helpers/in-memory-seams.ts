@@ -52,6 +52,7 @@ export interface Harness {
 
 const fixture = JSON.stringify({
   skill_name: 'user-value',
+  standing: 'placeholder',
   evals: [
     {
       id: 1,

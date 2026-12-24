@@ -637,6 +637,12 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
   that ran) under `<canonical dir>/evals/results/<started-at>/`, every machine-local path scrubbed
 - `--also <canonical dir>=<name>` (repeatable) — carry another skill in the plugin, so a case that declares
   `skills_expected` (canonical names) can exercise a handoff to it; each expected skill gets its own fired indicator
+- `evals.json` declares the suite's `standing`, trigger examples included: `real` when the suite meets the test under
+  Evals in [`skill-canonical-template.md`](../.agent/skills/skill-canonical-template.md), `placeholder` when it does
+  not. A placeholder's pass does not show that the skill helps. A suite with no standing or another value is refused, and
+  so is a `real` suite with a prompt that names its skill (`/name`, `name skill` or `skill name`, with or without the
+  host prefix), since a session without the skill could then only say that it is missing. The skill-form validator
+  reads the same file by the same reader, so both refusals also come at a push
 - A case in `evals.json` may declare `workspace`, a list of `{ "path", "content" }` files the agent finds in its
   working directory when the case starts, for a method that reads a repository. Each path is relative, in letters,
   digits, `.`, `_` and `-`, with no dot segment, and names no session configuration (`.claude`, `.git`, `.mcp.json`,

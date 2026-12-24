@@ -121,6 +121,7 @@ describe('runSkillEvals', () => {
       `${REPO}/.agent/skills/planning/user-value/evals/evals.json`,
       JSON.stringify({
         skill_name: 'user-value',
+        standing: 'placeholder',
         evals: [
           {
             id: 1,
@@ -484,6 +485,7 @@ describe('runSkillEvals with workspace files', () => {
       `${REPO}/.agent/skills/planning/user-value/evals/evals.json`,
       JSON.stringify({
         skill_name: 'user-value',
+        standing: 'placeholder',
         evals: [
           {
             id: 1,
@@ -511,6 +513,7 @@ describe('runSkillEvals with workspace files', () => {
       `${REPO}/.agent/skills/planning/user-value/evals/evals.json`,
       JSON.stringify({
         skill_name: 'user-value',
+        standing: 'placeholder',
         evals: [
           { id: 1, prompt: 'Rework the backlog.', expected_output: 'e', assertions: ['a'] },
           {

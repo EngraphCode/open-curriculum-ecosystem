@@ -57,6 +57,7 @@ const NOT_FOLDERS: readonly ('file' | 'other')[] = ['file', 'other'];
  */
 const RUNNABLE = {
   skill_name: 'a-skill',
+  standing: 'placeholder',
   evals: [
     {
       id: 1,
