@@ -81,7 +81,7 @@ describe('the plans command', () => {
         'none',
         '',
         'In progress (1 live delivery plan)',
-        '- The terms (alpha/delivery-plan.md): 1 not taken, 0 taken',
+        '- The terms (alpha/delivery-plan.md): 1 not taken, 0 taken, 0 closed',
         '  - Write the terms (alpha/work-plan.md): taken by Ash since 2026-01-01T09:00:00Z',
         '',
         'Taken long ago: ask (1)',

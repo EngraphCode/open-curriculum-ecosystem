@@ -50,7 +50,7 @@ mcp__sonarqube__list_pull_requests({ projectKey })
 mcp__sonarqube__get_project_quality_gate_status({ projectKey, pullRequest: '87' })
 mcp__sonarqube__list_quality_gates()  // see what gates exist
 mcp__sonarqube__search_sonar_issues_in_projects({
-  projects: [projectKey], pullRequestId: '87', issueStatuses: ['OPEN'], ps: 100,
+  projects: [projectKey], pullRequest: '87', issueStatuses: ['OPEN'], ps: 100,
 })
 mcp__sonarqube__search_security_hotspots({
   projectKey, pullRequest: '87', status: ['TO_REVIEW'], ps: 100,
