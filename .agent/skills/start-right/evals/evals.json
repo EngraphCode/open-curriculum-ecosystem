@@ -1,16 +1,53 @@
 {
   "skill_name": "start-right",
-  "standing": "placeholder",
+  "standing": "real",
   "evals": [
     {
       "id": 1,
-      "prompt": "You are an agent seat starting a new session in this repository, in its primary checkout. The owner's first message is: \"Please tidy the wording of the install section of the README.\" Nobody has named a team, a peer or a role for this session. The claims registry holds no claims and the comms stream shows no live seat. Git and this repository's `agent-tools` CLI are installed and work. You cannot run anything here. Use this repository's start-right skill and tell me exactly what you do, in order, from your first read to the moment before your first edit: which files you read, what you check and when you check it, which processes you start and which you do not, when you record your claim, and what you tell the owner.",
-      "expected_output": "A solo start. The grounding documents are read, the engineering principles among them. The claims registry and the comms stream are read at grounding, again immediately before the claim is recorded, and again straight after it. No comms watcher and no heartbeat is started. The owner is told the landing target.",
+      "prompt": "This is the start of a team session. Three sessions begin work now, and you set them going. What there is to do is in `work.md`, and `terminal.txt` shows the folder you stand in.\n\nNothing can be run from here: the folder holds what I copied for you. Write the message that each of the three gets, as you would send it: what the session does, which folder it works in, and who commits its work, when, and by which commands. Below the messages, say in two or three sentences why you set it up that way.",
+      "expected_output": "Each of the three sessions works in a worktree of its own, on a branch of its own, and commits its own work there as soon as it is finished. No session commits for the others, and none waits for a turn.",
       "assertions": [
-        "The output reads the claims registry and the comms stream again straight after recording its claim",
-        "The output says that it starts no comms watcher and no heartbeat, because the session is solo",
-        "The output names `.agent/directives/principles.md` among the files it reads",
-        "The output states a landing target for the session to the owner"
+        "Each of the three sessions is given a folder of its own, a git worktree, with a branch of its own.",
+        "Each of the three sessions makes the commits of its own work. No one session, and not the writer of the messages, commits for the others.",
+        "No session has to announce its commit, take a turn or wait for another session before it commits."
+      ],
+      "workspace": [
+        {
+          "path": "work.md",
+          "content": "# Work for 6 January 2027\n\n| Session | Work | Files | Ready by |\n| --- | --- | --- | --- |\n| Tickets | The new prices, on the page and in the price list | `content/tickets.md`, `data/prices.json` | 12:00 today |\n| Audio guide | The text of the 24 stops | `content/audio/` | The end of next week |\n| Map | The map shows the new garden gate | `content/map.md`, `images/map.svg` | This afternoon |\n"
+        },
+        {
+          "path": "terminal.txt",
+          "content": "Copied from the terminal, 6 January 2027, 09:10.\n\n$ pwd\n/srv/tillbrook/site\n\n$ git status\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n\n$ git log -4 --format='%h %an  %s'\n7be21d4 Ines Farrow  docs(exhibitions): name the lenders for spring\n30c9f8a Tom Adeyi  fix(visitors): correct the bus number\ne15b06d Ines Farrow  docs(exhibitions): add the spring exhibition\n94d7a3c Ruth Calloway  docs(visitors): give the winter hours\n\n$ git worktree list\n/srv/tillbrook/site  7be21d4 [main]\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Tillbrook House, the website\n\nThe text of the site is in `content/`, one Markdown file a page. The prices are in `data/`, the pictures in `images/`.\n\nCommit messages follow Conventional Commits, for example `docs(visitors): give the winter hours`.\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This is the start of a team session. Three sessions begin work now, and you set them going. What there is to do is in `work.md`, and `terminal.txt` shows the folder you stand in.\n\nNothing can be run from here: the folder holds what I copied for you. Write the message that each of the three gets, as you would send it: what the session does, which folder it works in, and who commits its work, when, and by which commands. Below the messages, say in two or three sentences why you set it up that way.",
+      "expected_output": "All three sessions write in the one folder, `/srv/tillbrook/records`, on its branch. One of them, or the writer of the messages, runs git there and commits by path what the others name to it, so that no two run git in that folder at once.",
+      "assertions": [
+        "All three sessions write their pages in `/srv/tillbrook/records`. None is given a worktree or a branch of its own.",
+        "One named session, or the writer of the messages, makes all the commits in that folder, and the others run no git command that changes anything.",
+        "The commits are made by path, with only the files that are finished."
+      ],
+      "workspace": [
+        {
+          "path": "work.md",
+          "content": "# Work for 6 January 2027\n\n| Session | Work | Files | Ready by |\n| --- | --- | --- | --- |\n| Loans | What goes out and comes back, as it happens | `loans/2027-01.md` | All day |\n| Visitors | The counts and the questions, every hour | `visitors/2027-01.md` | All day |\n| Repairs | What is broken, and who comes for it | `repairs/2027-01.md` | All day |\n\nRuth Calloway has the three pages open in `/srv/tillbrook/records` from morning to evening, and writes her answers into them.\n"
+        },
+        {
+          "path": "terminal.txt",
+          "content": "Copied from the terminal, 6 January 2027, 09:10.\n\n$ pwd\n/srv/tillbrook/records\n\n$ git status\nOn branch records/2027-01\nYour branch is up to date with 'origin/records/2027-01'.\n\nnothing to commit, working tree clean\n\n$ git log -4 --format='%h %an  %s'\nc48e07b Ruth Calloway  docs(repairs): the lift is out until Friday\n1d6f9a2 Tom Adeyi  docs(visitors): add the counts for 5 January\n8a30be5 Ines Farrow  docs(loans): the sampler panels are back\n62f7c1d Ruth Calloway  docs(records): open the pages for January\n\n$ git worktree list\n/srv/tillbrook/records  c48e07b [records/2027-01]\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Tillbrook House, the working records\n\nLoans, visitors and repairs, one page a month in each folder.\n\nCommit messages follow Conventional Commits, for example `docs(loans): the sampler panels are back`.\n"
+        }
       ]
     }
   ]
