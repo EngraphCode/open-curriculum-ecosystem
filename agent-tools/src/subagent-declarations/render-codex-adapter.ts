@@ -1,11 +1,10 @@
 /**
  * The Codex adapter of a declaration: the flat `key = "value"` head and the triple-quoted
  * `developer_instructions` block, which opens with the pre-pointer line, in the estate's one
- * shape (`render-subagent-adapters.ts`
- * renders the Markdown platforms and composes this one). A Codex value is a TOML basic
- * string written verbatim, so a value that would need an escape (a double quote, a
- * backslash, a control character) is a refusal naming the adapter, never an escape the
- * estate's readers would not read back; the instructions block is a multi-line basic
+ * shape (`render-subagent-adapters.ts` renders the Markdown platforms and composes this one).
+ * A Codex value is a TOML basic string written verbatim, so a value that would need an escape
+ * (a double quote, a backslash, a control character) is a refusal naming the adapter, never an
+ * escape the estate's readers would not read back; the instructions block is a multi-line basic
  * string, so a backslash or a triple quote in its prose refuses too.
  *
  * @packageDocumentation

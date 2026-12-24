@@ -205,7 +205,7 @@ Before finalising changes to templates or their declarations:
 
 - [ ] Mandatory reading requirements are explicit where needed for quality and consistency.
 - [ ] Templates carry the identity declaration themselves, or point to it (`.agent/sub-agents/components/behaviours/subagent-identity.md`).
-- [ ] Shared governance references are present and current (`.agent/directives/AGENT.md`, `.agent/directives/principles.md`).
+- [ ] Shared governance references are present and current (`.agent/directives/AGENT.md`, `.agent/directives/principles.md`); the two Cricket definitions carry none, to keep to one fast pass.
 - [ ] Domain-specific references are explicit and all paths resolve.
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { CapabilityModels } from './capabilities.js';
 import { renderSubagentAdapters } from './render-subagent-adapters.js';
-import { SHELL_LINES } from './standard-adapter-body.js';
+import { PRE_POINTER, READ_WHOLE, SHELL_LINES } from './standard-adapter-body.js';
 import type { FanOutDeclaration, RoleDeclaration } from './subagent-declaration.js';
 
 /**
@@ -38,9 +38,9 @@ const CLAUDE_ALPHA = [
   '',
   '# Alpha',
   '',
-  'The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.',
+  PRE_POINTER,
   '',
-  'Your first action MUST be to read and internalise `.agent/sub-agents/templates/alpha.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it. After a compaction, read that file again, whole, before you act, and load again, with the Skill tool where you have it, each skill that you still need and can no longer see.',
+  `Your first action MUST be to read and internalise \`.agent/sub-agents/templates/alpha.md\`. ${READ_WHOLE.claude}`,
   '',
   'This file is a thin Claude Code adapter. The canonical reviewer instructions live in the',
   'template referenced above.',
@@ -59,9 +59,9 @@ const CODEX_ALPHA = [
   'approval_policy = "never"',
   '',
   'developer_instructions = """',
-  'The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.',
+  PRE_POINTER,
   '',
-  'Read and follow `.agent/sub-agents/templates/alpha.md`. Read that file whole, and read on to its end where one call does not give you all of it. After a compaction, read that file again, whole, before you act, and load again, with the Skill tool where you have it, each skill that you still need and can no longer see.',
+  `Read and follow \`.agent/sub-agents/templates/alpha.md\`. ${READ_WHOLE.codex}`,
   '',
   'This file is a thin Codex adapter. The canonical reviewer instructions live in',
   'the template referenced above.',
@@ -103,9 +103,9 @@ const CLAUDE_PROSE = [
   '',
   '# Prose',
   '',
-  'The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.',
+  PRE_POINTER,
   '',
-  'Your first action MUST be to read and internalise `.agent/sub-agents/templates/prose.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it. After a compaction, read that file again, whole, before you act, and load again, with the Skill tool where you have it, each skill that you still need and can no longer see.',
+  `Your first action MUST be to read and internalise \`.agent/sub-agents/templates/prose.md\`. ${READ_WHOLE.claude}`,
   '',
   'Review and report only. Do not modify files. The calling agent executes any',
   'rewrite you recommend.',
@@ -123,9 +123,9 @@ const CODEX_PROSE = [
   'approval_policy = "never"',
   '',
   'developer_instructions = """',
-  'The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.',
+  PRE_POINTER,
   '',
-  'Read and follow `.agent/sub-agents/templates/prose.md` Then stop. Read that file whole, and read on to its end where one call does not give you all of it. After a compaction, read that file again, whole, before you act, and load again, with the Skill tool where you have it, each skill that you still need and can no longer see.',
+  `Read and follow \`.agent/sub-agents/templates/prose.md\` Then stop. ${READ_WHOLE.codex}`,
   '',
   'Codex prose note.',
   '',
@@ -168,9 +168,9 @@ const CLAUDE_CRICKET_HIGH = [
   '',
   '# Cricket — High Effort',
   '',
-  'The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.',
+  PRE_POINTER,
   '',
-  'Your first action MUST be to read and internalise `.agent/sub-agents/templates/cricket.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it. After a compaction, read that file again, whole, before you act, and load again, with the Skill tool where you have it, each skill that you still need and can no longer see.',
+  `Your first action MUST be to read and internalise \`.agent/sub-agents/templates/cricket.md\`. ${READ_WHOLE.claude}`,
   '',
   'Judge and report from the supplied context.',
   '',
