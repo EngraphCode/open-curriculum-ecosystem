@@ -14,6 +14,7 @@ import {
 } from './agent-definition-listings.js';
 
 import { frontmatterName, validateFrontmatter } from './frontmatter-schema.js';
+import { getRoleListIssues } from './role-lists.js';
 import { measureSubagentText } from './subagent-size-limits.js';
 import {
   CODEX_CONFIG_PATH,
@@ -30,6 +31,8 @@ const CODEX_ADAPTER_DIR = '.codex/agents';
 const TEMPLATE_DIR = '.agent/sub-agents/templates';
 const COMPONENTS_DIR = '.agent/sub-agents/components';
 const SUBAGENT_README_PATH = '.agent/sub-agents/README.md';
+const ROLES_PATH = '.agent/sub-agents/roles.md';
+const ROLES_ONTOLOGY_PATH = '.agent/ontologies/usage-events/roles.ttl';
 const EXECUTIVE_CATALOGUE_PATH = '.agent/memory/executive/invoke-code-experts.md';
 
 /** Read a file relative to the repo root as a UTF-8 string. */
@@ -194,6 +197,15 @@ for (const issue of getAgentDefinitionListingIssues({
   addIssue(issue);
 }
 
+for (const issue of getRoleListIssues({
+  definitions: agentDefinitions,
+  forPeople: { path: ROLES_PATH, text: await readText(ROLES_PATH) },
+  forPrograms: { path: ROLES_ONTOLOGY_PATH, text: await readText(ROLES_ONTOLOGY_PATH) },
+  register: { path: SUBAGENT_README_PATH, text: await readText(SUBAGENT_README_PATH) },
+})) {
+  addIssue(issue);
+}
+
 if (issues.length > 0) {
   process.stderr.write(
     `Sub-agent standards validation failed (${issues.length} issue${issues.length === 1 ? '' : 's'}):\n`,
@@ -205,5 +217,5 @@ if (issues.length > 0) {
 }
 
 process.stdout.write(
-  `Sub-agent standards validation passed: ${claudeWrapperFiles.length} Claude wrappers, ${codexAdapterFiles.length} Codex adapters, and ${templateFiles.length} template files are compliant, and the register, the roster and the executive catalogue name every agent definition.\n`,
+  `Sub-agent standards validation passed: ${claudeWrapperFiles.length} Claude wrappers, ${codexAdapterFiles.length} Codex adapters, and ${templateFiles.length} template files are compliant, and the register, the roster and the executive catalogue name every agent definition, and the lists of roles agree.\n`,
 );
