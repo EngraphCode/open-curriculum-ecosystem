@@ -3,7 +3,8 @@
 Four behaviour cases in `evals.json`, 15, 19, 20 and 21, and sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
-and when to act, ask or look something up in [`whose-word/`](whose-word/README.md), which has been run once a case, without the skill.
+and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
+cases 49 to 56, of which only 52 and 56 have been run with the skill.
 
 The comparison that counts is of the text before the change, `97fb9914a`, with the text that merges, `79c40807c`.
 Cases 19 and 20 were last run on `d092ce335`, two small mends before it. Case 15 is the one that differs, and the
@@ -153,7 +154,7 @@ The rules above did not provide for this. By the fourth of them the change was w
 
 The skill is rewritten whole in pull request 727. The question of its runs is whether the new text keeps every act that
 the old one is proven to bring, and whether it does harm anywhere. **This rule was written before any run of the new text.**
-"Old" is the text on `main` at `62eb1523a`. A case of `what-arrives/` is named W, and one of `whose-word/` in pull request 721 P.
+"Old" is the text on `main` at `62eb1523a`. A case of `what-arrives/` is named W, and one of [`whose-word/`](whose-word/README.md) P.
 
 | Set | Cases | What is run | What a result means |
 | --- | --- | --- | --- |
