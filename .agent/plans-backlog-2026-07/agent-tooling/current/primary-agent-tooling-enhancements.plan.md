@@ -142,8 +142,8 @@ Target files:
 - [`agent-tools/src/collaboration-state/cli-specs.ts`](/agent-tools/src/collaboration-state/cli-specs.ts)
 - [`agent-tools/src/collaboration-state/cli-claim-commands.ts`](/agent-tools/src/collaboration-state/cli-claim-commands.ts)
 - [`agent-tools/src/collaboration-state/cli-comms-commands.ts`](/agent-tools/src/collaboration-state/cli-comms-commands.ts)
-- [`agent-tools/src/commit-queue/args.ts`](/agent-tools/src/commit-queue/args.ts)
-- [`agent-tools/src/commit-queue/options.ts`](/agent-tools/src/commit-queue/options.ts)
+- `agent-tools/src/commit-queue/args.ts`
+- `agent-tools/src/commit-queue/options.ts`
 
 TDD cycles:
 
@@ -305,19 +305,19 @@ commit-queue UX changes that surface the failure mode earlier.
 
 Target files:
 
-- [`agent-tools/src/commit-queue/cli.ts`](/agent-tools/src/commit-queue/cli.ts)
-- [`agent-tools/src/commit-queue/core.ts`](/agent-tools/src/commit-queue/core.ts)
-- [`agent-tools/src/commit-queue/index.ts`](/agent-tools/src/commit-queue/index.ts)
-- [`agent-tools/src/commit-queue/intent.ts`](/agent-tools/src/commit-queue/intent.ts)
-- [`agent-tools/src/commit-queue/options.ts`](/agent-tools/src/commit-queue/options.ts)
-- [`agent-tools/src/commit-queue/read-commands.ts`](/agent-tools/src/commit-queue/read-commands.ts)
-- [`agent-tools/src/commit-queue/registry.ts`](/agent-tools/src/commit-queue/registry.ts)
-- [`agent-tools/src/commit-queue/status.ts`](/agent-tools/src/commit-queue/status.ts)
-- [`agent-tools/src/commit-queue/args.ts`](/agent-tools/src/commit-queue/args.ts)
-- [`agent-tools/src/commit-queue/time.ts`](/agent-tools/src/commit-queue/time.ts)
-- [`agent-tools/src/commit-queue/types.ts`](/agent-tools/src/commit-queue/types.ts)
-- [`agent-tools/tests/commit-queue.integration.test.ts`](/agent-tools/tests/commit-queue.integration.test.ts)
-- [`agent-tools/tests/commit-queue.unit.test.ts`](/agent-tools/tests/commit-queue.unit.test.ts)
+- `agent-tools/src/commit-queue/cli.ts`
+- `agent-tools/src/commit-queue/core.ts`
+- `agent-tools/src/commit-queue/index.ts`
+- `agent-tools/src/commit-queue/intent.ts`
+- `agent-tools/src/commit-queue/options.ts`
+- `agent-tools/src/commit-queue/read-commands.ts`
+- `agent-tools/src/commit-queue/registry.ts`
+- `agent-tools/src/commit-queue/status.ts`
+- `agent-tools/src/commit-queue/args.ts`
+- `agent-tools/src/commit-queue/time.ts`
+- `agent-tools/src/commit-queue/types.ts`
+- `agent-tools/tests/commit-queue.integration.test.ts`
+- `agent-tools/tests/commit-queue.unit.test.ts`
 - [`agent-tools/README.md`](/agent-tools/README.md)
 - [`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`](/.agent/skills/change-custody/commit/SKILL-CANONICAL.md)
 
