@@ -3,6 +3,8 @@ import { agentToolsCliEnvironmentFromProcessEnv, runAgentToolsCli } from './agen
 import { tolerateEpipeOnStdout } from './stdout-epipe.js';
 
 tolerateEpipeOnStdout(process.stdout);
+// A live stderr whose reader has gone must not end a `merge-bot merge` that is still waiting.
+tolerateEpipeOnStdout(process.stderr);
 
 try {
   const result = await runAgentToolsCli({
@@ -10,6 +12,7 @@ try {
     env: agentToolsCliEnvironmentFromProcessEnv(process.env),
     cwd: process.cwd(),
     stdout: process.stdout,
+    stderr: process.stderr,
   });
   process.stdout.write(result.stdout);
   process.stderr.write(result.stderr);

@@ -1,7 +1,7 @@
 # @clerk/mcp-tools Usage Review
 
 **Date:** 2024-11-16  
-**Status:** Critical Decision Point  
+**Status:** History. For the present design read ADR-053 with its amendments, ADR-115 and the code.  
 **Question:** Should we remove @clerk/mcp-tools or use it as intended?
 
 ---

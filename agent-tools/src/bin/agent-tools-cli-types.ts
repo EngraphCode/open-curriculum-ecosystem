@@ -32,6 +32,11 @@ export interface AgentToolsCliInput {
    * Defaults to buffered output when not provided.
    */
   readonly stdout?: Pick<NodeJS.WritableStream, 'write'>;
+  /**
+   * Stderr stream for topics that need to report while still running.
+   * Defaults to buffered output when not provided.
+   */
+  readonly stderr?: Pick<NodeJS.WritableStream, 'write'>;
 }
 
 export interface AgentToolsCliResult {

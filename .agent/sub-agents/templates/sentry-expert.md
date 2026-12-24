@@ -114,8 +114,8 @@ Authoritative Oak adoption targets for this phase:
 1. `apps/oak-curriculum-mcp-streamable-http`
 2. `apps/oak-search-cli`
 
-The standalone stdio MCP workspace is deprecated per ADR-128 and should not
-drive new observability recommendations.
+The standalone stdio MCP workspace that ADR-128 describes has since been
+removed; it is not a target.
 
 ## Authoritative Sources (MUST CONSULT)
 
@@ -241,7 +241,7 @@ Apply Oak ADRs:
 - coherent structured fan-out, not speculative async transport
 - single redaction barrier before any sink
 - Result-based init/config surfaces where reasonable
-- HTTP server and Search CLI are in scope; deprecated standalone stdio is not
+- HTTP server and Search CLI are in scope
 
 #### Step 4: Plan or recommend
 
