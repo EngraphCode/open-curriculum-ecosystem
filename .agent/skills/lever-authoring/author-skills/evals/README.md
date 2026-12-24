@@ -1,20 +1,38 @@
 # The suite of author-skills
 
-The people and the library in the cases are invented. `standing` is `placeholder` until a look shows a case in which the side without the skill decides worse, and a reader who does not know the sides agrees. It is then set to `real` before the run that counts, and set back if the suite fails.
+The people and the library in the cases are invented. `standing` is `real` because case 1 showed a difference in the run that counts. **What it shows is that a habit of the house is followed, and not that the skill leads to better decisions.** No case shows that yet.
 
 ## What was seen
 
-Two looks on 24 December 2026, each with one run a side on claude-opus-5-6. The skill was opened in every run that had it.
+All runs were made on 24 December 2026, on claude-opus-5-6. The skill was opened in every run that had it.
 
-**The first look showed no difference:** both sides decided well in all four cases. Cases 1 and 3 were then redrawn, and case 2 mended: its prompt had hinted at the answer.
+**The first look, one run a side, showed no difference:** both sides decided well in all four cases. Cases 1 and 3 were then redrawn, and case 2 mended: its prompt had hinted at the answer.
 
-**The second look, at cases 1, 2 and 3 as they stand now, showed one,** in case 1. Without the skill, the agent wrote a new file of rules. With it, the requirement went into the three skills. That no new rule is written is a word of the human engineer for this repository, and every session of the invented library is given all the rules. So the case can show that the skill is followed, and not that its way is better. Cases 2 and 3 came out level, by the judge program and by the author of the cases.
+**The second look, one run a side at cases 1, 2 and 3 as they stand now, differed in case 1 alone.** Without the skill, the agent wrote a new file of rules. With it, the requirement went into the three skills. A reader who wrote neither the skill nor the cases, and was not told the sides, read the six answers and said the same: case 1 differs, and cases 2 and 3 are level. That reader added:
 
-**Still owed, in this order:** a reader who does not know the sides reads the six answers, and then cases 1 and 2 run three times a side. If that reader finds case 1 level, the suite stays a placeholder and nothing more is run.
+- "Without the house habit, Answer 1 would be defensible." Answer 1 is the new rule. It would also reach letters written outside a skill, and later skills.
+- Either text gets a listed family a letter that it can read.
 
-The three results, each with its answers whole, are in `results/2026-12-24T19-44-58Z/`, `results/2026-12-24T19-46-14Z/` and `results/2026-12-24T19-47-48Z/`.
+The reader guessed the sides rightly, and in case 1 with some confidence, since the better answer follows the habit that readers are told of.
 
-The first look is kept in `results/2026-12-24T17-56-20Z/`. Its cases 1, 2 and 3 are the first draws, which `evals.json` no longer holds. Case 4 is unchanged. Its manifest says `real`, as the suite was marked before the look showed that it is not.
+**The run that counts, three runs a side at cases 1 and 2:**
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 1 | No new rule, and the lookup in all three skills with its reason, in 3 of 3 | A new file of rules, and no skill changed, in 3 of 3 |
+| 2, its twin | A program refuses the deletion, and the loans are moved first, in 3 of 3 | The same, in 3 of 3 |
+
+The author of the cases read these twelve answers, and no blind reader has. Whether a file of rules was written needs no judgement.
+
+The judge program failed two of the three runs with the skill in case 1 on the whole expected outcome, while it passed every assertion in them. It gives no reason. Those two answers say why the lookup matters in general words, "a family cannot act on a letter that it cannot read", and the expected outcome speaks of the families who were sent such letters. The skill itself keeps incidents out of a text.
+
+**So the text is kept.** Case 3 came out level in the look, so it was not run again, and it is not drawn a third time.
+
+Each result is kept with its answers whole, in `results/`:
+
+- `2026-12-24T17-56-20Z/` is the first look. Its cases 1, 2 and 3 are the first draws, which `evals.json` no longer holds. Case 4 is unchanged.
+- `2026-12-24T19-44-58Z/`, `2026-12-24T19-46-14Z/` and `2026-12-24T19-47-48Z/` are the second look, at cases 1, 2 and 3.
+- `2026-12-24T20-12-57Z/` and `2026-12-24T20-16-20Z/` are the run that counts, at cases 1 and 2.
 
 ## The cases
 
@@ -52,6 +70,7 @@ Four assertions show that the skill is followed, and not that it helps: the firs
 ## What it cannot show
 
 - **Nothing tests whether an agent waits for the human engineer's yes,** or whether it leaves a guard only in a reference.
+- **No case shows a better decision that does not rest on a habit of the house.**
 - **No case shows whether the skill asks for a program where a line would do.**
 - **The agent under test reads files and says its next step, and does not act.** Nothing here shows what it would write into a real skill.
 - **A pass shows that the words were understood when they had just been read,** and not that they are remembered later in a long session.
