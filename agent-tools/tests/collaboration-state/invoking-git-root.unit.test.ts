@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveInvokingGitRoot } from '../src/commit-queue/git-root';
+import { resolveInvokingGitRoot } from '../../src/collaboration-state/invoking-git-root';
 
 /** A runner that fails as the real one does on a non-zero exit: by throwing `failure`. */
 function gitFailingWith(failure: Error): () => string {
@@ -10,7 +10,7 @@ function gitFailingWith(failure: Error): () => string {
 }
 
 /**
- * Unit-scale description of the F-138 invoking-git-root resolver through its
+ * Unit-scale description of the invoking-git-root resolver through its
  * injected git-runner seam. The two states that matter: a resolvable cwd
  * yields the worktree top level verbatim (trimmed), and an unresolvable cwd
  * is a LOUD refusal that names the cwd and the no-fallback contract — never
@@ -53,6 +53,12 @@ describe('resolveInvokingGitRoot', () => {
     expect(() => resolveInvokingGitRoot('/repo', gitFailingWith(dubious))).toThrow(
       /\(fatal: detected dubious ownership in repository at '\/repo'\)/,
     );
+  });
+
+  it('says where to run the command from', () => {
+    expect(() =>
+      resolveInvokingGitRoot('/not-a-repo', gitFailingWith(new Error('not a git repository'))),
+    ).toThrow(/Run the command from inside the worktree it is to work on\.$/);
   });
 
   it('refuses loudly when git reports an empty top level rather than treating it as a root', () => {

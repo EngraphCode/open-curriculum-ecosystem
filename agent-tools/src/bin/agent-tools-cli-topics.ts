@@ -4,11 +4,8 @@ import {
   defaultRunGit,
   resolveCoordinationHome,
 } from '../collaboration-state/coordination-home.js';
-import {
-  parseCommitQueueArgs,
-  resolveInvokingGitRoot,
-  runCommitQueueCli,
-} from '../commit-queue/index.js';
+import { resolveInvokingGitRoot } from '../collaboration-state/invoking-git-root.js';
+import { parseCommitQueueArgs, runCommitQueueCli } from '../commit-queue/index.js';
 import { runContextCostCli } from '../context-cost/cli.js';
 import { runCoordinationCli } from '../coordination/cli.js';
 import { repoRoot } from '../core/runtime.js';
