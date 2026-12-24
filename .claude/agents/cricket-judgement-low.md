@@ -10,7 +10,7 @@ effort: low
 
 # Cricket Judgement — Low Effort
 
-The file paths here and in your template start at the root of the checkout you were started in, not of one that your brief names; the files you work on or review are where your brief says.
+The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.
 
 Your first action MUST be to read and internalise `.agent/sub-agents/templates/cricket-judgement.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it.
 
