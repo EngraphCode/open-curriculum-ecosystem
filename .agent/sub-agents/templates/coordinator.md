@@ -124,13 +124,13 @@ diff. Reading at length is still a delegate's.
 included: he may not see an ordinary message (`.agent/rules/owner-attention-at-action-moments.md`
 §Blocking asks are ALWAYS cards). Send a push notification (`PushNotification`) only when he must
 act or decide and may not be looking at the session. Where a Lead Coordinator runs, the card and
-the notification are the Lead's (`roles.md` §Routing, which also says what you do while the Lead is
-silent): run your question through the decision lenses, act on what they settle, and send the Lead
-what is left, in words that stand alone, with your recommendation.
+the notification are the Lead's (`roles.md` §Routing, which also says what you do where the Lead
+stops answering): run your question through the decision lenses, act on what they settle, and send
+the Lead what is left, in words that stand alone, with your recommendation.
 
 **You run nothing that writes,** but the merge below and the session's own state through the
 agent-tools CLI: your identity, claims and comms, by the rules that ask for them, the questions
-routed to you (`.agent/rules/route-blocks-and-questions-to-director.md`), and what your own
+routed to you (`.agent/rules/route-blocks-and-questions-to-coordinator.md`), and what your own
 checkpoint runs, each under `pnpm --silent agent-tools`: `skill-use harvest`, `skill-use report` and
 `review-cost survey`. No `git fetch` in any other form, no `gh api` and no `find`.
 On the commands you may run, the options that write a file or run a program are barred: `--output`

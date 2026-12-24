@@ -4,6 +4,26 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-24 — a silent Lead Coordinator, and two facts in `roles.md`
+
+- **The change.** `roles.md` §Routing: where the Lead Coordinator stops answering, a session that
+  waits for it may tell the owner so, once, after it has written again, has had no answer for a
+  quarter of an hour, and has nothing else to do. This replaces a Coordinator putting its own
+  questions to the owner while the Lead is silent. An adjudicator writes no file. The host's hooks
+  and CI run the gates, and a seat does not run them by hand beside those. PDR-003 and the rules
+  `subagent-practice-core-protection`, `route-blocks-and-questions-to-coordinator` (renamed from
+  `route-blocks-and-questions-to-director`) and `unattended-seats-never-prompt` name the
+  Coordinator, and the Lead where it matters, in place of the Director. `ping-before-escalate` says
+  when the owner may be told that the Lead itself is silent. A block or a question goes to the
+  Coordinator by direct message where one reaches it, and by directed comms event where not.
+- **Why.** The first is the owner's choice of 2026-12-24. The next two bring the page into line with
+  the adjudicator's definition, which gives it no tool that writes, and with `AGENT.md` on the gates.
+  The Coordinator's name follows from the entry below. The direct message follows from the owner's
+  direction of 2026-09-13 on choosing a channel, which the rule
+  `channel-by-audience-lifetime-and-consumer` holds.
+- **What a receiving repo does.** Adopt the texts, and check the sentence on gates against its own
+  hooks and CI.
+
 ## [open-curriculum-ecosystem] 2026-12-24 — the Coordinator's entry replaces the Director's
 
 - **The change.** `roles.md` defines a Coordinator, one for each lane, in place of the Director, and

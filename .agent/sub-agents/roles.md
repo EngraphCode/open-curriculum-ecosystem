@@ -7,12 +7,11 @@ fitness_line_length: 100
 
 # The Practice's Roles
 
-This file is the one place the Practice defines its roles
-(PDR-144). It gives
-the ontology every role is written in, the roles, how a role relates to an agent definition, and
-the contracts that hold between seats: checks, routing, briefs, handoff and lanes. A skill, a rule
-or an agent definition that concerns a role cites this file and adds only what its own surface
-needs. How a role is done well, beyond its contract, lives in the craft its entry names.
+This file is the one place the Practice defines its roles (PDR-144). It gives the ontology every
+role is written in, the roles, how a role relates to an agent definition, and the contracts that
+hold between seats: checks, routing, briefs, handoff and lanes. A skill, a rule or an agent
+definition that concerns a role cites this file and adds only what its own surface needs. How a
+role is done well, beyond its contract, lives in the craft its entry names.
 
 ## Terms
 
@@ -171,7 +170,7 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
 
 - **For**: carrying one bounded job to a landing, then retiring.
 - **Owns**: one job, proofs first, in its own git worktree on its own branch: own working tree,
-  own index, own build output, own gate runs, from before its first edit.
+  own index, own build output, own hook runs, from before its first edit.
 - **Does not**: choose its scope, or judge its own work. Finding its job overlapping a live
   peer's, or itself editing in a shared checkout, it stops and asks its starter before a commit.
 - **Started by**: a Coordinator; with none on its computer, any session (§Terms).
@@ -218,8 +217,8 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
   carrier.
 - **Handoff**: none: an unfinished review is started again from its brief.
 - **Variants**: an **adjudicator** is the reviewer of a check before reliance: it judges
-  claim-and-passage pairs, each claim against the words of the passage it cites, and edits nothing
-  but its progress log.
+  claim-and-passage pairs, each claim against the words of the passage it cites, and it writes no
+  file.
 - **Tier**: `strong` by default (the owner, 2026-12-20), or `frontier` where a brief starts it
   there. The adjudicator runs on `frontier` where available; where not, several adjudicators on
   `strong` judge the same pairs, each from a different framing. Where any of them differ on a pair,
@@ -301,8 +300,9 @@ says.
 - **A silent Coordinator.** A seat whose Coordinator owes it an answer messages it once and goes on
   with what does not need it. If the silence lasts, it tells the Lead or, where there is none,
   another Coordinator, which tells the owner; with neither, it tells the owner. Nobody takes the
-  lane without a stand-down or the owner's word (§Handoff). While the Lead is silent, a Coordinator
-  puts its own surviving questions to the owner, and says so to the others.
+  lane without a stand-down or the owner's word (§Handoff). Where the Lead itself stops answering, a
+  session that waits for it may tell the owner so, once, when it has written to the Lead again, has
+  had no answer for a quarter of an hour since, and has nothing else to do (the owner, 2026-12-24).
 - **No Coordinator.** Where none is held, seats coordinate as reasoning peers
   (`agent-collaboration.md`) and each is the owner-interface; a team settled to two owner-visible
   seats (PDR-082) holds none. The contract applies again the moment one is held.
@@ -384,9 +384,10 @@ records and its steps' plans.
   Operations on shared git state (folds, merge-backs, commits on a shared checkout) go to the seat
   that holds the index (the marshal, PDR-077), or to a delegate of a lane's Coordinator. The Lead
   gives a fold to a lane.
-- **Gates and evidence.** A seat runs its own gates green with no bypass. It assesses claims
-  first-hand, its Coordinator's included, and checks empirically what reading leaves open: the run
-  is the arbiter, and it reads the body, not the status.
+- **Gates and evidence.** The host's hooks and CI run the gates on a seat's work, and it never runs
+  them by hand beside those; its work lands green, with no bypass. It assesses claims first-hand,
+  its Coordinator's included, and checks empirically what reading leaves open: the run is the
+  arbiter, and it reads the body, not the status.
 - **Messages up carry substance.** A seat messages its Coordinator only with a question, a request,
   a block, or an acknowledgement a route asks for (the owner, 2026-09-23: "This applies to ALL
   agents, do not update the Director unless you have a question or other request, the normal
