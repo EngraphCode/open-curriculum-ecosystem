@@ -28,10 +28,10 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readlinkSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { err, isErr, ok, type Result } from '@oaknational/result';
 
+import { isEntryModule } from '../core/entry-module.js';
 import { resolveRepoRoot } from '../core/repo-root.js';
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
 
@@ -210,8 +210,6 @@ function main(argv: readonly string[]): number {
   return gateExitCode(analysed.value, parsed.value.failOn);
 }
 
-const currentFilePath = fileURLToPath(import.meta.url);
-
-if (process.argv[1] === currentFilePath) {
+if (isEntryModule(import.meta.url, process.argv[1])) {
   process.exit(main(process.argv.slice(2)));
 }

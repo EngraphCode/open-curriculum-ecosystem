@@ -9,9 +9,9 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, realpathSync } from 'node:fs';
 import { argv, exit } from 'node:process';
-import { fileURLToPath } from 'node:url';
 
 import { assertPathWithinBase } from '@oaknational/safe-path';
+import { isEntryModule } from '../core/entry-module.js';
 import { writeErrorLine } from '../core/terminal-output.js';
 
 const BREAKING_CHANGE_INDICATORS = [
@@ -235,7 +235,6 @@ export function runPreventAccidentalMajorVersion(
 // Self-exec tail: run only when invoked directly (not when imported by tests).
 // The caller-supplied path comes from argv here, so the function itself stays
 // free of any global-argv dependency.
-const currentFilePath = fileURLToPath(import.meta.url);
-if (argv[1] === currentFilePath) {
+if (isEntryModule(import.meta.url, argv[1])) {
   exit(runPreventAccidentalMajorVersion({ commitMsgFile: argv[2] }).exitCode);
 }
