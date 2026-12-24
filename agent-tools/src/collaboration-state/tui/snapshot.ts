@@ -2,19 +2,13 @@ import { activeAgentReports, type ActiveAgentReport } from '../active-agents.js'
 import { formatAgent, formatRoutingKey } from '../active-agent-routing.js';
 import {
   type ClosedClaimsArchive,
-  type CollaborationCommitQueueEntry,
   type CollaborationRegistry,
   type CommsEvent,
   type DirectedCommsMessage,
   type LifecycleCommsEvent,
   type NarrativeCommsEvent,
 } from '../types.js';
-import {
-  type TuiAgentEntry,
-  type TuiDirectedEntry,
-  type TuiMainEntry,
-  type TuiQueueEntry,
-} from './entry-types.js';
+import { type TuiAgentEntry, type TuiDirectedEntry, type TuiMainEntry } from './entry-types.js';
 import { operatorValue, type TuiOperatorValueSummary } from './operator-value.js';
 
 export interface CollaborationTuiSnapshot {
@@ -22,24 +16,16 @@ export interface CollaborationTuiSnapshot {
   readonly main: readonly TuiMainEntry[];
   readonly directed: readonly TuiDirectedEntry[];
   readonly agents: readonly TuiAgentEntry[];
-  readonly queue: readonly TuiQueueEntry[];
   readonly operator_value?: TuiOperatorValueSummary;
 }
 
 export function buildCollaborationTuiSnapshot(input: {
   readonly registry: CollaborationRegistry;
-  readonly commitQueue: readonly CollaborationCommitQueueEntry[];
   readonly closedArchive?: ClosedClaimsArchive;
   readonly events: readonly CommsEvent[];
   readonly nowIso: string;
 }): CollaborationTuiSnapshot {
-  const reports = activeAgentReports(
-    input.registry,
-    input.commitQueue,
-    input.nowIso,
-    input.closedArchive,
-  );
-  const queue = queueEntries(input.commitQueue, input.nowIso);
+  const reports = activeAgentReports(input.registry, [], input.nowIso, input.closedArchive);
   const directed = directedEntries(input.events);
 
   return {
@@ -47,8 +33,7 @@ export function buildCollaborationTuiSnapshot(input: {
     main: mainEntries(input.events),
     directed,
     agents: agentEntries(reports),
-    queue,
-    operator_value: operatorValue(input.events, reports, queue, directed),
+    operator_value: operatorValue(input.events, reports, directed),
   };
 }
 
@@ -106,7 +91,6 @@ function agentEntries(reports: readonly ActiveAgentReport[]): readonly TuiAgentE
     visibility_status: report.visibility_status,
     collision_status: report.collision_status,
     claim_count: report.claims.length,
-    queue_count: report.commit_queue.length,
     closed_claim_count: report.closed_claims.length,
     ...(latestIntent(report.claims) === undefined
       ? {}
@@ -114,51 +98,11 @@ function agentEntries(reports: readonly ActiveAgentReport[]): readonly TuiAgentE
   }));
 }
 
-function queueEntries(
-  queue: readonly CollaborationCommitQueueEntry[],
-  nowIso: string,
-): readonly TuiQueueEntry[] {
-  return queue
-    .map((entry) => ({
-      intent_id: entry.intent_id,
-      agent: formatAgent(entry.agent_id),
-      phase: entry.phase,
-      status: queueStatus(entry, nowIso),
-      commit_subject: entry.commit_subject,
-      expires_at: entry.expires_at,
-    }))
-    .filter((entry) => entry.status !== 'abandoned')
-    .toSorted((left, right) => {
-      const byStatus = queueStatusRank(left.status) - queueStatusRank(right.status);
-      return byStatus === 0 ? left.expires_at.localeCompare(right.expires_at) : byStatus;
-    });
-}
-
 function latestIntent(
   claims: readonly { readonly intent: string; readonly fresh_until: string }[],
 ): string | undefined {
   return claims.toSorted((left, right) => right.fresh_until.localeCompare(left.fresh_until))[0]
     ?.intent;
-}
-
-function queueStatus(
-  entry: CollaborationCommitQueueEntry,
-  nowIso: string,
-): 'active' | 'expired' | 'abandoned' {
-  if (entry.phase === 'abandoned') {
-    return 'abandoned';
-  }
-  return Date.parse(entry.expires_at) < Date.parse(nowIso) ? 'expired' : 'active';
-}
-
-function queueStatusRank(status: TuiQueueEntry['status']): number {
-  const ranks: Record<TuiQueueEntry['status'], number> = {
-    active: 0,
-    expired: 1,
-    abandoned: 2,
-  };
-
-  return ranks[status];
 }
 
 function compareNewestFirst(
