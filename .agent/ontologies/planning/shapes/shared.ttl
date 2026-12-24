@@ -44,10 +44,15 @@ rule:known-type a sh:PropertyShape ;
   sh:message "A plan has exactly one `type`, and it is one of the six tiers. Write Vision, Initiative, StrategicPlan, DeliveryPlan, WorkPlan or JobCard." .
 
 # That the page opens with the title compares two fields, so it is a query: ../queries/rules/page-title.rq.
-rule:page-summary a sh:PropertyShape ;
+# Only a plan that is still open is judged, as in ../queries/rules/over-size.rq.
+rule:page-summary a sh:NodeShape ;
   sh:targetSubjectsOf plan:heldIn ;
-  sh:path plan:pageHasSummary ;
-  sh:hasValue true ;
+  sh:or (
+    [ sh:path plan:pageHasSummary ; sh:hasValue true ]
+    [ sh:path plan:closing ; sh:minCount 1 ]
+    [ sh:not [ sh:path plan:state ;
+        sh:in ( plan:active plan:inactive plan:sketch plan:named plan:written plan:live ) ] ]
+  ) ;
   sh:message "The page has no summary above its first section. Under the title write one paragraph, about a sentence each: the change, why it matters, and how it will be done." .
 
 # The visions are counted by the repository that holds the file, and not by the field `repository`.
