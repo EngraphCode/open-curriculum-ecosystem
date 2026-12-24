@@ -70,7 +70,8 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    bot and mints its own token.
    The body carries the **product-gravity line** (rule Action 3):
    `moved for teachers: … / moved for the Practice: …` — honest, no
-   quota, drift made glanceable. The description uses the template's §Scope
+   quota, drift made glanceable. The body keeps the cut time it was opened with.
+   The description uses the template's §Scope
    with the records-class intake declared
    ([`pr-lifecycle`](../../change-custody/pr-lifecycle/references/phase-2-description.md) §Phase 2);
    cures batch into the declared settlement pushes, never one push per finding.
@@ -118,8 +119,9 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    the remote branch as the bot, reads it back absent, and then deletes the local one
    ([`deletions-never-ride-a-push`](../../../rules/deletions-never-ride-a-push.md)).
    Where the remote branch is already gone, it deletes the local names alone.
-   On a refusal (exit 3) nothing is deleted: `git switch <folded branch>` takes the
-   worktree back. A failure (exit 1) can come after a delete: read what it reports of
+   On a refusal (exit 3) nothing is deleted: read its reason. Where a tip is not
+   merged, `git switch <folded branch>` takes the worktree back; otherwise mend the
+   cause and run it again. A failure (exit 1) can come after a delete: read what it reports of
    each name, mend the cause and run it again.
    A tip that reads unmerged holds commits made after the merge, or the fold was
    merged by a squash: surface it, and never delete it on that reading. A
