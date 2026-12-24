@@ -39,17 +39,18 @@ const WORKSPACE_PATH = /^(?!\.+(?:\/|$))[\w.-]+(?:\/(?!\.+(?:\/|$))[\w.-]+)*$/u;
  */
 const RESERVED_SEGMENTS = new Set(['.claude', '.git', '.mcp.json', 'claude.md', 'claude.local.md']);
 
-const workspaceFileSchema = z
-  .object({
-    path: z
-      .string()
-      .regex(WORKSPACE_PATH, 'workspace path must be relative, with no dot segment')
-      .refine(
-        (path) => !path.split('/').some((segment) => RESERVED_SEGMENTS.has(segment.toLowerCase())),
-        'workspace path must not name session configuration (.claude, .git, .mcp.json, CLAUDE.md, CLAUDE.local.md)',
-      ),
-    content: z.string(),
-  })
+const workspacePathSchema = z
+  .string()
+  .regex(WORKSPACE_PATH, 'workspace path must be relative, with no dot segment')
+  .refine(
+    (path) => !path.split('/').some((segment) => RESERVED_SEGMENTS.has(segment.toLowerCase())),
+    'workspace path must not name session configuration (.claude, .git, .mcp.json, CLAUDE.md, CLAUDE.local.md)',
+  );
+
+const workspaceFileSchema = z.object({ path: workspacePathSchema, content: z.string() }).strict();
+
+const writtenFileSchema = z
+  .object({ path: workspacePathSchema, assertions: z.array(nonEmptyString).min(1) })
   .strict();
 
 /**
@@ -83,11 +84,31 @@ const evalCaseSchema = z
      * workspace is empty.
      */
     workspace: z.array(workspaceFileSchema).min(1).optional(),
+    /**
+     * The files the agent is expected to leave in its working directory, new
+     * or edited, each with the assertions a judge checks against it. A case
+     * that declares any may use Write and Edit; no other case may.
+     */
+    writes: z.array(writtenFileSchema).min(1).optional(),
   })
   .strict();
 
 /** One declared eval case. */
 export type EvalCase = z.infer<typeof evalCaseSchema>;
+
+/**
+ * Every path a case declares, each path once for each file it stands for: a
+ * written file that edits a workspace file is that file, so it is left out
+ * the first time it is declared.
+ */
+function declaredPaths(evalCase: EvalCase): readonly string[] {
+  const workspace = (evalCase.workspace ?? []).map((file) => file.path);
+  const written = (evalCase.writes ?? []).map((file) => file.path);
+  return [
+    ...workspace,
+    ...written.filter((path, index) => !workspace.includes(path) || written.indexOf(path) < index),
+  ];
+}
 
 const fixtureSchema = z
   .object({
@@ -114,8 +135,7 @@ const fixtureSchema = z
           message: `case ${evalCase.id} has words that name the skill ("${named}"), so a session without it can only say that it is missing; write the situation as an agent meets it and leave the skill out`,
         });
       }
-      const paths = (evalCase.workspace ?? []).map((workspaceFile) => workspaceFile.path);
-      for (const [earlier, later] of workspaceCollisions(paths)) {
+      for (const [earlier, later] of workspaceCollisions(declaredPaths(evalCase))) {
         context.addIssue({
           code: 'custom',
           message: `case ${evalCase.id} declares workspace files '${earlier}' and '${later}', which cannot both exist`,

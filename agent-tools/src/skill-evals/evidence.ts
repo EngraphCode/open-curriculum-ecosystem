@@ -152,6 +152,8 @@ export interface EvidenceCopy {
   readonly tracePath: string;
   readonly traceTarget: string;
   readonly answerTarget: string;
+  /** The directory that keeps the files the run was to write. */
+  readonly filesTarget: string;
 }
 
 const byName = (a: string, b: string): number => a.localeCompare(b, 'en');
@@ -173,6 +175,7 @@ export function planEvidenceCopies(result: RunnerResult): readonly EvidenceCopy[
           tracePath: run.tracePath,
           traceTarget: `traces/${stem}.jsonl`,
           answerTarget: `answers/${stem}.md`,
+          filesTarget: `files/${stem}`,
         });
       });
     }

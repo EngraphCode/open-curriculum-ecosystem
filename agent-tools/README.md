@@ -656,6 +656,15 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
   the directory named after its own; no path or content is ever written into shell. The runner is passed `--scaffold`
   only for a suite whose selected cases declare a workspace, and runs the script as the operator in the agent's
   working directory, once per arm, so both arms find the same files (observed on the runner on 2026-12-10)
+- A case may declare `writes`, a list of `{ "path", "assertions" }` files the agent is to leave in its working
+  directory, new or edited, for a skill that exists for an act and not for an answer. The rules for a `workspace` path
+  hold for each path, and a path may name a workspace file, which the agent then edits. Such a case is given Write and
+  Edit, and no other tool beyond those every case has. The runner takes its grant for a whole suite, so the tool passes
+  `--allow-tools 'Write(*)' 'Edit(*)'` only when a selected case declares `writes`, and every other case and every
+  trigger example has both tools disallowed by name. Each declared file is kept, scrubbed, under
+  `files/<case>.<arm>.<run>/` in the run's evidence, and the manifest lists every one (`suites[].written`), with
+  `kept: null` for a file the run did not leave; a file that was not declared is not kept. A symlink in the agent's
+  working directory stops the run with the runner's folder left in place
 - `project --skill <canonical dir> --host-skill <name> --out <dir>` — write the same projection for inspection; nothing
   runs
 - `--suite all|cases|triggers`, `--case <glob>` (narrows within each suite; an emptied suite is not invoked; a glob that matches both a `case-` and a `trigger-` name is refused, and a suite whose result names a case it was not asked for fails before the next suite runs),
@@ -677,7 +686,10 @@ threshold would exit 1 on any case below 1.0; the tool passes `--threshold 0` an
 result, which is the evidence.
 
 Each case is judged by one `llm` grader per assertion (`graders/assertion-01.md`, `assertion-02.md`, …, numbered in the
-fixture's order) and one for the expected outcome (`graders/expected-outcome.md`). A judge's result is a majority of
+fixture's order) and one for the expected outcome (`graders/expected-outcome.md`). An assertion about a written file has
+a judge of its own too (`graders/write-01-assertion-02.md` is the second assertion about the first file), which is shown
+that file and not the response; the judge of the expected outcome is shown the response and told which files it is not
+shown. A judge's result is a majority of
 pass or fail votes with no reason, so one judge over every assertion could not say which assertion failed. Every
 grader carries weight 1: the runner scores a run as the weight of its passed scored graders over the weight of all of
 them and passes it only at a score of 1 (read from the binary of runner 2.1.336), so a run passes only when every
@@ -718,7 +730,7 @@ pnpm agent-tools:skill-evals project --skill .agent/skills/planning/user-value -
 
 The runner is a per-user install resolved by name on the operator's PATH: the run already loads the repository's own
 skills into an agent under `--trust-plugin`, so PATH resolution adds no trust boundary the run does not already cross;
-only suites the repository authored are run.
+only suites the repository authored are run, those that let the agent write files included.
 
 ## `codex-exec` quick reference
 

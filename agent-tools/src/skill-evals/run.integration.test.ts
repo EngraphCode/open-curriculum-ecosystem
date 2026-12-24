@@ -9,7 +9,7 @@
  * machine-local path scrubbed. No real filesystem, subprocess or clock.
  */
 
-import { ok, unwrapErr, unwrapOrThrow } from '@oaknational/result';
+import { err, ok, unwrapErr, unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 
@@ -23,6 +23,7 @@ import {
   SCAFFOLD,
   standInBlobId,
   suiteText,
+  type Harness,
   type RecordedRun,
 } from './test-helpers/in-memory-seams.js';
 
@@ -68,6 +69,7 @@ const manifestSuitesSchema = z.array(
     command: z.array(z.string()),
     failures: z.array(z.unknown()),
     notes: z.array(z.unknown()),
+    written: z.array(z.unknown()),
   }),
 );
 
@@ -541,6 +543,94 @@ describe('runSkillEvals with workspace files', () => {
     unwrapOrThrow(runSkillEvals({ ...options, suite: 'cases', caseGlob: 'case-01' }, h.seams));
     expect(h.runs).toHaveLength(1);
     expect(h.runs[0]?.args).not.toContain('--scaffold');
+  });
+});
+
+describe('runSkillEvals with files the agent is to write', () => {
+  /** Where the files the agent wrote lie once the runner has sealed its folder. */
+  const SEALED_WORKSPACE = [SCAFFOLD, 'sealed', 'home', 'cwd'].join('/');
+  const GRANT = ['--allow-tools', 'Write(*)', 'Edit(*)'];
+  const quiet = { prompt: 'p', expected_output: 'e', assertions: ['a'] };
+  const writes = ['merged.md', 'logs/record.md'].map((path) => ({ path, assertions: ['a'] }));
+
+  /** A harness whose suite has a case that writes two files, then a case that writes none. */
+  function writingHarness(): Harness {
+    const h = harness();
+    h.files.set(
+      `${REPO}/${options.skill}/evals/evals.json`,
+      JSON.stringify({
+        skill_name: 'user-value',
+        standing: 'placeholder',
+        evals: [
+          { id: 1, ...quiet, writes },
+          { id: 2, ...quiet },
+        ],
+      }),
+    );
+    return h;
+  }
+
+  it('grants Write and Edit to the run whose selected cases write, and to no other', () => {
+    const h = writingHarness();
+    unwrapOrThrow(runSkillEvals(options, h.seams));
+    const [cases, triggerRun] = h.runs;
+    expect(cases?.args.slice(-GRANT.length)).toEqual(GRANT);
+    expect(triggerRun?.args).not.toContain('--allow-tools');
+  });
+
+  it('grants nothing when only a case that writes nothing is selected', () => {
+    const h = writingHarness();
+    // The fake runner reports case-01 whatever it is asked for, so the run ends in a refusal after the invocation read here.
+    unwrapErr(runSkillEvals({ ...options, suite: 'cases', caseGlob: 'case-02' }, h.seams));
+    expect(h.runs).toHaveLength(1);
+    expect(h.runs[0]?.args).not.toContain('--allow-tools');
+  });
+
+  it('keeps each declared file from the opened folder, scrubbed, and records one the agent did not write', () => {
+    const h = writingHarness();
+    const seams: SkillEvalsSeams = {
+      ...h.seams,
+      openSealed: () => {
+        h.files.set(`${SEALED_WORKSPACE}/merged.md`, `Merged from ${PLUGIN}/a.md\n`);
+        h.files.set(`${SEALED_WORKSPACE}/undeclared.md`, 'x');
+        return ok(undefined);
+      },
+    };
+    const summary = unwrapOrThrow(runSkillEvals({ ...options, suite: 'cases' }, seams));
+    const kept = 'files/case-01.with.1/merged.md';
+    expect(h.files.get(`${OUT}/${kept}`)).toBe('Merged from <plugin>/a.md\n');
+    const place = { caseName: 'case-01', arm: 'with', run: 1 };
+    const written = [
+      { ...place, path: 'merged.md', kept },
+      { ...place, path: 'logs/record.md', kept: null },
+    ];
+    expect(summary.suites.map((suite) => suite.written)).toEqual([written]);
+    const [suite] = manifestSuitesSchema.parse(getJsonValue(manifestOf(h.files), 'suites'));
+    expect(suite?.written).toEqual(written);
+    expect([...h.files.keys()].filter((path) => path.startsWith(`${OUT}/files/`))).toEqual([
+      `${OUT}/${kept}`,
+    ]);
+    expect(h.files.get(`${OUT}/answers/case-01.with.1.md`)).toBe('done in <plugin>\n');
+    expect(h.removed).toContain(SCAFFOLD);
+  });
+
+  it('refuses a folder that holds a symlink, keeping the trace and answer and leaving the folder in place', () => {
+    const h = writingHarness();
+    h.files.set(`${SEALED_WORKSPACE}/merged.md`, 'x');
+    let { listFiles } = h.seams;
+    const seams: SkillEvalsSeams = {
+      ...h.seams,
+      listFiles: (dir) => listFiles(dir),
+      openSealed: () => {
+        listFiles = () => err(new Error('symlink refused: merged.md'));
+        return ok(undefined);
+      },
+    };
+    expect(unwrapErr(runSkillEvals(options, seams)).message).toContain('symlink refused');
+    const kept = [...h.files.keys()].filter((path) => path.startsWith(`${OUT}/`));
+    expect(kept).toContain(`${OUT}/answers/case-01.with.1.md`);
+    expect(kept.filter((path) => path.startsWith(`${OUT}/files/`))).toEqual([]);
+    expect(h.removed).toEqual([]);
   });
 });
 

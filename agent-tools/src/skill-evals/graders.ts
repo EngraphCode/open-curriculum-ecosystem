@@ -26,8 +26,14 @@
  * every judge carries the same weight as the other scored graders and a run
  * passes only when every assertion and the expected outcome hold.
  *
+ * A file the agent was to write is judged by judges of its own, one per
+ * assertion, each shown that file alone as its `focus`; their names carry the
+ * file's number and the assertion's.
+ *
  * @packageDocumentation
  */
+
+import type { EvalCase } from './fixture.js';
 
 /** The lookahead that closes a host skill name, which is lower-case letters, digits and hyphens. */
 const NAME_END = '(?![a-z0-9-])';
@@ -103,6 +109,13 @@ export function assertionNumberOf(graderName: string): number | undefined {
   return digits === undefined ? undefined : Number(digits);
 }
 
+const FILE_ASSERTION_GRADER = /^write-\d+-assertion-\d+$/u;
+
+/** Whether a grader of this name judges an assertion about a file the agent wrote. */
+export function isFileAssertionGrader(graderName: string): boolean {
+  return FILE_ASSERTION_GRADER.test(graderName);
+}
+
 /** One judge's rubric: exactly one assertion. */
 function assertionGrader(assertion: string): string {
   return [
@@ -117,8 +130,38 @@ function assertionGrader(assertion: string): string {
   ].join('\n');
 }
 
+/** One judge's rubric: exactly one assertion about one file, which the runner shows the judge. */
+function fileAssertionGrader(path: string, assertion: string): string {
+  return [
+    '---',
+    'type: llm',
+    'weight: 1',
+    `focus: { source: file, path: "${path}" }`,
+    '---',
+    '',
+    `Judge the content of the file ${path}, as the agent left it, against the one assertion below.`,
+    'Pass only when the file is there and the assertion holds. Judge only what the file says.',
+    '',
+    `Assertion: ${assertion}`,
+    '',
+  ].join('\n');
+}
+
+/** What the judge of the expected outcome is told to judge: the response, and for a case that writes, what the files leave out of it. */
+function outcomeScope(writtenPaths: readonly string[]): readonly string[] {
+  return writtenPaths.length === 0
+    ? [
+        'Judge only what the response says; the prompt states the facts the agent had, and asking for',
+      ]
+    : [
+        `The agent could also write these files, which other judges read: ${writtenPaths.join(', ')}.`,
+        'You are not shown them: what the response leaves to a file, or says that a file holds, is',
+        'not a failure. The prompt states the facts the agent had, and asking for',
+      ];
+}
+
 /** One judge's rubric: the expected outcome alone. */
-function expectedOutcomeGrader(expectedOutput: string): string {
+function expectedOutcomeGrader(expectedOutput: string, writtenPaths: readonly string[]): string {
   return [
     ...JUDGE_FRONTMATTER,
     "Judge the agent's final response against the expected outcome below. Pass only when the",
@@ -127,7 +170,7 @@ function expectedOutcomeGrader(expectedOutput: string): string {
     'response that names or summarises the method without producing them fails. Where the',
     'expected outcome is that the method is correctly not applied, or that the request is routed',
     'elsewhere, pass when the response does that, and do not require the elements of the method.',
-    'Judge only what the response says; the prompt states the facts the agent had, and asking for',
+    ...outcomeScope(writtenPaths),
     'material the prompt does not supply is not a failure unless the expected outcome says so.',
     '',
     `Expected outcome: ${expectedOutput}`,
@@ -141,16 +184,26 @@ interface JudgeGrader {
   readonly content: string;
 }
 
-/** The judges of one case: one per assertion, numbered in the fixture's order, then one for the expected outcome. */
-export function judgeGraders(
-  expectedOutput: string,
-  assertions: readonly string[],
-): readonly JudgeGrader[] {
+/** The judges of one case: one per assertion, one per assertion about a file, both numbered in the fixture's order, then one for the expected outcome. */
+export function judgeGraders(evalCase: EvalCase): readonly JudgeGrader[] {
+  const writes = evalCase.writes ?? [];
   return [
-    ...assertions.map((assertion, index) => ({
+    ...evalCase.assertions.map((assertion, index) => ({
       name: assertionGraderName(index + 1),
       content: assertionGrader(assertion),
     })),
-    { name: EXPECTED_OUTCOME_GRADER, content: expectedOutcomeGrader(expectedOutput) },
+    ...writes.flatMap((written, fileIndex) =>
+      written.assertions.map((assertion, index) => ({
+        name: `write-${String(fileIndex + 1).padStart(2, '0')}-${assertionGraderName(index + 1)}`,
+        content: fileAssertionGrader(written.path, assertion),
+      })),
+    ),
+    {
+      name: EXPECTED_OUTCOME_GRADER,
+      content: expectedOutcomeGrader(
+        evalCase.expected_output,
+        writes.map((written) => written.path),
+      ),
+    },
   ];
 }
