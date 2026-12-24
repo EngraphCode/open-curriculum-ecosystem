@@ -54,15 +54,18 @@ properly, not the excuse to tick it.
      or continuity surface a successor actually loads (durable-but-undiscoverable is a loss
      class, not a conservation).
 2. **Capture durably.** Write the inventory to the field notes (owner standing rule, 2026-07-07),
-   on the branch of the work; `checkpoint` step 2 says where records go that have none, and when
-   work is safe. Per item: the substance compressed but decision-complete, its named git-durable
-   home, and its graduation vehicle (typically the next consolidation pass). Where another seat is live, send the inventory
-   also as ONE comms event (broadcast, titled `KNOWLEDGE SAFETY SWEEP`, explicitly marked
+   on the branch of the work, then commit and push them (`checkpoint` step 2). With no branch of
+   work they go on the coordination branch, in its worktree; if none is live, cut one
+   (`coordination-branch-rotation`). Per item: the substance compressed but decision-complete, its
+   named git-durable home, and its graduation vehicle (typically the next consolidation pass).
+   Leave out every owner word held off the repository at his word, and write "the owner's
+   local-only wording" in its place (`checkpoint` step 7, the fence sweep). Where another seat is
+   live, send the inventory also as ONE comms event (broadcast, titled `KNOWLEDGE SAFETY SWEEP`, explicitly marked
    NOT-a-handoff, seat-LIVE). This is first capture, not the final home — the estate's
    capture → distil → graduate → enforce pipeline (PDR-014) carries it onward.
 3. **Land what already has a vehicle.** Any item whose git-durable landing is already in flight
-   (an authored worktree edit, a queued commit) is named with its exact coordinates so a
-   successor can land it from the field notes alone.
+   (an authored worktree edit, a queued commit) is named by its file, its purpose and the
+   pull request that will carry it, so a successor can land it from the field notes alone.
 4. **Metaloss recursion.** Scan the scan (bounded per the `bounded-metaloss-recursion`
    pattern): what can it not see? Name the declared-not-conserved items WITH reasons
    (re-derivable from named durable sources; session-local by design; recomputable state) and

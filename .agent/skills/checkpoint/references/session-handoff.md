@@ -596,17 +596,34 @@ shared worktree changes hands,
    A branch cut with tracking from the default branch's remote ref keeps that
    ref as its upstream, so its `@{u}` count and the ahead/behind line of
    `git status --branch` are divergence from the default branch again and say
-   nothing of what is unpushed (a handoff of 2026-08-02). For both, and for the
-   proof in `checkpoint` step 2, read `git ls-remote origin refs/heads/<branch>`
-   beside `git rev-parse HEAD`, run in that branch's worktree. The same id: the
-   commits are pushed. Another id: commits here are unpushed, or another seat has
-   moved the branch; a fetch shows which. No output: the branch is not on the
-   remote, and unless it has no commit of its own, or its pull request has merged
-   or was closed out, its work is at risk. It is pushed at once with its draft pull
-   request, as `worktree-hygiene` (`.agent/rules/worktree-hygiene.md`) §1 orders, by
-   the route in `pr-lifecycle` (`references/phase-1-before-opening.md`) and
+   nothing of what is unpushed (a handoff of 2026-08-02).
+
+   For both, and for the proof in `checkpoint` step 2, read
+   `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`, the
+   name copied from `git worktree list`. A command that fails has given no answer:
+   cure it and read again.
+
+   - The same id: the commits are pushed. Name the pull request that carries them.
+   - Another id: run `git fetch origin`, then `git log --oneline <remote id>..<branch>`.
+     A commit it lists is unpushed and at risk. If
+     `git log --oneline <branch>..<remote id>` also lists one, another seat has moved
+     the branch: merge its commits in first.
+   - No output: the branch is not on the remote. Its commits are at risk unless, after
+     `git fetch origin` and `git remote set-head origin --auto`,
+     `git merge-base --is-ancestor <branch> origin/HEAD` exits 0, or its pull request
+     was merged or closed out at this same commit (its `headRefOid`).
+   - A detached head: unless that ancestor test exits 0 for `HEAD`, or
+     `git ls-remote origin` lists its id, give it a branch in that worktree first
+     (`git switch -c <branch>`).
+
+   An uncommitted change is in none of these ids: commit it first. Work at risk on
+   your own branch is pushed at once, with its draft pull request if it has none, as
+   `worktree-hygiene` (`.agent/rules/worktree-hygiene.md`) §1 orders, by the route in
+   `pr-lifecycle` (`references/phase-1-before-opening.md`) and
    `bot-identity-on-third-party-systems`
-   (`.agent/rules/bot-identity-on-third-party-systems.md`).
+   (`.agent/rules/bot-identity-on-third-party-systems.md`). Another seat's branch is
+   reported to that seat, never pushed for it.
+
    Never hand-construct the remote ref (`origin/<branch>`): branch names carry
    slashes, and a typo yields a non-existent ref that errors or silently reads
    as false-unpushed — `@{u}` is resolved and slash-safe, and a "ref unknown /
@@ -850,13 +867,14 @@ shared worktree changes hands,
     - **Green** — handoff may complete. Record the green run in the landed
       outcome or as a no-landing-session closeout artefact.
     - **Pending on the pull request** — the local gate of the landed commit and its push is
-      green, and pull-request checks are still running. The handoff may
+      green, or a standing ruling let the push skip it, and pull-request
+      checks are still running. The handoff may
       complete, naming each pending check and its owner, and records the
       outcome as pending, never green. The owner reads the checks when they
       finish and routes a red one to its lane.
     - **Landed but not pushed** — not Green: the full gate has not run on the
-      commit. Push it before the close, or name it in the handover as
-      ungated.
+      commit. Push it before the close, as step 6e.1 says. A push that the
+      hook refuses is Red, below.
     - **Red on this session's work** — fix before declaring complete. The
       `local-broken-code-never-leaves` (`.agent/rules/local-broken-code-never-leaves.md`)
       rule applies, and so does
