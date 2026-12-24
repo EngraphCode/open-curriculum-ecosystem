@@ -68,4 +68,4 @@ Each uses its own terms, and a node that meets one of the framework's says so. N
 | Agreement      | The stamp                                           | `agreed`                                         |
 | Ending         | Moved to `archive/`                                 | Stays where it is                                |
 
-`PDR-121-planning-vocabulary.md` defines the older words programme, phase, workstream and cycle, and none of the framework's.
+`PDR-121-planning-vocabulary.md` defines the older words: plan (strategic or executable), thread, arc, programme, phase, workstream, cycle and the lifecycle states. For a plan under `tiers/`, it puts the framework's tiers and states in place of strategic, executable, phase, workstream and the lifecycle states.
