@@ -15,12 +15,16 @@ SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
   'blocked-pull-request.rq': NOTHING_BLOCKED,
   'blocked-conflict.rq': NOTHING_BLOCKED,
   'live-plans.rq': `${PREFIX}
-SELECT ?plan ?title (1 AS ?open) (0 AS ?taken) WHERE {
+SELECT ?plan ?title (1 AS ?open) (0 AS ?taken) (0 AS ?closed) WHERE {
   ?plan a plan:DeliveryPlan ; plan:title ?title }`,
+  'taken.rq': `${PREFIX}
+SELECT ?plan ?title (CONCAT("Ash since ", STR(?at)) AS ?detail) ?under WHERE {
+  ?plan plan:takenAt ?at ; plan:title ?title ; plan:serves ?under }`,
   'acting.rq': `${PREFIX}
 SELECT ?plan ?title ("stale" AS ?reason) (CONCAT("Ash since ", STR(?at)) AS ?detail) WHERE {
   ?plan plan:takenAt ?at ; plan:title ?title . FILTER(?at < <urn:value:now>) }`,
   'serves.rq': `${PREFIX}
-SELECT ?plan ?title ?type ?parent ?order ?slot WHERE {
-  ?plan a ?type ; plan:title ?title . OPTIONAL { ?plan plan:serves ?parent } }`,
+SELECT ?plan ?title ?top ?parent ?order ?slot WHERE {
+  ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent }
+  OPTIONAL { ?plan a plan:DeliveryPlan . BIND("restores" AS ?top) } }`,
 };

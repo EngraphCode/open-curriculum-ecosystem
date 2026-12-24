@@ -173,6 +173,12 @@ describe('a rule query that is refused', () => {
     expect(said).toContain(CAP);
   });
 
+  it('names its columns in the order in which the query gives them', async () => {
+    const said = await refusal('SELECT ?severity ?rule ?subject { ?subject ?severity <urn:none> }');
+
+    expect(said).toContain('it returns ?severity, ?rule, ?subject. ');
+  });
+
   it.each([
     ['a call on a server', 'SELECT * { SERVICE SILENT <urn:s> {} }', 'service-refused'],
     ['another form', 'ASK {}', 'not-a-select'],

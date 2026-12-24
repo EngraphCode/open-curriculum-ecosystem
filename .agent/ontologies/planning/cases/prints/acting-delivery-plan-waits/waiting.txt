@@ -1,4 +1,0 @@
-Waiting on work elsewhere (3)
-- Labels that carry the soil (alpha/work-plan-3.md): waits for pull request https://example.org/gamma/pull/14: a screen for the desk
-- Labels that carry the light (alpha/work-plan-4.md): waits for pull request https://example.org/gamma/pull/14: a screen for the desk
-- Follow the new size of the seed trays (alpha/work-plan-5.md): waits for pull request https://example.org/gamma/pull/14: a screen for the desk

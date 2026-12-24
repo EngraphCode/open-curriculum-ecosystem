@@ -4,8 +4,9 @@
  * @packageDocumentation
  */
 
-import type { Blocker, PlanName } from './answer-rows.js';
-import type { Answers, NobodyActing, NotReady } from './answers.js';
+import type { PlanName } from './answer-rows.js';
+import type { Answers, NobodyActing, NotReady, TakenWork } from './answers.js';
+import type { Blocker } from './blocked-rows.js';
 import { inOrder } from './in-order.js';
 import type { MapNode } from './plan-map.js';
 import { onOneLine, section } from './print.js';
@@ -49,6 +50,13 @@ function blockerLine(blocker: Blocker): BlockerLine {
   }
 }
 
+/** What is said of an edge to another plan, on either side of the plan's name. */
+const EDGE_WORDS = {
+  ordering: { rank: 5, before: 'waits for', after: '' },
+  abandoned: { rank: 5, before: 'waits for', after: ', which was abandoned' },
+  conflict: { rank: 7, before: 'conflicts with', after: ', which is taken' },
+} as const;
+
 function edgeLine(
   blocker: Extract<Blocker, { address: string } | { other: PlanName }>,
 ): BlockerLine {
@@ -67,30 +75,22 @@ function edgeLine(
     const text = withResult(`waits for pull request ${address}`, result);
     return { rank: 6, text, other: address, result: result ?? '' };
   }
-  const { place } = blocker.other;
-  const plan = planText(blocker.other);
-  return blocker.reason === 'ordering'
-    ? { rank: 5, text: withResult(`waits for ${plan}`, result), other: place, result: result ?? '' }
-    : {
-        rank: 7,
-        text: withResult(`conflicts with ${plan}, which is taken`, result),
-        other: place,
-        result: result ?? '',
-      };
+  const { rank, before, after } = EDGE_WORDS[blocker.reason];
+  const text = withResult(`${before} ${planText(blocker.other)}${after}`, result);
+  return { rank, text, other: blocker.other.place, result: result ?? '' };
 }
 
-function actingText(why: NobodyActing['why']): string {
-  switch (why.reason) {
-    case 'stale':
-      return `taken by ${why.detail}, and not closed`;
-    case 'ready-not-taken':
-      return 'has ready work and nothing taken';
-    case 'nothing-moving':
-      return 'has open work, with nothing ready and nothing taken';
-    default:
-      return 'is active and has no live delivery plan';
-  }
-}
+/** What is said of a plan that nobody acts on, but for one that is taken, which also says by whom. */
+const ACTING_WORDS = {
+  'ready-not-taken': 'has ready work and nothing taken',
+  'nothing-moving': 'has open work, with nothing ready and nothing taken',
+  'all-closed':
+    'its work is all closed, and it is still live: close it, or write the work that is missing',
+  'no-live-plan': 'is active and has no live delivery plan',
+} as const;
+
+const actingText = (why: NobodyActing['why']): string =>
+  why.reason === 'stale' ? `taken by ${why.detail}, and not closed` : ACTING_WORDS[why.reason];
 
 const lineOf = (plan: PlanName, text: string): string => onOneLine(`- ${planText(plan)}: ${text}`);
 
@@ -120,6 +120,31 @@ function actingLines(rows: readonly NobodyActing[]): readonly string[] {
   return eachOnce(lines);
 }
 
+/** By the work plan's place, one level in. */
+function takenLines(work: readonly TakenWork[]): readonly string[] {
+  const lines = work
+    .toSorted((a, b) => inOrder(a.plan.place, b.plan.place) || inOrder(a.detail, b.detail))
+    .map(({ plan, detail }) => `  ${lineOf(plan, 'taken by ' + detail)}`);
+  return eachOnce(lines);
+}
+
+/** What is in progress. Its count is of the live delivery plans, and not of the lines. */
+function inProgressSection({ live, apart }: Answers['inProgress']): readonly string[] {
+  const underLive = live
+    .toSorted((a, b) => inOrder(a.plan.place, b.plan.place))
+    .flatMap(({ plan, notTaken, taken, work }) => [
+      lineOf(plan, `${String(notTaken)} not taken, ${String(taken)} taken`),
+      ...takenLines(work),
+    ]);
+  const underNone =
+    apart.length === 0 ? [] : ['- Under no live delivery plan', ...takenLines(apart)];
+  return section(
+    'In progress',
+    [...underLive, ...underNone],
+    `${String(live.length)} live delivery plan${live.length === 1 ? '' : 's'}`,
+  );
+}
+
 /** A plan and all that is under it, two spaces to a level. */
 function nodeLines({ plan, under }: MapNode, indent: string): readonly string[] {
   return [
@@ -140,28 +165,28 @@ function mapSection({ initiatives, restoring }: Answers['map']): readonly string
   return section(
     'What serves what',
     [...served, ...(restored.length === 0 ? [] : ['- Restores', ...restored])],
-    new Set([...initiatives, ...restoring].flatMap(placesIn)).size,
+    String(new Set([...initiatives, ...restoring].flatMap(placesIn)).size),
   );
 }
 
 /** The sections of the answers, each with its heading and its count as the first line. */
 export interface AnswerSections {
+  readonly inProgress: readonly string[];
   readonly ready: readonly string[];
   readonly notReady: readonly string[];
   readonly nobodyActing: readonly string[];
-  readonly waiting: readonly string[];
   readonly map: readonly string[];
 }
 
 /** The answers, each section by itself. */
 export function printAnswers(answers: Answers): AnswerSections {
-  const { ready, notReady, nobodyActing, waiting, map } = answers;
+  const { inProgress, ready, notReady, nobodyActing, map } = answers;
   const readyLines = ready.map((plan) => onOneLine(`- ${planText(plan)}`));
   return {
+    inProgress: inProgressSection(inProgress),
     ready: section('Ready', readyLines),
     notReady: section('Not ready', notReadyLines(notReady)),
     nobodyActing: section('Stated with nobody acting', actingLines(nobodyActing)),
-    waiting: section('Waiting on work elsewhere', notReadyLines(waiting)),
     map: mapSection(map),
   };
 }

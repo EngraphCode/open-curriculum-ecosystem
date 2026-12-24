@@ -1,2 +1,3 @@
-Stated with nobody acting (1)
+Stated with nobody acting (2)
+- Take out the exposed reader of station files (beta/delivery-plan-7.md): its work is all closed, and it is still live: close it, or write the work that is missing
 - A warning on the evening before (beta/strategic-plan-2.md): is active and has no live delivery plan

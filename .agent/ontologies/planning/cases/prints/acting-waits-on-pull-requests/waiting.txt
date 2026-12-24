@@ -1,3 +1,0 @@
-Waiting on work elsewhere (2)
-- Find the cold evenings (beta/work-plan-10.md): waits for pull request https://example.org/gamma/pull/14: the lowest temperature of the night
-- Send one message (beta/work-plan-11.md): waits for pull request 775b34a8-836c-4a8e-8536-da2eeefd235b#B: the names of the towns

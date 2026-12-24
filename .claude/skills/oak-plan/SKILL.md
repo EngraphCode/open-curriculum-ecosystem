@@ -17,7 +17,8 @@ The machine-enforced contract of a `*.plan.md` node is the
 [plan-node schema](../../../.agent/plans/plan-node-schema.md); the estate validator
 runs at the push hook and in CI. A plan under `.agent/plans/tiers/` is governed
 by the shapes and rule queries in `.agent/ontologies/planning/`;
-`pnpm agent-tools:plans` checks it and prints what is ready.
+`pnpm agent-tools:plans` checks it and prints what is ready. For another
+repository's plans, give it `--root <repository>=<whole path>`.
 
 **Before choosing a tier, read the
 [planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md) whole.** It is

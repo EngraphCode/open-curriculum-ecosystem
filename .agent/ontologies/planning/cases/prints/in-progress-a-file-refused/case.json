@@ -1,0 +1,10 @@
+{
+  "rows": [],
+  "now": "2026-12-23T12:40:15Z",
+  "breaks": {
+    "no-front-matter": {
+      "severity": "error",
+      "places": ["alpha/work-plan-5.md"]
+    }
+  }
+}

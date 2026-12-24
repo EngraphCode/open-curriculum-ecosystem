@@ -18,10 +18,10 @@ const FAULT_FILES: ReadonlySet<string> = new Set(['errors.txt', 'tripwires.txt']
 /** The files that may stand beside a case of a print, one for each section of the print. */
 export const PRINT_FILES: readonly string[] = [
   ...FAULT_FILES,
+  'in-progress.txt',
   'ready.txt',
   'not-ready.txt',
   'nobody-acting.txt',
-  'waiting.txt',
   'map.txt',
 ];
 
@@ -54,17 +54,17 @@ function upToRule({ place, part, title, heldBy, rule, severity }: PlanFault): Pl
 
 /** The sections of the answers, whose lines are compared whole. */
 function answerSections({
+  inProgress,
   ready,
   notReady,
   nobodyActing,
-  waiting,
   map,
 }: AnswerSections): readonly (readonly [string, PrintedSection])[] {
   return [
+    ['in-progress.txt', { lines: inProgress, endsAtRule: false }],
     ['ready.txt', { lines: ready, endsAtRule: false }],
     ['not-ready.txt', { lines: notReady, endsAtRule: false }],
     ['nobody-acting.txt', { lines: nobodyActing, endsAtRule: false }],
-    ['waiting.txt', { lines: waiting, endsAtRule: false }],
     ['map.txt', { lines: map, endsAtRule: false }],
   ];
 }

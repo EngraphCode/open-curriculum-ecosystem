@@ -3,11 +3,10 @@
 # It asks this of every work plan. Which of them are candidates is said by candidates.rq alone, and
 # whoever joins the rows leaves out those of the others.
 #
-# No other plan stands in the way here, so ?other, ?otherTitle and ?result have no value, and nothing
-# waits elsewhere.
+# No other plan stands in the way here, so ?other, ?otherTitle and ?result have no value.
 PREFIX plan: <https://example.org/oce/planning#>
 
-SELECT DISTINCT ?plan ?reason ?other ?otherTitle ?result ?elsewhere
+SELECT DISTINCT ?plan ?reason ?other ?otherTitle ?result
 WHERE {
   {
     ?plan a plan:WorkPlan .
@@ -47,6 +46,5 @@ WHERE {
     }
     BIND("not-agreed" AS ?reason)
   }
-  BIND(false AS ?elsewhere)
 }
 ORDER BY ?plan ?reason

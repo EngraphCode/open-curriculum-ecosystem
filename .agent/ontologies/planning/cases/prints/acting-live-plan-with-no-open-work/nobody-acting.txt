@@ -1,2 +1,2 @@
-Stated with nobody acting (0)
-none
+Stated with nobody acting (1)
+- Warnings by message (beta/delivery-plan-6.md): its work is all closed, and it is still live: close it, or write the work that is missing

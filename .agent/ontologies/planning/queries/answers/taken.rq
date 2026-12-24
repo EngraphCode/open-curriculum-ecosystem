@@ -1,0 +1,39 @@
+# What is in progress: each work plan that is taken and not closed, with who holds it and since when.
+#
+# ?under is the live delivery plan that it is counted in: one that it serves, or whose slot it takes. It has
+# no value where there is none.
+#
+# ?detail is always a whole text, also where a rule is broken and the agent, the role or the time is
+# missing. Of two times the later counts, as in acting.rq. A plan gives one row, or one for each holder and
+# each live delivery plan where a rule is broken and it has two of either.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT DISTINCT ?plan ?title ?detail ?under
+WHERE {
+  ?plan a plan:WorkPlan ;
+    plan:takenBy ?holder .
+  FILTER NOT EXISTS { ?plan plan:closing ?closing }
+  OPTIONAL { ?holder plan:agent ?agent }
+  OPTIONAL { ?holder plan:role ?role }
+  OPTIONAL {
+    SELECT ?plan (MAX(?time) AS ?takenAt)
+    WHERE { ?plan plan:takenAt ?time }
+    GROUP BY ?plan
+  }
+  OPTIONAL {
+    SELECT ?plan (MIN(?anyTitle) AS ?title)
+    WHERE { ?plan plan:title ?anyTitle }
+    GROUP BY ?plan
+  }
+  OPTIONAL {
+    ?plan plan:serves|plan:takesSlotOf ?under .
+    ?under a plan:DeliveryPlan ;
+      plan:state plan:live .
+  }
+  BIND(CONCAT(
+    COALESCE(STR(?agent), "an agent with no name"),
+    " (", COALESCE(STR(?role), "no role given"), ")",
+    " since ", COALESCE(STR(?takenAt), "no time given")
+  ) AS ?detail)
+}
+ORDER BY ?plan ?under ?detail

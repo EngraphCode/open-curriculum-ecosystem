@@ -28,20 +28,11 @@ export const originsOf = (
   new Map(plans.map((plan) => [at(plan), { repository: 'alpha', path: `${plan}.md` }]));
 
 /** A row of `serves.rq`. */
-export function servesRow(
-  plan: string,
-  type: string,
-  columns: Readonly<Record<string, string>> = {},
-): Row {
-  return rowOf({
-    plan: at(plan),
-    title: `The ${plan}`,
-    type: `https://example.org/oce/planning#${type}`,
-    ...columns,
-  });
+export function servesRow(plan: string, columns: Readonly<Record<string, string>> = {}): Row {
+  return rowOf({ plan: at(plan), title: `The ${plan}`, ...columns });
 }
 
 /** Rows of every query, none but those given. */
 export function rowsOf(rows: Partial<AnswerRows>): AnswerRows {
-  return { candidates: [], blocked: [], livePlans: [], acting: [], serves: [], ...rows };
+  return { candidates: [], blocked: [], livePlans: [], taken: [], acting: [], serves: [], ...rows };
 }

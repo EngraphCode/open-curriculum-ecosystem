@@ -9,7 +9,7 @@
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 
-SELECT DISTINCT ?plan ?reason ?other ?otherTitle ?result ?elsewhere
+SELECT DISTINCT ?plan ?reason ?other ?otherTitle ?result
 WHERE {
   {
     ?stating plan:hasEdge/rdf:rest*/rdf:first ?edge .
@@ -34,12 +34,5 @@ WHERE {
   OPTIONAL { ?other plan:title ?otherTitle }
   OPTIONAL { ?edge plan:edgeResult ?result }
   BIND("conflict" AS ?reason)
-  # The other work plan is in a live delivery plan, by serving it or by taking its slot, and that is not
-  # the delivery plan of this one.
-  BIND(EXISTS {
-    ?other plan:serves|plan:takesSlotOf ?live .
-    ?live a plan:DeliveryPlan ; plan:state plan:live .
-    FILTER NOT EXISTS { ?plan plan:serves|plan:takesSlotOf ?live }
-  } AS ?elsewhere)
 }
 ORDER BY ?plan ?other ?result

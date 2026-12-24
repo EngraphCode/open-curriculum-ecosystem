@@ -11,7 +11,7 @@ import type { PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 import type { Row } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { lastPartOf } from './places.js';
+import { fileOf } from './places.js';
 import { PLAN_BASE } from './vocabulary.js';
 
 /** The file of every plan and of every part of one, by its address. */
@@ -30,46 +30,19 @@ export interface AnswerError {
   readonly message: string;
 }
 
-/** What a work plan can lack. */
-const MISSING = ['no-criteria', 'no-estimate', 'no-who-gains', 'not-agreed'] as const;
-/** What a work plan can wait for or conflict with. */
-const EDGES = ['ordering', 'pull-request', 'conflict'] as const;
-
-/** Why a work plan is not ready. */
-export type Blocker =
-  | { readonly reason: (typeof MISSING)[number] }
-  | {
-      readonly reason: 'ordering' | 'conflict';
-      readonly other: PlanName;
-      readonly result: string | undefined;
-    }
-  | {
-      readonly reason: 'pull-request';
-      readonly address: string;
-      readonly result: string | undefined;
-    }
-  | { readonly reason: 'no-plan-here'; readonly address: string };
-
-/** One row of a query that says what blocks a work plan. */
-export interface BlockedRow {
-  readonly plan: string;
-  /** The address of what it waits for or conflicts with. */
-  readonly other: string | undefined;
-  readonly elsewhere: boolean;
-  readonly blocker: Blocker;
-}
-
 /** A plan and its name. */
 export interface NamedPlan {
   readonly address: string;
   readonly name: PlanName;
 }
 
-/** A live delivery plan, with how many of its work plans are open, and taken: those that take its slot too. */
+/** A live delivery plan, with how many of its work plans are open, taken and closed: those that take its slot too. */
 export interface LivePlan extends NamedPlan {
   /** Neither taken nor closed. */
   readonly open: number;
+  /** Taken, and not closed. */
   readonly taken: number;
+  readonly closed: number;
 }
 
 /** What is stated with nobody acting on it, as `acting.rq` gives it. */
@@ -79,10 +52,21 @@ export interface ActingRow {
     { readonly reason: 'stale'; readonly detail: string } | { readonly reason: 'no-live-plan' };
 }
 
-/** A plan, its tier and what it serves. */
+/** A work plan that is taken and not closed, as `taken.rq` gives it. */
+export interface TakenRow extends NamedPlan {
+  /** Who holds it, in what role, and since when. */
+  readonly detail: string;
+  /** The live delivery plan that it is counted in, where there is one. */
+  readonly under: string | undefined;
+}
+
+/** Where a plan can stand at the top of the map. */
+const TOPS = ['initiative', 'restores'] as const;
+
+/** A plan and what it serves. */
 export interface ServesRow extends NamedPlan {
-  /** The last part of the address of its class, such as `WorkPlan`. */
-  readonly type: string;
+  /** None where it stands under what it serves, and nowhere else. */
+  readonly top: (typeof TOPS)[number] | undefined;
   /** What it serves; none where it restores something in place of that. */
   readonly parent: string | undefined;
   /** The delivery plan whose slot it takes. */
@@ -91,9 +75,11 @@ export interface ServesRow extends NamedPlan {
   readonly order: number | undefined;
 }
 
-const textOf = (row: Row, column: string): string | undefined => row.get(column)?.value;
+/** What a row has in one column, where it has anything. */
+export const textOf = (row: Row, column: string): string | undefined => row.get(column)?.value;
 
-function badRow(query: string, what: string): Result<never, AnswerError> {
+/** The error of a row that lacks what its query has to give. */
+export function badRow(query: string, what: string): Result<never, AnswerError> {
   return err({
     name: 'bad-answer',
     message: `A row of ${query} has ${what}. Mend the query, and not the plans.`,
@@ -101,20 +87,15 @@ function badRow(query: string, what: string): Result<never, AnswerError> {
 }
 
 /** An address as it is printed: one under the base without the base, and any other whole. */
-function shortAddress(address: string): string {
+export function shortAddress(address: string): string {
   return address.startsWith(PLAN_BASE) ? address.slice(PLAN_BASE.length) : address;
 }
 
-function nameOf(address: string, title: string | undefined, origins: Origins): PlanName {
+/** A plan by the file that gives it, or by its address where no file does. */
+export function nameOf(address: string, title: string | undefined, origins: Origins): PlanName {
   const origin = origins.get(address);
-  const place =
-    origin === undefined ? shortAddress(address) : `${origin.repository}/${origin.path}`;
-  return { place, title };
+  return { place: origin === undefined ? shortAddress(address) : fileOf(origin), title };
 }
-
-/** Whether an address is that of a plan of this run, and not of a part of one. */
-const isPlanHere = (address: string, origins: Origins): boolean =>
-  origins.has(address) && !address.includes('#');
 
 /** Read every row, or say what is wrong with the first that cannot be read. */
 export function readRows<T>(
@@ -144,53 +125,6 @@ export function readNamed(
     : ok({ address, name: nameOf(address, textOf(row, 'title'), origins) });
 }
 
-function readBlocker(row: Row, origins: Origins): Result<Blocker, AnswerError> {
-  const reason = textOf(row, 'reason');
-  const missing = MISSING.find((known) => known === reason);
-  if (missing !== undefined) {
-    return ok({ reason: missing });
-  }
-  const edge = EDGES.find((known) => known === reason);
-  return edge === undefined
-    ? badRow('a blocked query', `the ?reason "${reason ?? ''}", which is none of its keys`)
-    : readEdge(edge, row, origins);
-}
-
-function readEdge(
-  reason: (typeof EDGES)[number],
-  row: Row,
-  origins: Origins,
-): Result<Blocker, AnswerError> {
-  const address = textOf(row, 'other');
-  if (address === undefined) {
-    return badRow('a blocked query', `the ?reason "${reason}" and no ?other`);
-  }
-  const result = textOf(row, 'result');
-  if (reason === 'pull-request') {
-    return ok({ reason, address: shortAddress(address), result });
-  }
-  return reason === 'ordering' && !isPlanHere(address, origins)
-    ? ok({ reason: 'no-plan-here', address: shortAddress(address) })
-    : ok({ reason, other: nameOf(address, textOf(row, 'otherTitle'), origins), result });
-}
-
-/** Read a row of a `blocked-*.rq`. */
-export function readBlocked(row: Row, origins: Origins): Result<BlockedRow, AnswerError> {
-  const plan = textOf(row, 'plan');
-  if (plan === undefined) {
-    return badRow('a blocked query', 'no ?plan');
-  }
-  const blocker = readBlocker(row, origins);
-  return blocker.ok
-    ? ok({
-        plan,
-        other: textOf(row, 'other'),
-        elsewhere: textOf(row, 'elsewhere') === 'true',
-        blocker: blocker.value,
-      })
-    : blocker;
-}
-
 /** Read a row of `live-plans.rq`. */
 export function readLivePlan(row: Row, origins: Origins): Result<LivePlan, AnswerError> {
   const named = readNamed(row, 'live-plans.rq', origins);
@@ -199,9 +133,10 @@ export function readLivePlan(row: Row, origins: Origins): Result<LivePlan, Answe
   }
   const open = Number(textOf(row, 'open'));
   const taken = Number(textOf(row, 'taken'));
-  return Number.isNaN(open + taken)
-    ? badRow('live-plans.rq', 'no count in ?open or in ?taken')
-    : ok({ ...named.value, open, taken });
+  const closed = Number(textOf(row, 'closed'));
+  return Number.isNaN(open + taken + closed)
+    ? badRow('live-plans.rq', 'no count in ?open, in ?taken or in ?closed')
+    : ok({ ...named.value, open, taken, closed });
 }
 
 /** Read a row of `acting.rq`. */
@@ -224,20 +159,33 @@ export function readActing(row: Row, origins: Origins): Result<ActingRow, Answer
     : ok({ name, why: { reason, detail } });
 }
 
+/** Read a row of `taken.rq`. */
+export function readTaken(row: Row, origins: Origins): Result<TakenRow, AnswerError> {
+  const named = readNamed(row, 'taken.rq', origins);
+  if (!named.ok) {
+    return named;
+  }
+  const detail = textOf(row, 'detail');
+  return detail === undefined
+    ? badRow('taken.rq', 'no ?detail')
+    : ok({ ...named.value, detail, under: textOf(row, 'under') });
+}
+
 /** Read a row of `serves.rq`. */
 export function readServes(row: Row, origins: Origins): Result<ServesRow, AnswerError> {
   const named = readNamed(row, 'serves.rq', origins);
   if (!named.ok) {
     return named;
   }
-  const type = textOf(row, 'type');
-  if (type === undefined) {
-    return badRow('serves.rq', 'no ?type');
+  const given = textOf(row, 'top');
+  const top = TOPS.find((known) => known === given);
+  if (top !== given) {
+    return badRow('serves.rq', `the ?top "${given ?? ''}", which is none of its keys`);
   }
   const order = Number(textOf(row, 'order'));
   return ok({
     ...named.value,
-    type: lastPartOf(type),
+    top,
     parent: textOf(row, 'parent'),
     slot: textOf(row, 'slot'),
     order: Number.isNaN(order) ? undefined : order,

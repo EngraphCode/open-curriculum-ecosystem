@@ -1,7 +1,7 @@
 # What a work plan waits for: each ordering edge to a pull request. One row for each.
 #
 # No plan says whether a pull request has merged, so such an edge always holds until it is taken out of the
-# file. It is always work elsewhere. ?other is the address of the pull request, which has no title.
+# file. ?other is the address of the pull request, which has no title.
 #
 # An edge of a delivery plan holds for each work plan that serves it. A work plan that only takes the slot
 # does not serve it.
@@ -10,7 +10,7 @@
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 
-SELECT DISTINCT ?plan ?reason ?other ?otherTitle ?result ?elsewhere
+SELECT DISTINCT ?plan ?reason ?other ?otherTitle ?result
 WHERE {
   ?plan a plan:WorkPlan ;
     plan:serves? ?stating .
@@ -20,6 +20,5 @@ WHERE {
   OPTIONAL { ?other plan:title ?otherTitle }
   OPTIONAL { ?edge plan:edgeResult ?result }
   BIND("pull-request" AS ?reason)
-  BIND(true AS ?elsewhere)
 }
 ORDER BY ?plan ?other ?result

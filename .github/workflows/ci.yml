@@ -56,10 +56,11 @@ concurrency:
 
 # Permissions are declared per job (least privilege; Sonar githubactions:S8264):
 # the checkout jobs get `contents: read`, the aggregator needs none. The jobs
-# that run turbo also take `id-token: write`: the Turbo remote cache is reached
-# by GitHub OIDC (the setup-turborepo-remote-cache-action exchanges the job's
-# OIDC token for a short-lived Vercel token, sets TURBO_TOKEN and TURBO_TEAM for
-# the following steps, and revokes the token when the job ends), so no
+# that run turbo, but for planning-ontology, also take `id-token: write`: the
+# Turbo remote cache is reached by GitHub OIDC (the
+# setup-turborepo-remote-cache-action exchanges the job's OIDC token for a
+# short-lived Vercel token, sets TURBO_TOKEN and TURBO_TEAM for the following
+# steps, and revokes the token when the job ends), so no
 # long-lived TURBO_TOKEN secret is read here.
 
 jobs:
@@ -227,6 +228,7 @@ jobs:
   # plans, and the list of themes is held to its page. A job of its own, so that no
   # other check waits for it. It does not need `change-scope`: the cases and the
   # list of themes are Markdown, so it runs on a Markdown-only pull request too.
+  # It runs turbo without the remote cache, and so takes no `id-token: write`.
   planning-ontology:
     name: planning-ontology
     permissions:

@@ -8,12 +8,13 @@ import path from 'node:path';
 
 import { literal, namedNode } from '@oaknational/graph-core/data-factory';
 import { openGraph, select, type Row } from '@oaknational/graph-validate';
-import { ok, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import { answersOf, type Answers } from './answers.js';
 import type { PlanningGraph } from './build-graph.js';
 import type { CouldNotRunError } from './command-result.js';
-import { readOne, type PlanFileSystem, type ReadError } from './file-system.js';
+import { readFolder, readOne, type PlanFileSystem, type ReadError } from './file-system.js';
+import { judgeFiles } from './read-case.js';
 import { ONTOLOGY_FOLDER } from './read-ontology.js';
 import { XSD_DATE_TIME } from './vocabulary.js';
 
@@ -28,6 +29,7 @@ const QUERY_NAMES = [
   'blocked-pull-request',
   'blocked-conflict',
   'live-plans',
+  'taken',
   'acting',
   'serves',
 ] as const;
@@ -37,14 +39,30 @@ type QueryName = (typeof QUERY_NAMES)[number];
 /** The text of each answer query. */
 export type AnswerQueries = ReadonlyMap<QueryName, string>;
 
-/** Read the answer queries of the repository at `cwd`. Each has to be there. */
+/**
+ * Read the answer queries of the repository at `cwd`. Each has to be there, and no other file,
+ * since nobody would ask it.
+ */
 export async function readAnswerQueries(
   cwd: string,
   fileSystem: PlanFileSystem,
 ): Promise<Result<AnswerQueries, ReadError>> {
+  const folder = path.join(cwd, ANSWERS_FOLDER);
+  const entries = await readFolder(fileSystem, folder);
+  if (!entries.ok) {
+    return entries;
+  }
+  const judged = judgeFiles(
+    entries.value,
+    QUERY_NAMES.map((name) => `${name}.rq`),
+    `is no answer query that the command asks, in ${folder}. Take it out, or have the command ask it.`,
+  );
+  if (!judged.ok) {
+    return judged;
+  }
   const queries = new Map<QueryName, string>();
   for (const name of QUERY_NAMES) {
-    const file = await readOne(fileSystem, path.join(cwd, ANSWERS_FOLDER), `${name}.rq`);
+    const file = await readOne(fileSystem, folder, `${name}.rq`);
     if (!file.ok) {
       return file;
     }
@@ -69,7 +87,7 @@ export function askAnswers(
     const found = select(graph.value, query, name === 'acting' ? time : {});
     if (!found.ok) {
       const { name: error, message } = found.error;
-      return { ok: false, error: { name: error, message: `${name}.rq: ${message}` } };
+      return err({ name: error, message: `${name}.rq: ${message}`, cause: found.error });
     }
     rows.set(name, found.value);
   }
@@ -79,6 +97,7 @@ export function askAnswers(
       candidates: rowsOf('candidates'),
       blocked: QUERY_NAMES.filter((name) => name.startsWith('blocked-')).flatMap(rowsOf),
       livePlans: rowsOf('live-plans'),
+      taken: rowsOf('taken'),
       acting: rowsOf('acting'),
       serves: rowsOf('serves'),
     },

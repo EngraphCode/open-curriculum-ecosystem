@@ -1,7 +1,10 @@
-# What serves what: each plan but a vision, which nothing links to, with its class and what it serves.
+# What serves what: each plan but a vision, which nothing links to, with what it serves.
 #
 # ?parent is what `serves` names, and nothing else. An initiative has none. Neither has a delivery plan or
 # a work plan that restores.
+#
+# ?top says where a plan stands at the top of the map: `initiative` for an initiative, and `restores` for a
+# plan that restores something. It has no value for any other plan, which stands under what it serves.
 #
 # ?order is the number that the plan has in its parent: the `priority` of an initiative, the `place` of a
 # strategic plan or a delivery plan, the `number` of a work plan. A job card has none.
@@ -11,13 +14,22 @@
 # Each plan gives one row, or one for each parent and slot where a rule is broken and it has two of either.
 PREFIX plan: <https://example.org/oce/planning#>
 
-SELECT ?plan (MIN(?anyTitle) AS ?title) ?type ?parent (MIN(?anyOrder) AS ?order) ?slot
+SELECT ?plan (MIN(?anyTitle) AS ?title) ?top ?parent (MIN(?anyOrder) AS ?order) ?slot
 WHERE {
   VALUES ?type { plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard }
   ?plan a ?type .
   OPTIONAL { ?plan plan:title ?anyTitle }
   OPTIONAL { ?plan plan:serves ?parent }
   OPTIONAL { ?plan plan:takesSlotOf ?slot }
+  OPTIONAL {
+    {
+      ?plan a plan:Initiative .
+      BIND("initiative" AS ?top)
+    } UNION {
+      ?plan plan:restores ?restored .
+      BIND("restores" AS ?top)
+    }
+  }
   OPTIONAL {
     VALUES (?type ?field) {
       (plan:Initiative plan:priority)
@@ -28,5 +40,5 @@ WHERE {
     ?plan ?field ?anyOrder .
   }
 }
-GROUP BY ?plan ?type ?parent ?slot
-ORDER BY ?type ?order ?plan ?parent ?slot
+GROUP BY ?plan ?type ?top ?parent ?slot
+ORDER BY ?type ?order ?plan ?top ?parent ?slot

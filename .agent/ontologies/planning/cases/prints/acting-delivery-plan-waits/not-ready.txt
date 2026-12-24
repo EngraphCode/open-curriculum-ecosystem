@@ -1,0 +1,6 @@
+Not ready (5)
+- Labels that carry the soil (alpha/work-plan-3.md): waits for pull request https://example.org/gamma/pull/14: a screen for the desk
+- Labels that carry the light (alpha/work-plan-4.md): waits for The search itself (alpha/work-plan-2.md): the three steps as the search uses them
+- Labels that carry the light (alpha/work-plan-4.md): waits for pull request https://example.org/gamma/pull/14: a screen for the desk
+- Follow the new size of the seed trays (alpha/work-plan-5.md): waits for pull request https://example.org/gamma/pull/14: a screen for the desk
+- Send one message (beta/work-plan-11.md): conflicts with Find the cold evenings (beta/work-plan-10.md), which is taken: the list of settings, which both change

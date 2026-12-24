@@ -50,9 +50,9 @@ function faultLine(fault: PlanFault): string {
 export function section(
   title: string,
   lines: readonly string[],
-  count = lines.length,
+  count = String(lines.length),
 ): readonly string[] {
-  return [`${title} (${String(count)})`, ...(lines.length === 0 ? ['none'] : lines)];
+  return [`${title} (${count})`, ...(lines.length === 0 ? ['none'] : lines)];
 }
 
 function faultLines(faults: readonly PlanFault[]): readonly string[] {

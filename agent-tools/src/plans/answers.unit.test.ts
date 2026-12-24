@@ -16,13 +16,12 @@ const print = (rows: Partial<AnswerRows>): AnswerSections =>
 const candidate = (plan: string): Row => rowOf({ plan: at(plan), title: `The ${plan}` });
 const blocked = (plan: string, columns: Readonly<Record<string, string>>): Row =>
   rowOf({ plan: at(plan), ...columns });
-const waitsFor = (plan: string, other: string, elsewhere = 'false'): Row =>
+const waitsFor = (plan: string, other: string): Row =>
   blocked(plan, {
     reason: 'ordering',
     other: at(other),
     otherTitle: `The ${other}`,
     result: 'its list',
-    elsewhere,
   });
 
 describe('what is ready and what is not', () => {
@@ -42,10 +41,10 @@ describe('what is ready and what is not', () => {
 
   it('says none where there is nothing', () => {
     expect(print({})).toStrictEqual({
+      inProgress: ['In progress (0 live delivery plans)', 'none'],
       ready: ['Ready (0)', 'none'],
       notReady: ['Not ready (0)', 'none'],
       nobodyActing: ['Stated with nobody acting (0)', 'none'],
-      waiting: ['Waiting on work elsewhere (0)', 'none'],
       map: ['What serves what (0)', 'none'],
     });
   });
@@ -61,6 +60,7 @@ describe('what is ready and what is not', () => {
         blocked('a', { reason: 'pull-request', other: at('b#A'), result: 'merged' }),
         blocked('a', { reason: 'ordering', other: at('gone'), result: 'x' }),
         waitsFor('a', 'c'),
+        blocked('a', { reason: 'abandoned', other: at('d'), otherTitle: 'The d', result: 'x' }),
         blocked('a', { reason: 'ordering', ...other }),
         blocked('a', { reason: 'not-agreed' }),
         blocked('a', { reason: 'no-who-gains' }),
@@ -71,13 +71,14 @@ describe('what is ready and what is not', () => {
 
     expect(ready).toStrictEqual(['Ready (0)', 'none']);
     expect(notReady).toStrictEqual([
-      'Not ready (11)',
+      'Not ready (12)',
       '- The a (alpha/a.md): has no criteria with their proofs',
       '- The a (alpha/a.md): has no estimate',
       '- The a (alpha/a.md): has no Who gains',
       '- The a (alpha/a.md): nothing above it is agreed',
       '- The a (alpha/a.md): waits for Zinc (alpha/b.md)',
       '- The a (alpha/a.md): waits for The c (alpha/c.md): its list',
+      '- The a (alpha/a.md): waits for The d (alpha/d.md), which was abandoned: x',
       '- The a (alpha/a.md): waits for gone, which is no plan here',
       '- The a (alpha/a.md): waits for pull request b#A: merged',
       '- The a (alpha/a.md): waits for pull request https://example.org/pull/1: x',
@@ -117,25 +118,12 @@ describe('what is ready and what is not', () => {
   });
 
   it('passes over a blocked work plan that is no candidate', () => {
-    const { notReady, waiting } = print({
+    const { notReady } = print({
       candidates: [candidate('a')],
-      blocked: [waitsFor('b', 'c', 'true')],
+      blocked: [waitsFor('b', 'c')],
     });
 
     expect(notReady).toStrictEqual(['Not ready (0)', 'none']);
-    expect(waiting).toStrictEqual(['Waiting on work elsewhere (0)', 'none']);
-  });
-
-  it('prints again, by itself, what waits on work elsewhere', () => {
-    const { waiting } = print({
-      candidates: [candidate('a'), candidate('b')],
-      blocked: [waitsFor('b', 'c', 'true'), waitsFor('a', 'b')],
-    });
-
-    expect(waiting).toStrictEqual([
-      'Waiting on work elsewhere (1)',
-      '- The b (alpha/b.md): waits for The c (alpha/c.md): its list',
-    ]);
   });
 
   it('lets no title or result make a line of its own', () => {
@@ -145,7 +133,7 @@ describe('what is ready and what is not', () => {
       blocked: [
         blocked('b', { reason: 'ordering', other: at('a'), otherTitle: title, result: 'x\ny' }),
       ],
-      serves: [servesRow('a', 'Initiative', { title })],
+      serves: [servesRow('a', { top: 'initiative', title })],
     });
 
     expect(ready[1]).toBe(String.raw`- one\nReady (9) (alpha/a.md)`);
@@ -156,14 +144,60 @@ describe('what is ready and what is not', () => {
   });
 });
 
+/** A live delivery plan, with the counts of its work: not taken, taken and closed. */
+const live = (plan: string, open: string, taken = '0', closed = '0'): Row =>
+  rowOf({ plan: at(plan), title: `The ${plan}`, open, taken, closed });
+/** A work plan that is taken, in a live delivery plan or in none. */
+const held = (plan: string, detail: string, under?: string): Row =>
+  rowOf({
+    plan: at(plan),
+    title: `The ${plan}`,
+    detail,
+    ...(under !== undefined && { under: at(under) }),
+  });
+
+describe('what is in progress', () => {
+  it('gives the live delivery plans and what is taken in each, by place, and the rest last', () => {
+    const { inProgress } = print({
+      livePlans: [live('d', '0', '2'), live('c', '3')],
+      taken: [
+        held('h', 'Oak'),
+        held('g', 'Elm'),
+        held('f', 'Ash (Implementer) since 2026-12-23T12:28:40Z', 'd'),
+        held('e', 'Yew', 'd'),
+      ],
+    });
+
+    expect(inProgress).toStrictEqual([
+      'In progress (2 live delivery plans)',
+      '- The c (alpha/c.md): 3 not taken, 0 taken',
+      '- The d (alpha/d.md): 0 not taken, 2 taken',
+      '  - The e (alpha/e.md): taken by Yew',
+      '  - The f (alpha/f.md): taken by Ash (Implementer) since 2026-12-23T12:28:40Z',
+      '- Under no live delivery plan',
+      '  - The g (alpha/g.md): taken by Elm',
+      '  - The h (alpha/h.md): taken by Oak',
+    ]);
+  });
+
+  it('counts one live delivery plan as one', () => {
+    expect(print({ livePlans: [live('d', '0')] }).inProgress).toStrictEqual([
+      'In progress (1 live delivery plan)',
+      '- The d (alpha/d.md): 0 not taken, 0 taken',
+    ]);
+  });
+});
+
 describe('what is stated with nobody acting', () => {
-  const live = (open: string, taken: string): Row =>
-    rowOf({ plan: at('d'), title: 'The d', open, taken });
-  const inPlan = (plan: string): Row => servesRow(plan, 'WorkPlan', { parent: at('d') });
-  const inSlot = (plan: string): Row => servesRow(plan, 'WorkPlan', { slot: at('d') });
+  const inD = (plan: string): Row => servesRow(plan, { parent: at('d') });
+  const inSlot = (plan: string): Row => servesRow(plan, { slot: at('d') });
+  const inE = (plan: string): Row => servesRow(plan, { parent: at('e') });
+  const pull = { reason: 'pull-request', other: 'https://example.org/pull/1' };
   const READY_NOT_TAKEN = '- The d (alpha/d.md): has ready work and nothing taken';
   const NOTHING_MOVING =
     '- The d (alpha/d.md): has open work, with nothing ready and nothing taken';
+  /** Another live delivery plan, `e`, in which `h` is taken. */
+  const other = { livePlans: [live('e', '0', '1')], taken: [held('h', 'Oak', 'e')] };
 
   it('gives what the query finds, by place', () => {
     const acting = [
@@ -186,92 +220,119 @@ describe('what is stated with nobody acting', () => {
   it.each<[string, Partial<AnswerRows>, string]>([
     [
       'ready work and nothing taken',
-      { candidates: [candidate('a')], livePlans: [live('1', '0')], serves: [inPlan('a')] },
+      { candidates: [candidate('a')], livePlans: [live('d', '1')], serves: [inD('a')] },
       READY_NOT_TAKEN,
     ],
     [
       'a ready repair in its slot, and nothing taken',
-      { candidates: [candidate('a')], livePlans: [live('1', '0')], serves: [inSlot('a')] },
+      { candidates: [candidate('a')], livePlans: [live('d', '1')], serves: [inSlot('a')] },
       READY_NOT_TAKEN,
     ],
     [
-      'ready work, where other work waits elsewhere',
+      'ready work, where other work waits with good reason',
       {
         candidates: [candidate('a'), candidate('b')],
-        blocked: [waitsFor('b', 'h', 'true')],
-        livePlans: [live('2', '0')],
-        serves: [inPlan('a'), inPlan('b')],
+        blocked: [blocked('b', pull)],
+        livePlans: [live('d', '2')],
+        serves: [inD('a'), inD('b')],
       },
       READY_NOT_TAKEN,
     ],
     [
-      'open work that is blocked at home',
-      {
-        candidates: [candidate('a')],
-        blocked: [blocked('a', { reason: 'no-estimate' })],
-        livePlans: [live('1', '0')],
-        serves: [inPlan('a')],
-      },
-      NOTHING_MOVING,
-    ],
-    [
-      'open work of which one part waits elsewhere and another does not',
-      {
-        candidates: [candidate('a'), candidate('b')],
-        blocked: [blocked('a', { reason: 'no-estimate' }), waitsFor('b', 'h', 'true')],
-        livePlans: [live('2', '0')],
-        serves: [inPlan('a'), inSlot('b')],
-      },
-      NOTHING_MOVING,
-    ],
-    [
-      'open work that waits for a work plan that is no candidate, whatever blocks that one',
-      {
-        candidates: [candidate('a')],
-        blocked: [waitsFor('a', 'b'), waitsFor('b', 'h', 'true')],
-        livePlans: [live('1', '0')],
-        serves: [inPlan('a')],
-      },
-      NOTHING_MOVING,
-    ],
-    [
-      'open work that waits in a ring',
-      {
-        candidates: [candidate('a'), candidate('b')],
-        blocked: [waitsFor('a', 'b'), waitsFor('b', 'a')],
-        livePlans: [live('2', '0')],
-        serves: [inPlan('a'), inPlan('b')],
-      },
-      NOTHING_MOVING,
+      'work that is all closed',
+      { livePlans: [live('d', '0', '0', '2')] },
+      '- The d (alpha/d.md): its work is all closed, and it is still live: close it, or write the work that is missing',
     ],
   ])('names a live delivery plan with %s', (_, rows, line) => {
     expect(print(rows).nobodyActing).toStrictEqual(['Stated with nobody acting (1)', line]);
   });
 
+  it.each<[string, readonly Row[]]>([
+    ['lacks something', [blocked('a', { reason: 'no-estimate' })]],
+    [
+      'lacks something, and waits for a pull request',
+      [blocked('a', { reason: 'no-estimate' }), blocked('a', pull)],
+    ],
+    ['waits for work that was abandoned', [blocked('a', { reason: 'abandoned', other: at('h') })]],
+    [
+      'waits for a pull request, and for work that was abandoned',
+      [blocked('a', pull), blocked('a', { reason: 'abandoned', other: at('h') })],
+    ],
+    ['waits for a work plan that is in no live delivery plan', [waitsFor('a', 'g')]],
+    ['waits for its own delivery plan', [waitsFor('a', 'd')]],
+    [
+      'waits for a blocked work plan, in a delivery plan that can move',
+      [waitsFor('a', 'c'), blocked('c', { reason: 'no-estimate' })],
+    ],
+  ])('names a live delivery plan of which one work plan waits well, and another %s', (_, rows) => {
+    const { nobodyActing } = print({
+      candidates: [candidate('a'), candidate('b'), candidate('c')],
+      blocked: [...rows, blocked('b', pull)],
+      livePlans: [live('d', '2'), live('e', '1', '1')],
+      taken: other.taken,
+      serves: [inD('a'), inSlot('b'), inE('h'), inE('c')],
+    });
+
+    expect(nobodyActing).toStrictEqual(['Stated with nobody acting (1)', NOTHING_MOVING]);
+  });
+
+  it.each<[string, readonly Row[]]>([
+    ['for a pull request', [blocked('a', pull)]],
+    ['for work that is taken elsewhere', [waitsFor('a', 'h')]],
+    ['for a live delivery plan elsewhere that can move', [waitsFor('a', 'e')]],
+    ['for the end of a conflict', [blocked('a', { reason: 'conflict', other: at('h') })]],
+    ['for work beside it that waits well too', [waitsFor('a', 'b')]],
+  ])('leaves out a live delivery plan whose open work all waits, some of it %s', (_, rows) => {
+    const { nobodyActing } = print({
+      candidates: [candidate('a'), candidate('b')],
+      blocked: [...rows, waitsFor('b', 'h')],
+      livePlans: [live('d', '2'), ...other.livePlans],
+      taken: other.taken,
+      serves: [inD('a'), inSlot('b'), inE('h')],
+    });
+
+    expect(nobodyActing).toStrictEqual(['Stated with nobody acting (0)', 'none']);
+  });
+
   it.each<[string, Partial<AnswerRows>]>([
     [
       'something taken',
-      { candidates: [candidate('a')], livePlans: [live('1', '1')], serves: [inPlan('a')] },
+      { candidates: [candidate('a')], livePlans: [live('d', '1', '1')], serves: [inD('a')] },
     ],
     [
-      'nothing open, where the ready work is of another plan',
-      {
-        candidates: [candidate('a')],
-        livePlans: [live('0', '0')],
-        serves: [servesRow('a', 'WorkPlan', { parent: at('e') })],
-      },
-    ],
-    [
-      'open work that all waits elsewhere, some of it through another',
-      {
-        candidates: [candidate('a'), candidate('b'), candidate('c')],
-        blocked: [waitsFor('a', 'b'), waitsFor('b', 'c'), waitsFor('c', 'h', 'true')],
-        livePlans: [live('3', '0')],
-        serves: [inPlan('a'), inPlan('b'), inSlot('c')],
-      },
+      'no work plan at all, where the ready work is of another plan',
+      { candidates: [candidate('a')], livePlans: [live('d', '0')], serves: [inE('a')] },
     ],
   ])('leaves out a live delivery plan with %s', (_, rows) => {
     expect(print(rows).nobodyActing).toStrictEqual(['Stated with nobody acting (0)', 'none']);
+  });
+
+  describe('where two live delivery plans wait for each other', () => {
+    const ring = {
+      candidates: [candidate('a'), candidate('b')],
+      blocked: [waitsFor('a', 'e'), waitsFor('b', 'd')],
+      livePlans: [live('d', '1'), live('e', '1')],
+      serves: [inD('a'), inE('b')],
+    };
+
+    it('names both, where nothing outside loosens the ring', () => {
+      expect(print(ring).nobodyActing).toStrictEqual([
+        'Stated with nobody acting (2)',
+        NOTHING_MOVING,
+        '- The e (alpha/e.md): has open work, with nothing ready and nothing taken',
+      ]);
+    });
+
+    it('names neither, where one of them also waits for a pull request', () => {
+      const loosened = {
+        candidates: [...ring.candidates, candidate('c')],
+        blocked: [...ring.blocked, blocked('c', pull)],
+        livePlans: [live('d', '1'), live('e', '2')],
+        serves: [...ring.serves, inE('c')],
+      };
+
+      expect(print(loosened).nobodyActing).toStrictEqual(['Stated with nobody acting (0)', 'none']);
+    });
   });
 });
 
@@ -279,14 +340,13 @@ describe('the map', () => {
   it('nests what serves what, by number and then by place, with what restores last', () => {
     const { map } = print({
       serves: [
-        servesRow('a', 'Vision'),
-        servesRow('c', 'Initiative', { order: '10' }),
-        servesRow('b', 'Initiative', { order: '9' }),
-        servesRow('e', 'StrategicPlan', { parent: at('b'), order: '1' }),
-        servesRow('d', 'WorkPlan', { slot: at('f'), order: '3' }),
-        servesRow('h', 'JobCard', { parent: at('d') }),
-        servesRow('g', 'JobCard', { parent: at('d') }),
-        servesRow('f', 'DeliveryPlan'),
+        servesRow('c', { top: 'initiative', order: '10' }),
+        servesRow('b', { top: 'initiative', order: '9' }),
+        servesRow('e', { parent: at('b'), order: '1' }),
+        servesRow('d', { top: 'restores', slot: at('f'), order: '3' }),
+        servesRow('h', { parent: at('d') }),
+        servesRow('g', { parent: at('d') }),
+        servesRow('f', { top: 'restores' }),
       ],
     });
 
@@ -303,14 +363,20 @@ describe('the map', () => {
     ]);
   });
 
+  it('leaves out a plan that neither serves nor restores, which the errors name', () => {
+    const { map } = print({ serves: [servesRow('a'), servesRow('b', { top: 'initiative' })] });
+
+    expect(map).toStrictEqual(['What serves what (1)', '- The b (alpha/b.md)']);
+  });
+
   it('comes to an end where plans serve each other, and counts a plan with two parents once', () => {
     const { map } = print({
       serves: [
-        servesRow('a', 'Initiative'),
-        servesRow('b', 'StrategicPlan', { parent: at('a') }),
-        servesRow('b', 'StrategicPlan', { parent: at('c') }),
-        servesRow('c', 'DeliveryPlan', { parent: at('b') }),
-        servesRow('c', 'DeliveryPlan', { parent: at('a') }),
+        servesRow('a', { top: 'initiative' }),
+        servesRow('b', { parent: at('a') }),
+        servesRow('b', { parent: at('c') }),
+        servesRow('c', { parent: at('b') }),
+        servesRow('c', { parent: at('a') }),
       ],
     });
 
@@ -331,8 +397,9 @@ describe('a row that a query has filled wrongly', () => {
     ['a reason it does not know', { blocked: [blocked('a', { reason: 'odd' })] }, '"odd"'],
     ['a wait for nothing', { blocked: [blocked('a', { reason: 'ordering' })] }, '?other'],
     ['no count', { livePlans: [rowOf({ plan: at('d'), open: '1' })] }, 'live-plans.rq'],
+    ['nobody who holds it', { taken: [rowOf({ plan: at('a') })] }, 'taken.rq'],
     ['nobody named', { acting: [rowOf({ plan: at('a'), reason: 'stale' })] }, '?detail'],
-    ['no class', { serves: [rowOf({ plan: at('a') })] }, '?type'],
+    ['an odd place in the map', { serves: [servesRow('a', { top: 'odd' })] }, '?top'],
   ])('is an error, and no answer: %s', (_, rows, said) => {
     const answers = answersOf(rowsOf(rows), origins);
 

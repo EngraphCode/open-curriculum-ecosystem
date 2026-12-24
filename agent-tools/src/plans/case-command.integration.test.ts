@@ -178,6 +178,24 @@ describe('the expected prints', () => {
     });
   });
 
+  it('leave a query with no one set, where a case of a rule has the same name', async () => {
+    const twins = {
+      ...printCase(right),
+      [`${CASES}/rules/two/case.json`]: JSON.stringify({ rows: [], passes: true }),
+      '/scratch/titles.rq': 'SELECT ?plan { ?plan ?of ?title }',
+    };
+    const { exitCode, errors } = await run(
+      twins,
+      '--query',
+      '/scratch/titles.rq',
+      '--cases',
+      'two',
+    );
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^two-cases: .*"two"/u);
+  });
+
   it('are refused in a case of the rules', async () => {
     const { exitCode, errors } = await run({ [`${CASES}/rules/one/errors.txt`]: right });
 
@@ -205,13 +223,16 @@ describe('the expected answers', () => {
   const WORK_PLAN = 'Write the terms (alpha/work-plan.md)';
   const DELIVERY_PLAN = 'The terms (alpha/delivery-plan.md)';
   const right: Tree = {
+    'in-progress.txt': `In progress (1 live delivery plan)
+- ${DELIVERY_PLAN}: 1 not taken, 0 taken
+  - ${WORK_PLAN}: taken by Ash since 2026-01-01T09:00:00Z
+`,
     'ready.txt': `Ready (1)\n- ${WORK_PLAN}\n`,
     'not-ready.txt': 'Not ready (0)\nnone\n',
     'nobody-acting.txt': `Stated with nobody acting (2)
 - ${DELIVERY_PLAN}: has ready work and nothing taken
 - ${WORK_PLAN}: taken by Ash since 2026-01-01T09:00:00Z, and not closed
 `,
-    'waiting.txt': 'Waiting on work elsewhere (0)\nnone\n',
     'map.txt': `What serves what (2)\n- Restores\n  - ${DELIVERY_PLAN}\n    - ${WORK_PLAN}\n`,
   };
 

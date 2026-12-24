@@ -80,7 +80,7 @@ describe('an expected print', () => {
     ).toContain('tripwires.txt line 1: expected "Tripwires (0)", and nothing is printed');
   });
 
-  it.each(['ready.txt', 'not-ready.txt', 'nobody-acting.txt', 'waiting.txt', 'map.txt'])(
+  it.each(['in-progress.txt', 'ready.txt', 'not-ready.txt', 'nobody-acting.txt', 'map.txt'])(
     'is refused for %s where no answer was given',
     (path) => {
       expect(compare(path, 'Ready (0)')).toStrictEqual([

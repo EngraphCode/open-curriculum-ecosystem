@@ -4,14 +4,15 @@
 #
 # The planning framework's initiative is the active one with the lowest `priority`, and of two alike the
 # one with the lower address. The ranks:
-#   1  in it, critical advisories that restore a criterion of one of its strategic plans
-#   2  in it, bug fixes that do so
+#   1  in it, critical advisories
+#   2  in it, bug fixes
 #   3  in it, maintenance
 #   4  in it, new work
 #   5  every other critical advisory
 #   6  every other bug fix
 #   7  the other initiatives by `priority`, and in each, maintenance before new work
 #   8  what reaches no initiative, maintenance before new work
+# Work is in an initiative when its line upwards reaches it, by `serves` or by the criterion that it restores.
 # Within each: the strategic plan's `place`, the delivery plan's `place`, `number`, and the address. An
 # absent value comes first.
 #
@@ -61,9 +62,6 @@ WHERE {
           OPTIONAL { ?initiative plan:priority ?initiativePriority }
         }
       }
-      BIND(EXISTS {
-        ?plan plan:serves?/plan:restores/^plan:hasCriterion ?strategicPlan
-      } AS ?restoresCriterion)
 
       OPTIONAL {
         SELECT ?framework
@@ -79,8 +77,8 @@ WHERE {
       BIND(COALESCE(?initiative = ?framework, false) AS ?inFramework)
 
       BIND(
-        IF(?kind = plan:criticalAdvisory, IF(?inFramework && ?restoresCriterion, 1, 5),
-        IF(?kind = plan:bugFix, IF(?inFramework && ?restoresCriterion, 2, 6),
+        IF(?kind = plan:criticalAdvisory, IF(?inFramework, 1, 5),
+        IF(?kind = plan:bugFix, IF(?inFramework, 2, 6),
         IF(?inFramework, IF(?kind = plan:maintenance, 3, 4),
         IF(BOUND(?initiative), 7, 8)))) AS ?oneRank)
 
