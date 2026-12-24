@@ -43,7 +43,14 @@ exact standing `HUSKY=0` ruling recorded in
    scan the outgoing commits — `origin/<branch>..HEAD` when the remote branch
    exists, and on a lane's first push, where it does not, `HEAD --not
    --remotes=origin` (the shape the estate's pre-push scan uses for a new
-   remote ref), with `--remerge-diff --no-color` before the range so that a
+   remote ref) — with the options that `secrets:scan` in `package.json` names:
+
+   ```bash
+   gitleaks detect --redact=100 --config .gitleaks.toml --source . --log-opts="--remerge-diff --text --no-color <range>"
+   ```
+
+   `--config .gitleaks.toml` is the repository's own configuration, and
+   `--remerge-diff --text --no-color` stands before the range so that a
    merge's own changes are read whatever git's colour setting; the exit code speaks
    of leaks alone, and a log line of level `ERR` means the scan did not finish — then
    push; a scan of the index before the commit exists reads
