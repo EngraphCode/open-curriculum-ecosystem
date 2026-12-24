@@ -194,12 +194,17 @@ present text neither message has such a line. That is one look a side, and it de
 
 **Who read them.** The author of the cases read the four answers, not blind.
 
-**The decision: the change is kept.** It does not rest on this suite. It rests on these reasons:
+**What this does not say.** The case does not bring the harm back. It does not show that the present text is better, and it
+does not show that any of its words can go.
 
-- The human engineer decided on 11 December 2026 that the primary checkout stays on the default branch, and the commit hook
-  refuses a commit there. The four moves led to a commit that is refused.
-- The earlier text said that an untrack holds in a commit by path once the path is ignored. Tried in a throwaway
-  repository, the commit ran and the file was still tracked.
+**The decision: the change is kept, and not on the strength of this suite.** A change to what a skill has an agent do
+should carry a real suite, and for this skill it does not. It is made because it takes out a contradiction and an error:
+
+- **Two ways to commit.** One page said that no commit is made on `main`. Another gave four moves for a commit in the
+  primary checkout, which stays on `main` by the human engineer's decision of 11 December 2026. The commit hook refuses that commit.
+- **A wrong instruction.** The page on the queue said that an untrack (`git rm --cached`) holds in a commit by path once the path is
+  ignored. Followed as written in a throwaway repository, with git 2.54.0, the commit ran and the file was still tracked.
+  That is a fact about git, checked by hand. No run of this suite tests it.
 
 ## To redraw before the next run
 
