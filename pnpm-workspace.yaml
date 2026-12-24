@@ -187,9 +187,13 @@ overrides:
   # @hono/node-server's hono peer range), so an open floor would adopt a
   # future hono 5 unreviewed AND silence the peer conflict that should block
   # it. Raise the bound when @modelcontextprotocol/sdk admits hono 5. Remove
-  # when the SDK's and @clerk/mcp-tools' declared hono floors are >=4.13.11.
+  # when the SDK's and @clerk/mcp-tools' declared hono floors are >=4.13.26.
   # Raised 2026-11-02 to 4.13.11 for five further advisories, same 4.x line.
-  hono: '>=4.13.11 <5'
+  # Raised 2026-12-24 to 4.13.26 for GHSA-fchq-xxfc-3c5m (low), same 4.x line:
+  # the AWS Lambda and Lambda@Edge adapters, which nothing here imports. The
+  # one hono file the MCP app loads is the WebSocket helper, hono/ws, through
+  # @hono/node-server (traced 2026-12-24 at hono 4.13.26).
+  hono: '>=4.13.26 <5'
   # Security floor: unauthenticated memory-leak DoS in the Hono Node adapter
   # (patched in 2.0.10). PRODUCTION-REACHABLE, unlike most entries here:
   # @modelcontextprotocol/sdk's StreamableHTTPServerTransport imports
