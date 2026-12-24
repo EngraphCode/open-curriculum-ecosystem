@@ -101,8 +101,8 @@ Every commit reads one of the first two files, by checkout. Read the file for th
 
 Before opening the four-move protocol (`primary-queue.md`):
 
-1. `git status`, then `stage-by-explicit-pathspec`'s two reads, each in its
-   own call — understand what will be committed.
+1. `git status`, then the two reads that `stage-by-explicit-pathspec` orders
+   before staging, each in its own call — understand what will be committed.
 2. Do not run the quality gates before or beside the commit: the
    commit's own hook is the gate (owner, 2026-09-14, verbatim: "the
    commit triggers the gates, there is no point and a fair amount of

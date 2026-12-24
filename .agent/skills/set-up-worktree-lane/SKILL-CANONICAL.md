@@ -138,8 +138,8 @@ worktree whose install failed part-way has no hooks and commits and pushes ungat
 run `pnpm --dir <path> prepare` before the first commit if the directory is missing
 (2026-09-27).
 
-Run all three before any gate, work or entry. If the install says that the pinned shellcheck
-was not installed, or was left to another surface, run
+Run all three before any gate, work or entry. If the install says that its bootstrap was
+skipped, or that the pinned shellcheck was not installed or was left to another surface, run
 `<path>/.agent/setup/install-shellcheck.sh`. Why each line is scoped, and what each writes
 and a gate then reads: [`references/buildable-lines.md`](references/buildable-lines.md). A fresh worktree has
 **no `.env.local`**, and the install, build, commit and push gates need none. When a job

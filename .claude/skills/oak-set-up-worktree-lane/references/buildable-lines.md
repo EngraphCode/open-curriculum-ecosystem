@@ -20,7 +20,7 @@ step 3 missed, not a flake.
 
 The install's bootstrap also runs `.agent/setup/install-shellcheck.sh`, which puts the pinned
 shellcheck into the worktree's ignored `.tools/bin`, where the shell lint gate looks before `PATH`.
-Where that step failed, which only warns, or was skipped, the install says so: run the installer
-then, by its path in the worktree, since it installs beside itself. It does nothing where the
+Where that step failed, which only warns, was left to another surface, or was skipped with the
+whole bootstrap, the install says so: run the installer then, by its path in the worktree, since it installs beside itself. It does nothing where the
 pinned binary is already there. Without the pinned binary the gate falls back to the shellcheck on `PATH`, which passes only
 while that one is the pinned version.

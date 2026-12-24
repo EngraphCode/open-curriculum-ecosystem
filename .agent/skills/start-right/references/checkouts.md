@@ -59,9 +59,9 @@ flake read as the diff's fault, 2026-09-25).
 The pinned shellcheck lives in the worktree's ignored `.tools/bin`, where the
 shell lint gate looks before `PATH`. `pnpm install` puts it there at a new clone
 or worktree's first setup, by running `.agent/setup/install-shellcheck.sh` from
-its `postinstall`. If the install says that the pinned shellcheck was not
-installed, or was left to another surface, or if the estate's install does not
-run the installer, run it yourself. Without it the gate falls back to
+its `postinstall`. If the install says that its bootstrap was skipped, or that
+the pinned shellcheck was not installed or was left to another surface, or if
+the estate's install does not run the installer, run it yourself. Without it the gate falls back to
 the shellcheck on `PATH`, which passes only while that one is the pinned
 version, so every worktree without its own `.tools/bin` fails at once when the
 `PATH` copy is upgraded.
