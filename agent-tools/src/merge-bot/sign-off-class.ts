@@ -10,7 +10,7 @@
 
 /** The four classes, lowest first. */
 const SIGN_OFF_CLASSES = ['A', 'B', 'C', 'D'] as const;
-export type SignOffClass = (typeof SIGN_OFF_CLASSES)[number];
+type SignOffClass = (typeof SIGN_OFF_CLASSES)[number];
 
 /**
  * The reading: one class stated; none, or a choice left open; class A or B
