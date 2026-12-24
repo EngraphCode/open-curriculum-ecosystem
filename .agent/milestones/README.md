@@ -27,7 +27,9 @@ The [Curriculum MCP Path-to-GA Programme](../plans-backlog-2026-07/curriculum-mc
 of July 2026 is history.
 
 The [Launch-Readiness Framework](../plans-backlog-2026-07/curriculum-mcp-path-to-ga/launch-readiness-framework.md)
-of July 2026 is history.
+of July 2026 lists what a launch must be ready for, safety and safeguarding
+among it, with candidate gates for M4 and GA. It is no live plan; a plan for a
+release draws on it.
 
 **Ladder under re-assessment (2026-06-15).** With the keystone decisions taken
 (audience, definition of "live", whole-estate scope), the M0 → M3 → GA ladder is
