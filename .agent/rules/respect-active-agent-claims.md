@@ -38,7 +38,7 @@ The substance of the decision is yours. Available options:
   agreement cannot resolve the block, then write the durable owner
   resolution back to the conversation;
 - **ask the owner** — `AskUserQuestion` for hard-blocking sync
-  (always available).
+  (in a team with a Director, ask the Director).
 
 This rule **does not refuse entry** to claimed areas. It fires as a
 tripwire — *consult, decide, log* — not as a refusal — *do not enter*.
