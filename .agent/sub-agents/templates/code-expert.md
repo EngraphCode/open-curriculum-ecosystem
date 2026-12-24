@@ -175,7 +175,8 @@ another tactical fix within the current shape.
 ### Friction-ratchet counter
 
 When three or more INDEPENDENT friction signals have fired against the same
-solution shape across the commits and records your brief names, STOP and
+solution shape across the change's own commits and any other commits and
+records your brief names, STOP and
 recommend invoking `assumptions-expert` for a solution-class review. Counting
 each of these as one signal:
 

@@ -256,8 +256,8 @@ Produce concrete recommendations for the plan author to incorporate:
 
 #### Step 6: Defer the closing audit to review mode
 
-In your report, recommend that the calling agent start this expert again in
-review mode, once the plan author has incorporated the active-workflow
+In your report, recommend that the calling agent have this expert started
+again in review mode, once the plan author has incorporated the active-workflow
 recommendations, for independent pre-ExitPlanMode
 assessment. Active-workflow mode does not substitute for the review-mode
 audit — it precedes it.
