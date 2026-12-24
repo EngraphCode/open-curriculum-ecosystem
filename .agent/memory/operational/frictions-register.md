@@ -20,14 +20,9 @@ Live capture of frictions, gaps, and observed failures in the agent tooling
 substrate. Each entry has source citation, observed behaviour, expected
 behaviour, candidate cure, target surface, and current status.
 
-**This is a capture surface, not an execution plan.** Items mature into:
-
-1. A line on a [`current/`](../../plans-backlog-2026-07/agent-tooling/current/) or [`future/`](../../plans-backlog-2026-07/agent-tooling/future/) plan when they
-   fit existing scope, OR
-2. A new [`current/`](../../plans-backlog-2026-07/agent-tooling/current/) or [`future/`](../../plans-backlog-2026-07/agent-tooling/future/) plan when they
-   justify their own work item, OR
-3. A direct fix when the cure is small and obvious enough to land in a peer
-   plan's commit cycle.
+**This is a capture surface, not an execution plan.** An item is done now,
+placed in a plan, or not done, with the reason, as
+[the planning ontology](../../skills/planning/plan/references/planning-ontology.md#where-an-item-goes) says.
 
 Owner standing direction (Pelagic, event `2dbd74f6` 2026-05-05): *"any
 friction with agent tooling should always be noted so the tooling and
@@ -1275,12 +1270,8 @@ plan if the pattern continues:
 
 ## Routing Notes
 
-Items in this register that mature into their own plans should be moved
-into the appropriate lifecycle directory:
+Where an item goes is said at the head of this register.
 
-- Concrete CLI/code changes → [`current/`](../../plans-backlog-2026-07/agent-tooling/current/) executable plan
-  (often a workstream addition to existing collaboration-state plans)
-- Standalone tooling capability → [`future/`](../../plans-backlog-2026-07/agent-tooling/future/) strategic brief
 - PDR/ADR amendments → not handled here; the PDR/ADR sits in
   `.agent/practice-core/decision-records/` or
   `docs/architecture/architectural-decisions/`. This register tracks the

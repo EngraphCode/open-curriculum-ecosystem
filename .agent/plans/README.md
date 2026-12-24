@@ -12,6 +12,7 @@ A plan under `.agent/plans/tiers/` is governed by the shapes and rule
 queries in `.agent/ontologies/planning/`; `pnpm agent-tools:plans` checks it
 and prints what is ready.
 
+The skill [`plan`](../skills/planning/plan/SKILL-CANONICAL.md) says where a new plan goes.
 A `*.plan.md` node is of one of three types: **strategic** (the outcome and
 the bet — long-lived, few), **delivery** (one step of a lane — short-lived, archived at
 completion), **runbook** (a repeatable procedure). Milestones are not a
@@ -32,11 +33,11 @@ difference, and the estate validator enforces it.
 This corpus is the work surface (owner ruling 2026-09-08, verbatim: "we
 have an entire, sophisticated, in-repo planning system with multiple
 layers of discoverability!"): a lane pointer a seat would leave for a
-successor becomes a delivery node or a unit inside an existing node here,
-and an owner decision becomes a gate row here — never a board in prose, a
+successor becomes a plan or a line in one, or is not done, with the reason;
+and a question for the owner stands once, under what it holds up — never a board in prose, a
 register file, or a queue surface such as repository issues.
 
-_Current OCE read path (10 October 2026): start with the
+_The programme on re-architecting OCE, whose plans are `*.plan.md` nodes: start with the
 [programme route](../reports/repo-architecture/oce-rearchitecting/README.md), then
 the linked permanent architecture and native bounded nodes. The older
 `toolkit-re-architecture` and `oak-open-curriculum-mcp-extraction` records are

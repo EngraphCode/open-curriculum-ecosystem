@@ -171,8 +171,7 @@ acceptance). Procedure changes re-ratify.
 ## Sensitivity by construction
 
 Plans are public-repository artefacts: they carry **mechanism only**,
-and anything internal rides the linked Linear ticket. The estate
-validator grep-guards known-sensitive vocabulary as a tripwire. The
+and anything internal rides the linked Linear ticket. The
 inverse holds for vision and strategy documents: they carry Oak's
 public-domain strategy richly, while the internal implementation detail
 of Oak's strategy stays on internal surfaces.

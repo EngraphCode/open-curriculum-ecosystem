@@ -64,8 +64,7 @@ const group: ScopedContentBlockGroup = {
   ],
   citation:
     'no-hedging-vocabulary.md §Indefinite-deferral vocabulary; principles.md §Strict and Complete',
-  reappraisal:
-    'Work is either a live deliverable with named dependencies and an owner-agreed gate, or it is removed by owner decision — there is no indefinite holding state. Name the gate and the decision, or delete the item.',
+  reappraisal: 'Work is done now, placed in a plan, or not done, with the reason. Say which.',
 };
 
 const planPath = '/repo/.agent/plans/agent-tooling/current/example.plan.md';
