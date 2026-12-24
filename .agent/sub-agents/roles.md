@@ -176,8 +176,9 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
 - **Started by**: a Coordinator; with none on its computer, any session (§Terms).
 - **Starts**: Cricket suites and runners for job cards; run as a session with no Coordinator on
   its computer, also the checks it wants (§Terms, Who starts an agent).
-- **Checks**: after it reads its work plan and before it writes anything, a premise review of its
-  reading: the cheapest place to correct a misconception (the owner, 2026-12-19).
+- **Checks**: before it writes anything, a premise review of its reading of the work plan: the
+  cheapest place to correct a misconception (the owner, 2026-12-19). Where nobody can answer, the
+  components `nobody-can-answer` and `sweeps-when-unreviewed` hold (the owner, 2026-12-24).
 - **Hands back**: compressed verdicts in the normal records (its thread record, its pull request),
   claiming only what a gate exercised. Repository-wide substance goes up to its starter, not into
   repository-wide surfaces from a feature branch.
@@ -217,8 +218,7 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
   carrier.
 - **Handoff**: none: an unfinished review is started again from its brief.
 - **Variants**: an **adjudicator** is the reviewer of a check before reliance: it judges
-  claim-and-passage pairs, each claim against the words of the passage it cites, and it writes no
-  file.
+  claim-and-passage pairs, each claim against the words of the passage it cites, and writes no file.
 - **Tier**: `strong` by default (the owner, 2026-12-20), or `frontier` where a brief starts it
   there. The adjudicator runs on `frontier` where available; where not, several adjudicators on
   `strong` judge the same pairs, each from a different framing. Where any of them differ on a pair,

@@ -202,7 +202,10 @@ Each delegate gets one bounded job, and the right role for it:
 2. **A say-back, checked before the job starts.** The delegate's assumptions are checked before it
    works, not after: you start a premise review of its say-back, a `reviewer` from the `goal`
    perspective given the brief and the owner's words, and your answer, which starts the work,
-   carries the verdict.
+   carries the verdict. Where nobody will be able to answer the delegate, the brief tells it to go
+   on without waiting, and you start the added reviews that it is then owed
+   (`.agent/sub-agents/components/behaviours/nobody-can-answer.md` and
+   `.agent/sub-agents/components/behaviours/sweeps-when-unreviewed.md`).
 3. **The hand-back, read against the brief.** It is read first for what was not done as briefed.
    A small deviation you may accept: write it down, and the review already due on the work judges
    it. One that changes an outcome, a proof or a ruling is sent back, or goes up by `roles.md`

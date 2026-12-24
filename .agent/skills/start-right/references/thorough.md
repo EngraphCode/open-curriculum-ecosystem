@@ -83,8 +83,8 @@ On overlap, consult the generated log and decision
 threads before deciding how to coordinate (proceed with caution, ping,
 append/open a decision thread, request a sidebar, record a joint
 decision, open or close an escalation, or ask the owner; in a team with a
-Director, every other seat takes an escalation or a question for the owner to the
-Director, as [`route-blocks-and-questions-to-coordinator`](../../../rules/route-blocks-and-questions-to-coordinator.md)
+Coordinator, every other seat takes an escalation or a question for the owner to its
+Coordinator, as [`route-blocks-and-questions-to-coordinator`](../../../rules/route-blocks-and-questions-to-coordinator.md)
 says). Then register
 your own claim covering the areas you intend to touch, using the
 collaboration-state helper when available.

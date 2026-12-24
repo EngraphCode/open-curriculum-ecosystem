@@ -34,8 +34,8 @@ On overlap, consult the shared communication log and any
 open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a
 joint decision, open or close an escalation, or ask the owner (in a
-team with a Director, every other seat takes an escalation or a question for the
-owner to the Director, as
+team with a Coordinator, every other seat takes an escalation or a question for the
+owner to its Coordinator, as
 [`route-blocks-and-questions-to-coordinator`](../../../../.agent/rules/route-blocks-and-questions-to-coordinator.md)
 says). A seat whose live peers can all
 be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher
@@ -75,7 +75,7 @@ or collaboration state as `Codex` / `unknown`; use the derived `agent_name` and
 `session_id_prefix`. Codex `SessionStart` hooks may inject the same block as
 developer context, but the preflight command remains the correctness check.
 
-Before staging or committing, which a Director leaves to a delegate, use the always-active commit skill. On the
+Before staging or committing, which a Coordinator leaves to a delegate, use the always-active commit skill. On the
 shared primary checkout it checks for fresh commit-queue intents and
 `git:index/head` commit-window claims, enqueues your intended bundle before
 staging, verifies the staged bundle exactly before `git commit`, and clears
