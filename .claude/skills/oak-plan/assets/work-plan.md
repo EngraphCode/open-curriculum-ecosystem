@@ -1,11 +1,12 @@
 ---
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
+# Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: WorkPlan
-# The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter.
+# The name by which people know the plan. To a reader who knows nothing else of the plan, it says what the plan does or, on a vision, what the repository is for. It is also the heading at the top of the page, letter for letter.
 # A work plan has exactly one `title`, in words. Put one that is all digits in quotes.
 title:
 # The number by which other pages cite a work plan within the delivery plan that it serves. A work plan that serves none has no number, and is known by its `id`. The number is a name, and says nothing of the order of work.
@@ -21,14 +22,14 @@ serves:
 # What upkeep puts right or keeps, in place of a parent: an accepted criterion of a strategic plan, or the thing in use. A plan has either this or `serves`, and not both.
 # Only a work plan of `kind: bug fix`, `kind: critical advisory` or `kind: maintenance` has `restores`, and it restores one thing: a criterion of a strategic plan with `accepted: true`, as that plan's `id`, `#` and its own, or the thing in use, as a package URL (pkg:...) or a web address.
 restores:
-# Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own.
+# Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds, and so does that plan's `upkeep`. A job card states its own.
 # A work plan has one `kind`: new work, critical advisory, bug fix or maintenance. One with `restores` states its own, and one with `serves` may leave it to its delivery plan, if that gives one. Add it here, or mend it.
 # `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
 # `critical advisory`: Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure.
 # `bug fix`: Upkeep that restores behaviour that worked before and no longer does, whatever broke it. The behaviour worked before the plan began: putting right the plan's own work is not a bug fix.
 # `maintenance`: Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses.
 kind:
-# The fact that calls for this work, when it is a critical advisory or maintenance.
+# The fact that calls for this work, when it is a critical advisory or maintenance. It stands in the same plan as the `kind` that it explains. A work plan that leaves `kind` to its delivery plan leaves this out too, and that plan's reason holds for it.
 # A work plan that itself states `kind: critical advisory` or `kind: maintenance` has one `upkeep`, its reason. One that states another kind, or leaves the kind to its delivery plan, has none. Add it, or take it out.
 upkeep:
   # Where the advisory is published.
@@ -50,9 +51,6 @@ criteria:
     # The words of the criterion.
     # A criterion has exactly one `text`, in words: what is true once the work is complete.
     text:
-    # Whether a strategic plan's criterion has been judged met. Behaviour that breaks after that is a bug, and not unfinished work. No other plan's criterion carries this: a delivery plan or a work plan that ended as done has met them all.
-    # Each criterion of a strategic plan has one `accepted`, which is true or false, and a criterion of any other plan has none. Add it, mend it or take it out.
-    accepted:
     # A proof that the criterion needs before it counts as met.
     # A criterion has no `proofs`. Give it at least one, with its `kind` and what it `shows`.
     proofs:
@@ -63,7 +61,7 @@ criteria:
       # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
       # `owner`: Only the owner can decide it.
       - kind:
-        # What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes.
+        # What will be seen if the criterion is met, said before the work begins.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
         shows:
         # The role whose judgement decides a proof that is a reading.
@@ -81,10 +79,10 @@ reviews:
     # The point in the work at which the review is made.
     # A review has exactly one `moment`, in words: the point in the work at which it is made.
     moment:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
+    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge. Only a delivery plan holds pull requests. So any other plan names one that is not open yet with the `id` of its delivery plan in front, such as "<id>#A".
     # The `pull_request` of a review is one pull request: its web address or, before it is open, its `id` in quotes, such as "#A", with the `id` of its delivery plan in front where that is another file. Leave it out of a review that is not of one alone.
     pull_request:
-# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An empty list says that this plan states none, which is not the same as saying nothing.
+# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An edge that every work plan has is stated on the delivery plan, and on none of them. An empty list says that this plan states none, which is not the same as saying nothing.
 # A work plan has no `edges`. List what it waits for or shares with other work, or write `edges: []` where there is nothing.
 edges:
   # Which of the relations the edge states.
@@ -96,7 +94,7 @@ edges:
     # The delivery plan or work plan to which the edge runs.
     # An edge has either a `plan`, the `id` of one delivery plan or work plan, or a `pull_request`, and not both. Look for the edge with neither, with both, or with a `plan` of another tier.
     plan:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
+    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge. Only a delivery plan holds pull requests. So any other plan names one that is not open yet with the `id` of its delivery plan in front, such as "<id>#A".
     # The `pull_request` of an edge is one pull request: its web address or, before it is open, the `id` of its delivery plan with its own after it, such as <id>#A.
     pull_request:
     # What passes between the two: the result waited for in an ordering, the contract shared across an interface, or the place both change in a conflict.
@@ -196,6 +194,6 @@ A work plan has the heading `## When it stops` with text under it: what would en
 ## Settled here
 
 <!--
-Decisions that this plan makes and that no other section or field of it holds, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both.
+Decisions that this plan makes and that no other section or field of it holds, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both. Also an open question that belongs under no other heading, a work plan that waits without a file, and what a strategic plan waits for.
 The heading `## Settled here` has nothing under it. Write what this plan decides, each with its reason, or take out the heading.
 -->
