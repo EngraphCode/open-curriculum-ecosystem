@@ -17,6 +17,11 @@ export interface ComponentBinding {
   readonly carriedBy: 'all-but' | 'only';
   /** Definition names, without `.md` (`planner`). */
   readonly definitions: readonly string[];
+  /**
+   * Where it is given, every definition whose declared tools let it edit files must be bound,
+   * save those named here (`editor-bindings.ts`).
+   */
+  readonly everyEditorBut?: readonly string[];
 }
 
 /**
@@ -25,7 +30,10 @@ export interface ComponentBinding {
  */
 export type ComponentRules = Readonly<Record<string, ComponentBinding>>;
 
-/** The definitions with a tool that edits files, less the coordinator, which may edit the foundational set. */
+/**
+ * The subagents given a tool that edits files: a list kept by hand, which the check holds against
+ * the tools that each definition declares, through `everyEditorBut` below.
+ */
 const EDITING_SUBAGENTS = ['builder', 'implementer', 'planner'];
 
 const CORPUS_AND_CRICKET = [
@@ -61,5 +69,11 @@ export const COMPONENT_RULES: ComponentRules = {
     definitions: [...EDITING_SUBAGENTS, 'reviewer'],
   },
   'behaviours/sweeps-when-unreviewed': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
-  'behaviours/foundational-files': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
+  // The text follows .agent/rules/subagent-practice-core-protection.md: change it when that rule
+  // changes. The coordinator goes without, since it may edit the foundational set.
+  'behaviours/foundational-files': {
+    carriedBy: 'only',
+    definitions: EDITING_SUBAGENTS,
+    everyEditorBut: ['coordinator'],
+  },
 };

@@ -73,7 +73,7 @@ function pointerBody(spec: AdapterSpec): string {
  * The Claude fields a spec renders: a role's defaults filled, save a role whose body is its
  * System prompt block, which renders exactly what it declares, as a variant does.
  */
-function claudeFieldsOf(spec: AdapterSpec): ClaudeFields {
+export function claudeFieldsOf(spec: AdapterSpec): ClaudeFields {
   const declared = spec.claude ?? {};
   return spec.fillDefaults && declared.body === undefined
     ? {
