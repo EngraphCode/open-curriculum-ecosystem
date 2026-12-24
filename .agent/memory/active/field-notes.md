@@ -3138,3 +3138,25 @@ one instance each, but for the fourth, which is a measurement.
   `prevent-accidental-major-version`. The real analyser made no release from such a header, and the
   check's message and the documentation had to be written again. What it changes: before a check is
   changed for a reason, the reason is tried on the real tool, before anybody builds.
+
+## 2026-12-24 — Alder spins Sapling (87ec99), Coordinator: the session's skill use
+
+Written by an Implementer from the Coordinator's judgements, which are the seat's report on itself.
+
+### Skill use
+
+- `skill:start-right` changed: asked for at the opening; its reading order found the live state
+  before any act.
+- `skill:checkpoint` changed: its work-safety evidence and its scan showed that the scripts by which
+  all sessions share the computer stood only in a temporary folder. They are saved now.
+- `skill:field-notes` missed: it is meant for every session from the first action, and it has no
+  recorded use in this one. Notes were written without it.
+- No skill was called, and one was wanted, for a design that would have let a counted set of weak
+  eval suites through a check. PDR-126 forbids that. The Implementer found it before anything was
+  built. The moment wanted a search of the decision records before the design, not after.
+- No skill was called, and one was wanted, for an edit that replaced a ratified sentence of the
+  validation strategy. A reader caught it (pull request 657), and the sentence was put back. The
+  moment wanted a comparison with the ratified text before the edit was handed over.
+- `skill-candidate:` making-and-changing-skills: make a new skill or change one, with its evals. The
+  work of this session on eval suites wanted it. `author-skills` covers some of this, but it is
+  under assessment, so no session is offered it.
