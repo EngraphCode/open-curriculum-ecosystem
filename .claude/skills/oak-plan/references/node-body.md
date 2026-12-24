@@ -4,7 +4,11 @@ Part of [the `plan` skill](../SKILL.md). Read this before writing or revising th
 
 ## Body Requirements
 
-Every non-trivial `*.plan.md` node MUST define the parts below. A plan under
+Every non-trivial `*.plan.md` delivery node MUST define the parts below, except where one is
+marked optional. A strategic node or a runbook has the parts its
+[template](../../../../.agent/plans/templates/README.md) gives it; part 2 binds it too, and where it is
+non-trivial it states its end goal, mechanism and means
+([PDR-018](../../../../.agent/practice-core/decision-records/PDR-018-planning-discipline.md)). A plan under
 `.agent/plans/tiers/` has the fields and headings that the shapes in
 `.agent/ontologies/planning/` give its tier, and no others, so it has no
 `## Review dispositions` section.
@@ -14,8 +18,9 @@ Every non-trivial `*.plan.md` node MUST define the parts below. A plan under
    the outcome (end users — including deliberately proxy ones with an
    honest claim boundary, stakeholders and audiences, developers and
    agents, operators), and for each group the value provided, stated in
-   experience terms. Pure innovation is often not meeting a pre-existing
-   need, so proving a pre-existing need in advance is not required where
+   experience terms. Where genuinely nobody experiences the outcome
+   directly, say so in one line and name where the value routes. Pure
+   innovation is often not meeting a pre-existing need, so proving a pre-existing need in advance is not required where
    the work's purpose is to reveal possibility: declared offered or
    hypothesised value (possibility, comprehension, inspiration) with an
    honest claim boundary satisfies this requirement (owner ruling,
@@ -34,7 +39,7 @@ Every non-trivial `*.plan.md` node MUST define the parts below. A plan under
    system at the owner's word, and where the dated observation is
    recorded; the schema's definition governs).
 6. **Out of scope** — what the plan explicitly will not do (YAGNI).
-7. **Todos** — sliced at pickup by the implementer, each slice a
+7. **Todos** (optional to write; reading the ledger, below, is not) — sliced at pickup by the implementer, each slice a
    single-story PR within its round budget
    ([PDR-132](../../../../.agent/practice-core/decision-records/PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md):
    round budgets bind at authoring time; slicing at plan time is free,

@@ -116,7 +116,7 @@ its file never moves while live:
 | Node type | Purpose | Lives in |
 |-----------|---------|----------|
 | `strategic` | The outcome and the bet — long-lived, few | `.agent/plans/strategic/` |
-| `delivery` | One bounded lane of routed work, authored by its implementer at pickup | `.agent/plans/delivery/` |
+| `delivery` | One step of a lane, authored by its implementer at pickup | `.agent/plans/delivery/` |
 | `runbook` | A repeatable operational procedure | `.agent/plans/runbooks/` |
 
 Milestones are **not** a plan type: they are named observable states of

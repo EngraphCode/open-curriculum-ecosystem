@@ -4,8 +4,10 @@ Part of [the `plan` skill](../SKILL.md). Read this when filling the node's front
 
 ## Frontmatter Contract (validator-enforced)
 
-- `serves` — the node this plan serves (delivery plans name their
-  strategic node; strategic nodes name the goal above them). Enumerate a
+- `serves` — the node or strategic choice this plan serves (delivery plans
+  name their strategic node; strategic nodes name a published
+  strategic-choice ID from `docs/strategy`; a runbook names a strategic
+  node, or leaves `serves` out where it is a standing estate procedure). Enumerate a
   strategic node's delivery plans by searching `serves:`, never by a
   hand-kept list.
 - `impact_areas` — the product areas the plan changes, drawn from the
