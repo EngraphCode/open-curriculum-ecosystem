@@ -46,7 +46,7 @@ export interface TakenWork {
   readonly detail: string;
 }
 
-/** A live delivery plan, how many of its work plans are not taken, taken and closed, and those taken. */
+/** A live delivery plan, with three counts of its work plans (not taken; taken; closed), and those that are taken. */
 interface LiveWork {
   readonly plan: PlanName;
   readonly notTaken: number;
@@ -164,22 +164,22 @@ export function answersOf(rows: AnswerRows, origins: Origins): Result<Answers, A
   }));
   const candidates = new Map(read.value.candidates.map(({ address, name }) => [address, name]));
   const blocked = read.value.blocked.filter(({ plan }) => candidates.has(plan));
-  const held = new Set(blocked.map(({ plan }) => plan));
-  const ready = [...candidates].filter(([address]) => !held.has(address));
-  const notReady = [...candidates].filter(([address]) => held.has(address));
+  const work = [...candidates].map(([address, name]) => ({
+    address,
+    plan: name,
+    blockers: blocked.filter(({ plan }) => plan === address).map(({ blocker }) => blocker),
+  }));
+  const ready = work.filter(({ blockers }) => blockers.length === 0);
   const still = stillPlans({
     ...read.value,
     blocked,
-    ready: new Set(ready.map(([address]) => address)),
+    ready: new Set(ready.map(({ address }) => address)),
   });
   return ok({
     inProgress: inProgressOf(read.value),
     takenLongAgo: taken.filter(({ longAgo }) => longAgo).map(toWork),
-    ready: ready.map(([, name]) => name),
-    notReady: notReady.map(([address, name]) => ({
-      plan: name,
-      blockers: blocked.filter(({ plan }) => plan === address).map(({ blocker }) => blocker),
-    })),
+    ready: ready.map(({ plan }) => plan),
+    notReady: work.filter(({ blockers }) => blockers.length > 0),
     nobodyActing: [...unserved, ...still],
     map: mapOf(serves),
   });
