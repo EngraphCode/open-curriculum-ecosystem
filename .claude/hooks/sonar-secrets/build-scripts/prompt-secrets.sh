@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # UserPromptSubmit hook: Scan prompt for secrets before sending
+# Blocks the prompt if secrets are detected, and warns when the scan could not run
 
 # The bash floor: the shellcheck gate holds it once and requires this guard first.
 if ((BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 2))); then
@@ -7,9 +8,7 @@ if ((BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 2))); 
   exit 0
 fi
 
-if ! command -v sonar &> /dev/null; then
-  exit 0
-fi
+warn="$(dirname "${BASH_SOURCE[0]}")/../../_lib/warn-not-scanned.sh"
 
 # Read JSON from stdin
 stdin_data=$(cat)
@@ -23,6 +22,13 @@ else
 fi
 
 if [[ -z "$prompt" ]]; then
+  exit 0
+fi
+
+session_id=$(echo "$stdin_data" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+
+if ! command -v sonar &> /dev/null; then
+  "$warn" UserPromptSubmit prompt missing "$session_id"
   exit 0
 fi
 
@@ -41,6 +47,10 @@ if [[ $exit_code -eq 51 ]]; then
   reason="Sonar detected secrets in prompt"
   echo "{\"decision\":\"block\",\"reason\":\"$reason\"}"
   exit 0
+fi
+
+if [[ $exit_code -ne 0 ]]; then
+  "$warn" UserPromptSubmit prompt "$exit_code" "$session_id"
 fi
 
 exit 0

@@ -408,61 +408,43 @@ pnpm exec turbo run build --force=true --filter=@oaknational/agent-tools
   file is right, the built guard is older than it: rebuild.
 
 The Read / `UserPromptSubmit` secrets-scan hooks (via
-`.claude/hooks/_lib/log-hook-errors.sh`) are deliberately **best-effort /
-fail-open**: they `exit 0` when the scanner is unavailable so a session is never
-bricked by a missing optional tool, and the allow is loud: with no `sonar` on PATH,
-or a scan that exits with an error, the prompt or the Read goes through with a
-warning shown to the user that it was not scanned (the Read hook stays silent
-for every other tool). That is a broader fail-open posture than the
-dangerous-command/content guards above: those fail open *only* for the not-built
-case (loudly, as above) and fail **closed** whenever a built guard misbehaves
-or times out.
-They read the payload with `jq` when it is installed; without it, the Read hook
-denies a path holding a JSON escape it cannot decode rather than let it through
-unscanned. Their commands quote every `${CLAUDE_PROJECT_DIR}`, which the
+`.claude/hooks/_lib/log-hook-errors.sh`) hand what they are given to the
+SonarQube CLI, `sonar analyze secrets`: the Read hook the file that a Read
+names, the prompt hook the prompt's text. A secret found (exit code 51) refuses
+the read or the prompt, and a clean scan (exit code 0) passes in silence.
+
+They are deliberately **best-effort / fail-open**: a scan that cannot run lets
+the read or the prompt go on, so a missing optional tool never stops a session,
+and it says so in one line that names the cure. The person sees the line
+(`systemMessage`) and the agent reads it (`additionalContext`); it carries no
+permission decision, so the harness's own permission flow still applies
+([hooks reference](https://code.claude.com/docs/en/hooks), read 2026-12-24).
+`.claude/hooks/_lib/warn-not-scanned.sh` prints it:
+
+- **`sonar` is not on PATH.** Said once a session, by whichever hook meets it
+  first; an empty file in `.claude/logs/`, named from the session id, remembers
+  it. Where the id is not plain letters, digits, `-` and `_`, or the file cannot
+  be made, the warning comes each time. Install the
+  [SonarQube CLI](https://docs.sonarsource.com/sonarqube-cli/quickstart-guide)
+  or put it on PATH.
+- **The scan ended with any other exit code.** Said each time, with the code.
+  `sonar analyze secrets README.md`, run in the repository, shows the cause.
+
+A Read of a path that is not a file has nothing to scan, and is silent. This is
+a broader fail-open posture than the dangerous-command/content guards above:
+those fail open *only* for the not-built case (loudly, as above) and fail
+**closed** whenever a built guard misbehaves or times out.
+
+The hooks' commands quote every `${CLAUDE_PROJECT_DIR}`, which the
 portability check enforces for every hook and the status line; it also holds
 each of those commands to the closed hook-command grammar in
 `agent-tools/src/validators/portability/claude-hook-script-anchoring.ts`.
 
-A file a prompt @-mentions never reaches the Read hook. Claude Code puts the
-file's content into the conversation as an attachment, with no tool call, and
-the `UserPromptSubmit` payload carries only the prompt's text (Claude Code
-2.1.274, observed 2026-09-17). The documentation says only that an @-mention
-"includes the full content of the file in the conversation"
-([Common workflows](https://code.claude.com/docs/en/common-workflows)) and
-that `Read` permission rules apply to `@file` mentions on a best-effort basis
-([Permissions](https://code.claude.com/docs/en/permissions)). So the prompt
-hook hands Sonar every regular file a mention can name, found as Claude Code
-finds it: its patterns, read from the 2.1.274 bundle, run on node, the engine
-they were written for, so the whitespace set, the word boundary and the `#`
-split are Claude Code's own. They take a mention only after the start of the
-text, whitespace or a CJK stop (`(^|[\s\u3002\u3001\uFF1F\uFF01])@`), end an
-unquoted path at the last word character before whitespace (`@([^\s]+)\b`),
-and split the path at its first `#` whatever follows
-(`^([^#]+)(?:#L(\d+)(?:-(\d+))?)?(?:#[^#]*)?$`); the hook resolves it against
-the payload's `cwd`, `~` or the root. Each file goes by its real path, once,
-since Sonar reports a symlink clean without reading its target. When Sonar
-is missing or errors, or `node` or `realpath` is missing, exits non-zero or cannot resolve a mentioned file,
-the prompt goes through with a warning shown to the user that it was not
-scanned. A mentioned file outside the project is read by the scanner
-as the model would read it: the Sonar documentation says the scan runs locally
-with no server connection
+The Sonar documentation says the scan runs locally with no server connection
 ([Secrets detection](https://docs.sonarsource.com/sonarqube-cli/analysis/secrets-detection))
 and that telemetry carries no file content, path or command argument
 ([Telemetry and privacy](https://docs.sonarsource.com/sonarqube-cli/administration/telemetry-and-privacy));
-`sonar config telemetry --disabled` opts out of telemetry altogether. Other
-content reaches the model without either hook seeing it, among them a nested
-`CLAUDE.md`, a connected IDE's selection or open file, an MCP resource, and a
-file read by a Bash or Grep call.
-
-Every writer of `.claude/logs/` creates it owner-only: the directory mode 700 and
-the logs mode 600. The wrapper and the Node hooks' shared helper
-(`_lib/append-owner-only-log.mjs`) also tighten what an earlier version left open
-and leave a symlinked, foreign-owned or non-regular log alone; the wrapper says on
-stderr when a failure could not be written. In a process with no uid (Node gives
-none on Windows or Android) the helper cannot check ownership, and the modes
-cannot make a file owner-only on Windows, so it writes nothing. The `PreCompact` observer runs inside
-the wrapper and keeps its own log at 600.
+`sonar config telemetry --disabled` opts out of telemetry altogether.
 
 ## Quoted wrapper paths
 
@@ -494,6 +476,9 @@ logged. `.agent/reference/shell-and-tooling-gotchas.md` records one observed
 `sonar auth login` run, on the CLI's login and integrate path, that rewrote
 those two lines in place and dropped the wrapper; the smoke fails on such a
 rewrite.
+`agent-tools/smoke-tests/secret-scan-not-run.smoke.ts` runs the same two entries
+with a stub `sonar` that fails, and with none on `PATH`, and holds each warning
+word for word.
 
 ## PreCompact observer
 

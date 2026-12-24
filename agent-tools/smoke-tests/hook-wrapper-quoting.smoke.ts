@@ -1,6 +1,4 @@
-import assert from 'node:assert/strict';
-import type { SpawnSyncReturns } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import {
@@ -9,6 +7,13 @@ import {
   registeredHookCommand,
   runRegisteredCommand,
 } from './registered-hook-command-fixture.js';
+import {
+  assertWrappedRun,
+  decisionLine,
+  promptPayload,
+  readPayload,
+  stubSonar,
+} from './secrets-hook-fixture.js';
 
 /**
  * Production-shaped smoke for the secrets-scan entries that `.claude/settings.json`
@@ -36,54 +41,21 @@ import {
  * quotes removed and asserts the shell's 127, naming the project path cut at
  * its first space, so the scan cases cannot pass for the wrong reason.
  *
+ * What the hooks say when they could not scan is `secret-scan-not-run.smoke.ts`'s.
+ *
  * Not proven here: the real scanner, and a harness that pastes the project
  * path into the command text before the shell runs (the trusted shell's `-c` here
  * expands the variable).
  */
 
-/** The wrapper's failure log, under the project directory. */
-const HOOK_ERROR_LOG = '.claude/logs/hook-errors.log';
+/** The session every payload names. */
+const SMOKE_SESSION = 'hook-wrapper-quoting-smoke';
 
 /** The stub `sonar`'s exit code for a clean scan. */
 const NO_SECRET = 0;
 
 /** The exit code both secrets scripts read as a secret found. */
 const SECRET_FOUND = 51;
-
-/**
- * A stub `sonar` for the scratch `bin/`, exiting with the given scan result.
- *
- * @param exitCode - The code the stub exits with.
- * @returns The scratch `bin/` entry.
- */
-function stubSonar(exitCode: number): Record<string, string> {
-  return { sonar: `#!/usr/bin/env bash\nexit ${exitCode}\n` };
-}
-
-/**
- * The fields every harness payload carries.
- *
- * @param project - The throwaway project, as `cwd`.
- * @returns The shared payload fields.
- */
-function commonPayloadFields(project: string): Record<string, string> {
-  return {
-    session_id: 'hook-wrapper-quoting-smoke',
-    transcript_path: join(project, 'transcript.jsonl'),
-    cwd: project,
-    permission_mode: 'default',
-  };
-}
-
-/**
- * A decision as a secrets script's `echo` writes it.
- *
- * @param decision - The decision, in the shape the script writes.
- * @returns Its JSON and a newline.
- */
-function decisionLine<Decision>(decision: Decision): string {
-  return `${JSON.stringify(decision)}\n`;
-}
 
 /**
  * The deny line `pretool-secrets.sh` prints when the scan finds a secret.
@@ -108,46 +80,6 @@ const PROMPT_BLOCK_LINE = decisionLine({
 });
 
 /**
- * Read the wrapper's failure log.
- *
- * @param project - The throwaway project the run used.
- * @returns The log's text; the smoke fails when there is no log.
- */
-function readWrapperLog(project: string): string {
-  try {
-    return readFileSync(join(project, HOOK_ERROR_LOG), 'utf8');
-  } catch (error) {
-    return assert.fail(
-      `no ${HOOK_ERROR_LOG}; the command did not run the wrapper (${String(error)})`,
-    );
-  }
-}
-
-/**
- * Assert what every run of a wrapped secrets-scan entry must show.
- *
- * @param result - The finished run.
- * @param project - The throwaway project the run used.
- * @param expectedStdout - The decision line the script owes, or `''` for none.
- */
-function assertWrappedRun(
-  result: SpawnSyncReturns<string>,
-  project: string,
-  expectedStdout: string,
-): void {
-  assert.equal(result.error, undefined, `the run failed: ${String(result.error)}`);
-  assert.equal(
-    result.status,
-    0,
-    `exit ${String(result.status)} (${String(result.signal)}): ${result.stderr}`,
-  );
-  assert.equal(result.stderr, '', 'expected nothing on stderr');
-  assert.equal(result.stdout, expectedStdout, 'unexpected decision on stdout');
-  const log = readWrapperLog(project);
-  assert.equal(log, '', `the wrapper logged a failure:\n${log}`);
-}
-
-/**
  * The `PreToolUse` `Read` entry, reading a file in the project.
  *
  * @param sonarExitCode - The stub `sonar`'s scan result.
@@ -161,13 +93,7 @@ async function proveReadEntry(
   await inThrowawayProject((project) => {
     const filePath = join(project, 'notes.txt');
     writeFileSync(filePath, 'notes\n');
-    const payload = JSON.stringify({
-      ...commonPayloadFields(project),
-      hook_event_name: 'PreToolUse',
-      tool_name: 'Read',
-      tool_input: { file_path: filePath },
-      tool_use_id: 'hook-wrapper-quoting-smoke-read',
-    });
+    const payload = readPayload(project, filePath, SMOKE_SESSION);
     const result = runRegisteredCommand(command, project, { input: payload, stdio: 'pipe' });
     assertWrappedRun(result, project, expectedStdout(filePath));
   }, stubSonar(sonarExitCode));
@@ -182,11 +108,7 @@ async function proveReadEntry(
 async function provePromptEntry(sonarExitCode: number, expectedStdout: string): Promise<void> {
   const command = registeredHookCommand('UserPromptSubmit');
   await inThrowawayProject((project) => {
-    const payload = JSON.stringify({
-      ...commonPayloadFields(project),
-      hook_event_name: 'UserPromptSubmit',
-      prompt: 'summarise the notes',
-    });
+    const payload = promptPayload(project, SMOKE_SESSION);
     const result = runRegisteredCommand(command, project, { input: payload, stdio: 'pipe' });
     assertWrappedRun(result, project, expectedStdout);
   }, stubSonar(sonarExitCode));
