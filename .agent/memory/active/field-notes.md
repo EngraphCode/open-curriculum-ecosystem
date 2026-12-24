@@ -3067,11 +3067,12 @@ Written by an Implementer from the Coordinator's notes. One piece of work, this 
 
 Written by an Implementer from the Coordinator's notes. One piece of work, this day.
 
-- **Three briefs asked reviewers for a file that is not theirs to write.** Each asked for the report
-  as a file, for `merge-bot pull-request local-review --file`. A reviewer's definition withholds
-  the Write and Edit tools, so each report came in the hand-back, and somebody else had to put it
-  into the file. What it changes: a brief to a reviewer says that the text of its hand-back is what
-  will be posted, and names who writes the file.
+- **Three briefs asked reviewers for a file that is not theirs to write.** A reviewer's
+  definition withholds the Write and Edit tools, so each report came in the hand-back, and somebody
+  else had to put it into a file. The briefs missed a stated duty: `coordinator.md`
+  (`.agent/sub-agents/templates/`) has reviewers return findings in the hand-back and an implementer
+  carry them to their record. What it changes: a brief says that the hand-back's text is what will
+  be posted, and names who writes the file for `merge-bot pull-request local-review --file`.
 - **A page for one person's hour was checked for its facts before its use** (one instance). It was
   corrected three times for facts and grew each time. The first reader who was asked "can you do it
   in the hour, from this page alone?" said no, and the page was then cut to a quarter. What it
