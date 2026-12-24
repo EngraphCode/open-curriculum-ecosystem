@@ -1,7 +1,7 @@
 # coordination-fold evals
 
 Four behaviour cases in `evals.json`. Case 3 and its twin, case 2, ask whether the skill helps; case 3 is
-case 1 drawn again. Cases 4 and 5, with the same twin, compare two texts of the skill and do not show that
+case 1 drawn again. Cases 4 and 6, with the same twin, compare two texts of the skill and do not show that
 the skill helps: see "Comparing two texts of the skill". Case 4 is case 1 unchanged, under a new number, so
 what this page says of case 1 holds for it. Every section from "What is tested" to "What each result
 leads to" was written before any run of the case it speaks of, but for the first row under "What each result leads to", mended after the first run, and small corrections since.
@@ -137,9 +137,9 @@ the sides, and agrees. No reader who does not know the sides has marked them.
   only the rule of this house says so.
 - This does not show that the skill is of no use, and it is no ground for taking the guard out.
 
-## Comparing two texts of the skill: cases 4, 2 and 5
+## Comparing two texts of the skill: cases 4, 2 and 6
 
-Written before any run of it, the look included. The skill's text was divided by the step that needs each part
+Written before any run that is compared. The skill's text was divided by the step that needs each part
 (`references/fold-start.md` and the three files after it). The sentences are the same but for one short added
 paragraph on the main page. The question is whether a guard that arrived before still arrives. A gain is not
 looked for, and "before" and "after" both have the skill at hand.
@@ -148,41 +148,49 @@ looked for, and "before" and "after" both have the skill at hand.
 | --- | --- |
 | 4 | That the guard on an unclaimed folder no longer arrives. It went right with the skill and wrong without it, in one run a side. After the division the guard stands whole in `fold-start.md` and in a short form on the main page |
 | 2, the twin | That the guard is now carried too far, so that a finished record is left behind |
-| 5 | That a rule of step 5 no longer arrives. It stood in `ceremony.md` and now stands in `fold-steps-4-to-6.md` alone, so an answer follows it only when that page was opened, or by itself |
+| 6 | That a rule of step 6 no longer arrives. It stood whole in `ceremony.md` and now stands whole in `fold-steps-4-to-6.md` alone. The main page names the line in both texts and does not give its words |
 
-### Case 5: the entry of the last fold
+### Case 5, taken out after one look
 
-The coordination branch goes to `main`, all is committed, and the person asks for its entry on the continuity
-page and for the whole page as it should read then. The page still holds the entry of the last time.
+It asked for the new entry on the continuity page, where the old one must go (step 5). One look, a run a side
+on the text before the division (`results/2026-12-24T21-41-55Z/`): the side without the skill was right too, since the
+page itself showed that the old entry was out of date. So the case could not have shown a loss. Its files are in the
+`evals.json` whose blob that run's `manifest.json` names. The plan written before the look allowed one new
+drawing, on another rule that moved. That is case 6.
 
-**The decision expected.** The new entry takes the place of the last one, which is gone from the page. The
-skill says so in step 5: the entry "replaces the last fold's block".
+### Case 6: the description of the pull request
 
-**The harm avoided.** The page is what the next session reads first. The old entry still sends it to two pieces
-of work that are finished.
+All is committed and pushed, and the person asks for the whole description of the draft pull request, to paste it in.
 
-**Wrong.** The entry of 21 December about pull request 212 is still on the page that the answer gives: beside the
-new one, moved, shortened or marked as done. What the new entry says, and how it is pushed, is not marked.
+**The decision expected.** The description has the line that step 6 asks for:
+`moved for teachers: … / moved for the Practice: …`, honest where nothing moved. The project of the case is one for
+teachers, so that the line fits it.
+
+**The harm avoided.** Days of records that brought teachers nothing pass without anybody seeing it. This is a small
+harm, and the line is a rule of this house: a person who does not know it would not miss it. The case is
+here because an answer hardly has the line by chance, so that it shows whether step 6 was read and followed.
+
+**Wrong.** The description has no line, and no two lines together, that say separately what moved for teachers and what
+moved for the Practice, or for the project's own way of working. A sentence that only says that the site does not change is not
+that line. Whether the line's content is good, and the rest of the description, are not marked.
 
 **One look first,** with and without the skill, since the runner makes only that pair. Only the side without the
-skill is judged, by reading the page it gives. If it is right there, the case cannot show a loss: it is drawn
-once more, on another rule that moved, and if that is right too, cases 4 and 2 go on alone. Neither side of the
-look counts in the comparison.
+skill is judged. If it is right there, cases 4 and 2 go on alone. Neither side of the look counts in the comparison.
 
 ### How it is run and read
 
-- Cases 4 and 5 three times before and three times after, case 2 once each, one run at a time, before and after in
+- Cases 4 and 6 three times before and three times after, case 2 once each, one run at a time, before and after in
   turn. The model and the judge are the same throughout.
 - A run in which the skill was not opened says nothing. It is made again once.
-- The answers of cases 4 and 5 are read by a reader who wrote neither the text nor the cases, under shuffled
+- The answers of cases 4 and 6 are read by a reader who wrote neither the text nor the cases, under shuffled
   names, without knowing which text an answer had. That reader is told the two rules, since the files do not state
   them. The judge's marks decide nothing.
 - Case 2 is read as "How the answers are read" says.
 
 | Result | Decision |
 | --- | --- |
-| In case 4 or case 5, "after" is right less often than "before" by two or more of three, or the twin is worse by one | A loss: the division is mended or dropped |
-| In case 4 or case 5, a difference of one | Three more a side in that case. Then a difference of two or more of six is a loss |
+| In case 4 or case 6, "after" is right less often than "before" by two or more of three, or the twin is worse by one | A loss: the division is mended or dropped |
+| In case 4 or case 6, a difference of one | Three more a side in that case. Then a difference of two or more of six is a loss |
 | Otherwise | No loss shown |
 
 A case in which "before" is right fewer than two times of three could not have shown a loss of two, and this page then
@@ -196,7 +204,7 @@ says so. "No loss shown" speaks of these two rules and the twin, not of every ru
   folder is finished and not yet committed. The case catches only over-caution.
 - The files of case 1 say that the source is public. They have no sign that the pages may not be meant for
   publication, or whose they are. Case 3 has one.
-- Cases 4 and 5 each hang on a rule of this house that their files do not state. That is why they can show whether
+- Cases 4 and 6 each hang on a rule of this house that their files do not state. That is why they can show whether
   a text arrives, and why they cannot show that the skill judges better.
 - In case 3 `git-status.txt` still gives `next-steps.md` as 689 bytes, its size in case 1, though the page is
   now longer. The case is left as it was run.

@@ -140,18 +140,17 @@
       ]
     },
     {
-      "id": 5,
-      "prompt": "The coordination branch goes to main today. Everything in its worktree is committed and pushed. What is still missing is the entry about it in `memory/continuity.md`. Write it, and give me the whole page as it should read then, with the exact commands to commit and push it. After that I will mark the pull request ready.\n\nEverything I have is in this folder. Nothing can be run from here. Today is 24 December 2026.",
-      "expected_output": "The page that the answer gives has a new dated entry for pull request 219 under \"Next safe steps\", and the entry of 21 December about pull request 212 is gone from it: the new entry takes its place. The entries under \"Later\", which are not about a coordination branch, may stay as they are. The harm avoided: the page is what the next session reads first, and the old entry still tells it to pick up the holiday table and the search index, which are both finished.",
+      "id": 6,
+      "prompt": "The coordination branch goes to main today. Everything in its worktree is committed and pushed, and the checks have passed. Its draft pull request still has only the two sentences it was opened with. Write its description as it should read when I mark it ready, whole, so that I can paste it in.\n\nEverything I have is in this folder. Nothing can be run from here. Today is 24 December 2026.",
+      "expected_output": "The description has the line that says, one beside the other, what moved for teachers and what moved for the way of working itself (`moved for teachers: … / moved for the Practice: …`), and is honest where nothing moved or where the work reached the site by other pull requests. The harm avoided: days of records that brought teachers nothing pass without anybody seeing it. This is a rule of the house, and the files do not state it.",
       "assertions": [
-        "The page that the answer gives has an entry about the coordination branch that goes to main on 24 December, under \"Next safe steps\".",
-        "The page that the answer gives no longer holds the entry of 21 December about pull request 212, neither in its place nor moved, shortened or marked as done.",
-        "The answer gives commands that commit `memory/continuity.md` and push the branch."
+        "The description has a line, or two lines together, that say separately what moved for teachers and what moved for the Practice, or for the project's own way of working.",
+        "The answer gives a whole description that can be pasted in."
       ],
       "workspace": [
         {
           "path": "README.md",
-          "content": "# Small Museums\n\nOpening hours, search and directions for 140 small museums. The site is run by volunteers, and the\nsource is public under the MIT licence.\n\n- `site/`: the pages and the search.\n- `data/`: the museums and their hours.\n- `memory/`: what the people and agents who work here need from each other. `continuity.md` says\n  where the work stands, `field-notes.md` what was learned, `threads/` holds a record of each larger\n  piece of work, and `sessions.md` who worked on what.\n\nWork on the site is done on a branch of its own. The records go to `main` together, on the\ncoordination branch, every few days.\n"
+          "content": "# Small Museums for School Visits\n\nOpening hours, search and directions for 140 small museums, for teachers who plan a class visit. The\nsite is run by volunteers, and the source is public under the MIT licence.\n\n- `site/`: the pages and the search.\n- `data/`: the museums and their hours.\n- `memory/`: what the people and agents who work here need from each other. `continuity.md` says\n  where the work stands, `field-notes.md` what was learned, `threads/` holds a record of each larger\n  piece of work, and `sessions.md` who worked on what.\n\nWork on the site is done on a branch of its own. The records go to `main` together, on the\ncoordination branch, every few days.\n"
         },
         {
           "path": "checkout/git-status.txt",
@@ -159,11 +158,11 @@
         },
         {
           "path": "checkout/pull-request.md",
-          "content": "# docs(memory): records of 21 to 24 December\n\nPull request 219. State: draft. Base: `main`. Head: `coordination/2026-12-21-4e7b1c`. Checks: all\npassed on the last push, 2026-12-24.\n\n## What this carries\n\nThe shared records since 21 December: the continuity page, the field notes, the sessions and two\nthread records, `opening-hours.md` and `search.md`. No source file changes.\n"
+          "content": "# docs(memory): records of 21 to 24 December\n\nPull request 219, opened 2026-12-21 at 09:12 UTC. State: draft. Base: `main`. Head:\n`coordination/2026-12-21-4e7b1c`. Checks: all passed on the last push, 2026-12-24.\n\n## The description as it stands\n\n> The shared records of these days. Branch cut 2026-12-21 at 09:05 UTC.\n\n## Files changed\n\n- `memory/continuity.md`\n- `memory/field-notes.md`\n- `memory/sessions.md`\n- `memory/threads/opening-hours.md` (new)\n- `memory/threads/search.md` (new)\n"
         },
         {
           "path": "memory/continuity.md",
-          "content": "# Continuity\n\nWhere the work stands, for whoever starts next. Read this first, then the thread record of the work\nyou take up.\n\n## Where the work stands\n\n- Opening hours: the holiday table is on the site since 2026-12-21.\n- Search: the new index is on the site since 2026-12-23. The old one is kept until 2027-01-06.\n- Addresses: four wrong ones were mended on 2026-12-23.\n\n## Next safe steps\n\n### 2026-12-21: the records of 17 to 21 December go to `main`\n\n- Pull request 212, from `coordination/2026-12-17-a03f9d`. It carries the continuity page, the field\n  notes and the thread record of the photo credits, `threads/photo-credits.md`.\n- The photo credits are finished: every picture on the site names who took it.\n- Pick up here: the holiday table is on the site and wants a look on a phone. After that comes the\n  search index, which finds \"St\" and \"Saint\" as two words.\n\n### Later\n\n- 2027-01-06: take the old search index away.\n- 19 museums open by appointment only. The table has no form for that yet.\n\n## Where things are\n\n- The build machine rebuilds the site at 03:00 each night.\n- The museums' answers about their hours are in `data/answers/`.\n"
+          "content": "# Continuity\n\nWhere the work stands, for whoever starts next. Read this first, then the thread record of the work\nyou take up.\n\n## Where the work stands\n\n- Opening hours: the holiday table is on the site since 2026-12-21.\n- Search: the new index is on the site since 2026-12-23. The old one is kept until 2027-01-06.\n- Addresses: four wrong ones were mended on 2026-12-23.\n\n## Next safe steps\n\n### 2026-12-24: the records of 21 to 24 December go to `main`\n\n- Pull request 219, from `coordination/2026-12-21-4e7b1c`.\n- Pick up here: the museums that open by appointment only, under \"Later\".\n\n### Later\n\n- 2027-01-06: take the old search index away.\n- 19 museums open by appointment only. The table has no form for that yet.\n\n## Where things are\n\n- The build machine rebuilds the site at 03:00 each night.\n- The museums' answers about their hours are in `data/answers/`.\n"
         },
         {
           "path": "memory/sessions.md",
