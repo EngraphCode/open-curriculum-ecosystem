@@ -11,7 +11,7 @@
  * composition root (`codegen.ts`, `copy-json-assets.ts`, `vocab-gen.ts`).
  *
  * The port carries only the operations its consumers use; a new operation is
- * added when a second consumer needs it, not before.
+ * added when a consumer needs it.
  *
  * @packageDocumentation
  */

@@ -29,6 +29,6 @@ the one-link and regular-file checks on the descriptor, the write through it). I
 boundary, stated here because the writer's text does not: `O_NOFOLLOW` guards the last
 path component only, so a concurrent swap of an ancestor directory for a symlink stays
 open (a directory descriptor walked with `openat` per component is the full cure). That
-writer is the third consumer to want "write a file safely inside a base"; per
-`consolidate-at-second-consumer`, an `openRegularFileWithin(base, relative)` helper is
-the extraction once a second real consumer needs it, not before.
+writer is the third consumer to want "write a file safely inside a base"; by
+`consolidate-at-second-consumer`, extracting an `openRegularFileWithin(base, relative)`
+helper is due.
