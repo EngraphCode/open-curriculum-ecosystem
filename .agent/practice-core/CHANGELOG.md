@@ -24,8 +24,8 @@ Practice Core package.
   The Coordinator's name follows from the entry below. The direct message follows from the owner's
   direction of 2026-09-13 on choosing a channel, which the rule
   `channel-by-audience-lifetime-and-consumer` holds.
-- **What a receiving repo does.** Adopt the texts, and check the sentence on gates against its own
-  hooks and CI.
+- **What a receiving repo does.** Adopt the texts, with the two components that `roles.md`
+  §Implementer names, and check the sentence on gates against its own hooks and CI.
 
 ## [open-curriculum-ecosystem] 2026-12-24 — the Coordinator's entry replaces the Director's
 
