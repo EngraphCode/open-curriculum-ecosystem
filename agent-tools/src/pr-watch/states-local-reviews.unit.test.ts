@@ -160,7 +160,7 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
 
     expect(verdict.state).toBe('CHANGES-REQUESTED');
     expect(verdict.evidence[0]).toBe(
-      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_local) — the latest by code-expert bound to the head',
+      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_local) — the latest by code-expert bound to the head; a later local review of the head by the same reviewer ends it',
     );
   });
 
@@ -216,7 +216,7 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
 
     expect(verdict.state).toBe('CHANGES-REQUESTED');
     expect(verdict.evidence[0]).toBe(
-      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_1) — the latest by code-expert bound to the head',
+      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_1) — the latest by code-expert bound to the head; a later local review of the head by the same reviewer ends it',
     );
   });
 
@@ -394,6 +394,10 @@ describe('computePrVerdict over a local change request on an earlier commit', ()
     [
       'its reviewer approved the head before the request',
       localReview({ reportedAt: '2026-07-21T12:00:15Z' }),
+    ],
+    [
+      'its reviewer approves the head at the same time',
+      localReview({ reportedAt: REQUEST.reportedAt }),
     ],
     [
       'its reviewer approves a commit that is not the head',

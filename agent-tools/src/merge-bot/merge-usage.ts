@@ -85,7 +85,8 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   shows a review exists, is requested or is under way, and a refusal with a
   reason given says which: a reviewer in the pull request's reviewer set (a
   bot or a person asked or reviewing); a local review, bound to the head or
-  not (post one for the head, and the pull request merges as reviewed); a
+  not (post one for the head with merge-bot pull-request local-review; a
+  change request is ended only by its own reviewer's); a
   review requested of a team; a review-run listing not read in full; a
   review under way (a live agent run, a reviewer's review check queued or
   running on the tip, a summary whose Code Review row reads running); a

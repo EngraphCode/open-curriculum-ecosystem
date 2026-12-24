@@ -145,7 +145,8 @@ local reviews the bot posted among them:
   requested or is under way, and a refusal with a reason given says which:
   a reviewer in the set (a review landed, or one requested of a bot or a
   person and unfinished); a local review, bound to the head or not (post
-  one for the head, and the pull request merges as reviewed); a review
+  one for the head with `merge-bot pull-request local-review`; a change
+  request is ended only by its own reviewer's); a review
   requested of a team and pending; a review-run listing not read in full;
   a review run live, a reviewer's review check pending (queued or running)
   on the tip, or a summary comment whose Code Review row reads running; a
@@ -809,8 +810,8 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   short (250 at most) and the commit is neither in it nor the head, it
   fails (exit 1).
   Neither posts anything. A review of an earlier commit is posted as that:
-  the done line names the head too, and the review counts for the head only
-  if the content is the same. Reading the report for anything else
+  the done line names the head too; an approval counts only if its content
+  is the same, and a change request blocks either way. Reading the report for anything else
   private before posting is the poster's duty: it goes on the pull request
   whole.
 - `dispatch-workflow` dispatches `.github/workflows/<file-name>` on the

@@ -54,7 +54,7 @@ export const REVIEW_VERDICTS = [
 /** A verdict from the closed set. */
 export type ReviewVerdict = (typeof REVIEW_VERDICTS)[number];
 
-/** The verdict that blocks the merge while its review binds the head. */
+/** The verdict that blocks the merge until a later review of the head by the same reviewer. */
 export const BLOCKING_VERDICT: ReviewVerdict = 'CHANGES REQUESTED';
 
 const VERDICT_SET: ReadonlySet<string> = new Set(REVIEW_VERDICTS);

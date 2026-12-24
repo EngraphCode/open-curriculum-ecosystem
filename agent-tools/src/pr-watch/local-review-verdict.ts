@@ -81,11 +81,11 @@ function refusalLine(refusal: RefusedLocalReview): string {
   return `local review comment ${refusal.id} by the merge tool's account refused: ${refusal.precondition} (${refusal.quote}) — a local review of the head${by} posted after it answers it`;
 }
 
-/** A change request that blocks, in words for the evidence; one that does not bind the head says what ends it. */
+/** A change request that blocks, in words for the evidence, with what ends it. */
 function changeRequestLine(review: LocalReview, reading: PrStateReading): string {
   const { reviewer } = review;
   const why = reviewBinds(review, reading)
-    ? `the latest by ${reviewer} bound to the head`
+    ? `the latest by ${reviewer} bound to the head; a later local review of the head by the same reviewer ends it`
     : `it blocks until a local review by ${reviewer} of the present head (${reading.headRefOid.slice(0, 12)}) is posted after it`;
   return `${localReviewLine(review)} — ${why}`;
 }

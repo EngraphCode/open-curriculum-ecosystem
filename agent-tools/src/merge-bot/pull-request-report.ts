@@ -70,7 +70,7 @@ function labelsSuffix(labels: readonly string[]): string {
 function otherCommitSuffix(commit: string, head: string): string {
   return commit === head
     ? ''
-    : ` (not the head as read before posting, ${printable(head)}: the review counts for that only if its content is the same)`;
+    : ` (not the head as read before posting, ${printable(head)}: an approval counts only if its content is the same; a change request blocks either way)`;
 }
 
 /** A write that landed. */
