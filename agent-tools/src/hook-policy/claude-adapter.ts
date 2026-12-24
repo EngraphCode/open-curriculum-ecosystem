@@ -9,6 +9,7 @@ import { evaluateBashCommand, evaluateContentChanges, type PolicyDecision } from
 import { extractContentChanges, resolveContentPair } from './hook-input.js';
 import { REPO_ROOT } from './policy-loader.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
+import { subagentRefusal } from './subagent-refusal.js';
 import type { ScopedContentBlockGroup } from './types.js';
 
 /**
@@ -130,18 +131,23 @@ async function resolveContentSections(context: PolicyRouteContext): Promise<{
  * Evaluate every content change the payload carries (a Claude object payload
  * yields one; a Copilot `apply_patch` program yields one per file section).
  * Extraction runs before any policy load so a malformed payload fails closed
- * without touching the snapshot — the runner's observable order.
+ * without touching the snapshot — the runner's observable order. A subagent's
+ * change to a protected file is refused before any content is read.
  */
 async function evaluateContentRoute(context: PolicyRouteContext): Promise<PolicyDecision> {
   const cwd = payloadCwd(context.hookInput);
-  const changes = extractContentChanges(context.hookInput).map((change) => {
-    // The prior-content read and the scoping read one placement of the file.
-    const placed = {
-      ...change,
-      filePath: placePath(change.filePath, cwd),
-      priorFilePath: placePath(change.priorFilePath, cwd),
-      movedFromPath: placePath(change.movedFromPath, cwd),
-    };
+  // Every check reads one placement of the file.
+  const placedFiles = extractContentChanges(context.hookInput).map((change) => ({
+    ...change,
+    filePath: placePath(change.filePath, cwd),
+    priorFilePath: placePath(change.priorFilePath, cwd),
+    movedFromPath: placePath(change.movedFromPath, cwd),
+  }));
+  const refusal = await subagentRefusal(placedFiles, context);
+  if (refusal !== undefined) {
+    return refusal;
+  }
+  const changes = placedFiles.map((placed) => {
     const { newContent, priorContent } = resolveContentPair(placed, context.readPriorContent);
     return { newContent, priorContent, filePath: placed.filePath };
   });

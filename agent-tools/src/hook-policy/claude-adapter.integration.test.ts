@@ -32,6 +32,7 @@ function contextFor(
     scopedBlocks: undefined,
     readPriorContent: () => null,
     isInOtherRepository: () => false,
+    protectedNameOf: () => undefined,
     primaryCheckout: { holds: () => false, defaultBranch: () => 'main' },
     ...overrides,
   };
@@ -84,6 +85,7 @@ function snapshotWith(overrides: Partial<PolicySnapshot> = {}): PolicySnapshot {
     bashPatterns: ok([]),
     contentPatterns: ok([]),
     scopedBlocks: ok([]),
+    protectedFiles: ok(undefined),
     ...overrides,
   };
 }

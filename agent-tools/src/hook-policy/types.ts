@@ -77,6 +77,23 @@ export const ScopedContentBlockGroupSchema = z
  */
 export type ScopedContentBlockGroup = z.infer<typeof ScopedContentBlockGroupSchema>;
 
+/**
+ * Zod schema for the files that no subagent changes. `paths` are files and folders
+ * (a folder covers all it holds), each from the top of a checkout. The refusal
+ * names the file, then gives `message` and the `citation`.
+ */
+export const ProtectedFilesSchema = z
+  .object({
+    // min(1): an empty path would name the whole checkout.
+    paths: z.array(z.string().min(1)).min(1).readonly(),
+    message: z.string().min(1),
+    citation: z.string().min(1),
+  })
+  .readonly();
+
+/** The files that no subagent changes. Derived from {@link ProtectedFilesSchema}. */
+export type ProtectedFiles = z.infer<typeof ProtectedFilesSchema>;
+
 /** Resolved content-change shape extracted from a Claude Edit/Write payload. */
 export interface ContentChange {
   readonly newContent: string;
