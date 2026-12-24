@@ -59,7 +59,10 @@ async function proveHeartbeatWithoutNow(): Promise<void> {
     await claims('heartbeat', '--active', active, '--claim-id', LEGACY_CLAIM.claim_id);
 
     const registry = unwrapOrThrow(await readActiveClaimsFile(active));
-    assertReadFromTheClock(registry.claims[0].heartbeat_at);
+    const heartbeatAt = registry.claims[0].heartbeat_at;
+    assertReadFromTheClock(heartbeatAt);
+    // The write keeps the rest of a row that has no `id`, whole.
+    assert.deepEqual(registry.claims, [{ ...LEGACY_CLAIM, heartbeat_at: heartbeatAt }]);
   });
 }
 

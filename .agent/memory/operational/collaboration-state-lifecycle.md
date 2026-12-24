@@ -124,8 +124,8 @@ pnpm agent-tools:collaboration-state -- claims archive-stale \
   --now <UTC> --platform <platform> --model <model>
 ```
 
-Default TTLs are type-specific: normal claims `14400s`, commit/index claims
-`900s`, sidebars `1800s`, and known missed session-close grace `600s`.
+Default TTLs are type-specific: normal claims `14400s`, sidebars `1800s`, and
+known missed session-close grace `600s`.
 
 ## Decision Threads
 
