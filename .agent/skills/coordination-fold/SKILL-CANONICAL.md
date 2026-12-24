@@ -16,7 +16,8 @@ Fold the live coordination branch to main — the full ceremony: ownership-aware
 Executes the fold whose doctrine lives in
 [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
 — the rule owns WHAT and WHEN; this skill owns the ceremony's HOW. The
-seat running it is normally the Director/principal, working in the
+Lead Coordinator or, where there is none, the one Coordinator that the others
+have agreed on ("the Lead" below) gives the fold to a lane, whose seat works in the
 coordination worktree, which holds the coordination branch. The primary
 checkout stays on the default branch.
 
@@ -107,7 +108,7 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    "names none" its tells), and its
    slips are cured in one push before the ready-mark (the owner's decision
    of 2026-10-10 on that retrospective's proposal 3). The fold is
-   the Director's ceremony in a team session and the seat's own at n=1; it
+   the Lead's to give in a team session and the seat's own at n=1; it
    takes the slot at its time unless a synced holder waits for a leg, and a
    seat in another worktree that must write a record on the coordination
    branch does so by an append-mode scripted write into the coordination worktree,
@@ -116,8 +117,9 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
 memory surfaces, the class
 [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
 clause 4 names. At the trigger check, read the commits since the cut: a work product with its
-own review contract (a report, a source change, a plan under active edit) belongs on its
-own lane, and the Director routes a seat there at claim time. One found already on the
+own review contract (a report, a source change, a plan under active edit) belongs on a
+branch of its own, in the lane whose work it is; where no lane has it, the Lead gives it to one at
+claim time. One found already on the
 branch is never re-cut out of history; the fold PR names it in §Scope and declares the class
 PDR-140 §Decision gives it: a served document or a plan under active edit is prose-class
 and carries the intake (a served document: records-class, verification point merge); a

@@ -34,19 +34,25 @@ function fixedColour(index: number): ColourCodes {
  * The colours a logo can use.
  *
  * @remarks
- * `green` is the terminal theme's own green. The others are fixed, because a
- * theme's yellow or white can vanish against its background and the statusline
- * cannot learn which background it has. `fir`, `gold`, `bark` and `frost` have a
- * contrast ratio of at least 3:1 against both black and white, so they may stand
- * on the terminal's background. The `bright` colours do not, so they are used
- * only as ink on a ground that the logo itself paints.
+ * `text` is the terminal's own text colour, and `green` is its theme's own
+ * green. The others are fixed, because a theme's yellow or white can vanish
+ * against its background and the statusline cannot learn which background it
+ * has. The fixed colours not named `bright` have a contrast ratio of at least
+ * 3:1 against both black and white, so they may stand on the terminal's
+ * background; on a dark grey one, #1e1e1e, the lowest is `red`, at 3.09:1. The
+ * `bright` colours do not, so they are used only as ink on a ground that the
+ * logo itself paints.
  */
 const COLOURS = {
+  text: { ink: '39', ground: '49' },
   green: { ink: '32', ground: '42' },
   fir: fixedColour(28),
   gold: fixedColour(136),
   bark: fixedColour(130),
   frost: fixedColour(67),
+  red: fixedColour(160),
+  rust: fixedColour(166),
+  grey: fixedColour(244),
   brightRed: fixedColour(203),
   brightYellow: fixedColour(227),
   brightBlue: fixedColour(117),

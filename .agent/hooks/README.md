@@ -190,6 +190,16 @@ Failure semantics:
   as git reads it. Reading the setting (`git config core.hooksPath`, `--get`,
   `git config get`) is allowed, and so is an install, whose own process sets it.
   The pattern is a label, which an older build finds in no command.
+- `primary-branch-switch` — a command that switches the branch of the clone's
+  primary checkout (the clone itself, not a linked worktree), or overwrites a file
+  there: `git switch`, `git checkout` of one word, which may be a branch, a commit
+  or a path, their options that make a branch or detach, and `gh pr checkout`
+  without `--worktree`. A return to the default branch by its name
+  (`refs/remotes/origin/HEAD`, else `main`) is allowed, and so is
+  `git checkout HEAD`. The command is judged by the folder it runs in: the
+  payload's `cwd`, followed through `cd` and `git -C` in the order of the line. So
+  it is allowed in a linked worktree and in another repository. The pattern is a
+  label.
 - `gh-owner-write` — a `gh` command that could write to GitHub with no token of
   its own, so that the write would appear under the name of the person signed in
   to `gh`. The default is closed: a `gh` command is refused unless a non-empty

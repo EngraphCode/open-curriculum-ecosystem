@@ -250,10 +250,8 @@ What might be done with them, undecided, each with what would settle it:
    cost of loading them always, against the cost of a session that skips
    one; and whether each supported platform can load the category.
 4. **Fold the dependencies into their one reader.** `sif` into
-   `the-codex-dialogues`, `ground-truth-design` into the
-   `ground-truth-designer` sub-agent. Settled by: the owner's assessment of
-   the skills in `.agent/skills-under-assessment/`, which asks the same
-   question of the reviewer companions.
+   `the-codex-dialogues`. Settled by: the owner's assessment of the skills in
+   `.agent/skills-under-assessment/`.
 
 ### Amendment 2026-12-01b (owner word, in session): the estate by purpose, maturity and use
 
@@ -514,10 +512,7 @@ decision below and the owner overrides if they disagree.
 - **Practice Core's skill names follow each rename.** The owner ruled
   (2026-12-02): "Core change now, per rename". The Core names
   `start-right-team` as the default session entry and records `checkpoint`
-  and the merged consolidation skill, with a Core changelog entry. Still
-  open in the Core: `session-handoff` is listed there as a skill and is a
-  reference of `checkpoint` here; `go` is listed as a session-entry skill
-  and is under assessment here.
+  and the merged consolidation skill, with a Core changelog entry.
 - **Two behaviour cases of `specification` fail their rubrics.** After the
   merge, case 4 (specify a mapping contract between an API and a tool) failed
   in five samples and case 1 (a one-function record) failed in one of two.

@@ -228,6 +228,20 @@ describe('dispatchPreToolUse', () => {
     expect(seam.calls()).toBe(0);
   });
 
+  it('judges a branch switch by the primary checkout it is given', async () => {
+    const renderer = countingRender();
+
+    await dispatchPreToolUse(claudePolicyRoutes, renderer.render, {
+      stdin: stdinFromJson({ cwd: '/repo', tool_input: { command: 'git switch topic' } }),
+      stdout: collector(),
+      stderr: collector(),
+      bashPatterns: [{ pattern: '<switch>', match: 'primary-branch-switch' }],
+      primaryCheckout: { holds: (folder) => folder === '/repo', defaultBranch: () => 'main' },
+    });
+
+    expect(renderer.rendered).toMatchObject([{ kind: 'deny-bash-pattern' }]);
+  });
+
   it('names the policy file, the cause and the repair when the policy cannot be loaded', async () => {
     const stderr = collector();
 

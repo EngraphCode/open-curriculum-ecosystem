@@ -22,8 +22,8 @@ plan type: it is the unit of work one seat holds (`.agent/sub-agents/roles.md`
 tickets — its steps.
 
 Work under a plan in `.agent/plans/tiers/` starts only when the line upwards
-from it reaches something that has `agreed` or, through a critical advisory,
-ends at a thing we run. **Every `*.plan.md` node is born `sketch`** and
+from it reaches something that has `agreed` or, through upkeep,
+ends at a thing in use. **Every `*.plan.md` node is born `sketch`** and
 governs no work until it carries a
 complete owner-ratification stamp (`ratified_by` + `ratified_date` +
 `ratified_where`). Executed is not ratified; the stamp is the

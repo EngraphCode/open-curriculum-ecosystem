@@ -1,0 +1,6 @@
+{
+  "rows": [82],
+  "breaks": {
+    "work-plan-restores": { "severity": "error", "places": ["alpha/work-plans/work-plan-6.md"] }
+  }
+}

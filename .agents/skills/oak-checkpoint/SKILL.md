@@ -14,7 +14,7 @@ description: "Close a session safely: verify the work, record what it leaves, an
 
 Every session closes with `checkpoint`, ordinary or deep (owner ruling 2026-07-28)
 — that is the rule; the cases below are emphasis, not extra conditions. The rule
-needs no Director and no team: a seat working alone runs it for itself, and so
+needs no Coordinator and no team: a seat working alone runs it for itself, and so
 does any seat in a team that cannot name a live closeout owner. Who runs it in
 each kind of session is the table in
 [`start-right` §Closeout Contract](../../../.agent/skills/start-right/references/closeout.md#closeout-contract).
@@ -61,10 +61,10 @@ owner-called mid-cycle handoff additionally follows PDR-063's five-step
 protocol; checkpoint supplies the depth of the record it freezes.
 
 A seat never infers the session's end from a finished task or an ambiguous boundary; it stands down
-at the owner's word. Two Codex seats wrapped early and rearmed on correction: "Owner clarified this
-is ongoing ideation, not session end" and "The 10:17Z heartbeat-end and closeout were premature and
-are superseded" (the owner's corrections relayed by Badger seeks Hush, event e40ae685 of 2026-09-23,
-and Forge herds Vapor, event 5c30f92a of 2026-09-24).
+at the owner's word. A Coordinator may also close its own lane, on the condition that
+[`start-right` §Closeout Contract](../../../.agent/skills/start-right/references/closeout.md#closeout-contract) gives
+under "When a Coordinator may close", a Lead Coordinator's sign-off included. The two early closes
+behind this are in [`references/origin.md`](../../../.agent/skills/checkpoint/references/origin.md).
 
 ## Where the rest is
 
@@ -116,7 +116,7 @@ Read the file for the point you are at, in full, before acting at that point.
    class-by-class context scan, in lock-step with the knowledge safety
    sweep's discipline).
 4. **Consolidate, conditionally.** If session-handoff's consolidation gate
-   fires, or at a Director's closeout, summon
+   fires, or at a Coordinator's closeout, summon
    [`graduate`](../../../.agent/skills/knowledge/graduate/SKILL-CANONICAL.md); the trigger checklist is that skill's own — checkpoint adds no second judgement.
 5. **Check the arc.** If this session closed a significant arc (cost,
    length, or shape that surprised anyone), offer the owner a

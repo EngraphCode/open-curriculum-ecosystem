@@ -5,6 +5,7 @@ import {
   type ScopedBlockMatch,
 } from './matchers.js';
 import type { PathScopeOptions } from './path-scope.js';
+import type { CommandPlace } from './primary-branch-switch.js';
 import type { BlockedPatternEntry, RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
 
 /**
@@ -39,14 +40,16 @@ export interface ResolvedContentChange {
 /**
  * Evaluate one Bash command against the blocked-pattern section. The first
  * matching entry wins, in policy declaration order. `hasBot` says whether the
- * clone has a bot identity, and is asked only when a `gh` write needs one.
+ * clone has a bot identity, and is asked only when a `gh` write needs one;
+ * `place` says where the command runs.
  */
 export function evaluateBashCommand(
   command: string,
   blockedPatterns: readonly RawBlockedPattern[],
   hasBot?: () => boolean,
+  place?: CommandPlace,
 ): PolicyDecision {
-  const entry = findBlockedPattern(command, blockedPatterns, hasBot);
+  const entry = findBlockedPattern(command, blockedPatterns, hasBot, place);
   if (entry !== null) {
     return { kind: 'deny-bash-pattern', entry };
   }

@@ -1,6 +1,6 @@
 import { MAX_NESTED_SCAN_DEPTH } from './argv-nested.js';
-import { readCommandWord, type CommandWord } from './gh-command-word.js';
-import { namesWithin } from './minted-names.js';
+import { commandOf } from './command-reading.js';
+import type { CommandWord } from './gh-command-word.js';
 import { basename, interpreterScripts, isCommandFlagCluster } from '../shell/interpreter-script.js';
 import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 
@@ -62,10 +62,6 @@ const KEEPS_NAMES: ReadonlyMap<string, RegExp> = new Map([
   ['sed', /^(?:-[Een])*s(.)=\.\*\$?\1[^&\\]*$/u],
   ['awk', /^-F=\{print\$?1\}$/u],
 ]);
-
-function commandOf(words: readonly ShellWord[]): CommandWord {
-  return readCommandWord(words, { exported: false, names: namesWithin(null), reading: 'line' });
-}
 
 /** Whether a search leaves out the lines it is not asked for. */
 function narrows(args: readonly ShellWord[]): boolean {

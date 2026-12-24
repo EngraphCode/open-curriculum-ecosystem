@@ -5,7 +5,7 @@ title: A label that lasts
 themes: []
 state: sketch
 place: 2
-serves: 1a3f8d99-1401-488e-ad4f-5c7313399e7d
+serves: 62678fd0-214d-4738-a365-fb97390dc963
 criteria:
   - id: "#c1"
     text: A packet can be read after a wet week
