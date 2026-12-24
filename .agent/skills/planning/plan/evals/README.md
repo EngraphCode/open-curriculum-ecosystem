@@ -148,6 +148,28 @@ The rules above did not provide for this. By the fourth of them the change was w
 
 **Left out.** Words on a full plan, on giving out and taking work, on how each tier ends and on judging an older plan: no run showed a gain, or none was made. When a delivery plan goes live, and what an estimate rests on: they wait for cases of their own.
 
+## The rewritten text: the rule of its decision
+
+The skill is rewritten whole in pull request 727. The question of its runs is whether the new text keeps every act that
+the old one is proven to bring, and whether it does harm anywhere. **This rule was written before any run of the new text.**
+"Old" is the text on `main` at `62eb1523a`. A case of `what-arrives/` is named W, and one of `whose-word/` in pull request 721 P.
+
+| Set | Cases | What is run | What a result means |
+| --- | --- | --- | --- |
+| Kept acts: kept results show that the words brought the act | 15, 19, W21, W23, W25, W29, W32 | Once on the new text | Right: the act is kept. Wrong by the text's fault: three runs on the new text, and two or more fewer right than in the kept results of the old text means that the act is lost |
+| Their twins | 21 (of 15), W22, W24, W26, W30, W31 | Once on the new text | Right: no harm seen. Wrong: harm is suspected, and three runs follow |
+| Two that an agent without the skill had wrong | P52, P56 | Once on the old text and once on the new | Read side by side. One run a side proves no difference |
+| Trigger requests | all sixteen | Once on the new description | Compared with the kept run, 14 of 16 as wanted |
+| How a plan opens | 9, 10 and the twin 11, of `openings/` | Once on the new text, with a stranger for each, last, and only if the cost leaves room | As for the kept acts. The templates, which hold the words on the opening, are the same on both texts |
+
+- **What counts as shown.** For 15, W21, W23, W25, W29, W32, 9 and 10 the kept results compare an earlier text of the skill, without the
+  words in question, with one that has them. For 19 they compare a session without the skill with one that has it, in a
+  form of the case that named the skill.
+- **Not run:** W27 and W28, whose kept runs were right on both sides, and 20, the twin of a case that left the suite.
+- Every answer is read whole beside the judge's verdict, by the expected decisions above and [the key](what-arrives/key.md).
+  The reading decides, and the judge only advises. An answer cut off by a limit is run again and is no fail.
+- No case is changed to make it pass. The ceiling is 12 US dollars.
+
 ## How to run both sides
 
 1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run
