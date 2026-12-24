@@ -182,7 +182,7 @@ edges:
 <!--
 The title, the same as `title` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
-On a plan that is only named, how is what is known so far.
+On a plan that is only named, say of how it will be done only what is known so far.
 -->
 
 ## Intent
