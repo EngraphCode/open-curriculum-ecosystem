@@ -141,10 +141,16 @@ closed:
   # `closed` has exactly one `at`: the time at which the work plan ended, with its zone, such as 2026-12-23T12:32:15Z.
   at:
   # How the work plan ended.
-  # `closed` has exactly one `as`: done or abandoned.
+  # `closed` has exactly one `as`: done or stopped.
   # `done`: Ended with every one of its criteria met.
-  # `abandoned`: Ended by a decision, because what it was for is no longer wanted, and nothing that it made is in use. Work that is in use or still wanted, and misses a criterion, has not ended: it stays open.
+  # `stopped`: Ended by a decision before every one of its criteria was met.
   as:
+  # Why the work was stopped, and which of its criteria are not met.
+  # `closed` with `as: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. With `as: done` it has none. Add it, mend it or take it out.
+  why:
+  # What would change the decision to stop the work.
+  # `closed` with `as: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as "the supplier offers it at no charge", and not "if needed". With `as: done` it has none. Add it, mend it or take it out.
+  reconsider_when:
 ---
 
 #
