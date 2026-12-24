@@ -1,10 +1,10 @@
 /**
- * Whether this ontology is the home of a kind of fact, and whether that kind is
- * one that planning declares, and has no other home.
+ * Whether each kind of fact that planning declares has one home, in the planning
+ * ontology or in this one, and each kind that has a home is declared.
  *
- * The kinds are declared in the planning ontology, and so is the rule that each
- * has one home. The planning command does not read this ontology, so the rule is
- * run here, over the terms of both.
+ * The kinds are declared in the planning ontology, and so is the rule that none
+ * has two homes. The planning command does not read this ontology, so the homes
+ * are checked here, over the terms of both.
  *
  * @packageDocumentation
  */
@@ -23,9 +23,9 @@ const HOMES_RULES = `${ONTOLOGY_FOLDER}/shapes/homes.ttl`;
 
 const IS_HOME_OF = `${PLAN}isHomeOf`;
 
-/** The kinds that are said to have a home, and that nothing declares to be a kind of fact. */
-function notDeclared(terms: readonly Quad[]): readonly string[] {
-  const kinds = new Set(
+/** Say of each kind that has a home and is not declared, and of each that is declared and has none, what is wrong. */
+function unmatched(terms: readonly Quad[]): readonly string[] {
+  const declared = new Set(
     terms
       .filter(
         ({ predicate, object }) =>
@@ -33,23 +33,27 @@ function notDeclared(terms: readonly Quad[]): readonly string[] {
       )
       .map(({ subject }) => subject.value),
   );
-  return terms
-    .filter(({ predicate, object }) => predicate.value === IS_HOME_OF && !kinds.has(object.value))
-    .map(({ object }) => object.value);
-}
-
-/** The want of any home in the usage events ontology, without which its kind of fact would have none. */
-function noHome(usageTerms: readonly Quad[]): readonly string[] {
-  return usageTerms.some(({ predicate }) => predicate.value === IS_HOME_OF)
-    ? []
-    : [
-        'The usage events ontology is the home of no kind of fact. Say with plan:isHomeOf which kind its events are the home of.',
-      ];
+  const housed = new Set(
+    terms
+      .filter(({ predicate }) => predicate.value === IS_HOME_OF)
+      .map(({ object }) => object.value),
+  );
+  return [
+    ...[...housed]
+      .filter((kind) => !declared.has(kind))
+      .map((kind) => `${kind} has a home, and is declared as no kind of fact`),
+    ...[...declared]
+      .filter((kind) => !housed.has(kind))
+      .map(
+        (kind) =>
+          `${kind} is declared as a kind of fact, and has no home. Say with plan:isHomeOf which type of document is its home.`,
+      ),
+  ];
 }
 
 /**
- * Say, each as one line, which kind of fact has two homes, or has one and is not
- * declared, and whether the usage events ontology is the home of none.
+ * Say, each as one line, which kind of fact has two homes, has none, or has one
+ * and is not declared.
  *
  * With no rule to hold the homes to, nothing would be found wrong, so that is an error.
  */
@@ -72,10 +76,7 @@ export async function checkHomes(
   return found.ok
     ? ok([
         ...found.value.map(({ subject, message }) => `${subject.value}: ${message}`),
-        ...notDeclared(data).map(
-          (kind) => `${kind} has a home, and is declared as no kind of fact`,
-        ),
-        ...noHome(usageTerms),
+        ...unmatched(data),
       ])
     : found;
 }

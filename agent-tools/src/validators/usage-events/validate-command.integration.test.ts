@@ -168,7 +168,12 @@ describe('a fault', () => {
       {
         [inOntology('usage-events.ttl')]: ONTOLOGY_FILES[inOntology('usage-events.ttl')] ?? '',
       },
-      '- The usage events ontology is the home of no kind of fact. Say with plan:isHomeOf which kind its events are the home of.',
+      '- https://example.org/oce/planning#useOfSession is declared as a kind of fact, and has no home. Say with plan:isHomeOf which type of document is its home.',
+    ],
+    [
+      'a kind of fact that neither ontology gives a home',
+      { [`${PLANNING_FOLDER}/planning.ttl`]: planningTerms('plan:betMade a plan:KindOfFact .') },
+      '- https://example.org/oce/planning#betMade is declared as a kind of fact, and has no home. Say with plan:isHomeOf which type of document is its home.',
     ],
   ])('is %s', async (_, change, line) => {
     const result = await validate(change);
