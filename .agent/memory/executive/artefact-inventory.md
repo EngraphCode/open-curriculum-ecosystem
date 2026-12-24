@@ -41,7 +41,7 @@ host-local.
 | Location                                | Purpose                                                    |
 | --------------------------------------- | ---------------------------------------------------------- |
 | `AGENTS.md` / `CLAUDE.md` / `skills.md` | Thin platform entrypoints that point agents into `.agent/` |
-| `.github/copilot-instructions.md`       | The same for GitHub Copilot; kept by hand, no command renders it |
+| `.github/copilot-instructions.md`       | Points GitHub Copilot into `.agent/`, and holds its code-review instructions; kept by hand, no command renders it |
 
 ## Platform Adapters (Layer 2)
 
@@ -122,7 +122,8 @@ command surfaces are retired (2026-05-10, recorded in OCE's ADR-125).
    `pnpm portability:check` recomputes them, so none is written by hand.
 3. **What changes together**: a sub-agent's template, its adapters, its roster row and any
    rule or skill that names it are one unit. When one changes, trace the change through the
-   others (`.agent/sub-agents/templates/subagent-architect.md` §Current Agent Ecosystem).
+   others. `.agent/sub-agents/templates/subagent-architect.md` §Current Agent Ecosystem has
+   the whole list of what must agree.
 
 Each pointer adapter reads the canonical template as its first action; an inline-prompt
 role's Claude adapter (PDR-009) carries the template's System prompt block instead.

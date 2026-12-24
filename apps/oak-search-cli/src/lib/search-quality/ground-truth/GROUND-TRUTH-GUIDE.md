@@ -399,7 +399,7 @@ cd apps/oak-search-cli
 | Bulk data  | `jq '.sequence \| length' bulk-downloads/SUBJECT-PHASE.json` |
 | Benchmark  | `pnpm benchmark:lessons --help`                              |
 
-**CHECKPOINT 0**: If ANY tool is unavailable → **STOP**.
+**CHECKPOINT 0**: If ANY tool is unavailable, or the bulk files are absent or suspiciously sparse → **STOP**. `pnpm bulk:download` downloads the bulk files.
 
 ### Phase 1A: Query Analysis (REFLECT — No Tools)
 
