@@ -158,7 +158,7 @@ description = "Sentry and OpenTelemetry specialist for both read-only review and
 config_file = "agents/sentry-expert.toml"
 
 [agents."subagent-architect"]
-description = "Sub-agent creation, review, and optimisation specialist."
+description = "Reviews and designs, by report, agent definitions, their adapters, the reviewer roster, skills and platform entry points. Not for product code, which goes to code-expert."
 config_file = "agents/subagent-architect.toml"
 
 [agents."test-expert"]
