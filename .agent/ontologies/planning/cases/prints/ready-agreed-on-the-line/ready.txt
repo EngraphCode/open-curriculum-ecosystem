@@ -1,4 +1,4 @@
 Ready (3)
+- Take the exposed reader out of the printer (beta/work-plans/work-plan-13.md)
 - Follow the new size of the seed trays (alpha/work-plans/work-plan-5.md)
 - Labels that carry the soil (alpha/work-plans/work-plan-3.md)
-- Take the exposed reader out of the printer (beta/work-plans/work-plan-13.md)

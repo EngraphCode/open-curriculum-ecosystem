@@ -68,7 +68,9 @@ ping deadline expires with no response.
 
 When the seat that routes is the silent one, the next reader is the Lead Coordinator or, where
 there is none, another Coordinator, which tells the owner ([`roles.md`](../sub-agents/roles.md)
-§Routing). With neither, it is the owner. Whoever tells the owner sends one push
+§Routing). With neither, it is the owner. Where the Lead itself is the silent one, the owner is told
+only as that section allows, under "A silent Coordinator": once, a quarter of an hour after a second
+message, by a session that has nothing else to do. Whoever tells the owner sends one push
 notification with the host's notification tool, never left on an agent-facing
 surface: a plain statement of the state, not a question. On a host with no such tool, put the
 same statement on the pull request the state concerns, where the owner's own notifications

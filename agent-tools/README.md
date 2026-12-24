@@ -102,7 +102,8 @@ which work plans are ready, in the order in which to take them up; what blocks e
 others; and what is stated with nobody acting on it. `--map` adds what serves
 what. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them. The
-Coordinator who runs a delivery plan gives its work out. Work is taken when the
+Coordinator who runs a delivery plan, or a repair that is in none, gives its work
+out. Work is taken when the
 agent that takes it writes `taken_by` and `taken_at` in its file, in its first
 commit. Until that commit reaches a checkout, the command there still counts the
 work as not taken. It is a

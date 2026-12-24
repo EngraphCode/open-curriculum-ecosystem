@@ -7,10 +7,8 @@
 # The rules of a work plan: its own fields and its own sections. What is inside a part, such as a
 # criterion or an edge, is checked in ../shared.ttl, whose head says how the two divide the work.
 #
-# - The rule work-plan-takes-slot-of is a query, since it asks whether any delivery plan is live:
-#   ../../queries/rules/work-plan-takes-slot-of.rq.
-# - A work plan that restores has no delivery plan above it, also when it takes the slot of one, so it
-#   states its own `kind` and its own `reviews`.
+# - A work plan that restores has no delivery plan above it, so it states its own `kind` and its own
+#   `reviews`.
 # - The subject of every finding is the work plan. The shape rule:work-plan only gathers the rules that
 #   look at one field or section, and is no rule.
 
@@ -42,22 +40,19 @@ rule:work-plan-title a sh:PropertyShape ;
   sh:datatype xsd:string ;
   sh:message "A work plan has exactly one `title`, in words. Put one that is all digits in quotes." .
 
-# Either parent, or a slot, calls for a number. One with a wrong type is still there, and its own rule
-# says what is wrong with it.
+# A `serves` calls for a number. One with a wrong type is still there, and its own rule says what is
+# wrong with it.
 rule:work-plan-number a sh:NodeShape ;
   sh:targetClass plan:WorkPlan ;
   sh:or (
-    [ sh:or (
-        [ sh:path plan:serves ; sh:minCount 1 ]
-        [ sh:path plan:takesSlotOf ; sh:minCount 1 ]
-      ) ;
-      sh:property [ sh:path plan:number ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ]
+    [ sh:property
+        [ sh:path plan:serves ; sh:minCount 1 ] ,
+        [ sh:path plan:number ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ]
     [ sh:property
         [ sh:path plan:serves ; sh:maxCount 0 ] ,
-        [ sh:path plan:takesSlotOf ; sh:maxCount 0 ] ,
         [ sh:path plan:number ; sh:maxCount 0 ] ]
   ) ;
-  sh:message "A work plan with `serves` or `takes_slot_of` has exactly one `number`, a whole number from 1 up, without quotes, and one with neither has none. Add it, mend it or take it out." .
+  sh:message "A work plan with `serves` has exactly one `number`, a whole number from 1 up, without quotes, and one without it has none. Add it, mend it or take it out." .
 
 # A name that is not on the list is an address, and is the fault of theme-not-listed.
 rule:work-plan-themes a sh:PropertyShape ;
@@ -253,9 +248,9 @@ rule:work-plan-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
     plan:pageHeading plan:pageHasSummary
-    plan:title plan:number plan:hasTheme plan:serves plan:restores plan:takesSlotOf plan:workKind
+    plan:title plan:number plan:hasTheme plan:serves plan:restores plan:workKind
     plan:upkeepReason plan:hasCriterion plan:hasReview plan:hasEdge plan:writes plan:estimateMinutes
     plan:takenBy plan:takenAt plan:closing
     plan:job plan:inputs plan:proofFirst plan:whoGains plan:whenItStops plan:settledHere
   ) ;
-  sh:message "This work plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `number`, `themes`, `serves`, `restores`, `takes_slot_of`, `kind`, `upkeep`, `criteria`, `reviews`, `edges`, `writes`, `estimate_minutes`, `taken_by`, `taken_at` and `closed`; its headings are Job, Inputs, Proof first, Who gains, When it stops and Settled here. Take out whatever else is there, or put it in the plan that it belongs to." .
+  sh:message "This work plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `number`, `themes`, `serves`, `restores`, `kind`, `upkeep`, `criteria`, `reviews`, `edges`, `writes`, `estimate_minutes`, `taken_by`, `taken_at` and `closed`; its headings are Job, Inputs, Proof first, Who gains, When it stops and Settled here. Take out whatever else is there, or put it in the plan that it belongs to." .

@@ -154,31 +154,6 @@
   },
   {
     "file": "alpha/work-plans/work-plan-6.md",
-    "part": "takes_slot_of",
-    "change": "remove",
-    "breaks": {
-      "work-plan-takes-slot-of": { "severity": "error", "places": ["alpha/work-plans/work-plan-6.md"] },
-      "work-plan-number": { "severity": "error", "places": ["alpha/work-plans/work-plan-6.md"] }
-    }
-  },
-  {
-    "file": "alpha/work-plans/work-plan-6.md",
-    "part": "takes_slot_of",
-    "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235" },
-    "breaks": {
-      "work-plan-takes-slot-of": { "severity": "error", "places": ["alpha/work-plans/work-plan-6.md"] }
-    }
-  },
-  {
-    "file": "alpha/work-plans/work-plan-6.md",
-    "part": "takes_slot_of",
-    "change": { "set": ["775b34a8-836c-4a8e-8536-da2eeefd235b", "6b7f3d19-b0fd-43c6-8a35-753da01ae174"] },
-    "breaks": {
-      "work-plan-takes-slot-of": { "severity": "error", "places": ["alpha/work-plans/work-plan-6.md"] }
-    }
-  },
-  {
-    "file": "alpha/work-plans/work-plan-6.md",
     "part": "kind",
     "change": "remove",
     "breaks": {

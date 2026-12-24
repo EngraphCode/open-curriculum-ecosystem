@@ -193,7 +193,7 @@ no-machine-local-temp-state rule.
 
 - **Author**: Mussel rides Coral / claude / `6f8857`
 - **Emitted**: 2026-07-15T19:24:30.558Z · **Kind**: narrative (owner-directive
-  relay) · **Cited in**: `rules/route-blocks-and-questions-to-director.md`
+  relay) · **Cited in**: `rules/route-blocks-and-questions-to-coordinator.md`
   (governance doc)
 
 > OWNER DIRECTIVE (received in the Director session, ~19:25Z; relayed
@@ -339,7 +339,7 @@ gate; owner-directs-through-Director).
 
 - **Author**: Flounder turns Estuary / claude-code / claude-fable-5-1 / `c5cc2c`
 - **Emitted**: 2026-09-07T18:58:08.039Z · **Kind**: narrative (broadcast) · **Cited in**:
-  `rules/route-blocks-and-questions-to-director.md` (governance doc)
+  `rules/route-blocks-and-questions-to-coordinator.md` (governance doc)
 
 > The Director's side of the cure: any rendered event marked (truncated) whose subject names a
 > routing is read from its file in full before acting.
