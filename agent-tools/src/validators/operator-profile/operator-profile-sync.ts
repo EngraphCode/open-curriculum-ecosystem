@@ -17,10 +17,10 @@
 
 import { typeSafeIncludes } from '@oaknational/type-helpers';
 import { homedir } from 'node:os';
-import { fileURLToPath } from 'node:url';
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { isEntryModule } from '../../core/entry-module.js';
 import { writeErrorLine, writeLine } from '../../core/terminal-output.js';
 import { valueAfter } from './operator-profile-argv.js';
 import { isGitRepository, presence, type PresenceProbe } from './operator-profile-fs.js';
@@ -235,9 +235,7 @@ async function main(argv: readonly string[]): Promise<number> {
   return runPush(root, target.value, command.value.message);
 }
 
-const currentFilePath = fileURLToPath(import.meta.url);
-
-if (process.argv[1] === currentFilePath) {
+if (isEntryModule(import.meta.url, process.argv[1])) {
   // process.exitCode, never process.exit(): exit() can terminate before
   // piped stdout/stderr flush, truncating the output a caller captures.
   // Nothing runs after this assignment; the process ends when the loop drains.

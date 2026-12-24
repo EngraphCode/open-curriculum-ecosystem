@@ -21,8 +21,8 @@
  * Explanations for a person go to stderr.
  */
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 
+import { isEntryModule } from '../core/entry-module.js';
 import { classifyPush } from './classify-push.js';
 
 export const EXIT_OK = 0;
@@ -102,8 +102,7 @@ export function runPushShape(
   return EXIT_OK;
 }
 
-const currentFilePath = fileURLToPath(import.meta.url);
-if (process.argv[1] === currentFilePath) {
+if (isEntryModule(import.meta.url, process.argv[1])) {
   process.exit(
     runPushShape(process.argv.slice(2), (path) => readFileSync(path, 'utf8'), {
       verdict: (word) => process.stdout.write(`${word}\n`),

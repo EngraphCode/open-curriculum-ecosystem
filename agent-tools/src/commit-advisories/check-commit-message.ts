@@ -43,10 +43,10 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { sync as crossSpawnSync } from 'cross-spawn';
 
+import { isEntryModule } from '../core/entry-module.js';
 import { parseArgs, resolveMessage } from './commit-message-intake.js';
 import { commitlintArgs, exitCodeForCommitlintStatus } from './commitlint-verdict.js';
 
@@ -105,8 +105,6 @@ function main(): never {
   process.exit(checkCommitMessage(process.argv.slice(2)));
 }
 
-const currentFilePath = fileURLToPath(import.meta.url);
-
-if (process.argv[1] === currentFilePath) {
+if (isEntryModule(import.meta.url, process.argv[1])) {
   main();
 }

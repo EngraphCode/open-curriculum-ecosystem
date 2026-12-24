@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 
-import { fileURLToPath } from 'node:url';
-
 export {
   classifyFitnessZone,
   CRITICAL_RATIO,
@@ -19,11 +17,10 @@ export {
   worstZone,
 } from './index.js';
 
+import { isEntryModule } from '../core/entry-module.js';
 import { runPracticeFitnessCheck } from './index.js';
 
-const currentFilePath = fileURLToPath(import.meta.url);
-
-if (process.argv[1] === currentFilePath) {
+if (isEntryModule(import.meta.url, process.argv[1])) {
   const exitCode = await runPracticeFitnessCheck();
   process.exit(exitCode);
 }

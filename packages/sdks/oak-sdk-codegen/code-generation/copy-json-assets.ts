@@ -8,7 +8,8 @@
  * (`principles.md` §Testing; ADR-078).
  */
 
-import { dirname, join, relative, resolve } from 'node:path';
+import { realpathSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { FileSystemPort } from '../src/io/file-system-port.js';
@@ -74,7 +75,8 @@ export async function copyJsonAssets(
 const entrypointPath = process.argv[1];
 const modulePath = fileURLToPath(import.meta.url);
 
-if (entrypointPath !== undefined && resolve(entrypointPath) === modulePath) {
+// Real paths, so that it also runs where the checkout is reached through a link.
+if (entrypointPath !== undefined && realpathSync(entrypointPath) === realpathSync(modulePath)) {
   const packageRoot = fileURLToPath(new URL('../', import.meta.url));
   await copyJsonAssets(join(packageRoot, 'src'), join(packageRoot, 'dist'), nodeFileSystem);
 }

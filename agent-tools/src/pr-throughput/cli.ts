@@ -21,8 +21,8 @@ import {
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 
+import { isEntryModule } from '../core/entry-module.js';
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
 import type { GhCommandExecutor } from '../pr-watch/gh.js';
 
@@ -217,16 +217,6 @@ function realDeps(): PrThroughputDeps {
   };
 }
 
-function isCliEntryPoint(): boolean {
-  const entryPoint = process.argv[1];
-
-  if (entryPoint === undefined) {
-    return false;
-  }
-
-  return import.meta.url === pathToFileURL(path.resolve(entryPoint)).href;
-}
-
-if (isCliEntryPoint()) {
+if (isEntryModule(import.meta.url, process.argv[1])) {
   process.exitCode = runPrThroughput(process.argv.slice(2), realDeps());
 }

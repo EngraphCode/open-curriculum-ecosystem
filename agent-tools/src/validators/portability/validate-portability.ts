@@ -17,8 +17,7 @@
  * found (or `--fix` was not used to regenerate the projections).
  */
 
-import { fileURLToPath } from 'node:url';
-
+import { isEntryModule } from '../../core/entry-module.js';
 import { isJsonObject } from '../../core/json.js';
 import { resolveRepoRoot } from '../../core/repo-root.js';
 import {
@@ -164,8 +163,7 @@ const stats = `${validatedCanonicalPaths.length} canonical skills, ${ruleStats},
 
 export { reportPortabilityValidation } from './portability-report.js';
 
-const currentFilePath = fileURLToPath(import.meta.url);
-if (process.argv[1] === currentFilePath) {
+if (isEntryModule(import.meta.url, process.argv[1])) {
   const exitCode = reportPortabilityValidation(stats, writtenPaths, issues);
   if (exitCode !== 0) {
     process.exit(exitCode);

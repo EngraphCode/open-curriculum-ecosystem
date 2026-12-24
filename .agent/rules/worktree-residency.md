@@ -331,8 +331,12 @@ The primary checkout's pre-push hook gates the WHOLE working tree, and its
 pre-commit hook lints every workspace changed in it, so any seat's dirty or
 failing file can block every seat's commits and pushes from the primary — a resident lane commits and pushes from its own
 worktree instead, and the contention class disappears. Operational note for
-worktree pushes: give the push a 600s timeout — the 120s default kills the
-hook suite mid-run and produces an ambiguous write.
+worktree pushes: the seat sets no time limit on a push, because a timeout kills
+the hook suite mid-run and produces an ambiguous write. The push runs where no
+tool timeout can end it, with output and exit code in a log, and the seat waits
+for the exit line with a Monitor re-armed at each expiry (a Monitor lasts at most
+30 minutes, so the push does not run inside one). At each expiry the seat looks
+whether the push still runs, so that a stuck one is seen.
 
 ## Enforcement
 

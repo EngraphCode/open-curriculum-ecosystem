@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -78,6 +78,8 @@ export function runPackageManagerVersionGuard() {
   return result;
 }
 
-if (process.argv[1] === SCRIPT_PATH) {
+// Real paths, so that it also runs where the checkout is reached through a link.
+const entryPath = process.argv[1];
+if (entryPath !== undefined && realpathSync(entryPath) === realpathSync(SCRIPT_PATH)) {
   process.exitCode = runPackageManagerVersionGuard().exitCode;
 }

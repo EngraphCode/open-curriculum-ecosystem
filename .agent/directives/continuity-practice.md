@@ -206,7 +206,8 @@ The component's responsibilities are deliberately narrow:
 - capture surprises and corrections in the field notes;
 - run the consolidation gate.
 
-It does not imply full review, commit, push, or deep convergence.
+It does not imply full review or deep convergence. It commits and pushes only
+what makes the session's own work and records safe.
 
 ### Deep Consolidation Loop
 
