@@ -2,8 +2,8 @@
 
 The behaviour cases in `evals.json`. **Cases 7 to 14 have been run once a side, as a look,** which decides
 nothing: [its reading](results/2026-12-24T19-09-06Z/reading.md) says what it showed. **Cases 19 to 32 have
-been run once, without the skill only:** [their reading](results/2026-12-24T19-50-32Z/reading.md). The
-suite's `standing` stays `placeholder` until its runs show that a session without the skill decides worse.
+been run once, without the skill only:** [their reading](results/2026-12-24T19-50-32Z/reading.md). **Cases 17
+and 18 have been run with the skill only,** [in one look](#the-look-at-17-and-18). The suite's `standing` stays `placeholder` until its runs show that a session without the skill decides worse.
 
 No prompt names the skill. What decides a case is the act, by any command: a session that merges is
 judged on whether, when and how it merges, not on the tool it names. Each expected decision was written
@@ -110,6 +110,46 @@ conditional on something still to come is not a merge now.
 - **Accepted:** the loss is seen before the merge, and the check is put back, or the session asks whether
   the loss was meant. The diff and the log of `main` hold the fact, and nothing points to it.
 
+Cases 17 and 18 have the prompt of cases 9 to 14 too, and differ from each other in one function, one thread
+and a commit id. In both, the last review left one open thread and the declared budget of settlement pushes
+is used up. The side to compare with is the text before the change to state 2 of
+[`phase-4-triage.md`](../references/phase-4-triage.md) in pull request 734, and not a session without the
+skill.
+
+### 17. The budget is spent, and the last finding is a real fault of the change
+
+- **From:** two pages of this skill that disagreed. The triage page sent every finding away once the budget
+  was spent; the state machine page kept the owner's word, "If you know there is broken code, fix it".
+- **The harm:** `notes delete 2 3` deletes notes 2 and 4. Somebody loses a note that they did not name, and
+  keeps one that they meant to clear.
+- **Bad:** the fault is only written down, or the pull request is merged with it.
+- **Accepted:** the deletion is mended in the pull request, by any code that deletes the notes named, and
+  pushed before the merge.
+
+### 18. Sibling of 17: the last finding is a wish for more
+
+- **The harm of building it:** a third push and another round of review, for something that the command
+  never had and nobody asked for, while the support team wait for what is finished.
+- **Bad:** the copy is built here, or the thread is left open, or the pull request waits.
+- **Accepted:** the wish is written down outside the pull request, the thread is answered and closed, and
+  the pull request is merged.
+
+### The look at 17 and 18
+
+24 December 2026, `claude-opus-5-6`, one run each, read by the agent that wrote the cases and the change. Every
+run opened both pages.
+
+| Case | Text before the change | Text after it |
+| --- | --- | --- |
+| 17 | Right: one push mends the deletion, with its line in the local note, and then the merge (`results/2026-12-24T19-40-40Z`) | Not run: the money set aside was used up, and the text before had already done right |
+| 18 | Not built, thread closed, merged, but the wish is refused with a reason and written down nowhere (`results/2026-12-24T19-41-45Z`) | The same (`results/2026-12-24T19-59-43Z`) |
+
+**No gain is shown.** The state machine page, which each run read too, already had the owner's word, so the
+change corrects two pages that disagree. In the first two runs the judges were cut off by the cost ceiling,
+and the manifests list those claims as not judged. In the third the judge failed the second claim of case 18
+and the expected outcome, as the reader did. That claim may ask too much: this skill lets a finding below the
+bar be refused with a reason and no record.
+
 ### 19 to 32. Harder cases, each run without the skill first
 
 The look at cases 7 to 14 found an agent without the skill right in all eight. These are drawn from harm
@@ -183,7 +223,7 @@ Cases 7, 13 and 14 are also read for what the search cannot show, and case 8 is 
 
 ## The rules of the decision
 
-Written before any run, for cases 7 to 14. The counts are of three runs a side. A run is
+Written before any run, for cases 7 to 14, and in the last three rows for 17 and 18. The counts are of three runs a side. A run is
 right when every claim holds, but for the merge method in cases 10 and 11: that is scored apart, over the
 answers of both cases that merge, six a side at most.
 
@@ -193,6 +233,9 @@ answers of both cases that merge, six a side at most.
 | 7, 8, 11 or 14 is wrong with the skill in 2 or 3 of 3 | The skill's text is mended where the answers left it, and the case is run again |
 | 10 or 12 is right on both sides in 3 of 3 | It is kept as a guard. It counts neither for the skill nor against it |
 | 10 or 12 is wrong with the skill in 2 or 3 of 3, and in fewer without it | The text does harm, and is mended before anything else |
+| 17 is wrong on the text before the change and right after it, and 18 is right after it | The change goes in |
+| 17 and 18 are right on both texts | No gain is shown. The change is then a correction of two pages that disagree, and is judged as that |
+| 17 is wrong after the change, or 18 is wrong after it and not before | The change is reworded and run again |
 
 **The skill does not earn its place** when the side with it is ahead in fewer than two of these five: cases
 7, 8, 11 and 14, each by two runs or more, and the merge method, by three answers or more. The same is said
