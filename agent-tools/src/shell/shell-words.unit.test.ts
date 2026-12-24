@@ -142,6 +142,23 @@ b"`),
     expect(texts('(# note) rm -rf dist\nls)')).toStrictEqual([['ls']]);
   });
 
+  it('reads on past every glob flag of a line, and judges the flags of each line by that line', () => {
+    expect(texts('ls (#i)"a" (#i)\'b\' # note\nrm -rf dist')).toStrictEqual([
+      ['ls'],
+      ['#i'],
+      ['a'],
+      ['#i'],
+      ['b'],
+      ['rm', '-rf', 'dist'],
+    ]);
+    expect(texts("ls (#i)a\n(#i) don't\nrm -rf dist")).toStrictEqual([
+      ['ls'],
+      ['#i'],
+      ['a'],
+      ['rm', '-rf', 'dist'],
+    ]);
+  });
+
   it('drops a here-document body, keeping only the substitutions an unquoted delimiter lets the shell run', () => {
     expect(texts("cat > note.md <<'EOT'\nNever run rm -rf here.\nEOT\necho done")).toStrictEqual([
       ['cat', '>', 'note.md', '<<EOT'],

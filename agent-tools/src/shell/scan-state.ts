@@ -32,6 +32,8 @@ export interface ScanState {
   nested: string[];
   /** The rest of the line is already carried as nested commands, since shells part on where a span ended. */
   restNested: boolean;
+  /** The end of the last line found to close every quote it opens after a glob flag, so that it is read for that once. */
+  quotesCloseUntil: number;
   heredocs: Heredoc[];
 }
 
@@ -45,6 +47,7 @@ export function startScan(): ScanState {
     literal: false,
     literalFrom: null,
     restNested: false,
+    quotesCloseUntil: 0,
     nested: [],
     heredocs: [],
   };
