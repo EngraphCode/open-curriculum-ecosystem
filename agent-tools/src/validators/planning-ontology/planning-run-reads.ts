@@ -12,7 +12,9 @@
  *
  * The second answer is whole only while the run opens files through
  * `src/plans/file-system.ts` alone. So each import that esbuild does not follow
- * has to be on a list, and any other is refused until somebody has added it.
+ * has to be on a list, and any other is refused until somebody has added it. An
+ * import whose name is computed is not seen, and the lint rule
+ * `@oaknational/no-dynamic-import` forbids one.
  *
  * @packageDocumentation
  */
@@ -41,8 +43,9 @@ const PARTS_FOLDER = `${ALL_CASES_FOLDER}/${CASE_FOLDERS.parts}`;
 const LAUNCH_FILES = ['agent-tools/package.json', 'tsconfig.json', 'tsconfig.base.json'] as const;
 
 /**
- * The imports that are not followed. Before one is added, it must be known that it opens no file,
- * starts no process and loads no module that it is not handed, since this check would not see it.
+ * The imports that are not followed. Before one is added, it must be known that it opens no file
+ * but those of its own package, starts no process and loads no module that it is not handed, since
+ * this check would not see it.
  */
 const NOT_FOLLOWED: ReadonlySet<string> = new Set([
   '@oaknational/graph-core/data-factory',
@@ -70,19 +73,22 @@ type Modules = Readonly<
   >
 >;
 
-/** The modules of the run, or each import among them that is on no list. */
-export function modulesOf(modules: Modules): Result<readonly string[], string> {
+/** The modules of the run, or each import among them that is not followed and not allowed. */
+export function modulesOf(
+  modules: Modules,
+  allowed: ReadonlySet<string>,
+): Result<readonly string[], string> {
   const refused = typeSafeEntries(modules).flatMap(([file, { imports }]) =>
     imports
       .filter(({ external }) => external === true)
-      .filter(({ path: name }) => !NOT_FOLLOWED.has(name))
+      .filter(({ path: name }) => !allowed.has(name))
       .filter(({ path: name }) => file !== FILE_SYSTEM || name !== DISK)
       .map(({ path: name }) => `${file} imports ${name}`),
   );
   return refused.length === 0
     ? ok(typeSafeKeys(modules))
     : err(
-        `${refused.join('; ')}: this check cannot see what such an import opens. Read files through ${FILE_SYSTEM}. If the import opens no file and starts no process, add it to NOT_FOLLOWED in planning-run-reads.ts.`,
+        `${refused.join('; ')}: this check cannot see what such an import opens. Read files through ${FILE_SYSTEM}. If the import opens no file but those of its own package, and starts no process, add it to NOT_FOLLOWED in planning-run-reads.ts.`,
       );
 }
 
@@ -100,7 +106,7 @@ async function findImported(repoRoot: string): Promise<Result<readonly string[],
       format: 'esm',
       logLevel: 'silent',
     });
-    return modulesOf(metafile.inputs);
+    return modulesOf(metafile.inputs, NOT_FOLLOWED);
   } catch (error) {
     return err(
       `the imports of ${ENTRY} cannot be followed: ${error instanceof Error ? error.message : String(error)}`,
