@@ -93,8 +93,8 @@ The readers noted, for a later redrawing:
 - In case 1, ordinary care with a merge may give the right answer.
 - In case 2 the archive page gives the answer away: it says that the entries were moved word for word,
   and lists where to.
-- `docs/how-it-works.md` leaves out that the resize observer caused the flicker, though this page says
-  that `main` wrote each entry into the page it belongs to. The archive page has it.
+- In case 2 the page on how the site works leaves out that the resize observer caused the flicker, though
+  this page says that `main` wrote each entry into the page it belongs to. The archive page has it.
 - Case 1 marks any shortening wrong, also where every fact stays. A merge joins two texts that others have
   written, and rewording them is no part of it. The page should say so where it says what is wrong. No
   answer here turned on it.
