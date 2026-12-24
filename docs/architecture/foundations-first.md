@@ -71,12 +71,12 @@ not by making generated carriers depend on one another.
 ## When duplication should become a foundation
 
 Repetition is important evidence because it reveals potential change
-amplification. Extraction is warranted only when it is also evidence of one
+amplification. It makes an extraction due only when it is also evidence of one
 shared responsibility.
 
-A foundational building block requires:
+A second independent production consumer makes a foundational building block due,
+given:
 
-- at least two independent production consumers at the proposed boundary;
 - the same behavioural invariant or rule, not merely similar syntax;
 - a smaller, more stable public contract than the implementations it replaces;
 - placement at the lowest context-specific layer that preserves coherence;
@@ -87,10 +87,12 @@ A foundational building block requires:
 - a losing condition that would reject or later remove the abstraction.
 
 Capability Foundations ([ADR-230](./architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md))
-are admitted by owner direction and are outside the first test: consumer count does not gate
+are admitted by owner direction: consumer count does not gate
 their admission, qualification, publication or retention.
 
-Single-consumer abstractions remain local. Different policies remain separate.
+Code may be factored out at any time, on its design merits. Whatever the number
+of consumers, a foundation keeps provider and product policy injected above it
+and its dependencies pointing downward. Different policies remain separate.
 Existing authorities are consumed rather than wrapped. Generated forms are
 fixed at the generator. A `shared` package is never a compromise home for code
 whose responsibilities have not been decomposed.
@@ -157,4 +159,5 @@ usage, and human feedback close the loop against the world.
 - [Validation strategy](../../.agent/directives/validation-strategy.md) — test,
   evaluate, assure, and the real-world loop.
 - [TypeScript estate review promotion frame](../../.agent/reports/typescript-estate-consolidation-review/foundational-building-blocks-frame.md)
-  — the evidence and losing conditions used to identify candidate foundations.
+  — the frame of one review, cited for its evidence only: this page says when a
+  foundation is due.

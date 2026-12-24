@@ -60,7 +60,7 @@ describe('pushedRangeArgs', () => {
       expect.arrayContaining([
         '--redact=100',
         '--log-level=debug',
-        `--log-opts=--remerge-diff --no-color ${range}`,
+        `--log-opts=--remerge-diff --text --no-color ${range}`,
       ]),
     );
   });
