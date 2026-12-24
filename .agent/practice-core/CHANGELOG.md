@@ -8,8 +8,9 @@ Practice Core package.
 
 - **The change.** `practice.md` and `practice-bootstrap.md` no longer describe the older layers and
   lanes of plans; the host's planning skill says which kinds there are. PDR-121 says once, for every
-  record, what a lane or a promotion trigger means in a host with a planning ontology.
-- **Why.** Records sent work to `current/` and `future/` folders that such a host does not have.
+  record, what a lane, a promotion trigger or a row for work in the pending-graduations register
+  means in a host with a planning ontology, and PDR-060 what stands in place of a tooling backlog.
+- **Why.** Records sent work to folders and lists that such a host does not have.
 - **What a receiving repo does.** Adopt the text. A repo without a planning ontology keeps its lanes:
   the entry in PDR-121 does not speak to it.
 

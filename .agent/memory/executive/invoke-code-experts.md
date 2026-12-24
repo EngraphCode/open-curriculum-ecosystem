@@ -606,9 +606,8 @@ before relying on the review.
 - Report which required specialists were invoked.
 - For any not invoked, explicitly state `N/A` with justification.
 - Do not claim "comprehensive review" if required specialists were skipped without rationale.
-- Reviewer findings require explicit disposition. Accepted findings are
-  implementation work; rejected findings need written rationale; non-blocking
-  deferrals need deferral-honesty evidence and an owner-visible next action.
+- Every reviewer finding gets an explicit written disposition: acted on now,
+  placed in a named plan, or rejected with the reason.
 - Integrate reviewer dispositions before landing the artefact under review
   when the finding is blocking or when the finding affects live doctrine.
   Post-landing amendments need a fresh review loop and leave wrong doctrine
@@ -617,8 +616,7 @@ before relying on the review.
   blocking findings, hard gate failures, or rule failures. Non-blocking
   findings do not automatically block closure, but they still need a written
   disposition; triage is not silent deferral (`owner-triaged` means resolved,
-  explicitly rejected with rationale, or deliberately deferred with
-  owner-visible evidence).
+  placed in a named plan, or explicitly rejected with the reason).
 
 ### Review output names whose work it reviewed (owner directive, 2026-08-05)
 

@@ -76,8 +76,8 @@ had hidden.
 **Prior instance — scope separation** (distilled): the existing rule
 "separate in-scope findings from pre-existing issues. Fix in-scope,
 track pre-existing as gated follow-up" is the same principle applied to
-scope rather than to review findings. "Track as gated follow-up" is a
-legitimate home; "deferred without a gate" is not.
+scope rather than to review findings. The home of such an issue
+is a named plan; "deferred" without one is not a home.
 
 ## When to Apply
 
