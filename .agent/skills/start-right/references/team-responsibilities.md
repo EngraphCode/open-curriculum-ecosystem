@@ -100,7 +100,7 @@ event-driven monitors for the lifetime of the role:
 - the move-1 all-channels comms watcher, where move 1 arms one — commit intents and directed
   events arrive here;
 - a working-tree watcher — files becoming ready to commit;
-- a git-state watcher — HEAD movement and `.git/index.lock` contention.
+- a git-state watcher — HEAD movement and the live git processes, never the lock file.
 
 These monitors are _awareness_, the precondition for responding in time;
 do NOT mis-file them as ceremony and skip them, or the role is blind. The

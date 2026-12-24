@@ -30,9 +30,9 @@ Before presenting a plan for ratification, invoke required reviewers by
 substance: `assumptions-expert` for plan-readiness/proportionality,
 docs/onboarding reviewers for significant Practice or documentation
 changes, and technical specialists where the work shape requires them.
-State in the plan where the
+State in the plan where the six clauses of
 [`plan-body-first-principles-check`](../../../../rules/plan-body-first-principles-check.md)
-shape, landing-path, and vendor-literal clauses fire.
+fire.
 
 Ratification itself is the owner's act: present the sketch, receive the
 word, land the stamp of a `*.plan.md` node with `ratified_where` pointing

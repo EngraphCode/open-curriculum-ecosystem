@@ -102,8 +102,8 @@ Every commit reads one of the first two files, by checkout. Read the file for th
 
 Before opening the four-move protocol (`primary-queue.md`):
 
-1. `git status`, `git diff --staged`, then `git diff`, each in a call of
-   its own — understand what will be committed.
+1. `git status`, then the two reads that `stage-by-explicit-pathspec` orders
+   before staging, each in its own call — understand what will be committed.
 2. Do not run the quality gates before or beside the commit: the
    commit's own hook is the gate (owner, 2026-09-14, verbatim: "the
    commit triggers the gates, there is no point and a fair amount of
@@ -201,8 +201,11 @@ Additional prohibitions:
   `.husky` branch guard refuses it mechanically — the rule enumerates the
   hooks).
   Branch first; if commits are already stranded on local `main`, fetch,
-  `git branch <name> main`, and land that branch by a pull request; local
-  `main` then fast-forwards.
+  `git branch <name> main`, and read what it holds. Wanted work lands by a pull
+  request, merged with a merge commit, after which local `main` fast-forwards;
+  to discard commits that nobody wants, and that are not proven on the default
+  branch, needs the owner's authorisation
+  ([`worktree-hygiene`](../../../.agent/rules/worktree-hygiene.md)).
 - **Never** force-push to `main` / `master`.
 - **Never** amend a commit, pushed or not: the Claude Code settings and the Codex
   rules refuse it. Make a new commit instead

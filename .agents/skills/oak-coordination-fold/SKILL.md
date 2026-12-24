@@ -12,7 +12,7 @@ description: Fold the coordination branch to main, or cut one by its minted name
 
 ## Applicability
 
-Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, broadcast, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner, 2026-12-23). Invoked when the rotation rule's 72-hour trigger is reached and folding now makes sense (the trigger sets no deadline: the owner's word of 2026-12-01), at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
+Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, word to every other live seat, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner, 2026-12-23). Invoked when the rotation rule's 72-hour trigger is reached and folding now makes sense (the trigger sets no deadline: the owner's word of 2026-12-01), at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
 
 Executes the fold whose doctrine lives in
 [`coordination-branch-rotation`](../../../.agent/rules/coordination-branch-rotation.md)
@@ -73,9 +73,9 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    check by name each tracked file dirty at that moment
    (`git diff --name-only --diff-filter=d HEAD`), with
    `pnpm exec prettier --check --ignore-unknown -- <files>` and
-   `pnpm exec markdownlint-cli2 --no-globs -- <the Markdown files>`: the
-   pre-push gate's tracked-files checks read the working tree, so an
-   uncommitted edit to a tracked file fails the push, whoever made it.
+   `pnpm exec markdownlint-cli2 --no-globs -- <the Markdown files>`: a
+   push that runs the hook checks the working tree, so a fault in an
+   uncommitted edit to a tracked file fails it, whoever made the edit.
    This checks named files, as the pre-commit hook
    does; it is not a gate run (`coordination-branch-rotation` clause 5
    at the fold). Link and machine-local-path validation has no by-name

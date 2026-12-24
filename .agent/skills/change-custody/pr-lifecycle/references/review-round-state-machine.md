@@ -550,7 +550,8 @@ patch-id --verbatim` of each commit's diff from GitHub's compare
    reads CHANGES-REQUESTED and refuses, a block that guards against
    accident, not against the poster. A push unbinds a local review, so a
    new head is reviewed again, and one of a commit a rewritten history
-   dropped binds nothing. One by the bot that is edited, minimised or
+   dropped binds nothing. Neither ends a change request: it refuses until a
+   local review of the head is posted after it by the same reviewer. One by the bot that is edited, minimised or
    misshapen reads UNCLASSIFIED-EVIDENCE until a local review of the head
    is posted after it by the reviewer its head names (by any reviewer where
    it names none). A review on GitHub the reviewer set leaves out is not
@@ -666,8 +667,9 @@ create` on such a branch exits non-zero with "a pull request for branch …
    review (`--no-review-reason-file`).
    A change request holds the merge until its reviewer withdraws it, and
    reads CHANGES-REQUESTED before every other review verdict, the empty set
-   included; it is no wait, and the door refuses it. A bound local review
-   that requests changes holds beside it, read next. A reviewer's opinion
+   included; it is no wait, and the door refuses it. A local review
+   that requests changes holds beside it, read next, until the same reviewer
+   has reviewed the head (above). A reviewer's opinion
    is their latest review whose state, or state before a dismissal, is an
    approval or a change request. A person withdraws a change request only
    by their own later approval, since anyone holding the shared credential
