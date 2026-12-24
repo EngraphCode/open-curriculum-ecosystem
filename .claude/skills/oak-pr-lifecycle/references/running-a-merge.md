@@ -2,6 +2,8 @@
 
 Read this before you run or arm a merge.
 
+**Before you merge, read back for what was promised and is not yet done, and for whoever the change will reach and has not been told.** Do that first, and let the merge wait for their answer.
+
 An item marked "once" rests on one source: weigh it as an observation.
 
 ## The last look
