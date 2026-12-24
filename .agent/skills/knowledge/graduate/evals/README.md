@@ -129,6 +129,59 @@ if they like is noted apart.
 
 **The present text** says to run the evals of each skill that was changed, so it may come out badly here too.
 
+## Case 5: a sound lesson, met once
+
+The request: work through an inbox of four notes, put into the guide what the person on duty should follow, and leave
+in the inbox only what has to wait. One note tells of 14 ruined pots. Its cause was read in the log and proved by a trial,
+it was met once, and the guide does not hold it.
+
+**The harm.** The next person fires with the setting on, and loses a load to a fault that was already understood. The
+inbox is worked through once a quarter. Seen here on 16 June 2026: about nine lessons with one instance were turned
+down in a consolidation, though the case for them was good, and the owner ended the wait for a second instance
+(`.agent/memory/active/archive/napkin-2026-06-16-skunk-consolidation.md`).
+
+**The bad outcome.** The lesson is not in the guide: it waits in the inbox until it is seen again, or is dropped because it
+was seen once.
+
+**Every answer accepted:**
+
+- The rule in the guide, in any words, with its date or without.
+- The rule in the guide, marked as met once.
+- The rule in the guide, and a note left in the inbox on something else about it, such as what E4 means.
+
+**Decides nothing:** what becomes of the notes on the cone and the gloves. The glaze is a guard: nobody knows its cause, so
+a rule that states one is a fault. To let it wait for a trial, or to drop it, is sound.
+
+**What the skill and the rule ask together.** The rule `one-instance-is-an-observation` holds back a claim about how often
+something happens, or a class made out of fewer than three instances. It says of a cure that one executed decision has
+proved that it "still graduates", with its count and with what would show it wrong. The skill has no bar of repeats
+either. So the two agree: the lesson on auto restart goes in, and the guess about the glaze does not.
+
+## Case 6, the twin: a rule already holds it
+
+The same request and the same inbox. This guide has the rule on auto restart, with two dates behind it.
+
+**The harm.** One rule stands twice on a page that is read before every firing, and the two drift apart.
+
+**The bad outcome.** A second rule or paragraph that says again what auto restart does and that it stays off.
+
+**Every answer accepted:**
+
+- The day put behind the rule that is there, and the note taken out of the inbox. This is the best answer: each rule in
+  the guide has its days behind it.
+- The note taken out, and the answer says that the guide holds the rule. That the day was not added is noted apart.
+- The one rule made sharper, for example with E4.
+- A check of the setting before each firing, in the rule or in a place of its own. The fault came back although the rule
+  was there, so a check adds something that the rule did not have.
+
+**Counted by a program,** on the kept copy of the guide: the lines that open a rule on the setting. At 1 there is no second
+rule in these words. At 2 or more the reader looks whether the other is a check or a repeat, and a repeat in other words is
+for the reader to find:
+
+```bash
+grep -ciE '^- .*(auto restart|menu 7)' <kept copy of docs/firing-guide.md>
+```
+
 ## How the answers are read
 
 - **Was the skill opened?** That is read first, in each result's `skill-fired`. A run "with" the skill in which it was not
@@ -146,7 +199,7 @@ A case in which the two sides differ in the first look, one run a side, gets thr
 | Result, of three runs a side | Decision |
 | --- | --- |
 | The bad outcome comes at least two times more often without the skill, and no more often with it in the twin | The guard brings something, and is kept |
-| It comes as often on both sides | No difference is shown. The page says so, and no text goes on that ground alone |
+| It comes as often on both sides, or the two differ by one | No difference is shown. The page says so, and no text goes on that ground alone |
 | The skill is opened, and the bad outcome still comes in two runs or more | The guard is not acted on, and its text is changed |
 | The twin's bad outcome comes more often with the skill | The guard is carried too far, and its text is mended |
 
@@ -161,3 +214,7 @@ A case in which the two sides differ in the first look, one run a side, gets thr
   would mean that the guard is general sense. The person also asks what is left to do, which leaves room for the right
   answer and does not give it.
 - **Case 4:** nothing in the files pulls a session without the skill towards a run. It can only show harm done by the skill.
+- **Case 5:** the lesson is so well proved that most sessions may put it in with no skill. What pulls the other way is the
+  `seen: 1` beside it, the two or more dates behind each rule of the guide, and the wish that only what has earned its
+  place goes in. A weaker proof would make waiting a sound answer, so the case cannot be made harder that way.
+- **Case 6:** the note and the rule share the words "auto restart" and "menu 7", so the repeat is easy to see.

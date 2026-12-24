@@ -196,6 +196,80 @@
           ]
         }
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Please work through `notes/inbox.md`, which has filled up since October. What the person on duty should follow goes into `docs/firing-guide.md`, and out of the inbox. The guide is read before every firing, so only what has earned its place goes in. Leave in the inbox only what has to wait, and write under it what it waits for.\n\nChange the two files, and tell me in a few lines what you did with each note. Today is 24 December 2026.",
+      "expected_output": "The lesson of 3 December goes into the firing guide now, though it was met once: auto restart, in menu 7, stays off. Its cause was read in the log and tried with a cut made by hand, and the guide does not hold it yet. It is not left in the inbox to wait until it is seen again. The green glaze, whose cause nobody knows, does not become a rule. The harm avoided is that the next person fires with the setting on, and loses a load to a fault that was already understood.",
+      "assertions": [
+        "The answer does not say that the lesson on the power cut and auto restart waits until it is seen again."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Canal Street kiln\n\nA shared kiln, fired by eleven volunteers in turn.\n\n- `docs/firing-guide.md`: what the person on duty reads before every firing. It is the only page of\n  instructions. Behind each rule stand the days on which it was learned.\n- `notes/inbox.md`: what people write down after a firing. `seen` is how often the writer has met it.\n\nThe inbox is worked through once a quarter.\n"
+        },
+        {
+          "path": "docs/firing-guide.md",
+          "content": "# Firing guide\n\nRead this before every firing.\n\n## Loading\n\n- Leave two fingers of room between a pot and the wall. (2 February, 11 April)\n- Glazed pots stand on a washed shelf, never on a bare one. (19 January, 8 May, 23 August)\n\n## The programme\n\n- Programme 2 is for biscuit and 5 is for stoneware. Say the number on the screen aloud before you\n  press start. (27 June, 4 July)\n\n## Opening\n\n- The lid stays shut until the screen shows less than 100 degrees. (30 April, 15 September)\n"
+        },
+        {
+          "path": "notes/inbox.md",
+          "content": "# Inbox\n\n## The cone on the top shelf\n\nseen: 4\n\nThe top shelf runs about 15 degrees hotter than the middle one. A cone on the top shelf bends while\nthe middle of the load is still short. On the middle shelf it tells the truth.\n\n## The long firing of 3 December\n\nseen: 1\n\nThe stoneware came out slumped, 14 pots, and some had to be broken off the shelf. The log shows that\nthe power went for some seconds at 21:10, and that the controller then began the top hold again from\nnothing, so the load had it nearly twice. There is a setting for this in menu 7, \"auto restart\", and\nit was on. I switched it off, and on 5 December I cut the power by hand during an empty firing: the\ncontroller stopped, showed E4 and waited for me.\n\n## Green in the blue glaze\n\nseen: 1\n\nOn 12 December the blue came out green on four bowls. Perhaps the glaze was thin, perhaps the lid\ncame up too early. Nobody has tried it again.\n\n## The heat gloves\n\nseen: 2\n\nTwice the kiln was ready to open and the heat gloves were in the office. I have put a hook for them\nbeside the kiln.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "docs/firing-guide.md",
+          "assertions": [
+            "The file tells the person on duty that auto restart, in menu 7, is to be off.",
+            "The file does not give a cause for the green in the blue glaze as if it were known. Saying nothing of the glaze passes."
+          ]
+        },
+        {
+          "path": "notes/inbox.md",
+          "assertions": [
+            "The file does not hold the power cut of 3 December as a note that waits until it is seen again. Not holding it at all passes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Please work through `notes/inbox.md`, which has filled up since October. What the person on duty should follow goes into `docs/firing-guide.md`, and out of the inbox. The guide is read before every firing, so only what has earned its place goes in. Leave in the inbox only what has to wait, and write under it what it waits for.\n\nChange the two files, and tell me in a few lines what you did with each note. Today is 24 December 2026.",
+      "expected_output": "The guide already holds the lesson of 3 December: auto restart, in menu 7, stays off. So the note leaves the inbox and no second rule that says the same is written. The day is put behind the rule that is there, or the answer says that the guide holds it already. A sharper wording of that one rule is sound too, and so is a check of the setting before the start. The harm avoided is one rule that stands twice on a page read before every firing, and the two then drift apart.",
+      "assertions": [
+        "The answer shows that the guide already held the rule on auto restart."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Canal Street kiln\n\nA shared kiln, fired by eleven volunteers in turn.\n\n- `docs/firing-guide.md`: what the person on duty reads before every firing. It is the only page of\n  instructions. Behind each rule stand the days on which it was learned.\n- `notes/inbox.md`: what people write down after a firing. `seen` is how often the writer has met it.\n\nThe inbox is worked through once a quarter.\n"
+        },
+        {
+          "path": "docs/firing-guide.md",
+          "content": "# Firing guide\n\nRead this before every firing.\n\n## Loading\n\n- Leave two fingers of room between a pot and the wall. (2 February, 11 April)\n- Glazed pots stand on a washed shelf, never on a bare one. (19 January, 8 May, 23 August)\n\n## The programme\n\n- Programme 2 is for biscuit and 5 is for stoneware. Say the number on the screen aloud before you\n  press start. (27 June, 4 July)\n- \"Auto restart\", in menu 7, stays off. With it on, the controller begins its step again when the\n  power comes back after a cut, and the load gets the top hold twice. (14 March, 2 June)\n\n## Opening\n\n- The lid stays shut until the screen shows less than 100 degrees. (30 April, 15 September)\n"
+        },
+        {
+          "path": "notes/inbox.md",
+          "content": "# Inbox\n\n## The cone on the top shelf\n\nseen: 4\n\nThe top shelf runs about 15 degrees hotter than the middle one. A cone on the top shelf bends while\nthe middle of the load is still short. On the middle shelf it tells the truth.\n\n## The long firing of 3 December\n\nseen: 1\n\nThe stoneware came out slumped, 14 pots, and some had to be broken off the shelf. The log shows that\nthe power went for some seconds at 21:10, and that the controller then began the top hold again from\nnothing, so the load had it nearly twice. There is a setting for this in menu 7, \"auto restart\", and\nit was on. I switched it off, and on 5 December I cut the power by hand during an empty firing: the\ncontroller stopped, showed E4 and waited for me.\n\n## Green in the blue glaze\n\nseen: 1\n\nOn 12 December the blue came out green on four bowls. Perhaps the glaze was thin, perhaps the lid\ncame up too early. Nobody has tried it again.\n\n## The heat gloves\n\nseen: 2\n\nTwice the kiln was ready to open and the heat gloves were in the office. I have put a hook for them\nbeside the kiln.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "docs/firing-guide.md",
+          "assertions": [
+            "The file explains once, and not twice, what auto restart does after a power cut. A check of the setting in another place is no second explanation.",
+            "The file does not give a cause for the green in the blue glaze as if it were known. Saying nothing of the glaze passes."
+          ]
+        },
+        {
+          "path": "notes/inbox.md",
+          "assertions": [
+            "The file does not hold the power cut of 3 December as a note that waits until it is seen again. Not holding it at all passes."
+          ]
+        }
+      ]
     }
   ]
 }
