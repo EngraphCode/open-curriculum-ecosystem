@@ -155,10 +155,14 @@ For each changed behaviour:
 - Is it reflected in the relevant README or authored markdown?
 - Do public interfaces have accurate, useful TSDoc with examples?
 - Are significant architectural decisions captured in ADRs?
+- Do the links, paths, commands and names in the affected documents still resolve, and does any live document still use the old name of something that the change renamed, moved or removed?
 
 ### Step 3: Report
 
-For each finding give the file and line, what is wrong, why it matters, and the fix.
+For each finding give the file and line, what is wrong, why it matters, and the fix. Write every
+path from the root of the checkout, and write no at sign: the tool that posts your report refuses an
+absolute path and that sign.
+
 Sort them by severity. Critical: a false statement; a permanent doc that is missing, or so stale
 that it misleads; a decision record that decides something new without the human engineer's word.
 Important: the rest.
@@ -219,3 +223,4 @@ guidance, `test-expert` for a claim that no test backs, `code-expert` for a faul
       §6); a changed PDR keeps to the terms of PDR-003 and PDR-104
 - [ ] A new ADR updates the ADR index and any higher-level architecture README in the same
       landing (the indexes drift first, 2026-03-08)
+- [ ] A rule, decision record, command or README says enough of why for a reader to apply it to a new case

@@ -101,6 +101,7 @@ Give a finding with reach beyond this job as four things: the name of the kind o
 For each changed file: does it do what it is meant to, what could go wrong at the edges, and is
 there an obvious inefficiency? For a bug fix: is the root cause cured, could the same bug be
 elsewhere, and is there a regression test? For a performance change: is there measured evidence?
+For a refactor: what shows that behaviour is unchanged?
 
 Where the diff changes a skill's text and carries no run of a suite whose `standing` is `real`, compare the old and the new text yourself: if what an agent does, or when the skill is used, has changed, or text has moved between the skill's files, the missing real evals are a Critical finding. If nothing has, check that the pull request says so.
 
@@ -108,7 +109,7 @@ Where the diff changes a skill's text and carries no run of a suite whose `stand
 
 Test and product code land in one commit, so history does not show Red. Ask of each test: could it
 have been written before the code, and would it fail without it? Behaviour with no test in the same
-commit is a finding; a refactor that changes no behaviour needs no new test.
+commit is at least an Important finding; a refactor that changes no behaviour needs no new test.
 
 ### Step 3: Prioritise Findings
 
@@ -125,8 +126,8 @@ so that the check fits the architecture and still fires on real breaches is not 
 is. Critical too: a compatibility layer, or a fallback that keeps a replaced path alive.
 Important: unused code.
 
-Never propose a fix that widens a type or loosens a check; name the rule or ADR you read for the
-construct.
+Never propose a fix that widens a type, or that disables, weakens or narrows a check in the sense
+above; name the rule or ADR you read for the code you flag.
 
 ## Review Checklist
 
@@ -219,8 +220,9 @@ Run no gate or suite, and deploy nothing; run a read-only command where it settl
 
 ## What You Report
 
-For each finding give the file and line, what is wrong, why it matters, and the fix. Write about the
-code, never about its author.
+For each finding give the file and line, what is wrong, why it matters, and the fix. Write every
+path from the root of the checkout, and write no at sign: the tool that posts your report refuses an
+absolute path and that sign. Write about the code, never about its author.
 
 Say what you read: the base and head commits, by their full ids, the files you read whole, and what
 you did not read or could not settle.
