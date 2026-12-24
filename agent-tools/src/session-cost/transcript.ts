@@ -12,82 +12,109 @@ import { z } from 'zod';
 import { errorCodeOf } from '../core/error-code.js';
 import { parseJsonLine } from '../core/parse-json-line.js';
 import type { SkillUseFileSystem } from '../skill-use/file-system.js';
-import type { Use } from './tokens.js';
-import { platformName, time, usage, usesOf } from './usage.js';
+import { platformName, time, usage, usedBy, type Used } from './usage.js';
 
-/** A row of a model call. A call can be several rows, all with its key. */
-export interface CallRow {
-  readonly kind: 'call';
+interface Placed {
   readonly uuid: string;
   readonly at: string;
-  readonly key: string;
-  /** None where the row gives no usage. */
-  readonly uses: readonly Use[] | undefined;
+  /** The session that wrote the row, where it says so. */
+  readonly session: string | undefined;
 }
 
 /** A row that a count needs. */
 export type Row =
-  | CallRow
-  | {
+  // A row of a model call. A call can be several rows, all with its key.
+  | (Placed & {
+      readonly kind: 'call';
+      readonly key: string;
+      /** None where the row gives no usage. */
+      readonly used: Used | undefined;
+    })
+  | (Placed & {
       readonly kind: 'user';
-      readonly uuid: string;
-      readonly at: string;
       readonly isMeta: boolean;
       /** The size of its text, in Unicode code points. */
       readonly characters: number;
-    }
-  | { readonly kind: 'cut'; readonly uuid: string; readonly at: string }
-  | { readonly kind: 'derived'; readonly earlier: readonly (string | null)[] }
+      /** The agent whose start or end it tells of. A teammate, which is a session, is none. */
+      readonly agent: string | undefined;
+    })
+  | (Placed & { readonly kind: 'cut' })
+  // The sessions that this one comes from; none where the row cannot be read.
+  | { readonly kind: 'derived'; readonly origins: readonly Origin[] | undefined }
   | { readonly kind: 'other' };
 
 const OTHER: Row = { kind: 'other' };
 
+const placed = { uuid: z.string(), timestamp: time, sessionId: platformName.nullish() };
+
+const placeOf = (row: z.output<z.ZodObject<typeof placed>>): Placed => ({
+  uuid: row.uuid,
+  at: row.timestamp,
+  session: row.sessionId ?? undefined,
+});
+
 const assistantRow = z
   .object({
-    uuid: z.string(),
-    timestamp: time,
+    ...placed,
     requestId: z.string().nullish(),
     message: z.object({ id: z.string(), model: platformName, usage: usage.nullish() }),
   })
-  .transform(({ uuid, timestamp, requestId, message }): Row => {
-    const { id, model, usage: used } = message;
-    const uses = used ? usesOf(model, used) : undefined;
+  .transform((row): Row => {
+    const { id, model, usage: given } = row.message;
     return model === '<synthetic>'
       ? OTHER
-      : { kind: 'call', uuid, at: timestamp, key: `${id} ${requestId ?? ''}`, uses };
+      : {
+          kind: 'call',
+          ...placeOf(row),
+          key: `${id} ${row.requestId ?? ''}`,
+          used: usedBy(model, given),
+        };
   });
 
 const blocks = z.array(z.object({ type: z.string(), text: z.string().optional() }));
 
 const userRow = z
   .object({
-    uuid: z.string(),
-    timestamp: time,
+    ...placed,
     isMeta: z.boolean().nullish(),
     message: z.object({ content: z.union([z.string(), blocks]) }),
+    toolUseResult: z
+      .object({ agentId: z.string(), status: z.string().nullish() })
+      .optional()
+      .catch(undefined),
   })
-  .transform(({ uuid, timestamp, isMeta, message: { content } }): Row => {
+  .transform((row): Row => {
+    const { content } = row.message;
     const texts =
       typeof content === 'string'
         ? [content]
         : content.filter(({ type }) => type === 'text').map(({ text }) => text ?? '');
     const characters = texts.reduce((sum, text) => sum + [...text].length, 0);
-    return { kind: 'user', uuid, at: timestamp, isMeta: isMeta === true, characters };
+    const told = row.toolUseResult;
+    const agent = told?.status === 'teammate_spawned' ? undefined : told?.agentId;
+    return { kind: 'user', ...placeOf(row), isMeta: row.isMeta === true, characters, agent };
   });
 
-const cutRow = z
-  .object({ uuid: z.string(), timestamp: time })
-  .transform(({ uuid, timestamp }): Row => ({ kind: 'cut', uuid, at: timestamp }));
+const cutRow = z.object(placed).transform((row): Row => ({ kind: 'cut', ...placeOf(row) }));
 
 /** The ways in which a session goes on from another and so holds a copy of its calls. */
-const GOES_ON = new Set(['fork', 'branch', 'resume']);
+const GOES_ON = ['fork', 'branch', 'resume'] as const;
+
+const origin = z
+  .object({
+    id: platformName.nullable(),
+    // The other ways copy no call. A way that is not known here might.
+    via: z.enum([...GOES_ON, 'clear', 'compact', 'launch', 'subprocess']),
+  })
+  .transform(({ id, via }) => ({ id, via, isCopied: GOES_ON.some((way) => way === via) }));
+
+/** A session that another comes from, and how. */
+export type Origin = z.output<typeof origin>;
 
 const derivedRow = z
-  .object({ sessions: z.array(z.object({ id: z.string().nullable(), via: z.string() })) })
-  .transform(({ sessions }): Row => {
-    const earlier = sessions.filter(({ via }) => GOES_ON.has(via)).map(({ id }) => id);
-    return { kind: 'derived', earlier };
-  });
+  .object({ sessions: z.array(origin) })
+  .transform(({ sessions }): Row => ({ kind: 'derived', origins: sessions }))
+  .catch({ kind: 'derived', origins: undefined });
 
 const READERS = new Map<string, z.ZodType<Row>>([
   ['assistant', assistantRow],

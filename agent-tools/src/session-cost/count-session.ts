@@ -6,10 +6,9 @@
  */
 
 import { compareText } from '../skill-use/compare-text.js';
-import type { Compaction } from './compactions.js';
 import type { AgentRows, SessionRows } from './read-session.js';
-import type { Use } from './tokens.js';
-import type { Row } from './transcript.js';
+import type { Origin, Row } from './transcript.js';
+import type { Used } from './usage.js';
 
 /** The times that are counted: from the first, which is in it, until the second, which is not. */
 export interface Window {
@@ -17,12 +16,16 @@ export interface Window {
   readonly until: string | undefined;
 }
 
+/** What each of some calls used; none for a call that gives no usage. */
+export type Calls = readonly (Used | undefined)[];
+
 /** What one session or agent used. */
 export interface Counted {
   readonly turns: number;
   /** How many times its context was cut. */
   readonly cuts: number;
-  readonly uses: readonly Use[];
+  /** Its turns and its compaction calls. */
+  readonly calls: Calls;
 }
 
 /** What an agent used. */
@@ -40,10 +43,14 @@ export interface SessionCount {
   /** In the order of their starts. */
   readonly agents: readonly CountedAgent[];
   /** The compaction calls that name nobody whose file is here. */
-  readonly nobody: { readonly calls: number; readonly uses: readonly Use[] };
+  readonly nobody: Calls;
   readonly lastRow: string | undefined;
-  readonly callsWithNoUsage: number;
-  readonly compactionsWithNoUsage: number;
+  /** How many agents its rows name that have no file. */
+  readonly agentsWithNoFile: number;
+  /** How many calls in its agents' files belong to each other session. */
+  readonly elsewhere: ReadonlyMap<string, number>;
+  readonly origins: readonly Origin[];
+  readonly claimedBy: readonly string[];
   readonly unreadable: readonly string[];
 }
 
@@ -53,16 +60,16 @@ const isWork = (row: Row): row is Extract<Row, { at: string }> =>
 
 interface Call {
   readonly at: string;
-  readonly uses: readonly Use[] | undefined;
+  readonly used: Used | undefined;
 }
 
 /** The calls that are not counted yet. A call is of the time of its first row, and its last usage counts. */
 function newCalls(rows: readonly Row[], counted: Set<string>): readonly Call[] {
   const calls = new Map<string, Call>();
   const fresh = rows.filter((row) => row.kind === 'call').filter(({ key }) => !counted.has(key));
-  for (const { key, at, uses } of fresh) {
+  for (const { key, at, used } of fresh) {
     const before = calls.get(key);
-    calls.set(key, { at: before?.at ?? at, uses: uses ?? before?.uses });
+    calls.set(key, { at: before?.at ?? at, used: used ?? before?.used });
   }
   for (const key of calls.keys()) {
     counted.add(key);
@@ -82,23 +89,30 @@ const lastOf = (rows: readonly { readonly at: string }[]): string | undefined =>
     .toSorted(compareText)
     .at(-1);
 
+/** How many calls belong to each session that they name. */
+function bySession(rows: SessionRows['elsewhere']): ReadonlyMap<string, number> {
+  const calls = new Map(rows.map(({ key, session = '' }) => [key, session]));
+  const counts = new Map<string, number>();
+  for (const session of calls.values()) {
+    counts.set(session, (counts.get(session) ?? 0) + 1);
+  }
+  return counts;
+}
+
 /** Count a session within a window. An agent with nothing in the window is left out. */
 export function countSession(session: SessionRows, window: Window): SessionCount {
   const isIn = ({ at }: { readonly at: string }): boolean =>
     at >= (window.from ?? '') && at < (window.until ?? '~');
-  const ids = new Set(['main', ...session.agents.map(({ id }) => id)]);
   const compactions = session.compactions.filter(isIn);
-  const usesOf = (wanted: (compaction: Compaction) => boolean): readonly Use[] =>
-    compactions.filter(wanted).flatMap(({ uses }) => uses ?? []);
+  const compactionsOf = (isWanted: (owner: string | undefined) => boolean): Calls =>
+    compactions.filter(({ owner }) => isWanted(owner)).map(({ used }) => used);
   const keys = new Set<string>();
-  let callsWithNoUsage = 0;
   const count = (id: string, rows: readonly Row[]): Counted => {
-    const calls = newCalls(rows, keys).filter(isIn);
-    callsWithNoUsage += calls.filter(({ uses }) => uses === undefined).length;
+    const turns = newCalls(rows, keys).filter(isIn);
     return {
-      turns: calls.length,
+      turns: turns.length,
       cuts: rows.filter((row) => row.kind === 'cut' && isIn(row)).length,
-      uses: [...calls.flatMap(({ uses }) => uses ?? []), ...usesOf(({ owner }) => owner === id)],
+      calls: [...turns.map(({ used }) => used), ...compactionsOf((owner) => owner === id)],
     };
   };
   const main = count('main', session.main);
@@ -115,20 +129,20 @@ export function countSession(session: SessionRows, window: Window): SessionCount
       briefCharacters: brief?.kind === 'user' ? brief.characters : undefined,
     };
   });
-  const isNobodys = ({ owner }: Compaction): boolean => owner === undefined || !ids.has(owner);
-  const rows = [session.main, ...session.agents.map((agent) => agent.rows)].flat().filter(isWork);
+  const ids = new Set(['main', ...session.agents.map(({ id }) => id)]);
+  const rows = [session.main, ...session.agents.map((agent) => agent.rows)].flat();
+  const named = rows.flatMap((row) => (row.kind === 'user' && isIn(row) ? (row.agent ?? []) : []));
   const isOpen = window.from === undefined && window.until === undefined;
   return {
     id: session.id,
     main,
-    agents: agents.filter(({ first, uses }) => isOpen || first !== undefined || uses.length > 0),
-    nobody: {
-      calls: compactions.filter((call) => isNobodys(call) && call.uses !== undefined).length,
-      uses: usesOf(isNobodys),
-    },
-    lastRow: lastOf([...rows, ...compactions].filter(isIn)),
-    callsWithNoUsage,
-    compactionsWithNoUsage: compactions.filter(({ uses }) => uses === undefined).length,
+    agents: agents.filter(({ first, calls }) => isOpen || first !== undefined || calls.length > 0),
+    nobody: compactionsOf((owner) => owner === undefined || !ids.has(owner)),
+    lastRow: lastOf([...rows.filter(isWork), ...compactions].filter(isIn)),
+    agentsWithNoFile: new Set(named.filter((id) => !session.filed.has(id))).size,
+    elsewhere: bySession(session.elsewhere.filter(isIn)),
+    origins: session.origins,
+    claimedBy: session.claimedBy,
     unreadable: session.unreadable,
   };
 }

@@ -12,10 +12,11 @@ import { z } from 'zod';
 import { parseJsonLine } from '../core/parse-json-line.js';
 import type { SkillUseFileSystem } from '../skill-use/file-system.js';
 import { readCompactions, type Compaction } from './compactions.js';
-import { ownRows, readTranscript, type Row } from './transcript.js';
+import { claimsOn, originsOf } from './origins.js';
+import { ownRows, readTranscript, type Origin, type Row, type RowsRead } from './transcript.js';
 import { platformName } from './usage.js';
 
-/** An agent below the session, with the rows that are its own. */
+/** An agent below the session, with the rows that are its own and this session's. */
 export interface AgentRows {
   readonly id: string;
   readonly type: string;
@@ -30,6 +31,14 @@ export interface SessionRows {
   readonly main: readonly Row[];
   readonly agents: readonly AgentRows[];
   readonly compactions: readonly Compaction[];
+  /** The ids of all agents that have a file. */
+  readonly filed: ReadonlySet<string>;
+  /** The sessions that it says it comes from. */
+  readonly origins: readonly Origin[];
+  /** The sessions that say that it goes on from them, where it names none itself. */
+  readonly claimedBy: readonly string[];
+  /** The rows of calls in its agents' files that belong to other sessions. */
+  readonly elsewhere: readonly Extract<Row, { kind: 'call' }>[];
   /** The places of the rows that could not be read. */
   readonly unreadable: readonly string[];
 }
@@ -45,66 +54,44 @@ const AGENT_FILE = /^agent-([\w-]+)\.jsonl$/u;
 
 interface AgentFile {
   readonly id: string;
+  /** The session whose folder holds it. */
+  readonly session: string;
   readonly folder: string;
   readonly file: string;
 }
 
-/** The agents' files in a folder and below it. A file that is a link belongs to another session. */
-async function agentFiles(fs: SkillUseFileSystem, folder: string): Promise<readonly AgentFile[]> {
+/** The agents' files in a folder and below it. A link stands for a file of an earlier session. */
+async function agentFiles(
+  fs: SkillUseFileSystem,
+  session: string,
+  folder: string,
+): Promise<readonly AgentFile[]> {
   const found: AgentFile[] = [];
   for (const name of (await fs.listFiles(folder)) ?? []) {
     const id = AGENT_FILE.exec(name)?.[1];
     if (id !== undefined) {
-      found.push({ id, folder, file: `${folder}/${name}` });
+      found.push({ id, session, folder, file: `${folder}/${name}` });
     }
   }
   for (const name of (await fs.listDirectories(folder)) ?? []) {
-    found.push(...(await agentFiles(fs, `${folder}/${name}`)));
+    found.push(...(await agentFiles(fs, session, `${folder}/${name}`)));
   }
   return found;
-}
-
-/** The rows of each file, in the order given, and the places of those that could not be read. */
-interface Transcripts {
-  readonly files: readonly (readonly Row[])[];
-  readonly unreadable: readonly string[];
 }
 
 async function readTranscripts(
   fs: SkillUseFileSystem,
   paths: readonly string[],
-): Promise<Result<Transcripts, string>> {
-  const files: (readonly Row[])[] = [];
-  const unreadable: string[] = [];
+): Promise<Result<readonly RowsRead<Row>[], string>> {
+  const files: RowsRead<Row>[] = [];
   for (const file of paths) {
     const read = await readTranscript(fs, file);
     if (!read.ok) {
       return read;
     }
-    files.push(read.value.rows);
-    unreadable.push(...read.value.unreadable);
+    files.push(read.value);
   }
-  return ok({ files, unreadable });
-}
-
-/** Read the sessions that this one goes on from, or say why no figure can be given. */
-async function readEarlier(
-  fs: SkillUseFileSystem,
-  project: string,
-  id: string,
-  main: readonly Row[],
-): Promise<Result<Transcripts, string>> {
-  const named = main.findLast((row) => row.kind === 'derived')?.earlier ?? [];
-  const names = named.filter((one) => one !== id).map((one) => `${one ?? ''}.jsonl`);
-  const there = new Set(await fs.listFiles(project));
-  return names.every((name) => there.has(name))
-    ? readTranscripts(
-        fs,
-        names.map((name) => `${project}/${name}`),
-      )
-    : err(
-        'The session goes on from another, whose file is not in the folder, so the calls that were copied from it cannot be told from its own, and no figure is given.',
-      );
+  return ok(files);
 }
 
 async function readMeta(
@@ -116,43 +103,49 @@ async function readMeta(
 }
 
 const runOf = (folder: string): string | undefined =>
-  path.basename(path.dirname(folder)) === 'workflows' ? path.basename(folder) : undefined;
+  path.basename(path.dirname(folder)) === 'workflows'
+    ? (platformName.safeParse(path.basename(folder)).data ?? 'name-not-known')
+    : undefined;
 
-/** Each agent with its rows. A fork agent's are those that whoever started it does not have. */
+type AgentRead = AgentFile & Pick<RowsRead<Row>, 'rows'>;
+
+/**
+ * Each agent with its rows of one session. An agent that a later session carries on writes into the
+ * earlier session's file, so a row belongs to the session that it names, and one that names none to
+ * the session whose folder holds the file. A fork agent's rows are those that whoever started it
+ * does not have.
+ */
 async function toAgents(
   fs: SkillUseFileSystem,
-  files: readonly AgentFile[],
-  read: Transcripts,
+  session: string,
+  files: readonly AgentRead[],
   main: readonly Row[],
 ): Promise<readonly AgentRows[]> {
-  const rowsOf = new Map(files.map(({ id }, place) => [id, read.files[place] ?? []]));
+  const rowsOf = new Map(files.map(({ id, rows }) => [id, rows]));
   const agents: AgentRows[] = [];
   for (const file of files) {
     const { agentType, isFork, parentAgentId } = await readMeta(fs, file);
     const starter = rowsOf.get(parentAgentId ?? '') ?? main;
-    agents.push({
-      id: file.id,
-      type: agentType ?? 'type-not-known',
-      run: runOf(file.folder),
-      rows: ownRows(rowsOf.get(file.id) ?? [], isFork === true ? starter : []),
-    });
+    const rows = ownRows(file.rows, isFork === true ? starter : []).filter(
+      (row) => 'uuid' in row && (row.session ?? file.session) === session,
+    );
+    if (rows.length > 0 || file.session === session) {
+      agents.push({
+        id: file.id,
+        type: agentType ?? 'type-not-known',
+        run: runOf(file.folder),
+        rows,
+      });
+    }
   }
   return agents;
 }
 
-/** The whole id of the one session whose id starts as given. */
-async function findSession(
-  fs: SkillUseFileSystem,
-  project: string,
-  given: string,
-): Promise<Result<string, string>> {
-  const names = ((await fs.listFiles(project)) ?? []).filter(
-    (name) => name.startsWith(given) && name.endsWith('.jsonl'),
-  );
-  const [name] = names;
-  return name === undefined || names.length > 1
-    ? err(`${String(names.length)} transcripts in the folder have an id that starts so.`)
-    : ok(path.basename(name, '.jsonl'));
+/** The ids of the sessions that have a transcript in the folder. */
+async function sessionsIn(fs: SkillUseFileSystem, project: string): Promise<readonly string[]> {
+  return ((await fs.listFiles(project)) ?? [])
+    .filter((name) => name.endsWith('.jsonl') && platformName.safeParse(name).success)
+    .map((name) => path.basename(name, '.jsonl'));
 }
 
 /**
@@ -167,38 +160,74 @@ export async function readSession(
   project: string,
   given: string,
 ): Promise<Result<SessionRows, string>> {
-  const found = await findSession(fs, project, given);
-  if (!found.ok) {
-    return found;
+  const sessions = await sessionsIn(fs, project);
+  const matches = sessions.filter((session) => session.startsWith(given));
+  const [id] = matches;
+  if (id === undefined || matches.length > 1) {
+    return err(`${String(matches.length)} transcripts in the folder have an id that starts so.`);
   }
-  const id = found.value;
   const main = await readTranscript(fs, `${project}/${id}.jsonl`);
   if (!main.ok) {
     return main;
   }
-  const earlier = await readEarlier(fs, project, id, main.value.rows);
-  if (!earlier.ok) {
-    return earlier;
+  const origins = originsOf(id, main.value.rows, sessions);
+  if (!origins.ok) {
+    return origins;
   }
-  const subagents = `${project}/${id}/subagents`;
-  const files = await agentFiles(fs, subagents);
-  const below = await readTranscripts(
-    fs,
-    files.map(({ file }) => file),
-  );
-  if (!below.ok) {
-    return below;
+  const isDerived = main.value.rows.some(({ kind }) => kind === 'derived');
+  const below = await readBelow(fs, project, id, main.value, origins.value);
+  return below.ok
+    ? ok({
+        ...below.value,
+        id,
+        origins: origins.value,
+        claimedBy: isDerived ? [] : await claimsOn(fs, project, id, sessions),
+      })
+    : below;
+}
+
+/** Read what stands below the main transcript, and tell the session's own rows from others'. */
+async function readBelow(
+  fs: SkillUseFileSystem,
+  project: string,
+  id: string,
+  main: RowsRead<Row>,
+  origins: readonly Origin[],
+): Promise<Result<Omit<SessionRows, 'id' | 'origins' | 'claimedBy'>, string>> {
+  const idsOf = (some: readonly Origin[]): readonly string[] => [
+    ...new Set(some.flatMap((origin) => origin.id ?? [])),
+  ];
+  const copied = idsOf(origins.filter(({ isCopied }) => isCopied));
+  const files: AgentFile[] = [];
+  for (const session of [...idsOf(origins), id]) {
+    files.push(...(await agentFiles(fs, session, `${project}/${session}/subagents`)));
   }
-  const compactions = await readCompactions(fs, subagents);
+  const read = await readTranscripts(fs, [
+    ...copied.map((session) => `${project}/${session}.jsonl`),
+    ...files.map(({ file }) => file),
+  ]);
+  if (!read.ok) {
+    return read;
+  }
+  const compactions = await readCompactions(fs, `${project}/${id}/subagents`);
   if (!compactions.ok) {
     return compactions;
   }
-  const parts = [main.value, earlier.value, below.value, compactions.value];
+  const earlier = read.value.slice(0, copied.length).flatMap(({ rows }) => rows);
+  const below = files.map((file, place) => ({
+    ...file,
+    rows: read.value[copied.length + place]?.rows ?? [],
+  }));
   return ok({
-    id,
-    main: ownRows(main.value.rows, earlier.value.files.flat()),
-    agents: await toAgents(fs, files, below.value, main.value.rows),
+    main: ownRows(main.rows, earlier),
+    agents: await toAgents(fs, id, below, main.rows),
     compactions: compactions.value.rows,
-    unreadable: parts.flatMap(({ unreadable }) => unreadable),
+    filed: new Set(files.map((file) => file.id)),
+    elsewhere: below
+      .filter(({ session }) => session === id)
+      .flatMap(({ rows }) => rows)
+      .filter((row) => row.kind === 'call')
+      .filter(({ session }) => session !== undefined && session !== id),
+    unreadable: [main, ...read.value, compactions.value].flatMap(({ unreadable }) => unreadable),
   });
 }

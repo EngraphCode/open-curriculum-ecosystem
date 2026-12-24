@@ -4,12 +4,12 @@
  * @packageDocumentation
  */
 
-import type { CountedAgent, SessionCount, Window } from './count-session.js';
+import type { Calls, CountedAgent, SessionCount, Window } from './count-session.js';
 import {
-  byModel,
   dollarsOf,
   PRICES_READ_ON,
   TOKEN_KINDS,
+  tokensIn,
   withoutPrice,
   type Use,
 } from './tokens.js';
@@ -18,22 +18,49 @@ const PLACES_SHOWN = 5;
 
 const number = (value: number): string => value.toLocaleString('en-GB');
 
-const counted = (value: number, one: string): string =>
-  `${number(value)} ${one}${value === 1 ? '' : 's'}`;
+const counted = (value: number, one: string, more = `${one}s`): string =>
+  `${number(value)} ${value === 1 ? one : more}`;
 
-function money(uses: readonly Use[]): string {
+const usesIn = (calls: Calls): readonly Use[] => calls.flatMap((call) => call?.uses ?? []);
+
+/** The uses of each model, in the order in which the models first come. */
+const byModel = (uses: readonly Use[]): readonly (readonly [string, readonly Use[]])[] =>
+  [...new Set(uses.map(({ model }) => model))].map((model) => [
+    model,
+    uses.filter((use) => use.model === model),
+  ]);
+
+/** What the calls cost. A sum that leaves something out says so, and what. */
+function money(calls: Calls, alsoOut: readonly string[] = []): string {
+  const uses = usesIn(calls);
+  const noUsage = calls.filter((call) => call === undefined).length;
+  const dearer = calls.filter((call) => call?.isDearer === true).length;
+  const searches = calls.reduce((sum, call) => sum + (call?.searches ?? 0), 0);
+  const out = [
+    ...byModel(withoutPrice(uses)).map(
+      ([model, some]) => `${counted(tokensIn(some), 'token')} of ${model} that have no price`,
+    ),
+    ...(noUsage > 0 ? [`${counted(noUsage, 'call')} with no usage`] : []),
+    ...(dearer > 0 ? [`the extra price of ${counted(dearer, 'call')} (fast or US-only)`] : []),
+    ...(searches > 0 ? [`the price of ${counted(searches, 'web search', 'web searches')}`] : []),
+    ...alsoOut,
+  ];
   const dollars = `$${dollarsOf(uses).toFixed(2)}`;
-  return withoutPrice(uses).length === 0 ? dollars : `${dollars} and tokens with no price`;
+  return out.length === 0 ? dollars : `at least ${dollars}, without ${out.join(', ')}`;
 }
 
 const tokenLines = (uses: readonly Use[]): readonly string[] =>
-  byModel(uses).map(({ model, tokens }) => {
-    const kinds = TOKEN_KINDS.map((kind) => `${kind} ${number(tokens[kind])}`);
-    return `  ${model}: ${kinds.join(', ')}`;
+  byModel(uses).map(([model, some]) => {
+    const kinds = TOKEN_KINDS.map((kind) => ({
+      kind,
+      tokens: tokensIn(some.filter((use) => use.kind === kind)),
+    })).filter(({ kind, tokens }) => kind !== 'cache write of unknown kind' || tokens > 0);
+    const shown = kinds.map(({ kind, tokens }) => `${kind} ${number(tokens)}`).join(', ');
+    return `  ${model}: ${shown}`;
   });
 
 function agentLine(agent: CountedAgent): string {
-  const { id, type, run, first, last, turns, briefCharacters, cuts, uses } = agent;
+  const { id, type, run, first, last, turns, briefCharacters, cuts, calls } = agent;
   return [
     `  ${id}`,
     type,
@@ -44,58 +71,77 @@ function agentLine(agent: CountedAgent): string {
       ? 'no brief'
       : `brief of ${counted(briefCharacters, 'character')}`,
     `context cut ${counted(cuts, 'time')}`,
-    money(uses),
+    money(calls),
   ].join('  ');
 }
 
-function unreadableLine(places: readonly string[]): string {
-  const line = `- Rows that could not be read, and are not counted: ${number(places.length)}`;
+function unreadableLines(places: readonly string[]): readonly string[] {
   const more = places.length - PLACES_SHOWN;
   const shown = [
     ...places.slice(0, PLACES_SHOWN),
     ...(more > 0 ? [`and ${number(more)} more`] : []),
   ].join('; ');
-  return places.length === 0 ? `${line}.` : `${line} (${shown}).`;
+  return places.length === 0
+    ? []
+    : [`- Rows that could not be read, and are not counted: ${number(places.length)} (${shown}).`];
 }
 
-function noteLines(count: SessionCount, all: readonly Use[]): readonly string[] {
-  const unpriced = withoutPrice(all);
+/** What is out of the sum though no call tells of it. */
+const unseen = ({ unreadable, agentsWithNoFile }: SessionCount): readonly string[] => [
+  ...(unreadable.length > 0 ? [`${counted(unreadable.length, 'row')} that could not be read`] : []),
+  ...(agentsWithNoFile > 0 ? [`${counted(agentsWithNoFile, 'agent')} with no file`] : []),
+];
+
+/** What is said of the other sessions, whose calls are not in the sum. */
+function otherSessionLines({ origins, claimedBy, elsewhere }: SessionCount): readonly string[] {
+  const ids = new Set(origins.flatMap(({ id }) => id ?? []));
+  const waysOf = (id: string): string =>
+    [...new Set(origins.filter((origin) => origin.id === id).map(({ via }) => via))].join(', ');
   return [
-    `- So far: the last row counted is of ${count.lastRow ?? 'no time, since there is none'}.`,
-    `- List price at the standard speed, and not a bill. The price table is of ${PRICES_READ_ON}.`,
-    ...(unpriced.length === 0
-      ? ['- Models that have no price: none.']
-      : ['- Models that have no price. The sum is without them:', ...tokenLines(unpriced)]),
-    unreadableLine(count.unreadable),
-    `- Calls with no usage, counted as turns and not in the money: ${number(count.callsWithNoUsage)}.`,
-    `- Compaction calls with no usage: ${number(count.compactionsWithNoUsage)}.`,
-    '- The platform also makes calls that no transcript holds. They are not here.',
-    '- A last time minus a first time holds waits, so it is no working time.',
+    '- Earlier sessions, teammates and sessions that this one started are not in this sum.',
+    ...[...ids].map((id) => `- It comes from session ${id} (${waysOf(id)}), counted apart.`),
+    ...claimedBy.map(
+      (id) =>
+        `- Session ${id} says that this one goes on from it, and this one does not. Calls copied from it may be in this sum.`,
+    ),
+    ...[...elsewhere].map(
+      ([id, calls]) =>
+        `- Calls in its agents' files that belong to session ${id}, and are not in this sum: ${number(calls)}.`,
+    ),
   ];
 }
 
 /** The lines of a count. */
 export function printCount(count: SessionCount, { from, until }: Window): readonly string[] {
   const { main, agents, nobody } = count;
-  const agentUses = agents.flatMap(({ uses }) => uses);
+  const agentCalls = agents.flatMap(({ calls }) => calls);
+  const all = [...main.calls, ...agentCalls, ...nobody];
+  const unpriced = withoutPrice(usesIn(all));
   const turns = agents.reduce((sum, agent) => sum + agent.turns, 0);
-  const all = [...main.uses, ...agentUses, ...nobody.uses];
   const isOpen = from === undefined && until === undefined;
   return [
     `Session ${count.id}, so far`,
     ...(isOpen ? [] : [`Only from ${from ?? 'its start'} until before ${until ?? 'now'}`]),
     '',
-    `Main session: ${counted(main.turns, 'turn')}, context cut ${counted(main.cuts, 'time')}, ${money(main.uses)}`,
-    ...tokenLines(main.uses),
+    `Main session: ${counted(main.turns, 'turn')}, context cut ${counted(main.cuts, 'time')}, ${money(main.calls)}`,
+    ...tokenLines(usesIn(main.calls)),
     '',
     'Agents, in the order of their starts:',
     ...agents.map(agentLine),
     '',
-    `Agents together: ${counted(agents.length, 'agent')}, ${counted(turns, 'turn')}, ${money(agentUses)}`,
-    `Compaction calls that name nobody: ${number(nobody.calls)}, ${money(nobody.uses)}`,
-    `Sum: ${money(all)}`,
+    `Agents together: ${counted(agents.length, 'agent')}, ${counted(turns, 'turn')}, ${money(agentCalls)}`,
+    `Compaction calls that name nobody: ${number(nobody.length)}, ${money(nobody)}`,
+    `Sum: ${money(all, unseen(count))}`,
     '',
     'What this is, and what it lacks:',
-    ...noteLines(count, all),
+    `- So far: the last row counted is of ${count.lastRow ?? 'no time, since there is none'}.`,
+    `- List price at the standard speed, and not a bill. The price table is of ${PRICES_READ_ON}.`,
+    ...(unpriced.length === 0
+      ? []
+      : ['- Tokens that have no price. The sum is without them:', ...tokenLines(unpriced)]),
+    ...unreadableLines(count.unreadable),
+    ...otherSessionLines(count),
+    '- The platform also makes calls that no transcript holds. They are not here.',
+    '- A last time minus a first time holds waits, so it is no working time.',
   ];
 }

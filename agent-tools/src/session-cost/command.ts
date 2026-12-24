@@ -49,6 +49,17 @@ function readTime(text: string | undefined, flag: string): Result<string | undef
   return time.ok ? ok(new Date(time.value).toISOString()) : time;
 }
 
+function readWindow(from: string | undefined, until: string | undefined): Result<Window, string> {
+  const start = readTime(from, '--from');
+  const end = readTime(until, '--until');
+  if (!start.ok || !end.ok) {
+    return err('--from and --until each take a time with its zone, such as 2027-01-04T10:00:00Z.');
+  }
+  return (start.value ?? '') < (end.value ?? '~')
+    ? ok({ from: start.value, until: end.value })
+    : err('--from must be before --until.');
+}
+
 interface Asked {
   readonly session: string;
   readonly project: string;
@@ -65,12 +76,8 @@ function readArguments([session = '', ...args]: readonly string[]): Result<Asked
   if (!SESSION_ID.test(session) || project === undefined) {
     return err('Give first a session id, or six characters or more of its start, and --project.');
   }
-  const start = readTime(from, '--from');
-  const end = readTime(until, '--until');
-  if (!start.ok || !end.ok) {
-    return err('--from and --until each take a time with its zone, such as 2027-01-04T10:00:00Z.');
-  }
-  return ok({ session, project, window: { from: start.value, until: end.value } });
+  const window = readWindow(from, until);
+  return window.ok ? ok({ session, project, window: window.value }) : window;
 }
 
 /** Run the command. */

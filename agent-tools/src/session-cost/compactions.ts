@@ -8,17 +8,16 @@ import { ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import type { SkillUseFileSystem } from '../skill-use/file-system.js';
-import type { Use } from './tokens.js';
 import { readRows, type RowsRead } from './transcript.js';
-import { platformName, time, usage, usesOf } from './usage.js';
+import { platformName, time, usage, usedBy, type Used } from './usage.js';
 
 /** A compaction call. */
 export interface Compaction {
   readonly at: string;
   /** An agent's id, or `main`; none where the call names nobody. */
   readonly owner: string | undefined;
-  /** None where the record gives no usage. */
-  readonly uses: readonly Use[] | undefined;
+  /** None where the record gives no usage, as for a call that was broken off. */
+  readonly used: Used | undefined;
 }
 
 const sentSchema = z.object({
@@ -33,7 +32,7 @@ const recordRow = z.object({
   attachment: z
     .object({
       sent: sentSchema.optional(),
-      came: z.object({ requestId: z.string(), usage: usage.nullish() }).optional(),
+      came: z.object({ requestId: z.string().nullish(), usage: usage.nullish() }).optional(),
     })
     .nullish(),
 });
@@ -61,14 +60,14 @@ function ownerOf({ from }: z.output<typeof sentSchema>): string | undefined {
   return run === undefined ? undefined : (run.agentId ?? 'main');
 }
 
-/** The calls of a record, each once by its request. An answer to nothing sent is not readable. */
+/** The calls of a record, each once by its request where it names one. An answer to nothing sent is not readable. */
 function callsOf({ rows, unreadable }: RowsRead<RecordRow>, name: string): RowsRead<Compaction> {
   const byUuid = new Map(rows.map((row) => [row.uuid, row]));
   const calls = new Map<string, Compaction>();
   const unmatched: string[] = [];
   for (const row of rows) {
     const came = row.attachment?.came;
-    if (came === undefined || calls.has(came.requestId)) {
+    if (came === undefined) {
       continue;
     }
     const sent = sentFor(row, byUuid);
@@ -76,13 +75,14 @@ function callsOf({ rows, unreadable }: RowsRead<RecordRow>, name: string): RowsR
       unmatched.push(`${name} row ${String(row.number)}`);
       continue;
     }
-    const uses = came.usage ? usesOf(sent.model, came.usage) : undefined;
-    calls.set(came.requestId, { at: row.timestamp, owner: ownerOf(sent), uses });
+    const key = came.requestId ?? row.uuid;
+    const used = usedBy(sent.model, came.usage) ?? calls.get(key)?.used;
+    calls.set(key, { at: row.timestamp, owner: ownerOf(sent), used });
   }
   return { rows: [...calls.values()], unreadable: [...unreadable, ...unmatched] };
 }
 
-/** Read the compaction calls of a session, each once by its request. */
+/** Read the compaction calls of a session. */
 export async function readCompactions(
   fs: SkillUseFileSystem,
   subagents: string,
