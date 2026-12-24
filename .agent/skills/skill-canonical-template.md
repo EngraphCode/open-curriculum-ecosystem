@@ -213,41 +213,9 @@ Every skill has evals. That means:
 
 ### The test of a real suite
 
-1. **The case comes from a real failure:** one seen in a session, one seen on
-   the skill's earlier text, or a tempting act this repository forbids.
-2. **The prompt is the situation as an agent meets it.** It does not name the
-   skill or hand over the answer.
-3. **The session without the skill tried, and decided worse.** Where a change
-   is tested, that is the session with the earlier text (step 9 of
-   `.agent/plans/runbooks/skill-review.plan.md` says how to run it). Read that
-   side first, from a look with `--runs 1`, before the full run, `--runs 3`, is
-   paid for. If it did as well, the case shows nothing: redraw it, or do
-   without the skill. If it only said that the skill was missing, redraw the
-   case.
-4. **A person who never read the skill would call that answer worse,** for the
-   reason the assertion gives. An assertion makes one claim and uses no number
-   or term found only in the skill. A house command may be asserted, labelled a
-   guard: it is not proof that the skill helps.
-5. **A twin case shows where the skill should hold back.** Point 3 does not
-   apply to it: the session without the skill may do as well. It fails when the
-   session with the skill acts where it should not.
-6. **The expected decision is written first,** before any run, with the cases
-   the change should mend and the loss that would restore the earlier text. The
-   wording of the assertions is settled after the look, and says the same as
-   `expected_output`, or the result hangs on which of the two is read. Both
-   stand fixed before the run that counts.
-7. **The default judge model never decides alone.** A text search of the kept
-   answers decides where one can. A person, or a session that wrote neither the
-   skill nor the cases, reads the rest, on both sides.
-8. **The decision is written: keep, change or restore.** With three runs a
-   side, a difference of less than two counts for nothing. Two or more is a reason to
-   read the answers, not proof: moving a skill's text, with no word changed,
-   has shifted one case by three and another by two
-   (`.agent/skills/change-custody/pr-lifecycle/evals/README.md`). The decision
-   rests on the answers read, and says so.
-
-"No difference shown" is recorded as that, never as a pass. A run in which the
-skill did not load says nothing about whether it helps.
+The test, and what makes a case worth its price, have one home:
+`.agent/skills/lever-authoring/author-skills/references/how-a-case-is-written.md`.
+How a run is made and read is beside it, in `how-a-skill-is-tested.md`.
 
 ### When a skill changes
 

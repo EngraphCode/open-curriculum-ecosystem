@@ -1,38 +1,53 @@
 # What a skill may hold
 
-**A skill gives an agent, at the moment it starts a named activity, the steps, exact requirements and reasons that make it do that activity better than it would unaided.**
+**A skill gives an agent, at the moment it starts a named activity, the steps, exact requirements and reasons that make it do that activity better than it would unaided.** It earns its place by what nobody can guess: a rule of the house, or a guard against a harm that is named.
 
-**It earns its place by what nobody can guess:** a rule of the house, or a guard against a harm that is named.
-
-**A mode,** which is a way of thinking such as `metacognition`, `reason` or `concept-exploration`, **earns its place otherwise: by what it makes an agent ask itself before it decides.** It has sections of its own in place of Goal, Workflow and Done When.
+**A mode** is a way of thinking, such as `metacognition`, `reason` or `concept-exploration`. It has sections of its own in place of Goal, Workflow and Done When.
 
 ## It may not hold
 
-- **Advice that a present agent follows without being told.** This is asked of a mode as a whole, and never line by line.
+- **Advice that a present agent follows without being told.** This is asked of a mode as a whole.
 - **A requirement with no ground.** A ground is a harm that came or would come without it, a ruling of the human engineer's, or a protection that it upholds. An ordinary step needs none: it serves the Goal, and goes if the Goal is reached without it.
-- **A requirement that a check holds by itself.** Name the check where the agent has to know of it, and leave its numbers there.
-- **As its only home:** what binds when the activity is not under way, what does grave harm at a moment easily missed, or what binds one role alone. It would not be met.
-- **History:** dates, incidents, quotations, one-time orders. The reason stays, in one clause. The incident goes into the message of the commit.
-- **A second statement** of what another text says. Name that text, and the moment to open it. A guard is the exception: where several skills have a moment for it, it stands in full at each. Any other requirement has one skill that owns it, and the others name it at their step.
-- **Facts about one checkout, person or account.**
-- **What holds in one repository only, mixed in with the rest.** Steps and guards are written in words that hold wherever the Practice is followed. The paths, commands and product of one repository stand in one section or reference headed "Only in this repository", which a step opens, so that the rest can be carried elsewhere.
+- **A requirement that a check holds by itself,** unless it is a guard. Name the check where the agent has to know of it, and leave its numbers there.
+- **As its only home:** what binds when the activity is not under way, or what binds one role alone. It would not be met.
+- **History, facts about one checkout, person or account, and one-time orders.** The reason stays, in one clause, and the incident goes into the message of the commit.
+- **A second statement** of what another text says. One skill owns a requirement, and the others name that skill at their step. A guard stands in full at each.
+- **What holds in one repository only, mixed in with the rest.** The steps are written in words that hold wherever the Practice is followed, so that they can be carried elsewhere.
 
 ## Its form
 
-The [Agent Skills specification](https://agentskills.io/specification) settles the form. The Practice adds this, or is stricter:
+The specification that step 9 names settles the form. The valid skill is the generated copy, `SKILL.md`. The site's guides on [writing](https://agentskills.io/skill-creation/best-practices), [descriptions](https://agentskills.io/skill-creation/optimizing-descriptions), [evals](https://agentskills.io/skill-creation/evaluating-skills) and [scripts](https://agentskills.io/skill-creation/using-scripts) are advice: use them, and where one differs from this skill, this skill holds.
 
-- **The sections have fixed names and a fixed order,** so that a reader and a check can find them. The specification leaves the body free.
-- **The description is far shorter than it allows,** because a session is shown those of all skills at once, and that list has one limit.
-- **Its recommended sizes are limits here,** and the body is counted in characters and not in tokens, so that a check always gives the same answer.
-- **`evals/` stands beside its three folders,** and every skill has one.
+**The description** says what the skill produces, verb first; then `Use when`, with the situations in the words of somebody who meets them; then `Not for`, with the nearest neighbour's name.
+
+**The sections** stand in this order, and a skill's own may stand between them: Applicability, Goal, Before You Start, Workflow, Invariants, Done When, Failure Handling, Related. One that has no use is left out.
+
+**The Practice is stricter than the specification** in this, for reasons that are ours and not the human engineer's words:
+
+- **Sections have fixed names,** so that a reader and a check can find each.
+- **The description is far shorter,** because a session is shown those of all skills in one list.
+- **The recommended sizes are limits,** and the body is counted in characters, so that a check always gives the same answer. No limit is waived.
+- **A reference has at most 25,000 characters,** because an agent takes in the whole file for the one thing that it needs.
+- **One requirement has at most 300 characters,** and the Goal one paragraph.
+
+**`allowed-tools` is not used.** It lets a skill run tools without asking, and a permission is the human engineer's to give.
 
 ## Where its parts stand
 
-- **The body** holds what every use needs. On Claude Code, after a compaction, the body of a skill that was called has been seen to come back, and its references not.
-- **A reference** holds what one step needs in order to be done, or what serves one case. A runbook is a reference.
-- **The text names no platform.** What differs between them goes into a reference, and what a skill needs in order to run at all into the field `compatibility`.
-- **A program holds the limits** on the name, the description, the body and the number of skills. The reader holds the rest: 300 characters for one requirement, one paragraph for the Goal, 25,000 characters for a reference. A reference that every use must read counts with the body. No limit is waived.
-- **A skill older than this text** meets it when it is next rewritten. Until then a change to it adds no fault, and mends any contradiction in the passage that it touches, the stricter text holding.
+- **`references/`** holds what one step needs in order to be done, or what serves one case, such as a runbook. Each is linked from the body, and never only from another reference.
+- **`scripts/`** holds what a step runs. A script never waits for somebody to type, and its errors say what to do next.
+- **`assets/`** holds templates, and files that go into what the skill makes. A short example may stand at its step, and a long one is an asset.
+- **`evals/`** holds the suite. Every skill has one.
+- **A warning stands at the step where the slip is made,** and not in a list of slips.
+- **The text names no platform.** What differs between them goes into a reference, and what the skill cannot run without into the field `compatibility`.
+
+## What a step opens
+
+The path to a skill's own file starts at the skill's folder: `references/merge.md`. A link that leaves the folder is dead wherever the skill is carried alone. So ask of each thing that a step sends an agent to:
+
+1. **Does the step need it in order to be done?** Then it stands in the skill's folder, and the body links it.
+2. **Does it exist only in this repository,** such as a decision record or a page on a command? Then it is linked from the part "Only in this repository" and from nowhere else, and the step opens that part.
+3. **Do several skills need it?** Then one skill owns it, the one at whose moment it is used most. The others name that skill, and never a path into its folder. Nobody makes a second copy, but for a guard. A document that several skills open and none of them owns goes into the shared folder of references, and point 2 holds, since that folder is not carried with a skill.
 
 ## Steps, exact lines and principles
 
@@ -50,6 +65,6 @@ A principle that settles real cases in another kind of activity too belongs in t
 
 ## How an agent comes to it
 
-**By its description,** which is all that a session sees in the list. A mention in another skill does not open it.
+**By its description,** which is all that a session sees in the list. A mention in another skill may send an agent already at work to it, but the skill needs a route of its own as well.
 
-**Or by an instruction** in a text that the agent already has open: a directive, a definition, a brief, a hook's message, or a skill that opens or closes a session names the file's path at the step that uses it.
+**Or by an instruction** in a text that the agent already has open: a directive, a definition, a brief, a hook's message, or a skill that opens or closes a session names the file's path at the step that uses it. A rule is no route.

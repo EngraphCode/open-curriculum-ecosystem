@@ -20,7 +20,63 @@
     "should_trigger": false
   },
   {
-    "query": "Write a plan for moving the search service to the new index.",
+    "query": "Look at last week's test runs of the release skill and tell me what they cost.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our deploy skill never says to check who is on call. Add that.",
+    "should_trigger": true
+  },
+  {
+    "query": "The review skill does three jobs now. Should it be three skills?",
+    "should_trigger": true
+  },
+  {
+    "query": "I want the agents to stop closing tickets without a reason. Write that down somewhere so that they all do it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Here is a draft of a skill for handling refunds. Is anything in it not worth keeping?",
+    "should_trigger": true
+  },
+  {
+    "query": "Move the long table in the release skill out of the main file.",
+    "should_trigger": true
+  },
+  {
+    "query": "The new wording of the onboarding skill came out level with the old one in the test. Can we cut the paragraph?",
+    "should_trigger": true
+  },
+  {
+    "query": "Nobody's agent ever opens the backup skill when it should. Fix its description.",
+    "should_trigger": true
+  },
+  {
+    "query": "Commit the change to the release skill and push it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Open a pull request for the new refund skill.",
+    "should_trigger": false
+  },
+  {
+    "query": "Follow the deploy skill and put this version on staging.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a style guide for the people in our marketing team.",
+    "should_trigger": false
+  },
+  {
+    "query": "The linter has a rule against long functions. Raise its limit to 80 lines.",
+    "should_trigger": false
+  },
+  {
+    "query": "Go through this month's notes and decide which lessons are worth keeping for good.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which skill should I use to merge two branches that have drifted apart?",
     "should_trigger": false
   }
 ]

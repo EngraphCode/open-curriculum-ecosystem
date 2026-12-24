@@ -1,7 +1,7 @@
 ---
 name: author-skills
 classification: active
-description: "Write or change a skill: what earns a line in it, where a guard stands, how the change is tested. Use when adding, rewriting, cutting, splitting or merging a skill, or when asked for a new rule. Not for judging how skills were used (graduate)."
+description: "Write, change and test a skill. Use when adding, rewriting, cutting, splitting or merging one, or when asked for a new rule. Not for judging skill use (graduate)."
 ---
 
 # Author Skills
@@ -9,34 +9,39 @@ description: "Write or change a skill: what earns a line in it, where a guard st
 ## Applicability
 
 - **Use when**: a skill is added, rewritten, shortened, split or merged; a sentence is put into one or taken out; somebody asks for a new rule.
-- **Not for**: a typing slip or a broken link, where nothing that an agent is told to do changes; reading the record of how skills were used, and what follows from it (`graduate`).
+- **Not for**: a typing slip or a broken link, where nothing that an agent is told to do changes; reading the record of how skills were used (`graduate`).
 - **Right looks like**: each line tells an agent something that it could not have worked out, or guards against a harm that the line names.
-- **Wrong looks like**: sound advice that any agent follows anyway; a guard cut because a test came out level; a guard moved into a reference, or to whoever reviews; a changed text that nobody tried.
+- **Wrong looks like**: advice that any agent follows anyway; a guard cut because a test came out level; a changed text that nobody tried.
 
 ## Goal
 
 An agent that opens the skill does the named activity better than it would have done without it, and no line could go without something being lost.
 
-## Before You Start
-
-Read [`references/only-in-this-repository.md`](references/only-in-this-repository.md): the paths, commands, checks and readers here.
+**A guard** is a requirement whose breach can lose work, expose a secret, publish, cross a limit that the human engineer set, or weaken a protection. In doubt it is one. That an agent would mostly do it, that a check holds part of it, or that it stands elsewhere too, never takes it out.
 
 ## Workflow
 
-1. **Write down what went wrong,** or what a ruling of the human engineer's asks for, and which words of a skill would have changed it. If you find neither, change nothing and say so.
-2. **Find the skill whose moment it is:** the one that an agent has open when the act begins, not the one that shares the subject. Change that one before you propose another. A new skill waits for the human engineer's yes, and only he removes one.
-3. **Write no new rule.** What somebody asks for "as a rule" is written into a skill.
-4. **Ask of each line, new or old: what would a present agent do without it?** Where it would do the same, leave the line out. Where you do not know, try the situation without the line (step 9). A skill earns its place by what nobody can guess: a command, an order of steps, a name, a number, a habit of this house. **A way of thinking, such as `metacognition` or `reason`, is not put to this test line by line:** it earns its place as a whole, by what it makes an agent ask itself before it decides.
-5. **Before a line goes, ask whether it guards something.** It does if breaking it can lose work, expose a secret, publish, cross a limit that the human engineer set, or weaken a protection. A guard often reads like general advice, so look up why it was written. In doubt it is a guard. It stays, with its harm named in the same line. Only the human engineer's yes drops or weakens one.
-6. **Put each line at the step where its act begins.** What holds on every run stands in the body. A reference is one link from the body, never behind another reference, and holds what one step cannot be done without, or what serves one case: a page of things to know is passed over. After a session's memory is cut short, a platform may bring back the body and not its references, so a line that must hold late in a session stands in the body. A guard never stands only in a reference. It stays with whoever acts: moved to whoever reviews, it speaks after the act, and has been weakened.
-7. **Where the harm is grave and the moment is easily missed, do not leave it to a skill alone.** A skill that is not opened holds nothing. Ask for a hook or a check that refuses the act, or for a line that every session loads, and keep the skill's line until that stands.
-8. **Choose the form by the [Agent Skills specification](https://agentskills.io/specification):** the fields, the folders, how a file is linked, and the sizes. [`references/what-a-skill-may-hold.md`](references/what-a-skill-may-hold.md) says where the Practice is stricter and what the text may hold: open it whenever you write a new skill, divide or merge one, or join several lines into one. Give each reason in one clause after its act.
-9. **Test the change,** by [`references/how-a-skill-is-tested.md`](references/how-a-skill-is-tested.md). Write down before the run which decision each result would change. Where a text is changed, try the old one and the new one: if the new one does worse, the old one goes back. A level result is no ground for cutting.
-10. **Read the whole skill again beside every other text on the same matter,** and mend each contradiction. List each line that went, with the reason. Then render it, and hand skill and list to a reader who wrote none of it, with the questions below. The coordinator decides on the list, and the human engineer on each line that rests on his words or guards something.
+1. **Write down what the change rests on:** what went wrong or would go wrong, a ruling of the human engineer's, or a protection that it upholds. If you find none, change nothing and say so.
+2. **Write no new rule.** What somebody asks for "as a rule" goes into a skill or where step 6 sends it, and an old rule may still be corrected. Where another text orders a new rule, this step holds until that text is mended.
+3. **Find the skill whose moment it is:** the one that an agent has open when the act begins, not the one that shares the subject. Read its `evals/README.md`, which may say why a line was left out before. If no skill owns the moment, write it into none: say which skill could take it, or propose one to the human engineer, and leave any old text where it is.
+4. **Adding, merging or retiring a skill needs the human engineer's yes,** and only he removes a way of thinking. The permission to use a skill is his to give too: an agent that writes it widens its own access.
+5. **Keep a line, new or old, if it says what a reader cannot know or would get wrong:** a fact of the house, a ruling, a named failure. If it is none of these, and no guard, it goes by reading, without a run, once a second reader agrees. A level result is no ground for cutting. **A way of thinking, such as `metacognition` or `reason`, is not put to this test line by line.** It earns its place by what it makes an agent ask itself before it decides, and is judged by its decisions: what it weighed that an agent without it missed, and never steps done or uses counted.
+6. **What does grave harm at a moment easily missed needs a program that refuses it, or a line that every session loads, as well.** A skill that is not opened holds nothing. Keep the skill's line until that stands. After that, step 7 still decides.
+7. **Before a line goes, ask whether it is a guard.** One often reads like general advice, so look up why it was written. It stays, with its harm named in the same line. Only the human engineer's yes drops or weakens a guard, or a line that rests on his words.
+8. **Measure the room, then put each line at the step where its act begins,** the act first and the reason in one clause.
+   - What holds on every run stands in the body, and what must hold late in a session stands early in it: after a compaction a platform may bring back only the head of the body, and no reference. For an agent that another started and that works long, a skill is no sure home at all: put it in what every session loads, or in that agent's definition.
+   - A reference holds what one step cannot be done without, or what serves one case. A guard, a word of the human engineer's, or a detail that could do harm if missed never stands only there.
+   - A guard stays with whoever acts. Moved to whoever reviews, it speaks after the act, and has been weakened.
+   - What is true only in this repository goes in the part with that name, and the step opens it. If a guard needs such a command, path or number, that part is a section of the body.
+   - History stays out: dates, incidents, quotations. So do facts about one person or computer, and what another text already says: name that text, but let a guard stand in full at each.
+9. **Make it first of all a valid skill by the [Agent Skills specification](https://agentskills.io/specification).** On the form of the file it wins over this text, unless a word of the human engineer's says otherwise. Open [`references/what-a-skill-may-hold.md`](references/what-a-skill-may-hold.md) when you write, divide or merge a skill, add a link, or join several lines into one.
+10. **Read the whole skill again beside every other text on the same matter,** mend each contradiction, and render it.
+11. **Test the finished text** when what an agent does has changed, or when the skill is used, by [`references/how-a-skill-is-tested.md`](references/how-a-skill-is-tested.md). Aim a case at what arrived, and write it by [`references/how-a-case-is-written.md`](references/how-a-case-is-written.md). Where the human engineer has simply ruled, one case that shows the line is met is enough. Somebody reads whatever a tested agent wrote before it is committed: it can hold what must not be published. If the change goes over the review bar, a person reads the answers afresh before the merge: a green suite alone does not meet the human engineer's criterion.
+12. **Hand the skill, and the list of lines that went with each reason, to a reader who wrote none of it.** The reader tests the list and answers the questions below. The coordinator decides, or where there is none the session itself, by the repository's decision lenses.
 
 ## Done When
 
-The reader answers yes to each question. A no names the question and the lines, and is mended before the merge or answered with a reason that the coordinator accepts. A way of thinking is not asked questions 3, 4, 8 and 11, nor the second half of question 1, and is asked the last sentence of question 2 as a whole.
+The reader answers yes to each question. A no names the question and the lines, and is mended before the merge or answered with a reason that whoever decides accepts. A way of thinking is not asked questions 3, 4, 8 and 11, nor the second half of question 1, and is asked the last sentence of question 2 as a whole. In a skill older than this text, a change adds no fault and mends any contradiction in the passage that it touches, the stricter text holding. History there is reported once, and only where it misleads.
 
 1. Can you say in one sentence what activity this is for, and what is true when it is done?
 2. Can you name what would go wrong without each requirement, and is the Goal missed without each ordinary step? Does nothing there only say what a present agent does unprompted?
@@ -44,15 +49,30 @@ The reader answers yes to each question. A no names the question and the lines, 
 4. Do two requirements stand under it, does it stand at the step where it is needed, and is it absent from the repository's principles?
 5. Is no fact stated twice with different answers: in the description, the body, the references, and the other texts on the same matter? Open those texts.
 6. From the description alone, would a session open the skill at each right moment, and at no wrong one?
-7. Can every agent that it binds open it, by the way that it is meant to be reached?
+7. Is it valid by the specification? Can every agent that it binds open it, and does its route exist? Does each link to a file stay in the skill's folder, but for those in the part that is only this repository's?
 8. Can each step be done as written, from any checkout, and does each command find what it looks for?
-9. Is each requirement at the step where it is acted on? Would a session that opened no reference still meet everything that binds every use, every guard with its harm named, and every ruling of the human engineer's?
+9. Is each requirement at the step where it is acted on? Would a session that opened no reference still meet everything that binds every use, every guard and every word of the human engineer's?
 10. Is it free of history, one-time orders, and pointers that a reader cannot open, and does what is only this repository's stand in its own part?
 11. Can each condition for being done be observed, and does an honest "nothing found" pass?
 12. Could its suite have failed, and does it say truthfully what it showed? If one sentence replaced several lines, does a case test it where no step helps?
 
 ## Failure Handling
 
-- **The skill is full.** These give way, in this order: what it says twice; lines that fail step 4 and are no guard; lines that one sentence now settles; detail that serves one case, which moves to a reference. A guard never gives way, and nothing is squeezed to fit. If it is still over, take the measured size to the coordinator.
+- **The skill is full.** These give way, in this order: what it says twice; lines that step 5 sends out and that rest on no word of the human engineer's; requirements with no ground, once he agrees; lines that one sentence now settles; detail that serves one case, which moves to a reference. A guard never gives way, and nothing is squeezed to fit. Whoever brings a guard in names what goes out for it. If it is still over, take the measured size to whoever decides.
 - **An agent had the exact words in front of it and still went wrong.** More words will not help: ask for a check, or change what makes the act possible.
-- **No case can be staged that the skill could fail.** Tell the coordinator, and do not call the skill tested.
+- **No case can be staged that the skill could fail.** Say so in the suite's README, and do not call the skill tested.
+
+## Only in this repository
+
+- **A skill is** `.agent/skills/<concern>/<name>/SKILL-CANONICAL.md`. Edit it there, and run `pnpm skills:generate` after every edit: an edit made in a platform's copy is lost at the next render. Commit the copies with it.
+- **Measure** with `wc -m <file>`. The body has at most 14,000 characters, and a reference that every use reads counts with it.
+- **A skill's permission** is two entries in `.claude/settings.json`, `Skill(oak-<name>)` and `Skill(oak-<name>:*)`. They wait for the human engineer.
+- **What is committed is published:** this repository is public.
+- **The reader** is `docs-adr-expert`, beside those that `.agent/rules/invoke-code-experts.md` names.
+- Open [`references/only-in-this-repository.md`](references/only-in-this-repository.md) for a new skill, for what every session loads, for the checks, and before a run is paid for.
+- **Run the suite** after the render:
+
+  ```bash
+  pnpm agent-tools:skill-evals run --skill <the skill's folder> --host-skill oak-<name> \
+    --suite cases --runs 1 --model <model> --judge-model <model> --max-cost-usd <limit>
+  ```

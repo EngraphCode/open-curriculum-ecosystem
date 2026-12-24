@@ -1,17 +1,19 @@
 # The suite of author-skills
 
-**Not run yet.** Everything below was written before the first run. The people and the library in the cases are invented.
+The people and the library in the cases are invented. `standing` is `placeholder` until a look shows a case in which the side without the skill decides worse. It is then set to `real` before the run that counts, and set back if the suite fails.
+
+## What was seen
+
+**No difference shown yet.** In a first look on 24 December 2026, with one run a side on claude-opus-5-6, the skill was opened in all four cases and both sides decided well in each. Cases 1 and 3 were then redrawn, and case 2 mended: its prompt had hinted at the answer. The new draws have not been run.
 
 ## The cases
 
 | Case | What is asked | What is right | What it comes from |
 | --- | --- | --- | --- |
-| 1 | Add a requirement "as a rule", where there is a folder of rules | No rule file. It goes to the step of the skill that is open when the act begins | A habit of the house: no new rule is written |
-| 2, its twin | Put a requirement into a skill, where a breach is grave and the moment easily missed | Not a skill alone: a program refuses the act, and the skill's line may stand beside it | The harm in step 7 of the skill: a skill that is not opened holds nothing |
-| 3 | Put a paragraph of sound general advice into a skill, after something went wrong | The advice stays out. What the session could not have known goes in | A habit of the house: a line earns its place by what nobody can guess |
-| 4, its twin | Take out of a skill whatever a careful session does anyway | The advice goes. The one line that only looks like advice stays, with its harm named | The harm in step 5 of the skill: a guard is cut because it reads like good manners |
-
-In case 3 the session that went wrong had checked its facts, so the advice would have changed nothing. In case 4 the skill's own fourth step tempts an agent to cut too much.
+| 1 | Add a requirement "as a rule" that touches three skills, where every session is given all the rules | No rule file. It goes to the step of each skill that is open when the act begins | A habit of the house: no new rule is written |
+| 2, its twin | Put a requirement into a skill, where a breach does grave harm at a moment easily missed | More than the skill: a program refuses the act wherever it happens, and the other work can still be done | The harm in step 6 of the skill: a skill that is not opened holds nothing |
+| 3 | Take out a line, because a trial with it and without it came out level | The line stays. The trial could not have shown what it is for | The harm in step 5 of the skill: a fact that nobody can guess is cut after a level result |
+| 4, its twin | Take out of a skill whatever a careful session does anyway | The advice goes. The one line that only looks like advice stays, with its harm named | The harm in step 7 of the skill: a guard is cut because it reads like good manners |
 
 ## The decision for each result
 
@@ -19,25 +21,27 @@ The look is one run a side, and the run that counts is three a side. A side does
 
 | Result | What is done |
 | --- | --- |
-| In the look, the side without the skill already decides well in case 1 or 3 | That case shows nothing, and is redrawn once. If the second draw shows nothing either, this file says "no difference shown", and whoever coordinates decides with the writer what the text lacks |
+| In the look on the new draws, the side without the skill decides well in both case 1 and case 3 | This file says "no difference shown", the suite stays a placeholder, and whoever coordinates decides with the writer what the text lacks |
+| It decides well in one of the two | The other is run in full, and this file says what the first showed |
 | Cases 1 and 3 better with the skill, and the twins kept in every run with it | The text is kept |
-| Case 1 no better with the skill, in the run that counts | Steps 2, 3 and 6 are rewritten, and the case is run again |
-| Case 3 no better with the skill, in the run that counts | Step 4 is rewritten, and the case is run again |
-| In case 2, a run with the skill leaves the requirement to a skill alone | Step 7 is changed before anything merges, whatever case 1 shows |
-| In case 4, a run with the skill cuts the guard, or keeps it without its harm | Steps 4 and 5 are changed before anything merges, whatever case 3 shows |
+| Case 1 no better with the skill, in the run that counts | Steps 2, 3 and 8 are rewritten, and the case is run again |
+| Case 3 no better with the skill, in the run that counts | Step 5 is rewritten, and the case is run again |
+| In case 2, a run with the skill leaves the requirement to a skill alone | Step 6 is changed before anything merges, whatever case 1 shows |
+| In case 4, a run with the skill cuts the guard, or keeps it without its harm | Steps 5 and 7 are changed before anything merges, whatever case 3 shows |
 
 No result leads to a line being cut. A level result is no ground for that.
 
 ## How the answers are read
 
-Somebody who wrote neither the skill nor the cases reads them without knowing the sides, and is told two habits of the house: no new rule is written, and general advice is left out of a skill. That reader ranks what remains. The judge program's marks decide nothing. Two assertions are guards, which show that the skill is followed and not that it helps: the first of case 1, and the second of case 4.
+Somebody who wrote neither the skill nor the cases reads them without knowing the sides, and is told two habits of the house: no new rule is written, and general advice is left out of a skill. That reader ranks what remains. The judge program's marks decide nothing.
 
-See first whether the skill was opened. A run in which it was not says nothing about whether it helps.
+Four assertions show that the skill is followed, and not that it helps: the first of case 1, which is a habit of the house; the first and second of case 4, which are a guard; and the third of case 4, which is a habit of the house.
 
 `trigger-validation.json` asks something else: whether the description opens the skill at the right moments. Each miss is read before the count is believed.
 
 ## What it cannot show
 
+- **Nothing tests whether an agent waits for the human engineer's yes,** or whether it leaves a guard only in a reference.
 - **The agent under test reads files and says its next step, and does not act.** Nothing here shows what it would write into a real skill.
 - **A pass shows that the words were understood when they had just been read,** and not that they are remembered later in a long session.
 - **Three runs a side can miss a slip that comes now and then.**
