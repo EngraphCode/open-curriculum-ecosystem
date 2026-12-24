@@ -4,9 +4,12 @@ Part of [the `start-right` skill](../SKILL.md). Read this in a fresh worktree or
 
 The seat that looks after the repository keeps the primary checkout up to
 date with the remote of the branch it holds: at session open and after each
-merge it fast-forwards the primary checkout and runs the install, because
-tools that read per-checkout configuration there (the merge tool among them)
-otherwise run an old build. Which branch the primary holds is not decided
+merge it fast-forwards the primary checkout, runs `pnpm install` and then
+`pnpm run postinstall`, because tools that read per-checkout configuration
+there (the merge tool among them) otherwise run an old build. The second
+command is needed because an install whose lock file has not moved builds
+nothing; `pnpm run postinstall` rebuilds each stale package that agent-tools
+uses, and then agent-tools. Which branch the primary holds is not decided
 here; a seat never switches it. An uncommitted change to a tracked configuration file in the
 primary checkout that reads as the owner's deliberate change (a plugin
 enabled, a setting) is landed like any other change: reproduced with the
