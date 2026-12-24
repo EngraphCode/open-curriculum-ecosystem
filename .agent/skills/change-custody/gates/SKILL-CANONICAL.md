@@ -62,8 +62,9 @@ commit or push again.
 
 The commit hook refuses a commit that stages what looks like a secret, and names
 the file, the line and the rule. Take the value out, stage the file again and
-commit again. If the value is a git commit id, it is no secret: keep it, and write
-it `SHA:<id>`. Where the hooks run, there is no scan to run by hand before a commit;
+commit again. If `git cat-file -t <value>` prints `commit`, it is a commit id and no
+secret: write it `SHA:<id>`, or take it out of a permanent document (ADR, PDR, rule).
+If it prints anything else, treat the value as a secret. Where the hooks run, there is no scan to run by hand before a commit;
 a host that works with the hooks off keeps the scans that its own page names. Where
 the hook says that `gitleaks` is missing, or that the scan did not pass and gave no
 list of findings, cure that first.
@@ -108,8 +109,8 @@ Use mutating repair commands such as `pnpm fix` (the mutating aggregate),
 failing proof, then commit or push again, so that the checks run from the
 beginning (`pnpm fix:docs` repairs and re-proves the docs subset). Before
 `pnpm markdownlint:root` or `pnpm format:root`, reword any prose line in Markdown
-that begins with `+`: either command can make it a list item, and `pnpm fix` and
-`pnpm fix:docs` run both. In a shared checkout, run one
+that begins with a list marker (`+`, `-` or `*`, then a space): either command can
+make it a list item, and `pnpm fix` and `pnpm fix:docs` run both. In a shared checkout, run one
 only while no live peer's file it covers is uncommitted; otherwise fix the
 settled files by name, with the commands in
 [`stage-by-explicit-pathspec`](../../../rules/stage-by-explicit-pathspec.md). Do not treat mutating
