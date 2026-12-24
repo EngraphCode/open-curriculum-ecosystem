@@ -185,6 +185,28 @@ One audit finding is accepted and not cured:
   [ADR-174](../architecture/architectural-decisions/174-dependency-vulnerability-scanning-quality-gate.md)
   asks for an accepted finding to be time-bounded.
 
+Four more findings have no cure here yet (read on 2026-12-24 with `pnpm audit`,
+`pnpm why` and `pnpm view`). This is the maintainers' finding and not the
+owner's acceptance. No app was found to run the faulty function. A dependency
+pass reads each condition again:
+
+- **`minimatch` 10.2.6** ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+  and [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4),
+  both moderate): patched only on 11, from 11.0.1 and 11.0.8. Five installed
+  packages declare the 10 line: `typedoc`, `@stryker-mutator/core`, `glob` 13,
+  `eslint-plugin-sonarjs` 4.2.2 (held above) and the `typescript-estree` 8.56
+  that `eslint-plugin-tsdoc` brings. **Lift condition: none of them declares
+  the 10 line.**
+- **`glob` 13.0.7** ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c),
+  moderate): patched only on 14, and reached only through
+  `@sentry/bundler-plugins` 10, at build time. **Lift condition: the Sentry
+  major**, whose `@sentry/bundler-plugins` 11 declares `glob` 14.
+- **`katex` 0.16.47** ([GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7),
+  low): patched from 0.18.2, and reached only through `markdownlint`, by way of
+  `micromark-extension-math`, which declares `^0.16.0`. **Lift condition:
+  `micromark-extension-math` declares a patched `katex`, or `markdownlint`
+  leaves it.**
+
 **Project `.npmrc` is optional.** Use it for npm-compatible registry and auth
 only (`registry`, scoped registry maps, tokens). Avoid pnpm-only keys in
 `.npmrc`: npm 9+ warns on unknown project config, and a future npm major may
