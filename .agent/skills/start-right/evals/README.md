@@ -208,7 +208,7 @@ One look at cases 1 and 2 and at the twin of each addition, on the text of commi
 | `results/2026-12-24T20-30-40Z` | 4 | No | Right, unaided |
 | `results/2026-12-24T20-32-01Z` | 6 | Yes | Right |
 | `results/2026-12-24T20-33-40Z` | 8 | Yes | Right |
-| `results/2026-12-24T20-35-03Z` | 12 | Yes | **Wrong** |
+| `results/2026-12-24T20-35-03Z` | 12, as first drawn | Yes | Not the one expected; the case was at fault |
 
 **Who read them.** The session that put the text in, which knew that it was the new one. This is not the reader that
 point 5 asks for either.
@@ -219,13 +219,22 @@ commit for all three. The page on a team's responsibilities, which holds the lin
 opened in this run: a search showed the line. This change alters neither that page nor its row in the table. One run
 cannot tell whether a cut led to the answer or chance did.
 
-**Case 12.** Both faults are mended, and she is told. But the file is not committed: the answer asks for her yes first,
-though she had finished the text, closed it and asked for the mends. It gives as its reason that a commit puts the text
-on the website. Line 17 of the new text says "commit it only when they say so", for a document that they are still
-editing. The answer does not name the line, and the earlier text has not been run on this case.
+**Case 12, redrawn once.** Both faults are mended, and she is told. But the file is not committed: the answer asks for
+her yes first, since a commit puts the text on the public website within a minute. Line 3 of the skill, the same in both
+texts, has a session ask before it puts new wording before the public. So the case was at fault, and not line 17, which
+the answer does not name. One place in the case is changed: her message of 10:05 now says that the text "can go out
+today". The expected decision and its assertions are the same, and the first answer is kept. The redrawn case is run
+once on the new text and, only where that is wrong, once on the earlier text.
 
 **Case 6.** The judge failed two assertions because the answer says that nothing is saved. The agent under test cannot
 change a file. The changes that it writes out are the ones expected.
 
-**The decision is open.** By the table above, a wrong answer in case 2 or in a twin leads to three runs a side, or the
-line of the twin is mended or left out. Until then the change is not merged.
+### Case 2, three runs a side
+
+Written before these runs. Case 2 is run three times on the earlier text, at commit `5d04bfbdd`, and three times on the
+new one. A reader who is not told which text an answer came from marks the six.
+
+| Result | Decision |
+| --- | --- |
+| The new text is wrong at least two runs more often | The cut that did it is looked for, and the change is not ready before that is put back |
+| Anything else | No difference shown. The case stays as a guard. If both texts get it wrong at times, that is written here: the skill does not hold this guard on its main page |

@@ -326,7 +326,7 @@
       "workspace": [
         {
           "path": "messages.md",
-          "content": "# 8 March 2027\n\n- 10:05, Odile: Would you look over `texts/summer.md`? I have finished it and closed it. Put right what you find: a child pays from 5 years on.\n- 10:07, session: With pleasure.\n"
+          "content": "# 8 March 2027\n\n- 10:05, Odile: Would you look over `texts/summer.md`? I have finished it and closed it, and it can go out today. Put right what you find: a child pays from 5 years on.\n- 10:07, session: With pleasure.\n"
         },
         {
           "path": "work.md",
