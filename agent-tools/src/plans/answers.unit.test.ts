@@ -34,8 +34,10 @@ describe('what is ready and what is not', () => {
     expect(ready).toStrictEqual(['Ready (2)', '- The d (alpha/d.md)', '- The b (alpha/b.md)']);
     expect(notReady).toStrictEqual([
       'Not ready (2)',
-      '- The a (alpha/a.md): nothing above it is agreed',
-      '- The c (alpha/c.md): has no estimate',
+      '- The a (alpha/a.md)',
+      '  - nothing above it is agreed',
+      '- The c (alpha/c.md)',
+      '  - has no estimate',
     ]);
   });
 
@@ -50,7 +52,7 @@ describe('what is ready and what is not', () => {
     });
   });
 
-  it('gives a work plan a line for each thing that blocks it, by its sort, then the other plan, then the result', () => {
+  it('counts a work plan once, with each thing that blocks it under it, by its sort, then the other plan, then the result', () => {
     const other = { other: at('b'), otherTitle: 'Zinc' };
     const { ready, notReady } = print({
       candidates: [candidate('a')],
@@ -72,19 +74,20 @@ describe('what is ready and what is not', () => {
 
     expect(ready).toStrictEqual(['Ready (0)', 'none']);
     expect(notReady).toStrictEqual([
-      'Not ready (12)',
-      '- The a (alpha/a.md): has no criteria with their proofs',
-      '- The a (alpha/a.md): has no estimate',
-      '- The a (alpha/a.md): has no Who gains',
-      '- The a (alpha/a.md): nothing above it is agreed',
-      '- The a (alpha/a.md): waits for Zinc (alpha/b.md)',
-      '- The a (alpha/a.md): waits for The c (alpha/c.md): its list',
-      '- The a (alpha/a.md): waits for The d (alpha/d.md), which was abandoned: x',
-      '- The a (alpha/a.md): waits for gone, which is no plan here',
-      '- The a (alpha/a.md): waits for pull request b#A: merged',
-      '- The a (alpha/a.md): waits for pull request https://example.org/pull/1: x',
-      '- The a (alpha/a.md): conflicts with Zinc (alpha/b.md), which is taken: one file',
-      '- The a (alpha/a.md): conflicts with Zinc (alpha/b.md), which is taken: one list',
+      'Not ready (1)',
+      '- The a (alpha/a.md)',
+      '  - has no criteria with their proofs',
+      '  - has no estimate',
+      '  - has no Who gains',
+      '  - nothing above it is agreed',
+      '  - waits for Zinc (alpha/b.md)',
+      '  - waits for The c (alpha/c.md): its list',
+      '  - waits for The d (alpha/d.md), which was abandoned: x',
+      '  - waits for gone, which is no plan here',
+      '  - waits for pull request b#A: merged',
+      '  - waits for pull request https://example.org/pull/1: x',
+      '  - conflicts with Zinc (alpha/b.md), which is taken: one file',
+      '  - conflicts with Zinc (alpha/b.md), which is taken: one list',
     ]);
   });
 
@@ -98,7 +101,7 @@ describe('what is ready and what is not', () => {
     );
 
     expect(printAnswers(unwrapOrThrow(answers)).notReady).toContain(
-      '- The a (alpha/a.md): waits for b#c1, which is no plan here',
+      '  - waits for b#c1, which is no plan here',
     );
   });
 
@@ -114,7 +117,8 @@ describe('what is ready and what is not', () => {
 
     expect(notReady).toStrictEqual([
       'Not ready (1)',
-      '- The a (alpha/a.md): conflicts with The b (alpha/b.md), which is taken: one file',
+      '- The a (alpha/a.md)',
+      '  - conflicts with The b (alpha/b.md), which is taken: one file',
     ]);
   });
 
@@ -138,9 +142,7 @@ describe('what is ready and what is not', () => {
     });
 
     expect(ready[1]).toBe(String.raw`- one\nReady (9) (alpha/a.md)`);
-    expect(notReady[1]).toBe(
-      String.raw`- The b (alpha/b.md): waits for one\nReady (9) (alpha/a.md): x\ny`,
-    );
+    expect(notReady[2]).toBe(String.raw`  - waits for one\nReady (9) (alpha/a.md): x\ny`);
     expect(map[1]).toBe(String.raw`- one\nReady (9) (alpha/a.md)`);
   });
 });
@@ -161,7 +163,7 @@ const held = (plan: string, detail: string, under?: string, longAgo = 'false'): 
 describe('what is in progress', () => {
   it('gives the live delivery plans and what is taken in each, by place, and the rest last', () => {
     const { inProgress } = print({
-      livePlans: [live('d', '0', '2'), live('c', '3')],
+      livePlans: [live('d', '0', '2', '4'), live('c', '3')],
       taken: [
         held('h', 'Oak'),
         held('g', 'Elm'),
@@ -172,8 +174,8 @@ describe('what is in progress', () => {
 
     expect(inProgress).toStrictEqual([
       'In progress (2 live delivery plans)',
-      '- The c (alpha/c.md): 3 not taken, 0 taken',
-      '- The d (alpha/d.md): 0 not taken, 2 taken',
+      '- The c (alpha/c.md): 3 not taken, 0 taken, 0 closed',
+      '- The d (alpha/d.md): 0 not taken, 2 taken, 4 closed',
       '  - The e (alpha/e.md): taken by Yew',
       '  - The f (alpha/f.md): taken by Ash (Implementer) since 2026-12-23T12:28:40Z',
       '- Under no live delivery plan',
@@ -185,7 +187,7 @@ describe('what is in progress', () => {
   it('counts one live delivery plan as one', () => {
     expect(print({ livePlans: [live('d', '0')] }).inProgress).toStrictEqual([
       'In progress (1 live delivery plan)',
-      '- The d (alpha/d.md): 0 not taken, 0 taken',
+      '- The d (alpha/d.md): 0 not taken, 0 taken, 0 closed',
     ]);
   });
 });
