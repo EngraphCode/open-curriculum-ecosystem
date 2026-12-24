@@ -2835,11 +2835,12 @@ commit SHA and the closing plan reference.
   A fifth instance the same day: `session-metadata` exits 2, "unknown model", for
   `claude-fable-5-1`, so a Fable seat cannot read its own context figure (Geyser rides
   Pewter, 2026-09-25); the registry's nearest row is `claude-fable-5` at 200,000.
-- **Status**: partially-addressed. `claude-fable-5-1` is registered at 1,000,000 in
-  `agent-tools/src/session-metadata/window-registry.ts` (2026-09-30). The Opus 5 rows
-  (`claude-opus-5`, `claude-opus-5[1m]`, `claude-opus-5-5[1m]`) and the bare `claude-opus-5-5`
-  are not registered, so a seat on any of those ids is refused (read 2026-10-01). The second
-  observation (the compaction call's usage line) has not been re-read.
+- **Status**: partially-addressed (2026-12-24). Every model id that this entry says was refused
+  is registered in `agent-tools/src/session-metadata/window-registry.ts`, each at the
+  auto-compact window that Claude Code gives it by default, 400,000 tokens. Two things
+  are open. A model id that the table lacks is still refused until a seat registers it. And the
+  second observation stands in the code: `parseLatestUsage` still takes the last usage line,
+  whichever call wrote it.
 - **Sixth instance, 2026-09-28** (Myrtle turns Canopy): `session-metadata` printed nothing for
   `claude-fable-5-1`, so the directive context-budget check rested on an estimate (about 357k
   tokens of a window of at least 1M); the model was registered two days later.
@@ -4906,7 +4907,9 @@ has not read the code behind any of them.
   prints the used tokens with the window marked unknown and exits 0.
 - **Candidate cure**: add the row; and print used tokens for an unregistered model.
 - **Target surface**: agent-tools session-metadata.
-- **Status**: open.
+- **Status**: closed 2026-12-24: `claude-fable-5-2` has its row, at 400,000 tokens, since
+  2026-12-03. The second half of the candidate cure is not built: the command still refuses a
+  model that has no row, which F-191 keeps open.
 - **Owner direction status**: unsolicited (a seat's tool friction).
 
 ### F-303 — the permission layer refuses a forced local branch delete that the owner has named (2026-11-04; 2026-11-23)

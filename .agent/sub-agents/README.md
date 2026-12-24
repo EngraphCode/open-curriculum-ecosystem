@@ -21,7 +21,7 @@ where the one answer to how a role relates to an agent definition is, and the st
 - `components/personas/` - the four architecture lenses (Barney, Betty, Fred, Wilma), each a leaf component a reviewer binds.
 - `components/perspectives/` - the perspectives of a review, each a leaf component the `reviewer` reads when its brief names it; its README lists them.
 - `components/behaviours/` - shared execution and review behaviour guidance.
-  - includes `subagent-identity.md`, which templates must include so each sub-agent declares name, purpose, and a short purpose summary.
+  - includes `subagent-identity.md`, the declaration of name, purpose and summary that each template carries itself or points to.
 
 ## Declarations
 
@@ -204,8 +204,8 @@ a brief.
 Before finalising changes to templates or their declarations:
 
 - [ ] Mandatory reading requirements are explicit where needed for quality and consistency.
-- [ ] Templates include the shared identity declaration component (`.agent/sub-agents/components/behaviours/subagent-identity.md`).
-- [ ] Shared governance references are present and current (`.agent/directives/AGENT.md`, `.agent/directives/principles.md`).
+- [ ] Templates carry the identity declaration themselves, or point to it (`.agent/sub-agents/components/behaviours/subagent-identity.md`).
+- [ ] Shared governance references are present and current (`.agent/directives/AGENT.md`, `.agent/directives/principles.md`); the two Cricket definitions carry none, to keep to one fast pass.
 - [ ] Domain-specific references are explicit and all paths resolve.
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.
