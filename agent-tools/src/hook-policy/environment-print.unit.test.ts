@@ -13,6 +13,8 @@ describe('a command that would print the whole environment', () => {
     'env -u HOME',
     'env GREETING=hello',
     'sudo env',
+    'sudo -i env',
+    'sudo -i env -0',
     'if true; then env; fi',
     'printenv',
     'printenv --null',
@@ -44,6 +46,14 @@ describe('a command that would print the whole environment', () => {
     'set | tail -5',
     'env > before.txt',
     'export -p >> before.txt',
+    'env | grep -v ^GIT_',
+    'env | grep -iv ^GIT_ | sort',
+    'env | grep --invert-match ^GIT_',
+    "env | grep ''",
+    'env | grep .',
+    'env | grep -e .',
+    "env | egrep -i '.'",
+    'env | rg -v ^GIT_',
   ])('is found in %s, which keeps the values', (command) => {
     expect(findBlockedPattern(command, [PRINTS_ENVIRONMENT])).toBe(PRINTS_ENVIRONMENT);
   });
@@ -89,6 +99,13 @@ describe('a command that would print the whole environment', () => {
     "env | grep -c '^GREETING='",
     "env | grep '^GREETING='",
     "env | command grep '^GREETING='",
+    'env | grep ^GIT_',
+    'env | grep -i -e ^git_',
+    'env | grep -c PATH',
+    'env | grep -c .',
+    'env | grep -vc ^GIT_',
+    'env | grep -v ^GIT_ | cut -d= -f1',
+    'env | grep ^GIT_ | grep -v EMAIL',
     "ssh host 'env' | cut -d= -f1",
     "bash -c 'env | cut -d= -f1'",
   ])('is not found in %s, which filters what it reads', (command) => {
@@ -98,6 +115,8 @@ describe('a command that would print the whole environment', () => {
   it.each([
     'env GREETING=hello date',
     'env -u HOME node build.js',
+    'sudo -i env FOO=1 cmd',
+    'sudo env -i',
     'env -i',
     'env --help',
     'printenv GREETING',

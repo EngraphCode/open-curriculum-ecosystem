@@ -1,7 +1,7 @@
 import { MAX_NESTED_SCAN_DEPTH } from './argv-nested.js';
 import { readCommandWord, type CommandWord } from './gh-command-word.js';
 import { namesWithin } from './minted-names.js';
-import { interpreterScripts, isCommandFlagCluster } from '../shell/interpreter-script.js';
+import { basename, interpreterScripts, isCommandFlagCluster } from '../shell/interpreter-script.js';
 import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 
 /**
@@ -10,7 +10,8 @@ import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
  * allowed, and so is a command that names the variable it reads.
  *
  * Refused although it prints nothing: an arm of a `case` whose pattern is such
- * a command's name (`env)`), on a line of its own or after another arm.
+ * a command's name (`env)`), on a line of its own or after another arm, and an
+ * assignment from such a command (`snapshot=$(env)`).
  *
  * @packageDocumentation
  */
@@ -50,7 +51,11 @@ const PRINTS_IN_CODE = new RegExp(
 const EVALUATES = new RegExp(String.raw`^\s*\(?${WHOLE}`, 'u');
 const PRINTS_VALUE = /^(?:-pe?|--print)$/u;
 
-const SEARCHERS: ReadonlySet<string> = new Set('grep egrep fgrep rg wc'.split(' '));
+const SEARCHERS: ReadonlySet<string> = new Set('grep egrep fgrep rg'.split(' '));
+/** The options with which a search prints a count, a file's name or nothing. */
+const PRINTS_NO_LINE = /^(?:-[^-ABCefgmrt]*[clq]|--(?:count|files-with-matches|quiet|silent)$)/u;
+/** What makes a search print the lines it is not asked for, or every line: `-v`, an empty pattern, the pattern `.`. */
+const KEEPS_LINES = /^(?:-[^-ABCefgmrt]*v|--invert-match$|-[^-ABCefgmrt]*e\.$|(?:--regexp=)?\.?$)/u;
 /** The arguments, blanks left out, with which a command keeps the name before each `=`. */
 const KEEPS_NAMES: ReadonlyMap<string, RegExp> = new Map([
   ['cut', /^(?:-d=-f1|-f1-d=)$/u],
@@ -62,11 +67,22 @@ function commandOf(words: readonly ShellWord[]): CommandWord {
   return readCommandWord(words, { exported: false, names: namesWithin(null), reading: 'line' });
 }
 
+/** Whether a search leaves out the lines it is not asked for. */
+function narrows(args: readonly ShellWord[]): boolean {
+  return (
+    args.some(({ text }) => PRINTS_NO_LINE.test(text)) ||
+    !args.some(({ text }) => KEEPS_LINES.test(text))
+  );
+}
+
 /** Whether a command of a pipe keeps the values from what follows it. */
 function filters(words: readonly ShellWord[]): boolean {
   const { name, args } = commandOf(words);
+  if (SEARCHERS.has(name)) {
+    return narrows(args);
+  }
   const given = args.map((word) => word.text.replaceAll(/\s/gu, '')).join('');
-  return SEARCHERS.has(name) || KEEPS_NAMES.get(name)?.test(given) === true;
+  return name === 'wc' || KEEPS_NAMES.get(name)?.test(given) === true;
 }
 
 /** How many commands of one pipe are read. */
@@ -97,10 +113,16 @@ function printsInCode({ name, args }: CommandWord): boolean {
   );
 }
 
+/** Whether `env`, by an option of its own, prints something else; a command before it (`sudo -i env`) has its own options. */
+function printsAnotherThing(words: readonly ShellWord[]): boolean {
+  const own = words.slice(words.findIndex((word) => basename(word.text) === 'env'));
+  return own.some((word) => PRINTS_ANOTHER_THING.test(word.text));
+}
+
 /** Whether one simple command prints the environment by itself. */
 function printsItself(words: readonly ShellWord[]): boolean {
   const command = commandOf(words);
-  if (command.name === 'env' && words.some((word) => PRINTS_ANOTHER_THING.test(word.text))) {
+  if (command.name === 'env' && printsAnotherThing(words)) {
     return false;
   }
   return printsByName(command) || printsInCode(command);

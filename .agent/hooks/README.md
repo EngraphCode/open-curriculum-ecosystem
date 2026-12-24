@@ -178,8 +178,9 @@ Failure semantics:
   (`env | sort`), and a whole `process.env` or `os.environ` printed by code on
   the command line. A command that names its variable is allowed, and so is a
   pipe that searches (`grep`), counts (`wc`) or keeps the names alone
-  (`cut -d= -f1`). The pattern is a label, which an older build finds in no
-  command.
+  (`cut -d= -f1`). A search that prints the lines it does not match (`-v`), or
+  whose pattern is empty or `.`, keeps the values. The pattern is a label, which
+  an older build finds in no command.
 - `gh-owner-write` — a `gh` command that could write to GitHub with no token of
   its own, so that the write would appear under the name of the person signed in
   to `gh`. The default is closed: a `gh` command is refused unless a non-empty
