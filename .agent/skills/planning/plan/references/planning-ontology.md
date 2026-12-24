@@ -118,12 +118,19 @@ tension that is causing incomplete work to proliferate.
 
 ## When a criterion is missed
 
-- **The work stays open** until the criterion is met. Work called done that turns out to miss one is
-  opened again, and a plan that has started is not put back to `written`.
+This is about work plans and delivery plans.
+
+- **The work stays open** until every criterion is met, unless it is abandoned. Work called done that
+  turns out to miss one is opened again, and a plan that has started is not put back to `written`. A
+  delivery plan does not end while a work plan that serves it is open.
+- **Before work is called done**, a Reviewer who did none of it reads each criterion, with its proof
+  run as it is written.
 - **A criterion or its proof is taken out or loosened**, by new wording too, only when a Reviewer who
   neither planned nor built the work has assessed it critically and found that it was not appropriate.
   A Coordinator who does not run the plan then agrees, and the owner is told; where the owner approved
   the criterion, the owner decides.
+- **Work is abandoned only when** a Reviewer who did none of it finds that nothing it made is in use,
+  and that what it was for is no longer wanted. The commit that ends it says who decided, and why.
 
 ## Upkeep
 
