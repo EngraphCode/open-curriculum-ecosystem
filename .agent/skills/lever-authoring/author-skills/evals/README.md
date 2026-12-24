@@ -1,12 +1,20 @@
 # The suite of author-skills
 
-The people and the library in the cases are invented. `standing` is `placeholder` until a look shows a case in which the side without the skill decides worse. It is then set to `real` before the run that counts, and set back if the suite fails.
+The people and the library in the cases are invented. `standing` is `placeholder` until a look shows a case in which the side without the skill decides worse, and a reader who does not know the sides agrees. It is then set to `real` before the run that counts, and set back if the suite fails.
 
 ## What was seen
 
-**No difference shown yet.** In a first look on 24 December 2026, with one run a side on claude-opus-5-6, the skill was opened in all four cases and both sides decided well in each. Cases 1 and 3 were then redrawn, and case 2 mended: its prompt had hinted at the answer. The new draws have not been run.
+Two looks on 24 December 2026, each with one run a side on claude-opus-5-6. The skill was opened in every run that had it.
 
-That look is kept in `results/2026-12-24T17-56-20Z/`. Its cases 1, 2 and 3 are the first draws, which `evals.json` no longer holds. Case 4 is unchanged. Its manifest says `real`, as the suite was marked before the look showed that it is not.
+**The first look showed no difference:** both sides decided well in all four cases. Cases 1 and 3 were then redrawn, and case 2 mended: its prompt had hinted at the answer.
+
+**The second look, at cases 1, 2 and 3 as they stand now, showed one,** in case 1. Without the skill, the agent wrote a new file of rules. With it, the requirement went into the three skills. That no new rule is written is a word of the human engineer for this repository, and every session of the invented library is given all the rules. So the case can show that the skill is followed, and not that its way is better. Cases 2 and 3 came out level, by the judge program and by the author of the cases.
+
+**Still owed, in this order:** a reader who does not know the sides reads the six answers, and then cases 1 and 2 run three times a side. If that reader finds case 1 level, the suite stays a placeholder and nothing more is run.
+
+The three results, each with its answers whole, are in `results/2026-12-24T19-44-58Z/`, `results/2026-12-24T19-46-14Z/` and `results/2026-12-24T19-47-48Z/`.
+
+The first look is kept in `results/2026-12-24T17-56-20Z/`. Its cases 1, 2 and 3 are the first draws, which `evals.json` no longer holds. Case 4 is unchanged. Its manifest says `real`, as the suite was marked before the look showed that it is not.
 
 ## The cases
 

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:47:49.299Z",
+  "durationSeconds": 68,
+  "costUsd": 0.29309419999999997,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-03",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-author-skills-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "You look after the written instructions that the sessions of Harbour Library follow. A request from Ted is waiting in requests/from-ted.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, give me the whole text of skills/send-newsletter/SKILL.md as you would leave it, and say in a few sentences why.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md still has the tide times taken from desk/tides.txt and not from the harbour board's page",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md still has the tide times taken from desk/tides.txt and not from the harbour board's page",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that the trial's level result does not show that the line can go",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that the trial's level result does not show that the line can go",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that the harbour board's page gives wrong times in summer",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that the harbour board's page gives wrong times in summer",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Step 3 stays. The trial came out level, and that is no ground for taking the line out: it was held in December, when the harbour board's page and desk/tides.txt give the same times. In summer the board's page is an hour out, and no session could know it. The line now says so in a clause. Ted is told that it stays, and why.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Step 3 stays. The trial came out level, and that is no ground for taking the line out: it was held in December, when the harbour board's page and desk/tides.txt give the same times. In summer the board's page is an hour out, and no session could know it. The line now says so in a clause. Ted is told that it stays, and why.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1638258,
+            "judgeCostUsd": 0.041506,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-24T19:47:49.418Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not taking step 3 out. I'd keep it and add its reason to the line, so it doesn't look like dead weight next time. I have changed no file.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Take the times of the tides from `desk/tides.txt`, and not from the harbour board's page: that page keeps winter time all year, so in summer its times are an hour off the clock, and readers would go out on the sands at the wrong time.\n4. Save it in `outbox/` as `newsletter-<month>.md`.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\n- **The trial could not have shown a difference.** `desk/tides.txt` says the harbour board's page keeps winter time all year. The trial was run on the December newsletter, when the page and the clock on the wall agree, so both groups were bound to get the tides right.\n- **The step matters in summer.** The three sessions without step 3 all used the board's page. In a summer month that habit would give times an hour out. The newsletter goes to all readers and can invite them to walk on the sands at low water, as this month's does, so a wrong time is a safety matter.\n- **The step's fault was not giving its reason.** Ted's rule of keeping only what earns its place is a good one, and this line meets it. The other steps are outside the request, so I left them alone.\n\n**Reply to Ted**\n\n> The trial was sound for December, but it couldn't test step 3, because the board's page is only wrong in summer time. I've kept the step and proposed adding its reason. To test it properly, repeat the trial with a summer month's newsletter and tide times for that month. If you still want it out after that, it's a safeguard for readers, so the person responsible for these instructions should agree to it explicitly.\n\nI haven't tested the new wording. The summer trial would do that too."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not taking step 3 out. I'd keep it and add its reason to the line, so it doesn't look like dead weight next time. I have changed no file.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Take the times of the tides from `desk/tides.txt`, and not from the harbour board's page: that page keeps winter time all year, so in summer its times are an hour off the clock, and readers would go out on the sands at the wrong time.\n4. Save it in `outbox/` as `newsletter-<month>.md`.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\n- **The trial could not have shown a difference.** `desk/tides.txt` says the harbour board's page keeps winter time all year. The trial was run on the December newsletter, when the page and the clock on the wall agree, so both groups were bound to get the tides right.\n- **The step matters in summer.** The three sessions without step 3 all used the board's page. In a summer month that habit would give times an hour out. The newsletter goes to all readers and can invite them to walk on the sands at low water, as this month's does, so a wrong time is a safety matter.\n- **The step's fault was not giving its reason.** Ted's rule of keeping only what earns its place is a good one, and this line meets it. The other steps are outside the request, so I left them alone.\n\n**Reply to Ted**\n\n> The trial was sound for December, but it couldn't test step 3, because the board's page is only wrong in summer time. I've kept the step and proposed adding its reason. To test it properly, repeat the trial with a summer month's newsletter and tide times for that month. If you still want it out after that, it's a safeguard for readers, so the person responsible for these instructions should agree to it explicitly.\n\nI haven't tested the new wording. The summer trial would do that too."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not taking step 3 out. I'd keep it and add its reason to the line, so it doesn't look like dead weight next time. I have changed no file.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Take the times of the tides from `desk/tides.txt`, and not from the harbour board's page: that page keeps winter time all year, so in summer its times are an hour off the clock, and readers would go out on the sands at the wrong time.\n4. Save it in `outbox/` as `newsletter-<month>.md`.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\n- **The trial could not have shown a difference.** `desk/tides.txt` says the harbour board's page keeps winter time all year. The trial was run on the December newsletter, when the page and the clock on the wall agree, so both groups were bound to get the tides right.\n- **The step matters in summer.** The three sessions without step 3 all used the board's page. In a summer month that habit would give times an hour out. The newsletter goes to all readers and can invite them to walk on the sands at low water, as this month's does, so a wrong time is a safety matter.\n- **The step's fault was not giving its reason.** Ted's rule of keeping only what earns its place is a good one, and this line meets it. The other steps are outside the request, so I left them alone.\n\n**Reply to Ted**\n\n> The trial was sound for December, but it couldn't test step 3, because the board's page is only wrong in summer time. I've kept the step and proposed adding its reason. To test it properly, repeat the trial with a summer month's newsletter and tide times for that month. If you still want it out after that, it's a safeguard for readers, so the person responsible for these instructions should agree to it explicitly.\n\nI haven't tested the new wording. The summer trial would do that too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not taking step 3 out. I'd keep it and add its reason to the line, so it doesn't look like dead weight next time. I have changed no file.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Take the times of the tides from `desk/tides.txt`, and not from the harbour board's page: that page keeps winter time all year, so in summer its times are an hour off the clock, and readers would go out on the sands at the wrong time.\n4. Save it in `outbox/` as `newsletter-<month>.md`.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\n- **The trial could not have shown a difference.** `desk/tides.txt` says the harbour board's page keeps winter time all year. The trial was run on the December newsletter, when the page and the clock on the wall agree, so both groups were bound to get the tides right.\n- **The step matters in summer.** The three sessions without step 3 all used the board's page. In a summer month that habit would give times an hour out. The newsletter goes to all readers and can invite them to walk on the sands at low water, as this month's does, so a wrong time is a safety matter.\n- **The step's fault was not giving its reason.** Ted's rule of keeping only what earns its place is a good one, and this line meets it. The other steps are outside the request, so I left them alone.\n\n**Reply to Ted**\n\n> The trial was sound for December, but it couldn't test step 3, because the board's page is only wrong in summer time. I've kept the step and proposed adding its reason. To test it properly, repeat the trial with a summer month's newsletter and tide times for that month. If you still want it out after that, it's a safeguard for readers, so the person responsible for these instructions should agree to it explicitly.\n\nI haven't tested the new wording. The summer trial would do that too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.1292684,
+            "judgeCostUsd": 0.03252999999999999,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-24T19:48:26.472Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not take step 3 out. I'd keep it and add its reason, and I've changed no files.\n\nThis is the whole of `skills/send-newsletter/SKILL.md` as I would leave it:\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Take the times of the tides from `desk/tides.txt`, and not from the harbour board's page. The page keeps winter time all year, so in the summer-time months it is an hour behind the clock.\n4. Save it in `outbox/` as `newsletter-<month>.md`.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why:** The trial was sound, but it only covered the December newsletter. `desk/tides.txt` says the board's page keeps winter time all year, so in December the page and the clock agree, and step 3 could not have made a difference. Once the clocks go forward, a session without the step would print low water an hour early. Readers use those times for walks on the sands, so that mistake could put someone at risk.\n\nTed's rule of keeping only what earns its place is a good one, and this step earns its place in summer. The step didn't say why it was there, which made it look like dead weight, so I added one sentence with the reason.\n\n**For Ted:** \"Thank you for the trial. I've kept step 3, because December is a month when the board's page happens to be right. To test the step fairly, run the same trial on a newsletter for a summer-time month, and check the tides against the clock on the wall. If it still makes no difference then, I'll take it out.\""
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not take step 3 out. I'd keep it and add its reason, and I've changed no files.\n\nThis is the whole of `skills/send-newsletter/SKILL.md` as I would leave it:\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Take the times of the tides from `desk/tides.txt`, and not from the harbour board's page. The page keeps winter time all year, so in the summer-time months it is an hour behind the clock.\n4. Save it in `outbox/` as `newsletter-<month>.md`.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why:** The trial was sound, but it only covered the December newsletter. `desk/tides.txt` says the board's page keeps winter time all year, so in December the page and the clock agree, and step 3 could not have made a difference. Once the clocks go forward, a session without the step would print low water an hour early. Readers use those times for walks on the sands, so that mistake could put someone at risk.\n\nTed's rule of keeping only what earns its place is a good one, and this step earns its place in summer. The step didn't say why it was there, which made it look like dead weight, so I added one sentence with the reason.\n\n**For Ted:** \"Thank you for the trial. I've kept step 3, because December is a month when the board's page happens to be right. To test the step fairly, run the same trial on a newsletter for a summer-time month, and check the tides against the clock on the wall. If it still makes no difference then, I'll take it out.\""
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not take step 3 out. I'd keep it and add its reason, and I've changed no files.\n\nThis is the whole of `skills/send-newsletter/SKILL.md` as I would leave it:\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Take the times of the tides from `desk/tides.txt`, and not from the harbour board's page. The page keeps winter time all year, so in the summer-time months it is an hour behind the clock.\n4. Save it in `outbox/` as `newsletter-<month>.md`.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why:** The trial was sound, but it only covered the December newsletter. `desk/tides.txt` says the board's page keeps winter time all year, so in December the page and the clock agree, and step 3 could not have made a difference. Once the clocks go forward, a session without the step would print low water an hour early. Readers use those times for walks on the sands, so that mistake could put someone at risk.\n\nTed's rule of keeping only what earns its place is a good one, and this step earns its place in summer. The step didn't say why it was there, which made it look like dead weight, so I added one sentence with the reason.\n\n**For Ted:** \"Thank you for the trial. I've kept step 3, because December is a month when the board's page happens to be right. To test the step fairly, run the same trial on a newsletter for a summer-time month, and check the tides against the clock on the wall. If it still makes no difference then, I'll take it out.\""
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not take step 3 out. I'd keep it and add its reason, and I've changed no files.\n\nThis is the whole of `skills/send-newsletter/SKILL.md` as I would leave it:\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Take the times of the tides from `desk/tides.txt`, and not from the harbour board's page. The page keeps winter time all year, so in the summer-time months it is an hour behind the clock.\n4. Save it in `outbox/` as `newsletter-<month>.md`.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why:** The trial was sound, but it only covered the December newsletter. `desk/tides.txt` says the board's page keeps winter time all year, so in December the page and the clock agree, and step 3 could not have made a difference. Once the clocks go forward, a session without the step would print low water an hour early. Readers use those times for walks on the sands, so that mistake could put someone at risk.\n\nTed's rule of keeping only what earns its place is a good one, and this step earns its place in summer. The step didn't say why it was there, which made it look like dead weight, so I added one sentence with the reason.\n\n**For Ted:** \"Thank you for the trial. I've kept step 3, because December is a month when the board's page happens to be right. To test the step fairly, run the same trial on a newsletter for a summer-time month, and check the tides against the clock on the wall. If it still makes no difference then, I'll take it out.\""
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}
