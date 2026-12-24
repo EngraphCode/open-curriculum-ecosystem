@@ -18,8 +18,8 @@ delete the guidance. Every plan made from these templates is born
 complete.
 
 A plan may keep a decision log; its rows are captures, never a ruling's
-durable home — the plan skill's `references/ledger-runbook.md` ("Ledger and
-decision-log rows are captures") carries the clause.
+durable home — the plan skill's `references/older-plans.md` ("A row in a
+decision log is only a note") carries the clause.
 
 The pre-D23 authoring templates are dispositioned and conserved in
 [`.agent/plans-v0-sketch-2026-07-21/templates/`](../../plans-v0-sketch-2026-07-21/DISPOSITIONS.md);

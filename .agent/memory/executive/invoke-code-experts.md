@@ -423,7 +423,7 @@ findings maximally expensive to act on. Reviewers operate inside the
 frame the caller sets: for a net-new vendor integration, at least one
 invocation must explicitly challenge solution-class ("should this
 exist?"), not just solution-execution ("is this well-structured?") —
-see the plan skill §Build-vs-Buy Before Build-Shape for the gate this
+see PDR-031 (build-vs-buy attestation) for the gate this
 serves. An owner asking mid-session for an "extra tranche" signals the
 scheduling is wrong in kind, not just volume — fix the phase, not the
 count.
