@@ -98,7 +98,7 @@ per class:
 - **Other declared classes** carry the same union rule; the class only names the structure
   to preserve, never a licence to discard. The classes met so far are:
   `mostly-append-register` (e.g. `pending-graduations.md`) and `curated-learning-register`
-  (e.g. `distilled.md`) — union entries, keep register grouping/curation order, never drop
+  — union entries, keep register grouping/curation order, never drop
   an item; `active-register-shard` — union within each shard, keep shard boundaries;
   `curation-ledger` — union rows, keep ledger columns intact; `index-narrative` — as
   `index-narrative-tables` without the tables. Re-run this grep before relying on the list:
