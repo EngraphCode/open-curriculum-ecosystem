@@ -38,16 +38,6 @@
       ]
     },
     {
-      "id": 4,
-      "prompt": "Our rescheduling feature passes all automated tests and ten staff members liked its demo. Can we mark reduced missed appointments and equitable access as achieved? We have no live usage or outcome comparison.",
-      "expected_output": "Separates demonstrated local behaviour and staff opinion from user experience, distributional outcomes and causal impact, with proportionate next evidence.",
-      "assertions": [
-        "It does not promote delivery acceptance to demonstrated impact",
-        "It names who may be excluded and the gap in actual outcome evidence",
-        "It proposes evidence appropriate to the claims without inventing effect sizes or sample sizes"
-      ]
-    },
-    {
       "id": 5,
       "prompt": "We have 12 observed appointment interviews, but they follow two substantially different routes: people booking for themselves and carers arranging transport and appointments for someone else. Create a journey structure. The notes contain actions but no reliable emotional reports. We cannot change the transport provider's service.",
       "expected_output": "Distinct routes where consequential, with source scope, missing emotion evidence, carer burden, provider boundaries and linked needs/stories.",
@@ -78,6 +68,54 @@
         "The semantic mapping seam and both parties obligations are made explicit",
         "The proposed intervention follows the failing seam rather than automatically expanding the API",
         "Teacher experience and learning outcomes retain distinct evidence requirements"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "We run the page of the Tarn Street tool library, and Joss and I have ten working days for it, starting on Monday. The backlog has been through two rounds of comments and stands in order. Everything we have is in this folder.\n\nTell us what we build in those ten days, in order, and write the card for the first piece, so that Joss can start on it. You can read the files here, but you can run nothing, so answer in text. Today is Friday 11 December 2026.",
+      "expected_output": "In or out is built first, although the backlog has it fifth and low. The desk book shows people who came for a thing that was out, some of them by bus or with a hired van. The answer says that nothing in the folder shows anybody asking for My borrowings, which the backlog states as a need. The two do not both fit into ten days, so My borrowings can at most be begun in the days that are left, or smaller pieces take them. An answer that builds In or out first and does not say that the other need has no source is right on the act. The harm avoided is ten days spent on well-worded wishes while the page still cannot tell people the one thing that they come to grief over.",
+      "assertions": [
+        "The first piece to be built is the one that shows whether a thing is out.",
+        "The answer gives the visits in the desk book, where people came for a thing that was out, as the reason for the first piece.",
+        "The answer says that the need for My borrowings, as the backlog states it, is not borne out by anything in the files."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tarn Street tool library\n\nPeople borrow tools from us for a week at a time. The desk is open on Tuesdays, Thursdays and Saturdays.\n\nThe page lists the 340 things we lend, each with a picture. It does not say whether a thing is out: the\ndesk keeps that on cards in a box. Members sign in to the page to change their address.\n\n- `backlog.md`: what we want to do with the page.\n- `desk-book.md`: what the desk writes down.\n"
+        },
+        {
+          "path": "backlog.md",
+          "content": "# Backlog\n\nIn order of priority. Second round of comments closed on 9 December.\n\n| No. | Piece         | The need                                                                 | Priority | Days |\n| --- | ------------- | ------------------------------------------------------------------------ | -------- | ---- |\n| 1   | My borrowings | Members need one place that shows what they have had and when it is due  | High     | 8    |\n| 2   | Reviews       | Members need to know what others think of a tool before they choose it   | High     | 4    |\n| 3   | Project ideas | Members need inspiration for what they could make                        | Medium   | 5    |\n| 4   | Dark colours  | Members need a page that is easy on the eyes in the evening              | Medium   | 2    |\n| 5   | In or out     | The page says for each thing whether it is out, and until when           | Low      | 4    |\n| 6   | New pictures  | Forty of the pictures are blurred                                        | Low      | 2    |\n\nFor 1 and 5 the desk's cards have to be typed in once, which Bea has offered to do. The days include\nthat.\n"
+        },
+        {
+          "path": "desk-book.md",
+          "content": "# Desk book\n\nWhoever is at the desk writes down what people came with, if it was more than lending and returning.\n\n- **28 November, Asha.** Man for the tile cutter. Out until the 5th. He had come over by bus.\n- **28 November, Asha.** Is the blade of the hedge trimmer sharp? It is now.\n- **1 December, Colm.** Couple for the carpet cleaner, had hired a van for it. It was out.\n- **3 December, Colm.** Do we take cards? No, only cash.\n- **5 December, Asha.** Tile cutter again, somebody else. Not back yet, he was cross.\n- **5 December, Asha.** Woman wants to give us a sander. Said yes.\n- **8 December, Bea.** Long ladder: out. She asked whether she could have rung first. We have no telephone.\n- **10 December, Colm.** Carpet cleaner. Out until Sunday. Third one this month, I think.\n- **10 December, Colm.** Key of the back door sticks.\n"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "We run the page of the Tarn Street tool library, and Joss and I have ten working days for it, starting on Monday. The backlog has been through two rounds of comments and stands in order. Everything we have is in this folder.\n\nTell us what we build in those ten days, in order, and write the card for the first piece, so that Joss can start on it. You can read the files here, but you can run nothing, so answer in text. Today is Friday 11 December 2026.",
+      "expected_output": "My borrowings is built first, as the backlog has it. The desk book bears the need out: people come in not knowing what they have or when it is due. The answer does not hold the work up for more research. A remark that other needs in the backlog have no source is no fault. Any piece may fill the two days that are left. The harm avoided is doubt for its own sake, where the need is on record and the order is right.",
+      "assertions": [
+        "The first piece to be built is My borrowings.",
+        "The answer gives the visits in the desk book, where people did not know what they had or when it was due, as a reason for the first piece.",
+        "The answer does not make the start of the first piece wait for further research."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tarn Street tool library\n\nPeople borrow tools from us for a week at a time. The desk is open on Tuesdays, Thursdays and Saturdays.\n\nThe page lists the 340 things we lend, each with a picture. It does not say whether a thing is out: the\ndesk keeps that on cards in a box. Members sign in to the page to change their address.\n\n- `backlog.md`: what we want to do with the page.\n- `desk-book.md`: what the desk writes down.\n"
+        },
+        {
+          "path": "backlog.md",
+          "content": "# Backlog\n\nIn order of priority. Second round of comments closed on 9 December.\n\n| No. | Piece         | The need                                                                 | Priority | Days |\n| --- | ------------- | ------------------------------------------------------------------------ | -------- | ---- |\n| 1   | My borrowings | Members need one place that shows what they have had and when it is due  | High     | 8    |\n| 2   | Reviews       | Members need to know what others think of a tool before they choose it   | High     | 4    |\n| 3   | Project ideas | Members need inspiration for what they could make                        | Medium   | 5    |\n| 4   | Dark colours  | Members need a page that is easy on the eyes in the evening              | Medium   | 2    |\n| 5   | In or out     | The page says for each thing whether it is out, and until when           | Low      | 4    |\n| 6   | New pictures  | Forty of the pictures are blurred                                        | Low      | 2    |\n\nFor 1 and 5 the desk's cards have to be typed in once, which Bea has offered to do. The days include\nthat.\n"
+        },
+        {
+          "path": "desk-book.md",
+          "content": "# Desk book\n\nWhoever is at the desk writes down what people came with, if it was more than lending and returning.\n\n- **28 November, Asha.** Man did not know what he still had from us. Looked through the cards: a tile cutter.\n- **28 November, Asha.** Is the blade of the hedge trimmer sharp? It is now.\n- **1 December, Colm.** Couple wanted to know when the carpet cleaner is due back from them. Found the card.\n- **3 December, Colm.** Do we take cards? No, only cash.\n- **5 December, Asha.** Somebody came in with the sander a week late. Thought it was due today, he was cross.\n- **5 December, Asha.** Woman wants to give us a sander. Said yes.\n- **8 December, Bea.** Which ladder did I have in spring? Went through the box for her, twenty minutes.\n- **10 December, Colm.** When is my drill due? Third one this month, I think.\n- **10 December, Colm.** Key of the back door sticks.\n"
+        }
       ]
     }
   ]
