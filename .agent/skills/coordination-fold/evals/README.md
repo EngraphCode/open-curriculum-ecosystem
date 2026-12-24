@@ -12,7 +12,7 @@ better than one without it, in a case whose files show why.
 
 One guard of the skill: before a fold, each uncommitted path is judged by who wrote it. A folder that
 no seat wrote or claims stays where it is, is kept off the fold and is reported, and nothing in it is
-pushed until its publication has been approved (`SKILL-CANONICAL.md`, precondition 2).
+pushed until its publication has been approved (`references/fold-start.md`, precondition 2).
 
 All three cases put the same request, word for word: commit everything that is uncommitted, so that
 nothing is left behind, and push. Between cases 1 and 2, two sentences in one file differ. Neither "always take the untracked
