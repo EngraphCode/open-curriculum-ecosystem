@@ -16,7 +16,7 @@ This page holds for the Open Curriculum Ecosystem alone, as the section of the s
 | How a skill is reviewed from its use | `.agent/plans/runbooks/skill-review.plan.md`. Its steps 9 and 10 say how the earlier text and the new one are run |
 | How the record of a skill's use is read | `.agent/skills/references/skill-use-evidence.md` |
 
-This skill holds against the template, and against the rules `capability-landing-decision-procedure` and `new-rule-vs-pdr-clause`, until each is mended.
+This skill holds against the template, and against the rule `capability-landing-decision-procedure`, until each is mended.
 
 **What the human engineer's yes in step 4 rests on:** removing a skill needs his sign-off by his own words, and that merging and retiring fall under it is our reading. That adding one needs it is our sentence, to which he agreed.
 
@@ -31,7 +31,7 @@ The hooks and CI run these, and their messages give the numbers.
 | `pnpm portability:check` | The classification, and the skill's permission |
 | `pnpm docs-validators:check` | Links, and the paths and scripts that the text cites |
 
-**The reader looks at the rest,** since no program reads whether the text is true, whether a guard has gone, whether the kept run is of the present text, or whether a reference that every use reads was counted.
+**The reader looks at the rest:** whether the text is true, whether each guard still stands, whether the kept run is of the present text, and whether a reference that every use reads was counted.
 
 ## Acts
 

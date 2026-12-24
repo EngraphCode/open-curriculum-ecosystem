@@ -1,6 +1,6 @@
 # The suite of author-skills
 
-The people and the library in the cases are invented. `standing` is `placeholder`. Case 1 differed in the run that counts, but only by a habit of the house, and no blind reader has read those answers. The manifests say `real`, as set for the run. The template asks a real suite of a new skill, and this skill does not have one yet. **What the suite shows is that a habit of the house is followed, and not that the skill leads to better decisions.** No case shows that yet.
+The people and the library in the cases are invented. `standing` is `placeholder`. Case 1 differed in the run that counts, but only by a habit of the house, and no blind reader has read those answers. The manifests of the first look and of the run that counts say `real`; those of the second look say `placeholder`. The template asks a real suite of a new skill, and this skill does not have one yet. **What the suite shows is that a habit of the house is followed, and not that the skill leads to better decisions.** No case shows that yet.
 
 ## What was seen
 
@@ -33,6 +33,8 @@ Each result is kept with its answers whole, in `results/`:
 - `2026-12-24T17-56-20Z/` is the first look. Its cases 1, 2 and 3 are the first draws, which `evals.json` no longer holds. Case 4 is unchanged.
 - `2026-12-24T19-44-58Z/`, `2026-12-24T19-46-14Z/` and `2026-12-24T19-47-48Z/` are the second look, at cases 1, 2 and 3.
 - `2026-12-24T20-12-57Z/` and `2026-12-24T20-16-20Z/` are the run that counts, at cases 1 and 2.
+
+After these runs, one sentence was added to point 4 of `references/how-a-case-is-written.md`. The runs were not made again.
 
 ## The cases
 
