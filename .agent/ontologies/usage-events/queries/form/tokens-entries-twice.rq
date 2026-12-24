@@ -1,0 +1,15 @@
+# Two entries of tokens have the same model and effort. They are one entry, written in two parts.
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX usage: <https://example.org/oce/usage-events#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject usage:tokens ?one , ?other .
+  FILTER(?one != ?other)
+  ?one usage:model ?model ;
+    usage:effort ?effort .
+  ?other usage:model ?model ;
+    usage:effort ?effort .
+  BIND("tokens" AS ?message)
+  BIND(sh:Violation AS ?severity)
+}

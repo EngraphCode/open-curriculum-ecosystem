@@ -1,0 +1,151 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@base": "https://example.org/oce/usage-events/",
+    "id": "@id",
+    "type": "@type",
+    "UsageEvent": "https://example.org/oce/usage-events#UsageEvent",
+    "form": "https://example.org/oce/usage-events#form",
+    "serves": {
+      "@id": "https://example.org/oce/usage-events#serves",
+      "@type": "@vocab",
+      "@context": {
+        "@base": "https://example.org/oce/planning/",
+        "none": "https://example.org/oce/usage-events#none",
+        "not known": "https://example.org/oce/usage-events#notKnown"
+      }
+    },
+    "run": {
+      "@id": "https://example.org/oce/usage-events#run",
+      "@type": "@vocab",
+      "@context": {
+        "implementation": "https://example.org/oce/usage-events#implementation",
+        "premise check": "https://example.org/oce/usage-events#premiseCheck",
+        "review": "https://example.org/oce/usage-events#review",
+        "other": "https://example.org/oce/usage-events#other",
+        "not said": "https://example.org/oce/usage-events#notSaid"
+      }
+    },
+    "role": {
+      "@id": "https://example.org/oce/usage-events#role",
+      "@type": "@vocab",
+      "@context": {
+        "coordinator": "https://example.org/oce/usage-events#coordinator",
+        "planner": "https://example.org/oce/usage-events#planner",
+        "delivery lead": "https://example.org/oce/usage-events#deliveryLead",
+        "implementer": "https://example.org/oce/usage-events#implementer",
+        "runner": "https://example.org/oce/usage-events#runner",
+        "reviewer": "https://example.org/oce/usage-events#reviewer",
+        "intake": "https://example.org/oce/usage-events#intake",
+        "not known": "https://example.org/oce/usage-events#notKnown"
+      }
+    },
+    "started_by": {
+      "@id": "https://example.org/oce/usage-events#startedBy",
+      "@type": "@vocab",
+      "@context": {
+        "none": "https://example.org/oce/usage-events#none",
+        "not known": "https://example.org/oce/usage-events#notKnown"
+      }
+    },
+    "continues": {
+      "@id": "https://example.org/oce/usage-events#continues",
+      "@type": "@vocab",
+      "@context": {
+        "none": "https://example.org/oce/usage-events#none",
+        "not known": "https://example.org/oce/usage-events#notKnown"
+      }
+    },
+    "started_at": {
+      "@id": "https://example.org/oce/usage-events#startedAt",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "ended_at": {
+      "@id": "https://example.org/oce/usage-events#endedAt",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "active_seconds": "https://example.org/oce/usage-events#activeSeconds",
+    "stretches": {
+      "@id": "https://example.org/oce/usage-events#stretches",
+      "@container": "@list"
+    },
+    "from": {
+      "@id": "https://example.org/oce/usage-events#from",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "to": {
+      "@id": "https://example.org/oce/usage-events#to",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "turns": "https://example.org/oce/usage-events#turns",
+    "compactions": "https://example.org/oce/usage-events#compactions",
+    "brief_characters": "https://example.org/oce/usage-events#briefCharacters",
+    "proofs_passed_at": {
+      "@id": "https://example.org/oce/usage-events#proofsPassedAt",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "tokens": "https://example.org/oce/usage-events#tokens",
+    "model": "https://example.org/oce/usage-events#model",
+    "effort": {
+      "@id": "https://example.org/oce/usage-events#effort",
+      "@type": "@vocab",
+      "@context": {
+        "low": "https://example.org/oce/usage-events#low",
+        "medium": "https://example.org/oce/usage-events#medium",
+        "high": "https://example.org/oce/usage-events#high",
+        "xhigh": "https://example.org/oce/usage-events#xhigh",
+        "max": "https://example.org/oce/usage-events#max",
+        "not known": "https://example.org/oce/usage-events#notKnown"
+      }
+    },
+    "input": "https://example.org/oce/usage-events#input",
+    "cache_write_1h": "https://example.org/oce/usage-events#cacheWrite1h",
+    "cache_write_5m": "https://example.org/oce/usage-events#cacheWrite5m",
+    "cache_read": "https://example.org/oce/usage-events#cacheRead",
+    "output": "https://example.org/oce/usage-events#output",
+    "web_searches": "https://example.org/oce/usage-events#webSearches",
+    "web_fetches": "https://example.org/oce/usage-events#webFetches",
+    "host": {
+      "@id": "https://example.org/oce/usage-events#host",
+      "@type": "@vocab",
+      "@context": {
+        "computer": "https://example.org/oce/usage-events#computer",
+        "cloud": "https://example.org/oce/usage-events#cloud",
+        "not known": "https://example.org/oce/usage-events#notKnown"
+      }
+    },
+    "harness": {
+      "@id": "https://example.org/oce/usage-events#harness",
+      "@type": "@vocab",
+      "@context": {
+        "claude-code": "https://example.org/oce/usage-events#claudeCode"
+      }
+    },
+    "harness_versions": {
+      "@id": "https://example.org/oce/usage-events#harnessVersions",
+      "@container": "@list"
+    },
+    "ended": {
+      "@id": "https://example.org/oce/usage-events#ended",
+      "@type": "@vocab",
+      "@context": {
+        "finished": "https://example.org/oce/usage-events#finished",
+        "stopped": "https://example.org/oce/usage-events#stopped",
+        "cut off": "https://example.org/oce/usage-events#cutOff",
+        "not known": "https://example.org/oce/usage-events#notKnown"
+      }
+    },
+    "counts": {
+      "@id": "https://example.org/oce/usage-events#counts",
+      "@type": "@vocab",
+      "@context": {
+        "complete": "https://example.org/oce/usage-events#complete",
+        "incomplete": "https://example.org/oce/usage-events#incomplete"
+      }
+    },
+    "not_known": {
+      "@id": "https://example.org/oce/usage-events#fieldNotKnown",
+      "@type": "@vocab"
+    }
+  }
+}

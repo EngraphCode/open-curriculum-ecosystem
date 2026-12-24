@@ -3078,3 +3078,15 @@ Written by an Implementer from the Coordinator's notes. One piece of work, this 
   in the hour, from this page alone?" said no, and the page was then cut to a quarter. What it
   changes: a page for a person's limited time is first read cold for its use, by somebody who is
   asked that question, and only then checked for its facts.
+
+## 2026-12-24 — an Implementer for Aurora spins Gloom (f39742): a check over a graph
+
+- **A wrong value became right between two readers of it, so the check that came after passed it.**
+  A program read a JSON file, made a graph of it with JSON-LD, and held the graph to SHACL shapes.
+  JSON-LD wrote the number `1e-7` as the whole number 0, and gave a whole address in a word's
+  field the same address as the word itself. Both wrong files passed, though each shape was
+  right. 129 cases had given what they said, and none held such a value. A reviewer found it by
+  making wrong values that no case had. What it changes: whoever checks a value after a
+  conversion also asks what the conversion can turn into a right value, and makes a test of
+  each by giving the wrong value to the first reader and not to the check. Seen in one program,
+  in two kinds of value.

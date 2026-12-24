@@ -1,0 +1,13 @@
+# An event starts after it ends. That its folder is the day of its start is held by the program, since
+# the graph has no folders.
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX usage: <https://example.org/oce/usage-events#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject usage:startedAt ?start ;
+    usage:endedAt ?end .
+  FILTER(?start > ?end)
+  BIND("started_at" AS ?message)
+  BIND(sh:Violation AS ?severity)
+}
