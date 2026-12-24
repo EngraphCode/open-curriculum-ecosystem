@@ -226,7 +226,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   Accepted 2026-05-10)
 - [ADR-176: Commit-Skill Advisory Orchestrator Naming](176-commit-skill-advisory-orchestrator-naming.md)
   (commit-skill remains advisory, stages by explicit pathspec, and treats
-  commit queue / index facts as coordination signals; Accepted 2026-05-11)
+  index facts as coordination signals; Accepted 2026-05-11)
 - [ADR-177: Asymmetric-Cure Enforcement for Staging](177-asymmetric-cure-enforcement-in-staging.md)
   (`git commit -- <pathspec>` may cure unstaged noise outside the intended
   bundle, but must not hide defects inside the staged boundary; Accepted
