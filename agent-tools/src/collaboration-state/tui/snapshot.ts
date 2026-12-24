@@ -25,7 +25,7 @@ export function buildCollaborationTuiSnapshot(input: {
   readonly events: readonly CommsEvent[];
   readonly nowIso: string;
 }): CollaborationTuiSnapshot {
-  const reports = activeAgentReports(input.registry, [], input.nowIso, input.closedArchive);
+  const reports = activeAgentReports(input.registry, input.nowIso, input.closedArchive);
   const directed = directedEntries(input.events);
 
   return {
