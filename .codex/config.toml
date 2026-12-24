@@ -26,7 +26,7 @@ auth = "oauth"
 default_tools_approval_mode = "writes"
 
 [agents."accessibility-expert"]
-description = "Accessibility specialist for both read-only review and active-workflow planning around WCAG 2.2 AA, WAI-ARIA, keyboard interaction, colour contrast, and focus management in UI-shipping workspaces."
+description = "Accessibility specialist for review, and for advice before the work, on WCAG 2.2 AA, WAI-ARIA, keyboard and focus, colour contrast, themes, forms, target size, motion and generated documents. Not for token tiers, component architecture, test quality or MCP App packaging, which go to design-system-expert, react-component-expert, test-expert and mcp-expert."
 config_file = "agents/accessibility-expert.toml"
 
 [agents."adjudicator"]
@@ -102,7 +102,7 @@ description = "Fast xhigh-effort conscience check using a compiled decision proc
 config_file = "agents/cricket-procedure-xhigh.toml"
 
 [agents."design-system-expert"]
-description = "Design token and visual consistency specialist for both read-only review and active-workflow planning around the host's token model, CSS custom properties, tier discipline, and theming in UI-shipping workspaces."
+description = "Design token and visual consistency specialist for review, and for advice before the work, on design values, token definitions and their build, tiers, CSS custom properties, themes, style containment and visual consistency. Not for a WCAG verdict, component architecture, MCP App packaging or test quality, which go to accessibility-expert, react-component-expert, mcp-expert and test-expert."
 config_file = "agents/design-system-expert.toml"
 
 [agents."docs-adr-expert"]
