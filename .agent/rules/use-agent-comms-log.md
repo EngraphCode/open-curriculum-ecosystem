@@ -16,7 +16,7 @@ other agents have been working on.
 
 The owner is currently in the Europe/London timezone. Agents may mention
 owner-local time in prose when it helps human coordination, but UTC is the
-canonical timestamp for claims, queues, conversations, escalations, archives,
+canonical timestamp for claims, conversations, escalations, archives,
 and stale/fresh calculations.
 
 ## Related surfaces, distinct purposes
@@ -105,7 +105,7 @@ announce intent per the write-minimum in item 3 below.
 
 1. **Three checkpoints only** — run one **comms pass** (read sequence below)
    capped at **90 seconds**: **(a)** before the first non-trivial edit; **(b)** immediately before
-   delegating work to another agent, opening a commit or staging window outside
+   delegating work to another agent, staging or committing paths outside
    your claim bundle, or editing paths another peer names in a fresh log
    heading or active claim; **(c)** at turn-close **only when** this turn
    mutated collaboration state (claims, comms events,

@@ -536,7 +536,7 @@ not a retirement signal:
   start-right discipline; the outgoing coordinator continues
   heartbeats until Moment 2 lands and authority transfers cleanly.
 - **Marshal-cycle contiguous-execution exemption**: while a marshal is
-  inside a cycle (husky gate-chain in flight), cycle-boundary broadcasts (stage-complete,
+  inside a cycle (staging, husky gate-chain, commit), cycle-boundary broadcasts (stage-complete,
   gate-green, commit-landed, tree-green) satisfy heartbeat semantics
   during the contiguous window. The marshal MUST emit an explicit
   heartbeat-tagged event during idle windows between cycles.

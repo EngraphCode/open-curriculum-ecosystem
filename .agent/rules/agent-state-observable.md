@@ -21,7 +21,7 @@ The structural property: if state-X-of-agent-A determines action-Y-of-agent-B, t
 
 ### Waiting for the seat that runs git
 
-When agent A waits for agent B, the seat that runs git in the coordination worktree, A sends B a message that names the paths and what A waits for.
+When agent A waits for agent B, the seat that runs git in the coordination worktree, A sends B a directed comms event that names the paths and what A waits for.
 
 Without this signal, A's wait is invisible — if A crashes (compaction, network), B never knows A was waiting; if a third agent C arrives, C cannot see that A is waiting.
 

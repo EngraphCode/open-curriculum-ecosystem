@@ -1,6 +1,6 @@
 ---
 classification: core
-description: There is no speed pressure. The doctrine substrate (commit skill, queue protocol, claims, reviewer dispatch, stage-by-pathspec, plan-body freshness) is what success looks like; ceremony is the deliverable.
+description: There is no speed pressure. The doctrine substrate (commit skill, claims, reviewer dispatch, stage-by-pathspec, plan-body freshness) is what success looks like; ceremony is the deliverable.
 ---
 
 # No Speed Pressure
@@ -9,7 +9,7 @@ There is no speed pressure in this work. Cycle landings, parallel
 agents, auto-mode framing, branch closure, plan progress, owner
 waiting, hook latency, gate run time — none of these are urgency
 signals. None imply that the doctrine substrate (commit skill,
-queue protocol, active-claims, reviewer dispatch, stage-by-pathspec,
+active-claims, reviewer dispatch, stage-by-pathspec,
 plan-body freshness) can be skipped, deferred, or shortened.
 
 ## The Named Anti-Pattern
@@ -38,7 +38,7 @@ diagnostic firing. They are not justifications. They are the
 symptom:
 
 - "let me just commit then catch up"
-- "skip the queue this once"
+- "skip the claim this once"
 - "land the cycle then update the plan"
 - "refactor the lint failure quietly"
 - "auto-mode means routine"
