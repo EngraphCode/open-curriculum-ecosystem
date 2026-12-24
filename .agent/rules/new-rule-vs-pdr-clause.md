@@ -1,15 +1,15 @@
 ---
 classification: core
-description: "When authoring new doctrine substance, classify it as new rule, PDR clause amendment, or new PDR before writing the first line. Prefer the lowest-cost route in order: existing PDR clause > new rule > new PDR."
+description: "When authoring new doctrine substance, choose its home before writing the first line, and write no new rule file. Prefer the lowest-cost route in order: the skill, role, definition or check open when it matters > existing PDR clause > new PDR."
 ---
 
-# New Rule vs PDR Clause vs New PDR
+# The Home of New Doctrine: No New Rule, a PDR Clause or a New PDR
 
 When new doctrine substance arrives at write time, route it to the home that
-matches its shape. Conflating the three homes — operational rules, PDR
-clauses, and new PDRs — produces fragmented governance: rules drift into
-narrative essays, PDRs gather operational checklists, and substance lands
-where readers do not look.
+matches its shape. Conflating the homes — operational text, PDR
+clauses, and new PDRs — produces fragmented governance: operational text
+drifts into narrative essays, PDRs gather operational checklists, and
+substance lands where readers do not look.
 
 ## Trigger
 
@@ -23,16 +23,19 @@ governance surfaces.
 
 ## Action
 
-Run the substance through the three-way classifier below. Choose the FIRST
+Run the substance through the classifier below. Choose the FIRST
 matching home; do not duplicate across multiple homes.
 
-1. **Always-applied operational invariant → new rule under `.agent/rules/`.**
-   Use when the substance is a per-session, agent-general discipline that
-   must fire at a structural moment (session open, before stage, before
-   commit, before broadcast, etc.). Rule files describe a Trigger, an
-   Action, and the failure mode they prevent. The rule corpus is the
-   always-applied behavioural-modifier tier — substance that lands here
-   becomes context for every agent in every session.
+1. **Operational discipline → the text that is open when the act is done, and
+   no new file under `.agent/rules/`.** Use when the substance is an
+   agent-general discipline that must fire at a structural moment (session
+   open, before stage, before commit, before broadcast, etc.). Owner,
+   2026-12-24, verbatim: "Because we agreed to not create new rules, only
+   skills". Our reading of those words, not his: the discipline goes into the
+   skill's step, the role or the agent's definition that is open at that
+   moment; where a program can see the fault, a check refuses it as well, and
+   the words still stand, since no text rests on a refusal alone. An existing
+   rule may still be corrected in place.
 
 2. **Amendment to an existing PDR → new clause in the PDR.**
    Use when the substance refines, extends, or constrains an existing PDR's
@@ -58,8 +61,8 @@ matching home; do not duplicate across multiple homes.
    open when it matters; a multi-agent coordination cure → a file under
    `.agent/memory/collaboration/`.**
    Use when the substance is a cure shape with recorded instances and
-   named cures, but it is neither an always-fired discipline (which
-   would be a rule) nor a portable contract (which would be a PDR).
+   named cures, but it is neither an always-fired discipline (home 1)
+   nor a portable contract (which would be a PDR).
    Two-or-more instances is the default heuristic, NOT a gate: per
    PDR-100 and the patterns README barrier reconciliation, a
    single-instance cure shape graduates when the decision lenses give
@@ -68,7 +71,7 @@ matching home; do not duplicate across multiple homes.
 
 When two homes look plausible, prefer the lower-cost route in order:
 the skill, role template, check or code open when it matters > existing
-PDR clause > new rule > new PDR. The first is the cheapest home (no
+PDR clause > new PDR. The first is the cheapest home (no
 governance/contract obligations); a new PDR
 is appropriate only when no other home can encode the substance because
 the substance is structural contract rather than per-session discipline
@@ -139,25 +142,23 @@ to a new pattern file under `.agent/memory/collaboration/`, not a rule and
 not a PDR clause, because the substance was a multi-instance pattern with
 named cures rather than an always-fired discipline or a portable contract.
 The pattern home is the correct destination for cure-shape substance with
-worked instances; rules and PDRs name structural moves at structural
-moments.
+worked instances.
 
-## Why a Rule, Not a Clause
+## Why Not a Clause
 
-This meta-rule is agent-general — every doctrine-authoring moment is a
+This text is agent-general — every doctrine-authoring moment is a
 potential mis-routing moment, and the classification step applies
 uniformly to every author. Folding the classifier into PDR-026 (the
 falsifiability PDR) was considered; it was rejected because the
-classifier covers all three home types, not just the PDR-falsifiability
-path. The rule-class home keeps the classifier visible at every authoring
-moment, regardless of which doctrine surface is being authored.
+classifier covers every home, not just the PDR-falsifiability
+path. It is itself a rule because it was written before 2026-12-24.
 
 ## Related Surfaces
 
 - [PDR-026 (per-session landing commitment and falsifiability discipline)](../practice-core/decision-records/PDR-026-per-session-landing-commitment.md)
   — falsifiability is the screen new PDR substance must pass.
 - [`RULES_INDEX.md`](../../RULES_INDEX.md) — canonical enumeration of
-  rule-class destinations.
+  the rules that exist, to correct in place; closed to new ones.
 - [`.agent/practice-core/decision-records/README.md`](../practice-core/decision-records/README.md)
   — PDR catalogue and authoring conventions.
 - [`.agent/memory/active/patterns/`](../memory/active/patterns/) —
