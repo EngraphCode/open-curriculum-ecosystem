@@ -481,7 +481,8 @@ shared worktree changes hands,
   A reflection performed because a session ended is noise that pollutes the
    register; a session with no genuine shift, or one where the agent simply
    does not record, writes nothing here, and that is an ordinary outcome —
-   not an evasion or a degraded edge.
+   not an evasion or a degraded edge. The formation letter is a different
+   act, and is written at every close.
 
    **The experience file is for *subjective experience* — what the
    work was like, not what was done.** Texture, shifts, surprises,
