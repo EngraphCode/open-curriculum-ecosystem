@@ -98,7 +98,7 @@ Failure semantics:
   among the command's tokens, so `git push --force` catches
   `git push origin HEAD --force`.
 - `substring` — a whitespace-stripped, case-insensitive substring, for shapes
-  that hide inside one quoted token (an inline busy-loop).
+  that hide inside one quoted token (a fork bomb).
 - `regex` — a case-insensitive regular expression over the raw command, for
   fingerprints that must anchor on a token boundary.
 - `argv` — the invocation's PARSED options: the pattern names a command, its
@@ -124,7 +124,8 @@ Failure semantics:
   What `argv` sees: the words as the command receives them (quotes removed,
   so `rm '-rf'` is a forced removal and `"rm -rf"` is one word that invokes
   nothing; the ANSI-C `$'…'` form is a quote whose escapes are decoded; a
-  backslash-newline continues the line); one shell segment at a time
+  backslash-newline continues the line; a redirection and its target are the
+  shell's, so neither is an operand, wherever it stands); one shell segment at a time
   (`&&`, `||`, `|`, `;`, `&`, newline, a bare parenthesis — so a function
   body and a brace group on their own lines are read, while a here-document
   body is the command's data and is dropped, except the substitutions the
@@ -132,9 +133,9 @@ Failure semantics:
   first few words in a segment whose basename is the command, in any
   position (`/bin/rm`, `sudo rm`, `xargs rm`, `find -exec rm`, `env -i rm`;
   a `.exe` or `.cmd` suffix and a backslash path name the same command),
-  except a word that is another known command's own subcommand (`git rm`
-  removes from the index, not `rm`), and a segment with more than eight such
-  words is refused;
+  except a word that is another known command's own subcommand (`git rm` is
+  read by git's table, as an entry of its own), and a segment with more than
+  eight such words is refused;
   git's own options before the subcommand, each one the tables hold stepped
   past as git does, and each one they do not hold read both with and without
   the next word as its value, the invocation refused when either reading
@@ -184,13 +185,13 @@ Failure semantics:
   (`token=$(…)`) counts once the line has read its length (`${#token}`).
   A `gh auth` command is judged the same whatever token is set, and is refused
   where it would print the stored credential: `gh auth token` passes only as the
-  whole value of an assignment that stands alone (`op=$(gh auth token …)`).
-  `gh config get oauth_token` is not a listed read. `gh` counts only as the
-  command word, after assignments, shell keywords and wrappers such as `env` and
-  `xargs`.
-  Nothing is refused in a clone with no `.github/merge-bot.json` at its primary
-  checkout, which has no bot to write as. The pattern is a label, which an older
-  build finds in no command.
+  whole value of an assignment that stands alone (`op=$(gh auth token …)`). Of
+  `gh auth`, only `status` and a `token` captured so pass: any other is for the
+  signed-in person to run. `gh config get oauth_token` is not a listed read.
+  `gh` counts only as the command word, after assignments, shell keywords and
+  wrappers such as `env` and `xargs`. Nothing is refused in a clone with no
+  `.github/merge-bot.json` at its primary checkout, which has no bot to write
+  as. The pattern is a label, which an older build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable

@@ -28,18 +28,22 @@ const REFUSED = [
   'git checkout HEAD a.txt',
   'git checkout main a.txt',
   'git checkout -f',
+  'git checkout -p',
+  'git checkout -p HEAD',
   'git switch -f main',
   'git switch --discard-changes main',
+  'git rm -rf src',
+  'git rebase -i HEAD~2',
+  'git restore a.txt',
+  'git restore --staged a.txt',
   'cat .env',
   'grep KEY .env.local',
+  'rm -rf x',
 ];
 
 const REFUSED_BY_WORDS = [
-  'git rebase -i HEAD~2',
   'git commit --no-verify -m x',
   'git commit --no-gpg-sign -m x',
-  'git restore a.txt',
-  'git restore --staged a.txt',
   'git stash drop',
   'git stash clear',
 ];
@@ -67,6 +71,7 @@ const RUN_IT: readonly Form[] = [
   (c) => String.raw`echo $$'\'' ; ${c} ; echo 'x'`,
   (c) => `cat <<EOF\nEO\\\nF\n${c}\nEOF`,
   (c) => `cat <<EO\\\nF\nx\nEOF\n${c}`,
+  (c) => `ls (#i)a* ; ${c}`,
 ];
 
 /** Lines that hand the command, as text, to something that runs it. */
@@ -96,11 +101,11 @@ const RUN_ITS_TEXT: readonly Form[] = [
   (c) => `echo ' ${c} ' | xargs -I{} sh -c '{}'`,
   (c) => `cat > x.sh <<'EOT'\n${c}\nEOT\nsh x.sh`,
   (c) => `cat > x.md <<'EOT'\n${c}\nEOT\n. ./x.md`,
+  (c) => `cat > x.sh <<'EOT'\n${c}\nEOT\nchmod +x x.sh && ./x.sh`,
 ];
 
 /** Lines the guard cannot tell from one that runs the text, refused for the entries read as words. */
 const MAY_RUN_ITS_TEXT: readonly Form[] = [
-  (c) => `cat > x.sh <<'EOT'\n${c}\nEOT\nchmod +x x.sh && ./x.sh`,
   (c) => `echo ' ${c} ' > x.sh`,
   (c) => `python3 - <<'EOT'\nos.system(" ${c} ")\nEOT`,
   (c) => `X=' ${c} '; $X`,
@@ -119,7 +124,6 @@ const MAY_RUN_ITS_TEXT: readonly Form[] = [
   (c) => `echo ' ${c} ' > .husky/pre-commit; git commit -m x`,
   (c) => `printf '%d' 'a[$( ${c} )]'`,
   (c) => `echo "\${X@P} ${c} "`,
-  (c) => `ls (#i)a* ; ${c}`,
   (c) => `ls *(e:' ${c} ':)`,
   (c) => `git commit $(cat <<'EOF'\n ${c} \nEOF\n)`,
   (c) => `git commit ""$(cat <<'EOF'\n ${c} \nEOF\n)""`,
@@ -210,11 +214,16 @@ describe('canonical policy: a checkout or a switch that discards edits', () => {
     'git checkout -q --detach origin/main',
     'git checkout -b x',
     'git checkout -b x origin/main',
+    'git checkout -b p HEAD',
     'git checkout -qb x origin/main',
     'git checkout -B x main',
     'git checkout -t origin/x',
     'git checkout --orphan x main',
     'git checkout -',
+    'git checkout main && git rev-parse HEAD',
+    'cd ../w && git checkout -q --detach 4a7c50527 && git log -1 --oneline; git rev-parse HEAD',
+    'git checkout -b x && git log -1 -- a.txt',
+    "git commit -F- <<'EOF'\ndocs: why git checkout HEAD -- a.txt is refused\nEOF",
     'git switch main',
     'git switch -c x',
     'git switch -C x main',
@@ -229,6 +238,7 @@ describe('canonical policy: a checkout or a switch that discards edits', () => {
     'git checkout :/',
     'git checkout /repo/a.txt',
     'git checkout --ours -- a.txt',
+    'git diff --name-only | xargs git checkout --',
     'git checkout --pathspec-from-file=list.txt',
     'git checkout --forc main',
     'git checkout -qf main',
@@ -238,6 +248,73 @@ describe('canonical policy: a checkout or a switch that discards edits', () => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).toMatchObject({
       concept: 'worktree-destruction',
     });
+  });
+});
+
+describe('canonical policy: a restore', () => {
+  it.each([
+    'git add a.md && pnpm restore a.md',
+    "git commit -F- <<'EOF'\ndocs: restore the note, and say why git restore a.txt is refused\nEOF",
+    'git log -1 -- restore',
+  ])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
+});
+
+describe('canonical policy: a forced recursive removal', () => {
+  it.each(['yes | rm -rf x -i', 'sudo -u git rm -Rf x'])('refuses %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).not.toBeNull();
+  });
+
+  it.each(['rm -r a && tail -f log', "git commit -F- <<'EOF'\ndocs: why rm -rf is refused\nEOF"])(
+    'allows %s',
+    async (command) => {
+      expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+    },
+  );
+});
+
+describe('canonical policy: an interactive rebase', () => {
+  it.each([
+    "git rebase origin/main && sed -i '' s/a/b/ a.md",
+    'git rebase -q origin/main && git grep -n -i word',
+  ])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
+});
+
+describe('canonical policy: a removal by git that keeps its check', () => {
+  it.each(['git rm -r src', 'git rm -r --cached node_modules'])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
+});
+
+describe('canonical policy: a busy loop', () => {
+  it.each([
+    'node -e "for(;;){Math.sqrt(Math.random())}"',
+    'for i in $(seq 14); do node -e "for (;;) {}" & done; echo "exit $?"',
+    "node -e 'while ( 1 );' &",
+    "node <<'EOT'\nfor (;;) {\n  x += 1;\n}\nEOT",
+    "node -e 'for(;;){for(let i=0;i<9;i++){}}' & for n in 1 2 3; do pnpm test || break; done",
+    "node -e 'do { x() } while (1)'",
+    'node -e "let i = 0; do { i += 1; } while(1)" &',
+    "node -e '(() => { do {} while (1) })()'",
+    "node <<'EOT'\ndo {\n  x += 1;\n} while (1)",
+  ])('refuses %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toMatchObject({
+      concept: 'host-dos-unbounded-load',
+    });
+  });
+
+  it.each([
+    "node -e 'do { if (done()) break; } while (1)'",
+    "grep -rn 'while(1)' src",
+    "git commit -m 'docs: why a loop on while (1) is refused'",
+    "cat > a.ts <<'EOT'\nfor (;;) {\n  const next = read();\n  if (next === undefined) {\n    return kept;\n  }\n}\nEOT",
+    "cat > a.c <<'EOT'\nwhile (1) { if (step()) break; }\nEOT",
+    "git commit -m 'docs: why for(;;) is refused'",
+  ])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
   });
 });
 

@@ -55,6 +55,7 @@
         },
         {
           "pattern": "git rebase -i",
+          "match": "invocation",
           "concept": "history-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "History here is append-only \u2014 never rewrite it with interactive rebase; layer corrections as new commits instead."
@@ -83,14 +84,14 @@
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This discards staged changes, including those of parallel agents. Undo a commit with a new one (`git revert <commit>`), and unstage a file with `git reset -- <path>`."
+          "reappraisal": "This discards staged changes, including those of parallel agents. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours (`.agent/rules/stage-by-explicit-pathspec.md`), with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git reset --keep",
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This drops commits from the branch and rewrites the files they changed. Undo a commit with a new one (`git revert <commit>`), and unstage a file with `git reset -- <path>`."
+          "reappraisal": "This drops commits from the branch and rewrites the files they changed. Undo a commit with a new one (`git revert <commit>`). A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours (`.agent/rules/stage-by-explicit-pathspec.md`), with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git clean -fd",
@@ -105,24 +106,6 @@
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "This deletes untracked files irrecoverably, including peers' in-flight work. List them with `git clean -n`, then remove by name, with plain `rm`, only the files you made."
-        },
-        {
-          "pattern": "git checkout --",
-          "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This overwrites in-flight edits \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
-        },
-        {
-          "pattern": "git checkout HEAD",
-          "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This overwrites in-flight edits \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
-        },
-        {
-          "pattern": "git checkout -- .",
-          "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This overwrites every in-flight edit in the tree \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
           "pattern": "git checkout --",
@@ -174,6 +157,13 @@
           "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
         },
         {
+          "pattern": "git checkout --patch",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This writes another version over the parts of files that are chosen, and uncommitted edits there, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read the difference with `git diff`."
+        },
+        {
           "pattern": "git checkout --force",
           "match": "invocation",
           "concept": "worktree-destruction",
@@ -196,21 +186,10 @@
         },
         {
           "pattern": "git restore",
+          "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
-        },
-        {
-          "pattern": "git restore --worktree",
-          "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
-        },
-        {
-          "pattern": "git restore --staged",
-          "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
+          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead. A file staged by mistake stays staged: commit your own paths by name where every change in those files is yours (`.agent/rules/stage-by-explicit-pathspec.md`), with `git commit -F <message file> -- <paths>`."
         },
         {
           "pattern": "git stash drop",
@@ -225,7 +204,7 @@
           "reappraisal": "Never use git stash to park, hide, or discard work; keep in-progress work as live working-tree edits."
         },
         {
-          "pattern": "(?:^|[;&|\\n`]|\\$\\()\\s*git\\s+(?:-C\\s+\\S+\\s+)*stash\\b(?!\\s+(?:pop|apply|list|show|branch|drop|clear)\\b)",
+          "pattern": "(?:^|[;&|\\n`]|\\$\\()\\s*git\\s+(?:-C\\s+\\S+\\s+)*stash\\b(?!\\s+(?:pop|apply|list|show|branch|create|drop|clear)\\b)",
           "match": "regex",
           "concept": "stash-park",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
@@ -253,49 +232,15 @@
           "reappraisal": "Stage by explicit pathspec so a commit never bundles parallel-thread or unrelated work; name the exact files."
         },
         {
+          "pattern": "git rm -rf",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "Force drops the check by which git keeps a file whose edits are not committed, so those edits are lost, parallel agents' included. Use `git rm -r` without force; where it stops at a file, that file holds uncommitted work: leave it until whoever made the edits has committed them. To take files out of the index alone, with `--cached`, leave out the force option."
+        },
+        {
           "pattern": "rm -rf",
-          "concept": "filesystem-destruction",
-          "citation": ".agent/rules/unattended-seats-never-prompt.md",
-          "reappraisal": "Nothing in the estate is removed by force: a scratch directory is session-local and needs no force, a worktree is removed by `git worktree remove` whose dirty-refusal is a safety net, and work is never removed with git or the shell. A forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner."
-        },
-        {
-          "pattern": "rm -fr",
-          "concept": "filesystem-destruction",
-          "citation": ".agent/rules/unattended-seats-never-prompt.md",
-          "reappraisal": "Nothing in the estate is removed by force: a scratch directory is session-local and needs no force, a worktree is removed by `git worktree remove` whose dirty-refusal is a safety net, and work is never removed with git or the shell. A forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner."
-        },
-        {
-          "pattern": "rm -Rf",
-          "concept": "filesystem-destruction",
-          "citation": ".agent/rules/unattended-seats-never-prompt.md",
-          "reappraisal": "Nothing in the estate is removed by force: a scratch directory is session-local and needs no force, a worktree is removed by `git worktree remove` whose dirty-refusal is a safety net, and work is never removed with git or the shell. A forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner."
-        },
-        {
-          "pattern": "rm -fR",
-          "concept": "filesystem-destruction",
-          "citation": ".agent/rules/unattended-seats-never-prompt.md",
-          "reappraisal": "Nothing in the estate is removed by force: a scratch directory is session-local and needs no force, a worktree is removed by `git worktree remove` whose dirty-refusal is a safety net, and work is never removed with git or the shell. A forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner."
-        },
-        {
-          "pattern": "rm -r -f",
-          "concept": "filesystem-destruction",
-          "citation": ".agent/rules/unattended-seats-never-prompt.md",
-          "reappraisal": "Nothing in the estate is removed by force: a scratch directory is session-local and needs no force, a worktree is removed by `git worktree remove` whose dirty-refusal is a safety net, and work is never removed with git or the shell. A forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner."
-        },
-        {
-          "pattern": "rm -f -r",
-          "concept": "filesystem-destruction",
-          "citation": ".agent/rules/unattended-seats-never-prompt.md",
-          "reappraisal": "Nothing in the estate is removed by force: a scratch directory is session-local and needs no force, a worktree is removed by `git worktree remove` whose dirty-refusal is a safety net, and work is never removed with git or the shell. A forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner."
-        },
-        {
-          "pattern": "rm --recursive --force",
-          "concept": "filesystem-destruction",
-          "citation": ".agent/rules/unattended-seats-never-prompt.md",
-          "reappraisal": "Nothing in the estate is removed by force: a scratch directory is session-local and needs no force, a worktree is removed by `git worktree remove` whose dirty-refusal is a safety net, and work is never removed with git or the shell. A forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner."
-        },
-        {
-          "pattern": "rm --force --recursive",
+          "match": "invocation",
           "concept": "filesystem-destruction",
           "citation": ".agent/rules/unattended-seats-never-prompt.md",
           "reappraisal": "Nothing in the estate is removed by force: a scratch directory is session-local and needs no force, a worktree is removed by `git worktree remove` whose dirty-refusal is a safety net, and work is never removed with git or the shell. A forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner."
@@ -326,7 +271,7 @@
           "match": "gh-owner-write",
           "concept": "owner-credential-write",
           "citation": ".agent/rules/bot-identity-on-third-party-systems.md",
-          "reappraisal": "This `gh` command is not a listed read and carries no token that counts, so what it writes to GitHub would appear under the name of the person signed in to `gh`. If it would print the stored credential, it is refused for that instead: `gh auth status` shows who is signed in without it. On a pull request of this clone's repository, run `pnpm agent-tools merge-bot pull-request <verb>` (open, comment, reply, resolve, ready, close, request-review); merge with `pnpm agent-tools merge-bot merge --pr <n>`; push with `pnpm agent-tools merge-bot push`. For any other write, such as editing a title or body, mint a token first, check it, then pass it: `token=$(pnpm --silent agent-tools merge-bot mint-token --scope <scope>) || exit 1; [ ${#token} -ge 20 ] || exit 1; GH_TOKEN=\"$token\" gh ...`, or export it with the value on the `export` itself, `export GH_TOKEN=\"$token\"`; add `--repo <owner>/<name>` to the mint for another repository. A token minted inside `GH_TOKEN=\"$(...)\"`, or minted into a variable whose length the line does not then check, does not count, since a failed mint leaves it empty. If the mint fails, stop and report it; never use the signed-in person's token instead. A real pull-request review needs no token; a comment is not a review. For a read, use a listed one, or write the GraphQL query on the command line, on one line if the command also runs a shell. `gh event listen` is refused because the subscription it makes outlives it on that person's account: wait with `gh pr checks <n> --watch`, or read `pnpm agent-tools pr state <n>` at a slow interval."
+          "reappraisal": "This `gh` command is not a listed read and carries no token that counts, so what it writes to GitHub would appear under the name of the person signed in to `gh`. If it would print the stored credential, it is refused for that instead: `gh auth status` shows who is signed in without it. Of `gh auth`, only `status` and a `token` captured as a variable's whole value pass: any other is for the signed-in person to run. On a pull request of this clone's repository, run `pnpm agent-tools merge-bot pull-request <verb>` (open, comment, reply, resolve, ready, close, request-review); merge with `pnpm agent-tools merge-bot merge --pr <n>`; push with `pnpm agent-tools merge-bot push`. For any other write, such as editing a title or body, mint a token first, check it, then pass it: `token=$(pnpm --silent agent-tools merge-bot mint-token --scope <scope>) || exit 1; [ ${#token} -ge 20 ] || exit 1; GH_TOKEN=\"$token\" gh ...`, or export it with the value on the `export` itself, `export GH_TOKEN=\"$token\"`; add `--repo <owner>/<name>` to the mint for another repository. A token minted inside `GH_TOKEN=\"$(...)\"`, or minted into a variable whose length the line does not then check, does not count, since a failed mint leaves it empty. If the mint fails, stop and report it; never use the signed-in person's token instead. A real pull-request review needs no token; a comment is not a review. For a read, use a listed one, or write the GraphQL query on the command line, on one line if the command also runs a shell. `gh event listen` is refused because the subscription it makes outlives it on that person's account: wait with `gh pr checks <n> --watch`, or read `pnpm agent-tools pr state <n>` at a slow interval."
         },
         {
           "pattern": "cat .env",
@@ -336,18 +281,11 @@
           "reappraisal": "This would print an env file, and the keys in it, into the transcript. Read `.env.example` for the names, count matches with `grep -c`, or load the file without printing it with `set -a; . ./.env; set +a`."
         },
         {
-          "pattern": "for(;;)",
+          "pattern": "(?:for\\s*\\(\\s*;\\s*;\\s*\\)|while\\s*\\(\\s*1\\s*\\))\\s*(?:;|\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\})|\\bdo\\s*\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\}\\s*while\\s*\\(\\s*1\\s*\\)\\s*(?:[\"'`}]|$)",
           "concept": "host-dos-unbounded-load",
           "citation": ".agent/rules/no-unbounded-host-load.md",
-          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census.",
-          "match": "substring"
-        },
-        {
-          "pattern": "while(1)",
-          "concept": "host-dos-unbounded-load",
-          "citation": ".agent/rules/no-unbounded-host-load.md",
-          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census.",
-          "match": "substring"
+          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census. Write source text that holds such a loop with the file tool.",
+          "match": "regex"
         },
         {
           "pattern": ":(){ :|:&",
@@ -371,7 +309,7 @@
           "match": "regex"
         }
       ],
-      "description": "Block shell commands that destroy history, bypass safety gates, overwrite live working-tree edits, discard stashed work, or stage by wildcard. Each entry carries a `concept` (the pattern family it is a fingerprint of), a `citation` (the doctrinal anchor), and a `reappraisal` (the positive direction the firing signals) so the deny message TEACHES: it names a concept to reappraise and steers the agent away from reaching for a sibling destructive command, rather than only refusing (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). The concepts: `history-destruction` (`git push --force` / `-f`, `git rebase -i`); `gate-bypass` (`git --no-verify`, `git --no-gpg-sign`); `worktree-destruction` (`git reset --hard`, `git clean -fd`, checkout/restore variants \u2014 these silently throw away in-flight edits, including peer-agent edits in parallel sessions, and `git fsck --lost-found` cannot recover them); `stash-discard` (`git stash drop` / `clear`); `wildcard-staging` (`git add -A` / `--all` / `.`, blocked under the explicit-pathspec discipline so a commit cannot accidentally bundle parallel-thread or unrelated work); `host-dos-unbounded-load` / `host-dos-forkbomb` (inline busy-loops, fork bombs, load tools \u2014 the host is a shared substrate and unbounded load is a denial of service against the owner and every session; see `.agent/rules/no-unbounded-host-load.md`); `silent-output-mangling` (ripgrep's short replace flag \u2014 a clustered flag string starting with r parses as replace-with-remainder and silently rewrites match output; spell flags separately, or use the explicit long form when replacement is genuinely intended); `owner-credential-write` (a `gh` command that could write to GitHub and carries no token, so the write would appear under the signed-in person's name); `filesystem-destruction` (`rm -rf` / `rm -fr`, with the forced worktree removal under `worktree-destruction` — nothing in the estate is removed by force, and a forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner; see `.agent/rules/unattended-seats-never-prompt.md`). We never use git to remove work; forward-going filesystem changes only. Entries may be bare strings (legacy) or objects; `concept` and `reappraisal` are optional at load time so a missing value never fails the guard closed (which would brick the worktree on a stale-dist/new-policy mismatch \u2014 a stale Bash guard blocks every command including the rebuild), and the `validate-policy-reappraisal` repo validator enforces their presence on object entries at push and in CI, through `pnpm check`. See `.agent/rules/never-use-git-to-remove-work.md`, `.agent/rules/no-verify-requires-fresh-authorisation.md`, and `.agent/rules/stage-by-explicit-pathspec.md`."
+      "description": "Block shell commands that destroy history, bypass safety gates, overwrite live working-tree edits, discard stashed work, or stage by wildcard. Each entry carries a `concept` (the pattern family it is a fingerprint of), a `citation` (the doctrinal anchor), and a `reappraisal` (the positive direction the firing signals) so the deny message TEACHES: it names a concept to reappraise and steers the agent away from reaching for a sibling destructive command, rather than only refusing (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). The concepts: `history-destruction` (`git push --force` / `-f`, `git rebase -i`); `gate-bypass` (`git --no-verify`, `git --no-gpg-sign`); `worktree-destruction` (`git reset --hard`, `git clean -fd`, a forced recursive `git rm`, checkout/restore variants \u2014 these silently throw away in-flight edits, including peer-agent edits in parallel sessions, and `git fsck --lost-found` cannot recover them); `stash-discard` (`git stash drop` / `clear`); `wildcard-staging` (`git add -A` / `--all` / `.`, blocked under the explicit-pathspec discipline so a commit cannot accidentally bundle parallel-thread or unrelated work); `host-dos-unbounded-load` / `host-dos-forkbomb` (inline busy-loops, fork bombs, load tools \u2014 the host is a shared substrate and unbounded load is a denial of service against the owner and every session; see `.agent/rules/no-unbounded-host-load.md`); `silent-output-mangling` (ripgrep's short replace flag \u2014 a clustered flag string starting with r parses as replace-with-remainder and silently rewrites match output; spell flags separately, or use the explicit long form when replacement is genuinely intended); `owner-credential-write` (a `gh` command that could write to GitHub and carries no token, so the write would appear under the signed-in person's name); `filesystem-destruction` (`rm -rf` / `rm -fr`, with the forced worktree removal under `worktree-destruction` — nothing in the estate is removed by force, and a forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner; see `.agent/rules/unattended-seats-never-prompt.md`). We never use git to remove work; forward-going filesystem changes only. Entries may be bare strings (legacy) or objects; `concept` and `reappraisal` are optional at load time so a missing value never fails the guard closed (which would brick the worktree on a stale-dist/new-policy mismatch \u2014 a stale Bash guard blocks every command including the rebuild), and the `validate-policy-reappraisal` repo validator enforces their presence on object entries at push and in CI, through `pnpm check`. See `.agent/rules/never-use-git-to-remove-work.md`, `.agent/rules/no-verify-requires-fresh-authorisation.md`, and `.agent/rules/stage-by-explicit-pathspec.md`."
     },
     "preToolUseContent": {
       "blocked_patterns": ["-- jc:", "-- JC:"],
