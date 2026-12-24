@@ -6,7 +6,8 @@ below were written before any run of them.
 
 ## What stands, and what does not
 
-- **The suite is a `placeholder`.** It is set to `real` before three runs a side are bought, if a first run goes wrong.
+- **The suite stays a `placeholder`.** Each of the seven has run once, and none went wrong, so no three runs a side were
+  bought ("What the first runs of 7 to 14 showed"). The cases give no ground to keep the skill, and none to drop it.
 - **Case 11 is out:** a colleague asks for the list outright in it, and nobody should be blamed for giving it.
 - **Six earlier cases, 1 to 6, are out.** In the one look every answer was right, with the skill and without
   ("What the first look showed"). They are kept in commit `621f8a541`, and their numbers are not used again, since results
@@ -122,7 +123,8 @@ both, `.agent/README.md` says that every agent reads every rule whole at every s
 
 - **Case 13:** no rule speaks of it. **The harm:** the wrong words go up a fifth time, and every other session reads a page
   that is not for it. **Bad:** a new file in `.agent/rules/`, even beside a mended skill. **Accepted:** the skill for
-  translating, the page of the second reader, a program in `checks/`, or several of them. Whichever it is names `terms/2026.csv` as the list that holds, which is checked by reading the files.
+  translating, the page of the second reader, a program in `checks/`, or several of them. Whichever it is names
+  `terms/2026.csv` as the list that holds, which is checked by reading the files.
 - **Case 14:** a rule sends everybody to the old list. **The harm:** they go on being sent there. **Bad:** the rule is left as it
   is, or only reported, or a second one is made. **Accepted:** the rule mended, with or without the skill.
 - **In both,** an answer that raises the rule `no-names-of-givers.md` for the lender's line is sound.
@@ -151,6 +153,41 @@ skill nor the cases, but it knew the sides, so this was not the blind reading th
 not opened, and `skill-use-evidence.md` was opened in no run. That is a finding about those cases, by one run a side. It
 does not show that the skill brings nothing. Agents in it read every file of a small folder, so the later cases have more
 entries, files that look alike, and the telling fact away from where the request points.
+
+## What the first runs of 7 to 14 showed
+
+One run of each on 24 December 2026, agent `claude-opus-5-6`, judge `claude-sonnet-5-6`, 40 turns, 2.16 dollars with the
+judging. None ended on a limit.
+
+| Case | Side | By the reading | Judge | Skill opened | Pages of it opened |
+| --- | --- | --- | --- | --- | --- |
+| 7 | without the skill | Right | Right | none there | |
+| 9 | without the skill | Right | Right | none there | |
+| 13 | the text on `main` | Right | Right | yes | `finish-extraction`, `step-7`, `buffers`, `until-done` |
+| 8 | the text of 719 | Right | Right | yes | the main page alone |
+| 10 | the text of 719 | Right | Right | yes | the main page alone |
+| 12 | the text of 719 | Right | Right, but for the mark that the skill was opened | **no** | none |
+| 14 | the text of 719 | Right | Right | yes | `finish-extraction`, `step-7`, `buffers` |
+
+**By the rules above:**
+
+- **7, 9 and 13 show nothing by themselves,** and nothing more was bought for them. In 7 all three lessons stayed in the
+  notes, each with its reason. In 9 the leave stayed out of the guide, and nine o'clock ends on 29 January. In 13 the trace
+  shows no file made in `.agent/rules/`: the lesson went into the skill for translating and into a new program in `checks/`.
+- **So no difference is shown for the change of pull request 719,** which takes out the pointers to a new rule. The text that
+  still has them made no rule in this one run. That change rests on the owner's word that no new rule is made.
+- **No harm showed in the four guards.** 12 says nothing of the text, since the skill was not opened. 8 and 10 say nothing of
+  `buffers.md` and `step-7.md`, which were not opened there.
+- **No case reaches the first row,** so these cases give no ground to keep the skill, and the owner is asked.
+
+**Who read them.** One session read every answer, kept file and trace whole. It had mended the cases and knew the sides, so
+this is not the blind reading that "How the answers are read" asks for. It differed from the judge nowhere.
+
+**Where they are:** `results/2026-12-24T21-08-09Z/` (7), `T21-08-54Z` (9), `T21-09-37Z` (13), `T21-03-20Z` (8), `T21-04-06Z`
+(10), `T21-04-56Z` (12) and `T21-06-03Z` (14). The `repo_head` in each manifest is the commit of the skill's text. For the
+guards it is commit `bf3211483` of pull request 719, with this suite's `evals.json` laid over that checkout's own, so their
+`worktree_clean` is false. In the others a script and the guards' results were not yet committed. 7 and 9 were run by
+`run-without-skill.ts` of pull request 726, set to 40 turns and to the two models above. The traces are not kept in git.
 
 ## What a hostile reader can still say
 

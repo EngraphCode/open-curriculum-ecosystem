@@ -1,0 +1,28 @@
+---
+title: Money back without a call
+kind: delivery
+serves: fewer-calls
+---
+
+# Money back without a call
+
+## Intent
+
+Whoever cannot come gets the money back, or another evening, from the page and without a call.
+
+## Steps
+
+1. The page "My tickets" offers money back up to 48 hours before the evening, and another evening up to
+   noon of the day.
+2. The money goes back to the card that paid. Where that card has run out, the office gets a line in its
+   list.
+3. When an evening is cancelled, everybody who has a ticket gets a letter with both choices, on the same
+   day.
+4. A visitor whose ticket was sent by post, and whose envelope is lost, claims the money back on a form
+   on the page "My tickets", which the office answers in two days.
+
+## Done when
+
+- A buyer gets the money back in five days, and nobody in the office touched it.
+- A cancelled evening brings fewer than ten calls.
+- A lost envelope is claimed for on the form, and answered in two days.
