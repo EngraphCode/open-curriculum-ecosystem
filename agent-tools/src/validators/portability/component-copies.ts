@@ -11,8 +11,9 @@
  * ```
  *
  * The two lines with nothing between them are an empty pair, which the repair fills. A marker
- * inside a code fence, or with other words on its line, is no marker. Each component's binding
- * (`component-bindings.ts`) says which definitions carry it.
+ * with other words on its line, or in a code fence outside every copy, is no marker; in a
+ * code fence inside a copy it is a fault. Each component's binding (`component-bindings.ts`)
+ * says which definitions carry it.
  *
  * Pure: texts in, texts out. The definitions come back as they should be only where nothing
  * is at fault, so there is no text to write beside a fault; and nothing here names a file to
@@ -29,13 +30,14 @@ import { typeSafeEntries } from '@oaknational/type-helpers';
 import type { ComponentBinding, ComponentRules } from './component-bindings.js';
 import {
   CLOSING_MARKER,
+  isMarkerLine,
   openingMarker,
   readComponentMarkers,
   type ComponentPair,
 } from './component-markers.js';
 
 const COMPONENTS_DIR = '.agent/sub-agents/components';
-const BINDINGS = 'component-bindings.ts';
+const BINDINGS = 'agent-tools/src/validators/portability/component-bindings.ts';
 
 /** A copy that is not its component's text. */
 export interface DifferingCopy {
@@ -71,11 +73,11 @@ function unusable(text: string): string | undefined {
   if (text.trim() === '') {
     return 'it is empty';
   }
-  const read = readComponentMarkers(componentLines(text));
-  if (read.pairs.length > 0 || read.faults.length > 0) {
+  const lines = componentLines(text);
+  if (lines.some((line) => isMarkerLine(line))) {
     return 'it holds a marker line';
   }
-  return read.fenceLeftOpen ? 'it leaves a code fence open' : undefined;
+  return readComponentMarkers(lines).fenceLeftOpen ? 'it leaves a code fence open' : undefined;
 }
 
 /** What is wrong with a component's source: no file, or a text that cannot be copied. */
@@ -118,7 +120,9 @@ function pairFaults(
   return pairs.flatMap(({ component, opening }, index) => {
     const binding = bindings.get(component);
     if (binding === undefined) {
-      return [`line ${opening + 1}: the component ${component} has no rule (${BINDINGS})`];
+      return [
+        `line ${opening + 1}: the component ${component} has no rule; write its rule, or take the copy and its two marker lines out (${BINDINGS})`,
+      ];
     }
     if (pairs.findIndex((pair) => pair.component === component) < index) {
       return [
@@ -133,11 +137,17 @@ function pairFaults(
   });
 }
 
-/** The components bound to a definition that it carries no copy of. */
+/**
+ * The components bound to a definition that it carries no copy of.
+ *
+ * @param hiding - The definition's lines where it leaves a code fence open, and none where it
+ * does not: a component's opening line among them is a copy that the fence hides.
+ */
 function missingFaults(
   pairs: readonly ComponentPair[],
   name: string,
   bindings: ReadonlyMap<string, ComponentBinding>,
+  hiding: readonly string[],
 ): readonly string[] {
   return [...bindings]
     .filter(
@@ -145,6 +155,9 @@ function missingFaults(
         binds(binding, name) && !pairs.some((pair) => pair.component === component),
     )
     .map(([component, binding]) => {
+      if (hiding.includes(openingMarker(component))) {
+        return `leaves a code fence open, so its marker lines for the component ${component} are read as code; close the fence`;
+      }
       const unbind =
         binding.carriedBy === 'only' ? `take ${name} out of the rule` : `name ${name} in the rule`;
       return `carries no copy of the component ${component}, which its rule binds it to; write the lines ${openingMarker(component)} and ${CLOSING_MARKER} where the copy goes, then run \`pnpm portability:fix\`, or ${unbind} (${BINDINGS})`;
@@ -157,17 +170,21 @@ function admittedPairs(
   lines: readonly string[],
   bindings: ReadonlyMap<string, ComponentBinding>,
 ): Result<readonly ComponentPair[], readonly string[]> {
-  const { pairs, faults } = readComponentMarkers(lines);
+  const { pairs, faults, fenceLeftOpen } = readComponentMarkers(lines);
   const name = definitionName(definitionPath);
-  // With a marker unmatched, which copies the definition carries is not known.
+  const hiding = fenceLeftOpen ? lines : [];
+  // With a marker at fault, which copies the definition carries is not known.
   const found =
     faults.length > 0
       ? faults
-      : [...pairFaults(pairs, name, bindings), ...missingFaults(pairs, name, bindings)];
+      : [...pairFaults(pairs, name, bindings), ...missingFaults(pairs, name, bindings, hiding)];
   return found.length > 0 ? err(found.map((fault) => `${definitionPath}: ${fault}`)) : ok(pairs);
 }
 
-/** A definition's text with each pair holding its component, and the components that differed. */
+/**
+ * A definition's text with each pair holding its component, and the components that differed.
+ * A pair whose component has no text is left as it was.
+ */
 function withCopies(
   lines: readonly string[],
   pairs: readonly ComponentPair[],
@@ -177,7 +194,11 @@ function withCopies(
   const differing: string[] = [];
   let next = 0;
   for (const { component, opening, closing } of pairs) {
-    const copy = ['', ...componentLines(components.get(component) ?? ''), ''];
+    const source = components.get(component);
+    if (source === undefined) {
+      continue;
+    }
+    const copy = ['', ...componentLines(source), ''];
     rebuilt.push(...lines.slice(next, opening + 1), ...copy);
     if (lines.slice(opening + 1, closing).join('\n') !== copy.join('\n')) {
       differing.push(component);
@@ -194,7 +215,8 @@ function withCopies(
  * @param components - The text of each component a rule names, keyed as the rules key it; one
  * with no file is absent.
  * @param rules - Which definitions carry which component.
- * @returns The definitions as they should be and the copies that differ, or every fault.
+ * @returns The definitions as they should be and the copies that differ; or every fault of the
+ * rules and their components; or, with none there, every fault of the definitions.
  */
 export function reconcileComponentCopies(
   definitions: ReadonlyMap<string, string>,
@@ -203,7 +225,11 @@ export function reconcileComponentCopies(
 ): Result<ComponentCopies, readonly string[]> {
   const bindings = new Map(typeSafeEntries(rules));
   const names = new Set([...definitions.keys()].map((file) => definitionName(file)));
-  const faults = [...ruleFaults(bindings, components, names)];
+  const atRules = ruleFaults(bindings, components, names);
+  if (atRules.length > 0) {
+    return err(atRules);
+  }
+  const faults: string[] = [];
   const repaired = new Map<string, string>();
   const differing: DifferingCopy[] = [];
   for (const [definitionPath, text] of definitions) {

@@ -363,6 +363,7 @@ describe('validateSubagentProjections, over copied components', () => {
   const ALPHA_FILE = `${TEMPLATES}/alpha.md`;
   const CRICKET_FILE = `${TEMPLATES}/cricket-judgement.md`;
   const CARE_FILE = '.agent/sub-agents/components/rules/care.md';
+  const BINDINGS = 'agent-tools/src/validators/portability/component-bindings.ts';
   const OPEN = '<!-- component: rules/care -->';
   const CLOSE = '<!-- /component -->';
   const RULES: ComponentRules = { 'rules/care': { carriedBy: 'only', definitions: ['alpha'] } };
@@ -413,22 +414,29 @@ describe('validateSubagentProjections, over copied components', () => {
     {
       fault: 'an unknown component',
       text: `${OPEN}\n${CLOSE}\n<!-- component: rules/none -->\n${CLOSE}`,
-      issue: 'line 11: the component rules/none has no rule (component-bindings.ts)',
+      issue: `line 11: the component rules/none has no rule; write its rule, or take the copy and its two marker lines out (${BINDINGS})`,
     },
     {
       fault: 'an opening line met before the last one was closed',
       text: `${OPEN}\nText of its own.\n${OPEN}\n${CLOSE}`,
-      issue: `line 11: a component opens before the one opened at line 9 is closed; write ${CLOSE} where that copy ends`,
+      issue: `line 11: the component rules/care opens before rules/care, opened at line 9, is closed; write ${CLOSE} where that copy ends`,
     },
     {
       fault: 'an opening line never closed',
       text: `${OPEN}\nText of its own.`,
-      issue: `line 9: the component opened here is never closed; write ${CLOSE} where its copy ends`,
+      issue: `line 9: the component rules/care, opened here, is never closed; write ${CLOSE} where its copy ends`,
     },
     {
       fault: 'a close with no opening',
       text: `${OPEN}\n${CLOSE}\n${CLOSE}`,
-      issue: 'line 11: closes a component that no line opens',
+      issue:
+        'line 11: closes a component that no line opens; take the line out, or write the opening line above the copy',
+    },
+    {
+      fault: 'a marker line in a code fence that a copy leaves open',
+      text: `${OPEN}\n\n~~~\nTake care.\n\n${CLOSE}\n\nText of its own.\n\n~~~\n${CLOSE}\n~~~`,
+      issue:
+        'line 14: a marker line sits in a code fence inside the copy of rules/care opened at line 9; close the fence, or take the line out',
     },
     {
       fault: 'one component twice in a definition',
@@ -449,7 +457,7 @@ describe('validateSubagentProjections, over copied components', () => {
     absent.files.delete(CARE_FILE);
     const before = new Map(absent.files);
     expect((await validateSubagentProjections(true, absent, RULES)).issues).toEqual([
-      `${CARE_FILE}: no such component, and a rule names it (component-bindings.ts)`,
+      `${CARE_FILE}: no such component, and a rule names it (${BINDINGS})`,
     ]);
     expect(absent.files).toStrictEqual(before);
 

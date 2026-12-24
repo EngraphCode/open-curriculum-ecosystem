@@ -3,9 +3,9 @@
  * template's declaration is read from its frontmatter, the Claude and Codex
  * adapters are rendered from those declarations (`render-subagent-adapters.ts`) and the Codex
  * registry's agent blocks after its hand-kept head (`render-codex-registry.ts`), and the
- * two adapter surfaces and the registry are compared byte for byte. `--fix` writes what is missing or drifted and
- * removes what no declaration renders; without it, every difference is an issue naming the
- * cure.
+ * two adapter surfaces and the registry are compared byte for byte. `--fix` writes what is
+ * missing or drifted and removes what no declaration renders; without it, every difference is
+ * an issue naming the cure.
  *
  * The copies of shared components the templates carry are held to their sources first
  * (`component-copies.ts`), and the declarations are read from the templates as they should
@@ -23,8 +23,8 @@
  * a foreign line in the registry's tail, a component, a rule or a marker line at fault, and a
  * capability map (`capabilities.json`, which gives a declared capability tier its model on each
  * platform) absent, unreadable, not a regular file or invalid. The two adapter directories and the
- * registry's tail are wholly generated outputs, so a regular file on the directories that no declaration renders is stale and
- * `--fix` removes it, and the tail is rewritten whole.
+ * registry's tail are wholly generated outputs, so a regular file on the directories that no
+ * declaration renders is stale and `--fix` removes it, and the tail is rewritten whole.
  * Every read is LF-normalised by the port and the rendered adapters are LF.
  *
  * @packageDocumentation

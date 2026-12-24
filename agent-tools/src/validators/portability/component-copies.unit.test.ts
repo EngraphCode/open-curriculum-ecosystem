@@ -12,6 +12,7 @@ import { reconcileComponentCopies } from './component-copies.js';
 
 const ALPHA = '.agent/sub-agents/templates/alpha.md';
 const BETA = '.agent/sub-agents/templates/beta.md';
+const BINDINGS = 'agent-tools/src/validators/portability/component-bindings.ts';
 const OPEN = '<!-- component: rules/care -->';
 const CLOSE = '<!-- /component -->';
 const COMPONENTS = new Map([['rules/care', 'Take care.\n\nAlways.\n']]);
@@ -88,7 +89,16 @@ describe('reconcileComponentCopies', () => {
     ]);
     expect(reconcileComponentCopies(definitions, COMPONENTS, ALL_BUT_BETA)).toStrictEqual(
       err([
-        `${ALPHA}: carries no copy of the component rules/care, which its rule binds it to; write the lines ${OPEN} and ${CLOSE} where the copy goes, then run \`pnpm portability:fix\`, or name alpha in the rule (component-bindings.ts)`,
+        `${ALPHA}: carries no copy of the component rules/care, which its rule binds it to; write the lines ${OPEN} and ${CLOSE} where the copy goes, then run \`pnpm portability:fix\`, or name alpha in the rule (${BINDINGS})`,
+      ]),
+    );
+  });
+
+  it('names the code fence left open where it hides the copy a rule asks for', () => {
+    const definitions = new Map([[ALPHA, `~~~\nAn example.\n\n${COPY}\n`]]);
+    expect(reconcileComponentCopies(definitions, COMPONENTS, ONLY_ALPHA)).toStrictEqual(
+      err([
+        `${ALPHA}: leaves a code fence open, so its marker lines for the component rules/care are read as code; close the fence`,
       ]),
     );
   });
@@ -100,7 +110,7 @@ describe('reconcileComponentCopies', () => {
     ]);
     expect(reconcileComponentCopies(definitions, COMPONENTS, ONLY_ALPHA)).toStrictEqual(
       err([
-        `${ALPHA}: carries no copy of the component rules/care, which its rule binds it to; write the lines ${OPEN} and ${CLOSE} where the copy goes, then run \`pnpm portability:fix\`, or take alpha out of the rule (component-bindings.ts)`,
+        `${ALPHA}: carries no copy of the component rules/care, which its rule binds it to; write the lines ${OPEN} and ${CLOSE} where the copy goes, then run \`pnpm portability:fix\`, or take alpha out of the rule (${BINDINGS})`,
       ]),
     );
   });
@@ -115,7 +125,7 @@ describe('reconcileComponentCopies', () => {
     ]);
     expect(reconcileComponentCopies(definitions, COMPONENTS, rules)).toStrictEqual(
       err([
-        `${BETA}: carries a copy of the component rules/care, which its rule does not put there; take the copy and its two marker lines out, or change the rule (component-bindings.ts)`,
+        `${BETA}: carries a copy of the component rules/care, which its rule does not put there; take the copy and its two marker lines out, or change the rule (${BINDINGS})`,
       ]),
     );
   });
@@ -129,9 +139,7 @@ describe('reconcileComponentCopies', () => {
       const rules: ComponentRules = { 'rules/care': { carriedBy, definitions: ['gone'] } };
       const definitions = new Map([[ALPHA, text]]);
       expect(reconcileComponentCopies(definitions, COMPONENTS, rules)).toStrictEqual(
-        err([
-          'component-bindings.ts: the rule for rules/care names gone, and no definition has that name',
-        ]),
+        err([`${BINDINGS}: the rule for rules/care names gone, and no definition has that name`]),
       );
     },
   );
@@ -139,6 +147,7 @@ describe('reconcileComponentCopies', () => {
   it.each([
     ['is empty', '\n', 'it is empty'],
     ['holds a marker line', `Take care.\n${CLOSE}\n`, 'it holds a marker line'],
+    ['shows a marker line in a code fence', `~~~\n${CLOSE}\n~~~\n`, 'it holds a marker line'],
     ['leaves a code fence open', '```text\nTake care.\n', 'it leaves a code fence open'],
   ])('refuses a component that %s: its copy could not be read back', (_case, text, why) => {
     const definitions = new Map([[ALPHA, `${OPEN}\n${CLOSE}\n`]]);

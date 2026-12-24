@@ -1,9 +1,9 @@
 /**
  * The files behind the copied components: the definitions (the templates) and the component
  * each rule names read through the leg's port, the definitions held to the components
- * (`component-copies.ts`), and the definitions whose copies differ written. Only the
- * files the rules name are read, so no path is built from what a definition says. The writer is given the port's write alone: a definition is a source, and
- * nothing here can remove one.
+ * (`component-copies.ts`), and the definitions whose copies differ written. Only the files
+ * the rules name are read, so no path is built from what a definition says. The writer is
+ * given the port's write alone: a definition is a source, and nothing here can remove one.
  *
  * @packageDocumentation
  */
@@ -60,7 +60,7 @@ export async function readTemplates(
  * file, refuses here.
  *
  * @param definitions - Every definition's text, keyed by repo-relative path.
- * @returns The definitions as they should be and the copies that differ, or every fault.
+ * @returns The definitions as they should be and the copies that differ, or the faults.
  */
 export async function reconcileCopies(
   definitions: ReadonlyMap<string, string>,
