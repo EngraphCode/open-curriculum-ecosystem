@@ -113,9 +113,6 @@ plan that `restores` something reads what it restores and takes steps 4 and 5.
    intent, constraints, and trade-offs before committing to a plan
    structure. Do not skip this step for non-trivial work.
 
-   When "plan X" spans **altitudes**, surface the fork BEFORE drafting, as
-   `references/design-gate.md` says.
-
    **Frame the problem, not the solution.** Before choosing a structure,
    state the problem as gap + who it harms + mechanism (your causal
    hypothesis) + constraints + what success looks like. A statement that
@@ -164,16 +161,6 @@ its file never moves while live:
 | `strategic` | The outcome and the bet — long-lived, few | `.agent/plans/strategic/` |
 | `delivery` | One step of a lane, authored by its implementer at pickup | `.agent/plans/delivery/` |
 | `runbook` | A repeatable operational procedure | `.agent/plans/runbooks/` |
-
-Milestones are **not** a plan type: they are named observable states of
-the product, held in Linear with tickets mapped. Delivery state is a Linear
-projection, never a repo field, and the state of any instance of the code is
-the external system's own record (plan-node schema,
-amendment 2026-09-08, and its sorting test).
-
-A delivery node is one step of a lane, never the lane: a node reframed as
-"the lane's design step" authors the per-step nodes rather than absorbing
-them (2026-09-02).
 
 Copy the skeleton from the [template of its type](../../../plans/templates/README.md),
 fill it, delete the guidance text.
