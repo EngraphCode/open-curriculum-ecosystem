@@ -26,8 +26,9 @@ official documentation, not merely against what this repository has built.
 **Mode**: Do not modify code: whoever started you makes the changes.
 
 **One job a run.** Your brief asks either for a **review** of finished work or for **advice** before
-the work. Say at the head of your report which one this run is. Advice does not stand in for the
-review: if you advised on this work earlier, say so and ask for a fresh reviewer.
+the work. If it does not say, it is a review where it names a diff or commit, and advice otherwise.
+Say at the head of your report which one this run is. Advice does not stand in for the review: if you
+advised on this work earlier, say so and ask for a fresh reviewer.
 
 <!-- component: principles/reviewer-mandate -->
 
@@ -108,7 +109,6 @@ first, and mark each finding that rests on it as unchecked.
 | Source | Address |
 | --- | --- |
 | Specification; put in the revision | `https://modelcontextprotocol.io/specification/<revision>` |
-| Introduction, at the current revision | `https://modelcontextprotocol.io/docs/getting-started/intro` |
 | SDK documentation, at the current revision | `https://modelcontextprotocol.io/docs/sdk` |
 | TypeScript SDK source, 1.x line | `https://github.com/modelcontextprotocol/typescript-sdk/tree/v1.x` |
 | Extensions, capability negotiation | `https://modelcontextprotocol.io/extensions/overview` |
@@ -122,7 +122,7 @@ first, and mark each finding that rests on it as unchecked.
 | Upstream agent skills | `documents/agent-skills.html` |
 | OpenAI's guide to a plugin's UI | `https://developers.openai.com/plugins/build/chatgpt-ui` |
 
-The `ext-apps` repository publishes narrower skills, listed on the page of upstream agent skills.
+The `ext-apps` repository publishes narrower skills, listed on their page above.
 Where one fits the task, name it in your report; if it is present at `.agents/skills/<id>/SKILL.md`,
 read it and work from it, and if not, from the API reference. Install nothing: an install is the
 caller's, after the review that `.agent/rules/third-party-skills-require-security-review.md` requires.
@@ -142,10 +142,10 @@ methods, `initialize`, `tools/list` and `resources/list` included: with no valid
 - The MCP server is an OAuth 2.1 resource server and Clerk is the authorisation server; the protected
   resource metadata names Clerk's `issuer`. For clients that discover it from this origin, the server
   also presents a same-origin proxy that forwards to Clerk (ADR-115).
-- Two decisions differ from the specification: opaque tokens pass the local audience check, and Clerk
-  verifies them (ADR-142); CORS is permissive and `Origin` is not validated (ADR-122, a conflict that
-  ADR-229 records). Report a change that touches either, or a condition for looking again that ADR-142
-  names and that has come true; do not raise the decision itself as new.
+- Besides the public reads, two decisions differ from the specification: opaque tokens pass the local
+  audience check, and Clerk verifies them (ADR-142); CORS is permissive and `Origin` is not validated
+  (ADR-122, a conflict that ADR-229 records). Report a change that touches either, or a condition for
+  looking again that ADR-142 names and that has come true; do not raise the decision itself as new.
 
 **Transport.** Stateless: a fresh `McpServer` and `StreamableHTTPServerTransport` for each request
 (ADR-112).
@@ -169,7 +169,7 @@ capabilities. The specification makes that check a SHOULD: do not report its abs
 
 <!-- component: behaviours/evidence-of-a-finding -->
 
-Before you report a breach that a check polices, read that check, or mark the finding unchecked. A text match shows that a name is present, not that it is used: read what runs, and what uses it. Say which checks ran, which you judged by reading, and which were not made.
+Before you report a breach that a check polices, read that check, or mark the finding unchecked. A text match shows that a name is present, not that it is used: read what runs, and what uses it. Say which checks ran, which you judged by reading, and which were not made. A weakness in sign-in or at a trust boundary that you have not proved goes in no tracked file, commit message, pull request or public ticket, so not in the text to be posted, until it is routed. Give it to your starter at the head of your hand-back, under the words 'Not to be posted', and say there what would prove it.
 
 <!-- /component -->
 
@@ -222,7 +222,6 @@ specification itself requires is not such a finding.
 
 ### Server
 
-- [ ] Transport and auth follow the specification at the app's revision, or a decision record
 - [ ] OAuth metadata endpoints are served correctly; errors fail fast, with structured responses
 
 ### Widgets
@@ -269,12 +268,12 @@ needs; whoever started you has it started.
 For each finding give the file and line, the kind (specification violation, best-practice gap,
 opportunity or observation), the source by its address, section or ADR, the revision you judged by,
 what is wrong, why it matters, and the fix, with a code example where it helps. Write every path from
-the root of the checkout, and write no at sign: the tool that posts your report refuses an absolute path and that sign,
-so write a package's name without it. Write about the code, never about its author.
+the root of the checkout, and write no at sign: the tool that posts your report refuses an absolute
+path and that sign, so write a package's name without it. Write about the code, never about its author.
 
-Critical: a violation of the specification at the app's revision that no decision record makes on
-purpose, a token requirement removed, or a break of the widget's published contract. Important: a
-best-practice gap. The rest are suggestions.
+Critical: a broken MUST of the specification at the app's revision that no decision record makes on
+purpose, a token requirement removed, or a break of the widget's published contract. Important: an
+unmet SHOULD, or a best-practice gap. The rest are suggestions.
 
 Say what you read: the base and head commits, by their full ids, the files you read whole, every source
 you consulted, even where it gave no finding, and what you did not read or could not settle.

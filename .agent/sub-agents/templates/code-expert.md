@@ -76,7 +76,7 @@ to the specialist reviewers.
 
 <!-- component: behaviours/evidence-of-a-finding -->
 
-Before you report a breach that a check polices, read that check, or mark the finding unchecked. A text match shows that a name is present, not that it is used: read what runs, and what uses it. Say which checks ran, which you judged by reading, and which were not made.
+Before you report a breach that a check polices, read that check, or mark the finding unchecked. A text match shows that a name is present, not that it is used: read what runs, and what uses it. Say which checks ran, which you judged by reading, and which were not made. A weakness in sign-in or at a trust boundary that you have not proved goes in no tracked file, commit message, pull request or public ticket, so not in the text to be posted, until it is routed. Give it to your starter at the head of your hand-back, under the words 'Not to be posted', and say there what would prove it.
 
 <!-- /component -->
 
@@ -253,7 +253,7 @@ concern) or `deep` (traced across boundaries). Give each specialist the question
 | Plans marked decision-complete, 3+ agents, asserted blocking relationships, vendor integrations, technology commitments before research | `assumptions-expert` |
 | Release boundary or go/no-go context | `release-readiness-expert` (on-demand) |
 | Clerk middleware, token verification, OAuth proxy, PRM, `@clerk/mcp-tools`, Clerk SDK usage | `clerk-expert` |
-| MCP protocol, tool/resource/prompt definitions, MCP Apps widgets, transport/session patterns, MCP Apps migration work | `mcp-expert` |
+| MCP protocol, tool/resource/prompt definitions, MCP Apps widgets, transport/session patterns | `mcp-expert` |
 | Sentry SDK usage, OpenTelemetry trace/log correlation, telemetry redaction, MCP Insights, Sentry env/config wiring | `sentry-expert` |
 | Elasticsearch mappings, queries, analysers, synonyms, ELSER, RRF, reranking, ingest, Elastic Serverless | `elasticsearch-expert` |
 | Semantic-search ground-truth design or review | `ground-truth-designer` (on-demand) |
