@@ -50,9 +50,9 @@ changes underfoot.
   durable record on the stream, the ping naming where the record
   lands — the pattern the first live estate use modelled unprompted,
   now the skill's mirroring obligation.
-- **s2s learns the SHA-prefix discipline from ARC**: ephemeral
-  channels still make claims that get acted on; pin repo state
-  exactly.
+- **s2s learns from ARC to pin repo state exactly**: ephemeral
+  channels still make claims that get acted on; write a commit id by
+  its first nine characters.
 - **The stream learns latency from s2s**: pairing a stream event with
   an s2s nudge ("event <id> on the stream for you") gives
   seconds-latency WITH a record. A thin `comms ping` affordance doing

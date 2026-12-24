@@ -64,8 +64,8 @@ describe('runStagedSecretScan', () => {
 
     expect(exit).toBe(1);
     expect(said).toContain('git commit id');
-    expect(said).toContain('git cat-file -t <value>');
-    expect(said).toContain('first nine characters');
+    expect(said).toContain('git cat-file -t <its first nine characters>');
+    expect(said).toContain('write those nine characters');
   });
 
   it.each([
