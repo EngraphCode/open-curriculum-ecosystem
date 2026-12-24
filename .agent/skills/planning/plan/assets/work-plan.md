@@ -82,7 +82,7 @@ reviews:
     # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
     # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
     pull_request:
-# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An edge that every work plan has is stated on the delivery plan, and on none of them. An empty list says that this plan states none, which is not the same as saying nothing.
+# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An empty list says that this plan states none, which is not the same as saying nothing.
 # A work plan has no `edges`. List what it waits for or shares with other work, or write `edges: []` where there is nothing.
 edges:
   # Which of the relations the edge states.

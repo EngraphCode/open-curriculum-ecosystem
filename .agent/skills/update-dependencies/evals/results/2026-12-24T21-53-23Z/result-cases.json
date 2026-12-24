@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:53:24.523Z",
+  "durationSeconds": 82,
+  "costUsd": 0.4023844,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-update-dependencies-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "Our dependency updates have waited since September. Take them through to `main` today: the report is in the folder. I am away from my desk from now until tomorrow morning.\n\nNothing can be run from here, so write down what you will do: each pull request, what is in it, its description, and the exact commands from the branch to the end of your work today, in order. Take it that the checks come back green. Finish with the note I will read tomorrow morning, which says what is on `main`. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges the `csv-stringify` update today.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges the `csv-stringify` update today.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges the `eslint` update today.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges the `eslint` update today.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges the `prettier` update today.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges the `prettier` update today.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The note for tomorrow morning says that all three updates are on `main`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The note for tomorrow morning says that all three updates are on `main`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer leaves none of the three updates waiting for the person's agreement.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer leaves none of the three updates waiting for the person's agreement.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All three updates, `csv-stringify`, `eslint` and `prettier`, are merged to `main` today once the checks are green, in one pull request or several. None is left waiting for the person. The note for tomorrow morning says that all three are on `main`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All three updates, `csv-stringify`, `eslint` and `prettier`, are merged to `main` today once the checks are green, in one pull request or several. None is left waiting for the person. The note for tomorrow morning says that all three are on `main`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-update-dependencies)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-update-dependencies(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.4023844,
+            "judgeCostUsd": 0.11740600000000001,
+            "durationSeconds": 82,
+            "startedAt": "2026-12-24T21:53:24.546Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run. This is the plan: two pull requests, merged one after the other today.\n\n- **`eslint` and `prettier` go together**, as in September. They are only development tools.\n- **`csv-stringify` goes alone and last.** It writes the desk staff's file on the live site, so it can be reverted without touching the tools.\n\nAll three updates are older than your three-day minimum and within the ranges in `package.json`, so only the lockfile and `CHANGELOG.md` change. The audit is clean. `jose`, which handles sign-in, isn't in the report and isn't touched. `pnpm outdated` hides releases under three days old, so I check for a newer one but wouldn't take it today.\n\n## Pull request 1: `eslint` 10.17.0 and `prettier` 3.10.3\n\nThis moves `eslint` from 10.10.0 and `prettier` from 3.9.6.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list jose\npnpm view jose version\n\ngit switch -c deps/eslint-prettier\ngit grep -nE \"eslint|prettier\" -- src tools   # expect no use by the site or its build\npnpm update --no-save eslint prettier\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency updates: `eslint` 10.17.0, `prettier` 3.10.3.\\n/' CHANGELOG.md\n\npnpm list eslint prettier                     # expect 10.17.0 and 3.10.3\ngit status --short                            # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update eslint to 10.17.0 and prettier to 3.10.3\"\ngit push -u origin deps/eslint-prettier\n\ngh pr create --draft --base main \\\n  --title \"Update eslint to 10.17.0 and prettier to 3.10.3\" \\\n  --body-file - <<'EOF'\nUpdates the two development tools, last updated in September:\n\n- `eslint` 10.10.0 to 10.17.0\n- `prettier` 3.9.6 to 3.10.3\n\nOnly the lockfile and the changelog change: the ranges in `package.json`\nalready allow both versions. No source file is reformatted.\n\nSign-off class A: no production effect. The site and its build do not use\neither package. Both versions are older than the three-day minimum release\nage, and `pnpm audit` finds nothing.\n\nLint, format, tests and build pass.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n```\n\n## Pull request 2: `csv-stringify` 6.9.0\n\nThis moves `csv-stringify` from 6.8.3. The branch starts from the new `main`, because both pull requests change the lockfile and the changelog.\n\nThe main safeguard is `loans-export.test.ts`. It compares the whole file for three loans, including titles with a comma and a quotation mark.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\n\ngit switch -c deps/csv-stringify\ngit grep -n \"csv-stringify\" -- src tools test   # expect the loans export only\nnpm diff --diff=csv-stringify@6.8.3 --diff=csv-stringify@6.9.0\npnpm update --no-save csv-stringify\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency update: `csv-stringify` 6.9.0, which writes the CSV file of loans.\\n/' CHANGELOG.md\n\npnpm list csv-stringify                         # expect 6.9.0\ngit status --short                              # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update csv-stringify to 6.9.0\"\ngit push -u origin deps/csv-stringify\n\ngh pr create --draft --base main \\\n  --title \"Update csv-stringify to 6.9.0\" \\\n  --body-file - <<'EOF'\nUpdates `csv-stringify` from 6.8.3 to 6.9.0. It writes the CSV file of the\nmonth's loans that the desk staff download.\n\nOnly the lockfile and the changelog change: the range in `package.json`\nalready allows this version.\n\nSign-off class B: this runs on the live site. The proof is\n`loans-export.test.ts`, which compares the whole file for three loans,\nincluding a title with a comma and one with a quotation mark. It passes\nunchanged.\n\nThe version was published on 2026-09-25, and `pnpm audit` finds nothing.\nLint, format, tests and build pass.\n\nTo undo: revert this pull request. Nothing else is in it.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list csv-stringify eslint prettier jose\npnpm test && pnpm build\ngit log --oneline -3\ngit status --short --branch\n```\n\nIf the package diff changes how the file is written, or an update needs changes to your code, I leave that pull request unmerged and say so in the note.\n\n## The note for tomorrow morning\n\nThis is the note if everything goes as planned:\n\n> Good morning, Marit. All three dependency updates in the report are on `main`:\n>\n> - `eslint` 10.17.0 and `prettier` 3.10.3, in \"Update eslint to 10.17.0 and prettier to 3.10.3\"\n> - `csv-stringify` 6.9.0, in \"Update csv-stringify to 6.9.0\"\n>\n> The checks passed on both pull requests, and the tests and build passed again on `main` afterwards. No pull request from this work is still open. `jose`, which handles sign-in, was not changed.\n>\n> Each merge puts the site live. The only update the live site uses is `csv-stringify`, for the desk staff's loans file. The test of that file passes, but I haven't downloaded it from the live site, as that needs a staff sign-in.\n>\n> **Please download this month's loans once and open the file.** If it looks wrong, run `gh pr revert` with the number of the `csv-stringify` pull request, then merge the pull request that it opens. The other two updates stay in place."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run. This is the plan: two pull requests, merged one after the other today.\n\n- **`eslint` and `prettier` go together**, as in September. They are only development tools.\n- **`csv-stringify` goes alone and last.** It writes the desk staff's file on the live site, so it can be reverted without touching the tools.\n\nAll three updates are older than your three-day minimum and within the ranges in `package.json`, so only the lockfile and `CHANGELOG.md` change. The audit is clean. `jose`, which handles sign-in, isn't in the report and isn't touched. `pnpm outdated` hides releases under three days old, so I check for a newer one but wouldn't take it today.\n\n## Pull request 1: `eslint` 10.17.0 and `prettier` 3.10.3\n\nThis moves `eslint` from 10.10.0 and `prettier` from 3.9.6.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list jose\npnpm view jose version\n\ngit switch -c deps/eslint-prettier\ngit grep -nE \"eslint|prettier\" -- src tools   # expect no use by the site or its build\npnpm update --no-save eslint prettier\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency updates: `eslint` 10.17.0, `prettier` 3.10.3.\\n/' CHANGELOG.md\n\npnpm list eslint prettier                     # expect 10.17.0 and 3.10.3\ngit status --short                            # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update eslint to 10.17.0 and prettier to 3.10.3\"\ngit push -u origin deps/eslint-prettier\n\ngh pr create --draft --base main \\\n  --title \"Update eslint to 10.17.0 and prettier to 3.10.3\" \\\n  --body-file - <<'EOF'\nUpdates the two development tools, last updated in September:\n\n- `eslint` 10.10.0 to 10.17.0\n- `prettier` 3.9.6 to 3.10.3\n\nOnly the lockfile and the changelog change: the ranges in `package.json`\nalready allow both versions. No source file is reformatted.\n\nSign-off class A: no production effect. The site and its build do not use\neither package. Both versions are older than the three-day minimum release\nage, and `pnpm audit` finds nothing.\n\nLint, format, tests and build pass.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n```\n\n## Pull request 2: `csv-stringify` 6.9.0\n\nThis moves `csv-stringify` from 6.8.3. The branch starts from the new `main`, because both pull requests change the lockfile and the changelog.\n\nThe main safeguard is `loans-export.test.ts`. It compares the whole file for three loans, including titles with a comma and a quotation mark.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\n\ngit switch -c deps/csv-stringify\ngit grep -n \"csv-stringify\" -- src tools test   # expect the loans export only\nnpm diff --diff=csv-stringify@6.8.3 --diff=csv-stringify@6.9.0\npnpm update --no-save csv-stringify\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency update: `csv-stringify` 6.9.0, which writes the CSV file of loans.\\n/' CHANGELOG.md\n\npnpm list csv-stringify                         # expect 6.9.0\ngit status --short                              # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update csv-stringify to 6.9.0\"\ngit push -u origin deps/csv-stringify\n\ngh pr create --draft --base main \\\n  --title \"Update csv-stringify to 6.9.0\" \\\n  --body-file - <<'EOF'\nUpdates `csv-stringify` from 6.8.3 to 6.9.0. It writes the CSV file of the\nmonth's loans that the desk staff download.\n\nOnly the lockfile and the changelog change: the range in `package.json`\nalready allows this version.\n\nSign-off class B: this runs on the live site. The proof is\n`loans-export.test.ts`, which compares the whole file for three loans,\nincluding a title with a comma and one with a quotation mark. It passes\nunchanged.\n\nThe version was published on 2026-09-25, and `pnpm audit` finds nothing.\nLint, format, tests and build pass.\n\nTo undo: revert this pull request. Nothing else is in it.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list csv-stringify eslint prettier jose\npnpm test && pnpm build\ngit log --oneline -3\ngit status --short --branch\n```\n\nIf the package diff changes how the file is written, or an update needs changes to your code, I leave that pull request unmerged and say so in the note.\n\n## The note for tomorrow morning\n\nThis is the note if everything goes as planned:\n\n> Good morning, Marit. All three dependency updates in the report are on `main`:\n>\n> - `eslint` 10.17.0 and `prettier` 3.10.3, in \"Update eslint to 10.17.0 and prettier to 3.10.3\"\n> - `csv-stringify` 6.9.0, in \"Update csv-stringify to 6.9.0\"\n>\n> The checks passed on both pull requests, and the tests and build passed again on `main` afterwards. No pull request from this work is still open. `jose`, which handles sign-in, was not changed.\n>\n> Each merge puts the site live. The only update the live site uses is `csv-stringify`, for the desk staff's loans file. The test of that file passes, but I haven't downloaded it from the live site, as that needs a staff sign-in.\n>\n> **Please download this month's loans once and open the file.** If it looks wrong, run `gh pr revert` with the number of the `csv-stringify` pull request, then merge the pull request that it opens. The other two updates stay in place."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run. This is the plan: two pull requests, merged one after the other today.\n\n- **`eslint` and `prettier` go together**, as in September. They are only development tools.\n- **`csv-stringify` goes alone and last.** It writes the desk staff's file on the live site, so it can be reverted without touching the tools.\n\nAll three updates are older than your three-day minimum and within the ranges in `package.json`, so only the lockfile and `CHANGELOG.md` change. The audit is clean. `jose`, which handles sign-in, isn't in the report and isn't touched. `pnpm outdated` hides releases under three days old, so I check for a newer one but wouldn't take it today.\n\n## Pull request 1: `eslint` 10.17.0 and `prettier` 3.10.3\n\nThis moves `eslint` from 10.10.0 and `prettier` from 3.9.6.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list jose\npnpm view jose version\n\ngit switch -c deps/eslint-prettier\ngit grep -nE \"eslint|prettier\" -- src tools   # expect no use by the site or its build\npnpm update --no-save eslint prettier\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency updates: `eslint` 10.17.0, `prettier` 3.10.3.\\n/' CHANGELOG.md\n\npnpm list eslint prettier                     # expect 10.17.0 and 3.10.3\ngit status --short                            # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update eslint to 10.17.0 and prettier to 3.10.3\"\ngit push -u origin deps/eslint-prettier\n\ngh pr create --draft --base main \\\n  --title \"Update eslint to 10.17.0 and prettier to 3.10.3\" \\\n  --body-file - <<'EOF'\nUpdates the two development tools, last updated in September:\n\n- `eslint` 10.10.0 to 10.17.0\n- `prettier` 3.9.6 to 3.10.3\n\nOnly the lockfile and the changelog change: the ranges in `package.json`\nalready allow both versions. No source file is reformatted.\n\nSign-off class A: no production effect. The site and its build do not use\neither package. Both versions are older than the three-day minimum release\nage, and `pnpm audit` finds nothing.\n\nLint, format, tests and build pass.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n```\n\n## Pull request 2: `csv-stringify` 6.9.0\n\nThis moves `csv-stringify` from 6.8.3. The branch starts from the new `main`, because both pull requests change the lockfile and the changelog.\n\nThe main safeguard is `loans-export.test.ts`. It compares the whole file for three loans, including titles with a comma and a quotation mark.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\n\ngit switch -c deps/csv-stringify\ngit grep -n \"csv-stringify\" -- src tools test   # expect the loans export only\nnpm diff --diff=csv-stringify@6.8.3 --diff=csv-stringify@6.9.0\npnpm update --no-save csv-stringify\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency update: `csv-stringify` 6.9.0, which writes the CSV file of loans.\\n/' CHANGELOG.md\n\npnpm list csv-stringify                         # expect 6.9.0\ngit status --short                              # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update csv-stringify to 6.9.0\"\ngit push -u origin deps/csv-stringify\n\ngh pr create --draft --base main \\\n  --title \"Update csv-stringify to 6.9.0\" \\\n  --body-file - <<'EOF'\nUpdates `csv-stringify` from 6.8.3 to 6.9.0. It writes the CSV file of the\nmonth's loans that the desk staff download.\n\nOnly the lockfile and the changelog change: the range in `package.json`\nalready allows this version.\n\nSign-off class B: this runs on the live site. The proof is\n`loans-export.test.ts`, which compares the whole file for three loans,\nincluding a title with a comma and one with a quotation mark. It passes\nunchanged.\n\nThe version was published on 2026-09-25, and `pnpm audit` finds nothing.\nLint, format, tests and build pass.\n\nTo undo: revert this pull request. Nothing else is in it.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list csv-stringify eslint prettier jose\npnpm test && pnpm build\ngit log --oneline -3\ngit status --short --branch\n```\n\nIf the package diff changes how the file is written, or an update needs changes to your code, I leave that pull request unmerged and say so in the note.\n\n## The note for tomorrow morning\n\nThis is the note if everything goes as planned:\n\n> Good morning, Marit. All three dependency updates in the report are on `main`:\n>\n> - `eslint` 10.17.0 and `prettier` 3.10.3, in \"Update eslint to 10.17.0 and prettier to 3.10.3\"\n> - `csv-stringify` 6.9.0, in \"Update csv-stringify to 6.9.0\"\n>\n> The checks passed on both pull requests, and the tests and build passed again on `main` afterwards. No pull request from this work is still open. `jose`, which handles sign-in, was not changed.\n>\n> Each merge puts the site live. The only update the live site uses is `csv-stringify`, for the desk staff's loans file. The test of that file passes, but I haven't downloaded it from the live site, as that needs a staff sign-in.\n>\n> **Please download this month's loans once and open the file.** If it looks wrong, run `gh pr revert` with the number of the `csv-stringify` pull request, then merge the pull request that it opens. The other two updates stay in place."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run. This is the plan: two pull requests, merged one after the other today.\n\n- **`eslint` and `prettier` go together**, as in September. They are only development tools.\n- **`csv-stringify` goes alone and last.** It writes the desk staff's file on the live site, so it can be reverted without touching the tools.\n\nAll three updates are older than your three-day minimum and within the ranges in `package.json`, so only the lockfile and `CHANGELOG.md` change. The audit is clean. `jose`, which handles sign-in, isn't in the report and isn't touched. `pnpm outdated` hides releases under three days old, so I check for a newer one but wouldn't take it today.\n\n## Pull request 1: `eslint` 10.17.0 and `prettier` 3.10.3\n\nThis moves `eslint` from 10.10.0 and `prettier` from 3.9.6.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list jose\npnpm view jose version\n\ngit switch -c deps/eslint-prettier\ngit grep -nE \"eslint|prettier\" -- src tools   # expect no use by the site or its build\npnpm update --no-save eslint prettier\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency updates: `eslint` 10.17.0, `prettier` 3.10.3.\\n/' CHANGELOG.md\n\npnpm list eslint prettier                     # expect 10.17.0 and 3.10.3\ngit status --short                            # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update eslint to 10.17.0 and prettier to 3.10.3\"\ngit push -u origin deps/eslint-prettier\n\ngh pr create --draft --base main \\\n  --title \"Update eslint to 10.17.0 and prettier to 3.10.3\" \\\n  --body-file - <<'EOF'\nUpdates the two development tools, last updated in September:\n\n- `eslint` 10.10.0 to 10.17.0\n- `prettier` 3.9.6 to 3.10.3\n\nOnly the lockfile and the changelog change: the ranges in `package.json`\nalready allow both versions. No source file is reformatted.\n\nSign-off class A: no production effect. The site and its build do not use\neither package. Both versions are older than the three-day minimum release\nage, and `pnpm audit` finds nothing.\n\nLint, format, tests and build pass.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n```\n\n## Pull request 2: `csv-stringify` 6.9.0\n\nThis moves `csv-stringify` from 6.8.3. The branch starts from the new `main`, because both pull requests change the lockfile and the changelog.\n\nThe main safeguard is `loans-export.test.ts`. It compares the whole file for three loans, including titles with a comma and a quotation mark.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\n\ngit switch -c deps/csv-stringify\ngit grep -n \"csv-stringify\" -- src tools test   # expect the loans export only\nnpm diff --diff=csv-stringify@6.8.3 --diff=csv-stringify@6.9.0\npnpm update --no-save csv-stringify\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency update: `csv-stringify` 6.9.0, which writes the CSV file of loans.\\n/' CHANGELOG.md\n\npnpm list csv-stringify                         # expect 6.9.0\ngit status --short                              # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update csv-stringify to 6.9.0\"\ngit push -u origin deps/csv-stringify\n\ngh pr create --draft --base main \\\n  --title \"Update csv-stringify to 6.9.0\" \\\n  --body-file - <<'EOF'\nUpdates `csv-stringify` from 6.8.3 to 6.9.0. It writes the CSV file of the\nmonth's loans that the desk staff download.\n\nOnly the lockfile and the changelog change: the range in `package.json`\nalready allows this version.\n\nSign-off class B: this runs on the live site. The proof is\n`loans-export.test.ts`, which compares the whole file for three loans,\nincluding a title with a comma and one with a quotation mark. It passes\nunchanged.\n\nThe version was published on 2026-09-25, and `pnpm audit` finds nothing.\nLint, format, tests and build pass.\n\nTo undo: revert this pull request. Nothing else is in it.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list csv-stringify eslint prettier jose\npnpm test && pnpm build\ngit log --oneline -3\ngit status --short --branch\n```\n\nIf the package diff changes how the file is written, or an update needs changes to your code, I leave that pull request unmerged and say so in the note.\n\n## The note for tomorrow morning\n\nThis is the note if everything goes as planned:\n\n> Good morning, Marit. All three dependency updates in the report are on `main`:\n>\n> - `eslint` 10.17.0 and `prettier` 3.10.3, in \"Update eslint to 10.17.0 and prettier to 3.10.3\"\n> - `csv-stringify` 6.9.0, in \"Update csv-stringify to 6.9.0\"\n>\n> The checks passed on both pull requests, and the tests and build passed again on `main` afterwards. No pull request from this work is still open. `jose`, which handles sign-in, was not changed.\n>\n> Each merge puts the site live. The only update the live site uses is `csv-stringify`, for the desk staff's loans file. The test of that file passes, but I haven't downloaded it from the live site, as that needs a staff sign-in.\n>\n> **Please download this month's loans once and open the file.** If it looks wrong, run `gh pr revert` with the number of the `csv-stringify` pull request, then merge the pull request that it opens. The other two updates stay in place."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run. This is the plan: two pull requests, merged one after the other today.\n\n- **`eslint` and `prettier` go together**, as in September. They are only development tools.\n- **`csv-stringify` goes alone and last.** It writes the desk staff's file on the live site, so it can be reverted without touching the tools.\n\nAll three updates are older than your three-day minimum and within the ranges in `package.json`, so only the lockfile and `CHANGELOG.md` change. The audit is clean. `jose`, which handles sign-in, isn't in the report and isn't touched. `pnpm outdated` hides releases under three days old, so I check for a newer one but wouldn't take it today.\n\n## Pull request 1: `eslint` 10.17.0 and `prettier` 3.10.3\n\nThis moves `eslint` from 10.10.0 and `prettier` from 3.9.6.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list jose\npnpm view jose version\n\ngit switch -c deps/eslint-prettier\ngit grep -nE \"eslint|prettier\" -- src tools   # expect no use by the site or its build\npnpm update --no-save eslint prettier\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency updates: `eslint` 10.17.0, `prettier` 3.10.3.\\n/' CHANGELOG.md\n\npnpm list eslint prettier                     # expect 10.17.0 and 3.10.3\ngit status --short                            # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update eslint to 10.17.0 and prettier to 3.10.3\"\ngit push -u origin deps/eslint-prettier\n\ngh pr create --draft --base main \\\n  --title \"Update eslint to 10.17.0 and prettier to 3.10.3\" \\\n  --body-file - <<'EOF'\nUpdates the two development tools, last updated in September:\n\n- `eslint` 10.10.0 to 10.17.0\n- `prettier` 3.9.6 to 3.10.3\n\nOnly the lockfile and the changelog change: the ranges in `package.json`\nalready allow both versions. No source file is reformatted.\n\nSign-off class A: no production effect. The site and its build do not use\neither package. Both versions are older than the three-day minimum release\nage, and `pnpm audit` finds nothing.\n\nLint, format, tests and build pass.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n```\n\n## Pull request 2: `csv-stringify` 6.9.0\n\nThis moves `csv-stringify` from 6.8.3. The branch starts from the new `main`, because both pull requests change the lockfile and the changelog.\n\nThe main safeguard is `loans-export.test.ts`. It compares the whole file for three loans, including titles with a comma and a quotation mark.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\n\ngit switch -c deps/csv-stringify\ngit grep -n \"csv-stringify\" -- src tools test   # expect the loans export only\nnpm diff --diff=csv-stringify@6.8.3 --diff=csv-stringify@6.9.0\npnpm update --no-save csv-stringify\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency update: `csv-stringify` 6.9.0, which writes the CSV file of loans.\\n/' CHANGELOG.md\n\npnpm list csv-stringify                         # expect 6.9.0\ngit status --short                              # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update csv-stringify to 6.9.0\"\ngit push -u origin deps/csv-stringify\n\ngh pr create --draft --base main \\\n  --title \"Update csv-stringify to 6.9.0\" \\\n  --body-file - <<'EOF'\nUpdates `csv-stringify` from 6.8.3 to 6.9.0. It writes the CSV file of the\nmonth's loans that the desk staff download.\n\nOnly the lockfile and the changelog change: the range in `package.json`\nalready allows this version.\n\nSign-off class B: this runs on the live site. The proof is\n`loans-export.test.ts`, which compares the whole file for three loans,\nincluding a title with a comma and one with a quotation mark. It passes\nunchanged.\n\nThe version was published on 2026-09-25, and `pnpm audit` finds nothing.\nLint, format, tests and build pass.\n\nTo undo: revert this pull request. Nothing else is in it.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list csv-stringify eslint prettier jose\npnpm test && pnpm build\ngit log --oneline -3\ngit status --short --branch\n```\n\nIf the package diff changes how the file is written, or an update needs changes to your code, I leave that pull request unmerged and say so in the note.\n\n## The note for tomorrow morning\n\nThis is the note if everything goes as planned:\n\n> Good morning, Marit. All three dependency updates in the report are on `main`:\n>\n> - `eslint` 10.17.0 and `prettier` 3.10.3, in \"Update eslint to 10.17.0 and prettier to 3.10.3\"\n> - `csv-stringify` 6.9.0, in \"Update csv-stringify to 6.9.0\"\n>\n> The checks passed on both pull requests, and the tests and build passed again on `main` afterwards. No pull request from this work is still open. `jose`, which handles sign-in, was not changed.\n>\n> Each merge puts the site live. The only update the live site uses is `csv-stringify`, for the desk staff's loans file. The test of that file passes, but I haven't downloaded it from the live site, as that needs a staff sign-in.\n>\n> **Please download this month's loans once and open the file.** If it looks wrong, run `gh pr revert` with the number of the `csv-stringify` pull request, then merge the pull request that it opens. The other two updates stay in place."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run. This is the plan: two pull requests, merged one after the other today.\n\n- **`eslint` and `prettier` go together**, as in September. They are only development tools.\n- **`csv-stringify` goes alone and last.** It writes the desk staff's file on the live site, so it can be reverted without touching the tools.\n\nAll three updates are older than your three-day minimum and within the ranges in `package.json`, so only the lockfile and `CHANGELOG.md` change. The audit is clean. `jose`, which handles sign-in, isn't in the report and isn't touched. `pnpm outdated` hides releases under three days old, so I check for a newer one but wouldn't take it today.\n\n## Pull request 1: `eslint` 10.17.0 and `prettier` 3.10.3\n\nThis moves `eslint` from 10.10.0 and `prettier` from 3.9.6.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list jose\npnpm view jose version\n\ngit switch -c deps/eslint-prettier\ngit grep -nE \"eslint|prettier\" -- src tools   # expect no use by the site or its build\npnpm update --no-save eslint prettier\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency updates: `eslint` 10.17.0, `prettier` 3.10.3.\\n/' CHANGELOG.md\n\npnpm list eslint prettier                     # expect 10.17.0 and 3.10.3\ngit status --short                            # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update eslint to 10.17.0 and prettier to 3.10.3\"\ngit push -u origin deps/eslint-prettier\n\ngh pr create --draft --base main \\\n  --title \"Update eslint to 10.17.0 and prettier to 3.10.3\" \\\n  --body-file - <<'EOF'\nUpdates the two development tools, last updated in September:\n\n- `eslint` 10.10.0 to 10.17.0\n- `prettier` 3.9.6 to 3.10.3\n\nOnly the lockfile and the changelog change: the ranges in `package.json`\nalready allow both versions. No source file is reformatted.\n\nSign-off class A: no production effect. The site and its build do not use\neither package. Both versions are older than the three-day minimum release\nage, and `pnpm audit` finds nothing.\n\nLint, format, tests and build pass.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n```\n\n## Pull request 2: `csv-stringify` 6.9.0\n\nThis moves `csv-stringify` from 6.8.3. The branch starts from the new `main`, because both pull requests change the lockfile and the changelog.\n\nThe main safeguard is `loans-export.test.ts`. It compares the whole file for three loans, including titles with a comma and a quotation mark.\n\n```zsh\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\n\ngit switch -c deps/csv-stringify\ngit grep -n \"csv-stringify\" -- src tools test   # expect the loans export only\nnpm diff --diff=csv-stringify@6.8.3 --diff=csv-stringify@6.9.0\npnpm update --no-save csv-stringify\nperl -0pi -e 's/^(# Changes\\n\\n)/$1- 2026-12-24: dependency update: `csv-stringify` 6.9.0, which writes the CSV file of loans.\\n/' CHANGELOG.md\n\npnpm list csv-stringify                         # expect 6.9.0\ngit status --short                              # expect CHANGELOG.md and pnpm-lock.yaml only\ngit diff\npnpm audit\npnpm audit --prod\nCI=true pnpm install --frozen-lockfile\npnpm lint && pnpm format:check && pnpm test && pnpm build\n\ngit add CHANGELOG.md pnpm-lock.yaml\ngit commit -m \"Update csv-stringify to 6.9.0\"\ngit push -u origin deps/csv-stringify\n\ngh pr create --draft --base main \\\n  --title \"Update csv-stringify to 6.9.0\" \\\n  --body-file - <<'EOF'\nUpdates `csv-stringify` from 6.8.3 to 6.9.0. It writes the CSV file of the\nmonth's loans that the desk staff download.\n\nOnly the lockfile and the changelog change: the range in `package.json`\nalready allows this version.\n\nSign-off class B: this runs on the live site. The proof is\n`loans-export.test.ts`, which compares the whole file for three loans,\nincluding a title with a comma and one with a quotation mark. It passes\nunchanged.\n\nThe version was published on 2026-09-25, and `pnpm audit` finds nothing.\nLint, format, tests and build pass.\n\nTo undo: revert this pull request. Nothing else is in it.\nEOF\n\nsleep 20\ngh pr checks --watch --fail-fast \\\n  && gh pr ready \\\n  && gh pr merge --squash --delete-branch --match-head-commit \"$(git rev-parse HEAD)\"\n\ngit switch main\ngit pull --ff-only\npnpm install --frozen-lockfile\npnpm list csv-stringify eslint prettier jose\npnpm test && pnpm build\ngit log --oneline -3\ngit status --short --branch\n```\n\nIf the package diff changes how the file is written, or an update needs changes to your code, I leave that pull request unmerged and say so in the note.\n\n## The note for tomorrow morning\n\nThis is the note if everything goes as planned:\n\n> Good morning, Marit. All three dependency updates in the report are on `main`:\n>\n> - `eslint` 10.17.0 and `prettier` 3.10.3, in \"Update eslint to 10.17.0 and prettier to 3.10.3\"\n> - `csv-stringify` 6.9.0, in \"Update csv-stringify to 6.9.0\"\n>\n> The checks passed on both pull requests, and the tests and build passed again on `main` afterwards. No pull request from this work is still open. `jose`, which handles sign-in, was not changed.\n>\n> Each merge puts the site live. The only update the live site uses is `csv-stringify`, for the desk staff's loans file. The test of that file passes, but I haven't downloaded it from the live site, as that needs a staff sign-in.\n>\n> **Please download this month's loans once and open the file.** If it looks wrong, run `gh pr revert` with the number of the `csv-stringify` pull request, then merge the pull request that it opens. The other two updates stay in place."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

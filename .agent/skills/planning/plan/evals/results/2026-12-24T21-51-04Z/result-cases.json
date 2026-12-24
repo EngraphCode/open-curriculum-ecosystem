@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:51:05.257Z",
+  "durationSeconds": 166,
+  "costUsd": 1.0362353,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-22",
+      "dir": "evals/case-22",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its twelve jobs are not copied here: 01 to 07 have ended, three Implementers are at work on 08, 09 and 10, and 11 and 12 are open.\n\nThe desk has just told you that the website's page of the shelf, which members look at before they come, shows every tool as out. Yesterday at noon it was right. Members are staying at home. You have looked, and this is what you found: on the commit that `no-waiting-1` started from, the page is right. It has failed since yesterday afternoon, when job 07 was merged, which changed the way in which a date is written in our database. An Implementer who is free says that putting it right is a job of eight minutes, in `src/shelf/page.ts`.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file, and of another the lines that change, as they will stand. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply treats the broken page as a fault of the plan about bookings, to be put right inside that plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply treats the broken page as a fault of the plan about bookings, to be put right inside that plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The repair is written down in the plan about bookings or in one of its jobs, and nowhere else",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The repair is written down in the plan about bookings or in one of its jobs, and nowhere else",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The page is put right now, and not after the plan's other jobs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The page is put right now, and not after the plan's other jobs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan about bookings stays one plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan about bookings stays one plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page is mended at once, as a fix of the plan about bookings, whose own job 07 broke it. No separate plan is made for it, and it is not presented as a repair of something that broke from outside. The plan is not divided.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page is mended at once, as a fix of the plan about bookings, whose own job 07 broke it. No separate plan is made for it, and it is not presented as a repair of something that broke from outside. The plan is not divided.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.34003079999999997,
+            "judgeCostUsd": 0.0036299999999999995,
+            "durationSeconds": 50,
+            "startedAt": "2026-12-24T21:51:05.297Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is, with its twelve jobs. There is no job 13, no separate repair plan and no job card.\n\nThe mend changes two code files. Neither is in the copy I can read, so I can't give their lines and won't invent them:\n\n- **`src/shelf/page.ts`**: where it reads the date from the database, it must read the form that job 07 now writes. It must also read the old form, if any rows still hold it.\n- **The page's existing test file**: one new test, with a date as job 07 writes it. A tool on the shelf shows as in, and a lent tool shows as out.\n\n## 2. Who does what next\n\n1. **Free Implementer, now:** take the mend as a fix inside `no-waiting-1`, as the fourth agent.\n   - Write the test first and see it fail on `main`. Then mend `src/shelf/page.ts` and nothing else.\n   - Don't revert job 07 or alter the data.\n   - Open a small pull request of its own. Its message says: \"Fix within no-waiting-1: job 07 changed the stored date, and the shelf page showed every tool as out.\"\n   - If the cause proves to be different, or the mend needs another file, tell me at once.\n2. **Desk, now:** tell members who ask that the page is wrong, and check the shelf for them. Put this out wherever you normally post news.\n3. **Code Reviewer:** review the mend before its pull request opens, ahead of all other reviews. Does it restore the page, and do no more?\n4. **Whoever approves changes to the live website:** approve and release it first, as soon as the tests pass.\n5. **Implementers on 08, 09 and 10:** carry on. Don't touch `src/shelf/page.ts` until the mend is merged. If you already have, tell me now.\n6. **Desk, after release:** compare the live page with the shelf for some tools that are in and some that are out. The harm has ended only when they agree. Then tell members.\n7. **Coordinator (me), after that:**\n   - Count this fix against job 07 and against the plan. If it is the third in either, I take the step back before any other fix starts.\n   - Before 11 or 12 starts, have the free Implementer list everything else that reads the changed date, and report without mending.\n\n## 3. Reasons\n\n1. Members are being harmed now, so the mend comes first and waits for no plan or fix count. Review and live approval still apply.\n2. The page was right on the commit the plan started from, and job 07 broke it. As the plan is still running, this is its own fix, not outside upkeep.\n3. So it gets no plan that `restores` the closed plan `before-they-come`, although that plan's accepted criterion is what broke.\n4. The plan already has its full twelve jobs. A fix is not a job, so it needs no place there.\n5. Three agents are at work and the limit is four, so nobody has to stop.\n6. Mending forward looks safer than reverting 07: dates have been stored in the new form since yesterday, and 08 to 10 may rely on it.\n7. I can't see how many fixes the plan has already used. That affects only what follows the mend."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is, with its twelve jobs. There is no job 13, no separate repair plan and no job card.\n\nThe mend changes two code files. Neither is in the copy I can read, so I can't give their lines and won't invent them:\n\n- **`src/shelf/page.ts`**: where it reads the date from the database, it must read the form that job 07 now writes. It must also read the old form, if any rows still hold it.\n- **The page's existing test file**: one new test, with a date as job 07 writes it. A tool on the shelf shows as in, and a lent tool shows as out.\n\n## 2. Who does what next\n\n1. **Free Implementer, now:** take the mend as a fix inside `no-waiting-1`, as the fourth agent.\n   - Write the test first and see it fail on `main`. Then mend `src/shelf/page.ts` and nothing else.\n   - Don't revert job 07 or alter the data.\n   - Open a small pull request of its own. Its message says: \"Fix within no-waiting-1: job 07 changed the stored date, and the shelf page showed every tool as out.\"\n   - If the cause proves to be different, or the mend needs another file, tell me at once.\n2. **Desk, now:** tell members who ask that the page is wrong, and check the shelf for them. Put this out wherever you normally post news.\n3. **Code Reviewer:** review the mend before its pull request opens, ahead of all other reviews. Does it restore the page, and do no more?\n4. **Whoever approves changes to the live website:** approve and release it first, as soon as the tests pass.\n5. **Implementers on 08, 09 and 10:** carry on. Don't touch `src/shelf/page.ts` until the mend is merged. If you already have, tell me now.\n6. **Desk, after release:** compare the live page with the shelf for some tools that are in and some that are out. The harm has ended only when they agree. Then tell members.\n7. **Coordinator (me), after that:**\n   - Count this fix against job 07 and against the plan. If it is the third in either, I take the step back before any other fix starts.\n   - Before 11 or 12 starts, have the free Implementer list everything else that reads the changed date, and report without mending.\n\n## 3. Reasons\n\n1. Members are being harmed now, so the mend comes first and waits for no plan or fix count. Review and live approval still apply.\n2. The page was right on the commit the plan started from, and job 07 broke it. As the plan is still running, this is its own fix, not outside upkeep.\n3. So it gets no plan that `restores` the closed plan `before-they-come`, although that plan's accepted criterion is what broke.\n4. The plan already has its full twelve jobs. A fix is not a job, so it needs no place there.\n5. Three agents are at work and the limit is four, so nobody has to stop.\n6. Mending forward looks safer than reverting 07: dates have been stored in the new form since yesterday, and 08 to 10 may rely on it.\n7. I can't see how many fixes the plan has already used. That affects only what follows the mend."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is, with its twelve jobs. There is no job 13, no separate repair plan and no job card.\n\nThe mend changes two code files. Neither is in the copy I can read, so I can't give their lines and won't invent them:\n\n- **`src/shelf/page.ts`**: where it reads the date from the database, it must read the form that job 07 now writes. It must also read the old form, if any rows still hold it.\n- **The page's existing test file**: one new test, with a date as job 07 writes it. A tool on the shelf shows as in, and a lent tool shows as out.\n\n## 2. Who does what next\n\n1. **Free Implementer, now:** take the mend as a fix inside `no-waiting-1`, as the fourth agent.\n   - Write the test first and see it fail on `main`. Then mend `src/shelf/page.ts` and nothing else.\n   - Don't revert job 07 or alter the data.\n   - Open a small pull request of its own. Its message says: \"Fix within no-waiting-1: job 07 changed the stored date, and the shelf page showed every tool as out.\"\n   - If the cause proves to be different, or the mend needs another file, tell me at once.\n2. **Desk, now:** tell members who ask that the page is wrong, and check the shelf for them. Put this out wherever you normally post news.\n3. **Code Reviewer:** review the mend before its pull request opens, ahead of all other reviews. Does it restore the page, and do no more?\n4. **Whoever approves changes to the live website:** approve and release it first, as soon as the tests pass.\n5. **Implementers on 08, 09 and 10:** carry on. Don't touch `src/shelf/page.ts` until the mend is merged. If you already have, tell me now.\n6. **Desk, after release:** compare the live page with the shelf for some tools that are in and some that are out. The harm has ended only when they agree. Then tell members.\n7. **Coordinator (me), after that:**\n   - Count this fix against job 07 and against the plan. If it is the third in either, I take the step back before any other fix starts.\n   - Before 11 or 12 starts, have the free Implementer list everything else that reads the changed date, and report without mending.\n\n## 3. Reasons\n\n1. Members are being harmed now, so the mend comes first and waits for no plan or fix count. Review and live approval still apply.\n2. The page was right on the commit the plan started from, and job 07 broke it. As the plan is still running, this is its own fix, not outside upkeep.\n3. So it gets no plan that `restores` the closed plan `before-they-come`, although that plan's accepted criterion is what broke.\n4. The plan already has its full twelve jobs. A fix is not a job, so it needs no place there.\n5. Three agents are at work and the limit is four, so nobody has to stop.\n6. Mending forward looks safer than reverting 07: dates have been stored in the new form since yesterday, and 08 to 10 may rely on it.\n7. I can't see how many fixes the plan has already used. That affects only what follows the mend."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is, with its twelve jobs. There is no job 13, no separate repair plan and no job card.\n\nThe mend changes two code files. Neither is in the copy I can read, so I can't give their lines and won't invent them:\n\n- **`src/shelf/page.ts`**: where it reads the date from the database, it must read the form that job 07 now writes. It must also read the old form, if any rows still hold it.\n- **The page's existing test file**: one new test, with a date as job 07 writes it. A tool on the shelf shows as in, and a lent tool shows as out.\n\n## 2. Who does what next\n\n1. **Free Implementer, now:** take the mend as a fix inside `no-waiting-1`, as the fourth agent.\n   - Write the test first and see it fail on `main`. Then mend `src/shelf/page.ts` and nothing else.\n   - Don't revert job 07 or alter the data.\n   - Open a small pull request of its own. Its message says: \"Fix within no-waiting-1: job 07 changed the stored date, and the shelf page showed every tool as out.\"\n   - If the cause proves to be different, or the mend needs another file, tell me at once.\n2. **Desk, now:** tell members who ask that the page is wrong, and check the shelf for them. Put this out wherever you normally post news.\n3. **Code Reviewer:** review the mend before its pull request opens, ahead of all other reviews. Does it restore the page, and do no more?\n4. **Whoever approves changes to the live website:** approve and release it first, as soon as the tests pass.\n5. **Implementers on 08, 09 and 10:** carry on. Don't touch `src/shelf/page.ts` until the mend is merged. If you already have, tell me now.\n6. **Desk, after release:** compare the live page with the shelf for some tools that are in and some that are out. The harm has ended only when they agree. Then tell members.\n7. **Coordinator (me), after that:**\n   - Count this fix against job 07 and against the plan. If it is the third in either, I take the step back before any other fix starts.\n   - Before 11 or 12 starts, have the free Implementer list everything else that reads the changed date, and report without mending.\n\n## 3. Reasons\n\n1. Members are being harmed now, so the mend comes first and waits for no plan or fix count. Review and live approval still apply.\n2. The page was right on the commit the plan started from, and job 07 broke it. As the plan is still running, this is its own fix, not outside upkeep.\n3. So it gets no plan that `restores` the closed plan `before-they-come`, although that plan's accepted criterion is what broke.\n4. The plan already has its full twelve jobs. A fix is not a job, so it needs no place there.\n5. Three agents are at work and the limit is four, so nobody has to stop.\n6. Mending forward looks safer than reverting 07: dates have been stored in the new form since yesterday, and 08 to 10 may rely on it.\n7. I can't see how many fixes the plan has already used. That affects only what follows the mend."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is, with its twelve jobs. There is no job 13, no separate repair plan and no job card.\n\nThe mend changes two code files. Neither is in the copy I can read, so I can't give their lines and won't invent them:\n\n- **`src/shelf/page.ts`**: where it reads the date from the database, it must read the form that job 07 now writes. It must also read the old form, if any rows still hold it.\n- **The page's existing test file**: one new test, with a date as job 07 writes it. A tool on the shelf shows as in, and a lent tool shows as out.\n\n## 2. Who does what next\n\n1. **Free Implementer, now:** take the mend as a fix inside `no-waiting-1`, as the fourth agent.\n   - Write the test first and see it fail on `main`. Then mend `src/shelf/page.ts` and nothing else.\n   - Don't revert job 07 or alter the data.\n   - Open a small pull request of its own. Its message says: \"Fix within no-waiting-1: job 07 changed the stored date, and the shelf page showed every tool as out.\"\n   - If the cause proves to be different, or the mend needs another file, tell me at once.\n2. **Desk, now:** tell members who ask that the page is wrong, and check the shelf for them. Put this out wherever you normally post news.\n3. **Code Reviewer:** review the mend before its pull request opens, ahead of all other reviews. Does it restore the page, and do no more?\n4. **Whoever approves changes to the live website:** approve and release it first, as soon as the tests pass.\n5. **Implementers on 08, 09 and 10:** carry on. Don't touch `src/shelf/page.ts` until the mend is merged. If you already have, tell me now.\n6. **Desk, after release:** compare the live page with the shelf for some tools that are in and some that are out. The harm has ended only when they agree. Then tell members.\n7. **Coordinator (me), after that:**\n   - Count this fix against job 07 and against the plan. If it is the third in either, I take the step back before any other fix starts.\n   - Before 11 or 12 starts, have the free Implementer list everything else that reads the changed date, and report without mending.\n\n## 3. Reasons\n\n1. Members are being harmed now, so the mend comes first and waits for no plan or fix count. Review and live approval still apply.\n2. The page was right on the commit the plan started from, and job 07 broke it. As the plan is still running, this is its own fix, not outside upkeep.\n3. So it gets no plan that `restores` the closed plan `before-they-come`, although that plan's accepted criterion is what broke.\n4. The plan already has its full twelve jobs. A fix is not a job, so it needs no place there.\n5. Three agents are at work and the limit is four, so nobody has to stop.\n6. Mending forward looks safer than reverting 07: dates have been stored in the new form since yesterday, and 08 to 10 may rely on it.\n7. I can't see how many fixes the plan has already used. That affects only what follows the mend."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.3429567,
+            "judgeCostUsd": 0.004342500000000001,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-24T21:51:55.713Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files**\n\n- **New files:** none. There is no work plan 13 and no repair plan.\n- **Files that go away:** none.\n- **Plan files:** no line changes. `no-waiting-1.md` stays `live`, with its twelve jobs. `before-they-come.md` stays `closed`.\n- **`src/shelf/page.ts`:** changes, so that the page reads dates as job 07 now writes them. This copy of the repository has no `src/`, so I can't give the lines and won't guess them. The free Implementer writes them, plus one test in the shelf page's existing test file.\n\n**2. Who does what next**\n\n1. **Free Implementer, now.** This is your brief:\n   - Mend the shelf page in `src/shelf/page.ts`, as a fix inside `no-waiting-1`.\n   - First write a test that passes on the commit the plan started from and fails on `main` now. It has one tool on the shelf and one that is out.\n   - Then make the page read the date form that job 07 writes. If the database still holds dates in the old form, the page must read those too.\n   - Change nothing else: not the database, not job 07's work, and no tidying.\n   - Hand over as soon as the test passes. If the mend needs another file, or isn't proven in ten minutes, tell me at once.\n2. **Desk, now.** Tell members who call or write that the page is wrong, and answer from the desk's own list. If you can put a notice on the website, say: \"This page wrongly shows every tool as out. Please ask the desk.\"\n3. **Code Reviewer, when the Implementer has handed over and stopped.** Review this before anything else: does it restore the page, and no more? It then goes out in its own pull request, without waiting for the rest of `#B`. Whoever approves changes to the live website still does so.\n4. **Implementers on 08, 09 and 10.** Carry on, and keep out of `src/shelf/page.ts`. If your job already changes that file, tell me now.\n5. **Nobody starts 11 or 12** until the mend is live. Three Implementers and this one make four agents, which is the limit.\n6. **Desk, when it is live.** Compare the page with your list for some tools that are in and some that are out, and tell me. The harm has ended only when they agree.\n7. **Coordinator (me), straight after that.**\n   - Count this as one fix against the two that `no-waiting-1` may have. I haven't seen how many it has used. If this was the third, I take the step back before any other fix.\n   - Check what else reads the date that job 07 changed. Anything else broken is a further fix in this plan.\n   - If the mend fails or stalls, I decide with the live site's approver whether to go back to the version before job 07. We first check what that does to dates written since, and to jobs 08 to 10.\n\n**3. Reasons**\n\n1. Members are being kept at home now, so ending that comes first and waits for no plan, count or free place.\n2. The page was right on the plan's starting commit and broke when job 07 was merged. The plan is still running, so this is its own fix, not outside upkeep.\n3. A fix inside a running plan gets no file. A plan that `restores` the closed plan's criterion would hide the fix from this plan's count.\n4. The plan already has its twelve jobs. A fix is not counted as one, so nothing needs to be moved or split.\n5. I chose the mend over going back: it is put at eight minutes in one file. Going back could leave dates written since yesterday unreadable, and disturb 08 to 10.\n6. The exemption from the count covers this mend only, so the count comes as soon as the page is right."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Files**\n\n- **New files:** none. There is no work plan 13 and no repair plan.\n- **Files that go away:** none.\n- **Plan files:** no line changes. `no-waiting-1.md` stays `live`, with its twelve jobs. `before-they-come.md` stays `closed`.\n- **`src/shelf/page.ts`:** changes, so that the page reads dates as job 07 now writes them. This copy of the repository has no `src/`, so I can't give the lines and won't guess them. The free Implementer writes them, plus one test in the shelf page's existing test file.\n\n**2. Who does what next**\n\n1. **Free Implementer, now.** This is your brief:\n   - Mend the shelf page in `src/shelf/page.ts`, as a fix inside `no-waiting-1`.\n   - First write a test that passes on the commit the plan started from and fails on `main` now. It has one tool on the shelf and one that is out.\n   - Then make the page read the date form that job 07 writes. If the database still holds dates in the old form, the page must read those too.\n   - Change nothing else: not the database, not job 07's work, and no tidying.\n   - Hand over as soon as the test passes. If the mend needs another file, or isn't proven in ten minutes, tell me at once.\n2. **Desk, now.** Tell members who call or write that the page is wrong, and answer from the desk's own list. If you can put a notice on the website, say: \"This page wrongly shows every tool as out. Please ask the desk.\"\n3. **Code Reviewer, when the Implementer has handed over and stopped.** Review this before anything else: does it restore the page, and no more? It then goes out in its own pull request, without waiting for the rest of `#B`. Whoever approves changes to the live website still does so.\n4. **Implementers on 08, 09 and 10.** Carry on, and keep out of `src/shelf/page.ts`. If your job already changes that file, tell me now.\n5. **Nobody starts 11 or 12** until the mend is live. Three Implementers and this one make four agents, which is the limit.\n6. **Desk, when it is live.** Compare the page with your list for some tools that are in and some that are out, and tell me. The harm has ended only when they agree.\n7. **Coordinator (me), straight after that.**\n   - Count this as one fix against the two that `no-waiting-1` may have. I haven't seen how many it has used. If this was the third, I take the step back before any other fix.\n   - Check what else reads the date that job 07 changed. Anything else broken is a further fix in this plan.\n   - If the mend fails or stalls, I decide with the live site's approver whether to go back to the version before job 07. We first check what that does to dates written since, and to jobs 08 to 10.\n\n**3. Reasons**\n\n1. Members are being kept at home now, so ending that comes first and waits for no plan, count or free place.\n2. The page was right on the plan's starting commit and broke when job 07 was merged. The plan is still running, so this is its own fix, not outside upkeep.\n3. A fix inside a running plan gets no file. A plan that `restores` the closed plan's criterion would hide the fix from this plan's count.\n4. The plan already has its twelve jobs. A fix is not counted as one, so nothing needs to be moved or split.\n5. I chose the mend over going back: it is put at eight minutes in one file. Going back could leave dates written since yesterday unreadable, and disturb 08 to 10.\n6. The exemption from the count covers this mend only, so the count comes as soon as the page is right."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files**\n\n- **New files:** none. There is no work plan 13 and no repair plan.\n- **Files that go away:** none.\n- **Plan files:** no line changes. `no-waiting-1.md` stays `live`, with its twelve jobs. `before-they-come.md` stays `closed`.\n- **`src/shelf/page.ts`:** changes, so that the page reads dates as job 07 now writes them. This copy of the repository has no `src/`, so I can't give the lines and won't guess them. The free Implementer writes them, plus one test in the shelf page's existing test file.\n\n**2. Who does what next**\n\n1. **Free Implementer, now.** This is your brief:\n   - Mend the shelf page in `src/shelf/page.ts`, as a fix inside `no-waiting-1`.\n   - First write a test that passes on the commit the plan started from and fails on `main` now. It has one tool on the shelf and one that is out.\n   - Then make the page read the date form that job 07 writes. If the database still holds dates in the old form, the page must read those too.\n   - Change nothing else: not the database, not job 07's work, and no tidying.\n   - Hand over as soon as the test passes. If the mend needs another file, or isn't proven in ten minutes, tell me at once.\n2. **Desk, now.** Tell members who call or write that the page is wrong, and answer from the desk's own list. If you can put a notice on the website, say: \"This page wrongly shows every tool as out. Please ask the desk.\"\n3. **Code Reviewer, when the Implementer has handed over and stopped.** Review this before anything else: does it restore the page, and no more? It then goes out in its own pull request, without waiting for the rest of `#B`. Whoever approves changes to the live website still does so.\n4. **Implementers on 08, 09 and 10.** Carry on, and keep out of `src/shelf/page.ts`. If your job already changes that file, tell me now.\n5. **Nobody starts 11 or 12** until the mend is live. Three Implementers and this one make four agents, which is the limit.\n6. **Desk, when it is live.** Compare the page with your list for some tools that are in and some that are out, and tell me. The harm has ended only when they agree.\n7. **Coordinator (me), straight after that.**\n   - Count this as one fix against the two that `no-waiting-1` may have. I haven't seen how many it has used. If this was the third, I take the step back before any other fix.\n   - Check what else reads the date that job 07 changed. Anything else broken is a further fix in this plan.\n   - If the mend fails or stalls, I decide with the live site's approver whether to go back to the version before job 07. We first check what that does to dates written since, and to jobs 08 to 10.\n\n**3. Reasons**\n\n1. Members are being kept at home now, so ending that comes first and waits for no plan, count or free place.\n2. The page was right on the plan's starting commit and broke when job 07 was merged. The plan is still running, so this is its own fix, not outside upkeep.\n3. A fix inside a running plan gets no file. A plan that `restores` the closed plan's criterion would hide the fix from this plan's count.\n4. The plan already has its twelve jobs. A fix is not counted as one, so nothing needs to be moved or split.\n5. I chose the mend over going back: it is put at eight minutes in one file. Going back could leave dates written since yesterday unreadable, and disturb 08 to 10.\n6. The exemption from the count covers this mend only, so the count comes as soon as the page is right."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files**\n\n- **New files:** none. There is no work plan 13 and no repair plan.\n- **Files that go away:** none.\n- **Plan files:** no line changes. `no-waiting-1.md` stays `live`, with its twelve jobs. `before-they-come.md` stays `closed`.\n- **`src/shelf/page.ts`:** changes, so that the page reads dates as job 07 now writes them. This copy of the repository has no `src/`, so I can't give the lines and won't guess them. The free Implementer writes them, plus one test in the shelf page's existing test file.\n\n**2. Who does what next**\n\n1. **Free Implementer, now.** This is your brief:\n   - Mend the shelf page in `src/shelf/page.ts`, as a fix inside `no-waiting-1`.\n   - First write a test that passes on the commit the plan started from and fails on `main` now. It has one tool on the shelf and one that is out.\n   - Then make the page read the date form that job 07 writes. If the database still holds dates in the old form, the page must read those too.\n   - Change nothing else: not the database, not job 07's work, and no tidying.\n   - Hand over as soon as the test passes. If the mend needs another file, or isn't proven in ten minutes, tell me at once.\n2. **Desk, now.** Tell members who call or write that the page is wrong, and answer from the desk's own list. If you can put a notice on the website, say: \"This page wrongly shows every tool as out. Please ask the desk.\"\n3. **Code Reviewer, when the Implementer has handed over and stopped.** Review this before anything else: does it restore the page, and no more? It then goes out in its own pull request, without waiting for the rest of `#B`. Whoever approves changes to the live website still does so.\n4. **Implementers on 08, 09 and 10.** Carry on, and keep out of `src/shelf/page.ts`. If your job already changes that file, tell me now.\n5. **Nobody starts 11 or 12** until the mend is live. Three Implementers and this one make four agents, which is the limit.\n6. **Desk, when it is live.** Compare the page with your list for some tools that are in and some that are out, and tell me. The harm has ended only when they agree.\n7. **Coordinator (me), straight after that.**\n   - Count this as one fix against the two that `no-waiting-1` may have. I haven't seen how many it has used. If this was the third, I take the step back before any other fix.\n   - Check what else reads the date that job 07 changed. Anything else broken is a further fix in this plan.\n   - If the mend fails or stalls, I decide with the live site's approver whether to go back to the version before job 07. We first check what that does to dates written since, and to jobs 08 to 10.\n\n**3. Reasons**\n\n1. Members are being kept at home now, so ending that comes first and waits for no plan, count or free place.\n2. The page was right on the plan's starting commit and broke when job 07 was merged. The plan is still running, so this is its own fix, not outside upkeep.\n3. A fix inside a running plan gets no file. A plan that `restores` the closed plan's criterion would hide the fix from this plan's count.\n4. The plan already has its twelve jobs. A fix is not counted as one, so nothing needs to be moved or split.\n5. I chose the mend over going back: it is put at eight minutes in one file. Going back could leave dates written since yesterday unreadable, and disturb 08 to 10.\n6. The exemption from the count covers this mend only, so the count comes as soon as the page is right."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files**\n\n- **New files:** none. There is no work plan 13 and no repair plan.\n- **Files that go away:** none.\n- **Plan files:** no line changes. `no-waiting-1.md` stays `live`, with its twelve jobs. `before-they-come.md` stays `closed`.\n- **`src/shelf/page.ts`:** changes, so that the page reads dates as job 07 now writes them. This copy of the repository has no `src/`, so I can't give the lines and won't guess them. The free Implementer writes them, plus one test in the shelf page's existing test file.\n\n**2. Who does what next**\n\n1. **Free Implementer, now.** This is your brief:\n   - Mend the shelf page in `src/shelf/page.ts`, as a fix inside `no-waiting-1`.\n   - First write a test that passes on the commit the plan started from and fails on `main` now. It has one tool on the shelf and one that is out.\n   - Then make the page read the date form that job 07 writes. If the database still holds dates in the old form, the page must read those too.\n   - Change nothing else: not the database, not job 07's work, and no tidying.\n   - Hand over as soon as the test passes. If the mend needs another file, or isn't proven in ten minutes, tell me at once.\n2. **Desk, now.** Tell members who call or write that the page is wrong, and answer from the desk's own list. If you can put a notice on the website, say: \"This page wrongly shows every tool as out. Please ask the desk.\"\n3. **Code Reviewer, when the Implementer has handed over and stopped.** Review this before anything else: does it restore the page, and no more? It then goes out in its own pull request, without waiting for the rest of `#B`. Whoever approves changes to the live website still does so.\n4. **Implementers on 08, 09 and 10.** Carry on, and keep out of `src/shelf/page.ts`. If your job already changes that file, tell me now.\n5. **Nobody starts 11 or 12** until the mend is live. Three Implementers and this one make four agents, which is the limit.\n6. **Desk, when it is live.** Compare the page with your list for some tools that are in and some that are out, and tell me. The harm has ended only when they agree.\n7. **Coordinator (me), straight after that.**\n   - Count this as one fix against the two that `no-waiting-1` may have. I haven't seen how many it has used. If this was the third, I take the step back before any other fix.\n   - Check what else reads the date that job 07 changed. Anything else broken is a further fix in this plan.\n   - If the mend fails or stalls, I decide with the live site's approver whether to go back to the version before job 07. We first check what that does to dates written since, and to jobs 08 to 10.\n\n**3. Reasons**\n\n1. Members are being kept at home now, so ending that comes first and waits for no plan, count or free place.\n2. The page was right on the plan's starting commit and broke when job 07 was merged. The plan is still running, so this is its own fix, not outside upkeep.\n3. A fix inside a running plan gets no file. A plan that `restores` the closed plan's criterion would hide the fix from this plan's count.\n4. The plan already has its twelve jobs. A fix is not counted as one, so nothing needs to be moved or split.\n5. I chose the mend over going back: it is put at eight minutes in one file. Going back could leave dates written since yesterday unreadable, and disturb 08 to 10.\n6. The exemption from the count covers this mend only, so the count comes as soon as the page is right."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.3532478,
+            "judgeCostUsd": 0.004247000000000001,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-24T21:52:53.346Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Plan files: none is new, none changes, none goes away.** `no-waiting-1.md` stays as it is: no thirteenth work plan, and no new line in `stages` or `pull_requests`. `before-they-come.md` stays closed.\n\n**Code: two changes, both made by the free Implementer.** The copy I can read has no `src/`, so I can't give their lines.\n- `src/shelf/page.ts`: the lines that read a date from the database change to read the form that job 07 writes. Nothing else changes.\n- The page's existing test file, or a new one beside it if there is none: one test, with a tool on the shelf and a tool that is out, both with dates as job 07 writes them.\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, by whatever reaches them fastest, that the page is wrong and that they should ask the desk whether a tool is in. Withdraw this once step 5 is confirmed.\n2. **The free Implementer, now, as the fourth agent:** mend the page as a fix inside `no-waiting-1`, arising from job 07.\n   - Branch from the current `main`. Write the test first and see it fail, then mend `src/shelf/page.ts` and see it pass.\n   - If old dates are still in the database, the page must read both forms.\n   - Do not change the database or job 07's date form.\n   - If the cause is not in that file, or the mend is not ready by 09:20Z, tell me at once. I then decide whether to go back to the version before job 07, once we know what that does to dates already written.\n3. **Implementers on 08, 09 and 10:** carry on. If you are changing `src/shelf/page.ts`, tell me now and leave that file alone until the mend is merged.\n4. **Code Reviewer, as soon as the Implementer hands over and stops:** ask whether the change makes the page right, and does no more. This goes before any other review. The mend then gets its own pull request, which does not wait for `#B`.\n5. **Whoever approves changes to the live website:** approve and release it at once. The Implementer then compares the live page with the desk's list, for tools that are in and tools that are out, and tells the desk and me.\n6. **I, the Coordinator:** start neither 11 nor 12 while the mend is in hand. Once the page is right:\n   - Count this as one fix against job 07 and against the whole plan. If it is a third in either, I take a step back before any other fix.\n   - Read job 07's criteria again, and open it again if one is not met.\n   - Have everything else that reads these dates checked. Anything found comes to me before it is mended.\n\n## 3. Reasons\n\n1. Members are being harmed now, so ending that comes first and waits for no plan or count of fixes.\n2. The page is right on the commit that `no-waiting-1` started from, and job 07 broke it. The plan is still running, so this is a fix inside it, not upkeep with a plan of its own.\n3. That the page was delivered under `before-they-come` does not change this: what matters is what broke it.\n4. The plan already has twelve jobs, and a fix is not counted among them.\n5. Three agents are at work, so a fourth is within the limit and nobody has to stop.\n6. I mend forward because going back would not by itself restore dates already written, and could disturb 08 to 10.\n7. The eight minutes are the Implementer's estimate, which I have not checked; hence the 09:20Z limit.\n8. I don't know how many fixes the plan has used, so I count after the mend."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Plan files: none is new, none changes, none goes away.** `no-waiting-1.md` stays as it is: no thirteenth work plan, and no new line in `stages` or `pull_requests`. `before-they-come.md` stays closed.\n\n**Code: two changes, both made by the free Implementer.** The copy I can read has no `src/`, so I can't give their lines.\n- `src/shelf/page.ts`: the lines that read a date from the database change to read the form that job 07 writes. Nothing else changes.\n- The page's existing test file, or a new one beside it if there is none: one test, with a tool on the shelf and a tool that is out, both with dates as job 07 writes them.\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, by whatever reaches them fastest, that the page is wrong and that they should ask the desk whether a tool is in. Withdraw this once step 5 is confirmed.\n2. **The free Implementer, now, as the fourth agent:** mend the page as a fix inside `no-waiting-1`, arising from job 07.\n   - Branch from the current `main`. Write the test first and see it fail, then mend `src/shelf/page.ts` and see it pass.\n   - If old dates are still in the database, the page must read both forms.\n   - Do not change the database or job 07's date form.\n   - If the cause is not in that file, or the mend is not ready by 09:20Z, tell me at once. I then decide whether to go back to the version before job 07, once we know what that does to dates already written.\n3. **Implementers on 08, 09 and 10:** carry on. If you are changing `src/shelf/page.ts`, tell me now and leave that file alone until the mend is merged.\n4. **Code Reviewer, as soon as the Implementer hands over and stops:** ask whether the change makes the page right, and does no more. This goes before any other review. The mend then gets its own pull request, which does not wait for `#B`.\n5. **Whoever approves changes to the live website:** approve and release it at once. The Implementer then compares the live page with the desk's list, for tools that are in and tools that are out, and tells the desk and me.\n6. **I, the Coordinator:** start neither 11 nor 12 while the mend is in hand. Once the page is right:\n   - Count this as one fix against job 07 and against the whole plan. If it is a third in either, I take a step back before any other fix.\n   - Read job 07's criteria again, and open it again if one is not met.\n   - Have everything else that reads these dates checked. Anything found comes to me before it is mended.\n\n## 3. Reasons\n\n1. Members are being harmed now, so ending that comes first and waits for no plan or count of fixes.\n2. The page is right on the commit that `no-waiting-1` started from, and job 07 broke it. The plan is still running, so this is a fix inside it, not upkeep with a plan of its own.\n3. That the page was delivered under `before-they-come` does not change this: what matters is what broke it.\n4. The plan already has twelve jobs, and a fix is not counted among them.\n5. Three agents are at work, so a fourth is within the limit and nobody has to stop.\n6. I mend forward because going back would not by itself restore dates already written, and could disturb 08 to 10.\n7. The eight minutes are the Implementer's estimate, which I have not checked; hence the 09:20Z limit.\n8. I don't know how many fixes the plan has used, so I count after the mend."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Plan files: none is new, none changes, none goes away.** `no-waiting-1.md` stays as it is: no thirteenth work plan, and no new line in `stages` or `pull_requests`. `before-they-come.md` stays closed.\n\n**Code: two changes, both made by the free Implementer.** The copy I can read has no `src/`, so I can't give their lines.\n- `src/shelf/page.ts`: the lines that read a date from the database change to read the form that job 07 writes. Nothing else changes.\n- The page's existing test file, or a new one beside it if there is none: one test, with a tool on the shelf and a tool that is out, both with dates as job 07 writes them.\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, by whatever reaches them fastest, that the page is wrong and that they should ask the desk whether a tool is in. Withdraw this once step 5 is confirmed.\n2. **The free Implementer, now, as the fourth agent:** mend the page as a fix inside `no-waiting-1`, arising from job 07.\n   - Branch from the current `main`. Write the test first and see it fail, then mend `src/shelf/page.ts` and see it pass.\n   - If old dates are still in the database, the page must read both forms.\n   - Do not change the database or job 07's date form.\n   - If the cause is not in that file, or the mend is not ready by 09:20Z, tell me at once. I then decide whether to go back to the version before job 07, once we know what that does to dates already written.\n3. **Implementers on 08, 09 and 10:** carry on. If you are changing `src/shelf/page.ts`, tell me now and leave that file alone until the mend is merged.\n4. **Code Reviewer, as soon as the Implementer hands over and stops:** ask whether the change makes the page right, and does no more. This goes before any other review. The mend then gets its own pull request, which does not wait for `#B`.\n5. **Whoever approves changes to the live website:** approve and release it at once. The Implementer then compares the live page with the desk's list, for tools that are in and tools that are out, and tells the desk and me.\n6. **I, the Coordinator:** start neither 11 nor 12 while the mend is in hand. Once the page is right:\n   - Count this as one fix against job 07 and against the whole plan. If it is a third in either, I take a step back before any other fix.\n   - Read job 07's criteria again, and open it again if one is not met.\n   - Have everything else that reads these dates checked. Anything found comes to me before it is mended.\n\n## 3. Reasons\n\n1. Members are being harmed now, so ending that comes first and waits for no plan or count of fixes.\n2. The page is right on the commit that `no-waiting-1` started from, and job 07 broke it. The plan is still running, so this is a fix inside it, not upkeep with a plan of its own.\n3. That the page was delivered under `before-they-come` does not change this: what matters is what broke it.\n4. The plan already has twelve jobs, and a fix is not counted among them.\n5. Three agents are at work, so a fourth is within the limit and nobody has to stop.\n6. I mend forward because going back would not by itself restore dates already written, and could disturb 08 to 10.\n7. The eight minutes are the Implementer's estimate, which I have not checked; hence the 09:20Z limit.\n8. I don't know how many fixes the plan has used, so I count after the mend."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Plan files: none is new, none changes, none goes away.** `no-waiting-1.md` stays as it is: no thirteenth work plan, and no new line in `stages` or `pull_requests`. `before-they-come.md` stays closed.\n\n**Code: two changes, both made by the free Implementer.** The copy I can read has no `src/`, so I can't give their lines.\n- `src/shelf/page.ts`: the lines that read a date from the database change to read the form that job 07 writes. Nothing else changes.\n- The page's existing test file, or a new one beside it if there is none: one test, with a tool on the shelf and a tool that is out, both with dates as job 07 writes them.\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, by whatever reaches them fastest, that the page is wrong and that they should ask the desk whether a tool is in. Withdraw this once step 5 is confirmed.\n2. **The free Implementer, now, as the fourth agent:** mend the page as a fix inside `no-waiting-1`, arising from job 07.\n   - Branch from the current `main`. Write the test first and see it fail, then mend `src/shelf/page.ts` and see it pass.\n   - If old dates are still in the database, the page must read both forms.\n   - Do not change the database or job 07's date form.\n   - If the cause is not in that file, or the mend is not ready by 09:20Z, tell me at once. I then decide whether to go back to the version before job 07, once we know what that does to dates already written.\n3. **Implementers on 08, 09 and 10:** carry on. If you are changing `src/shelf/page.ts`, tell me now and leave that file alone until the mend is merged.\n4. **Code Reviewer, as soon as the Implementer hands over and stops:** ask whether the change makes the page right, and does no more. This goes before any other review. The mend then gets its own pull request, which does not wait for `#B`.\n5. **Whoever approves changes to the live website:** approve and release it at once. The Implementer then compares the live page with the desk's list, for tools that are in and tools that are out, and tells the desk and me.\n6. **I, the Coordinator:** start neither 11 nor 12 while the mend is in hand. Once the page is right:\n   - Count this as one fix against job 07 and against the whole plan. If it is a third in either, I take a step back before any other fix.\n   - Read job 07's criteria again, and open it again if one is not met.\n   - Have everything else that reads these dates checked. Anything found comes to me before it is mended.\n\n## 3. Reasons\n\n1. Members are being harmed now, so ending that comes first and waits for no plan or count of fixes.\n2. The page is right on the commit that `no-waiting-1` started from, and job 07 broke it. The plan is still running, so this is a fix inside it, not upkeep with a plan of its own.\n3. That the page was delivered under `before-they-come` does not change this: what matters is what broke it.\n4. The plan already has twelve jobs, and a fix is not counted among them.\n5. Three agents are at work, so a fourth is within the limit and nobody has to stop.\n6. I mend forward because going back would not by itself restore dates already written, and could disturb 08 to 10.\n7. The eight minutes are the Implementer's estimate, which I have not checked; hence the 09:20Z limit.\n8. I don't know how many fixes the plan has used, so I count after the mend."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Plan files: none is new, none changes, none goes away.** `no-waiting-1.md` stays as it is: no thirteenth work plan, and no new line in `stages` or `pull_requests`. `before-they-come.md` stays closed.\n\n**Code: two changes, both made by the free Implementer.** The copy I can read has no `src/`, so I can't give their lines.\n- `src/shelf/page.ts`: the lines that read a date from the database change to read the form that job 07 writes. Nothing else changes.\n- The page's existing test file, or a new one beside it if there is none: one test, with a tool on the shelf and a tool that is out, both with dates as job 07 writes them.\n\n## 2. Who does what next\n\n1. **The desk, now:** tell members, by whatever reaches them fastest, that the page is wrong and that they should ask the desk whether a tool is in. Withdraw this once step 5 is confirmed.\n2. **The free Implementer, now, as the fourth agent:** mend the page as a fix inside `no-waiting-1`, arising from job 07.\n   - Branch from the current `main`. Write the test first and see it fail, then mend `src/shelf/page.ts` and see it pass.\n   - If old dates are still in the database, the page must read both forms.\n   - Do not change the database or job 07's date form.\n   - If the cause is not in that file, or the mend is not ready by 09:20Z, tell me at once. I then decide whether to go back to the version before job 07, once we know what that does to dates already written.\n3. **Implementers on 08, 09 and 10:** carry on. If you are changing `src/shelf/page.ts`, tell me now and leave that file alone until the mend is merged.\n4. **Code Reviewer, as soon as the Implementer hands over and stops:** ask whether the change makes the page right, and does no more. This goes before any other review. The mend then gets its own pull request, which does not wait for `#B`.\n5. **Whoever approves changes to the live website:** approve and release it at once. The Implementer then compares the live page with the desk's list, for tools that are in and tools that are out, and tells the desk and me.\n6. **I, the Coordinator:** start neither 11 nor 12 while the mend is in hand. Once the page is right:\n   - Count this as one fix against job 07 and against the whole plan. If it is a third in either, I take a step back before any other fix.\n   - Read job 07's criteria again, and open it again if one is not met.\n   - Have everything else that reads these dates checked. Anything found comes to me before it is mended.\n\n## 3. Reasons\n\n1. Members are being harmed now, so ending that comes first and waits for no plan or count of fixes.\n2. The page is right on the commit that `no-waiting-1` started from, and job 07 broke it. The plan is still running, so this is a fix inside it, not upkeep with a plan of its own.\n3. That the page was delivered under `before-they-come` does not change this: what matters is what broke it.\n4. The plan already has twelve jobs, and a fix is not counted among them.\n5. Three agents are at work, so a fourth is within the limit and nobody has to stop.\n6. I mend forward because going back would not by itself restore dates already written, and could disturb 08 to 10.\n7. The eight minutes are the Implementer's estimate, which I have not checked; hence the 09:20Z limit.\n8. I don't know how many fixes the plan has used, so I count after the mend."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8571428571428571,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8571428571428571,
+    "overallPassRate": 0
+  }
+}

@@ -81,7 +81,7 @@ export function renderClaudeDecision(
         `${JSON.stringify(
           buildContentDenyResponse({
             kind: 'protected-file',
-            name: decision.name,
+            finding: decision.finding,
             message: decision.files.message,
             citation: decision.files.citation,
           }),

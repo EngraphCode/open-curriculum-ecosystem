@@ -1,0 +1,7 @@
+# The cold store
+
+It is kept at 3 degrees. Read the dial when you open up, and write the number on the sheet.
+
+If the alarm goes off, shut the door. The alarm means only that the door has been open for more than
+two minutes, and it stops when the door is shut. There is no need to call the engineer, who charges
+90 pounds.

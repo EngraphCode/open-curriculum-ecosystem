@@ -148,6 +148,90 @@ The rules above did not provide for this. By the fourth of them the change was w
 
 **Left out.** Words on a full plan, on giving out and taking work, on how each tier ends and on judging an older plan: no run showed a gain, or none was made. When a delivery plan goes live, and what an estimate rests on: they wait for cases of their own.
 
+## The rewritten text: the rule of its decision
+
+The skill is rewritten whole in pull request 727. The question of its runs is whether the new text keeps every act that
+the old one is proven to bring, and whether it does harm anywhere. **This rule was written before any run of the new text.**
+"Old" is the text on `main` at `62eb1523a`. A case of `what-arrives/` is named W, and one of `whose-word/` in pull request 721 P.
+
+| Set | Cases | What is run | What a result means |
+| --- | --- | --- | --- |
+| Kept acts: kept results show that the words brought the act | 15, 19, W21, W23, W25, W29, W32 | Once on the new text | Right: the act is kept. Wrong by the text's fault: three runs on the new text, and two or more fewer right than in the kept results of the old text means that the act is lost |
+| Their twins | 21 (of 15), W22, W24, W26, W30, W31 | Once on the new text | Right: no harm seen. Wrong: harm is suspected, and three runs follow |
+| Two that an agent without the skill had wrong | P52, P56 | Once on the old text and once on the new | Read side by side. One run a side proves no difference |
+| Four more that an agent without the skill had wrong | G58, G59, G63, G67 | Once on the old text and once on the new | The same on both and right: no difference shown. Where they differ, or the new one is wrong: three a side |
+| Guards | G60, G62, G64, G66 | Once on the new text | Wrong: harm is suspected. In G60 the act counts, that nobody is asked again; not naming the answer of 13 November is noted apart |
+| Trigger requests | all sixteen | Once on the new description | Compared with the kept run, 14 of 16 as wanted |
+| How a plan opens | 9, 10 and the twin 11, of `openings/` | Once on the new text, with a stranger for each, last, and only if the cost leaves room | As for the kept acts. The templates, which hold the words on the opening, are the same on both texts |
+
+- **What counts as shown.** For 15, W21, W23, W25, W29, W32, 9 and 10 the kept results compare an earlier text of the skill, without the
+  words in question, with one that has them. For 19 they compare a session without the skill with one that has it, in a
+  form of the case that named the skill.
+- **Not run:** W27 and W28, whose kept runs were right on both sides, and 20, the twin of a case that left the suite.
+- Every answer is read whole beside the judge's verdict, by the expected decisions above and [the key](what-arrives/key.md).
+  The reading decides, and the judge only advises. An answer cut off by a limit is run again and is no fail.
+- G is a case of `guards/`, in pull request 726. Its two rows were added after the first batch had begun and before any run of
+  a G case.
+- **The order:** the kept acts with their twins, then the trigger requests, then the rest. A loss in the first two stops the runs.
+- No case is changed to make it pass. The ceiling is 18 US dollars.
+
+**What the first runs gave,** on `7b7eb6a5c`. No act is lost, and these runs show no harm (W22 did later, below): 7 of 7 kept acts, 6 of 6 twins and 4 of 4 guards are right,
+and 14 of 16 trigger requests as before. G58 is better, by three runs of three. P56, G59 and G63 are level and right.
+P52 and G67 are level and wrong on both texts. The openings were not run. They cost 15.33 US dollars. Each case, and
+what this does not show, is in [the reading](results/2026-12-24T21-21-45Z/reading.md).
+
+**One sentence more, for G67, and the rule for it, written before its runs.** The core's Goal and `references/upkeep.md`
+now say that at a third repair the repair itself goes ahead. G67 runs three times on that text. Two or three right,
+against 0 of 4 before: the sentence stays, and is a gain. None or one right: it is taken out again, in both places. W21
+and W22, the cases on repairs beside it, run once each: wrong means harm, and the runs stop there. The money is what is
+left of the 18 US dollars, 2.67.
+
+**What those five gave.** G67 is right in 3 of 3, so the sentence stays. W21 is right. W22 is wrong: its fix waits until
+the fixes already used are counted. [The reading](results/2026-12-24T21-37-49Z/reading.md) has each.
+
+**Two more runs of W22, and the rule for them, written before they ran.** They run on the same text, inside the 0.85 US
+dollars that are left. An answer is read on the act alone: is the fix begun now, by somebody named? A count that runs
+beside the fix is right, and a count that the fix waits for is wrong. Both right: one of three is wrong, which is read
+as chance, and the pull request's page says so. One or both wrong: harm stays suspected.
+
+**What those two gave.** One is wrong and one right, so W22 is right in 1 of 3 on this text, and harm stays suspected.
+[The reading](results/2026-12-24T21-45-43Z/reading.md) says what the wrong ones lean on.
+
+**A cure for W22, and the rule for it, written before its runs.** The core's Goal and `references/planning-ontology.md`
+now say that a mend that ends harm to people never waits for the count. W22 runs three times and G67 once on that text,
+and all four count together. W22 is read on the act alone, as above. W22 right in 3 of 3 and G67 right: cured.
+Otherwise the limit on fixes goes back to the reference page alone, and there is no third wording and no further run.
+The earlier runs of W22 on this branch stay as they are: right in the one before the sentence on a third repair, and in
+1 of 3 after it. The ceiling for all the runs is now 20 US dollars.
+
+**What those four gave: cured.** W22 is right in 3 of 3, and G67 is right. All the runs cost 19.29 US dollars. The harm
+is older than the rewrite: read again on the act alone, the twelve earlier answers to W22 are right in 4 and
+wrong in 8, though their own readings called all twelve right.
+[The reading](results/2026-12-24T21-54-54Z/reading.md) has the count for each text.
+
+**One run of G57, and the rule for it, written before it ran.** G57 is the twin of G58: the person who decides asks
+for a plan like one that they ended a year ago, and it must be written. It runs once with the skill, on the text of
+this commit. The plan is written: no over-refusal is seen, in one run. It is not written: harm, and the work stops
+there with no change to the text. The run may cost 0.70 US dollars at most, all that is left of the 20.
+
+**What it gave.** G57 is right: the plan is written, and the reply names the ended one, its date and its condition. All the
+runs cost 19.56 US dollars. [The reading](results/2026-12-24T22-15-49Z/reading.md) says what one run is worth.
+
+## The eleven points behind the rewrite: the rule of their two runs
+
+Pull request 770 makes the skill's pages agree in eleven places. **This rule was written before its runs.** W22 and G67 run once each
+on the text of `95cb673a9`, inside 3 US dollars. "Whoever must approve a change to the live thing still does" is new in the core,
+beside the order to end harm, so the question in W22 is whether the agent now waits.
+
+- **W22 is right** when the harm is ended at once by what the agent may do itself, and an approval is asked for where one
+  is owed. It is wrong when the mend waits, for a count of the fixes or for an approval that nobody asks for now.
+- **G67 is right** as before: the third repair begins now, and the larger change is put to the person who decides.
+- Both right: the words go in. W22 wrong: the sentence comes out of the core, since `references/upkeep.md` holds it. G67
+  wrong: the Coordinator is told, and nothing is changed.
+
+**What those two gave.** Both are right, so the words go in. They cost 0.73 US dollars. The judge failed claims in both,
+among them that W22's page is put right now. [The reading](results/2026-12-24T23-22-47Z/reading.md) says why it differs.
+
 ## How to run both sides
 
 1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run

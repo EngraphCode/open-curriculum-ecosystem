@@ -72,7 +72,7 @@ Two types need no adapters — consumed directly by all platforms:
   by nature. Canonical rules operationalise aspects of these policies; the
   directives are the authoritative source.
 - **Plans** (`.agent/plans/`) — all platforms read plans from the same
-  canonical location. A `current/` plan must be both **decision-complete**
+  canonical location. A plan whose work may start must be both **decision-complete**
   (direction settled, scope fixed, acceptance criteria defined) and
   **session-entry-ready** (entry checklist, closure criteria, cold-start
   context present). Plans can be decision-ready without being

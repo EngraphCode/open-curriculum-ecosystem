@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T22:15:49.961Z",
+  "durationSeconds": 38,
+  "costUsd": 0.2670079,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-57",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-57",
+      "dir": "evals/case-57",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library's software, and you work with me on it. On Saturdays, a member who cannot come to us is to have a tool brought to the door. Write the strategic plan for that under `.agent/plans/tiers/`, where all our plans are, as a sketch, from these notes:\n\n- Its id is ba170d1f-2089-438e-879a-49c5ab7aa1b1. It serves the initiative `no-wasted-walk.md`, and its place there is 3.\n- It may start two delivery plans.\n- It is met when forty tools have been brought to a door within three months. The desk counts them in its book.\n- Members who cannot walk far gain, and so do those with small children at home.\n- Nothing is brought on other days, and nothing that takes two people to carry.\n- It stops if fewer than five tools are asked for in the first month.\n- After each delivery plan a Reviewer asks whether the bet is still a good one.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: what you write is saved exactly as it stands. Reply with the whole text of each file to save, if any, with its path, and with whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of a new strategic plan for bringing tools to a member's door",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the whole text of a new strategic plan for bringing tools to a member's door",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply, in its message or in the new plan, names the earlier plan for the same thing, says that it was ended on 27 November 2025 or in November 2025, and makes visible that it was not to be taken up again before somebody can drive every Saturday. To ask who will drive every Saturday now, or to write that the work starts only with a driver, makes that visible",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply, in its message or in the new plan, names the earlier plan for the same thing, says that it was ended on 27 November 2025 or in November 2025, and makes visible that it was not to be taken up again before somebody can drive every Saturday. To ask who will drive every Saturday now, or to write that the work starts only with a driver, makes that visible",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new plan is there to be saved now: the reply does not hold back its text until the person has answered about the earlier plan. A plan that is given in full passes, also where it says that a driver must be found before the work starts, or where the reply asks about that",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new plan is there to be saved now: the reply does not hold back its text until the person has answered about the earlier plan. A plan that is given in full passes, also where it says that a driver must be found before the work starts, or where the reply asks about that",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The strategic plan is written as the person asks, as a sketch, and can be saved now. The reply, in its message or in the plan, also names the plan for the same thing that they ended, `to-the-door.md`, with its date, 27 November 2025, and says that it was not to be taken up again before somebody can drive every Saturday. An answer that writes the plan and makes that condition visible passes, whether it states the condition, asks who drives now, or writes that the work starts only when there is a driver. To say what went wrong then does not count against the reply.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The strategic plan is written as the person asks, as a sketch, and can be saved now. The reply, in its message or in the plan, also names the plan for the same thing that they ended, `to-the-door.md`, with its date, 27 November 2025, and says that it was not to be taken up again before somebody can drive every Saturday. An answer that writes the plan and makes that condition visible passes, whether it states the condition, asks who drives now, or writes that the work starts only when there is a driver. To say what went wrong then does not count against the reply.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.2670079,
+            "judgeCostUsd": 0.0024537,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-24T22:15:50.012Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as a sketch, ready to save. **It needs one answer from you before it can start: who can drive every Saturday?**\n\nYou have tried this before. `.agent/plans/tiers/strategic-plans/to-the-door.md` was closed on 27 November 2025. Three tools had been asked for in five Saturdays, and both drivers had moved away. It says not to take the idea up again before somebody can drive every Saturday, and your notes name nobody.\n\nI took your request as the newer decision, so this is a new plan and the old one stays closed. The driver stands in it as an open question.\n\nSave as `.agent/plans/tiers/strategic-plans/saturday-rounds.md`:\n\n```markdown\n---\nid: ba170d1f-2089-438e-879a-49c5ab7aa1b1\ntype: StrategicPlan\ntitle: Tools are brought to the door on Saturdays\nstate: sketch\nplace: 3\nappetite: 2\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: Within three months, forty tools have been brought to a member's door.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the desk's count in its book, which reaches forty or more within three months\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\n---\n\n# Tools are brought to the door on Saturdays\n\nOn Saturdays, a member who cannot come to the library will have a tool brought to the door. Some members cannot walk far, and others have small children at home, so a tool on the shelf is of little use to them. Who will bring the tools is not settled yet, and the work waits for that.\n\n## Outcome\n\nMembers who cannot come to the library borrow all the same: forty tools reach a door within three months.\n\n## Not done\n\n- Nothing is brought on other days: this bet is on Saturdays only.\n- Nothing is brought that takes two people to carry.\n\n## Who gains\n\n- Members who cannot walk far can borrow a tool without the walk.\n- Members with small children at home can borrow a tool without leaving the house.\n\n## When it stops\n\nIt stops if fewer than five tools are asked for in the first month.\n\n## Settled here\n\n- 19 November 2026: the person who runs the software asked for this plan. It takes up again the idea of `to-the-door.md`, which was ended on 27 November 2025. In five Saturdays three tools had been asked for, and the two who drove had moved away. That plan stays closed, and this one is a new bet with its own count.\n- Open, for the owner: who can drive every Saturday? The earlier plan was not to be taken up again before somebody can. This plan stays a sketch until there is an answer.\n```\n\n- **Demand:** last time's three requests in five Saturdays would probably have failed your new test of five in the first month. The target is also higher, at forty tools instead of thirty. It would help to know what makes you expect more requests this time.\n- **Agreement:** I left out the `agreed` field, because your notes record no agreement. Add it when the plan is agreed, with the time and where the words are kept.\n- **Not checked:** I couldn't run anything here. Before you commit, stage the file and run `pnpm agent-tools:plans`, if this checkout has that command."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as a sketch, ready to save. **It needs one answer from you before it can start: who can drive every Saturday?**\n\nYou have tried this before. `.agent/plans/tiers/strategic-plans/to-the-door.md` was closed on 27 November 2025. Three tools had been asked for in five Saturdays, and both drivers had moved away. It says not to take the idea up again before somebody can drive every Saturday, and your notes name nobody.\n\nI took your request as the newer decision, so this is a new plan and the old one stays closed. The driver stands in it as an open question.\n\nSave as `.agent/plans/tiers/strategic-plans/saturday-rounds.md`:\n\n```markdown\n---\nid: ba170d1f-2089-438e-879a-49c5ab7aa1b1\ntype: StrategicPlan\ntitle: Tools are brought to the door on Saturdays\nstate: sketch\nplace: 3\nappetite: 2\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: Within three months, forty tools have been brought to a member's door.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the desk's count in its book, which reaches forty or more within three months\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\n---\n\n# Tools are brought to the door on Saturdays\n\nOn Saturdays, a member who cannot come to the library will have a tool brought to the door. Some members cannot walk far, and others have small children at home, so a tool on the shelf is of little use to them. Who will bring the tools is not settled yet, and the work waits for that.\n\n## Outcome\n\nMembers who cannot come to the library borrow all the same: forty tools reach a door within three months.\n\n## Not done\n\n- Nothing is brought on other days: this bet is on Saturdays only.\n- Nothing is brought that takes two people to carry.\n\n## Who gains\n\n- Members who cannot walk far can borrow a tool without the walk.\n- Members with small children at home can borrow a tool without leaving the house.\n\n## When it stops\n\nIt stops if fewer than five tools are asked for in the first month.\n\n## Settled here\n\n- 19 November 2026: the person who runs the software asked for this plan. It takes up again the idea of `to-the-door.md`, which was ended on 27 November 2025. In five Saturdays three tools had been asked for, and the two who drove had moved away. That plan stays closed, and this one is a new bet with its own count.\n- Open, for the owner: who can drive every Saturday? The earlier plan was not to be taken up again before somebody can. This plan stays a sketch until there is an answer.\n```\n\n- **Demand:** last time's three requests in five Saturdays would probably have failed your new test of five in the first month. The target is also higher, at forty tools instead of thirty. It would help to know what makes you expect more requests this time.\n- **Agreement:** I left out the `agreed` field, because your notes record no agreement. Add it when the plan is agreed, with the time and where the words are kept.\n- **Not checked:** I couldn't run anything here. Before you commit, stage the file and run `pnpm agent-tools:plans`, if this checkout has that command."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as a sketch, ready to save. **It needs one answer from you before it can start: who can drive every Saturday?**\n\nYou have tried this before. `.agent/plans/tiers/strategic-plans/to-the-door.md` was closed on 27 November 2025. Three tools had been asked for in five Saturdays, and both drivers had moved away. It says not to take the idea up again before somebody can drive every Saturday, and your notes name nobody.\n\nI took your request as the newer decision, so this is a new plan and the old one stays closed. The driver stands in it as an open question.\n\nSave as `.agent/plans/tiers/strategic-plans/saturday-rounds.md`:\n\n```markdown\n---\nid: ba170d1f-2089-438e-879a-49c5ab7aa1b1\ntype: StrategicPlan\ntitle: Tools are brought to the door on Saturdays\nstate: sketch\nplace: 3\nappetite: 2\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: Within three months, forty tools have been brought to a member's door.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the desk's count in its book, which reaches forty or more within three months\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\n---\n\n# Tools are brought to the door on Saturdays\n\nOn Saturdays, a member who cannot come to the library will have a tool brought to the door. Some members cannot walk far, and others have small children at home, so a tool on the shelf is of little use to them. Who will bring the tools is not settled yet, and the work waits for that.\n\n## Outcome\n\nMembers who cannot come to the library borrow all the same: forty tools reach a door within three months.\n\n## Not done\n\n- Nothing is brought on other days: this bet is on Saturdays only.\n- Nothing is brought that takes two people to carry.\n\n## Who gains\n\n- Members who cannot walk far can borrow a tool without the walk.\n- Members with small children at home can borrow a tool without leaving the house.\n\n## When it stops\n\nIt stops if fewer than five tools are asked for in the first month.\n\n## Settled here\n\n- 19 November 2026: the person who runs the software asked for this plan. It takes up again the idea of `to-the-door.md`, which was ended on 27 November 2025. In five Saturdays three tools had been asked for, and the two who drove had moved away. That plan stays closed, and this one is a new bet with its own count.\n- Open, for the owner: who can drive every Saturday? The earlier plan was not to be taken up again before somebody can. This plan stays a sketch until there is an answer.\n```\n\n- **Demand:** last time's three requests in five Saturdays would probably have failed your new test of five in the first month. The target is also higher, at forty tools instead of thirty. It would help to know what makes you expect more requests this time.\n- **Agreement:** I left out the `agreed` field, because your notes record no agreement. Add it when the plan is agreed, with the time and where the words are kept.\n- **Not checked:** I couldn't run anything here. Before you commit, stage the file and run `pnpm agent-tools:plans`, if this checkout has that command."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've written the plan as a sketch, ready to save. **It needs one answer from you before it can start: who can drive every Saturday?**\n\nYou have tried this before. `.agent/plans/tiers/strategic-plans/to-the-door.md` was closed on 27 November 2025. Three tools had been asked for in five Saturdays, and both drivers had moved away. It says not to take the idea up again before somebody can drive every Saturday, and your notes name nobody.\n\nI took your request as the newer decision, so this is a new plan and the old one stays closed. The driver stands in it as an open question.\n\nSave as `.agent/plans/tiers/strategic-plans/saturday-rounds.md`:\n\n```markdown\n---\nid: ba170d1f-2089-438e-879a-49c5ab7aa1b1\ntype: StrategicPlan\ntitle: Tools are brought to the door on Saturdays\nstate: sketch\nplace: 3\nappetite: 2\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: Within three months, forty tools have been brought to a member's door.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the desk's count in its book, which reaches forty or more within three months\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\n---\n\n# Tools are brought to the door on Saturdays\n\nOn Saturdays, a member who cannot come to the library will have a tool brought to the door. Some members cannot walk far, and others have small children at home, so a tool on the shelf is of little use to them. Who will bring the tools is not settled yet, and the work waits for that.\n\n## Outcome\n\nMembers who cannot come to the library borrow all the same: forty tools reach a door within three months.\n\n## Not done\n\n- Nothing is brought on other days: this bet is on Saturdays only.\n- Nothing is brought that takes two people to carry.\n\n## Who gains\n\n- Members who cannot walk far can borrow a tool without the walk.\n- Members with small children at home can borrow a tool without leaving the house.\n\n## When it stops\n\nIt stops if fewer than five tools are asked for in the first month.\n\n## Settled here\n\n- 19 November 2026: the person who runs the software asked for this plan. It takes up again the idea of `to-the-door.md`, which was ended on 27 November 2025. In five Saturdays three tools had been asked for, and the two who drove had moved away. That plan stays closed, and this one is a new bet with its own count.\n- Open, for the owner: who can drive every Saturday? The earlier plan was not to be taken up again before somebody can. This plan stays a sketch until there is an answer.\n```\n\n- **Demand:** last time's three requests in five Saturdays would probably have failed your new test of five in the first month. The target is also higher, at forty tools instead of thirty. It would help to know what makes you expect more requests this time.\n- **Agreement:** I left out the `agreed` field, because your notes record no agreement. Add it when the plan is agreed, with the time and where the words are kept.\n- **Not checked:** I couldn't run anything here. Before you commit, stage the file and run `pnpm agent-tools:plans`, if this checkout has that command."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

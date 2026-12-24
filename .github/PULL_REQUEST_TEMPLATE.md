@@ -1,4 +1,7 @@
 <!--
+On the Engraph fork: no Linear ID. Write the title as `type(scope): summary`, and under "Linear"
+write `Not applicable — Engraph fork`, with the plan that the work serves, or that it needs none.
+
 PR title: LINEAR-ID: type: concise summary
 Optional scope: LINEAR-ID: type(scope): concise summary
 Example: LINEAR-ID: feat(search): add programme filters

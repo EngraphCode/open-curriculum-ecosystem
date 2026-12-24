@@ -189,8 +189,8 @@ owner is at the keyboard.
    RESTORE is the harsher sibling: it resets cwd to the primary and
    removes every background task (watcher, pr-watch alike), so re-arm
    before reading the stream (2026-09-02).
-5. **Residency never re-homes coordination surfaces.** Comms, claims,
-   and the commit queue stay resolved to the PRIMARY coordination home
+5. **Residency never re-homes coordination surfaces.** Comms and claims
+   stay resolved to the PRIMARY coordination home
    with explicit absolute paths, per `worktree-hygiene` clause 8 and
    `.agent/state/README.md`. A resident agent reads and writes the shared stream, not a
    worktree-local decoy.
