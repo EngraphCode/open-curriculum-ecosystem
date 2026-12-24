@@ -233,7 +233,7 @@ dependency's own range clearing the floor). Keep a forced transitive on its
 consumer's supported major (`^3.x` rather than `>=3.x`) when the latest
 major would jump past what consumers declare. Prove the consumers of every
 forced transitive: by their suites in the hooks' run, and firsthand for a use
-that no suite covers. Finish at `pnpm audit` reporting
+that no suite in that run covers. Finish at `pnpm audit` reporting
 zero, but for any residual the owner has accepted as step 0 of the skill body
 says; `docs/engineering/build-system.md` §Dependency updates records those that
 stand. A finding that has a cure is cured, by the rules above. One that has none, or whose cure

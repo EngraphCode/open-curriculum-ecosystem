@@ -208,7 +208,7 @@ Two situations have their own file. When one applies, read its file in full befo
 
 ## Leaving
 
-First merge or close out each open pull request you opened; its claim stays active
+First merge or close out each open pull request you own; its claim stays active
 only where another session has taken it on. If you ran a heartbeat, stop its loop,
 then post the final heartbeat-end event while a claim of yours is still open, so the
 home team reads intent rather than silence. Then close every other claim you opened,

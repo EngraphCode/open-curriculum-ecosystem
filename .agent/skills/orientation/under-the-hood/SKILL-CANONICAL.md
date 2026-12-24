@@ -151,8 +151,8 @@ gives you, never a baked copy:
   (human-readable at the `…/blob/main/<path>` URL).
 
 A fact here disagreeing with a live document is a fault of this text: in a checkout,
-record it in the field notes (`.agent/memory/active/field-notes.md`), so that it is
-mended here.
+suggest recording it in the field notes (`.agent/memory/active/field-notes.md`), so
+that it is mended here.
 
 ## Access-Aware Fork (teammate vs external visitor)
 
