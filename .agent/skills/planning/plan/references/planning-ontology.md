@@ -57,8 +57,40 @@ its own. OCE's impact areas (`.agent/plans/impact-areas.md`) are one such list.
 A strategic plan points upward only, to its initiative. The map of what serves what is generated from
 upward links, never kept by hand. There is one exception: a delivery plan names its own work plans, by
 `id`, in the fields that step 1 of [the skill](../SKILL-CANONICAL.md#applicability) gives, and only
-those that have a file. One with no file yet is told in the delivery plan's own
-text, with what it waits for.
+those that have a file.
+
+**A work plan gets its file only when each thing that it waits for can be named by an edge.** Until
+then it is a line on its delivery plan's page, under "Settled here", which says what it waits for. The
+command prints only plans that have a file, so it cannot show this one as ready. This holds whether or
+not the delivery plan is live, and also where what it waits for belongs to another delivery plan. An
+edge can name a work plan or a delivery plan that has a file, or a pull request, as "Waiting" says
+[below](#size-and-splitting-of-a-delivery-plan). An edge to something else, such as an earlier work
+plan that does have a file, does not name it: when that one is done, the command prints the work as
+ready while what it needs is not there.
+
+## Writing a plan's file
+
+- **Its name** is in small letters with hyphens, and ends in plain `.md`. Of a name, a program checks
+  only that the vision's is `vision.md`.
+  - An initiative, a strategic plan, a job card, and a plan that `restores` something: a few words that
+    say what it is about, such as `library-hours.md`.
+  - A delivery plan that serves a strategic plan: that plan's file name and a number, such as
+    `library-hours-2.md`. The number is part of the name: the next that no delivery plan of that
+    strategic plan has had, and it never changes. The turn in the order is `place`, which may differ.
+  - A work plan that serves a delivery plan: that plan's file name and its own `number` in two digits,
+    such as `library-hours-2-03.md`. This number is a name too, and says nothing of the order.
+- **Links.** In the front matter a plan is named by its `id`. In the text, a link to another plan or
+  page is an ordinary Markdown link to its file.
+- **What a strategic plan waits for** stands under "Settled here", with the reason, since it has no
+  `edges`.
+- **An open question** stands under the heading of what it holds up, or under "Settled here" where that
+  is a field, such as a criterion. It says that it is open, and who answers it. Two records that
+  disagree are such a question. Where a work plan, or a delivery plan written in full, cannot start
+  before the answer, that is also a wait, and takes an edge.
+- **The page that a plan was written from.** Once the plan exists, the plan is the source. The older
+  page says so at its head, links to the plan, and keeps only what the plan has no place for; or it
+  goes, and what linked to it links to the plan. Where the page was about more than this plan, all this
+  is said of the plan's part of it.
 
 ## A strategic plan and its delivery plans
 
@@ -70,6 +102,11 @@ text, with what it waits for.
 - **One at a time.** One delivery plan per strategic plan is live, and at most three are live across
   all strategic plans; only the next is written in full. Work plans within a live delivery plan run
   in parallel, within its width. Each ends with the strategic plan's step back: continue, reshape or stop.
+- **A later delivery plan is only named.** Its file has `state: named`, with `id`, `type`, `title`,
+  `serves`, `place` and `advances`, and `themes` if it carries any. Its one heading is Intent, with one
+  sentence that says what the plan is for, and any question still open on it. The check refuses every
+  other field and heading until the plan is written in full. A plan written in full lists at least one
+  pull request, with a work plan that has a file: while no work plan can have one, it stays `named`.
 - **What a delivery plan delivers.** A result its users can use, or evidence that changes the
   continue, reshape or stop decision.
 - **Tripwires.** Reaching the appetite without the outcome met, or two delivery plans in a row with
@@ -84,6 +121,9 @@ text, with what it waits for.
 
 - A sketch strategic plan is a strategic plan that is not active. It has no delivery plans until it
   becomes active.
+- A sketch may leave out `appetite`, and nothing else that an active strategic plan must have. So from
+  the start it has its criteria with their proofs, at least one review, and text under Outcome, Not
+  done, Who gains and When it stops.
 - An active initiative may hold sketch strategic plans, its next bets in order, at most two.
 - At most two initiatives are not active. An initiative that is not active holds only sketch
   strategic plans, at most two.
@@ -107,9 +147,16 @@ tension that is causing incomplete work to proliferate.
   strong tier or the frontier tier: work plans under a delivery lead, job cards under an Implementer.
   The Coordinator keeps this limit, and no program checks it.
 - **Waiting.** A work plan that waits for something outside its plan, such as a person's yes, takes an
-  edge of `kind: ordering` to the draft pull request that will record it, with `result` saying what is
+  edge of `kind: ordering` to the pull request that will record it, with `result` saying what is
   waited for; `pnpm agent-tools:plans` then prints it as not ready until the edge is taken out. On a
-  delivery plan, such an edge holds back every work plan that serves it.
+  delivery plan, such an edge holds back every work plan that serves it. How `pull_request` names it:
+  - Once it is open, as a draft too: by its web address.
+  - Before that: by the `id` of a delivery plan and its own, in quotes, such as
+    `"<id of the delivery plan>#answer"`. That delivery plan, which is written in full, lists it in
+    `pull_requests` with that `id`, its `repository` and its `risk`; its `work_plans` holds the work plan
+    that waits for it, which is listed also under the pull request that carries its changes.
+  - Where neither can be done, nothing names it, and the work plan gets no file yet (see
+    [Links](#links)).
 - **Stages.** At most two, their boundary the midpoint step back. Where more would be needed, the plan
   is split and the split is reviewed.
 - **Splitting.** A delivery plan written over the ceiling is split along conceptual boundaries into

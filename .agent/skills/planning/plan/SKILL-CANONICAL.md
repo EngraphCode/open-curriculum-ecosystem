@@ -27,15 +27,19 @@ Before you write in another repository, read its own rules, in its `AGENTS.md` o
 `CLAUDE.md`: they decide whether you may, and how. Where they do not let you,
 write nothing there. To write or change a plan under `tiers/`:
 
-1. For a new plan, copy its tier's template, such as `work-plan.md`, from `assets/`,
-   the folder beside this file, into the tier's folder, which the
-   [planning ontology](references/planning-ontology.md) gives with its size,
-   and fill it in. Name the file in small letters with hyphens, ending in plain
-   `.md`. Links go by `id`, never by file name. A plan that has closed stays where
-   it is.
+1. For a new plan, copy its tier's template from `assets/`, the folder beside this
+   file, into the tier's folder, and fill it in. The
+   [planning ontology](references/planning-ontology.md#writing-a-plans-file) gives
+   the folder, the size and the file's name. In the front matter, links go by `id`,
+   never by file name; in the text, by an ordinary link. A plan that has closed
+   stays where it is.
+
+   **A work plan gets its file only when each thing that it waits for can be named
+   by an edge.** Until then it is a line on its delivery plan's page, which says
+   what it waits for.
 
    A new work plan that `serves` a delivery plan takes that plan's file name and
-   the next free `number` in it, such as `planning-ontology-4-02.md`. Add its `id`
+   the next free `number` in it, such as `library-hours-2-03.md`. Add its `id`
    there: in `stages`, to the stage it is built in; in `pull_requests`, to the one
    it is built in, or to a new entry of its own. A delivery plan of one stage that
    lists more than one work plan, and no other, also has `midpoint`: the `id` of
@@ -54,8 +58,8 @@ write nothing there. To write or change a plan under `tiers/`:
 
 **Before choosing a tier, read the
 [planning ontology](references/planning-ontology.md) whole.** An author whose
-tier is given reads that tier's part and the limits. That page also says
-where its words differ from the plan-node schema's.
+tier is given reads of it that tier's part, the limits, "Links" and "Writing a
+plan's file".
 
 ## Where the rest is
 
@@ -101,7 +105,7 @@ The five steps below bind the author of a `*.plan.md` node. Under
 strategic plan; the author of a delivery plan takes steps 4 and 5. In place of the
 steps, the author of a work plan that `serves` a delivery plan reads what that plan
 links to, and the author of a job card what its work plan links to, beside the
-template, the part and the limits of the tier, and no more. The author of a work
+template and those parts of the planning ontology, and no more. The author of a work
 plan that `restores` something reads what it restores and takes steps 4 and 5.
 
 1. **Design gate**: Has the design intent been explored and confirmed
@@ -146,7 +150,8 @@ plan that `restores` something reads what it restores and takes steps 4 and 5.
    `references/design-gate.md` says, and ask only what they leave open or
    is the owner's alone. Do not guess scope, intent, or acceptance criteria.
    In every plan, whoever writes it, owner silence is never converted into a
-   shipped decision.
+   shipped decision; and where records disagree, name both in the plan, with their
+   places, and ask whoever may decide: settle nothing by yourself.
 
 ## Choose the Node Type First
 
@@ -171,8 +176,7 @@ A delivery node is one step of a lane, never the lane: a node reframed as
 "the lane's design step" authors the per-step nodes rather than absorbing
 them (2026-09-02).
 
-Copy the skeleton from the matching template in
-[`.agent/plans/templates/README.md`](../../../plans/templates/README.md),
+Copy the skeleton from the [template of its type](../../../plans/templates/README.md),
 fill it, delete the guidance text.
 
 ## Born-Sketch Ratification
@@ -196,10 +200,9 @@ stamp rebuilds a gate on the owner that the ruling forbids (2026-10-02 and
 
 ## Body Requirements
 
-What every non-trivial `*.plan.md` node must define, what never goes in its body, and what a
-plan for a fresh session holds are in [`references/node-body.md`](references/node-body.md).
-A plan under `tiers/` has the headings of its template and no others. Nothing internal goes into any plan in a
-public repository.
+For a `*.plan.md` node they are in `references/node-body.md`. A plan under `tiers/`
+has the headings of its template and no others. Nothing internal goes into any plan
+in a public repository.
 
 In every plan, ask of each acceptance criterion what result would fail it; if none would, it is a
 record, not a criterion.
