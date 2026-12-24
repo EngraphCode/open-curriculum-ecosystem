@@ -32,5 +32,7 @@ describe('resolveTrustedGitleaks', () => {
       /^No trusted gitleaks binary found\. Searched: \/opt\/homebrew\/bin\/gitleaks, \/usr\/local\/bin\/gitleaks, \/usr\/bin\/gitleaks\./u,
     );
     expect(error.message).toMatch(/brew install gitleaks/u);
+    expect(error.message).toContain('docs/engineering/setup.md');
+    expect(error.message).toMatch(/link an install from anywhere else into one of the folders/u);
   });
 });

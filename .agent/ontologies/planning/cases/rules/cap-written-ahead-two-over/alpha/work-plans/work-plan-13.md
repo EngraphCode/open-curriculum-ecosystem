@@ -18,6 +18,10 @@ writes:
 estimate_minutes: 20
 ---
 
+# The months of each season
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the list of seasons, each with its months.

@@ -26,6 +26,10 @@ agreed:
   at: 2026-12-21T13:21:47Z
 ---
 
+# A warning on the evening before
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 Growers get one message on the evening before a frost, and none on other evenings.

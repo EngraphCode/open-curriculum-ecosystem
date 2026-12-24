@@ -2,22 +2,7 @@
 import { isEntryModule } from '../core/entry-module.js';
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
 
-export type {
-  RepoCheckCommandResult,
-  RepoCheckRuntime,
-  CheckProfileFailurePhase,
-  PostTurboGateStatus,
-  CheckProfileEnvironmentEvidence,
-  CheckProfileArtifact,
-} from './repo-check-profile.js';
-
-export {
-  collectProfileEnvironmentEvidence,
-  classifyCheckFailurePhase,
-  profilePostTurboGateStatus,
-  buildCheckProfileArtifact,
-  defaultRuntime,
-} from './repo-check-profile.js';
+export type { RepoCheckCommandResult, RepoCheckRuntime } from './repo-check-types.js';
 
 export {
   runMarkdownlintStaged,
@@ -37,7 +22,6 @@ import {
 import { runDepcruiseGate } from './repo-check-depcruise.js';
 import { runKnipGate } from './repo-check-knip.js';
 import { runLintChanged } from './repo-check-lint-changed.js';
-import { runProfile } from './repo-check-runner.js';
 import { runShellcheckTracked } from './repo-check-shellcheck.js';
 
 function usage(): string {
@@ -59,9 +43,6 @@ function usage(): string {
     '  prettier-tracked [--write]',
     "                         Run Prettier on every file in git's index (the root gate);",
     '                         a staged new file counts, an untracked one does not.',
-    '  profile [--dry-run] [--capture-output]',
-    '                         Capture the pnpm check Turbo graph and, unless dry-run is set, time pnpm check.',
-    '                         --capture-output stores pnpm check stdout/stderr beside the profile artifact.',
     '  shellcheck-tracked     Run shellcheck on every tracked shell script outside the vendored skills;',
     '                         fail on any finding, silencing directive, unrecognised shebang or missing',
     '                         bash floor, or when .tools/bin or PATH has no pinned shellcheck.',
@@ -97,11 +78,6 @@ const COMMANDS: ReadonlyMap<string, RepoCheckCommand> = new Map<string, RepoChec
       run: (args) => runPrettierTracked(args.includes('--write') ? 'write' : 'check'),
     },
   ],
-  // profile reads its own flags; they are listed here too, so a new one needs both.
-  [
-    'profile',
-    { flags: new Set(['--dry-run', '--capture-output']), run: (args) => runProfile(args) },
-  ],
   ['shellcheck-tracked', { flags: NO_FLAGS, run: () => runShellcheckTracked() }],
 ]);
 
@@ -126,7 +102,7 @@ const HELP_FLAGS: ReadonlySet<string> = new Set(['--help', '-h']);
 /**
  * pnpm forwards a `--` separator to this entry unchanged: before the command
  * (`pnpm agent-tools:repo-check -- <command>`) or after it, when a root script
- * already names the command (`pnpm check:profile -- --dry-run`). One separator
+ * already names the command (`pnpm format-check:root -- --write`). One separator
  * in either place is dropped; any other is an argument like any other and is
  * refused with usage.
  */

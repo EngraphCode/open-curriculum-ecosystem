@@ -168,7 +168,7 @@ validation confirmed unique IDs, present dependencies, and an acyclic graph.
 
 [ADR-212](../../../../docs/architecture/architectural-decisions/212-federated-visibility-authority-and-evidence-boundaries.md)
 is the neighbouring authority for audience-shaped visibility across the
-repository, Linear, Notion, GitHub, and specialist evidence services. It owns
+repository, Linear, GitHub, and specialist evidence services. It owns
 which surface serves which audience and how durable intent, delivery state,
 stakeholder narrative, and external evidence cross those boundaries.
 

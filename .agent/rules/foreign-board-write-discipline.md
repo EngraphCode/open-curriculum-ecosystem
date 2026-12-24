@@ -13,8 +13,7 @@ the comment thread are not; priority stays theirs. If the field is not
 on the permitted list the write does not happen — the route is a message
 asking the record's owner to make it. Where the surface carries its own
 owner-set write rule, resolve THAT rule first: it can refuse the write
-outright, and it can require prose this split would otherwise deny — see
-**Precedence** below.
+outright — see **Precedence** below.
 
 Owner instructions (2026-08-18, given in OCE, minutes apart, the second
 narrowing the first — names redacted): "please don't post onto [a
@@ -32,11 +31,11 @@ comments are the record owner's own voice, and stay theirs.**
 
 About to write to any ticket, board, project, or tracker owned by
 someone else: a colleague's tracker project, another team's issue, a
-foreign repository's GitHub issue, a knowledge-base database that is not
-ours. Reading is unceremonied; the rule fires at the write. A surface
-with its own owner-set write rule stays in scope deliberately — such a
-rule asks whether we may write at all, not which fields are ours to
-author, so the two compose rather than duplicate. See **Precedence**.
+foreign repository's GitHub issue. Reading is unceremonied; the rule
+fires at the write. A surface with its own owner-set write rule stays in
+scope deliberately — such a rule asks whether we may write at all, not
+which fields are ours to author, so the two compose rather than
+duplicate. See **Precedence**.
 
 Ownership is a property of the RECORD, not of the work. Holding the
 dependency, owning the fix, or being demonstrably right about the
@@ -69,44 +68,17 @@ words, but it IS a reason to keep the dependency graph honest.
 
 This is a GENERAL cross-surface discipline. Where the surface being
 written to has its own owner-set write rule, **that rule governs and
-this one defers** — both when it is stricter than the split above and
-when it MANDATES something the split would otherwise deny. A general
-discipline must never loosen, override, or appear to contradict a
-specific owner-authorised boundary. Resolve the per-surface rule first;
-apply the three-way split inside whatever it leaves open. Nothing on
-this rule's permitted list is authorisation: it is at most permission
-that a per-surface rule may still withhold.
+this one defers**. A general discipline must never loosen, override, or
+appear to contradict a specific owner-authorised boundary. Read the
+per-surface rule as the outer gate, which says whether we may write at
+all, and this one as the field split within it, which says which fields
+are ours to author. Both must be satisfied, and the stricter answer
+stands. Nothing on this rule's permitted list is authorisation: it is at
+most permission that a per-surface rule may still withhold.
 
-The worked example is OCE's knowledge-base pages, governed there by an
-owner-set rule with two parts: a title designation that marks the pages
-agents may edit, and a page-local change ledger every permitted edit
-must update.
-
-- **Whether we may write at all is that rule's question.** It permits
-  edits only where the page's own title carries the designation or it
-  sits beneath a page whose title does, and it refuses every unmarked or
-  human-managed page, surfacing the request to the Director. So a
-  foreign status update on an unmarked page is REFUSED, however plainly
-  "status" sits on the permitted list here.
-- **Which fields are ours to author once permitted is this rule's
-  question.** The designation makes a page eligible for editing; it does
-  not make a foreign record's description or comment thread ours to
-  write. Both rules must be satisfied and the stricter answer stands.
-- **The change-ledger entry that rule requires is mandated bookkeeping,
-  not us speaking on their record.** It is prose we place on someone
-  else's page, and this rule's comment prohibition does NOT reach it:
-  the entry is the surface owner's own provenance requirement, in a
-  fixed prescribed form, recording a change we made — the same category
-  as the permitted links and status. A permitted change there is
-  INCOMPLETE until its ledger line and traceability toggle are visible.
-  Never withhold a ledger entry by appeal to this rule, and never log
-  writing one as a violation of it.
-
-The same reading applies to any surface whose owner sets its own write
-rule: read that rule as the outer gate, this one as the field split
-within it. The rule fires here at any write to a record this estate does
-not own, whatever the surface: a foreign repository's issue, another
-team's tracker project, a knowledge-base page that is not ours.
+The rule fires here at any write to a record this estate does not own,
+whatever the surface: a foreign repository's issue, another team's
+tracker project.
 
 ## Failure Mode Prevented
 
@@ -118,9 +90,7 @@ retrospectively, which is why the check belongs before the call.
 
 Also prevented: a seat meeting a general rule and a per-surface
 owner-set rule that disagree, and resolving it by whichever reading
-permits the write it wanted — or the mirror failure, refusing an
-owner-mandated ledger entry as a forbidden comment and leaving a
-half-finished edit on someone else's page.
+permits the write it wanted.
 
 ## Worked Instance
 
@@ -155,10 +125,7 @@ boundary.
 - [`ticket-management` SKILL](../skills/planning/ticket-management/SKILL-CANONICAL.md)
   — the authoring discipline for the ticket graph the permitted links
   belong to.
-- OCE's per-surface owner-set rules (the placement of its own tickets,
-  the knowledge-base edit boundary with its change ledger, and the
-  read-only strategy page) are that estate's host-local instances of the
-  outer gate this rule defers to. This estate's one such outer gate is
+- This estate's outer gate, to which this rule defers, is
   [`downstream-checkout-never-writes-upstream-surfaces`](./downstream-checkout-never-writes-upstream-surfaces.md):
   a write to an upstream repository, tracker or chat is refused there unless
   the owner has lifted the ban for that upstream, before this rule's field

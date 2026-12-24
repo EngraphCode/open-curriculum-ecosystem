@@ -26,6 +26,10 @@ closed:
   as: done
 ---
 
+# The search itself
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the search over the list of packets.

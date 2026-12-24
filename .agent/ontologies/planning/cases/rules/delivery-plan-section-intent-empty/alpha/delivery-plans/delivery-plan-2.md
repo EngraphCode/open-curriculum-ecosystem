@@ -45,6 +45,10 @@ edges:
     result: the search shows a soil by its name
 ---
 
+# Pictures of each soil
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 ## Who gains

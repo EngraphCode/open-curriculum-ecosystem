@@ -11,6 +11,10 @@ advances:
   - bd3d7502-1909-4a6b-91c8-0f25d7d1c580#c1
 ---
 
+# Warnings on a lamp
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A grower sees a lamp change its colour before a frost.

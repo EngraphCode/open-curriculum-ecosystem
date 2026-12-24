@@ -19,6 +19,10 @@ reviews:
     moment: before anything is written
 ---
 
+# A talk before the season
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 New growers hear the first steps from someone who has taken them.

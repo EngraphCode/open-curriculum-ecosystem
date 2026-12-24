@@ -15,6 +15,8 @@ const CONTEXT = {
   page: '@nest',
   lines: `${TERM}lines`,
   characters: `${TERM}characters`,
+  page_heading: `${TERM}pageHeading`,
+  page_summary: `${TERM}pageHasSummary`,
   held_in: { '@id': `${TERM}heldIn`, '@type': '@id' },
   empty: `${TERM}empty`,
   digest: `${TERM}digest`,

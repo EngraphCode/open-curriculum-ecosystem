@@ -27,6 +27,10 @@ agreed:
   where: notes/second-meeting.md
 ---
 
+# A warning on the evening before
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 Growers get one message on the evening before a frost, and none on other evenings.
@@ -75,8 +79,6 @@ New stations, because the bet is on the readings we already have.
 
 A charge for the messages, because the poorest plots are the coldest.
 
-A page of past warnings, because nobody has asked for one.
-
 ## Who gains
 
 A grower with an open plot, who can cover the plants in time.
@@ -92,8 +94,6 @@ An old grower, who need not go out at midnight to read a thermometer.
 A school with a garden, which can send two children out with a cloth.
 
 The keeper of a station, who sees that the readings are used.
-
-The seller of seedlings, who is asked for fewer trays in May.
 
 The agent who works on the messages, who has one rule to follow and not five.
 

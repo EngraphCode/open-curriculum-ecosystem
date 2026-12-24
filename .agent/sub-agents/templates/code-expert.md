@@ -91,6 +91,8 @@ For each modified file, assess:
 6. **Maintainability** - Will this be easy to change later?
 7. **Test coverage** - Are changes tested appropriately?
 
+Where the diff changes a skill's text and carries no run of a suite whose `standing` is `real`, compare the old and the new text yourself: if what an agent does, or when the skill is used, has changed, or text has moved between the skill's files, the missing real evals are a Critical finding. If nothing has, check that the pull request says so.
+
 ### TDD Enforcement and Analysis
 
 For every change that affects behaviour, perform evidence-based TDD analysis anchored in `.agent/directives/testing-strategy.md`:

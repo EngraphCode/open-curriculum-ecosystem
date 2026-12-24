@@ -8,8 +8,8 @@
  * never the whole history (which grew to minutes as large blobs accumulated).
  *
  * It is a pure function (string input → range strings, no IO) so the range
- * logic is unit-tested directly; the thin `run-push-secret-scan.ts` CLI reads
- * the real inputs and runs gitleaks over the ranges it returns.
+ * logic is unit-tested directly; the command, `secret-scan-cli.ts`, reads the
+ * real inputs and has gitleaks run over the ranges it returns.
  */
 import { parseGitRemoteUrl, type GitRemoteRepository } from '../core/git-remote-url.js';
 

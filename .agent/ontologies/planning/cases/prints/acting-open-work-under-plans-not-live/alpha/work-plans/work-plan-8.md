@@ -19,6 +19,10 @@ writes:
 estimate_minutes: 35
 ---
 
+# The shelf of offers
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the page on which schools offer seeds.

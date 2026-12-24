@@ -20,6 +20,10 @@ reviews:
     moment: before anything is written
 ---
 
+# Seeds to swap at the door
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 Two borrowers swap seeds without the desk.

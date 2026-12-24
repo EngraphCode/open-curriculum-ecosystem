@@ -126,8 +126,8 @@ gate, it surfaces very important but advisory signals, there is no conflict
 here"*.
 
 **Quality gates — blocking, always.** The `.husky/pre-commit` hook chain
-(the default-branch guard, format and markdownlint on the staged files, lint
-of the changed workspaces) and the
+(the default-branch guard, the secret scan of what is staged, format and
+markdownlint on the staged files, lint of the changed workspaces) and the
 `.husky/commit-msg` hook (`prevent-accidental-major-version` + commitlint)
 are the **blocking enforcer tier**. They run automatically when `git commit`
 is invoked, they refuse the commit on failure, and their authority is

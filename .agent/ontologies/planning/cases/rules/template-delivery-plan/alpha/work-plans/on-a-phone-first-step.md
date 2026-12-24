@@ -25,6 +25,10 @@ writes:
 estimate_minutes: 9
 ---
 
+# Read one packet on a phone
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Lay out the page of a packet so that it reads well on a phone: the name first, then when to sow, how much sun, and the drawer.

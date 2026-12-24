@@ -41,6 +41,10 @@ pull_requests:
 edges: []
 ---
 
+# Take out the exposed sorter of lists
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 No list is sorted with the exposed package.

@@ -1,27 +1,16 @@
 import { posix } from 'node:path';
 
-import { collect, err, ok, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
 import type { SuiteSelection } from './args.js';
 import type { PathReplacement } from './evidence.js';
 import type { SuiteRecord } from './manifest.js';
-import {
-  captureVersions,
-  writeManifest,
-  type EvaluatedVersions,
-  type SkillToHash,
-} from './manifest-writer.js';
+import { captureVersions, writeManifest, type EvaluatedVersions } from './manifest-writer.js';
 import { planSuites, type PlannedSuite } from './plan.js';
-import {
-  loadProjection,
-  pluginManifest,
-  writeAll,
-  type LoadOptions,
-  type LoadedSuite,
-} from './plugin.js';
-import { pluginSkillFiles, type PluginSkillFiles } from './plugin-skill.js';
-import type { PluginSkill, ProjectedFile } from './project.js';
+import { writeAll, type LoadOptions } from './plugin.js';
+import { prepare, type Prepared } from './prepare.js';
 import type { SkillEvalsSeams } from './seams.js';
+import type { SuiteStanding } from './standing.js';
 import { executeSuite, type SuiteOptions, type SuiteRun } from './suite.js';
 
 /**
@@ -49,67 +38,9 @@ export interface RunOptions extends LoadOptions, SuiteOptions {
 export interface RunSummary {
   readonly outDir: string;
   readonly pluginDir: string;
+  /** The standing `evals.json` declares, for every suite of the run. */
+  readonly standing: SuiteStanding;
   readonly suites: readonly SuiteRecord[];
-}
-
-interface Prepared {
-  readonly loaded: LoadedSuite;
-  readonly pluginFiles: readonly ProjectedFile[];
-  /** The evaluated skill and the carried skills, each with the sibling references projected under it, as the manifest must name them. */
-  readonly evaluated: SkillToHash;
-  readonly carried: readonly SkillToHash[];
-}
-
-/** One skill with its files in the plugin. */
-interface ProjectedSkill {
-  readonly skill: PluginSkill;
-  readonly projected: PluginSkillFiles;
-}
-
-/** A skill's files in the plugin, kept with the skill they belong to. */
-function projectSkill(
-  repoRoot: string,
-  skill: PluginSkill,
-  seams: SkillEvalsSeams,
-): Result<ProjectedSkill, Error> {
-  const projected = pluginSkillFiles(repoRoot, skill, seams);
-  return projected.ok ? ok({ skill, projected: projected.value }) : projected;
-}
-
-/** What the manifest hashes for one projected skill. */
-function toHash(each: ProjectedSkill): SkillToHash {
-  return { skill: each.skill, sharedReferences: each.projected.sharedReferences };
-}
-
-/** The projection and every skill the plugin carries, or the first refusal. */
-function prepare(options: LoadOptions, seams: SkillEvalsSeams): Result<Prepared, Error> {
-  const loaded = loadProjection(options, seams);
-  if (!loaded.ok) {
-    return loaded;
-  }
-  const { skill, carried } = loaded.value.projection;
-  const evaluated = projectSkill(options.repoRoot, skill, seams);
-  if (!evaluated.ok) {
-    return evaluated;
-  }
-  const carriedProjected = collect(
-    carried.map((each) => projectSkill(options.repoRoot, each, seams)),
-  );
-  if (!carriedProjected.ok) {
-    return carriedProjected;
-  }
-  const pluginFiles = [
-    pluginManifest(skill.hostSkill),
-    ...evaluated.value.projected.files,
-    ...carriedProjected.value.flatMap((each) => each.projected.files),
-    ...loaded.value.files,
-  ];
-  return ok({
-    loaded: loaded.value,
-    pluginFiles,
-    evaluated: toHash(evaluated.value),
-    carried: carriedProjected.value.map(toHash),
-  });
 }
 
 /** A filesystem-safe form of the clock. */
@@ -209,6 +140,7 @@ export function runSkillEvals(
     return staged;
   }
   const { pluginDir, outDir, startedAt, versions } = staged.value;
+  const { standing } = prepared.value.loaded.projection.fixture;
   const suites = executeSuites(options, seams, planned.value, pluginDir, outDir);
   if (!suites.ok) {
     return suites;
@@ -219,13 +151,14 @@ export function runSkillEvals(
     versions,
     outDir,
     startedAt,
+    standing,
     suites: suites.value,
   });
   if (!manifest.ok) {
     return manifest;
   }
   const removed = options.keepPlugin ? ok(undefined) : seams.removeDir(pluginDir);
-  return removed.ok ? ok({ outDir, pluginDir, suites: suites.value }) : removed;
+  return removed.ok ? ok({ outDir, pluginDir, standing, suites: suites.value }) : removed;
 }
 
 /** What a projection-only invocation needs. */

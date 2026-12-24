@@ -18,6 +18,10 @@ writes:
 estimate_minutes: 20
 ---
 
+# The last frost of each street
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Find the last frost of each street in the readings.

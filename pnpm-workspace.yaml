@@ -180,16 +180,21 @@ overrides:
   handlebars: '>=4.7.10 <5'
   # Security floor, raised 2026-08-11 (MCP-549): three advisories patched in
   # 4.12.34 — memo() cross-user SSR retention, language-middleware DoS, CORS
-  # ReDoS. PRODUCTION-REACHABLE: @modelcontextprotocol/sdk declares hono
-  # ^4.11.4 as a real dependency and the shipped MCP app declares that SDK;
-  # @clerk/mcp-tools consumes it too. Bounded below 5 deliberately: this
-  # override REWRITES dependents' recorded ranges in the lockfile (including
-  # @hono/node-server's hono peer range), so an open floor would adopt a
-  # future hono 5 unreviewed AND silence the peer conflict that should block
-  # it. Raise the bound when @modelcontextprotocol/sdk admits hono 5. Remove
-  # when the SDK's and @clerk/mcp-tools' declared hono floors are >=4.13.11.
-  # Raised 2026-11-02 to 4.13.11 for five further advisories, same 4.x line.
-  hono: '>=4.13.11 <5'
+  # ReDoS. Raised 2026-11-02 to 4.13.11 for five further advisories. Raised
+  # 2026-12-24 to 4.13.28: GHSA-fchq-xxfc-3c5m (low) is patched in 4.13.26,
+  # and seven advisories on hono's own repository, which `pnpm audit` did not
+  # list that day, are patched in 4.13.27 and 4.13.28. Installed on a
+  # production path: the shipped MCP app declares @modelcontextprotocol/sdk,
+  # which depends on hono. Of hono the app loads one file, the WebSocket helper
+  # hono/ws, through @hono/node-server (traced 2026-12-24 at hono 4.13.28 and
+  # @hono/node-server 2.1.11); none of those advisories is in it. Bounded below
+  # 5 deliberately: hono 5 is published, and this override REWRITES dependents'
+  # recorded ranges in the lockfile, so an open floor would adopt it unreviewed
+  # AND silence the conflict with the two ranges that exclude it, the SDK's
+  # ^4.11.4 and the optional peer ^4.0.0 of @clerk/mcp-tools. Raise the bound
+  # when the SDK admits hono 5. Remove when the SDK's declared hono floor is
+  # >=4.13.28.
+  hono: '>=4.13.28 <5'
   # Security floor: unauthenticated memory-leak DoS in the Hono Node adapter
   # (patched in 2.0.10). PRODUCTION-REACHABLE, unlike most entries here:
   # @modelcontextprotocol/sdk's StreamableHTTPServerTransport imports

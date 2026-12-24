@@ -127,12 +127,13 @@ rule:strategic-plan-section-settled-here a sh:PropertyShape ;
 
 # ================================================================ nothing else
 
-# What a program adds to every plan is allowed: rdf:type, plan:heldIn, plan:lineCount, plan:characterCount.
+# What a program adds to every plan is allowed, in the first two lines of the list.
 rule:strategic-plan-no-other a sh:NodeShape ;
   sh:targetClass plan:StrategicPlan ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:pageHeading plan:pageHasSummary
     plan:title plan:hasTheme plan:state plan:place plan:appetite plan:serves
     plan:hasCriterion plan:hasReview plan:agreed
     plan:outcome plan:notDone plan:whoGains plan:whenItStops plan:settledHere

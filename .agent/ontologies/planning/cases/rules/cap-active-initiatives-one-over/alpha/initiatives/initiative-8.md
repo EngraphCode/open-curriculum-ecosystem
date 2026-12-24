@@ -11,6 +11,10 @@ reviews:
     moment: once a season
 ---
 
+# Old varieties are kept alive
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 A variety that few people grow is grown again each year.

@@ -46,6 +46,10 @@ edges:
 called_by: Implementer
 ---
 
+# Pictures of each soil
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A borrower who does not know the name of their soil finds it by its picture.

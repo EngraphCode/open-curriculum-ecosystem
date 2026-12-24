@@ -19,6 +19,10 @@ reviews:
     moment: before anything is written
 ---
 
+# A yearly swap of notes
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 Clubs learn what worked one street away.

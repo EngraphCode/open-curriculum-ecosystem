@@ -29,7 +29,7 @@ import type { RepoCheckCommandResult, RepoCheckRuntime } from './repo-check-type
  * Why only the dry run is captured: it runs no task and leaves no process
  * behind, so a pipe on its output is safe. The lint run itself keeps inherited
  * output, because a pipe over a running gate chain is the F-112 failure
- * (`repo-check-runner.ts` and `core/file-backed-child.ts` carry the account).
+ * (`core/file-backed-child.ts` carries the account).
  *
  * Why the dry run reads the local cache only (`--cache=local:rw`): a dry run
  * consults the caches only to mark each planned task hit or miss, a field this

@@ -18,6 +18,10 @@ writes:
 estimate_minutes: 20
 ---
 
+# The soil at each station
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the soil at each station with the words of the search.

@@ -50,35 +50,20 @@ if [ "$push_shape" = "deletions-only" ]; then
   exit 0
 fi
 
-if ! command -v gitleaks >/dev/null 2>&1; then
-  echo "❌ gitleaks is not installed."
-  echo "Install it before running pre-push:"
-  echo "  - macOS: brew install gitleaks"
-  echo "  - Debian, Ubuntu and WSL: the pinned release, docs/engineering/setup.md (Windows via WSL, step 3)"
-  echo "  - other Linux: unpack the gitleaks binary from its GitHub release into /usr/local/bin"
-  # The scan runs gitleaks by absolute path, never from PATH
-  # (agent-tools/src/core/trusted-gitleaks.ts), so an install anywhere else,
-  # such as go install's ~/go/bin, passes this check and is then refused.
-  echo "The scan accepts gitleaks only at /opt/homebrew/bin, /usr/local/bin or /usr/bin;"
-  echo "symlink an install from anywhere else into one of those."
-  echo "Then retry your push."
-  rm "$pushed_refs"
-  exit 1
-fi
-
 echo "🛡️ Running secret scan (pushed commits only; CI scans full history)..."
 # The tested range logic lives in agent-tools/src/secret-scan/; here we only
-# hand the captured ref lines to the scanner, which scans ONLY the pushed
+# hand the captured ref lines to the command, which scans ONLY the pushed
 # commits, each two-parent merge's own changes included, and refuses the push
-# when gitleaks reports an error. The CI secret-scan job runs `pnpm secrets:scan`,
+# when gitleaks reports an error, or is not at a trusted place: it then says
+# what to install. The CI secret-scan job runs `pnpm secrets:scan`,
 # which reads every commit reachable from the checked-out commit, a branch or a
 # tag, as the comprehensive backstop.
 secret_scan_status=0
 pnpm agent-tools:secret-scan --remote "$1" --refs-file "$pushed_refs" || secret_scan_status=$?
 if [ "$secret_scan_status" -ne 0 ]; then
   rm "$pushed_refs"
-  echo "❌ Secret scan failed."
-  echo "Remove or scrub secret-like values before pushing."
+  echo "❌ Secret scan failed: the lines above say why."
+  echo "If it found a secret, remove or scrub it before pushing."
   echo "Use local placeholders for .env.example and real credentials only in .env files."
   exit 1
 fi

@@ -21,6 +21,10 @@ closed:
   as: abandoned
 ---
 
+# The soil on the second shelf
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the soil of each packet on the second shelf.

@@ -14,7 +14,15 @@ import { getJsonValue, isJsonObject, parseJsonText } from '../core/json.js';
 import { runSkillEvalsTopic } from '../bin/agent-tools-cli-topics.js';
 import { USAGE } from './args.js';
 import { runSkillEvalsCli } from './cli.js';
-import { capture, harness, REPO, refusingSeams } from './test-helpers/in-memory-seams.js';
+import {
+  capture,
+  harness,
+  REPO,
+  refusingSeams,
+  suiteText,
+} from './test-helpers/in-memory-seams.js';
+
+const SUITE = `${REPO}/.agent/skills/planning/user-value/evals/evals.json`;
 
 const RUN = [
   'run',
@@ -70,6 +78,26 @@ describe('runSkillEvalsCli', () => {
     );
   });
 
+  it.each([
+    {
+      standing: 'placeholder',
+      end: ', suite standing: placeholder (a pass does not show that the skill helps)',
+    },
+    { standing: 'real', end: ', suite standing: real' },
+  ] as const)(
+    "ends the line of every suite with a $standing suite's standing",
+    ({ standing, end }) => {
+      const h = harness();
+      h.files.set(SUITE, suiteText(standing));
+      const stdout = capture();
+      const stderr = capture();
+      runSkillEvalsCli({ args: RUN, repoRoot: REPO, stdout, stderr, seams: h.seams });
+      const [cases, triggers] = stdout.text().split('\n');
+      expect(cases?.slice(-end.length)).toBe(end);
+      expect(triggers?.slice(-end.length)).toBe(end);
+    },
+  );
+
   it('names each failed run under its suite, the failed assertion by number', () => {
     const h = harness(0, ['assertion-01']);
     const stdout = capture();
@@ -82,9 +110,9 @@ describe('runSkillEvalsCli', () => {
     });
     expect(code).toBe(0);
     expect(stdout.text().split('\n').slice(0, 4)).toEqual([
-      'cases: 1 cases, ablation with-without, USD 0.50, failed runs 1',
+      expect.stringContaining('cases: 1 cases, ablation with-without, USD 0.50, failed runs 1'),
       '  FAIL case-01 with run 1: assertion 1',
-      'triggers: 1 cases, ablation none, USD 0.50',
+      expect.stringContaining('triggers: 1 cases, ablation none, USD 0.50'),
       `evidence: ${REPO}/.agent/skills/planning/user-value/evals/results/2026-09-27T11-05-00Z`,
     ]);
   });
@@ -101,7 +129,7 @@ describe('runSkillEvalsCli', () => {
     });
     expect(code).toBe(0);
     expect(stdout.text().split('\n').slice(0, 2)).toEqual([
-      'triggers: 1 cases, ablation none, USD 0.50',
+      expect.stringContaining('triggers: 1 cases, ablation none, USD 0.50'),
       '  NOTE trigger-01-fires with run 1: passed, with error: exit 1: Reached maximum number of turns (4)',
     ]);
   });
@@ -125,6 +153,19 @@ describe('runSkillEvalsCli', () => {
       );
     }
   });
+
+  it.each([{ standing: 'placeholder' }, { standing: 'real' }] as const)(
+    "with --json, carries a $standing suite's standing in the summary",
+    ({ standing }) => {
+      const h = harness();
+      h.files.set(SUITE, suiteText(standing));
+      const stdout = capture();
+      const stderr = capture();
+      const args = [...RUN, '--json'];
+      runSkillEvalsCli({ args, repoRoot: REPO, stdout, stderr, seams: h.seams });
+      expect(parseJsonText(stdout.text(), 'summary')).toMatchObject({ standing });
+    },
+  );
 
   it('names an operational refusal on stderr and exits 1', () => {
     const h = harness(1);

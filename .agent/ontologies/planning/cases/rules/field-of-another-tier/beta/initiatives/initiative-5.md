@@ -13,6 +13,10 @@ reviews:
 appetite: 2
 ---
 
+# Growers print a yearly almanac
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 Each grower has a printed page of the year gone by.

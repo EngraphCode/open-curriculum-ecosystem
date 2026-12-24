@@ -34,6 +34,10 @@ reviews:
     moment: at the end of each delivery plan
 ---
 
+# Seeds come back with a note of how they grew
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 What one borrower learns from growing a packet reaches the next borrower who thinks of growing it.

@@ -5,7 +5,7 @@
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: WorkPlan
-# The name by which people know the plan. It is held here and not repeated on the page.
+# The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter.
 # A work plan has exactly one `title`, in words. Put one that is all digits in quotes.
 title:
 # The number by which other pages cite a work plan within the delivery plan that it serves or whose slot it takes. A work plan with neither has no number, and is known by its `id`. The number is a name, and says nothing of the order of work.
@@ -147,10 +147,18 @@ closed:
   as:
 ---
 
+#
+
+<!--
+The title, the same as `title` above, letter for letter.
+Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
+On a plan that is only named, say of how it will be done only what is known so far.
+-->
+
 ## Job
 
 <!--
-What the Implementer is to do.
+What the Implementer is to do, step by step where the order matters. The summary gives it in short.
 A work plan has the heading `## Job` with text under it: what is to be done. Add the heading, or write what belongs there.
 -->
 

@@ -82,12 +82,13 @@ rule:initiative-section-how-it-would-be-seen a sh:PropertyShape ;
 
 # ================================================================ nothing else
 
-# What a program adds to every plan is allowed: rdf:type, plan:heldIn, plan:lineCount, plan:characterCount.
+# What a program adds to every plan is allowed, in the first two lines of the list.
 rule:initiative-no-other a sh:NodeShape ;
   sh:targetClass plan:Initiative ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:pageHeading plan:pageHasSummary
     plan:title plan:hasTheme plan:state plan:priority plan:hasReview plan:agreed
     plan:changeWanted plan:forWhom plan:howSeen
   ) ;

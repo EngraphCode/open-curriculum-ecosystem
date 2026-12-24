@@ -2,17 +2,29 @@
 
 # Light pre-commit (the owner's ruling of 2026-09-12, the TypeScript family's
 # convention by the owner's card answer of 2026-10-04: light commit, full
-# push). The branch guard refuses plain and --amend commits on a default
-# branch; merge and sequencer paths are guarded by pre-merge-commit and
-# prepare-commit-msg. Mechanics live in the shared guard (never-commit-to-main
-# rule). The agent-tools aliases carry --fail-if-no-match: pnpm exits 0
-# without running anything when a filter matches no project.
+# push): the secret scan of what is staged (added by the owner's card answer of
+# 2026-12-24), then the format and Markdown of the staged files and the lint of
+# the changed workspaces. The branch guard refuses plain and --amend commits
+# on a default branch; merge and sequencer paths are guarded by
+# pre-merge-commit and prepare-commit-msg. Mechanics live in the shared guard
+# (never-commit-to-main rule). The agent-tools aliases carry
+# --fail-if-no-match: pnpm exits 0 without running anything when a filter
+# matches no project.
 GUARD_BRANCH=""
 GUARD_HINT="In a checkout that only you use: git switch -c <branch> (staged changes travel with you). In the primary, or any shared checkout, never switch: cut a worktree (.agent/rules/never-commit-to-main.md)"
 . .husky/refuse-commit-on-main.sh
 
 export TURBO_UI=0
 . .husky/turbo-remote-cache-notice.sh
+
+echo "🛡️ Running secret scan (staged changes only)..."
+# First, because it is short and its cure changes a file, which the checks
+# below would then have to read again. It needs GIT_INDEX_FILE: `git commit
+# <path>` and `git commit -a` commit from an index of their own.
+if ! pnpm agent-tools:secret-scan --staged; then
+  echo "❌ Secret scan refused the commit: the lines above say why."
+  exit 1
+fi
 
 echo "📝 Checking formatting on staged files..."
 if ! pnpm agent-tools:repo-check prettier-staged; then

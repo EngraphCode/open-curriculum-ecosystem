@@ -20,6 +20,10 @@ reviews:
     moment: before anything is written
 ---
 
+# A cover for every bed
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 Covers are close to the beds that need them.

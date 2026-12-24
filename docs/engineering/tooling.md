@@ -43,7 +43,7 @@ the update-dependencies skill's age-floor census.
 These tools are not managed by pnpm but are required by specific workflows:
 
 - [gitleaks](https://github.com/gitleaks/gitleaks) — required for secrets scanning
-  in push workflows
+  by the commit and push hooks
 - [shellcheck](https://github.com/koalaman/shellcheck) — required for the shell
   lint gate (`pnpm lint:shell`), which runs in `pnpm check`, so at push, and
   in CI; `.agent/setup/install-shellcheck.sh` installs the pinned

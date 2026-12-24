@@ -32,7 +32,7 @@ the idea knowledge-graph of ADR-200.
 audience responsibilities, authority direction, and evidence-class distinctions. It does not settle the
 connector, evidence-edge, write-back, or supervision mechanisms owned here. This ADR does not own TAU
 planning readiness, delivery authority, or implementation status. Conversely, accepting this ADR would not
-make Notion or Linear a source of durable intent: external systems remain projections or evidence sources
+make Linear a source of durable intent: external systems remain projections or evidence sources
 with bounded authority.
 
 ## Decision (proposed)

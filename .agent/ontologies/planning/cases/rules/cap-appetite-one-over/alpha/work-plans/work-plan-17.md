@@ -21,6 +21,10 @@ closed:
   as: done
 ---
 
+# The page of thanks
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the page on which a school says thanks.

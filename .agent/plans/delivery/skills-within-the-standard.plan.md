@@ -2,7 +2,7 @@
 id: skills-within-the-standard
 node_type: delivery
 name: "Every skill inside the standard's limits, on the template, with evals"
-overview: "Each Practice skill over the size limits is brought inside them by moving its text, unreworded, into its own references folder; every skill has at least one eval case with a retained run; build checks hold both. Improving what any skill says is later work."
+overview: "Each Practice skill over the size limits is brought inside them by moving its text, unreworded, into its own references folder; every skill has a suite with a retained run; build checks hold both. Improving what any skill says is later work."
 status: ratified
 ratified_by: "Jim Cresswell"
 ratified_date: 2026-12-04
@@ -19,7 +19,7 @@ depends_on:
     kind: blocking
   - plan: rules-and-skills-system-design
     kind: beneficial
-last_updated: 2026-12-06
+last_updated: 2026-12-24
 ---
 
 # Every skill inside the standard's limits, on the template, with evals
@@ -120,14 +120,14 @@ build refuses a skill that leaves any of the three.
      compaction and do not say how it counts them.
    - **What counts:** a reference that a skill tells every use to read in full is part of the
      core and counts towards both limits.
-   - **Has evals,** as this node's position (open question 2): a behaviour suite with at least
-     one case in which the skill does better than no skill, and a retained result of it. The
-     build checks that the suite and a result exist. It does not check that the result is of
-     the present text: that would make every wording fix wait on a paid run, about 2.40 US
-     dollars a skill. A result of the present text is required before and after the move of
-     each moved skill (mechanism 2), and the pass in `graduate` reruns the evals of a skill it changes. A skill reached by its description also has a trigger suite. A
-     skill reached by a directive, a rule or a workflow has one only for the owner's own words
-     that ask for it without naming it, as
+   - **Has evals,** as this node's position (open question 2): a behaviour suite and a
+     retained result of it, by the test under Evals in the template. The build checks that the
+     suite and a result exist. It does not check that the result is of the present text: that
+     would make every wording fix wait on a paid run, about 2.40 US dollars a skill. A result
+     of the present text is required before and after the move of each moved skill (mechanism
+     2), and the pass in `graduate` reruns the evals of a skill it changes. A skill reached by
+     its description also has a trigger suite. A skill reached by a directive, a rule or a
+     workflow has one only for the owner's own words that ask for it without naming it, as
      `.agent/skills/references/skill-use-evidence.md` says.
 2. **Restructure by moving text and never rewording it, with a run before and after.** The
    owner, 2026-12-04: "Prioritise the restructures and the machinery for evals, the actual
