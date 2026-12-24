@@ -6,6 +6,7 @@ import { readCommand, tokenizeCommand, type CommandReading } from './command-rea
 import { printsEnvFile } from './env-file-print.js';
 import { printsEnvironment } from './environment-print.js';
 import { writesAsOwner } from './gh-owner-write.js';
+import { changesHooksPath } from './hooks-path-change.js';
 import {
   PRE_TOOL_USE_EVENT_NAME,
   type BlockedPatternEntry,
@@ -61,7 +62,8 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * entries with `match: 'regex'`, by the invocation's parsed options for
  * entries with `match: 'argv'`, or by whether the command would print an env
  * file (`match: 'env-file-print'`), print the whole environment
- * (`match: 'environment-print'`) or make a `gh` write that carries no token
+ * (`match: 'environment-print'`), change where git finds its hooks
+ * (`match: 'hooks-path-change'`) or make a `gh` write that carries no token
  * (`match: 'gh-owner-write'`).
  *
  * Token subsequence catches reordered Git arguments such as
@@ -116,6 +118,8 @@ function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading
       return matchesInvocation(entry, reading);
     case 'env-file-print':
       return carriesCommand(reading, printsEnvFile);
+    case 'hooks-path-change':
+      return carriesCommand(reading, changesHooksPath);
     case 'environment-print':
       // Not the line's text as commands: there a word such as `set` in prose is one.
       return reading

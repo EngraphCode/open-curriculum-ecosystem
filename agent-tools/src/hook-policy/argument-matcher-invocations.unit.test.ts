@@ -34,6 +34,50 @@ describe('matchesArgvPattern — git rebase', () => {
   });
 });
 
+describe('matchesArgvPattern — git commit and git am with no hooks', () => {
+  it.each([
+    'git commit -n',
+    'git commit -nm x',
+    'git commit -anm x',
+    'git commit -m x a.txt -n',
+    'git commit --verify -n',
+    'git commit -Skeyid -n',
+    'git commit -uno -n',
+    'git -C ../lane commit --no-veri -F message.txt',
+  ])('reads the hooks as skipped in %s', (command) => {
+    expect(matchesArgvPattern('git commit --no-verify', command)).toBe(true);
+  });
+
+  it.each([
+    'git commit -m n',
+    'git commit -m -n',
+    'git commit -mn',
+    'git commit -am notes',
+    'git commit -F n',
+    'git commit -Fnotes.txt',
+    'git commit -C n',
+    'git commit -t n -m x',
+    'git commit -uno -m x',
+    'git commit -unormal -m x',
+    'git commit -Snkey -m x',
+    'git commit --author n -m x',
+    'git commit --trailer -n -m x',
+    'git commit --dry-run',
+    'git commit --no-edit --amend',
+    'git commit --no-verbose -m x',
+    'git commit -n --verify -m x',
+    'git commit -m x -- -n',
+  ])('reads the hooks as run in %s', (command) => {
+    expect(matchesArgvPattern('git commit --no-verify', command)).toBe(false);
+  });
+
+  it('reads the short form of git am', () => {
+    expect(matchesArgvPattern('git am --no-verify', 'git am -3n x.patch')).toBe(true);
+    expect(matchesArgvPattern('git am --no-verify', 'git am -p n x.patch')).toBe(false);
+    expect(matchesArgvPattern('git am --no-verify', 'git am --directory -n x.patch')).toBe(false);
+  });
+});
+
 describe('matchesArgvPattern — git rm', () => {
   it('matches a removal that is both forced and recursive', () => {
     expect(matchesArgvPattern('git rm -rf', 'git rm -rf src')).toBe(true);

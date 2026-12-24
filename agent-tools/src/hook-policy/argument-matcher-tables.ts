@@ -14,6 +14,7 @@ import {
   gitWorktreeRemove,
 } from './argv-tables-git.js';
 import { gitCheckout, gitSwitch } from './argv-tables-git-branches.js';
+import { gitAm, gitCommit } from './argv-tables-git-commits.js';
 import type { OptionSpec } from './argv-option-spec.js';
 
 /**
@@ -79,6 +80,8 @@ export const ARGV_COMMAND_TABLES: readonly CommandTable[] = [
     command: 'git',
     subcommands: [
       { words: ['add'], options: gitAdd },
+      { words: ['commit'], options: gitCommit },
+      { words: ['am'], options: gitAm },
       { words: ['reset'], options: gitReset },
       { words: ['revert'], options: gitRevert },
       { words: ['push'], options: gitPush },

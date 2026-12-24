@@ -160,9 +160,9 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
   // A command that would print an env file's contents. The pattern is its plain
   // spelling, which a build that predates the kind matches in the default mode.
   'env-file-print',
-  // The whole environment printed, and a `gh` write with no token of its own. Each
-  // pattern is a label: a build that predates the kind finds it in no command.
+  // Each pattern of these is a label: a build that predates the kind finds it in no command.
   'environment-print',
+  'hooks-path-change',
   'gh-owner-write',
 ] as const;
 
