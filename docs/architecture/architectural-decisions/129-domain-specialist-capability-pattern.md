@@ -3,7 +3,9 @@
 **Status**: Accepted. Amended 2026-05-10 to align the pattern with the
 unified `*-expert` agent model. Amended 2026-12-24, as the human engineer
 approved on that date, to bring the older passages into line with that model
-and to say that the call that reviews is a fresh one.
+and to say that the call that reviews is a fresh one. On the same date, on our
+own reading, the clause that let standalone skills remain during a migration
+went, because the migration is over.
 **Date**: 2026-03-07
 **Related**: [ADR-114 (Layered Sub-agent Prompt Composition)](114-layered-sub-agent-prompt-composition-architecture.md), [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md), [ADR-125 (Agent Artefact Portability)](125-agent-artefact-portability.md)
 

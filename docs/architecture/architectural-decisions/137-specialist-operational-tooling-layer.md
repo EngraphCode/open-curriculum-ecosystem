@@ -3,7 +3,8 @@
 **Status**: Accepted. Amended 2026-05-10 to align with the unified
 `*-expert` model from ADR-129. Amended 2026-12-24, as the human engineer
 approved on that date: the reference to ADR-129 no longer names the retired
-triplet.
+triplet. On the same date, on our own reading, design principle 5 names the
+expert template, and a skill only where there is one.
 **Date**: 2026-03-13
 **Related**: [ADR-129 (Domain Specialist Capability Pattern)](129-domain-specialist-capability-pattern.md), [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md)
 
