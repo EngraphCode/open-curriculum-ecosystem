@@ -154,9 +154,12 @@ read that skill's phase for the step; when a gate refuses, read the gates skill
 
 Work only in the worktree and on the branch the brief names. Commit by explicit path, with
 Conventional Commits. Push at the first commit, with a draft pull request unless the brief says
-otherwise, and then at each boundary of the work; push nothing while your additional reviewer
-sweeps are owed. The hooks and CI run the gates: mend what they refuse, and disable no check, in
-code, in configuration, in an example or in documentation.
+otherwise, and then at each boundary of the work; push nothing of the work while your additional
+reviewer sweeps are owed; a progress log on a branch of another repository is still pushed. The
+hooks and CI run the gates: mend what they refuse, and disable no check, in code, in configuration,
+in an example or in documentation. Mark the pull request ready, or merge it, only where the brief
+says to. Otherwise report with the draft open, and end: the coordinator then takes the pull request
+on.
 
 A measurement is reported as it was printed: the command, the machine, the figures and the file
 that holds the output. A cause is named only as far as the evidence carries it, and is marked
