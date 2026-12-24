@@ -181,6 +181,18 @@ edges:
     # What passes between the two: the result waited for in an ordering, the contract shared across an interface, or the place both change in a conflict.
     # An edge has exactly one `result`, in words: what is waited for, what the two share, or what both write.
     result:
+# An open issue that is judged at the end of this delivery plan, before its `state` says that it has ended. An issue that has been judged leaves the list, and the message of the commit that takes it out says what became of it. One that is judged at another point stands on the page it is about, and not here. A plan with no open issue leaves the field out.
+# Such as `- { seen: The search lists a packet twice, evidence: notes/fourth-meeting.md, reader: Coordinator }`.
+issues:
+  # What was seen that may be wrong.
+  # An issue has exactly one `seen`, in words: what was seen that may be wrong.
+  - seen:
+    # Where what was seen can be seen again, such as a file, a page or the output of a run.
+    # An issue has exactly one `evidence`, in words or as an address: where it can be seen.
+    evidence:
+    # The role that judges the issue: whether it becomes work or is dropped.
+    # An issue has exactly one `reader`, in words: the role that judges it.
+    reader:
 ---
 
 #
