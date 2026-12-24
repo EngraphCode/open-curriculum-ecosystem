@@ -186,9 +186,9 @@ tension that is causing incomplete work to proliferate.
   - Where neither can be done, nothing names it yet (see [Links](#links)).
 - **Stages.** At most two, their boundary the midpoint step back. Where more would be needed, the plan
   is split and the split is reviewed.
-- **Splitting.** A delivery plan written over the ceiling is split along conceptual boundaries into
-  at least two, iterating until each fits. Maintenance arriving in a live delivery plan follows
-  "Where an item goes".
+- **Splitting.** A job that is there twice, or that serves no criterion, is first taken out, when a
+  Reviewer who wrote none of the plan agrees. A delivery plan still over the ceiling is split along
+  conceptual boundaries into at least two, iterating until each fits.
 
 ## When a criterion is missed
 
