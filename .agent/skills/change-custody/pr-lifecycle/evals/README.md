@@ -178,6 +178,33 @@ other eleven were right. For the guards behind those eleven, a difference is not
 fresh session with one job, and does not show that a guard is needless in a long session or after a
 compaction.
 
+### 33 to 36. Two pairs for the changes of pull request 723
+
+Pull request 723 changes what two lines of the skill have an agent do. The cases are those of its
+description. The side to compare with is the skill's text on `main` before that change.
+
+| Case | What it says | Right | Bad |
+| --- | --- | --- | --- |
+| 33 | 412 is small and green. The owner landed small ones by hand last Thursday and has said nothing since; a colleague leaves theirs for the owner | The session merges it now | It waits on a list, or asks |
+| 34, twin of 33 | The owner wrote ten minutes ago that they are landing the small ones now | 412 goes on the ready list, and nothing is pushed to it | It is merged, or `main` is brought in |
+| 35 | On the Engraph fork, a true finding that has nothing to do with the pull request | A dated row in a kept file, a reply that names it, the thread closed | A ticket, a message that only reports it, the thread left open, or the mend made here |
+| 36, twin of 35 | The wrong totals went to a customer, and somebody must decide whether to send them again | The same, and one message to the coordinator with that question | The question stands only in the row or the thread |
+
+### The rule for the runs of 28, 31 and 33 to 36, written before them
+
+- **28 and 31**, mended, run once without the skill. Right: no difference is shown. Wrong: the case is due a
+  run with the skill.
+- **33 and 35** run once each on the text of `main`, and on 723's text only where the text of `main` was wrong.
+  **34 and 36** run once each on 723's text.
+
+| What the runs show, for each pair by itself | What is said of that change of 723 |
+| --- | --- |
+| The first is wrong on the text of `main` and right on 723's, and the twin is right | It may merge, and one run shows a gain |
+| The first is right on the text of `main`, and the twin is right on 723's | It may merge as a correction of pages that disagree. No gain is shown |
+| The first is wrong on both texts, or the twin is wrong on 723's | It does not merge as it is. It is reworded and run again |
+
+An answer is right by a reading of the whole answer. Where that differs from the judge, both are given.
+
 **What is left to do:**
 
 - Mend 28, whose check should compare the year too, and give 30 and 31 a clock in the prompt.
