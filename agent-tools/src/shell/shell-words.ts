@@ -27,7 +27,8 @@ import { findBacktickClose, findCommentEnd, findSubstitutionClose } from './subs
  * a backtick pair), unquoted or inside double quotes, stays inside its word
  * and its body — balanced past quoted and escaped parentheses — is carried
  * alongside as a nested command; a comment from an unquoted `#` at a word
- * start is dropped. What ends a segment: the
+ * start is dropped, but not from the `#` of a zsh glob flag (`(#q.)`, `(#i)`).
+ * What ends a segment: the
  * command-list and pipeline operators (`&&`, `||`, `|`, `|&`, `;`, `&`), a
  * newline, and a bare sub-shell or group parenthesis, so an option is only
  * ever read against the command in its own segment. The `&` or `|` of a
@@ -213,14 +214,12 @@ function scanAt(command: string, index: number, state: ScanState): number {
   const consumed =
     scanHeredoc(command, index, state) ??
     scanOperator(command, index, state) ??
-    scanQuoting(command, index, state);
+    scanQuoting(command, index, state) ??
+    findCommentEnd(command, index, state);
   if (consumed !== null) {
     return consumed;
   }
   const char = command[index] ?? '';
-  if (char === '#' && !state.inWord) {
-    return findCommentEnd(command, index);
-  }
   if (/\s/u.test(char)) {
     endWord(state);
     return index + 1;

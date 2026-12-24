@@ -1,5 +1,6 @@
 import type { OptionSpec } from './argv-option-spec.js';
 import { receivedWords } from './received-words.js';
+import { basename } from '../shell/interpreter-script.js';
 import type { ShellWord } from '../shell/shell-words.js';
 
 /**
@@ -32,18 +33,9 @@ function namesOf(spec: OptionSpec): readonly string[] {
   return spec.implies ?? [spec.name];
 }
 
-/** The value a short option takes from the rest of its cluster, when it takes one and the rest is non-empty. */
-function attachedValue(spec: OptionSpec, rest: string): string | null {
-  return spec.arg === undefined || rest === '' ? null : rest;
-}
-
-/**
- * Record an option as present, cancelling the options it overrides (last on
- * the line wins) unless its value is one under which it cancels nothing.
- */
-function recordPresent(spec: OptionSpec, present: Set<string>, value: string | null): void {
-  const exempt = value !== null && (spec.overridesUnless ?? []).includes(value);
-  for (const cancelled of exempt ? [] : (spec.overrides ?? [])) {
+/** Record an option as present, cancelling the options it overrides (last on the line wins). */
+function recordPresent(spec: OptionSpec, present: Set<string>): void {
+  for (const cancelled of spec.overrides ?? []) {
     present.delete(cancelled);
   }
   for (const canonical of namesOf(spec)) {
@@ -69,7 +61,7 @@ function parseLongWord(
   if (spec === null) {
     return next;
   }
-  recordPresent(spec, present, equals === -1 ? null : text.slice(equals + 1));
+  recordPresent(spec, present);
   return spec.arg === 'required' && equals === -1 ? next + 1 : next;
 }
 
@@ -86,7 +78,7 @@ function parseShortCluster(
     if (spec === null) {
       continue;
     }
-    recordPresent(spec, present, attachedValue(spec, letters.slice(position + 1)));
+    recordPresent(spec, present);
     if (spec.arg === 'required') {
       // The rest of the cluster is the value; an empty rest takes the next word.
       return position + 1 < letters.length ? next : next + 1;
@@ -108,27 +100,50 @@ function isOptionWord(word: ShellWord): boolean {
   return word.text.startsWith('-') && word.text !== '-';
 }
 
-/** The word that ends the options; recorded as present when an operand follows it. */
+/** The word that ends the options; recorded as present even at the end, where `xargs` adds the operands. */
 export const END_OF_OPTIONS = '--';
 
 /** What one invocation carries: its options by canonical name, and its operands as the command receives them. */
 export interface InvocationArguments {
   readonly present: ReadonlySet<string>;
   readonly operands: readonly string[];
-  /** How many operands the command receives once the shell has taken its redirections. */
-  readonly received: number;
+}
+
+/** The actions of `find` that run the command after them. */
+const FIND_RUNS: ReadonlySet<string> = new Set(['-exec', '-execdir', '-ok', '-okdir']);
+
+/** Whether the command that follows these words is one that `find` runs. */
+export function isRunByFind(before: readonly ShellWord[]): boolean {
+  const find = before.findIndex((word) => basename(word.text) === 'find');
+  return find !== -1 && before.slice(find).some((word) => FIND_RUNS.has(word.text));
+}
+
+/**
+ * The words up to the end of a command that `find -exec` runs: a word `;`, or the `+` that follows
+ * `{}`. To any other command each of these is an operand like the rest.
+ */
+function wordsUntilFindEnds(words: readonly ShellWord[]): readonly ShellWord[] {
+  const end = words.findIndex(
+    ({ text }, index) => text === ';' || (text === '+' && words[index - 1]?.text === '{}'),
+  );
+  return end === -1 ? words : words.slice(0, end);
 }
 
 /**
  * Walk the words after the command (or subcommand) and collect the canonical
  * names of the options present and the operands, consuming option values so
  * they are read as neither. Options may appear in any position; `--` ends
- * option parsing, and every word after it is an operand.
+ * option parsing, and every word after it is an operand. A redirection and its
+ * target are the shell's, and are read as neither; where `find -exec` runs the
+ * command, what follows its end is find's.
  */
 export function collectInvocationArguments(
-  words: readonly ShellWord[],
+  given: readonly ShellWord[],
   table: readonly OptionSpec[],
+  runByFind: boolean,
 ): InvocationArguments {
+  const received = receivedWords(given);
+  const words = runByFind ? wordsUntilFindEnds(received) : received;
   const present = new Set<string>();
   const operands: ShellWord[] = [];
   let index = 0;
@@ -143,22 +158,15 @@ export function collectInvocationArguments(
       continue;
     }
     if (word.text === END_OF_OPTIONS) {
-      const rest = words.slice(index);
-      operands.push(...rest);
-      if (receivedWords(rest).length > 0) {
-        present.add(END_OF_OPTIONS);
-      }
+      operands.push(...words.slice(index));
+      present.add(END_OF_OPTIONS);
       break;
     }
     index = word.text.startsWith('--')
       ? parseLongWord(word.text, index, table, present)
       : parseShortCluster(word.text, index, table, present);
   }
-  return {
-    present,
-    operands: operands.map((word) => word.text),
-    received: receivedWords(operands).length,
-  };
+  return { present, operands: operands.map((word) => word.text) };
 }
 
 function resolveShortLetters(

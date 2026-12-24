@@ -20,6 +20,22 @@ describe('findBlockedPattern', () => {
     });
   });
 
+  it.each(['ls *(#q.); rm -rf "$D"', "echo $(#a) don't\n rm -rf x\n)"])(
+    'reads a hash after a parenthesis both as a glob flag and as a note: %s',
+    (command) => {
+      const removal = { pattern: 'rm -rf', match: 'invocation' as const };
+
+      expect(findBlockedPattern(command, [removal])).toStrictEqual(removal);
+      expect(findBlockedPattern(command.replace('-rf', '-r'), [removal])).toBeNull();
+    },
+  );
+
+  it('leaves a hash after a parenthesis in a message alone', () => {
+    const removal = { pattern: 'rm -rf', match: 'invocation' as const };
+
+    expect(findBlockedPattern('git commit -m "a (#1)\n\nno rm -rf x"', [removal])).toBeNull();
+  });
+
   it('returns null when no blocked pattern matches', () => {
     expect(findBlockedPattern('pnpm lint', ['git push --force'])).toBeNull();
   });
@@ -174,10 +190,25 @@ describe('findBlockedPattern', () => {
     expect(findBlockedPattern('git add src/a.ts && cp dist/a.js .', patterns)).toBeNull();
   });
 
-  it('argv-mode fails open on a pattern the tables cannot parse instead of bricking the guard', () => {
-    const unknown = { pattern: 'git frobnicate --hard', match: 'argv' as const };
+  it.each(['argv', 'invocation'] as const)(
+    'matches an %s entry that the option tables cannot parse by its words',
+    (match) => {
+      const unknown = { pattern: 'git frobnicate --hard', match };
 
-    expect(findBlockedPattern('git frobnicate --hard', [unknown])).toBeNull();
+      expect(findBlockedPattern('git frobnicate main --hard', [unknown])).toStrictEqual(unknown);
+      expect(findBlockedPattern('git frobnicate main', [unknown])).toBeNull();
+      expect(findBlockedPattern('git status', [unknown])).toBeNull();
+    },
+  );
+
+  it('reads the text of a line that makes a script executable', () => {
+    const removal = { pattern: 'rm -rf', match: 'invocation' as const };
+    const script = "cat > x.sh <<'EOT'\nrm -rf a\nEOT\n";
+
+    expect(findBlockedPattern(`${script}chmod +x x.sh && ./x.sh`, [removal])).toStrictEqual(
+      removal,
+    );
+    expect(findBlockedPattern(`${script}ls x.sh`, [removal])).toBeNull();
   });
 
   it('regex-mode fails open on an invalid pattern instead of bricking the guard', () => {

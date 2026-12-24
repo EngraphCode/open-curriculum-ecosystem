@@ -1,7 +1,8 @@
 /**
  * Where a command substitution ends, for the shell-word scanner: the `)`
  * closing a `$(` (balanced past nested parentheses, quoted spans and
- * escapes) and the first unescaped backtick closing a backtick pair.
+ * escapes) and the first unescaped backtick closing a backtick pair; and
+ * where a comment begins and ends.
  *
  * @packageDocumentation
  */
@@ -90,8 +91,49 @@ export function findBacktickClose(command: string, start: number): number {
   return index;
 }
 
-/** The index of the newline that ends a comment, or the end of the line's text. */
-export function findCommentEnd(command: string, index: number): number {
+/**
+ * A zsh glob flag from its parenthesis, where the rest of its line closes every quote it opens;
+ * any other hash there opens a comment.
+ */
+const GLOB_FLAG = /\(#[^\s()'"]+\)/uy;
+
+/** A quoted span that closes and holds nothing the shell expands. */
+const CLOSED_QUOTE = /(?<!\$)(?:'[^'\n]*'|"[^"\n\\`$]*")/gu;
+
+/** What may leave something open once the closed quotes are out: a quote, an escape, a here-document, an expansion. */
+const MAY_STAY_OPEN = /['"\\`]|<<|\$[({]/u;
+
+/** What the scanner knows where a comment may open. */
+interface CommentScan {
+  readonly inWord: boolean;
+  /** The end of the last line found to close every quote it opens after a glob flag. */
+  quotesCloseUntil: number;
+}
+
+/**
+ * The index of the newline that ends the comment opened at `index`, or the end of the line's text;
+ * `null` when none opens there: a comment is a `#` at a word start that is not a glob flag's hash.
+ * The rest of a line is read once: where it closes its quotes after one flag, it does after each
+ * later one; where it does not, it is all comment.
+ */
+export function findCommentEnd(command: string, index: number, scan: CommentScan): number | null {
+  if (command[index] !== '#' || scan.inWord) {
+    return null;
+  }
+  GLOB_FLAG.lastIndex = Math.max(0, index - 1);
+  const isFlagShaped = GLOB_FLAG.test(command);
+  if (isFlagShaped && index < scan.quotesCloseUntil) {
+    return null;
+  }
+  const afterFlag = GLOB_FLAG.lastIndex;
   const newline = command.indexOf('\n', index);
-  return newline === -1 ? command.length : newline;
+  const end = newline === -1 ? command.length : newline;
+  if (
+    !isFlagShaped ||
+    MAY_STAY_OPEN.test(command.slice(afterFlag, end).replaceAll(CLOSED_QUOTE, 'x'))
+  ) {
+    return end;
+  }
+  scan.quotesCloseUntil = end;
+  return null;
 }

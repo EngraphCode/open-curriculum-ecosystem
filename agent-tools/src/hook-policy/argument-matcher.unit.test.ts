@@ -389,6 +389,13 @@ describe('matchesArgvPattern — an option on a later command is not the push’
   });
 });
 
+describe('matchesArgvPattern — git checkout', () => {
+  it('reads the end of the options where another command supplies the paths', () => {
+    expect(matchesArgvPattern('git checkout --', 'ls | xargs git checkout --')).toBe(true);
+    expect(matchesArgvPattern('git checkout --', 'ls | xargs git checkout HEAD')).toBe(false);
+  });
+});
+
 describe('matchesArgvPattern — git branch', () => {
   it('meets a spelling that is two options on the same canonical set', () => {
     const deleteForce = 'git branch -D';
@@ -443,26 +450,28 @@ describe('matchesArgvPattern — rm', () => {
     );
   });
 
-  it('reads an escaped or quoted operator character as text, so it hides no later option', () => {
-    expect(matchesArgvPattern(recursiveForce, String.raw`rm -rf x \>& -i`)).toBe(true);
+  it('reads an escaped operator character as text, so an option after the next one is not this command’s', () => {
+    expect(matchesArgvPattern(recursiveForce, String.raw`rm -r x \>& -f`)).toBe(false);
   });
 
-  it('lets a later option cancel the one it overrides, as rm does', () => {
-    expect(matchesArgvPattern(recursiveForce, 'rm -rf -i dir')).toBe(false);
-    expect(matchesArgvPattern(recursiveForce, 'rm -i -rf dir')).toBe(true);
-    expect(matchesArgvPattern(recursiveForce, 'rm -r --interactive=always -f dir')).toBe(true);
-    // `--interactive=never` prompts for nothing, so it cancels nothing.
-    expect(matchesArgvPattern(recursiveForce, 'rm -rf --interactive=never dir')).toBe(true);
-    expect(matchesArgvPattern(recursiveForce, 'rm -r --interactive=never -f dir')).toBe(true);
-    expect(matchesArgvPattern(recursiveForce, 'rm -rf --interactive=once dir')).toBe(false);
-    expect(matchesArgvPattern(recursiveForce, 'rm -rf --interactive dir')).toBe(false);
-    // The short `-i` takes no value, so `-rif` is `-r -i -f` and force wins; `-I` cancels force too.
-    expect(matchesArgvPattern(recursiveForce, 'rm -rif dir')).toBe(true);
-    expect(matchesArgvPattern(recursiveForce, 'rm -rfi dir')).toBe(false);
-    expect(matchesArgvPattern(recursiveForce, 'rm -ri -f dir')).toBe(true);
-    expect(matchesArgvPattern(recursiveForce, 'rm -rIf dir')).toBe(true);
-    expect(matchesArgvPattern(recursiveForce, 'rm -rfI dir')).toBe(false);
+  it.each([
+    'rm -rf -i dir',
+    'yes | rm -rf dir -i',
+    'rm -i -rf dir',
+    'rm -r --interactive=always -f dir',
+    'rm -rf --interactive=once dir',
+    'rm -rfI dir',
+    'rm -rif dir',
+  ])('reads a removal as forced whatever interactive option stands beside it: %s', (command) => {
+    expect(matchesArgvPattern(recursiveForce, command)).toBe(true);
   });
+
+  it.each(['rm -ri dir', 'rm -rI dir', 'rm -r --interactive=always dir'])(
+    'leaves an interactive removal that names no force alone: %s',
+    (command) => {
+      expect(matchesArgvPattern(recursiveForce, command)).toBe(false);
+    },
+  );
 
   it('leaves the single-mode removals alone', () => {
     expect(matchesArgvPattern(recursiveForce, 'rm -r dir')).toBe(false);
