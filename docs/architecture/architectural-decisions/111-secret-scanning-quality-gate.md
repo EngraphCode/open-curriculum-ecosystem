@@ -3,7 +3,8 @@
 ## Status
 
 Accepted. Revised 2026-05-10 to align routine gate scope with ADR-121,
-2026-12-23 to state what each scan reads, and 2026-12-24 to add the commit's scan.
+2026-12-23 to state what each scan reads, and 2026-12-24 to add the commit's scan
+and to state the options of the scans in full.
 
 ## Context
 
@@ -31,6 +32,8 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Read what a two-parent merge commit itself changed (a conflict's resolution, an
   added edit) in every scan of commits, with git's `--remerge-diff`, which prints
   nothing for a clean merge.
+- Pass git's `--text` in the three scripts and the pre-push scan. Name the
+  repository's own configuration, `.gitleaks.toml`, with gitleaks's `--config`.
 - Refuse a shallow clone in the three scripts, which read history.
 - Run `pnpm secrets:scan` in CI on every push to `main` and every pull request,
   where `HEAD` is the pull request's merge with its base. The job fails when the

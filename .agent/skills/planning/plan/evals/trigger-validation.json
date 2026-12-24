@@ -1,9 +1,18 @@
 [
-  { "query": "Plan the delivery of this approved feature across the next two sprints.", "should_trigger": true },
-  { "query": "Sequence the implementation of the settled contract and its tests.", "should_trigger": true },
-  { "query": "Turn this ratified scope into an executable plan with its acceptance and validation.", "should_trigger": true },
-  { "query": "Who could use this feature and is its value claim justified?", "should_trigger": false },
-  { "query": "Define what this component must do, preserve and permit.", "should_trigger": false },
-  { "query": "Does the evidence justify calling this revision ready for production?", "should_trigger": false },
-  { "query": "Can the API's subject slugs and the partner tool's taxonomy be relied on together?", "should_trigger": false }
+  {"query": "Plan the delivery of this approved feature across the next two sprints.", "should_trigger": true},
+  {"query": "Turn this ratified scope into an executable plan with its acceptance and validation.", "should_trigger": true},
+  {"query": "Write up the next job of the bookings work, so that an Implementer can be handed it and start.", "should_trigger": true},
+  {"query": "Write a fixed list of steps for renaming these forty headings that a small, cheap agent can follow without having to choose anything.", "should_trigger": true},
+  {"query": "Here is our delivery plan, with four jobs ready to go. Give the next one out to an agent.", "should_trigger": true},
+  {"query": "The last pull request of `.agent/plans/tiers/work-plans/reminders-2-04.md` is merged and its proof passes. Close it off.", "should_trigger": true},
+  {"query": "This delivery plan already has twelve jobs in it and we have just agreed on another. What do we do with it?", "should_trigger": true},
+  {"query": "The council has changed its mind about the second criterion of our delivery plan. Take it out, and put right whatever hangs on it.", "should_trigger": true},
+  {"query": "We wrote down how we would build this back in October. Can we still build from it?", "should_trigger": true},
+  {"query": "Who could use this feature and is its value claim justified?", "should_trigger": false},
+  {"query": "Define what this component must do, preserve and permit.", "should_trigger": false},
+  {"query": "Can the API's subject slugs and the partner tool's taxonomy be relied on together?", "should_trigger": false},
+  {"query": "Commit the two files I changed, with a sensible message.", "should_trigger": false},
+  {"query": "Open a ticket for the broken search box and mark it as blocking the release.", "should_trigger": false},
+  {"query": "The pull request is approved and its checks are green. Merge it.", "should_trigger": false},
+  {"query": "This file has grown to 900 lines. Split it into modules, one for each thing it does.", "should_trigger": false}
 ]

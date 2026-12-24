@@ -199,6 +199,17 @@ These metrics have an inherent trade-off:
 
 **For curriculum search**: We prioritise MRR (finding ONE good result fast) but monitor Precision/Recall to detect if we're missing content (low recall) or showing too much noise (low precision).
 
+### Reading the Metrics Together
+
+An expected slug here is one that the ground truth scores 2 or 3, the scores that P@3 and R@10 count.
+
+| Pattern             | Interpretation                  | What it points to                                                                                   |
+| ------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------- |
+| High R@10 + low MRR | Results found but poorly ranked | Search ranking issue                                                                                |
+| Low R@10            | Expected slugs not in results   | Check the ground truth first, then retrieval                                                        |
+| High MRR + low NDCG | First result good, rest poor    | Ranking issue in the lower ranks                                                                    |
+| Low P@3             | Few expected slugs in the top 3 | Query too broad, or fewer than three expected slugs (with one expected slug, P@3 cannot pass 0.333) |
+
 ---
 
 ## Creating Ground Truth (Relevance Judgements)

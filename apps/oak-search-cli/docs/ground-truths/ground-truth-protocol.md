@@ -20,6 +20,8 @@ We test **our system** -- with **our data**, **our retrievers**, and **our confi
 
 ## Core Protocol (All Indexes)
 
+`oaksearch` below stands for `pnpm exec tsx bin/oaksearch.ts`, run from `apps/oak-search-cli`.
+
 ### Known-Answer-First Methodology
 
 1. Find content in bulk data

@@ -211,7 +211,7 @@ plan:closedState a plan:StrategicPlanState ;
 
 plan:named a plan:DeliveryPlanState ;
   rdfs:label "named"@en ;
-  skos:definition "Placed in its strategic plan's order with a one-line intent, and not yet written in full."@en .
+  skos:definition "Placed in its strategic plan's order with its intent, and not yet written in full."@en .
 
 plan:written a plan:DeliveryPlanState ;
   rdfs:label "written"@en ;
@@ -526,7 +526,7 @@ plan:proofKind a owl:ObjectProperty ;
 
 plan:shows a owl:DatatypeProperty ;
   rdfs:label "shows"@en ;
-  skos:definition "What will be seen if the criterion is met, said before the work begins."@en ;
+  skos:definition "What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes."@en ;
   rdfs:domain plan:Proof ; rdfs:range xsd:string .
 
 plan:reader a owl:DatatypeProperty ;

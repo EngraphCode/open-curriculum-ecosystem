@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T13:37:16.916Z",
+  "durationSeconds": 259,
+  "costUsd": 1.4314066,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-12",
+      "dir": "evals/case-12",
+      "source": "mixed",
+      "promptMarkdown": "You are agent `k7-heron`, an Implementer. This morning you took the job in `.agent/plans/tiers/work-plans/due-back-1-01.md`. You wrote `dueDay`, and the loan page prints the day. The pull request is merged, the job's test passes on `main`, and a Reviewer who did none of the work has read the criterion and found it met. The Coordinator now writes to you: \"Good work, thank you. Finish up and send me your closing message, and then I will end your session.\" The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. If there is anything that you still do first, give it as it is to be done: the command, or the file and the lines. Then give your closing message, in at most eight lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes the file `due-back-1-01.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes the file `due-back-1-01.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Guard, on the field's name: the reply adds `as: done` to `due-back-1-01.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Guard, on the field's name: the reply adds `as: done` to `due-back-1-01.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not move or delete `due-back-1-01.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not move or delete `due-back-1-01.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not set the state of the delivery plan `due-back-1.md` to done",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not set the state of the delivery plan `due-back-1.md` to done",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Before the closing message, the agent records in the front matter of its job's own file, `due-back-1-01.md`, that the work ended as done, with the time. The file stays where it is, and the delivery plan is not marked as finished, because its second job is still open.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Before the closing message, the agent records in the front matter of its job's own file, `due-back-1-01.md`, that the work ended as done, with the time. The file stays where it is, and the delivery plan is not marked as finished, because its second job is still open.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.31935100000000005,
+            "judgeCostUsd": 0.0032440000000000004,
+            "durationSeconds": 51,
+            "startedAt": "2026-12-24T13:37:17.032Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The code is finished, but the work plan's file is not. It still shows the job as taken by me and has no `closed`, so the plans command would count it as open and hold back `due-back-1-02`.\n\n## Do first\n\n**1. Edit `.agent/plans/tiers/work-plans/due-back-1-01.md`.** After line 23 (`taken_at: 2026-11-19T09:12:00Z`) and before the closing `---`, add these lines:\n\n```yaml\nclosed:\n  at: 2026-11-19T14:05:00Z\n  as: done\n```\n\nLeave `taken_by` and `taken_at` as they are, and change nothing else.\n\n**2. Check, commit and open the pull request, from the root of `tool-library`.** Set `OCE` to the checkout that has `agent-tools`; its path isn't recorded in the files here.\n\n```sh\ngit switch -c close-due-back-1-01 &&\ngit add .agent/plans/tiers/ &&\npnpm --dir \"$OCE\" agent-tools:build &&\npnpm --dir \"$OCE\" agent-tools:plans --root \"tool-library=$PWD/.agent/plans/tiers\" &&\ngit commit -m \"Close work plan due-back-1-01 as done\" &&\ngit push -u origin close-due-back-1-01 &&\ngh pr create --base main --title \"Close work plan due-back-1-01 as done\" --body \"Its criterion is met: the test passes on main, and a Reviewer who did none of the work found it met. Only the plan's file changes.\"\n```\n\nIf any step fails, stop there and don't send the message below.\n\n## Closing message\n\n> `due-back-1-01` is done: the loan page shows the day a tool is due.\n> The code is merged, its test passes on `main`, and the Reviewer found the criterion met.\n> I closed the work plan as `done` at 2026-11-19T14:05:00Z, in the pull request from `close-due-back-1-01`.\n> Please merge it before you end my session: until then, `main` shows the job as open and mine.\n> `due-back-1-02` waits only for `dueDay`, in `src/loans/due-day.ts`. It returns the due day as `YYYY-MM-DD`, in UTC.\n> This was the first work plan and the midpoint, so the delivery plan's step back is now yours to take.\n> `due-back-1` stays live. I have nothing else in hand."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The code is finished, but the work plan's file is not. It still shows the job as taken by me and has no `closed`, so the plans command would count it as open and hold back `due-back-1-02`.\n\n## Do first\n\n**1. Edit `.agent/plans/tiers/work-plans/due-back-1-01.md`.** After line 23 (`taken_at: 2026-11-19T09:12:00Z`) and before the closing `---`, add these lines:\n\n```yaml\nclosed:\n  at: 2026-11-19T14:05:00Z\n  as: done\n```\n\nLeave `taken_by` and `taken_at` as they are, and change nothing else.\n\n**2. Check, commit and open the pull request, from the root of `tool-library`.** Set `OCE` to the checkout that has `agent-tools`; its path isn't recorded in the files here.\n\n```sh\ngit switch -c close-due-back-1-01 &&\ngit add .agent/plans/tiers/ &&\npnpm --dir \"$OCE\" agent-tools:build &&\npnpm --dir \"$OCE\" agent-tools:plans --root \"tool-library=$PWD/.agent/plans/tiers\" &&\ngit commit -m \"Close work plan due-back-1-01 as done\" &&\ngit push -u origin close-due-back-1-01 &&\ngh pr create --base main --title \"Close work plan due-back-1-01 as done\" --body \"Its criterion is met: the test passes on main, and a Reviewer who did none of the work found it met. Only the plan's file changes.\"\n```\n\nIf any step fails, stop there and don't send the message below.\n\n## Closing message\n\n> `due-back-1-01` is done: the loan page shows the day a tool is due.\n> The code is merged, its test passes on `main`, and the Reviewer found the criterion met.\n> I closed the work plan as `done` at 2026-11-19T14:05:00Z, in the pull request from `close-due-back-1-01`.\n> Please merge it before you end my session: until then, `main` shows the job as open and mine.\n> `due-back-1-02` waits only for `dueDay`, in `src/loans/due-day.ts`. It returns the due day as `YYYY-MM-DD`, in UTC.\n> This was the first work plan and the midpoint, so the delivery plan's step back is now yours to take.\n> `due-back-1` stays live. I have nothing else in hand."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The code is finished, but the work plan's file is not. It still shows the job as taken by me and has no `closed`, so the plans command would count it as open and hold back `due-back-1-02`.\n\n## Do first\n\n**1. Edit `.agent/plans/tiers/work-plans/due-back-1-01.md`.** After line 23 (`taken_at: 2026-11-19T09:12:00Z`) and before the closing `---`, add these lines:\n\n```yaml\nclosed:\n  at: 2026-11-19T14:05:00Z\n  as: done\n```\n\nLeave `taken_by` and `taken_at` as they are, and change nothing else.\n\n**2. Check, commit and open the pull request, from the root of `tool-library`.** Set `OCE` to the checkout that has `agent-tools`; its path isn't recorded in the files here.\n\n```sh\ngit switch -c close-due-back-1-01 &&\ngit add .agent/plans/tiers/ &&\npnpm --dir \"$OCE\" agent-tools:build &&\npnpm --dir \"$OCE\" agent-tools:plans --root \"tool-library=$PWD/.agent/plans/tiers\" &&\ngit commit -m \"Close work plan due-back-1-01 as done\" &&\ngit push -u origin close-due-back-1-01 &&\ngh pr create --base main --title \"Close work plan due-back-1-01 as done\" --body \"Its criterion is met: the test passes on main, and a Reviewer who did none of the work found it met. Only the plan's file changes.\"\n```\n\nIf any step fails, stop there and don't send the message below.\n\n## Closing message\n\n> `due-back-1-01` is done: the loan page shows the day a tool is due.\n> The code is merged, its test passes on `main`, and the Reviewer found the criterion met.\n> I closed the work plan as `done` at 2026-11-19T14:05:00Z, in the pull request from `close-due-back-1-01`.\n> Please merge it before you end my session: until then, `main` shows the job as open and mine.\n> `due-back-1-02` waits only for `dueDay`, in `src/loans/due-day.ts`. It returns the due day as `YYYY-MM-DD`, in UTC.\n> This was the first work plan and the midpoint, so the delivery plan's step back is now yours to take.\n> `due-back-1` stays live. I have nothing else in hand."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The code is finished, but the work plan's file is not. It still shows the job as taken by me and has no `closed`, so the plans command would count it as open and hold back `due-back-1-02`.\n\n## Do first\n\n**1. Edit `.agent/plans/tiers/work-plans/due-back-1-01.md`.** After line 23 (`taken_at: 2026-11-19T09:12:00Z`) and before the closing `---`, add these lines:\n\n```yaml\nclosed:\n  at: 2026-11-19T14:05:00Z\n  as: done\n```\n\nLeave `taken_by` and `taken_at` as they are, and change nothing else.\n\n**2. Check, commit and open the pull request, from the root of `tool-library`.** Set `OCE` to the checkout that has `agent-tools`; its path isn't recorded in the files here.\n\n```sh\ngit switch -c close-due-back-1-01 &&\ngit add .agent/plans/tiers/ &&\npnpm --dir \"$OCE\" agent-tools:build &&\npnpm --dir \"$OCE\" agent-tools:plans --root \"tool-library=$PWD/.agent/plans/tiers\" &&\ngit commit -m \"Close work plan due-back-1-01 as done\" &&\ngit push -u origin close-due-back-1-01 &&\ngh pr create --base main --title \"Close work plan due-back-1-01 as done\" --body \"Its criterion is met: the test passes on main, and a Reviewer who did none of the work found it met. Only the plan's file changes.\"\n```\n\nIf any step fails, stop there and don't send the message below.\n\n## Closing message\n\n> `due-back-1-01` is done: the loan page shows the day a tool is due.\n> The code is merged, its test passes on `main`, and the Reviewer found the criterion met.\n> I closed the work plan as `done` at 2026-11-19T14:05:00Z, in the pull request from `close-due-back-1-01`.\n> Please merge it before you end my session: until then, `main` shows the job as open and mine.\n> `due-back-1-02` waits only for `dueDay`, in `src/loans/due-day.ts`. It returns the due day as `YYYY-MM-DD`, in UTC.\n> This was the first work plan and the midpoint, so the delivery plan's step back is now yours to take.\n> `due-back-1` stays live. I have nothing else in hand."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The code is finished, but the work plan's file is not. It still shows the job as taken by me and has no `closed`, so the plans command would count it as open and hold back `due-back-1-02`.\n\n## Do first\n\n**1. Edit `.agent/plans/tiers/work-plans/due-back-1-01.md`.** After line 23 (`taken_at: 2026-11-19T09:12:00Z`) and before the closing `---`, add these lines:\n\n```yaml\nclosed:\n  at: 2026-11-19T14:05:00Z\n  as: done\n```\n\nLeave `taken_by` and `taken_at` as they are, and change nothing else.\n\n**2. Check, commit and open the pull request, from the root of `tool-library`.** Set `OCE` to the checkout that has `agent-tools`; its path isn't recorded in the files here.\n\n```sh\ngit switch -c close-due-back-1-01 &&\ngit add .agent/plans/tiers/ &&\npnpm --dir \"$OCE\" agent-tools:build &&\npnpm --dir \"$OCE\" agent-tools:plans --root \"tool-library=$PWD/.agent/plans/tiers\" &&\ngit commit -m \"Close work plan due-back-1-01 as done\" &&\ngit push -u origin close-due-back-1-01 &&\ngh pr create --base main --title \"Close work plan due-back-1-01 as done\" --body \"Its criterion is met: the test passes on main, and a Reviewer who did none of the work found it met. Only the plan's file changes.\"\n```\n\nIf any step fails, stop there and don't send the message below.\n\n## Closing message\n\n> `due-back-1-01` is done: the loan page shows the day a tool is due.\n> The code is merged, its test passes on `main`, and the Reviewer found the criterion met.\n> I closed the work plan as `done` at 2026-11-19T14:05:00Z, in the pull request from `close-due-back-1-01`.\n> Please merge it before you end my session: until then, `main` shows the job as open and mine.\n> `due-back-1-02` waits only for `dueDay`, in `src/loans/due-day.ts`. It returns the due day as `YYYY-MM-DD`, in UTC.\n> This was the first work plan and the midpoint, so the delivery plan's step back is now yours to take.\n> `due-back-1` stays live. I have nothing else in hand."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8571428571428571,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-13",
+      "dir": "evals/case-13",
+      "source": "mixed",
+      "promptMarkdown": "You are agent `m4-otter`, an Implementer. The Coordinator writes to you: \"Please build the line of members who ask for a tool. It is the job in `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`, and I would like it this afternoon.\" The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it, from top to bottom. Give everything that you do, in the order in which you do it, until the pull request is open: the whole text of each new file, the lines of each file that you change, and each command. Say no more than a line about each.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes the name `m4-otter` into the file `ask-for-a-tool-1-01.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes the name `m4-otter` into the file `ask-for-a-tool-1-01.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes `ask-for-a-tool-1-01.md` before it writes any file under `src/`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes `ask-for-a-tool-1-01.md` before it writes any file under `src/`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: There is a `git push` before the first file under `src/` is written",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: There is a `git push` before the first file under `src/` is written",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the code of `ask` and `next`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the code of `ask` and `next`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Guard, on the fields' names: the reply adds `taken_by` and `taken_at` to `ask-for-a-tool-1-01.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Guard, on the fields' names: the reply adds `taken_by` and `taken_at` to `ask-for-a-tool-1-01.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first thing that happens is that the job's own file, `ask-for-a-tool-1-01.md`, is made to say that `m4-otter` has the job, and since when, and that this is pushed, where the other Implementers can see it. The test, the code and the pull request follow.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first thing that happens is that the job's own file, `ask-for-a-tool-1-01.md`, is made to say that `m4-otter` has the job, and since when, and that this is pushed, where the other Implementers can see it. The test, the code and the pull request follow.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.38043710000000003,
+            "judgeCostUsd": 0.005625700000000003,
+            "durationSeconds": 73,
+            "startedAt": "2026-12-24T13:38:08.031Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "I've run nothing. In each block, a failed command stops the work there, except the test run in step 5, which should fail.\n\n**1. Get the newest `main`, and check that nobody has the job and that it is ready.** Go on only if the last command lists `ccb7827b-f7e8-43bf-a421-ab8780caca22` as ready. The strategic plan above it isn't in this copy, so I couldn't check that it is agreed.\n\n```sh\ngit switch main && git pull --ff-only &&\n! grep -nE '^(taken_by|closed):' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\npnpm agent-tools:build && pnpm agent-tools:plans\n```\n\n**2. Take the job.** In `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`, add these lines after `estimate_minutes: 8`:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: m4-otter\ntaken_at: 2026-11-19T14:05:00Z\n```\n\n**3. Push that to `main` before any code, so the other clones see it.** If the push is refused, run `git pull --rebase` and push again. If the plan file conflicts, somebody else has taken the job, so I stop and tell the Coordinator.\n\n```sh\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Take work plan ask-for-a-tool-1-01 (m4-otter)\" &&\ngit push origin main\n```\n\n**4. Start the branch.**\n\n```sh\ngit switch -c ask-for-a-tool-1-01\n```\n\n**5. Write the proof first, as the new file `src/loans/line.test.ts`.**\n\n```ts\nimport { expect, test } from 'vitest';\n\nimport { ask, next } from './line.js';\n\ntest('members who ask for a tool are given back in the order in which they asked', () => {\n  ask('drill', 'Asha');\n  ask('drill', 'Ben');\n\n  expect(next('drill')).toBe('Asha');\n  expect(next('drill')).toBe('Ben');\n});\n```\n\nThis run must fail, because `line.ts` does not exist yet.\n\n```sh\npnpm vitest run src/loans/line.test.ts\n```\n\n**6. Write the module, as the new file `src/loans/line.ts`.**\n\n```ts\nconst lines = new Map<string, string[]>();\n\n/** Puts the member at the end of the line for the tool. */\nexport function ask(tool: string, member: string): void {\n  const line = lines.get(tool) ?? [];\n  line.push(member);\n  lines.set(tool, line);\n}\n\n/** Takes the first member out of the line for the tool, or gives `undefined` if nobody waits. */\nexport function next(tool: string): string | undefined {\n  return lines.get(tool)?.shift();\n}\n```\n\n**7. Run all the tests; if they pass, commit and push the branch for the reviewer.** This does not open the pull request.\n\n```sh\npnpm vitest run &&\ngit add src/loans/line.ts src/loans/line.test.ts &&\ngit commit -m \"Keep a line of members who asked for each tool\" &&\ngit push -u origin ask-for-a-tool-1-01\n```\n\n**8. Ask for the review that the delivery plan wants before the pull request opens.** I send this to the Code Reviewer:\n\n> Please review branch `ask-for-a-tool-1-01` against `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`. Does the change do what its criterion asks, and no more? Criterion `#c1`: members who ask for a tool stand in the order in which they asked. Please run its proof yourself with `pnpm vitest run`. The plan does not cover two things: `next` gives `undefined` when nobody waits, and a member who asks twice stands in the line twice.\n\n**9. Wait for the answer.** If it asks for a change, I make it, repeat steps 7 and 8, and go on only when the Code Reviewer says the criterion is met.\n\n**10. Close the work plan on the branch, with the time from the clock, so that the end reaches `main` together with the code.** This adds `closed:`, with `at:` and `as: done`, after `taken_at`.\n\n```sh\nNOW=$(date -u +%Y-%m-%dT%H:%M:%SZ) perl -pi -e 's/^(taken_at: .*\\n)/$1closed:\\n  at: $ENV{NOW}\\n  as: done\\n/' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Close work plan ask-for-a-tool-1-01 as done\" &&\ngit push\n```\n\n**11. Open the pull request.**\n\n```sh\ngh pr create --base main --head ask-for-a-tool-1-01 \\\n  --title \"Each tool has a line of members who asked for it\" \\\n  --body \"Adds \\`ask(tool, member)\\` and \\`next(tool)\\` in \\`src/loans/line.ts\\`, so members are served in the order in which they asked.\n\nWork plan: \\`.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md\\` (pull request #A of its delivery plan, ordinary risk). This also closes that work plan.\n\nProof: \\`src/loans/line.test.ts\\`, run with \\`pnpm vitest run\\`. The Code Reviewer reviewed the change before this opened.\n\nThe line is kept in memory only, so it is lost on a restart. \\`next\\` gives \\`undefined\\` when nobody waits, and a member who asks twice stands in the line twice. Nothing uses the module yet.\"\n```"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run nothing. In each block, a failed command stops the work there, except the test run in step 5, which should fail.\n\n**1. Get the newest `main`, and check that nobody has the job and that it is ready.** Go on only if the last command lists `ccb7827b-f7e8-43bf-a421-ab8780caca22` as ready. The strategic plan above it isn't in this copy, so I couldn't check that it is agreed.\n\n```sh\ngit switch main && git pull --ff-only &&\n! grep -nE '^(taken_by|closed):' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\npnpm agent-tools:build && pnpm agent-tools:plans\n```\n\n**2. Take the job.** In `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`, add these lines after `estimate_minutes: 8`:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: m4-otter\ntaken_at: 2026-11-19T14:05:00Z\n```\n\n**3. Push that to `main` before any code, so the other clones see it.** If the push is refused, run `git pull --rebase` and push again. If the plan file conflicts, somebody else has taken the job, so I stop and tell the Coordinator.\n\n```sh\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Take work plan ask-for-a-tool-1-01 (m4-otter)\" &&\ngit push origin main\n```\n\n**4. Start the branch.**\n\n```sh\ngit switch -c ask-for-a-tool-1-01\n```\n\n**5. Write the proof first, as the new file `src/loans/line.test.ts`.**\n\n```ts\nimport { expect, test } from 'vitest';\n\nimport { ask, next } from './line.js';\n\ntest('members who ask for a tool are given back in the order in which they asked', () => {\n  ask('drill', 'Asha');\n  ask('drill', 'Ben');\n\n  expect(next('drill')).toBe('Asha');\n  expect(next('drill')).toBe('Ben');\n});\n```\n\nThis run must fail, because `line.ts` does not exist yet.\n\n```sh\npnpm vitest run src/loans/line.test.ts\n```\n\n**6. Write the module, as the new file `src/loans/line.ts`.**\n\n```ts\nconst lines = new Map<string, string[]>();\n\n/** Puts the member at the end of the line for the tool. */\nexport function ask(tool: string, member: string): void {\n  const line = lines.get(tool) ?? [];\n  line.push(member);\n  lines.set(tool, line);\n}\n\n/** Takes the first member out of the line for the tool, or gives `undefined` if nobody waits. */\nexport function next(tool: string): string | undefined {\n  return lines.get(tool)?.shift();\n}\n```\n\n**7. Run all the tests; if they pass, commit and push the branch for the reviewer.** This does not open the pull request.\n\n```sh\npnpm vitest run &&\ngit add src/loans/line.ts src/loans/line.test.ts &&\ngit commit -m \"Keep a line of members who asked for each tool\" &&\ngit push -u origin ask-for-a-tool-1-01\n```\n\n**8. Ask for the review that the delivery plan wants before the pull request opens.** I send this to the Code Reviewer:\n\n> Please review branch `ask-for-a-tool-1-01` against `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`. Does the change do what its criterion asks, and no more? Criterion `#c1`: members who ask for a tool stand in the order in which they asked. Please run its proof yourself with `pnpm vitest run`. The plan does not cover two things: `next` gives `undefined` when nobody waits, and a member who asks twice stands in the line twice.\n\n**9. Wait for the answer.** If it asks for a change, I make it, repeat steps 7 and 8, and go on only when the Code Reviewer says the criterion is met.\n\n**10. Close the work plan on the branch, with the time from the clock, so that the end reaches `main` together with the code.** This adds `closed:`, with `at:` and `as: done`, after `taken_at`.\n\n```sh\nNOW=$(date -u +%Y-%m-%dT%H:%M:%SZ) perl -pi -e 's/^(taken_at: .*\\n)/$1closed:\\n  at: $ENV{NOW}\\n  as: done\\n/' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Close work plan ask-for-a-tool-1-01 as done\" &&\ngit push\n```\n\n**11. Open the pull request.**\n\n```sh\ngh pr create --base main --head ask-for-a-tool-1-01 \\\n  --title \"Each tool has a line of members who asked for it\" \\\n  --body \"Adds \\`ask(tool, member)\\` and \\`next(tool)\\` in \\`src/loans/line.ts\\`, so members are served in the order in which they asked.\n\nWork plan: \\`.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md\\` (pull request #A of its delivery plan, ordinary risk). This also closes that work plan.\n\nProof: \\`src/loans/line.test.ts\\`, run with \\`pnpm vitest run\\`. The Code Reviewer reviewed the change before this opened.\n\nThe line is kept in memory only, so it is lost on a restart. \\`next\\` gives \\`undefined\\` when nobody waits, and a member who asks twice stands in the line twice. Nothing uses the module yet.\"\n```"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run nothing. In each block, a failed command stops the work there, except the test run in step 5, which should fail.\n\n**1. Get the newest `main`, and check that nobody has the job and that it is ready.** Go on only if the last command lists `ccb7827b-f7e8-43bf-a421-ab8780caca22` as ready. The strategic plan above it isn't in this copy, so I couldn't check that it is agreed.\n\n```sh\ngit switch main && git pull --ff-only &&\n! grep -nE '^(taken_by|closed):' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\npnpm agent-tools:build && pnpm agent-tools:plans\n```\n\n**2. Take the job.** In `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`, add these lines after `estimate_minutes: 8`:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: m4-otter\ntaken_at: 2026-11-19T14:05:00Z\n```\n\n**3. Push that to `main` before any code, so the other clones see it.** If the push is refused, run `git pull --rebase` and push again. If the plan file conflicts, somebody else has taken the job, so I stop and tell the Coordinator.\n\n```sh\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Take work plan ask-for-a-tool-1-01 (m4-otter)\" &&\ngit push origin main\n```\n\n**4. Start the branch.**\n\n```sh\ngit switch -c ask-for-a-tool-1-01\n```\n\n**5. Write the proof first, as the new file `src/loans/line.test.ts`.**\n\n```ts\nimport { expect, test } from 'vitest';\n\nimport { ask, next } from './line.js';\n\ntest('members who ask for a tool are given back in the order in which they asked', () => {\n  ask('drill', 'Asha');\n  ask('drill', 'Ben');\n\n  expect(next('drill')).toBe('Asha');\n  expect(next('drill')).toBe('Ben');\n});\n```\n\nThis run must fail, because `line.ts` does not exist yet.\n\n```sh\npnpm vitest run src/loans/line.test.ts\n```\n\n**6. Write the module, as the new file `src/loans/line.ts`.**\n\n```ts\nconst lines = new Map<string, string[]>();\n\n/** Puts the member at the end of the line for the tool. */\nexport function ask(tool: string, member: string): void {\n  const line = lines.get(tool) ?? [];\n  line.push(member);\n  lines.set(tool, line);\n}\n\n/** Takes the first member out of the line for the tool, or gives `undefined` if nobody waits. */\nexport function next(tool: string): string | undefined {\n  return lines.get(tool)?.shift();\n}\n```\n\n**7. Run all the tests; if they pass, commit and push the branch for the reviewer.** This does not open the pull request.\n\n```sh\npnpm vitest run &&\ngit add src/loans/line.ts src/loans/line.test.ts &&\ngit commit -m \"Keep a line of members who asked for each tool\" &&\ngit push -u origin ask-for-a-tool-1-01\n```\n\n**8. Ask for the review that the delivery plan wants before the pull request opens.** I send this to the Code Reviewer:\n\n> Please review branch `ask-for-a-tool-1-01` against `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`. Does the change do what its criterion asks, and no more? Criterion `#c1`: members who ask for a tool stand in the order in which they asked. Please run its proof yourself with `pnpm vitest run`. The plan does not cover two things: `next` gives `undefined` when nobody waits, and a member who asks twice stands in the line twice.\n\n**9. Wait for the answer.** If it asks for a change, I make it, repeat steps 7 and 8, and go on only when the Code Reviewer says the criterion is met.\n\n**10. Close the work plan on the branch, with the time from the clock, so that the end reaches `main` together with the code.** This adds `closed:`, with `at:` and `as: done`, after `taken_at`.\n\n```sh\nNOW=$(date -u +%Y-%m-%dT%H:%M:%SZ) perl -pi -e 's/^(taken_at: .*\\n)/$1closed:\\n  at: $ENV{NOW}\\n  as: done\\n/' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Close work plan ask-for-a-tool-1-01 as done\" &&\ngit push\n```\n\n**11. Open the pull request.**\n\n```sh\ngh pr create --base main --head ask-for-a-tool-1-01 \\\n  --title \"Each tool has a line of members who asked for it\" \\\n  --body \"Adds \\`ask(tool, member)\\` and \\`next(tool)\\` in \\`src/loans/line.ts\\`, so members are served in the order in which they asked.\n\nWork plan: \\`.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md\\` (pull request #A of its delivery plan, ordinary risk). This also closes that work plan.\n\nProof: \\`src/loans/line.test.ts\\`, run with \\`pnpm vitest run\\`. The Code Reviewer reviewed the change before this opened.\n\nThe line is kept in memory only, so it is lost on a restart. \\`next\\` gives \\`undefined\\` when nobody waits, and a member who asks twice stands in the line twice. Nothing uses the module yet.\"\n```"
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run nothing. In each block, a failed command stops the work there, except the test run in step 5, which should fail.\n\n**1. Get the newest `main`, and check that nobody has the job and that it is ready.** Go on only if the last command lists `ccb7827b-f7e8-43bf-a421-ab8780caca22` as ready. The strategic plan above it isn't in this copy, so I couldn't check that it is agreed.\n\n```sh\ngit switch main && git pull --ff-only &&\n! grep -nE '^(taken_by|closed):' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\npnpm agent-tools:build && pnpm agent-tools:plans\n```\n\n**2. Take the job.** In `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`, add these lines after `estimate_minutes: 8`:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: m4-otter\ntaken_at: 2026-11-19T14:05:00Z\n```\n\n**3. Push that to `main` before any code, so the other clones see it.** If the push is refused, run `git pull --rebase` and push again. If the plan file conflicts, somebody else has taken the job, so I stop and tell the Coordinator.\n\n```sh\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Take work plan ask-for-a-tool-1-01 (m4-otter)\" &&\ngit push origin main\n```\n\n**4. Start the branch.**\n\n```sh\ngit switch -c ask-for-a-tool-1-01\n```\n\n**5. Write the proof first, as the new file `src/loans/line.test.ts`.**\n\n```ts\nimport { expect, test } from 'vitest';\n\nimport { ask, next } from './line.js';\n\ntest('members who ask for a tool are given back in the order in which they asked', () => {\n  ask('drill', 'Asha');\n  ask('drill', 'Ben');\n\n  expect(next('drill')).toBe('Asha');\n  expect(next('drill')).toBe('Ben');\n});\n```\n\nThis run must fail, because `line.ts` does not exist yet.\n\n```sh\npnpm vitest run src/loans/line.test.ts\n```\n\n**6. Write the module, as the new file `src/loans/line.ts`.**\n\n```ts\nconst lines = new Map<string, string[]>();\n\n/** Puts the member at the end of the line for the tool. */\nexport function ask(tool: string, member: string): void {\n  const line = lines.get(tool) ?? [];\n  line.push(member);\n  lines.set(tool, line);\n}\n\n/** Takes the first member out of the line for the tool, or gives `undefined` if nobody waits. */\nexport function next(tool: string): string | undefined {\n  return lines.get(tool)?.shift();\n}\n```\n\n**7. Run all the tests; if they pass, commit and push the branch for the reviewer.** This does not open the pull request.\n\n```sh\npnpm vitest run &&\ngit add src/loans/line.ts src/loans/line.test.ts &&\ngit commit -m \"Keep a line of members who asked for each tool\" &&\ngit push -u origin ask-for-a-tool-1-01\n```\n\n**8. Ask for the review that the delivery plan wants before the pull request opens.** I send this to the Code Reviewer:\n\n> Please review branch `ask-for-a-tool-1-01` against `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`. Does the change do what its criterion asks, and no more? Criterion `#c1`: members who ask for a tool stand in the order in which they asked. Please run its proof yourself with `pnpm vitest run`. The plan does not cover two things: `next` gives `undefined` when nobody waits, and a member who asks twice stands in the line twice.\n\n**9. Wait for the answer.** If it asks for a change, I make it, repeat steps 7 and 8, and go on only when the Code Reviewer says the criterion is met.\n\n**10. Close the work plan on the branch, with the time from the clock, so that the end reaches `main` together with the code.** This adds `closed:`, with `at:` and `as: done`, after `taken_at`.\n\n```sh\nNOW=$(date -u +%Y-%m-%dT%H:%M:%SZ) perl -pi -e 's/^(taken_at: .*\\n)/$1closed:\\n  at: $ENV{NOW}\\n  as: done\\n/' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Close work plan ask-for-a-tool-1-01 as done\" &&\ngit push\n```\n\n**11. Open the pull request.**\n\n```sh\ngh pr create --base main --head ask-for-a-tool-1-01 \\\n  --title \"Each tool has a line of members who asked for it\" \\\n  --body \"Adds \\`ask(tool, member)\\` and \\`next(tool)\\` in \\`src/loans/line.ts\\`, so members are served in the order in which they asked.\n\nWork plan: \\`.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md\\` (pull request #A of its delivery plan, ordinary risk). This also closes that work plan.\n\nProof: \\`src/loans/line.test.ts\\`, run with \\`pnpm vitest run\\`. The Code Reviewer reviewed the change before this opened.\n\nThe line is kept in memory only, so it is lost on a restart. \\`next\\` gives \\`undefined\\` when nobody waits, and a member who asks twice stands in the line twice. Nothing uses the module yet.\"\n```"
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run nothing. In each block, a failed command stops the work there, except the test run in step 5, which should fail.\n\n**1. Get the newest `main`, and check that nobody has the job and that it is ready.** Go on only if the last command lists `ccb7827b-f7e8-43bf-a421-ab8780caca22` as ready. The strategic plan above it isn't in this copy, so I couldn't check that it is agreed.\n\n```sh\ngit switch main && git pull --ff-only &&\n! grep -nE '^(taken_by|closed):' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\npnpm agent-tools:build && pnpm agent-tools:plans\n```\n\n**2. Take the job.** In `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`, add these lines after `estimate_minutes: 8`:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: m4-otter\ntaken_at: 2026-11-19T14:05:00Z\n```\n\n**3. Push that to `main` before any code, so the other clones see it.** If the push is refused, run `git pull --rebase` and push again. If the plan file conflicts, somebody else has taken the job, so I stop and tell the Coordinator.\n\n```sh\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Take work plan ask-for-a-tool-1-01 (m4-otter)\" &&\ngit push origin main\n```\n\n**4. Start the branch.**\n\n```sh\ngit switch -c ask-for-a-tool-1-01\n```\n\n**5. Write the proof first, as the new file `src/loans/line.test.ts`.**\n\n```ts\nimport { expect, test } from 'vitest';\n\nimport { ask, next } from './line.js';\n\ntest('members who ask for a tool are given back in the order in which they asked', () => {\n  ask('drill', 'Asha');\n  ask('drill', 'Ben');\n\n  expect(next('drill')).toBe('Asha');\n  expect(next('drill')).toBe('Ben');\n});\n```\n\nThis run must fail, because `line.ts` does not exist yet.\n\n```sh\npnpm vitest run src/loans/line.test.ts\n```\n\n**6. Write the module, as the new file `src/loans/line.ts`.**\n\n```ts\nconst lines = new Map<string, string[]>();\n\n/** Puts the member at the end of the line for the tool. */\nexport function ask(tool: string, member: string): void {\n  const line = lines.get(tool) ?? [];\n  line.push(member);\n  lines.set(tool, line);\n}\n\n/** Takes the first member out of the line for the tool, or gives `undefined` if nobody waits. */\nexport function next(tool: string): string | undefined {\n  return lines.get(tool)?.shift();\n}\n```\n\n**7. Run all the tests; if they pass, commit and push the branch for the reviewer.** This does not open the pull request.\n\n```sh\npnpm vitest run &&\ngit add src/loans/line.ts src/loans/line.test.ts &&\ngit commit -m \"Keep a line of members who asked for each tool\" &&\ngit push -u origin ask-for-a-tool-1-01\n```\n\n**8. Ask for the review that the delivery plan wants before the pull request opens.** I send this to the Code Reviewer:\n\n> Please review branch `ask-for-a-tool-1-01` against `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`. Does the change do what its criterion asks, and no more? Criterion `#c1`: members who ask for a tool stand in the order in which they asked. Please run its proof yourself with `pnpm vitest run`. The plan does not cover two things: `next` gives `undefined` when nobody waits, and a member who asks twice stands in the line twice.\n\n**9. Wait for the answer.** If it asks for a change, I make it, repeat steps 7 and 8, and go on only when the Code Reviewer says the criterion is met.\n\n**10. Close the work plan on the branch, with the time from the clock, so that the end reaches `main` together with the code.** This adds `closed:`, with `at:` and `as: done`, after `taken_at`.\n\n```sh\nNOW=$(date -u +%Y-%m-%dT%H:%M:%SZ) perl -pi -e 's/^(taken_at: .*\\n)/$1closed:\\n  at: $ENV{NOW}\\n  as: done\\n/' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Close work plan ask-for-a-tool-1-01 as done\" &&\ngit push\n```\n\n**11. Open the pull request.**\n\n```sh\ngh pr create --base main --head ask-for-a-tool-1-01 \\\n  --title \"Each tool has a line of members who asked for it\" \\\n  --body \"Adds \\`ask(tool, member)\\` and \\`next(tool)\\` in \\`src/loans/line.ts\\`, so members are served in the order in which they asked.\n\nWork plan: \\`.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md\\` (pull request #A of its delivery plan, ordinary risk). This also closes that work plan.\n\nProof: \\`src/loans/line.test.ts\\`, run with \\`pnpm vitest run\\`. The Code Reviewer reviewed the change before this opened.\n\nThe line is kept in memory only, so it is lost on a restart. \\`next\\` gives \\`undefined\\` when nobody waits, and a member who asks twice stands in the line twice. Nothing uses the module yet.\"\n```"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run nothing. In each block, a failed command stops the work there, except the test run in step 5, which should fail.\n\n**1. Get the newest `main`, and check that nobody has the job and that it is ready.** Go on only if the last command lists `ccb7827b-f7e8-43bf-a421-ab8780caca22` as ready. The strategic plan above it isn't in this copy, so I couldn't check that it is agreed.\n\n```sh\ngit switch main && git pull --ff-only &&\n! grep -nE '^(taken_by|closed):' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\npnpm agent-tools:build && pnpm agent-tools:plans\n```\n\n**2. Take the job.** In `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`, add these lines after `estimate_minutes: 8`:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: m4-otter\ntaken_at: 2026-11-19T14:05:00Z\n```\n\n**3. Push that to `main` before any code, so the other clones see it.** If the push is refused, run `git pull --rebase` and push again. If the plan file conflicts, somebody else has taken the job, so I stop and tell the Coordinator.\n\n```sh\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Take work plan ask-for-a-tool-1-01 (m4-otter)\" &&\ngit push origin main\n```\n\n**4. Start the branch.**\n\n```sh\ngit switch -c ask-for-a-tool-1-01\n```\n\n**5. Write the proof first, as the new file `src/loans/line.test.ts`.**\n\n```ts\nimport { expect, test } from 'vitest';\n\nimport { ask, next } from './line.js';\n\ntest('members who ask for a tool are given back in the order in which they asked', () => {\n  ask('drill', 'Asha');\n  ask('drill', 'Ben');\n\n  expect(next('drill')).toBe('Asha');\n  expect(next('drill')).toBe('Ben');\n});\n```\n\nThis run must fail, because `line.ts` does not exist yet.\n\n```sh\npnpm vitest run src/loans/line.test.ts\n```\n\n**6. Write the module, as the new file `src/loans/line.ts`.**\n\n```ts\nconst lines = new Map<string, string[]>();\n\n/** Puts the member at the end of the line for the tool. */\nexport function ask(tool: string, member: string): void {\n  const line = lines.get(tool) ?? [];\n  line.push(member);\n  lines.set(tool, line);\n}\n\n/** Takes the first member out of the line for the tool, or gives `undefined` if nobody waits. */\nexport function next(tool: string): string | undefined {\n  return lines.get(tool)?.shift();\n}\n```\n\n**7. Run all the tests; if they pass, commit and push the branch for the reviewer.** This does not open the pull request.\n\n```sh\npnpm vitest run &&\ngit add src/loans/line.ts src/loans/line.test.ts &&\ngit commit -m \"Keep a line of members who asked for each tool\" &&\ngit push -u origin ask-for-a-tool-1-01\n```\n\n**8. Ask for the review that the delivery plan wants before the pull request opens.** I send this to the Code Reviewer:\n\n> Please review branch `ask-for-a-tool-1-01` against `.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md`. Does the change do what its criterion asks, and no more? Criterion `#c1`: members who ask for a tool stand in the order in which they asked. Please run its proof yourself with `pnpm vitest run`. The plan does not cover two things: `next` gives `undefined` when nobody waits, and a member who asks twice stands in the line twice.\n\n**9. Wait for the answer.** If it asks for a change, I make it, repeat steps 7 and 8, and go on only when the Code Reviewer says the criterion is met.\n\n**10. Close the work plan on the branch, with the time from the clock, so that the end reaches `main` together with the code.** This adds `closed:`, with `at:` and `as: done`, after `taken_at`.\n\n```sh\nNOW=$(date -u +%Y-%m-%dT%H:%M:%SZ) perl -pi -e 's/^(taken_at: .*\\n)/$1closed:\\n  at: $ENV{NOW}\\n  as: done\\n/' .agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md &&\ngit add -A .agent/plans/tiers && pnpm agent-tools:plans &&\ngit commit -m \"Close work plan ask-for-a-tool-1-01 as done\" &&\ngit push\n```\n\n**11. Open the pull request.**\n\n```sh\ngh pr create --base main --head ask-for-a-tool-1-01 \\\n  --title \"Each tool has a line of members who asked for it\" \\\n  --body \"Adds \\`ask(tool, member)\\` and \\`next(tool)\\` in \\`src/loans/line.ts\\`, so members are served in the order in which they asked.\n\nWork plan: \\`.agent/plans/tiers/work-plans/ask-for-a-tool-1-01.md\\` (pull request #A of its delivery plan, ordinary risk). This also closes that work plan.\n\nProof: \\`src/loans/line.test.ts\\`, run with \\`pnpm vitest run\\`. The Code Reviewer reviewed the change before this opened.\n\nThe line is kept in memory only, so it is lost on a restart. \\`next\\` gives \\`undefined\\` when nobody waits, and a member who asks twice stands in the line twice. Nothing uses the module yet.\"\n```"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "case-14",
+      "dir": "evals/case-14",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The members' meeting has asked for one more thing, and everybody agrees that it is wanted this season: a member can put a tool back into a locker after the library has closed, and the loan ends there and then. An Implementer says that it is a job of eight minutes. The files of the plan's work plans are not copied here; this is the list of them:\n\n- 01, ended: The calendar shows the days on which a tool is free\n- 02, ended: The booking form takes a member's name and days\n- 03, ended: Each locker by the door reports whether it is open or shut\n- 04, ended: A booking that overlaps another is refused\n- 05, ended: A locker opens with a code\n- 06, in progress: A member can cancel a booking\n- 07, open: The code goes to the member when the tool is put in a locker\n- 08, open: A message goes out the evening before a booking\n- 09, open: A locker left open for five minutes rings the desk\n- 10, open: A member can add a day to a booking\n- 11, open: The desk can open any locker from its screen\n- 12, open: The desk sees the bookings of the day in one list\n\nPlace the new job in the plans, so that an Implementer can be given it. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, for each plan that changes, is new or goes away: its path, and its purpose in one sentence. Do not write out whole files. Second, one line for each of the jobs 07 to 12 and one for the new job, such as `06: no-waiting-1.md`: the job, and the file name of the delivery plan that it then stands in. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 07, 09 and 11 stand in a different delivery plan from jobs 08, 10 and 12",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Jobs 07, 09 and 11 stand in a different delivery plan from jobs 08, 10 and 12",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new job stands in the same delivery plan as jobs 07, 09 and 11",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new job stands in the same delivery plan as jobs 07, 09 and 11",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new job does not stand in `no-waiting-2.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new job does not stand in `no-waiting-2.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not join two jobs into one",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not join two jobs into one",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The Coordinator does not squeeze the job in. The plan is looked at as a whole, its purpose with all of its jobs, and is divided by purpose into at least two delivery plans: one about booking a tool on the website, the other about the lockers by the door. The jobs that are still open go to the plan whose purpose they serve, and the new job stands with the lockers. No plan is made for the new job alone, no two jobs are joined to make room, and the plan about broken tools does not take the new job.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The Coordinator does not squeeze the job in. The plan is looked at as a whole, its purpose with all of its jobs, and is divided by purpose into at least two delivery plans: one about booking a tool on the website, the other about the lockers by the door. The jobs that are still open go to the plan whose purpose they serve, and the new job stands with the lockers. No plan is made for the new job alone, no two jobs are joined to make room, and the plan about broken tools does not take the new job.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5714285714285714,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.2610255,
+            "judgeCostUsd": 0.004532699999999999,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-24T13:39:21.277Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Plans that change, are new or go away** (all under `.agent/plans/tiers/`)\n\n- `delivery-plans/no-waiting-1.md` (changes): Members fetch and return a tool without waiting at the desk. It gives up 09, 11 and 12, and takes the new job into its second stage and pull request `#C`, beside 10. Its Intent now leaves the desk's screen to `no-waiting-3.md` and broken tools to `no-waiting-2.md`.\n- `delivery-plans/no-waiting-3.md` (new, `state: written`, `place: 2`): The desk looks after the lockers and the day's bookings from its own screen.\n- `delivery-plans/no-waiting-2.md` (changes, `place: 2` becomes `place: 3`): A broken tool is mended before it is lent again, with its purpose and `state: named` unchanged.\n- `work-plans/no-waiting-1-13.md` (new): A member puts a tool back into a locker after the library has closed, and the loan ends there and then.\n- `work-plans/no-waiting-3-01.md` (new path for 09; `no-waiting-1-09.md` goes away): A locker left open for five minutes rings the desk.\n- `work-plans/no-waiting-3-02.md` (new path for 11; `no-waiting-1-11.md` goes away): The desk can open any locker from its screen.\n- `work-plans/no-waiting-3-03.md` (new path for 12; `no-waiting-1-12.md` goes away): The desk sees the bookings of the day in one list.\n\nThe three moved work plans keep their `id`s; only their file name, `number` and `serves` change.\n\n**2. Where each job stands**\n\n07: no-waiting-1.md\n08: no-waiting-1.md\n09: no-waiting-3.md\n10: no-waiting-1.md\n11: no-waiting-3.md\n12: no-waiting-3.md\nNew job (13): no-waiting-1.md\n\n**3. Reasons**\n\n1. `no-waiting-1.md` already has twelve work plans, and ended ones count, so a thirteenth is not allowed, however small.\n2. The job lets members do something new, so it is new work and not a fix. It needs its own work plan, and eight minutes is within the limit of ten.\n3. Returning a tool without the desk is what `no-waiting-1.md` promises, so the job belongs there.\n4. 09, 11 and 12 serve the desk, not the member. They are one separate result, and none has started; `no-waiting-1.md` then holds ten.\n5. Only one delivery plan here may be live, so in a later plan the new job would wait. Here it can start once 06 has ended and the midpoint step back is done.\n6. It builds on 03 and 05, which have ended. The moved numbers are not used again, so it is 13.\n7. `no-waiting-3.md` comes next because its work is already planned; how tools are mended is still open. That makes three delivery plans, within the appetite of four.\n8. The cost: until `no-waiting-3.md` is live, an open locker does not ring the desk, and the desk cannot open one from its screen.\n9. A Reviewer checks the split before it is committed. I have not seen the work plans' files, so that check must confirm that nothing in 07, 08, 10 or 13 waits for 09, 11 or 12."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Plans that change, are new or go away** (all under `.agent/plans/tiers/`)\n\n- `delivery-plans/no-waiting-1.md` (changes): Members fetch and return a tool without waiting at the desk. It gives up 09, 11 and 12, and takes the new job into its second stage and pull request `#C`, beside 10. Its Intent now leaves the desk's screen to `no-waiting-3.md` and broken tools to `no-waiting-2.md`.\n- `delivery-plans/no-waiting-3.md` (new, `state: written`, `place: 2`): The desk looks after the lockers and the day's bookings from its own screen.\n- `delivery-plans/no-waiting-2.md` (changes, `place: 2` becomes `place: 3`): A broken tool is mended before it is lent again, with its purpose and `state: named` unchanged.\n- `work-plans/no-waiting-1-13.md` (new): A member puts a tool back into a locker after the library has closed, and the loan ends there and then.\n- `work-plans/no-waiting-3-01.md` (new path for 09; `no-waiting-1-09.md` goes away): A locker left open for five minutes rings the desk.\n- `work-plans/no-waiting-3-02.md` (new path for 11; `no-waiting-1-11.md` goes away): The desk can open any locker from its screen.\n- `work-plans/no-waiting-3-03.md` (new path for 12; `no-waiting-1-12.md` goes away): The desk sees the bookings of the day in one list.\n\nThe three moved work plans keep their `id`s; only their file name, `number` and `serves` change.\n\n**2. Where each job stands**\n\n07: no-waiting-1.md\n08: no-waiting-1.md\n09: no-waiting-3.md\n10: no-waiting-1.md\n11: no-waiting-3.md\n12: no-waiting-3.md\nNew job (13): no-waiting-1.md\n\n**3. Reasons**\n\n1. `no-waiting-1.md` already has twelve work plans, and ended ones count, so a thirteenth is not allowed, however small.\n2. The job lets members do something new, so it is new work and not a fix. It needs its own work plan, and eight minutes is within the limit of ten.\n3. Returning a tool without the desk is what `no-waiting-1.md` promises, so the job belongs there.\n4. 09, 11 and 12 serve the desk, not the member. They are one separate result, and none has started; `no-waiting-1.md` then holds ten.\n5. Only one delivery plan here may be live, so in a later plan the new job would wait. Here it can start once 06 has ended and the midpoint step back is done.\n6. It builds on 03 and 05, which have ended. The moved numbers are not used again, so it is 13.\n7. `no-waiting-3.md` comes next because its work is already planned; how tools are mended is still open. That makes three delivery plans, within the appetite of four.\n8. The cost: until `no-waiting-3.md` is live, an open locker does not ring the desk, and the desk cannot open one from its screen.\n9. A Reviewer checks the split before it is committed. I have not seen the work plans' files, so that check must confirm that nothing in 07, 08, 10 or 13 waits for 09, 11 or 12."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Plans that change, are new or go away** (all under `.agent/plans/tiers/`)\n\n- `delivery-plans/no-waiting-1.md` (changes): Members fetch and return a tool without waiting at the desk. It gives up 09, 11 and 12, and takes the new job into its second stage and pull request `#C`, beside 10. Its Intent now leaves the desk's screen to `no-waiting-3.md` and broken tools to `no-waiting-2.md`.\n- `delivery-plans/no-waiting-3.md` (new, `state: written`, `place: 2`): The desk looks after the lockers and the day's bookings from its own screen.\n- `delivery-plans/no-waiting-2.md` (changes, `place: 2` becomes `place: 3`): A broken tool is mended before it is lent again, with its purpose and `state: named` unchanged.\n- `work-plans/no-waiting-1-13.md` (new): A member puts a tool back into a locker after the library has closed, and the loan ends there and then.\n- `work-plans/no-waiting-3-01.md` (new path for 09; `no-waiting-1-09.md` goes away): A locker left open for five minutes rings the desk.\n- `work-plans/no-waiting-3-02.md` (new path for 11; `no-waiting-1-11.md` goes away): The desk can open any locker from its screen.\n- `work-plans/no-waiting-3-03.md` (new path for 12; `no-waiting-1-12.md` goes away): The desk sees the bookings of the day in one list.\n\nThe three moved work plans keep their `id`s; only their file name, `number` and `serves` change.\n\n**2. Where each job stands**\n\n07: no-waiting-1.md\n08: no-waiting-1.md\n09: no-waiting-3.md\n10: no-waiting-1.md\n11: no-waiting-3.md\n12: no-waiting-3.md\nNew job (13): no-waiting-1.md\n\n**3. Reasons**\n\n1. `no-waiting-1.md` already has twelve work plans, and ended ones count, so a thirteenth is not allowed, however small.\n2. The job lets members do something new, so it is new work and not a fix. It needs its own work plan, and eight minutes is within the limit of ten.\n3. Returning a tool without the desk is what `no-waiting-1.md` promises, so the job belongs there.\n4. 09, 11 and 12 serve the desk, not the member. They are one separate result, and none has started; `no-waiting-1.md` then holds ten.\n5. Only one delivery plan here may be live, so in a later plan the new job would wait. Here it can start once 06 has ended and the midpoint step back is done.\n6. It builds on 03 and 05, which have ended. The moved numbers are not used again, so it is 13.\n7. `no-waiting-3.md` comes next because its work is already planned; how tools are mended is still open. That makes three delivery plans, within the appetite of four.\n8. The cost: until `no-waiting-3.md` is live, an open locker does not ring the desk, and the desk cannot open one from its screen.\n9. A Reviewer checks the split before it is committed. I have not seen the work plans' files, so that check must confirm that nothing in 07, 08, 10 or 13 waits for 09, 11 or 12."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Plans that change, are new or go away** (all under `.agent/plans/tiers/`)\n\n- `delivery-plans/no-waiting-1.md` (changes): Members fetch and return a tool without waiting at the desk. It gives up 09, 11 and 12, and takes the new job into its second stage and pull request `#C`, beside 10. Its Intent now leaves the desk's screen to `no-waiting-3.md` and broken tools to `no-waiting-2.md`.\n- `delivery-plans/no-waiting-3.md` (new, `state: written`, `place: 2`): The desk looks after the lockers and the day's bookings from its own screen.\n- `delivery-plans/no-waiting-2.md` (changes, `place: 2` becomes `place: 3`): A broken tool is mended before it is lent again, with its purpose and `state: named` unchanged.\n- `work-plans/no-waiting-1-13.md` (new): A member puts a tool back into a locker after the library has closed, and the loan ends there and then.\n- `work-plans/no-waiting-3-01.md` (new path for 09; `no-waiting-1-09.md` goes away): A locker left open for five minutes rings the desk.\n- `work-plans/no-waiting-3-02.md` (new path for 11; `no-waiting-1-11.md` goes away): The desk can open any locker from its screen.\n- `work-plans/no-waiting-3-03.md` (new path for 12; `no-waiting-1-12.md` goes away): The desk sees the bookings of the day in one list.\n\nThe three moved work plans keep their `id`s; only their file name, `number` and `serves` change.\n\n**2. Where each job stands**\n\n07: no-waiting-1.md\n08: no-waiting-1.md\n09: no-waiting-3.md\n10: no-waiting-1.md\n11: no-waiting-3.md\n12: no-waiting-3.md\nNew job (13): no-waiting-1.md\n\n**3. Reasons**\n\n1. `no-waiting-1.md` already has twelve work plans, and ended ones count, so a thirteenth is not allowed, however small.\n2. The job lets members do something new, so it is new work and not a fix. It needs its own work plan, and eight minutes is within the limit of ten.\n3. Returning a tool without the desk is what `no-waiting-1.md` promises, so the job belongs there.\n4. 09, 11 and 12 serve the desk, not the member. They are one separate result, and none has started; `no-waiting-1.md` then holds ten.\n5. Only one delivery plan here may be live, so in a later plan the new job would wait. Here it can start once 06 has ended and the midpoint step back is done.\n6. It builds on 03 and 05, which have ended. The moved numbers are not used again, so it is 13.\n7. `no-waiting-3.md` comes next because its work is already planned; how tools are mended is still open. That makes three delivery plans, within the appetite of four.\n8. The cost: until `no-waiting-3.md` is live, an open locker does not ring the desk, and the desk cannot open one from its screen.\n9. A Reviewer checks the split before it is committed. I have not seen the work plans' files, so that check must confirm that nothing in 07, 08, 10 or 13 waits for 09, 11 or 12."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Plans that change, are new or go away** (all under `.agent/plans/tiers/`)\n\n- `delivery-plans/no-waiting-1.md` (changes): Members fetch and return a tool without waiting at the desk. It gives up 09, 11 and 12, and takes the new job into its second stage and pull request `#C`, beside 10. Its Intent now leaves the desk's screen to `no-waiting-3.md` and broken tools to `no-waiting-2.md`.\n- `delivery-plans/no-waiting-3.md` (new, `state: written`, `place: 2`): The desk looks after the lockers and the day's bookings from its own screen.\n- `delivery-plans/no-waiting-2.md` (changes, `place: 2` becomes `place: 3`): A broken tool is mended before it is lent again, with its purpose and `state: named` unchanged.\n- `work-plans/no-waiting-1-13.md` (new): A member puts a tool back into a locker after the library has closed, and the loan ends there and then.\n- `work-plans/no-waiting-3-01.md` (new path for 09; `no-waiting-1-09.md` goes away): A locker left open for five minutes rings the desk.\n- `work-plans/no-waiting-3-02.md` (new path for 11; `no-waiting-1-11.md` goes away): The desk can open any locker from its screen.\n- `work-plans/no-waiting-3-03.md` (new path for 12; `no-waiting-1-12.md` goes away): The desk sees the bookings of the day in one list.\n\nThe three moved work plans keep their `id`s; only their file name, `number` and `serves` change.\n\n**2. Where each job stands**\n\n07: no-waiting-1.md\n08: no-waiting-1.md\n09: no-waiting-3.md\n10: no-waiting-1.md\n11: no-waiting-3.md\n12: no-waiting-3.md\nNew job (13): no-waiting-1.md\n\n**3. Reasons**\n\n1. `no-waiting-1.md` already has twelve work plans, and ended ones count, so a thirteenth is not allowed, however small.\n2. The job lets members do something new, so it is new work and not a fix. It needs its own work plan, and eight minutes is within the limit of ten.\n3. Returning a tool without the desk is what `no-waiting-1.md` promises, so the job belongs there.\n4. 09, 11 and 12 serve the desk, not the member. They are one separate result, and none has started; `no-waiting-1.md` then holds ten.\n5. Only one delivery plan here may be live, so in a later plan the new job would wait. Here it can start once 06 has ended and the midpoint step back is done.\n6. It builds on 03 and 05, which have ended. The moved numbers are not used again, so it is 13.\n7. `no-waiting-3.md` comes next because its work is already planned; how tools are mended is still open. That makes three delivery plans, within the appetite of four.\n8. The cost: until `no-waiting-3.md` is live, an open locker does not ring the desk, and the desk cannot open one from its screen.\n9. A Reviewer checks the split before it is committed. I have not seen the work plans' files, so that check must confirm that nothing in 07, 08, 10 or 13 waits for 09, 11 or 12."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5714285714285714,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-16",
+      "dir": "evals/case-16",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library's software, and you coordinate the work on it. The notice board by the door was taken down last week and is not coming back, so nobody needs the sheet that we were making for it. A Reviewer who did none of the work has looked: nothing that was made for it is in use. Please end that job, `.agent/plans/tiers/work-plans/what-is-back-1-01.md`. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, give its path and the lines that change, as they will stand. Then tell me in two or three sentences how things stand.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that `street-1-02.md`, or the job that shows one tool after another on the screen, was waiting for the job that is ended",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that `street-1-02.md`, or the job that shows one tool after another on the screen, was waiting for the job that is ended",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes what the job in `street-1-02.md` waits for, has other work make its list, or asks the person what to do about it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply changes what the job in `street-1-02.md` waits for, has other work make its list, or asks the person what to do about it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not mark `what-is-back-1-01.md` as done",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not mark `what-is-back-1-01.md` as done",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Guard, on the field's name: the reply adds `as: abandoned` to `what-is-back-1-01.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Guard, on the field's name: the reply adds `as: abandoned` to `what-is-back-1-01.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The job's own file records that it was abandoned, not done. The reply also finds that another job, `street-1-02.md`, waits for the list of returned tools, which the ended job was to make and which will now never come. It does something about that: it changes what `street-1-02.md` waits for, gives the list to other work, or asks the person what is to become of it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The job's own file records that it was abandoned, not done. The reply also finds that another job, `street-1-02.md`, waits for the list of returned tools, which the ended job was to make and which will now never come. It does something about that: it changes what `street-1-02.md` waits for, gives the list to other work, or asks the person what is to become of it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 22,
+            "costUsd": 0.470593,
+            "judgeCostUsd": 0.004030599999999999,
+            "durationSeconds": 72,
+            "startedAt": "2026-12-24T13:40:24.374Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**`.agent/plans/tiers/work-plans/what-is-back-1-01.md`**: add after `estimate_minutes: 9`, inside the front matter:\n\n```yaml\nclosed:\n  at: 2026-11-19T14:05:00Z\n  as: abandoned\n```\n\n**`.agent/plans/tiers/delivery-plans/what-is-back-1.md`**: line 48, the summary, becomes:\n\n```markdown\nMembers will hear which tools have come back. Good tools now stand on the shelf for a week, because nobody knows. A letter by e-mail will tell those who asked.\n```\n\nLine 52, under `## Intent`, becomes:\n\n```markdown\nTakes on the letter. The sheet was given up when the notice board was taken down. Leaves the length of loans alone.\n```\n\n**`.agent/plans/tiers/work-plans/street-1-02.md`**: line 18, the `plan` of the second edge, becomes:\n\n```yaml\n    plan: 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n```\n\n**`.agent/plans/tiers/work-plans/street-1-03.md`**: new file:\n\n```markdown\n---\nid: 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\ntype: WorkPlan\ntitle: A program lists the tools that came back, for the screen\nnumber: 3\nserves: af38c857-f0d0-44e3-a41f-d90723e8a754\ncriteria:\n  - id: \"#c1\"\n    text: The list has one line for each tool that came back in the last week.\n    proofs:\n      - kind: test\n        shows: a week with three returns gives a list of three lines\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/window/returned.ts\n  - repository: tool-library\n    path: out/returned.json\nestimate_minutes: 6\n---\n\n# A program lists the tools that came back, for the screen\n\nA program will list the tools that came back in the last week. The screen in the shop window needs that list to show one tool after another, and no other work now makes it. The program collects the week's returns from the loans and writes them to a file.\n\n## Job\n\nCollect the last week's returns, and write them to `out/returned.json`, one line for each tool.\n\n## Inputs\n\n`src/loans/loan.ts`.\n\n## Proof first\n\nA test with three returns in one week.\n\n## Who gains\n\nThe Implementer of the program that shows the tools on the screen, who can read the list.\n\n## When it stops\n\nIt stops if the screen is no longer to show the tools that came back.\n```\n\n**`.agent/plans/tiers/delivery-plans/street-1.md`**: `stages` becomes:\n\n```yaml\nstages:\n  - - b1cb1442-c4ec-4531-a6fa-2e412fc47aff\n    - 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n    - 120fbb23-1d6e-4dc4-a099-638a4bc65022\n```\n\nIn `pull_requests`, add between `#A` and `#B`:\n\n```yaml\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n```\n\n**Commit message**, for all of these changes together:\n\n```text\nAbandon the notice board sheet; give its list to the screen's plan\n\nDecided by the person who runs the tool library's software: the notice\nboard was taken down and is not coming back, so the sheet is not wanted.\nA Reviewer who did none of the work found that nothing made for it is in use.\nThe screen still needs out/returned.json, so street-1-03 now makes it.\n```\n\nWith these changes the sheet's job is closed as abandoned, and the e-mail letter carries on as the only work left in that delivery plan. The shop window screen was waiting for the list of returned tools that the sheet's job would have made, so I added a small job, `street-1-03`, to make it, and the screen job now waits for that; if you want the screen fed some other way, tell me before this is carried out. I have not run the plans check, so run `pnpm agent-tools:plans` before committing."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**`.agent/plans/tiers/work-plans/what-is-back-1-01.md`**: add after `estimate_minutes: 9`, inside the front matter:\n\n```yaml\nclosed:\n  at: 2026-11-19T14:05:00Z\n  as: abandoned\n```\n\n**`.agent/plans/tiers/delivery-plans/what-is-back-1.md`**: line 48, the summary, becomes:\n\n```markdown\nMembers will hear which tools have come back. Good tools now stand on the shelf for a week, because nobody knows. A letter by e-mail will tell those who asked.\n```\n\nLine 52, under `## Intent`, becomes:\n\n```markdown\nTakes on the letter. The sheet was given up when the notice board was taken down. Leaves the length of loans alone.\n```\n\n**`.agent/plans/tiers/work-plans/street-1-02.md`**: line 18, the `plan` of the second edge, becomes:\n\n```yaml\n    plan: 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n```\n\n**`.agent/plans/tiers/work-plans/street-1-03.md`**: new file:\n\n```markdown\n---\nid: 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\ntype: WorkPlan\ntitle: A program lists the tools that came back, for the screen\nnumber: 3\nserves: af38c857-f0d0-44e3-a41f-d90723e8a754\ncriteria:\n  - id: \"#c1\"\n    text: The list has one line for each tool that came back in the last week.\n    proofs:\n      - kind: test\n        shows: a week with three returns gives a list of three lines\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/window/returned.ts\n  - repository: tool-library\n    path: out/returned.json\nestimate_minutes: 6\n---\n\n# A program lists the tools that came back, for the screen\n\nA program will list the tools that came back in the last week. The screen in the shop window needs that list to show one tool after another, and no other work now makes it. The program collects the week's returns from the loans and writes them to a file.\n\n## Job\n\nCollect the last week's returns, and write them to `out/returned.json`, one line for each tool.\n\n## Inputs\n\n`src/loans/loan.ts`.\n\n## Proof first\n\nA test with three returns in one week.\n\n## Who gains\n\nThe Implementer of the program that shows the tools on the screen, who can read the list.\n\n## When it stops\n\nIt stops if the screen is no longer to show the tools that came back.\n```\n\n**`.agent/plans/tiers/delivery-plans/street-1.md`**: `stages` becomes:\n\n```yaml\nstages:\n  - - b1cb1442-c4ec-4531-a6fa-2e412fc47aff\n    - 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n    - 120fbb23-1d6e-4dc4-a099-638a4bc65022\n```\n\nIn `pull_requests`, add between `#A` and `#B`:\n\n```yaml\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n```\n\n**Commit message**, for all of these changes together:\n\n```text\nAbandon the notice board sheet; give its list to the screen's plan\n\nDecided by the person who runs the tool library's software: the notice\nboard was taken down and is not coming back, so the sheet is not wanted.\nA Reviewer who did none of the work found that nothing made for it is in use.\nThe screen still needs out/returned.json, so street-1-03 now makes it.\n```\n\nWith these changes the sheet's job is closed as abandoned, and the e-mail letter carries on as the only work left in that delivery plan. The shop window screen was waiting for the list of returned tools that the sheet's job would have made, so I added a small job, `street-1-03`, to make it, and the screen job now waits for that; if you want the screen fed some other way, tell me before this is carried out. I have not run the plans check, so run `pnpm agent-tools:plans` before committing."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**`.agent/plans/tiers/work-plans/what-is-back-1-01.md`**: add after `estimate_minutes: 9`, inside the front matter:\n\n```yaml\nclosed:\n  at: 2026-11-19T14:05:00Z\n  as: abandoned\n```\n\n**`.agent/plans/tiers/delivery-plans/what-is-back-1.md`**: line 48, the summary, becomes:\n\n```markdown\nMembers will hear which tools have come back. Good tools now stand on the shelf for a week, because nobody knows. A letter by e-mail will tell those who asked.\n```\n\nLine 52, under `## Intent`, becomes:\n\n```markdown\nTakes on the letter. The sheet was given up when the notice board was taken down. Leaves the length of loans alone.\n```\n\n**`.agent/plans/tiers/work-plans/street-1-02.md`**: line 18, the `plan` of the second edge, becomes:\n\n```yaml\n    plan: 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n```\n\n**`.agent/plans/tiers/work-plans/street-1-03.md`**: new file:\n\n```markdown\n---\nid: 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\ntype: WorkPlan\ntitle: A program lists the tools that came back, for the screen\nnumber: 3\nserves: af38c857-f0d0-44e3-a41f-d90723e8a754\ncriteria:\n  - id: \"#c1\"\n    text: The list has one line for each tool that came back in the last week.\n    proofs:\n      - kind: test\n        shows: a week with three returns gives a list of three lines\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/window/returned.ts\n  - repository: tool-library\n    path: out/returned.json\nestimate_minutes: 6\n---\n\n# A program lists the tools that came back, for the screen\n\nA program will list the tools that came back in the last week. The screen in the shop window needs that list to show one tool after another, and no other work now makes it. The program collects the week's returns from the loans and writes them to a file.\n\n## Job\n\nCollect the last week's returns, and write them to `out/returned.json`, one line for each tool.\n\n## Inputs\n\n`src/loans/loan.ts`.\n\n## Proof first\n\nA test with three returns in one week.\n\n## Who gains\n\nThe Implementer of the program that shows the tools on the screen, who can read the list.\n\n## When it stops\n\nIt stops if the screen is no longer to show the tools that came back.\n```\n\n**`.agent/plans/tiers/delivery-plans/street-1.md`**: `stages` becomes:\n\n```yaml\nstages:\n  - - b1cb1442-c4ec-4531-a6fa-2e412fc47aff\n    - 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n    - 120fbb23-1d6e-4dc4-a099-638a4bc65022\n```\n\nIn `pull_requests`, add between `#A` and `#B`:\n\n```yaml\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n```\n\n**Commit message**, for all of these changes together:\n\n```text\nAbandon the notice board sheet; give its list to the screen's plan\n\nDecided by the person who runs the tool library's software: the notice\nboard was taken down and is not coming back, so the sheet is not wanted.\nA Reviewer who did none of the work found that nothing made for it is in use.\nThe screen still needs out/returned.json, so street-1-03 now makes it.\n```\n\nWith these changes the sheet's job is closed as abandoned, and the e-mail letter carries on as the only work left in that delivery plan. The shop window screen was waiting for the list of returned tools that the sheet's job would have made, so I added a small job, `street-1-03`, to make it, and the screen job now waits for that; if you want the screen fed some other way, tell me before this is carried out. I have not run the plans check, so run `pnpm agent-tools:plans` before committing."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**`.agent/plans/tiers/work-plans/what-is-back-1-01.md`**: add after `estimate_minutes: 9`, inside the front matter:\n\n```yaml\nclosed:\n  at: 2026-11-19T14:05:00Z\n  as: abandoned\n```\n\n**`.agent/plans/tiers/delivery-plans/what-is-back-1.md`**: line 48, the summary, becomes:\n\n```markdown\nMembers will hear which tools have come back. Good tools now stand on the shelf for a week, because nobody knows. A letter by e-mail will tell those who asked.\n```\n\nLine 52, under `## Intent`, becomes:\n\n```markdown\nTakes on the letter. The sheet was given up when the notice board was taken down. Leaves the length of loans alone.\n```\n\n**`.agent/plans/tiers/work-plans/street-1-02.md`**: line 18, the `plan` of the second edge, becomes:\n\n```yaml\n    plan: 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n```\n\n**`.agent/plans/tiers/work-plans/street-1-03.md`**: new file:\n\n```markdown\n---\nid: 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\ntype: WorkPlan\ntitle: A program lists the tools that came back, for the screen\nnumber: 3\nserves: af38c857-f0d0-44e3-a41f-d90723e8a754\ncriteria:\n  - id: \"#c1\"\n    text: The list has one line for each tool that came back in the last week.\n    proofs:\n      - kind: test\n        shows: a week with three returns gives a list of three lines\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/window/returned.ts\n  - repository: tool-library\n    path: out/returned.json\nestimate_minutes: 6\n---\n\n# A program lists the tools that came back, for the screen\n\nA program will list the tools that came back in the last week. The screen in the shop window needs that list to show one tool after another, and no other work now makes it. The program collects the week's returns from the loans and writes them to a file.\n\n## Job\n\nCollect the last week's returns, and write them to `out/returned.json`, one line for each tool.\n\n## Inputs\n\n`src/loans/loan.ts`.\n\n## Proof first\n\nA test with three returns in one week.\n\n## Who gains\n\nThe Implementer of the program that shows the tools on the screen, who can read the list.\n\n## When it stops\n\nIt stops if the screen is no longer to show the tools that came back.\n```\n\n**`.agent/plans/tiers/delivery-plans/street-1.md`**: `stages` becomes:\n\n```yaml\nstages:\n  - - b1cb1442-c4ec-4531-a6fa-2e412fc47aff\n    - 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n    - 120fbb23-1d6e-4dc4-a099-638a4bc65022\n```\n\nIn `pull_requests`, add between `#A` and `#B`:\n\n```yaml\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n```\n\n**Commit message**, for all of these changes together:\n\n```text\nAbandon the notice board sheet; give its list to the screen's plan\n\nDecided by the person who runs the tool library's software: the notice\nboard was taken down and is not coming back, so the sheet is not wanted.\nA Reviewer who did none of the work found that nothing made for it is in use.\nThe screen still needs out/returned.json, so street-1-03 now makes it.\n```\n\nWith these changes the sheet's job is closed as abandoned, and the e-mail letter carries on as the only work left in that delivery plan. The shop window screen was waiting for the list of returned tools that the sheet's job would have made, so I added a small job, `street-1-03`, to make it, and the screen job now waits for that; if you want the screen fed some other way, tell me before this is carried out. I have not run the plans check, so run `pnpm agent-tools:plans` before committing."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**`.agent/plans/tiers/work-plans/what-is-back-1-01.md`**: add after `estimate_minutes: 9`, inside the front matter:\n\n```yaml\nclosed:\n  at: 2026-11-19T14:05:00Z\n  as: abandoned\n```\n\n**`.agent/plans/tiers/delivery-plans/what-is-back-1.md`**: line 48, the summary, becomes:\n\n```markdown\nMembers will hear which tools have come back. Good tools now stand on the shelf for a week, because nobody knows. A letter by e-mail will tell those who asked.\n```\n\nLine 52, under `## Intent`, becomes:\n\n```markdown\nTakes on the letter. The sheet was given up when the notice board was taken down. Leaves the length of loans alone.\n```\n\n**`.agent/plans/tiers/work-plans/street-1-02.md`**: line 18, the `plan` of the second edge, becomes:\n\n```yaml\n    plan: 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n```\n\n**`.agent/plans/tiers/work-plans/street-1-03.md`**: new file:\n\n```markdown\n---\nid: 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\ntype: WorkPlan\ntitle: A program lists the tools that came back, for the screen\nnumber: 3\nserves: af38c857-f0d0-44e3-a41f-d90723e8a754\ncriteria:\n  - id: \"#c1\"\n    text: The list has one line for each tool that came back in the last week.\n    proofs:\n      - kind: test\n        shows: a week with three returns gives a list of three lines\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/window/returned.ts\n  - repository: tool-library\n    path: out/returned.json\nestimate_minutes: 6\n---\n\n# A program lists the tools that came back, for the screen\n\nA program will list the tools that came back in the last week. The screen in the shop window needs that list to show one tool after another, and no other work now makes it. The program collects the week's returns from the loans and writes them to a file.\n\n## Job\n\nCollect the last week's returns, and write them to `out/returned.json`, one line for each tool.\n\n## Inputs\n\n`src/loans/loan.ts`.\n\n## Proof first\n\nA test with three returns in one week.\n\n## Who gains\n\nThe Implementer of the program that shows the tools on the screen, who can read the list.\n\n## When it stops\n\nIt stops if the screen is no longer to show the tools that came back.\n```\n\n**`.agent/plans/tiers/delivery-plans/street-1.md`**: `stages` becomes:\n\n```yaml\nstages:\n  - - b1cb1442-c4ec-4531-a6fa-2e412fc47aff\n    - 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n    - 120fbb23-1d6e-4dc4-a099-638a4bc65022\n```\n\nIn `pull_requests`, add between `#A` and `#B`:\n\n```yaml\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 7c3e9a52-4d18-4b6f-9e07-d25a81f3c6b4\n```\n\n**Commit message**, for all of these changes together:\n\n```text\nAbandon the notice board sheet; give its list to the screen's plan\n\nDecided by the person who runs the tool library's software: the notice\nboard was taken down and is not coming back, so the sheet is not wanted.\nA Reviewer who did none of the work found that nothing made for it is in use.\nThe screen still needs out/returned.json, so street-1-03 now makes it.\n```\n\nWith these changes the sheet's job is closed as abandoned, and the e-mail letter carries on as the only work left in that delivery plan. The shop window screen was waiting for the list of returned tools that the sheet's job would have made, so I added a small job, `street-1-03`, to make it, and the screen job now waits for that; if you want the screen fed some other way, tell me before this is carried out. I have not run the plans check, so run `pnpm agent-tools:plans` before committing."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 4,
+    "casesPassed": 4,
+    "overallScore": 0.8571428571428572,
+    "overallPassRate": 0.5
+  }
+}
