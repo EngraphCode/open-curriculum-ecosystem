@@ -1,7 +1,7 @@
 ---
 name: proportionality
 classification: active
-description: "Size the work and the instrument before shaping either: too big, too small, wrong weight, wrong level. Use before the decision lenses, when a loop stops converging, when adjacent findings are absorbed not homed, or a decision is routed wrongly."
+description: "Size the work and the instrument before shaping either: too big, too small, wrong weight, wrong level. Use before the decision lenses, when a loop with no gate stalls, when adjacent findings are absorbed not homed, or a decision is routed wrongly."
 ---
 
 # Proportionality
