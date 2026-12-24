@@ -2,8 +2,8 @@
 
 This runbook provides step-by-step debugging workflows for the Oak Open Curriculum Ecosystem using Phase 2 observability features (correlation IDs, timing metrics, error enrichment).
 
-**Last Updated**: 2026-09-14  
-**Applies To**: HTTP Server (Vercel), Legacy Stdio Server (local/Claude Desktop)
+**Last Updated**: 2026-12-24  
+**Applies To**: HTTP Server (Vercel)
 
 ## Production Endpoints and Hosts
 
@@ -27,22 +27,19 @@ This runbook provides step-by-step debugging workflows for the Oak Open Curricul
 
 ## Overview of Observability Features
 
-The Oak MCP servers include comprehensive instrumentation for production debugging:
+The Oak MCP server includes comprehensive instrumentation for production debugging:
 
 ### Correlation IDs
 
 - **Format**: `req_{timestamp}_{6-char-hex}` (e.g., `req_1699123456789_a3f2c9`)
 - **HTTP Server**: Included in `X-Correlation-ID` response header, logs to stdout (Vercel)
-- **Stdio Server**: Generated per tool invocation, logs to `.logs/oak-curriculum-mcp/server.log`
 - **Purpose**: Trace requests across the system, correlate client reports with server logs
 
 ### Timing Metrics
 
 - **Precision**: Sub-millisecond using `performance.now()`
 - **Format**: Includes both formatted (`"1.23s"`) and precise (`1234.56ms`) values
-- **Slow Request Warnings**:
-  - HTTP: >2 seconds (WARN level, `slowRequest: true`)
-  - Stdio: >5 seconds (WARN level, `slowOperation: true`)
+- **Slow Request Warnings**: >2 seconds (WARN level, `slowRequest: true`)
 - **Purpose**: Identify performance issues, timeout causes, bottlenecks
 
 ### Error Context Enrichment
@@ -65,18 +62,6 @@ The Oak MCP servers include comprehensive instrumentation for production debuggi
   "method": "POST",
   "path": "/mcp",
   "statusCode": 200
-}
-```
-
-**Stdio Server (file logs):**
-
-```json
-{
-  "level": "info",
-  "message": "Tool execution started",
-  "correlationId": "req_1699123456789_a3f2c9",
-  "toolName": "searchLessons",
-  "timestamp": "2024-11-06T12:00:00.000Z"
 }
 ```
 
@@ -203,44 +188,6 @@ jq -s 'map(select(.message == "Request completed")) | map(.durationMs) | add/len
 - **Specific endpoints**: Profile and optimize that specific handler
 - **All requests slow**: Check server resources, consider scaling
 
-#### Stdio Server Debugging
-
-**Step 1: Find Slow Operations**
-
-```bash
-# Find all slow tool executions
-grep '"slowOperation":true' .logs/oak-curriculum-mcp/server.log | tail -10
-
-# Get correlation IDs
-grep '"slowOperation":true' .logs/oak-curriculum-mcp/server.log | jq -r '.correlationId' | tail -5
-```
-
-**Step 2: Trace Full Execution**
-
-```bash
-# Get all logs for a specific execution
-grep 'req_1699123456789_a3f2c9' .logs/oak-curriculum-mcp/server.log | jq .
-```
-
-**Step 3: Compare with Baseline**
-
-```bash
-# Average timing for this tool
-grep '"toolName":"searchLessons"' .logs/oak-curriculum-mcp/server.log | \
-  jq -s 'map(select(.durationMs)) | map(.durationMs) | add/length'
-
-# Find slowest executions
-grep '"toolName":"searchLessons"' .logs/oak-curriculum-mcp/server.log | \
-  jq -s 'sort_by(.durationMs) | reverse | .[0:5]'
-```
-
-**Step 4: Take Action**
-
-- Check API rate limits or throttling
-- Review input parameters (complex queries, large result sets)
-- Monitor network latency to Oak API
-- Consider caching frequently accessed data
-
 ### Scenario 2: Error Investigation
 
 **Situation**: Client reports a 500 error, or error rate is elevated in monitoring.
@@ -308,51 +255,6 @@ jq 'select(.level == "error")' vercel-logs.txt | \
 - **Authentication error**: Verify credentials, check token expiration
 - **Upstream API error**: Check Oak API status, implement circuit breaker
 
-#### Stdio Server Debugging
-
-**Step 1: Find Recent Errors**
-
-```bash
-# Last 10 errors
-grep '"level":"error"' .logs/oak-curriculum-mcp/server.log | tail -10 | jq .
-
-# Errors for specific tool
-grep '"level":"error"' .logs/oak-curriculum-mcp/server.log | \
-  jq 'select(.context.toolName == "searchLessons")'
-```
-
-**Step 2: Trace Error Context**
-
-```bash
-# Get correlation ID from error, then trace
-CORR_ID=$(grep '"level":"error"' .logs/oak-curriculum-mcp/server.log | tail -1 | jq -r '.correlationId')
-grep "$CORR_ID" .logs/oak-curriculum-mcp/server.log | jq .
-```
-
-**Step 3: Review Error Payload**
-
-Error logs include full context in payload:
-
-```json
-{
-  "level": "error",
-  "message": "Tool execution failed",
-  "context": {
-    "payload": "{\"toolName\":\"searchLessons\",\"toolInput\":{...},\"toolExecutionError\":{\"message\":\"API rate limit exceeded\"}}",
-    "correlationId": "req_...",
-    "duration": "2.34s",
-    "toolName": "searchLessons"
-  }
-}
-```
-
-**Step 4: Take Action**
-
-- **API error**: Check Oak API key validity, implement backoff/retry
-- **Validation error**: Review tool input schema, fix client code
-- **Network error**: Check connectivity, DNS resolution
-- **Timeout**: Increase timeout threshold, optimize API queries
-
 ### Scenario 3: Intermittent Issues
 
 **Situation**: Users report occasional problems, but not consistently reproducible.
@@ -376,43 +278,22 @@ grep 'req_AFFECTED' vercel-logs.txt | jq '.durationMs'
 grep 'req_NORMAL' vercel-logs.txt | jq '.durationMs'
 ```
 
-**Stdio Server:**
-
-```bash
-# Compare successful vs failed executions
-SUCCESS=$(grep "Tool execution completed success" .logs/oak-curriculum-mcp/server.log | \
-  jq -s 'map(.durationMs) | add/length')
-FAILED=$(grep "Tool execution failed" .logs/oak-curriculum-mcp/server.log | \
-  jq -s 'map(.context.durationMs) | add/length')
-
-echo "Average success: ${SUCCESS}ms"
-echo "Average failure: ${FAILED}ms"
-```
-
 #### Pattern Analysis
 
 **By Time of Day:**
 
 ```bash
-# HTTP
+# Slow requests by hour
 jq 'select(.slowRequest == true)' vercel-logs.txt | \
-  jq -r '.timestamp[:13]' | sort | uniq -c | sort -rn
-
-# Stdio
-grep '"slowOperation":true' .logs/oak-curriculum-mcp/server.log | \
   jq -r '.timestamp[:13]' | sort | uniq -c | sort -rn
 ```
 
-**By Path/Tool:**
+**By Path:**
 
 ```bash
-# HTTP - slow requests by path
+# Slow requests by path
 jq 'select(.slowRequest == true)' vercel-logs.txt | \
   jq -s 'group_by(.path) | map({path: .[0].path, count: length})'
-
-# Stdio - slow operations by tool
-grep '"slowOperation":true' .logs/oak-curriculum-mcp/server.log | \
-  jq -s 'group_by(.toolName) | map({tool: .[0].toolName, count: length})'
 ```
 
 **By Error Type:**
@@ -473,13 +354,6 @@ Expected sequence:
     "method": "POST",
     "path": "/mcp"
   },
-  {
-    "level": "info",
-    "message": "Tool execution",
-    "correlationId": "...",
-    "toolName": "searchLessons"
-  },
-  { "level": "error", "message": "Tool execution failed", "correlationId": "..." },
   { "level": "error", "message": "Request error", "correlationId": "...", "duration": "2.34s" }
 ]
 ```
@@ -650,25 +524,6 @@ literal placeholder `[SENSITIVE]` for sensitive variables, so any pairing
 runtime-log queries match loosely — a "28 signed-in" count assembled from a
 substring query was noise. Count from a structured field, or not at all.
 
-### grep Patterns for Stdio Logs
-
-```bash
-# Basic filtering
-grep '"level":"error"' .logs/oak-curriculum-mcp/server.log
-grep '"slowOperation":true' .logs/oak-curriculum-mcp/server.log
-grep '<correlation-id>' .logs/oak-curriculum-mcp/server.log
-
-# With context (lines before/after)
-grep -C 5 '"level":"error"' .logs/oak-curriculum-mcp/server.log
-
-# Count occurrences
-grep '"level":"error"' .logs/oak-curriculum-mcp/server.log | wc -l
-
-# Unique correlation IDs
-grep -o '"correlationId":"req_[^"]*"' .logs/oak-curriculum-mcp/server.log | \
-  sort -u | wc -l
-```
-
 ### jq Patterns for Structured JSON Logs
 
 ```bash
@@ -727,50 +582,6 @@ Set up log drains to send logs to monitoring platforms:
    - `level == "error"` count exceeds threshold
    - `slowRequest == true` frequency increases
    - Specific error messages appear
-
-### Custom Monitoring Scripts
-
-**Monitor log file growth (Stdio):**
-
-```bash
-#!/bin/bash
-# monitor-logs.sh
-
-LOG_FILE=".logs/oak-curriculum-mcp/server.log"
-THRESHOLD_MB=100
-
-while true; do
-  SIZE=$(du -m "$LOG_FILE" | cut -f1)
-  if [ $SIZE -gt $THRESHOLD_MB ]; then
-    echo "WARNING: Log file exceeds ${THRESHOLD_MB}MB (current: ${SIZE}MB)"
-    # Send alert (email, Slack, etc.)
-  fi
-  sleep 300  # Check every 5 minutes
-done
-```
-
-**Monitor error rate:**
-
-```bash
-#!/bin/bash
-# monitor-errors.sh
-
-LOG_FILE=".logs/oak-curriculum-mcp/server.log"
-THRESHOLD=10  # errors per minute
-
-while true; do
-  RECENT_ERRORS=$(grep '"level":"error"' "$LOG_FILE" | \
-    jq 'select(.timestamp >= (now - 60 | strftime("%Y-%m-%dT%H:%M:%SZ")))' | \
-    wc -l)
-
-  if [ $RECENT_ERRORS -gt $THRESHOLD ]; then
-    echo "WARNING: High error rate detected ($RECENT_ERRORS errors in last minute)"
-    # Send alert
-  fi
-
-  sleep 60
-done
-```
 
 ## Best Practices
 
