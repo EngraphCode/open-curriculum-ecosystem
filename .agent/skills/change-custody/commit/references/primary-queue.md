@@ -23,7 +23,7 @@ the same pathspec into `git diff --cached`. The structural consequence:
   agents' `intent.files` lists are disjoint, the queue's inner commit and
   staged-bundle reads only see their own intent's files; peer-staged
   content outside the intent's scope is invisible by construction. Path-B
-  explicit-pathspec bypass is no longer the default workaround for the
+  explicit-pathspec bypass is not a route for the
   ff2-style multi-writer case.
 - **`verifyStagedBundle` "extra files" semantics narrow.** The error
   signals files staged inside `intent.files` that the recorded bundle did
@@ -40,16 +40,15 @@ the same pathspec into `git diff --cached`. The structural consequence:
   'git-commit'}` with a reason naming the empty list. The dep boundary is
   structurally incapable of being reached with an empty pathspec.
 
-Path-B remains a documented fallback for emergency cases (queue
-corruption, manual recovery) but is no longer the cure for the
-multi-writer concurrency failure mode the queue ceremony exists to
-support.
+When a hook refuses the queue's commit, fix what the refusal names and queue the
+commit again. When the queue itself fails, stop and surface it: no other route lands
+that commit (owner directive 2026-07-03, [`launch-forms.md`](launch-forms.md)).
 
 ### Five invariants the protocol protects
 
 | # | Invariant | Protected by |
 |---|---|---|
-| 1 | Authorial-bundle integrity | `enqueue` declares the intent; `record-staged` fingerprints the staged payload; `commit` re-verifies files / fingerprint / subject before AND after the advisory orchestrator runs. All of these compare staged changes only: an edit that is on disk and not staged passes them, and the commit takes it |
+| 1 | Authorial-bundle integrity | `enqueue` declares the intent; `record-staged` fingerprints the staged payload; `commit` re-verifies files and fingerprint before AND after the advisory orchestrator runs; it does not compare the message file's subject with the queued one. All of these compare staged changes only: an edit that is on disk and not staged passes them, and the commit takes it |
 | 2 | git:index/head coordination | The `git:index/head` active claim — read by peers, opened by you, closed by you |
 | 3 | Commitlint conformance pre-`git commit` | Advisory orchestrator pre-screen (`check-commit-skill-advisories`) + the blocking `.husky/commit-msg` hook |
 | 4 | Audit traceability | `claim_id` ↔ `intent_id` ↔ commit SHA ↔ `closure.summary` |
@@ -97,8 +96,10 @@ direct CLI commands for inspection and recovery.
    lifecycle write introduces an extra path, abandon the old intent
    and enqueue a widened one before staging or verifying the new set.
    A move or rename has two changed tree endpoints: include both the
-   deleted source and the added destination in the enqueue, guard, and
-   `git add` pathspecs. Git's inferred rename display is a compact diff
+   deleted source and the added destination in the enqueue and guard
+   pathspecs. After a `git mv`, `git add` the new path alone: the old one
+   matches nothing and the add fails (exit 128). Where the file was moved on
+   disk without git, add both. Git's inferred rename display is a compact diff
    presentation, not a commit pathspec and not the queue's file identity.
    The ceremony stages its intent's paths itself, so an index change made
    by hand before it is undone or breaks it. An untrack made with
@@ -115,11 +116,9 @@ direct CLI commands for inspection and recovery.
    set with `git diff --cached --no-renames --name-only`; never populate
    `--file` from default rename-folded output. Normal work still enqueues
    before staging.
-   When the bundle creates or renames a module, run a formatting proof
-   before the final record-staged step (`pnpm agent-tools:repo-check --
-   prettier-staged` or a targeted Prettier command). If formatting mutates a
-   file, re-read the diff, re-stage the exact pathspecs, and record a fresh
-   fingerprint.
+   If the hook refuses the formatting, fix the file, re-read the diff, then
+   enqueue, stage the exact pathspecs and record again: the refused attempt
+   has abandoned its intent.
 
    ```bash
    # Open the commit-window claim FIRST with the pattern spelled bare:
@@ -196,10 +195,10 @@ direct CLI commands for inspection and recovery.
    commit` transitions the intent to `abandoned` with stage-named
    notes; on success the workflow prints the new SHA.
 
-   **Advisory polarity preserved**: the orchestrator's stdout/stderr
-   stream through to the caller, but its non-zero exit code does NOT
-   abort the commit attempt or alter the workflow path. Blocking
-   authority remains `.husky/pre-commit` + `.husky/commit-msg`. See
+   **Advisory polarity preserved**: the orchestrator's output is
+   replayed to the caller's stderr once it has ended (stdout carries only
+   the new SHA), but its non-zero exit code does NOT abort the commit
+   attempt or alter the workflow path. Blocking authority remains `.husky/pre-commit` + `.husky/commit-msg`. See
    PDR-053 and ADR-176; the §"Quality Gates Are Always Blocking; the
    Orchestrator Is Advisory" section of `checks-and-hooks.md` states the doctrine in
    full.
