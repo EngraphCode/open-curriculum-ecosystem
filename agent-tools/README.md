@@ -119,7 +119,8 @@ made from the planning ontology and is not edited by hand: to change its words,
 change `.agent/ontologies/planning`.
 `pnpm --filter @oaknational/agent-tools validate-planning-reference` compares
 the files with what the ontology gives, and names the first line that differs.
-`validate-planning-reference:fix` writes them; run `pnpm skills:generate` after
+`pnpm repo-validators:check` runs that comparison too.
+`validate-planning-reference:fix` writes the files; run `pnpm skills:generate` after
 it, which copies them beside the adapters of the skill. Both first put each text
 that they made through the loader of plans, and refuse to go on if it finds
 anything but values left empty. The loader stops at those values, so a field

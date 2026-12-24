@@ -19,6 +19,17 @@ by the shapes and rule queries in `.agent/ontologies/planning/`;
 `pnpm agent-tools:plans` checks it and prints what is ready. For another
 repository's plans, give it `--root <repository>=<whole path>`.
 
+To write or change a plan there:
+
+1. For a new plan, copy its tier's template, such as `assets/work-plan.md`, into
+   the tier's folder, which the [planning ontology](references/planning-ontology.md)
+   gives with its size, and fill it in. A plan that has closed stays where it is.
+2. Before each commit that changes a plan, stage every change under that
+   repository's `.agent/plans/tiers/`. Then run `pnpm agent-tools:plans` in this
+   checkout, with `--root` as above for another repository's plans: without it,
+   only this repository's are checked. It needs `pnpm agent-tools:build` first,
+   and again after a pull. Mend each error, and read the warnings.
+
 **Before choosing a tier, read the
 [planning ontology](references/planning-ontology.md) whole.** It is
 a framework (tiers, limits, flow, reviews, upkeep, priority), agreed as a first
@@ -91,7 +102,8 @@ definition only at a consequential gap.
 
 3. Read the estate contract and templates:
    - `.agent/plans/plan-node-schema.md` (the contract of a `*.plan.md` node)
-   - `.agent/plans/templates/README.md` (one template per node type)
+   - `.agent/plans/templates/README.md` (one template per node type), or `assets/`
+     for a plan under `tiers/`
    - `.agent/plans/impact-areas.md` (the closed registry)
 
 4. Search by the object before the design starts. List the plan directory
@@ -129,7 +141,7 @@ A delivery node is one step of a lane, never the lane: a node reframed as
 "the lane's design step" authors the per-step nodes rather than absorbing
 them (2026-09-02).
 
-Copy the skeleton from the matching template in
+For a `*.plan.md` node, copy the skeleton from the matching template in
 [`.agent/plans/templates/README.md`](../../../plans/templates/README.md),
 fill it, delete the guidance text.
 
