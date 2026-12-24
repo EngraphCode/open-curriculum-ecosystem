@@ -38,7 +38,37 @@ rule:delivery-plan-state a sh:PropertyShape ;
   sh:minCount 1 ;
   sh:maxCount 1 ;
   sh:class plan:DeliveryPlanState ;
-  sh:message "A delivery plan has exactly one `state`: named, written, live, done or abandoned. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too." .
+  sh:message "A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too." .
+
+# Where the state is missing, is not on the list, or there are two, delivery-plan-state says so and the
+# next two say nothing. An empty text is refused before any rule is asked.
+rule:delivery-plan-why a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:property
+        [ sh:path plan:state ; sh:hasValue plan:stopped ] ,
+        [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ]
+    [ sh:not [ sh:path plan:state ; sh:hasValue plan:stopped ] ;
+      sh:property [ sh:path plan:why ; sh:maxCount 0 ] ]
+    [ sh:path plan:state ;
+      sh:qualifiedValueShape [ sh:class plan:DeliveryPlanState ] ; sh:qualifiedMaxCount 0 ]
+    [ sh:path plan:state ; sh:minCount 2 ]
+  ) ;
+  sh:message "A delivery plan with `state: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. One in any other state has none. Add it, mend it or take it out." .
+
+rule:delivery-plan-reconsider-when a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:property
+        [ sh:path plan:state ; sh:hasValue plan:stopped ] ,
+        [ sh:path plan:reconsiderWhen ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ]
+    [ sh:not [ sh:path plan:state ; sh:hasValue plan:stopped ] ;
+      sh:property [ sh:path plan:reconsiderWhen ; sh:maxCount 0 ] ]
+    [ sh:path plan:state ;
+      sh:qualifiedValueShape [ sh:class plan:DeliveryPlanState ] ; sh:qualifiedMaxCount 0 ]
+    [ sh:path plan:state ; sh:minCount 2 ]
+  ) ;
+  sh:message "A delivery plan with `state: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as \"the supplier offers it at no charge\", and not \"if needed\". One in any other state has none. Add it, mend it or take it out." .
 
 # ================================================================ its parent, and its place there
 
@@ -276,10 +306,10 @@ rule:delivery-plan-no-other a sh:NodeShape ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
     plan:pageHeading plan:pageHasSummary
-    plan:title plan:hasTheme plan:state plan:place plan:serves plan:restores plan:workKind
+    plan:title plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:place plan:serves plan:restores plan:workKind
     plan:upkeepReason plan:hasCriterion plan:advances plan:hasReview plan:agreed
     plan:hasWorkPlanReview plan:briefedBy plan:hasCheckpoint plan:stages plan:midpoint
     plan:pullRequests plan:hasEdge
     plan:intent plan:whoGains plan:riskiestAssumption plan:whenItStops plan:settledHere
   ) ;
-  sh:message "This delivery plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `state`, `place`, `serves` or `restores`, `kind`, `upkeep`, `criteria`, `advances`, `reviews`, `agreed`, `work_plan_reviews`, `briefed_by`, `checkpoints`, `stages`, `midpoint`, `pull_requests` and `edges`; its headings are Intent, Who gains, Riskiest assumption, When it stops and Settled here. Take out whatever else is there, or put it in the plan that it belongs to." .
+  sh:message "This delivery plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `state`, `why` and `reconsider_when` where it was stopped, `place`, `serves` or `restores`, `kind`, `upkeep`, `criteria`, `advances`, `reviews`, `agreed`, `work_plan_reviews`, `briefed_by`, `checkpoints`, `stages`, `midpoint`, `pull_requests` and `edges`; its headings are Intent, Who gains, Riskiest assumption, When it stops and Settled here. Take out whatever else is there, or put it in the plan that it belongs to." .

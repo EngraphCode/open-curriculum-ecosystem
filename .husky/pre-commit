@@ -11,7 +11,7 @@
 # --fail-if-no-match: pnpm exits 0 without running anything when a filter
 # matches no project.
 GUARD_BRANCH=""
-GUARD_HINT="In a checkout that only you use: git switch -c <branch> (staged changes travel with you). In the primary, or any shared checkout, never switch: cut a worktree (.agent/rules/never-commit-to-main.md)"
+GUARD_HINT="In a linked worktree that only you use: git switch -c <branch> (staged changes travel with you). In the primary, or any shared checkout, never switch: cut a worktree (.agent/rules/never-commit-to-main.md)"
 . .husky/refuse-commit-on-main.sh
 
 export TURBO_UI=0

@@ -1004,5 +1004,93 @@
     "breaks": {
       "delivery-plan-section-when-it-stops": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
+  },
+  {
+    "file": "beta/delivery-plans/delivery-plan-5.md",
+    "part": "why",
+    "change": "remove",
+    "breaks": {
+      "delivery-plan-why": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+    }
+  },
+  {
+    "file": "beta/delivery-plans/delivery-plan-5.md",
+    "part": "why",
+    "change": { "set": "" },
+    "breaks": {
+      "bad-value": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+    }
+  },
+  {
+    "file": "beta/delivery-plans/delivery-plan-5.md",
+    "part": "why",
+    "change": { "set": 7 },
+    "breaks": {
+      "delivery-plan-why": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+    }
+  },
+  {
+    "file": "beta/delivery-plans/delivery-plan-5.md",
+    "part": "why",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "delivery-plan-why": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
+    "part": "why",
+    "change": { "set": "A text" },
+    "breaks": {
+      "delivery-plan-why": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md"] }
+    }
+  },
+  {
+    "file": "beta/delivery-plans/delivery-plan-5.md",
+    "part": "reconsider_when",
+    "change": "remove",
+    "breaks": {
+      "delivery-plan-reconsider-when": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+    }
+  },
+  {
+    "file": "beta/delivery-plans/delivery-plan-5.md",
+    "part": "reconsider_when",
+    "change": { "set": "" },
+    "breaks": {
+      "bad-value": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+    }
+  },
+  {
+    "file": "beta/delivery-plans/delivery-plan-5.md",
+    "part": "reconsider_when",
+    "change": { "set": 7 },
+    "breaks": {
+      "delivery-plan-reconsider-when": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+    }
+  },
+  {
+    "file": "beta/delivery-plans/delivery-plan-5.md",
+    "part": "reconsider_when",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "delivery-plan-reconsider-when": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+    }
+  },
+  {
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
+    "part": "reconsider_when",
+    "change": { "set": "A text" },
+    "breaks": {
+      "delivery-plan-reconsider-when": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md"] }
+    }
+  },
+  {
+    "file": "beta/delivery-plans/delivery-plan-5.md",
+    "part": "state",
+    "change": { "set": "active" },
+    "breaks": {
+      "delivery-plan-state": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+    }
   }
 ]

@@ -30,7 +30,6 @@ Use this as a fast ritual to preserve and extend continuity across sessions.
 
 1. Ground on primary references
    - Read: [the `start-right` skill](../skills/start-right/SKILL-CANONICAL.md)
-   - Read: [GO workflow](../skills-under-assessment/go/shared/go.md)
    - Read: [AGENT.md](../directives/AGENT.md)
    - Skim: [principles.md](../directives/principles.md), [orientation.md](../directives/orientation.md), [TypeScript practice](../../docs/governance/typescript-practice.md)
 

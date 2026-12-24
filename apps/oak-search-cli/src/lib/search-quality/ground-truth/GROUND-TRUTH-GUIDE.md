@@ -1,6 +1,6 @@
 # Ground Truth Design Guide
 
-**The single source of truth for designing, reviewing, and evaluating ground truths.**
+**The single source of truth for the principles of designing, reviewing, and evaluating ground truths.** The entry form, the file layout and the steps for adding one are in [ground-truth-protocol.md](../../../../docs/ground-truths/ground-truth-protocol.md).
 
 This document contains:
 
@@ -399,13 +399,13 @@ cd apps/oak-search-cli
 | Bulk data  | `jq '.sequence \| length' bulk-downloads/SUBJECT-PHASE.json` |
 | Benchmark  | `pnpm benchmark:lessons --help`                              |
 
-**CHECKPOINT 0**: If ANY tool is unavailable → **STOP**.
+**CHECKPOINT 0**: If ANY tool is unavailable, or the bulk files are absent or suspiciously sparse → **STOP**. `pnpm bulk:download` downloads the bulk files.
 
 ### Phase 1A: Query Analysis (REFLECT — No Tools)
 
 **⚠️ No searches. No tools. No data exploration. Just THINKING.**
 
-Read the `.query.ts` file (NOT `.expected.ts`) and answer:
+Read the entry's `query` (NOT its `expectedRelevance`) and answer:
 
 | Question                                      | Analysis Required                    |
 | --------------------------------------------- | ------------------------------------ |
@@ -440,7 +440,7 @@ Read the `.query.ts` file (NOT `.expected.ts`) and answer:
 
 ### Phase 1C: Comparison (AFTER Commitment)
 
-**✅ NOW you may read `.expected.ts` and run benchmark.**
+**✅ NOW you may read `expectedRelevance` and run benchmark.**
 
 ```bash
 pnpm benchmark:lessons -s SUBJECT -p PHASE -c CATEGORY --review
@@ -809,72 +809,6 @@ Common design issues caught by Phase 1A:
 ---
 
 ## Quick Reference
-
-### File Structure (Split Architecture 2026-01-19)
-
-Ground truths are split into two files with different lifecycles:
-
-- **Query files** (`*.query.ts`): Define what we're testing. Change rarely.
-- **Expected files** (`*.expected.ts`): Define current "answer key". Change when curriculum updates.
-
-```text
-src/lib/search-quality/ground-truth/
-├── {subject}/
-│   └── {phase}/
-│       ├── precise-topic.query.ts      # Query definition
-│       ├── precise-topic.expected.ts   # Expected relevance
-│       ├── precise-topic-2.query.ts    # Additional query (maths has 3 per category)
-│       ├── precise-topic-2.expected.ts
-│       ├── natural-expression.query.ts
-│       ├── natural-expression.expected.ts
-│       ├── imprecise-input.query.ts
-│       ├── imprecise-input.expected.ts
-│       ├── cross-topic.query.ts
-│       ├── cross-topic.expected.ts
-│       └── index.ts                    # Combines queries + expected at runtime
-├── registry/
-│   └── entries.ts
-├── types.ts
-└── GROUND-TRUTH-GUIDE.md  ← You are here
-```
-
-**Note**: Maths has 3 queries per category (24 total) due to its critical importance.
-
-### Entry Templates
-
-**Query file (`*.query.ts`)**:
-
-```typescript
-/**
- * Query definition for {category} ground truth.
- * This file contains ONLY the query metadata, NOT the expected results.
- * @packageDocumentation
- */
-import type { GroundTruthQueryDefinition } from '../../types';
-
-export const {SUBJECT}_{PHASE}_{CATEGORY}_QUERY: GroundTruthQueryDefinition = {
-  query: 'your query here',
-  category: '{category}',
-  description: 'What this query tests and why',
-  expectedFile: './{category}.expected.ts',
-} as const;
-```
-
-**Expected file (`*.expected.ts`)**:
-
-```typescript
-/**
- * Expected relevance for {category} ground truth.
- * @packageDocumentation
- */
-import type { ExpectedRelevance } from '../../types';
-
-export const {SUBJECT}_{PHASE}_{CATEGORY}_EXPECTED: ExpectedRelevance = {
-  'best-match-slug': 3,
-  'good-match-slug': 2,
-  'related-slug': 1,
-} as const;
-```
 
 ### Session Workflow
 

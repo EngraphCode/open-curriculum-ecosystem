@@ -186,7 +186,7 @@ Conditions that keep the policy honest:
      machine; only the pre-transfer scan can. The instrument mirrors the
      hook's own scope (pushed commits, not history — CI's `pnpm secrets:scan`
      reads the whole history as the comprehensive backstop):
-     `gitleaks detect --redact=100 --source . --log-opts="--remerge-diff --no-color origin/<branch>..HEAD"`.
+     `gitleaks detect --redact=100 --config .gitleaks.toml --source . --log-opts="--remerge-diff --text --no-color origin/<branch>..HEAD"`.
      Its exit code speaks of leaks alone, so read its log too: a line of level
      `ERR` means the scan did not finish, and nothing is pushed until it does
      (first push of a branch: range from the default branch's ref on `origin`). That range covers

@@ -48,8 +48,8 @@ Before designing or reviewing ground truths, you MUST also read and internalise 
 |----------|---------|
 | `docs/agent-guidance/semantic-search-architecture.md` | Semantic-search structure and design constraints |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles: assess what should exist, use off-the-shelf for scope and complexity |
-| `.agent/skills-under-assessment/ground-truth-design/SKILL-CANONICAL.md` | Ground-truth workflow and query-design methodology |
-| `apps/oak-search-cli/src/lib/search-quality/ground-truth/GROUND-TRUTH-GUIDE.md` | Ground-truth data model, scoring, and execution details |
+| `apps/oak-search-cli/docs/ground-truths/ground-truth-protocol.md` | Ground-truth workflow, query-design rules, entry form and file layout |
+| `apps/oak-search-cli/src/lib/search-quality/ground-truth/GROUND-TRUTH-GUIDE.md` | Design principles, scoring, and the evaluation protocol |
 
 ## Core Philosophy
 
@@ -123,6 +123,8 @@ Teachers can search for anything. We don't judge what's "appropriate". A KS2 tea
 ## Bulk Data Access
 
 **The `bulk-downloads/` directory is gitignored.** Search tools that respect gitignore (LS, Glob, Grep) will NOT see these files.
+
+If the expected JSON files are absent or suspiciously sparse, say so and ask the caller to run the full download (`pnpm -C apps/oak-search-cli bulk:download`) before you rest anything on them.
 
 Always use shell commands:
 
@@ -275,7 +277,7 @@ A successful ground truth design or review:
 
 ## Reference Documents
 
-- `.agent/skills-under-assessment/ground-truth-design/SKILL-CANONICAL.md` - Full methodology
+- `apps/oak-search-cli/docs/ground-truths/ground-truth-protocol.md` - Step-by-step process
 - `apps/oak-search-cli/src/lib/search-quality/ground-truth/GROUND-TRUTH-GUIDE.md` - Complete guide
 - `.agent/plans-old-archive/semantic-search/archive/completed/ground-truth-redesign-plan.md` - Archived redesign plan (completed reference)
 

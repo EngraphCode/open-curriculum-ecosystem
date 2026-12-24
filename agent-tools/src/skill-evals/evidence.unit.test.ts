@@ -70,6 +70,7 @@ describe('planEvidenceCopies', () => {
         tracePath: '/scratch/e-def/out/trace.jsonl',
         traceTarget: 'traces/case-01.with.1.jsonl',
         answerTarget: 'answers/case-01.with.1.md',
+        filesTarget: 'files/case-01.with.1',
       },
       {
         caseName: 'case-01',
@@ -78,6 +79,7 @@ describe('planEvidenceCopies', () => {
         tracePath: '/scratch/e-abc/out/trace.jsonl',
         traceTarget: 'traces/case-01.without.1.jsonl',
         answerTarget: 'answers/case-01.without.1.md',
+        filesTarget: 'files/case-01.without.1',
       },
     ]);
   });
@@ -192,6 +194,7 @@ describe('manifestText', () => {
           partial: false,
           failures: [],
           notes: [],
+          written: [],
         },
       ],
     });
