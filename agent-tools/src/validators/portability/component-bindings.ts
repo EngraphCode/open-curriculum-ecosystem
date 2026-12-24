@@ -87,6 +87,8 @@ export const COMPONENT_RULES: ComponentRules = {
       'config-expert',
       'docs-adr-expert',
       'elasticsearch-expert',
+      'test-expert',
+      'type-expert',
     ],
   },
   'behaviours/finding-with-reach': {
@@ -99,6 +101,8 @@ export const COMPONENT_RULES: ComponentRules = {
       'docs-adr-expert',
       'elasticsearch-expert',
       'reviewer',
+      'test-expert',
+      'type-expert',
     ],
   },
   'behaviours/unfinished-work': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },

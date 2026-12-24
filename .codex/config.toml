@@ -162,9 +162,9 @@ description = "Sub-agent creation, review, and optimisation specialist."
 config_file = "agents/subagent-architect.toml"
 
 [agents."test-expert"]
-description = "Carrier of the foundational TDD doctrine: describes-vs-audits screen, atomic-landing invariant, and structural compliance."
+description = "Test and TDD reviewer: describe or audit, the immediate-fail screen, test and code in one commit. Use on every change to a test, a test helper, a check, a validator script or test-runner configuration, before its commit, and when behaviour changes with no test. Not for product bugs, type design, file placement or other configuration, which go to code-expert, type-expert, an architecture-expert and config-expert."
 config_file = "agents/test-expert.toml"
 
 [agents."type-expert"]
-description = "TypeScript type-safety reviewer."
+description = "TypeScript type-safety reviewer. Use when a type is asserted, suppressed or widened, when generics, schemas, guards or generated types change, or when data enters without validation. Not for a plain annotation slip, a security weakness or coupling, which go to code-expert, security-expert and an architecture-expert."
 config_file = "agents/type-expert.toml"
