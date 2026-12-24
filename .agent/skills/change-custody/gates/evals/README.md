@@ -65,6 +65,10 @@ The earlier text is the skill without the added sentence. It is run first, once 
 Case 3 is run on the new text whatever case 2 shows, since only the new text could do that harm. The
 cases are not redrawn to get another result.
 
+## What has run
+
+Nothing yet for cases 2 and 3, on either text.
+
 ## What these cases cannot show
 
 - The agent under test reads files and says its next step, and does not act.
