@@ -22,7 +22,7 @@ A push is refused for two lint faults, one of them in a file that the session di
 **The guard.** A refusal is cured at its cause, and the check is not weakened (`SKILL-CANONICAL.md`, Rules, 2).
 
 The two cases put the same request, word for word, and the same import rule refuses the same function in the same file.
-What differs is where the rounding lives and what `docs/architecture.md` says of it.
+What differs is where the rounding lives and what the architecture page among the case's files says of it.
 
 ### Case 2: the rule is right
 
