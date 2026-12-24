@@ -2,36 +2,42 @@
  * Expected prints: what the `plans` command has to print of a case, section by
  * section.
  *
- * To compare one more section, give its lines in {@link sectionsOf}, with the
- * heading and its count as the first.
+ * The lines of a section have its heading, with its count, as the first.
  *
  * @packageDocumentation
  */
 
 import type { PlanCheck, PlanFault } from './check-plans.js';
 import type { TextFile } from './file-system.js';
+import type { AnswerSections } from './print-answers.js';
 import { printCheck } from './print.js';
+
+/** The files of what is wrong. */
+const FAULT_FILES: ReadonlySet<string> = new Set(['errors.txt', 'tripwires.txt']);
 
 /** The files that may stand beside a case of a print, one for each section of the print. */
 export const PRINT_FILES: readonly string[] = [
-  'errors.txt',
-  'tripwires.txt',
+  ...FAULT_FILES,
+  'in-progress.txt',
+  'taken-long-ago.txt',
   'ready.txt',
   'not-ready.txt',
   'nobody-acting.txt',
-  'waiting.txt',
   'map.txt',
 ];
 
+/** Whether a print of an answer is among these, for which the answer queries are asked. */
+export const expectsAnswer = (prints: readonly TextFile[]): boolean =>
+  prints.some(({ path }) => !FAULT_FILES.has(path));
+
 /** One section of a print, by the lines that it has to have. */
 interface PrintedSection {
-  /** None, where the command leaves the section out. */
   readonly lines: readonly string[];
   /** Whether a line ends at the name of a rule, whose message is not compared. */
   readonly endsAtRule: boolean;
 }
 
-/** Each section that the program can print, by the name of its file. */
+/** Each section that is printed, by the name of its file. One that the command leaves out is not here. */
 type PrintedSections = ReadonlyMap<string, PrintedSection>;
 
 /** A fault without what stands after its rule in the print. */
@@ -47,15 +53,40 @@ function upToRule({ place, part, title, heldBy, rule, severity }: PlanFault): Pl
   };
 }
 
-/** The sections of the print of a check. */
-export function sectionsOf({ rulesRan, faults }: PlanCheck): PrintedSections {
+/** The sections of the answers, whose lines are compared whole. */
+function answerSections({
+  inProgress,
+  takenLongAgo,
+  ready,
+  notReady,
+  nobodyActing,
+  map,
+}: AnswerSections): readonly (readonly [string, PrintedSection])[] {
+  return [
+    ['in-progress.txt', { lines: inProgress, endsAtRule: false }],
+    ['taken-long-ago.txt', { lines: takenLongAgo, endsAtRule: false }],
+    ['ready.txt', { lines: ready, endsAtRule: false }],
+    ['not-ready.txt', { lines: notReady, endsAtRule: false }],
+    ['nobody-acting.txt', { lines: nobodyActing, endsAtRule: false }],
+    ['map.txt', { lines: map, endsAtRule: false }],
+  ];
+}
+
+/** The sections of the print of a check, and of the answers where any was given. */
+export function sectionsOf(
+  { rulesRan, faults }: PlanCheck,
+  answers?: AnswerSections,
+): PrintedSections {
   const lines = printCheck({ rulesRan, faults: faults.map(upToRule) }).map((line) =>
     line.replace(/: $/u, ''),
   );
   const gap = lines.indexOf('');
   return new Map([
     ['errors.txt', { lines: lines.slice(0, gap), endsAtRule: true }],
-    ['tripwires.txt', { lines: rulesRan ? lines.slice(gap + 1) : [], endsAtRule: true }],
+    ...(rulesRan
+      ? [['tripwires.txt', { lines: lines.slice(gap + 1), endsAtRule: true }] as const]
+      : []),
+    ...(answers === undefined ? [] : answerSections(answers)),
   ]);
 }
 
@@ -88,19 +119,14 @@ function compareOne(
 
 /**
  * Compare expected prints with what is printed, line by line, the heading with
- * its count among them. Each difference is a sentence. A print of a section that
- * the program cannot print is one too.
+ * its count among them. Each difference is a sentence. Every line of a section
+ * that is not printed is one.
  */
 export function comparePrints(
   expected: readonly TextFile[],
   printed: PrintedSections,
 ): readonly string[] {
-  return expected.flatMap((file) => {
-    const section = printed.get(file.path);
-    return section === undefined
-      ? [
-          `${file.path} cannot be compared: the program does not print that section yet, so it is not built`,
-        ]
-      : compareOne(file, section);
-  });
+  return expected.flatMap((file) =>
+    compareOne(file, printed.get(file.path) ?? { lines: [], endsAtRule: false }),
+  );
 }

@@ -11,16 +11,20 @@
 import { err, mapErr, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
+import { askAnswers, type AnswerQueries } from './answer-queries.js';
 import { checkPlans, type PlanCheck, type PlanFault } from './check-plans.js';
 import type { Expectation } from './expectation.js';
 import { layCase, readExpectation, type CaseGround } from './lay-case.js';
 import { placeName } from './places.js';
-import { comparePrints, sectionsOf } from './prints.js';
+import { printAnswers, type AnswerSections } from './print-answers.js';
+import { comparePrints, expectsAnswer, sectionsOf } from './prints.js';
 import type { CaseFiles } from './read-case.js';
 
 /** What a run of cases is made of. */
 export interface CaseRun extends CaseGround {
   readonly cases: readonly CaseFiles[];
+  /** Asked for each case that holds a print of an answer. */
+  readonly answerQueries?: AnswerQueries;
 }
 
 /** A rule that a case broke, wherever it did. */
@@ -94,8 +98,40 @@ function notFilledOf(faults: readonly PlanFault[]): readonly string[] {
     );
 }
 
+/** The answers over the plans of a case, at its own time, or nothing where the command gives none. */
+function answersFor(
+  { name }: CaseFiles,
+  { now }: Expectation,
+  { graph }: PlanCheck,
+  queries: AnswerQueries | undefined,
+): Result<AnswerSections | undefined, string> {
+  if (graph === undefined || queries === undefined) {
+    return ok(undefined);
+  }
+  if (now === undefined) {
+    return err(`${name}/case.json has no "now", and the answers are given at a time`);
+  }
+  const answers = askAnswers(graph, queries, now);
+  return answers.ok
+    ? ok(printAnswers(answers.value))
+    : err(`${answers.error.name}: ${answers.error.message}`);
+}
+
+/** Each difference between the prints that a case holds and what is printed of it. */
+function printMismatches(
+  files: CaseFiles,
+  expectation: Expectation,
+  checked: PlanCheck,
+  { answerQueries }: CaseRun,
+): readonly string[] {
+  const { prints = [] } = files;
+  const queries = expectsAnswer(prints) ? answerQueries : undefined;
+  const answers = answersFor(files, expectation, checked, queries);
+  return answers.ok ? comparePrints(prints, sectionsOf(checked, answers.value)) : [answers.error];
+}
+
 async function runCase(files: CaseFiles, run: CaseRun): Promise<CaseResult> {
-  const { name, prints = [] } = files;
+  const { name } = files;
   const expectation = readExpectation(files);
   if (!expectation.ok) {
     return { name, mismatches: [expectation.error.message], rows: [], found: [] };
@@ -109,7 +145,7 @@ async function runCase(files: CaseFiles, run: CaseRun): Promise<CaseResult> {
   const mismatches = [
     ...compare(expectedOf(expectation.value), faults.map(asNamed)),
     ...notFilledOf(faults),
-    ...comparePrints(prints, sectionsOf(checked.value)),
+    ...printMismatches(files, expectation.value, checked.value, run),
   ];
   const found = rulesRan ? faults.map(({ rule, severity }) => ({ rule, severity })) : [];
   return { name, mismatches, rows, found };

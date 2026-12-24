@@ -147,9 +147,10 @@ architecture docs (`docs/architecture/`, the relevant ADR), never only in a
 plan, an audit or a report: on 2026-03-09 the site's split-ownership truth
 lived in an audit until it was moved. Permanent documentation uses canonical
 names and never depends on an ephemeral plan file. When the architecture moves on, the
-historical ADR stays accepted and gains a short clarification note pointing
-at the record that supersedes the detail; the ADR is never rewritten to the
-new truth. And when a source-of-truth boundary lands (a field renamed, a
+ADR is corrected in place: its body states the decision as it stands now, and
+each change adds a dated entry that says what changed, why, and on whose word.
+An ADR that is wholly replaced stays, marked with its successor. And when a
+source-of-truth boundary lands (a field renamed, a
 route retired, a derivation moved), the same landing greps accepted ADRs and
 live plans for the superseded names and re-trues each hit, because those
 surfaces keep speaking the old names long after the code has stopped

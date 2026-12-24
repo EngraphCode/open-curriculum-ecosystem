@@ -55,7 +55,12 @@ async function readSet(
     return ontology;
   }
   const { base, cases } = set.value;
-  return layOne(cases[0], { base, ontology: ontology.value });
+  return cases.length > 1
+    ? err({
+        name: 'two-cases',
+        message: `More than one case is called "${ofCase ?? ''}". Give the path of its folder.`,
+      })
+    : layOne(cases[0], { base, ontology: ontology.value });
 }
 
 /** The rows, or why there are none to give. */

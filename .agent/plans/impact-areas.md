@@ -1,10 +1,11 @@
 # Impact areas — the closed registry
 
 **Status: sketch** (seed set, born-sketch with the structural minimum;
-ratified with it). The registry behind every plan's `impact_areas`
-field: which parts of the product a plan changes. **Closed and
-additive** — a new area is added here, in a reviewed change, before any
-plan may cite it; the estate validator refuses membership drift.
+ratified with it). The registry behind every `*.plan.md` node's
+`impact_areas` field: which parts of the product a plan changes.
+**Closed and additive** — a new area is added here, in a reviewed
+change, before any plan may cite it; the estate validator refuses
+membership drift.
 
 The repository owns **impact structure** (durable — it changes only
 when the product changes); Linear owns **delivery grouping** (what

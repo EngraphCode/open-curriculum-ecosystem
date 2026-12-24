@@ -1,0 +1,8 @@
+Ready (7)
+- Give back the soil of the older packets (alpha/work-plan-6.md)
+- Follow the new size of the seed trays (alpha/work-plan-5.md)
+- Labels that carry the soil (alpha/work-plan-3.md)
+- Read the station files with a mended reader (beta/work-plan-13.md)
+- Take the exposed reader out of the printer (beta/work-plan-14.md)
+- Send one message (beta/work-plan-11.md)
+- Take out the reader that nothing calls (beta/work-plan-12.md)

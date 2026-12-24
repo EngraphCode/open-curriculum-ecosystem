@@ -56,8 +56,8 @@ address given as a context is refused.
 - **A limit.** Under a numbered item, a fence that opens and closes at different
   indents can be misread.
 - **Groups.** A field that the context gives fields of its own, by a scoped
-  `@context` and no `@type`, takes those fields. A text, a number, `true` or
-  `false` in its place, or in a list of such groups, is refused.
+  `@context` and no `@type`, takes those fields. A text, a number, `true`,
+  `false` or an empty map in its place, or in a list of such groups, is refused.
 - **Types.** `type: Plna` is not refused: a word that the context lacks becomes an
   address under the base. So a rule has to list the types that are allowed.
 - **A group where a text or a link belongs is not refused** when the context has
@@ -67,7 +67,8 @@ address given as a context is refused.
   but for the comments below. These are refused: a value left empty; an empty list that would leave no statement; a number that
   would not come back as it was typed (`007`, `4.0`, `1e-7`); an anchor, an alias
   or a tag of YAML; and a date or a time that there is not, or a time without its
-  zone, where the context gives the field that type.
+  zone or with more than nine digits after the point, where the context gives the
+  field that type.
 - **Comments.** YAML ends an unquoted text at a space and `#`, so
   `title: Mend issue #12` is refused: put the text in quotes. `#` with text hard
   against it, as in `#12`, is refused wherever YAML would take it for a comment. A

@@ -181,9 +181,8 @@ enforce-edge of the redaction doctrine.
 ## Alternatives Considered
 
 1. **Amend ADR-143 §6 in place to extend the enumeration.** Rejected
-   per the repo's ADR convention (successor ADRs rather than
-   in-place amendments for normative changes) and because
-   enumeration is a recurring footgun class, not a one-time omission.
+   because enumeration is a recurring footgun class, not a one-time
+   omission.
 2. **Keep the enumeration and add a prose note in §6 saying "future
    fan-outs extend this list."** Rejected: the list still reads as
    canonical on first scan; readers routinely treat enumerations as
@@ -319,3 +318,7 @@ observability`, and (d) preserves browser-safety via a
   in-process test uses no IO
   ([testing-strategy.md](../../../.agent/directives/testing-strategy.md)),
   and a structural rule is the instrument for a structural invariant.
+- **2026-12-24** — Alternative 1 no longer cites a convention of successor
+  ADRs, because a decision record is now corrected in place with a dated
+  entry. The decision and its other reason are unchanged. This entry
+  records a fact, and claims no ruling of the owner.

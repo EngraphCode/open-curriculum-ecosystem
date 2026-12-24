@@ -78,6 +78,8 @@ function lay(): void {
   for (const file of [...own, THEMES_PAGE]) {
     cpSync(join(HERE, '..', '..', file), join(root, file), { recursive: true });
   }
+  const answers = join(ONTOLOGY, 'queries', 'answers');
+  cpSync(join(HERE, '..', '..', answers), join(root, answers), { recursive: true });
   for (const { path, text } of ontologyFiles.shapes) {
     put(join(ONTOLOGY, 'shapes', path), text);
   }
@@ -119,7 +121,7 @@ function findFaults(): readonly string[] {
     ...judge('the plans command', run(PLANS, '--root', 'alpha=plans'), 1, `Errors (1)\n${FAULT}\n`),
     ...judge('a root that is a link', run(PLANS, '--root', 'alpha=linked-root'), 1, FAULT),
     ...judge('a link in a root', run(PLANS, '--root', 'alpha=with-link'), 2, 'link: '),
-    ...judge('the plans command with no plans', run(PLANS), 0, 'no plans in the new form'),
+    ...judge('the plans command with no plans', run(PLANS), 0, 'This repository has no plans in '),
     ...[PLANS, CASES].flatMap((artefact) => [
       ...judge(`${artefact} --help`, run(artefact, '--help'), 0, 'Usage: '),
       ...judge(`${artefact} --bogus`, run(artefact, '--bogus'), 2, 'Usage: '),

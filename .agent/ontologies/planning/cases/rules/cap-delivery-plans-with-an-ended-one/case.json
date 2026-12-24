@@ -1,0 +1,14 @@
+{
+  "rows": [
+    14,
+    133
+  ],
+  "breaks": {
+    "cap-delivery-plans": {
+      "severity": "warning",
+      "places": [
+        "beta/strategic-plan-2.md"
+      ]
+    }
+  }
+}

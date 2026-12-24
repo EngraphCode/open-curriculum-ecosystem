@@ -58,7 +58,8 @@ exactly where independent eyes are cheapest.
    words against the real environment.
 2. **Adjudicate and revise in place**: every severity-3+ finding cured
    or refuted with evidence; the revision carries a dated note naming
-   what changed.
+   what changed, unless the plan is under `.agent/plans/tiers/`, which is
+   replaced with no note.
 3. **Present with the verdicts attached**: the owner's pricing decision
    sees the review's findings, the cures, and the reviewed cost
    estimate together.

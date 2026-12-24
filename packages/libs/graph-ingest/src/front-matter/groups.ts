@@ -1,8 +1,9 @@
 /**
- * A single value where the context has a group of fields.
+ * A single value, or an empty map, where the context has a group of fields.
  *
  * The JSON-LD processor takes `taken_by: Implementer` for a text, and a rule for
- * the fields inside `taken_by` then finds nothing to check. The context says
+ * the fields inside `taken_by` then finds nothing to check. An empty map in place
+ * of a list of groups leaves no statement at all. The context says
  * which terms are groups: those with fields of their own, in a scoped
  * `@context`, and with no `@type`, which would make their values words.
  *
@@ -25,7 +26,7 @@ interface Term {
   readonly fields: readonly string[];
 }
 
-/** Refuse each text, number and boolean that stands where a group of fields belongs. */
+/** Refuse each text, number, boolean and empty map that stands where a group of fields belongs. */
 export function valuesForGroups(frontMatter: FrontMatterMap, context: unknown): PlanFault[] {
   return faultsInMap(frontMatter, [context]);
 }
@@ -37,7 +38,7 @@ function faultsInMap({ fields }: FrontMatterMap, scopes: Scopes): PlanFault[] {
 }
 
 function faultsInValue(node: FrontMatterNode, term: Term): PlanFault[] {
-  if (node.kind === 'map') {
+  if (node.kind === 'map' && node.fields.length > 0) {
     return faultsInMap(node, term.inside);
   }
   if (node.kind === 'list') {
@@ -51,8 +52,10 @@ function faultsInValue(node: FrontMatterNode, term: Term): PlanFault[] {
     .slice(0, 3)
     .join(', ')
     .replace(/, (?=[^,]*$)/u, ' and ');
-  const advice = `write each with its value, and not ${JSON.stringify(node.value)} alone`;
-  const message = `Line ${node.line}: ${key} holds fields of its own, such as ${names}: ${advice}.`;
+  const [line, typed] =
+    node.kind === 'map' ? [term.line, '{}'] : [node.line, JSON.stringify(node.value)];
+  const advice = `write each with its value, and not ${typed} alone`;
+  const message = `Line ${line}: ${key} holds fields of its own, such as ${names}: ${advice}.`;
   return [{ name: 'bad-value', key, message }];
 }
 

@@ -5,6 +5,8 @@
  * @packageDocumentation
  */
 
+import { inspect } from 'node:util';
+
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
 import { nodeFileSystem, type PlanFileSystem } from './file-system.js';
 
@@ -59,8 +61,7 @@ export async function resultOf(
   try {
     return await command(input);
   } catch (error) {
-    const said = error instanceof Error ? (error.stack ?? error.message) : String(error);
-    return couldNotRun({ name: 'defect', message: said });
+    return couldNotRun({ name: 'defect', message: inspect(error) });
   }
 }
 

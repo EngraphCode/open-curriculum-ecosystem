@@ -1,0 +1,14 @@
+{
+  "rows": [
+    113
+  ],
+  "now": "2026-12-23T12:48:40Z",
+  "breaks": {
+    "edge-plan": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plan-3.md [edges]"
+      ]
+    }
+  }
+}
