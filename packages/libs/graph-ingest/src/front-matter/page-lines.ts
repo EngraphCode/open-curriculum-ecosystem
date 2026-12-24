@@ -59,7 +59,7 @@ function unclosed(open: OpenBlock | undefined): readonly PlanFault[] {
   const isInItem = open.kind === 'fence' && open.indent > 0;
   const help = isInItem ? ': close it at the indent of its item' : '';
   const message = `Line ${open.line}: the ${what} that opens here is never closed${help}.`;
-  return [{ name: 'unclosed-marker', message }];
+  return [{ name: 'unclosed-block', message }];
 }
 
 /** The block that a line opens and does not close, on its own or as the start of a list item. */
