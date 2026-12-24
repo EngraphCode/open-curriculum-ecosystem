@@ -48,9 +48,9 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 
 Twelve work plans is a ceiling and not a target. Every committed version is held to it, changes during a run included.
 
-1. Step back: say what the whole plan is for, and what each work plan makes possible.
-2. Take out each job that is there twice, or that serves no criterion, when a Reviewer who wrote none of the plan agrees.
-3. If the plan is still over, split it by its concepts into at least two, and again until each fits. Lose no criterion.
+1. Take out each job that is there twice, or that serves no criterion, when a Reviewer who wrote none of the plan agrees.
+2. If the plan is still over, step back: say what the whole plan is for, and what each work plan makes possible.
+3. Then split it by its concepts into at least two, and again until each fits. Lose no criterion.
 
 ## When the plans cannot fit
 
