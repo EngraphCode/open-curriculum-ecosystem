@@ -38,8 +38,9 @@ minutes of a work plan, and the two caps on fixes and reruns (see "Size and spli
 plan"). A program holds every plan to the size and the folder that `planning.ttl` gives its tier.
 Where the table's last column differs from it, `planning.ttl` wins. The
 ten minutes are those of its one Implementer, from its start until its own proofs pass, less the wait
-for the premise check. An estimate over ten is split before the start. A run that passes ten finishes
-what is in hand and is then a step back, never a stop.
+for the premise check. What an estimate rests on is in
+[Readiness and Review](readiness.md#readiness-and-review). An estimate over ten is split before the
+start. A run that passes ten finishes what is in hand and is then a step back, never a stop.
 
 Every plan states its own reviews, except these three. A work plan that serves a delivery plan leaves
 to it the reviews that every work plan has, and states only a review that is for itself alone. A
