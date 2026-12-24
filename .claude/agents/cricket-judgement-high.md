@@ -14,7 +14,6 @@ The file paths here and in your template start at the root of the checkout you w
 
 Your first action MUST be to read and internalise `.agent/sub-agents/templates/cricket-judgement.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it.
 
-This adapter explicitly waives the template's reading-discipline component to preserve
-the one-pass speed contract; the identity component remains mandatory. Judge and report
-from the supplied context and STANCE, using at most the template's two targeted
-verification Reads when its speed contract permits them. Never explore the repository.
+Judge and report from the supplied context and STANCE, using at most the template's
+two targeted verification Reads when its speed contract permits them. Never explore
+the repository.
