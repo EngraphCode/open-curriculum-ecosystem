@@ -17,6 +17,9 @@
 #   written once, and a rule reads the list by its class, so there is no owl:oneOf to keep in step.
 # - A field whose order matters, or which must be seen to be empty, has an RDF list as its range. The
 #   definition says what the list holds. This is outside OWL DL, which nothing here relies on.
+# - The templates of the plans are made from this file. There, `skos:example` is a value as an author
+#   writes it, true wherever the term stands; one that begins with "- " stands for a list. The
+#   `skos:scopeNote` of a tier is said once, at the head of its template.
 # - The namespace is a placeholder until the ontology is published at an address of its own.
 
 <https://example.org/oce/planning>
@@ -49,7 +52,8 @@ plan:StrategicPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
 
 plan:DeliveryPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
   rdfs:label "Delivery plan"@en ;
-  skos:definition "The steering of a set of work plans. It delivers a result its users can use, or evidence that changes the decision to continue, reshape or stop its strategic plan."@en .
+  skos:definition "The steering of a set of work plans. It delivers a result its users can use, or evidence that changes the decision to continue, reshape or stop its strategic plan."@en ;
+  skos:scopeNote "For a plan that is only named, keep `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, and, where it serves, `place` and `advances`, and of the headings only Intent."@en .
 
 plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
   rdfs:label "Work plan"@en ;
@@ -305,7 +309,7 @@ plan:ordinary a plan:Risk ;
 
 plan:high a plan:Risk ;
   rdfs:label "high"@en ;
-  skos:definition "A change on which much else relies, so that a mistake would spread."@en .
+  skos:definition "A change on which much else relies when it is merged, so that a mistake would spread, or one that guards something, such as a check or a hook. What later work will build on it does not count."@en .
 
 # ---------------------------------------------------------------- kinds of fact
 
@@ -389,7 +393,7 @@ plan:number a owl:DatatypeProperty ;
 
 plan:hasTheme a owl:ObjectProperty ;
   rdfs:label "has theme"@en ;
-  skos:definition "The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves."@en ;
+  skos:definition "The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out."@en ;
   rdfs:domain plan:Plan ; rdfs:range rdf:List .
 
 plan:themesOf a owl:ObjectProperty ;
@@ -399,7 +403,8 @@ plan:themesOf a owl:ObjectProperty ;
 
 plan:repository a owl:ObjectProperty ;
   rdfs:label "repository"@en ;
-  skos:definition "The repository concerned: the one a vision is for, the one a pull request is made to, or the one a changed place is in."@en ;
+  skos:definition "The repository concerned: the one a vision is for, which is the one that holds its file, the one a pull request is made to, or the one a changed place is in."@en ;
+  skos:example "open-curriculum-ecosystem"@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:PullRequest plan:WriteTarget ) ] ;
   rdfs:range plan:Repository .
 
@@ -429,19 +434,20 @@ plan:appetite a owl:DatatypeProperty ;
 
 plan:serves a owl:ObjectProperty ;
   rdfs:label "serves"@en ;
-  skos:definition "The plan's parent, at the tier above, for the sake of which it exists. What a plan is served by is worked out from these links, and never written except to place a work plan in a stage, at the midpoint or in a pull request."@en ;
+  skos:definition "The plan's parent, at the tier above, for the sake of which it exists. A delivery plan or a work plan has either this or `restores`, and not both. What a plan is served by is worked out from these links, and never written except to place a work plan in a stage, at the midpoint or in a pull request."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] .
 
 plan:restores a owl:ObjectProperty ;
   rdfs:label "restores"@en ;
-  skos:definition "What a bug fix or a critical advisory puts right, in place of a parent: an accepted criterion of a strategic plan or, for an advisory, the thing in use that is exposed."@en ;
+  skos:definition "What a bug fix or a critical advisory puts right, in place of a parent: an accepted criterion of a strategic plan or, for an advisory, the thing in use that is exposed. A plan has either this or `serves`, and not both."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range [ a owl:Class ; owl:unionOf ( plan:Criterion plan:RunThing ) ] .
 
 plan:takesSlotOf a owl:ObjectProperty ;
   rdfs:label "takes slot of"@en ;
-  skos:definition "The delivery plan against whose limits a work plan that restores something is counted. It is not that work plan's parent."@en ;
+  skos:definition "The delivery plan, live while the work is open, against whose limits a work plan that restores something is counted. It is not that work plan's parent. A work plan with `serves` has none. Where none is live, leave it out."@en ;
+  skos:example "<the id of a live delivery plan>"@en ;
   rdfs:domain plan:WorkPlan ; rdfs:range plan:DeliveryPlan .
 
 # ---------------------------------------------------------------- the kind of work
@@ -518,7 +524,8 @@ plan:reader a owl:DatatypeProperty ;
 
 plan:advances a owl:ObjectProperty ;
   rdfs:label "advances"@en ;
-  skos:definition "A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved."@en ;
+  skos:definition "A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved. The `id` of each criterion stands under `criteria` in the file of the strategic plan that this plan serves. A plan with `serves` has at least one, and a plan without it has none."@en ;
+  skos:example "- <the id of the strategic plan>#c1"@en ;
   rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Criterion .
 
 # ---------------------------------------------------------------- reviews and agreement
@@ -585,12 +592,14 @@ plan:hasCheckpoint a owl:ObjectProperty ;
 
 plan:stages a owl:ObjectProperty ;
   rdfs:label "stages"@en ;
-  skos:definition "The parts into which the delivery plan's work falls, in order: a list with one list of work plans for each. The boundary between two stages is the midpoint."@en ;
+  skos:definition "The one or two parts into which the delivery plan's work falls, in order: a list with one list of work plans for each. A delivery plan that is more than named has them. Only a work plan that has a file is listed, and its `serves` is this plan. The boundary between two stages is the midpoint."@en ;
+  skos:example "- [<the id of a work plan>, <the id of another>]"@en ;
   rdfs:domain plan:DeliveryPlan ; rdfs:range rdf:List .
 
 plan:midpoint a owl:ObjectProperty ;
   rdfs:label "midpoint"@en ;
-  skos:definition "In a delivery plan of one stage, the work plan whose end is the middle of the work."@en ;
+  skos:definition "In a delivery plan of one stage that lists more than one work plan, and in no other, the work plan whose end is the middle of the work. It is chosen among those listed in `stages`, which have a file. Work plans that have no file yet are not counted, so it may change when one is added."@en ;
+  skos:example "<the id of a work plan in the stages>"@en ;
   rdfs:domain plan:DeliveryPlan ; rdfs:range plan:WorkPlan .
 
 plan:pullRequests a owl:ObjectProperty ;
@@ -605,12 +614,12 @@ plan:risk a owl:ObjectProperty ;
 
 plan:containsWorkPlan a owl:ObjectProperty ;
   rdfs:label "contains work plan"@en ;
-  skos:definition "A work plan whose changes the pull request carries."@en ;
+  skos:definition "A work plan whose changes the pull request carries. Only a work plan that has a file is listed. Each pull request has at least one, so leave a pull request out until one of its work plans has a file."@en ;
   rdfs:domain plan:PullRequest ; rdfs:range plan:WorkPlan .
 
 plan:hasEdge a owl:ObjectProperty ;
   rdfs:label "has edge"@en ;
-  skos:definition "The edges that this plan states, as a list of edges. An empty list says that this plan states none, which is not the same as saying nothing."@en ;
+  skos:definition "The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An empty list says that this plan states none, which is not the same as saying nothing."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range rdf:List .
 
@@ -634,13 +643,14 @@ plan:edgeResult a owl:DatatypeProperty ;
 
 plan:writes a owl:ObjectProperty ;
   rdfs:label "writes"@en ;
-  skos:definition "A place the work is allowed to change. What is not named is not to be changed."@en ;
+  skos:definition "A place the work is allowed to change. What is not named is not to be changed. A job card has either this or `reads_only`, and not both."@en ;
+  skos:example "- { repository: open-curriculum-ecosystem, path: <a file or folder> }"@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:WriteTarget .
 
 plan:readsOnly a owl:DatatypeProperty ;
   rdfs:label "reads only"@en ;
-  skos:definition "That the routine changes no place at all. It is said, and always as true, where a job card names no place that it writes."@en ;
+  skos:definition "That the routine changes no place at all. A job card has either this, always as true, or `writes`, and not both."@en ;
   rdfs:domain plan:JobCard ; rdfs:range xsd:boolean .
 
 plan:path a owl:DatatypeProperty ;

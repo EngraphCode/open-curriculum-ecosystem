@@ -37,7 +37,7 @@ rule:strategic-plan-title a sh:PropertyShape ;
 rule:strategic-plan-themes a sh:PropertyShape ;
   sh:path ( plan:hasTheme [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
   sh:nodeKind sh:IRI ;
-  sh:message "One of the `themes` is not a name. Write each as a name from the repository's list of themes, or take it out." .
+  sh:message "Each of the `themes` is a word from the list of themes of this repository. Mend the one that is not, or take it out." .
 
 rule:strategic-plan-state a sh:PropertyShape ;
   sh:path plan:state ;

@@ -114,6 +114,19 @@ repository's own plans in the new form, in `.agent/plans/tiers`. An error in one
 fails the check, and a tripwire does not. While that folder holds no plan, it
 says so and passes.
 
+The template of each tier of plan, in `.agent/skills/planning/plan/assets`, is
+made from the planning ontology and is not edited by hand: to change its words,
+change `.agent/ontologies/planning`.
+`pnpm --filter @oaknational/agent-tools validate-planning-reference` compares
+the files with what the ontology gives, and names the first line that differs.
+`pnpm repo-validators:check` runs that comparison too.
+`validate-planning-reference:fix` writes the files; run `pnpm skills:generate` after
+it, which copies them beside the adapters of the skill. Both first put each text
+that they made through the loader of plans, and refuse to go on if it finds
+anything but values left empty. The loader stops at those values, so a field
+that is misspelt is not seen here. Both also refuse the words of a heading that
+would end the comment they stand in.
+
 `pnpm agent-tools:session-cost <session id> --project <folder>` prints what a Claude Code session has cost so far, at list price: the main session, each agent below it, and the sum. It writes no file and prints no text of a transcript. It needs `pnpm agent-tools:build` first. `--help` has the rest.
 
 ## CLI Norms
