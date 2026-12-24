@@ -182,10 +182,10 @@ repo-specific documents:
 
 | Document | Purpose |
 |----------|---------|
-| `.agent/research/mcp-demo-auth-approach.md` | OAuth 2.1 MCP auth implementation findings |
-| `.agent/research/mcp-inspector-oauth-testing-findings.md` | MCP Inspector testing findings and known client bugs |
-| `.agent/research/mcp-sdk-type-reuse-investigation.md` | SDK type reuse and flat schema findings |
-| `.agent/research/mcp-tool-description-schema-flow-analysis.md` | History (November 2024) of the OpenAPI to MCP description pipeline; its findings on Zod descriptions, nested parameters, `z.any()` and what `tools/list` returns are superseded |
+| `.agent/research/mcp-demo-auth-approach.md` | History: an early demo design. Its self-issued JWT access tokens and own JWKS are superseded by ADR-053's amendments and ADR-115 |
+| `.agent/research/mcp-inspector-oauth-testing-findings.md` | MCP Inspector v0.17.2 client bugs (November 2025). Its statements that discovery methods correctly bypass auth are superseded by ADR-113 |
+| `.agent/research/mcp-sdk-type-reuse-investigation.md` | History of the SDK type reuse investigation; its findings on nested parameters and missing Zod descriptions are superseded |
+| `.agent/research/mcp-tool-description-schema-flow-analysis.md` | History of the OpenAPI to MCP description pipeline; its findings on Zod descriptions, nested parameters, `z.any()` and what `tools/list` returns are superseded |
 | `docs/architecture/architectural-decisions/035-unified-sdk-mcp-code-generation.md` | SDK-MCP code generation pipeline |
 | `docs/architecture/architectural-decisions/050-mcp-tool-layering-dag.md` | Tool generation DAG and dependency direction |
 | `docs/architecture/architectural-decisions/052-oauth-2.1-for-mcp-http-authentication.md` | OAuth 2.1 as the MCP HTTP auth mechanism |
@@ -194,6 +194,7 @@ repo-specific documents:
 | `docs/architecture/architectural-decisions/113-mcp-spec-compliant-auth-for-all-methods.md` | Auth required for all MCP methods except public resource reads |
 | `docs/architecture/architectural-decisions/122-permissive-cors-for-oauth-protected-mcp.md` | Unconditionally permissive CORS design |
 | `docs/architecture/architectural-decisions/123-mcp-server-primitives-strategy.md` | Tools, resources, and prompts strategy |
+| `docs/architecture/architectural-decisions/205-public-resource-classification-pattern.md` | The rule for which resources may be read without auth |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles: assess what should exist, use off-the-shelf |
 
 When the task concerns the OpenAI App to MCP Apps migration, also read:
@@ -323,14 +324,19 @@ is the standard.
 
 ### Auth Model
 
-This repo's decisions (ADR-052, ADR-113, ADR-122):
+This repo's decisions (ADR-052, ADR-053, ADR-113, ADR-115, ADR-122):
 
-- MCP server is an OAuth 2.1 Resource Server; Clerk is the external
-  Authorisation Server
-- All HTTP MCP methods (including `initialize` and `tools/list`) require a
-  valid Bearer token, except `resources/read` of the resources listed in
-  `apps/oak-curriculum-mcp-streamable-http/src/auth/public-resources.ts`
-  (ADR-057, ADR-205)
+- MCP server is an OAuth 2.1 Resource Server; Clerk is the Authorisation
+  Server, and the protected resource metadata names Clerk's `issuer`. The
+  server also presents a same-origin proxy Authorisation Server, which
+  forwards to Clerk, for clients that discover it from this origin (ADR-115)
+- All HTTP MCP methods (including `initialize`, `tools/list` and
+  `resources/list`) require a valid Bearer token, except `resources/read` of
+  an address listed in
+  `apps/oak-curriculum-mcp-streamable-http/src/auth/public-resources.ts`.
+  Review every change to that list: an address belongs there only if its
+  content is static or public reference and holds no user, school, tenant,
+  operational or personal data; when in doubt, authenticate (ADR-057, ADR-205)
 - `noauth` on a tool means no scope check required, not no authentication
   required
 - CORS is unconditionally permissive — origin restrictions are meaningless
@@ -402,7 +408,10 @@ this repo; install on-demand via the open skills CLI.
 
 Before any install or update, a security review of the skills' executable
 content must be recorded, naming the source SHA it covered
-(`.agent/rules/third-party-skills-require-security-review.md`).
+(`.agent/rules/third-party-skills-require-security-review.md`). A pack with
+nothing executable needs that determination recorded instead. The command
+below names no SHA and fetches the latest upstream content: if the source has
+moved since the reviewed SHA, review what changed before running it.
 
 ### Installation
 

@@ -1,6 +1,6 @@
 # Unified Auth with Clerk for **Aila**, **Semantic Search** (Next.js), and the **MCP Server** (Express on Vercel)
 
-**Status**: history. For the present design read ADR-053 with its amendments, ADR-115 and the code.
+**Status**: history. For the present design read ADR-053 with its amendments, ADR-115, ADR-122 and the code.
 
 > **Goal** – Use the _same_ Clerk project (same users, policies, and social connections) across:
 >

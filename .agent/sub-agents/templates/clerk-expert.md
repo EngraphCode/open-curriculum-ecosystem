@@ -153,7 +153,7 @@ engagement needs:
 | `docs/architecture/architectural-decisions/053-clerk-as-identity-provider.md` | Clerk as IdP, shared instance architecture, proxy AS amendment |
 | `docs/architecture/architectural-decisions/113-mcp-spec-compliant-auth-for-all-methods.md` | Auth required for all MCP methods except public resource reads; scope lessons learnt |
 | `docs/architecture/architectural-decisions/115-proxy-oauth-as-for-cursor.md` | OAuth proxy architecture, transparent passthrough doctrine |
-| `.agent/research/clerk-unified-auth-mcp-nextjs.md` | Original shared-instance design (history); its token type, discovery and resource-server-only role are superseded by ADR-053's amendments and ADR-115 |
+| `.agent/research/clerk-unified-auth-mcp-nextjs.md` | Original shared-instance design (history); its token type, discovery and resource-server-only role are superseded by ADR-053's amendments and ADR-115, and its CORS allowlist by ADR-122 |
 
 ### Consult-If-Relevant (loaded when the task touches that area)
 
@@ -165,6 +165,7 @@ engagement. Do not load the full set on every invocation.
 | `docs/architecture/architectural-decisions/052-oauth-2.1-for-mcp-http-authentication.md` | OAuth 2.1 protocol decisions |
 | `docs/architecture/architectural-decisions/054-tool-level-auth-error-interception.md` | Auth error interception, `_meta` emission |
 | `docs/architecture/architectural-decisions/057-selective-auth-public-resources.md` | Public resource auth bypass |
+| `docs/architecture/architectural-decisions/205-public-resource-classification-pattern.md` | A resource is made public, or the allowlist changes |
 | `docs/architecture/architectural-decisions/122-permissive-cors-for-oauth-protected-mcp.md` | CORS policy for OAuth-protected MCP |
 | `docs/architecture/architectural-decisions/116-resolve-env-pipeline-architecture.md` | Environment variable resolution |
 | `.agent/research/clerk-testing-patterns.md` | Clerk testing strategy and patterns |
@@ -188,12 +189,19 @@ against what we happen to have built. If our implementation works but could
 be better aligned with current guidance, say so.
 
 **Settled doctrine**: ADR-115 establishes that the OAuth proxy is transparent
-and stateless — it forwards every request it accepts unchanged to Clerk, and
-refuses only a registration whose `redirect_uris` ADR-115 obliges it to
-reject. ADR-113 establishes that all MCP methods require HTTP authentication,
-except reads of public resources (ADR-057, ADR-205). These are hard
-invariants. Any code path that modifies proxy behaviour or bypasses auth for
-MCP methods must be verified against this doctrine.
+and stateless: it forwards the parameters or body of every request it accepts
+unchanged to Clerk, and refuses only a registration whose `redirect_uris`
+ADR-115 obliges it to reject. Clerk's JSON answers pass through; an answer that
+is not readable JSON, a timeout or a network failure becomes the proxy's own
+error (ADR-115, Error Handling). ADR-113 establishes that all MCP methods
+require HTTP authentication, except `resources/read` of an address on the
+allowlist in
+`apps/oak-curriculum-mcp-streamable-http/src/auth/public-resources.ts`. An
+address belongs there only if its content is static or public reference and
+holds no user, school, tenant, operational or personal data; when in doubt,
+authenticate (ADR-057, ADR-205). These are hard invariants. Any code path that
+modifies proxy behaviour or bypasses auth for MCP methods must be verified
+against this doctrine.
 
 ## Workflow
 
