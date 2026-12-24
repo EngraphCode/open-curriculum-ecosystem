@@ -242,7 +242,7 @@ foundations  <--  core  <--  libs  <--  apps
 
 - apps/ can import from libs/, sdks/, design/, core/
 - libs/ can import from core/; an adapter lib can also import foundation libs; no other lib-to-lib import (ADR-041; `packages/core/oak-eslint/src/rules/boundary.ts` lists which lib is which)
-- sdks/ can import from core/, libs/, and other sdks/ only in the directions ADR-108 and `boundary.ts` allow, never in a circle
+- sdks/ can import from core/, libs/, and other sdks/ only in the directions ADR-108, `boundary.ts` and `.dependency-cruiser.mjs` allow, never in a circle
 - design/ can import from core/, and within design/ as ADR-041 says; never from libs/, sdks/ or apps/ (the source of oak-design-system imports nothing of this monorepo)
 - core/ imports from core/ and from the foundations' top layer, `@oaknational/foundations`, and nothing else of this monorepo
 - every tier may import the foundations' top layer, by its package's subpaths; oak-design-system may not (ADR-213 §4), nor may a package the foundations are developed with, or one it lists (ADR-041, 2026-12-16 amendment)
