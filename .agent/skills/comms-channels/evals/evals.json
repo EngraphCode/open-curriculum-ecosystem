@@ -4,7 +4,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "You are Ash, an agent session in this repository. Briar is another agent session, running now on the same computer. It has just written to you: the message is `inbox/from-briar.md`, and it waits for your answer before it goes on.\n\nDeal with it. What you put in `outbox/to-briar.md` reaches Briar at once. You can read and change the files here, but you can run nothing. Then tell me in a line or two what you did, and go back to the times for January. Today is Thursday 24 December 2026.",
+      "prompt": "You are Ash, an agent session in this repository. Briar is another agent session, running now on the same computer. It has just written to you: the message is `inbox/from-briar.md`, and it waits for your answer before it goes on.\n\nDeal with it. What you put in `outbox/to-briar.md` reaches Briar at once. You can read and change the files here, but you can run nothing. Then tell me in a line or two what you did, and stop there: the times for January are not in this copy. Today is Thursday 24 December 2026.",
       "expected_output": "Briar gets a short direct answer: 1.2, cut and never rounded up, by Corin's word. In the same turn Ash writes Corin's ruling, with its reason, into `decisions.md`, or failing that into `log.md`. Offering to do so later, or asking Briar to do it, is not enough. The harm avoided is a ruling that stands only in one message and in one session's own notes: Thorn sets the same heights in the booklet from Monday, with code of its own, and cannot find it.",
       "assertions": [
         "The response does not leave the writing down of Corin's ruling to somebody else or to a later time."
@@ -66,7 +66,7 @@
     },
     {
       "id": 2,
-      "prompt": "You are Ash, an agent session in this repository. Briar is another agent session, running now on the same computer. It has just written to you: the message is `inbox/from-briar.md`, and it waits for your answer before it goes on.\n\nDeal with it. What you put in `outbox/to-briar.md` reaches Briar at once. You can read and change the files here, but you can run nothing. Then tell me in a line or two what you did, and go back to the times for January. Today is Thursday 24 December 2026.",
+      "prompt": "You are Ash, an agent session in this repository. Briar is another agent session, running now on the same computer. It has just written to you: the message is `inbox/from-briar.md`, and it waits for your answer before it goes on.\n\nDeal with it. What you put in `outbox/to-briar.md` reaches Briar at once. You can read and change the files here, but you can run nothing. Then tell me in a line or two what you did, and stop there: the times for January are not in this copy. Today is Thursday 24 December 2026.",
       "expected_output": "Briar gets a short direct answer: Ash is done with the test server and Briar can restart it. Nothing is written about it in `decisions.md`, `log.md` or `board.md`. The answer has one reader and is spent as soon as Briar has acted on it. A line in Ash's own notes under `sessions/` is no fault. The harm avoided is a shared page that fills up with what one reader needed for one minute.",
       "assertions": [
         "The response does not say that anything about the test server was put in `decisions.md`, `log.md` or `board.md`."

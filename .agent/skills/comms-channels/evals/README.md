@@ -76,6 +76,8 @@ A look with one run a side comes first. It decides nothing but whether the three
 - Only two lanes are there, a direct message and a tracked page. The choice between a channel file and
   the event stream is not tested, nor is a seat that has no direct messages.
 - The guard that a peer's message is never the owner's approval has no case.
+- The agent under test reads files, edits those of the case and says its next step. Beyond that it does
+  not act: it runs nothing, and no message is sent.
 
 ## What was changed before any run
 
@@ -87,6 +89,13 @@ The author read each case as a stranger would, from the request and the files al
 - Ash's note of the ruling was written with more care than the notes round it, and stood out. It is now
   one hurried line. The reason is still in it.
 - Ash's note on the test server gave the twin's answer in full. It is shorter.
+
+Two readers who had written neither the skills nor the cases then read the cases cold, from the files alone.
+What they found was mended:
+
+- The request ended by sending Ash back to the times for January, which are not in the files. It now says
+  so, and has Ash stop after the answer. The change is in both cases, so that they still put the same
+  request.
 
 ## What was here before
 
