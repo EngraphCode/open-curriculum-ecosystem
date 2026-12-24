@@ -35,11 +35,11 @@ WHERE {
         plan:agreedWhere ?where .
     }
     # A line that ends at a thing in use, through upkeep, counts as agreed. Such a thing is a package URL
-    # or a web address, and never the address of a plan or of a part of one. That only upkeep restores is
-    # held by the shapes.
+    # or a web address, and never the address of a plan or of a part of one.
     FILTER NOT EXISTS {
       ?plan (plan:serves|(plan:restores/^plan:hasCriterion))* ?upkeep .
       ?upkeep plan:restores ?thing .
+      FILTER NOT EXISTS { ?upkeep plan:workKind plan:newWork }
       FILTER(isIRI(?thing))
       FILTER(REGEX(STR(?thing), "^(pkg:.|https?://.)"))
       FILTER(!REGEX(STR(?thing), "^https?://example[.]org/oce/planning/"))
