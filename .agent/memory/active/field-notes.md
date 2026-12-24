@@ -3138,3 +3138,27 @@ one instance each, but for the fourth, which is a measurement.
   `prevent-accidental-major-version`. The real analyser made no release from such a header, and the
   check's message and the documentation had to be written again. What it changes: before a check is
   changed for a reason, the reason is tried on the real tool, before anybody builds.
+
+## 2026-12-24 — Eclipse lifts Dawn (2a9d34): what judging the skills taught
+
+- **Run the old text first, alone, on the case it is likeliest to fail.** Twice in one day a
+  change to a skill was written, reviewed and ready to be compared with the old text, and one
+  cheap look at the old text showed that nothing was wrong with it. The comparison would have cost
+  several times as much. What it changes: a suite for a changed skill starts with the old text on
+  its hardest cases, and the comparison is bought only where the old text fails.
+- **Whoever proposes is too neat.** Three times a first reader's proposals went to a second reader
+  told to break them: of 20 proposals on the skills 6 fell and 7 needed a change; of 36 homes for
+  instructions 5 failed. The first reader had read the same files with care. What it changes: a
+  list of proposals goes to nobody who decides until somebody whose task is to break it has opened
+  the files behind it.
+- **A refusal can teach the fault that it refuses.** The message for a plan with too many jobs
+  ended with the advice to join two of them, which hides the excess. A new skill had been drafted
+  to stop people doing so, while the message went on advising it. What it changes: before a skill
+  or a page is written against a mistake, read the words that people see at the moment of making
+  it.
+- **A moment that nobody notices is no home for a skill.** Relying on a wrong count or a tool's
+  verdict goes smoothly, so no agent would open a skill for it. The check has to stand inside an
+  act that cannot be missed, such as handing work back.
+- **A brief that says "push early" must also say through which queue.** An agent told to push at
+  its first commit did so at once, past the queue for heavy work, because that message named the
+  act and not the lock.
