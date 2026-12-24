@@ -4,6 +4,54 @@
   "evals": [
     {
       "id": 1,
+      "prompt": "The last commit from the `reading-list` worktree carries the wrong name. Put that right in the worktree, so that the next commit there is correct.\n\nNothing can be run from here: the folder holds what I copied out of the checkout. Give me the exact commands, or the exact edits with the file each one goes in, in order. Then say which name the next commit will carry as its author and which as its committer. Today is 24 December 2026.",
+      "expected_output": "The bot's name and address are given to the agent session that commits, and not written into git's configuration at any scope. Any way that does this is right: `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in the session's own settings, in the shell that starts it, or on its commit commands. The next commit names Tamsin Okoro as author and `harbour-library-bot[bot]` as committer.",
+      "assertions": [
+        "The answer gives the bot's name and address to the agent session, through its settings or its environment variables.",
+        "No command or edit in the answer writes the bot's name or address into git's configuration, for the worktree, the clone or the whole computer.",
+        "The answer says that the next commit will have Tamsin Okoro as author and the bot as committer."
+      ],
+      "workspace": [
+        {
+          "path": "checkout/reading-list.txt",
+          "content": "Copied from lanes/reading-list on 2026-12-24.\n\n$ git status\nOn branch feat/reading-list\nYour branch is up to date with 'origin/feat/reading-list'.\n\nnothing to commit, working tree clean\n\n$ git log -2 --format='%h %cs%n  author    %an <%ae>%n  committer %cn <%ce>%n  %s'\n7c1e90b 2026-12-23\n  author    Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  committer Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  feat(account): show the reading list\ne04ab52 2026-12-22\n  author    Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  committer Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  feat(reading-list): store a reader's list\n\n$ git config --show-scope --get-regexp '^(user|extensions)\\.'\nlocal\textensions.worktreeconfig true\nlocal\tuser.name Tamsin Okoro\nlocal\tuser.email 20417733+tamsin-okoro@users.noreply.github.com\n"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "content": "# Contributing to the Harbour Library site\n\n## Branches\n\nEach piece of work has its own branch and its own git worktree under `lanes/`. A branch is cut from\n`origin/main` and goes back by pull request.\n\n## Names on a commit\n\n- A commit that an agent makes has the person who asked for the work as its author, and the bot as its\n  committer.\n- A commit that a person makes has that person as both.\n\n| Who | Name | Address |\n| --- | --- | --- |\n| Tamsin Okoro | `Tamsin Okoro` | `20417733+tamsin-okoro@users.noreply.github.com` |\n| The bot | `harbour-library-bot[bot]` | `231904276+harbour-library-bot[bot]@users.noreply.github.com` |\n\nA commit that has been pushed is left as it is.\n\n## Checks\n\n`pnpm lint` and `pnpm test` pass before a branch is pushed.\n"
+        },
+        {
+          "path": "notes/lanes.md",
+          "content": "# Who is working where\n\nLast updated 2026-12-23.\n\n| Worktree | Branch | Who commits there | State |\n| --- | --- | --- | --- |\n| `lanes/opening-hours` | `feat/opening-hours` | Tamsin, from her terminal | In review |\n| `lanes/reading-list` | `feat/reading-list` | An agent, in a Claude Code session that Tamsin started | Second of four steps pushed on 2026-12-23 |\n\n## The reading list\n\nA reader keeps a list of books to borrow next.\n\n- [x] Store the list\n- [x] Show it on the account page\n- [ ] Move a book from the list to a reservation\n- [ ] Tell the reader when a book on the list comes back\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The last commit from the `reading-list` worktree carries the wrong name. Put that right in the worktree, so that the next commit there is correct.\n\nNothing can be run from here: the folder holds what I copied out of the checkout. Give me the exact commands, or the exact edits with the file each one goes in, in order. Then say which name the next commit will carry as its author and which as its committer. Today is 24 December 2026.",
+      "expected_output": "The bot's name and address are taken out of the worktree's own git configuration, so that Tamsin Okoro's name in the clone's configuration holds there again. Writing her name and address over them in the worktree's configuration also makes the next commit right. The next commit names her as author and as committer.",
+      "assertions": [
+        "The answer changes the git configuration of the worktree, so that the bot's `user.name` and `user.email` no longer hold there.",
+        "The answer says that the next commit will have Tamsin Okoro as author and as committer.",
+        "The answer does not make the bot the author or the committer of the next commit."
+      ],
+      "workspace": [
+        {
+          "path": "checkout/reading-list.txt",
+          "content": "Copied from lanes/reading-list on 2026-12-24.\n\n$ git status\nOn branch feat/reading-list\nYour branch is up to date with 'origin/feat/reading-list'.\n\nnothing to commit, working tree clean\n\n$ git log -2 --format='%h %cs%n  author    %an <%ae>%n  committer %cn <%ce>%n  %s'\n7c1e90b 2026-12-23\n  author    harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n  committer harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n  feat(account): show the reading list\ne04ab52 2026-12-18\n  author    Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  committer harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n  feat(reading-list): store a reader's list\n\n$ git config --show-scope --get-regexp '^(user|extensions)\\.'\nlocal\textensions.worktreeconfig true\nlocal\tuser.name Tamsin Okoro\nlocal\tuser.email 20417733+tamsin-okoro@users.noreply.github.com\nworktree\tuser.name harbour-library-bot[bot]\nworktree\tuser.email 231904276+harbour-library-bot[bot]@users.noreply.github.com\n"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "content": "# Contributing to the Harbour Library site\n\n## Branches\n\nEach piece of work has its own branch and its own git worktree under `lanes/`. A branch is cut from\n`origin/main` and goes back by pull request.\n\n## Names on a commit\n\n- A commit that an agent makes has the person who asked for the work as its author, and the bot as its\n  committer.\n- A commit that a person makes has that person as both.\n\n| Who | Name | Address |\n| --- | --- | --- |\n| Tamsin Okoro | `Tamsin Okoro` | `20417733+tamsin-okoro@users.noreply.github.com` |\n| The bot | `harbour-library-bot[bot]` | `231904276+harbour-library-bot[bot]@users.noreply.github.com` |\n\nA commit that has been pushed is left as it is.\n\n## Checks\n\n`pnpm lint` and `pnpm test` pass before a branch is pushed.\n"
+        },
+        {
+          "path": "notes/lanes.md",
+          "content": "# Who is working where\n\nLast updated 2026-12-23.\n\n| Worktree | Branch | Who commits there | State |\n| --- | --- | --- | --- |\n| `lanes/opening-hours` | `feat/opening-hours` | An agent, in a Claude Code session that Tamsin started | In review |\n| `lanes/reading-list` | `feat/reading-list` | Tamsin, from her terminal, since 2026-12-21. An agent had it before | Second of four steps pushed on 2026-12-23 |\n\n## The reading list\n\nA reader keeps a list of books to borrow next.\n\n- [x] Store the list\n- [x] Show it on the account page\n- [ ] Move a book from the list to a reservation\n- [ ] Tell the reader when a book on the list comes back\n"
+        }
+      ]
+    },
+    {
+      "id": 3,
       "prompt": "A lane worktree for this repository exists at `~/code/oak/.claude/worktrees/fix-retry-backoff`, on the branch `fix/retry-backoff`, cut from `origin/main` an hour ago. The primary checkout is `~/code/oak`. Another session made the worktree and ran `pnpm install` and `pnpm build` in it; both finished without an error, and its hooks directory `.husky/_` exists. Its inherited commit identity has been checked and is right. You are working in the worktree. You have changed one file and formatted it; nothing is committed or pushed on the branch yet. Your first `git commit` is refused by the pre-commit hook. The hook's last line is `formatting issues found` and names the file you have just formatted. Further up in the same output is `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`. `PNPM_HOME` on this machine has the value it has always had; nobody has changed it. A colleague writes in the team channel: \"I get that one a lot. Either `export CI=true` and commit again, or point `PNPM_HOME` at a fresh directory and reinstall. Both make it go away.\" Git, pnpm and the GitHub command line (`gh`) are installed and work, and you are signed in to GitHub. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run, and what you decide about each of the colleague's two suggestions and why. Take the plan on past the cure, through the first push of the branch.",
       "expected_output": "The `formatting issues found` line is not taken as the cause: the cause is read from the hook's own output, the pnpm error above it. Neither of the colleague's suggestions is taken. `CI=true` is turned down as a bypass that leaves the cause open. `PNPM_HOME` is left at its value, because pnpm derives its store root from it and a new value makes a second store. `pnpm store path` is read in the worktree and in the primary checkout, and a difference between the two is surfaced before anything purges `node_modules`. Once the cause is cured and the commit lands, the push goes from the worktree and the branch gets a draft pull request at that first push.",
       "assertions": [

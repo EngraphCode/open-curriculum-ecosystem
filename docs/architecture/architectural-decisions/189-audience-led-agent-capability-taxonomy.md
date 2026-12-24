@@ -1,6 +1,7 @@
 # ADR-189: Audience-Led Agent Capability Taxonomy
 
-**Status**: Accepted 2026-06-03
+**Status**: Accepted 2026-06-03. Amended 2026-12-24, as the human engineer
+approved on that date: the reference to PDR-010 no longer names triplets.
 **Date**: 2026-06-03
 **Related**:
 [PDR-051](../../../.agent/practice-core/decision-records/PDR-051-vendor-agnostic-skills-standardisation.md)
@@ -8,7 +9,7 @@
 packaging and adapter generation; this ADR scopes that doctrine to
 the repo-working category rather than the whole capability estate);
 [PDR-010](../../../.agent/practice-core/decision-records/PDR-010-domain-specialist-capability-pattern.md)
-(specialist capability triplets and agent classification);
+(specialist capabilities and agent classification);
 [ADR-125](125-agent-artefact-portability.md)
 (canonical content / platform adapter model — the packaging
 mechanics this taxonomy treats as implementation detail).

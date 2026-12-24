@@ -38,7 +38,7 @@ rule:delivery-plan-state a sh:PropertyShape ;
   sh:minCount 1 ;
   sh:maxCount 1 ;
   sh:class plan:DeliveryPlanState ;
-  sh:message "A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too." .
+  sh:message "A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full." .
 
 # Where the state is missing, is not on the list, or there are two, delivery-plan-state says so and the
 # next two say nothing. An empty text is refused before any rule is asked.
@@ -79,7 +79,7 @@ rule:delivery-plan-parent a sh:NodeShape ;
     [ sh:path plan:serves ; sh:minCount 1 ]
     [ sh:path plan:restores ; sh:minCount 1 ]
   ) ;
-  sh:message "A delivery plan has either `serves`, the `id` of its strategic plan, or `restores`, what an advisory or a bug fix puts right, and not both. Add the one that is true, or take one out." .
+  sh:message "A delivery plan has either `serves`, the `id` of its strategic plan, or `restores`, what upkeep puts right or keeps, and not both. Add the one that is true, or take one out." .
 
 rule:delivery-plan-serves a sh:PropertyShape ;
   sh:targetClass plan:DeliveryPlan ;
@@ -98,25 +98,21 @@ rule:delivery-plan-restores a sh:NodeShape ;
     [ sh:or (
         [ sh:path plan:workKind ; sh:hasValue plan:bugFix ]
         [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ]
+        [ sh:path plan:workKind ; sh:hasValue plan:maintenance ]
         [ sh:path plan:workKind ; sh:maxCount 0 ]
       ) ;
       sh:property [
         sh:path plan:restores ;
-        sh:property
-          [ sh:path ( [ sh:inversePath plan:hasCriterion ] rdf:type ) ; sh:hasValue plan:StrategicPlan ] ,
-          [ sh:path plan:accepted ; sh:hasValue true ]
-      ] ]
-    [ sh:or (
-        [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ]
-        [ sh:path plan:workKind ; sh:maxCount 0 ]
-      ) ;
-      sh:property [
-        sh:path plan:restores ;
-        sh:nodeKind sh:IRI ;
-        sh:pattern "^(pkg:|http://|https://(?!example\\.org/oce/planning/))."
+        sh:or (
+          [ sh:property
+              [ sh:path ( [ sh:inversePath plan:hasCriterion ] rdf:type ) ; sh:hasValue plan:StrategicPlan ] ,
+              [ sh:path plan:accepted ; sh:hasValue true ] ]
+          [ sh:nodeKind sh:IRI ;
+            sh:pattern "^(pkg:|http://|https://(?!example\\.org/oce/planning/))." ]
+        )
       ] ]
   ) ;
-  sh:message "`restores` is for `kind: bug fix` or `kind: critical advisory`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or, for an advisory alone, the thing we run, as pkg:npm/name or its web address. Mend it, or write `serves` in its place." .
+  sh:message "`restores` is for `kind: bug fix`, `kind: critical advisory` or `kind: maintenance`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or the thing in use, as pkg:npm/name or its web address. Mend it, or write `serves` in its place." .
 
 rule:delivery-plan-place a sh:NodeShape ;
   sh:targetClass plan:DeliveryPlan ;
@@ -227,6 +223,20 @@ rule:delivery-plan-edges a sh:NodeShape ;
   ) ;
   sh:message "A delivery plan that is more than named has `edges`: a list of what it waits for or shares with another plan. Write `edges: []` where it states none." .
 
+# ================================================================ what is open when it ends
+
+# The two states that are an end are named, so a state that is missing or not on the list breaks
+# delivery-plan-state alone. So do two states.
+rule:issue-left a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:path plan:hasIssue ; sh:maxCount 0 ]
+    [ sh:path plan:state ;
+      sh:qualifiedValueShape [ sh:in ( plan:done plan:stopped ) ] ; sh:qualifiedMaxCount 0 ]
+    [ sh:path plan:state ; sh:minCount 2 ]
+  ) ;
+  sh:message "A delivery plan with `state: done` or `state: stopped` still has `issues`. Have the `reader` of each judge it: it becomes work, done or given a place in a plan, or it is dropped. Do not move it unjudged to another plan. Then take it out of the list, and say in the message of that commit what became of it." .
+
 # ================================================================ only named
 
 rule:delivery-plan-named-only a sh:NodeShape ;
@@ -246,6 +256,7 @@ rule:delivery-plan-named-only a sh:NodeShape ;
         [ sh:path plan:midpoint ; sh:maxCount 0 ] ,
         [ sh:path plan:pullRequests ; sh:maxCount 0 ] ,
         [ sh:path plan:hasEdge ; sh:maxCount 0 ] ,
+        [ sh:path plan:hasIssue ; sh:maxCount 0 ] ,
         [ sh:path plan:whoGains ; sh:maxCount 0 ] ,
         [ sh:path plan:riskiestAssumption ; sh:maxCount 0 ] ,
         [ sh:path plan:whenItStops ; sh:maxCount 0 ] ,
@@ -309,7 +320,7 @@ rule:delivery-plan-no-other a sh:NodeShape ;
     plan:title plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:place plan:serves plan:restores plan:workKind
     plan:upkeepReason plan:hasCriterion plan:advances plan:hasReview plan:agreed
     plan:hasWorkPlanReview plan:briefedBy plan:hasCheckpoint plan:stages plan:midpoint
-    plan:pullRequests plan:hasEdge
+    plan:pullRequests plan:hasEdge plan:hasIssue
     plan:intent plan:whoGains plan:riskiestAssumption plan:whenItStops plan:settledHere
   ) ;
-  sh:message "This delivery plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `state`, `why` and `reconsider_when` where it was stopped, `place`, `serves` or `restores`, `kind`, `upkeep`, `criteria`, `advances`, `reviews`, `agreed`, `work_plan_reviews`, `briefed_by`, `checkpoints`, `stages`, `midpoint`, `pull_requests` and `edges`; its headings are Intent, Who gains, Riskiest assumption, When it stops and Settled here. Take out whatever else is there, or put it in the plan that it belongs to." .
+  sh:message "This delivery plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `state`, `why` and `reconsider_when` where it was stopped, `place`, `serves` or `restores`, `kind`, `upkeep`, `criteria`, `advances`, `reviews`, `agreed`, `work_plan_reviews`, `briefed_by`, `checkpoints`, `stages`, `midpoint`, `pull_requests`, `edges` and `issues`; its headings are Intent, Who gains, Riskiest assumption, When it stops and Settled here. Take out whatever else is there, or put it in the plan that it belongs to." .

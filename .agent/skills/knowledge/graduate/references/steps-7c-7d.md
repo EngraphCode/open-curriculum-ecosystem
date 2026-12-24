@@ -1,6 +1,6 @@
 # Graduate: steps 7c and 7d, the thread-register and collaboration-state audits
 
-Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and 7d, when auditing the thread register, or claims, commit intents, conversations and escalations.
+Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and 7d, when auditing the thread register, or claims, conversations and escalations.
 
    **7c. Audit thread-register freshness** <a id="thread-register-freshness"></a> (Family-A Class-A.2 operational layer per [PDR-029](../../../../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md), as amended 2026-04-21 to make documentation-first the canonical shape). Walk these six checks over the thread identity register. Each check names its authoritative markdown source. A script reads that source and lists what the check asks for: the rows, the dates and their ages, the empty tables, the missing fields, the repeated tuples and the names that do not match. You judge what each finding means, and never make the list or work out a date by eye. Use no platform-specific tooling; look for the script in [`.agent/scratchpad/`](../../../../scratchpad/README.md), write it if none is kept there, and keep it there if it is useful again. Findings surface as a numbered list for owner action; the audit itself does not mutate surfaces.
 
@@ -32,45 +32,28 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
       entry's `fresh_until` and `freshness_status`; never work either out
       yourself. Report
       `[active] <claim_id> <thread> <agent_name>: fresh|stale; areas=<n>`.
-      If any area is `git:index/head`, mark it as a commit-window claim.
-   2. **Intent-to-commit snapshot**: read the per-intent commit-queue store
-      beside the claims file (`commit-queue/` under the coordination home,
-      one machine-local file per intent since registry schema 1.4.0;
-      `pnpm agent-tools commit-queue list` is the view). Every entry the
-      view shows is live: a TTL-expired intent is read as absent and swept
-      by the next queue write (ephemera by the QUEUE-LOCAL owner ruling), so
-      the snapshot never meets one and reports no stale leg. For every entry
-      report `[intent] <intent_id> <claim_id> <phase> live; files=<n>;
-      expires_at=<iso>`. If an entry is in `queued`, `staging`, or
-      `pre_commit`, mark it as an active advisory commit-turn signal;
-      `queued_seq` carries the FIFO order. `abandoned` entries are cleanup
-      signals, not blockers. Do not clear them unless this consolidation
-      deliberately records the cleanup and cites evidence.
-   3. **Stale entries**: any claim whose `freshness_status` is `stale`.
+   2. **Stale entries**: any claim whose `freshness_status` is `stale`.
       Run `pnpm agent-tools:collaboration-state claims archive-stale
       --active <path> --now <iso> --platform <platform> --model <model>`,
       the path as in item 1 and the time read from the clock. It moves every
       stale entry to `closed-claims.archive.json` with its closure; never
       move a stale entry by hand. Archive, do not delete — conversation files, field notes, and
       shared-communication-log entries may cite archived `claim_id` values
-      permanently. A stale commit-window claim is a high-signal interrupted
-      staging/commit attempt; archive it as stale and surface the summary.
-   4. **Unclosed-but-fresh entries**: any claim whose agent has not
+      permanently.
+   3. **Unclosed-but-fresh entries**: any claim whose agent has not
       registered a subsequent thread-record entry (no `last_session`
       update in the matching `<thread>.next-session.md` since
       `claimed_at`). This is *informational only* — possible crash, not a
       block. Surface to the owner as `[<claim_id>] <agent_name>: claim
       open since <claimed_at>; no thread-record activity since`. The agent
       is not stranded by a peer's silent failure to close a claim; the
-      stale-archive pass cleans up at the next staleness threshold. Fresh
-      commit-window claims are stronger liveness signals than normal area
-      claims and should be surfaced before any consolidation commit.
-   5. **Explicit and owner-forced closes**: ordinary session close should
+      stale-archive pass cleans up at the next staleness threshold.
+   4. **Explicit and owner-forced closes**: ordinary session close should
       already have archived the claim with `closure.kind: "explicit"`.
       Owner-directed cleanup uses `closure.kind: "owner_forced"` and
       cites the owner direction as evidence. Report recent closures as
       `[closed] <claim_id> <kind> <closed_at>: <summary>`.
-   6. **Decision-thread snapshot**: scan
+   5. **Decision-thread snapshot**: scan
       `.agent/state/collaboration/conversations/*.json`. Report
       `[decision-thread] <conversation_id> <status> <thread>: <title>`.
       A script works out the age of each open thread's latest entry, and the
@@ -78,14 +61,14 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
       entry is more than 7 days old are stale unresolved threads; surface them as owner-review noise, not blockers.
       Open threads with a `decision_request` and no later `decision` or
       `resolution` are unresolved decisions.
-   7. **Sidebar snapshot**: within each open conversation, group
+   6. **Sidebar snapshot**: within each open conversation, group
       `sidebar_request`, `sidebar_message`, and `sidebar_resolution`
       entries by `sidebar_id`. Report
       `[sidebar] <conversation_id>#<sidebar_id>: open|resolved|declined|expired|escalated|stale`.
       A sidebar is stale when the latest entry for that `sidebar_id` is not
       a `sidebar_resolution` and the latest request's `expires_at < now()`.
       Stale sidebars are owner-review signals, not automatic closures.
-   8. **Joint-decision snapshot**: within each open conversation, group
+   7. **Joint-decision snapshot**: within each open conversation, group
       `joint_decision` and `joint_decision_acknowledgement` entries by
       `joint_decision_id`. Report
       `[joint-decision] <conversation_id>#<joint_decision_id>: <latest-state>; ack=<complete|missing|declined|overdue>; evidence=<present|missing>`.
@@ -93,7 +76,7 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
       is overdue. A `complete` joint decision without evidence is malformed.
       A `role_handoff` without `handoff_to` and evidence or `next_action`
       is malformed. Unacknowledged proposals are not settled commitments.
-   9. **Escalation snapshot**: scan
+   8. **Escalation snapshot**: scan
       `.agent/state/collaboration/escalations/*.json`. Report
       `[escalation] <escalation_id> <status> <thread>: <title>`.
       Every escalation must reference `conversation_id` and
@@ -101,12 +84,12 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
       `resolution_conversation_entry_id`; that entry is the durable
       decision authority. Escalation files are live unresolved case
       records, not report mirrors and not final decision records.
-   10. **Evidence-bundle check**: for non-trivial protocol claims in plans,
+   9. **Evidence-bundle check**: for non-trivial protocol claims in plans,
       claims, or decision threads, confirm the artefact names a claim
       statement, claim class, evidence references, verification status, and
       next action / owner. Missing fields surface as
       `[evidence-bundle] <path-or-id>: <missing field>`.
-   11. **Schema validation**: confirm `active-claims.json` parses as JSON
+   10. **Schema validation**: confirm `active-claims.json` parses as JSON
       and conforms to
       [`active-claims.schema.json`](../../../../../agent-tools/src/collaboration-state/schemas/active-claims.schema.json).
       Confirm `closed-claims.archive.json` parses as JSON and conforms to

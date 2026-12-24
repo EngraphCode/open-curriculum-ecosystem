@@ -1,0 +1,5 @@
+# Log
+
+- 24 December: the gauge was read out, 1 to 23 December. `gauge/2026-12.csv`. Briar.
+- 23 December: the front page shows today's four times. Ash.
+- 21 December: the gauge had stopped on the 19th for three hours. Corin has cleaned the float. Ash.

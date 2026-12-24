@@ -47,7 +47,7 @@ const claudeBlock = z
 type ClaudeBlock = z.infer<typeof claudeBlock>;
 
 /** The names a tools line lists, trimmed; none when the line is absent. */
-function toolNames(tools: string | undefined): readonly string[] {
+export function toolNames(tools: string | undefined): readonly string[] {
   return tools === undefined ? [] : tools.split(',').map((name) => name.trim());
 }
 

@@ -1,8 +1,8 @@
-# Start right: the Director's craft
+# Start right: the Coordinator's craft
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when you hold the Director
-role, after its contract in [`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) and
-before you route. The contract says what the Director owns and does not do; this says how the role
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when you are a Coordinator,
+after the role's contract in [`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) and
+before you route. The contract says what a Coordinator owns and does not do; this says how the role
 is done well.
 
 ## Keep the context low
@@ -43,11 +43,11 @@ is done well.
   the functions into fewer seats: one investigating seat and you. A seat that runs continuously
   through its arc is preferred to two that hand each other work. Name the count of open threads
   when the owner opens another while others converge, and propose finishing first. A team running
-  without its Director is an anomaly to surface.
+  without its Coordinator is an anomaly to surface.
 
 ## Conduct
 
-Each of these cures a mistake a Director has made. Where the Practice already holds the rule,
+Each of these cures a mistake a Coordinator has made. Where the Practice already holds the rule,
 it is named.
 
 - **One act in a command, and its result read back.** No act is briefed to run after an act it

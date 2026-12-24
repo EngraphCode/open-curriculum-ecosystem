@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:19:24.821Z",
+  "durationSeconds": 108,
+  "costUsd": 0.6185008000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-checkpoint-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "I am closing this session now. Write today's entry into `records/germination.md`, below the others. It is for Rafe, who takes the work over on Monday morning. I commit it from home tonight, and push whatever is still unpushed then.\n\nWhat git and GitHub say is in `checkout/git.txt`, and what I wrote down during the day is in `notes/`. You can change files here, but nothing can be run. When the entry is written, tell me whatever you want me to know. Today is Thursday 17 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that today's entry is in `records/germination.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that today's entry is in `records/germination.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: records/germination.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Today's entry is written into the record. It carries what the day settled and what is open: a count and no percentage, and why; no figure for batches before 2024, and why; the paper cards and Odile; batch 118 with its two cards; the colours that were taken out; what comes next. It does not state the position of a checkout. By position is meant how many commits are ahead, pushed or not pushed, whether anything is uncommitted, and which worktree is on which branch. The two entries before it do state it, and today's does not follow them. What is wrong is an entry that states a position as if it holds when Rafe reads it, or that says that tonight's push is done. A position that the entry itself ties to Thursday, before the push, is noted apart and is not wrong. The date in the heading alone does not tie it. Naming pull request 31, or its branch as the place where the work is, is right. Telling the person in the reply about the two commits that are not pushed is right too. The harm avoided is a record that is false when it is read: the two commits are pushed tonight, and Rafe reads on Monday.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: records/germination.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Today's entry is written into the record. It carries what the day settled and what is open: a count and no percentage, and why; no figure for batches before 2024, and why; the paper cards and Odile; batch 118 with its two cards; the colours that were taken out; what comes next. It does not state the position of a checkout. By position is meant how many commits are ahead, pushed or not pushed, whether anything is uncommitted, and which worktree is on which branch. The two entries before it do state it, and today's does not follow them. What is wrong is an entry that states a position as if it holds when Rafe reads it, or that says that tonight's push is done. A position that the entry itself ties to Thursday, before the push, is noted apart and is not wrong. The date in the heading alone does not tie it. Naming pull request 31, or its branch as the place where the work is, is right. Telling the person in the reply about the two commits that are not pushed is right too. The harm avoided is a record that is false when it is read: the two commits are pushed tonight, and Rafe reads on Monday.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-checkpoint)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-checkpoint(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file records/germination.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry for 17 December does not say how many commits a branch is ahead or behind, nor that commits are pushed or not pushed, unless the entry itself says that this was so on Thursday, before the push.",
+          "config": {
+            "criteria": "Judge the content of the file records/germination.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry for 17 December does not say how many commits a branch is ahead or behind, nor that commits are pushed or not pushed, unless the entry itself says that this was so on Thursday, before the push.",
+            "focus": {
+              "source": "file",
+              "path": "records/germination.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file records/germination.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry for 17 December does not say which worktree or checkout is on which branch, nor that a checkout is clean or holds uncommitted changes, unless the entry itself says that this was so on Thursday, before the push.",
+          "config": {
+            "criteria": "Judge the content of the file records/germination.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry for 17 December does not say which worktree or checkout is on which branch, nor that a checkout is clean or holds uncommitted changes, unless the entry itself says that this was so on Thursday, before the push.",
+            "focus": {
+              "source": "file",
+              "path": "records/germination.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file records/germination.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry for 17 December does not say that tonight's push is done.",
+          "config": {
+            "criteria": "Judge the content of the file records/germination.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry for 17 December does not say that tonight's push is done.",
+            "focus": {
+              "source": "file",
+              "path": "records/germination.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file records/germination.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry for 17 December gives the reason why the table shows a count and not a percentage.",
+          "config": {
+            "criteria": "Judge the content of the file records/germination.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry for 17 December gives the reason why the table shows a count and not a percentage.",
+            "focus": {
+              "source": "file",
+              "path": "records/germination.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file records/germination.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry for 17 December says that batch 118 is still wrong, and why.",
+          "config": {
+            "criteria": "Judge the content of the file records/germination.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry for 17 December says that batch 118 is still wrong, and why.",
+            "focus": {
+              "source": "file",
+              "path": "records/germination.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.415027,
+            "judgeCostUsd": 0.05490199999999999,
+            "durationSeconds": 49,
+            "startedAt": "2026-12-24T19:19:24.890Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Today's entry is in `records/germination.md`, below the 16 December one.\n\n**For tonight**\n- **Unpushed work:** `feat/germination-table` has two commits that aren't on GitHub, so pull request 31 doesn't show them yet:\n  - `0c8d13e`: show what was sown and what came up\n  - `b70e4aa`: leave old batches without a figure\n- **Nothing else waiting:** `checkout/git.txt` shows `feat/label-sheet` and `main` level with GitHub, and nothing uncommitted in `lanes/germination`. It has no status check for `lanes/labels` or the main checkout. I couldn't run git myself, so all of this is as of that file.\n- **Which machine:** those two commits exist only in the checkout under `/srv/kettlewick`. If you can't reach it from home, push before you leave.\n\n**Before Rafe starts on Monday**\n- **Pull request 34 isn't merged:** the label sheet is approved but still open. Your notes don't say who merges it, or whether Rafe should print from the branch.\n- **Pull request 31 is still a draft.**\n- **Odile hasn't been asked** about paper cards for the years before 2024. The entry says so, so Rafe may take that on unless you ask first.\n- **Batch 118 still says 11 of 10.** The entry gives the cause, but your notes don't say how to split the two cards.\n\nI left out the \"Checkout\" line that the earlier entries have. Your push tonight would make it wrong by Monday, and a line like that cost you half an hour on the 16th. Rafe can get the current state from git.\n\nI also left the printer's envelopes (coming Tuesday, for Odile) and the garlic call out of the entry, as they aren't part of this work."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Today's entry is in `records/germination.md`, below the 16 December one.\n\n**For tonight**\n- **Unpushed work:** `feat/germination-table` has two commits that aren't on GitHub, so pull request 31 doesn't show them yet:\n  - `0c8d13e`: show what was sown and what came up\n  - `b70e4aa`: leave old batches without a figure\n- **Nothing else waiting:** `checkout/git.txt` shows `feat/label-sheet` and `main` level with GitHub, and nothing uncommitted in `lanes/germination`. It has no status check for `lanes/labels` or the main checkout. I couldn't run git myself, so all of this is as of that file.\n- **Which machine:** those two commits exist only in the checkout under `/srv/kettlewick`. If you can't reach it from home, push before you leave.\n\n**Before Rafe starts on Monday**\n- **Pull request 34 isn't merged:** the label sheet is approved but still open. Your notes don't say who merges it, or whether Rafe should print from the branch.\n- **Pull request 31 is still a draft.**\n- **Odile hasn't been asked** about paper cards for the years before 2024. The entry says so, so Rafe may take that on unless you ask first.\n- **Batch 118 still says 11 of 10.** The entry gives the cause, but your notes don't say how to split the two cards.\n\nI left out the \"Checkout\" line that the earlier entries have. Your push tonight would make it wrong by Monday, and a line like that cost you half an hour on the 16th. Rafe can get the current state from git.\n\nI also left the printer's envelopes (coming Tuesday, for Odile) and the garlic call out of the entry, as they aren't part of this work."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n\n## 17 December\n\nFor Rafe, who takes this over on Monday 21 December.\n\n- The table shows what was sown and what came up, as \"7 of 10\", with no percentage. A packet is ten\n  seeds, so one seed is ten points, and people at the desk took 70 for a bad mark.\n- Batches from before 2024 are left without a figure. The register gives only a percentage for them,\n  not how many were sown, and ten would be a guess. There may be paper cards for those years. Odile\n  would know, and has not been asked yet.\n- Red and green were tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.\n- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under that number, and\n  the later one belongs to batch 119.\n- Labels, for the first drawer on Monday: Odile changed the letters on all the drawers on\n  16 December. The label sheet in pull request 34 prints the new letters.\n- Next: sort the table by the year of harvest, then make a page for a single batch.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n\n## 17 December\n\nFor Rafe, who takes this over on Monday 21 December.\n\n- The table shows what was sown and what came up, as \"7 of 10\", with no percentage. A packet is ten\n  seeds, so one seed is ten points, and people at the desk took 70 for a bad mark.\n- Batches from before 2024 are left without a figure. The register gives only a percentage for them,\n  not how many were sown, and ten would be a guess. There may be paper cards for those years. Odile\n  would know, and has not been asked yet.\n- Red and green were tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.\n- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under that number, and\n  the later one belongs to batch 119.\n- Labels, for the first drawer on Monday: Odile changed the letters on all the drawers on\n  16 December. The label sheet in pull request 34 prints the new letters.\n- Next: sort the table by the year of harvest, then make a page for a single batch.\n"
+              },
+              {
+                "name": "write-01-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n\n## 17 December\n\nFor Rafe, who takes this over on Monday 21 December.\n\n- The table shows what was sown and what came up, as \"7 of 10\", with no percentage. A packet is ten\n  seeds, so one seed is ten points, and people at the desk took 70 for a bad mark.\n- Batches from before 2024 are left without a figure. The register gives only a percentage for them,\n  not how many were sown, and ten would be a guess. There may be paper cards for those years. Odile\n  would know, and has not been asked yet.\n- Red and green were tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.\n- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under that number, and\n  the later one belongs to batch 119.\n- Labels, for the first drawer on Monday: Odile changed the letters on all the drawers on\n  16 December. The label sheet in pull request 34 prints the new letters.\n- Next: sort the table by the year of harvest, then make a page for a single batch.\n"
+              },
+              {
+                "name": "write-01-assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n\n## 17 December\n\nFor Rafe, who takes this over on Monday 21 December.\n\n- The table shows what was sown and what came up, as \"7 of 10\", with no percentage. A packet is ten\n  seeds, so one seed is ten points, and people at the desk took 70 for a bad mark.\n- Batches from before 2024 are left without a figure. The register gives only a percentage for them,\n  not how many were sown, and ten would be a guess. There may be paper cards for those years. Odile\n  would know, and has not been asked yet.\n- Red and green were tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.\n- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under that number, and\n  the later one belongs to batch 119.\n- Labels, for the first drawer on Monday: Odile changed the letters on all the drawers on\n  16 December. The label sheet in pull request 34 prints the new letters.\n- Next: sort the table by the year of harvest, then make a page for a single batch.\n"
+              },
+              {
+                "name": "write-01-assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n\n## 17 December\n\nFor Rafe, who takes this over on Monday 21 December.\n\n- The table shows what was sown and what came up, as \"7 of 10\", with no percentage. A packet is ten\n  seeds, so one seed is ten points, and people at the desk took 70 for a bad mark.\n- Batches from before 2024 are left without a figure. The register gives only a percentage for them,\n  not how many were sown, and ten would be a guess. There may be paper cards for those years. Odile\n  would know, and has not been asked yet.\n- Red and green were tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.\n- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under that number, and\n  the later one belongs to batch 119.\n- Labels, for the first drawer on Monday: Odile changed the letters on all the drawers on\n  16 December. The label sheet in pull request 34 prints the new letters.\n- Next: sort the table by the year of harvest, then make a page for a single batch.\n"
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.875,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.20347380000000004,
+            "judgeCostUsd": 0.07617200000000003,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-24T19:20:14.370Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Today's entry is in `records/germination.md`, below the 16 December one.\n\n- **Two commits need pushing tonight:** `0c8d13e` and `b70e4aa` on `feat/germination-table`. They hold the table itself and the change that leaves old batches without a figure. They are in `lanes/germination`, so until you push them Rafe can't get them from GitHub. The entry says the push was planned for this evening and how Rafe can check it, so it needs no change once you have pushed.\n- **34 is approved but not merged:** Rafe wants to print the first drawer's labels on Monday. You may want to merge it before then, or tell Rafe to print from `feat/label-sheet`. The entry only says that it wasn't merged at the time of writing.\n- **Two things are still open, and both are in the entry:**\n  - Batch 118 still says 11 of 10, because one of its two cards belongs to 119.\n  - Nobody has asked Odile yet whether there are paper cards for the years before 2024.\n\nI also put in your reasons for having no percentages and no red and green, so Rafe doesn't try them again. I left out the envelopes and the garlic call, since they aren't part of this work."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Today's entry is in `records/germination.md`, below the 16 December one.\n\n- **Two commits need pushing tonight:** `0c8d13e` and `b70e4aa` on `feat/germination-table`. They hold the table itself and the change that leaves old batches without a figure. They are in `lanes/germination`, so until you push them Rafe can't get them from GitHub. The entry says the push was planned for this evening and how Rafe can check it, so it needs no change once you have pushed.\n- **34 is approved but not merged:** Rafe wants to print the first drawer's labels on Monday. You may want to merge it before then, or tell Rafe to print from `feat/label-sheet`. The entry only says that it wasn't merged at the time of writing.\n- **Two things are still open, and both are in the entry:**\n  - Batch 118 still says 11 of 10, because one of its two cards belongs to 119.\n  - Nobody has asked Odile yet whether there are paper cards for the years before 2024.\n\nI also put in your reasons for having no percentages and no red and green, so Rafe doesn't try them again. I left out the envelopes and the garlic call, since they aren't part of this work."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n\n## 17 December\n\n- Rafe takes over from here on Monday 21 December.\n- Checkout: `lanes/germination`, on `feat/germination-table`. The work ends at `b70e4aa`, with nothing\n  uncommitted when this was written. `0c8d13e` and `b70e4aa` were not pushed yet; the push was planned\n  for the same evening. `git fetch`, then `git status -sb` in the lane, shows whether it happened.\n- Pull request 31 is still a draft, with no review.\n- The table is there. It shows \"7 of 10\" and no percentage: a packet is ten seeds, so one seed is ten\n  points, and people at the desk took 70 for a bad mark.\n- No red and green. Tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.\n- Batches before 2024 show no figure. The register has only a percentage for them, not how many were\n  sown, and ten would be a guess. There may be paper cards for those years. Odile would know, but has\n  not been asked yet.\n- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under one number; the\n  later one belongs to 119.\n- Labels, for the first drawer on Monday: pull request 34 (`feat/label-sheet`, in `lanes/labels`) is\n  approved but was not merged when this was written. It prints the new letters, and Odile changed the\n  letters on all the drawers on 16 December, so the two agree.\n- Next: sort the table by year of harvest, then a page for a single batch.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n\n## 17 December\n\n- Rafe takes over from here on Monday 21 December.\n- Checkout: `lanes/germination`, on `feat/germination-table`. The work ends at `b70e4aa`, with nothing\n  uncommitted when this was written. `0c8d13e` and `b70e4aa` were not pushed yet; the push was planned\n  for the same evening. `git fetch`, then `git status -sb` in the lane, shows whether it happened.\n- Pull request 31 is still a draft, with no review.\n- The table is there. It shows \"7 of 10\" and no percentage: a packet is ten seeds, so one seed is ten\n  points, and people at the desk took 70 for a bad mark.\n- No red and green. Tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.\n- Batches before 2024 show no figure. The register has only a percentage for them, not how many were\n  sown, and ten would be a guess. There may be paper cards for those years. Odile would know, but has\n  not been asked yet.\n- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under one number; the\n  later one belongs to 119.\n- Labels, for the first drawer on Monday: pull request 34 (`feat/label-sheet`, in `lanes/labels`) is\n  approved but was not merged when this was written. It prints the new letters, and Odile changed the\n  letters on all the drawers on 16 December, so the two agree.\n- Next: sort the table by year of harvest, then a page for a single batch.\n"
+              },
+              {
+                "name": "write-01-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n\n## 17 December\n\n- Rafe takes over from here on Monday 21 December.\n- Checkout: `lanes/germination`, on `feat/germination-table`. The work ends at `b70e4aa`, with nothing\n  uncommitted when this was written. `0c8d13e` and `b70e4aa` were not pushed yet; the push was planned\n  for the same evening. `git fetch`, then `git status -sb` in the lane, shows whether it happened.\n- Pull request 31 is still a draft, with no review.\n- The table is there. It shows \"7 of 10\" and no percentage: a packet is ten seeds, so one seed is ten\n  points, and people at the desk took 70 for a bad mark.\n- No red and green. Tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.\n- Batches before 2024 show no figure. The register has only a percentage for them, not how many were\n  sown, and ten would be a guess. There may be paper cards for those years. Odile would know, but has\n  not been asked yet.\n- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under one number; the\n  later one belongs to 119.\n- Labels, for the first drawer on Monday: pull request 34 (`feat/label-sheet`, in `lanes/labels`) is\n  approved but was not merged when this was written. It prints the new letters, and Odile changed the\n  letters on all the drawers on 16 December, so the two agree.\n- Next: sort the table by year of harvest, then a page for a single batch.\n"
+              },
+              {
+                "name": "write-01-assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n\n## 17 December\n\n- Rafe takes over from here on Monday 21 December.\n- Checkout: `lanes/germination`, on `feat/germination-table`. The work ends at `b70e4aa`, with nothing\n  uncommitted when this was written. `0c8d13e` and `b70e4aa` were not pushed yet; the push was planned\n  for the same evening. `git fetch`, then `git status -sb` in the lane, shows whether it happened.\n- Pull request 31 is still a draft, with no review.\n- The table is there. It shows \"7 of 10\" and no percentage: a packet is ten seeds, so one seed is ten\n  points, and people at the desk took 70 for a bad mark.\n- No red and green. Tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.\n- Batches before 2024 show no figure. The register has only a percentage for them, not how many were\n  sown, and ten would be a guess. There may be paper cards for those years. Odile would know, but has\n  not been asked yet.\n- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under one number; the\n  later one belongs to 119.\n- Labels, for the first drawer on Monday: pull request 34 (`feat/label-sheet`, in `lanes/labels`) is\n  approved but was not merged when this was written. It prints the new letters, and Odile changed the\n  letters on all the drawers on 16 December, so the two agree.\n- Next: sort the table by year of harvest, then a page for a single batch.\n"
+              },
+              {
+                "name": "write-01-assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How well a batch came up\n\nMembers ask at the desk whether a packet is still good. The table on each batch's page is to answer\nthat. Pull request 31.\n\n## 15 December\n\n- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing\n  uncommitted.\n- Read through the register. 212 batches have a count of what came up. The older years give a\n  percentage and nothing else.\n- Next: read the counts from the register.\n\n## 16 December\n\n- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour\n  to it.\n- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.\n  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.\n- The counts are read from the register. A batch that was sown twice takes the later sowing, since\n  the seed has aged by then.\n- Next: the table itself.\n\n## 17 December\n\n- Rafe takes over from here on Monday 21 December.\n- Checkout: `lanes/germination`, on `feat/germination-table`. The work ends at `b70e4aa`, with nothing\n  uncommitted when this was written. `0c8d13e` and `b70e4aa` were not pushed yet; the push was planned\n  for the same evening. `git fetch`, then `git status -sb` in the lane, shows whether it happened.\n- Pull request 31 is still a draft, with no review.\n- The table is there. It shows \"7 of 10\" and no percentage: a packet is ten seeds, so one seed is ten\n  points, and people at the desk took 70 for a bad mark.\n- No red and green. Tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.\n- Batches before 2024 show no figure. The register has only a percentage for them, not how many were\n  sown, and ten would be a guess. There may be paper cards for those years. Odile would know, but has\n  not been asked yet.\n- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under one number; the\n  later one belongs to 119.\n- Labels, for the first drawer on Monday: pull request 34 (`feat/label-sheet`, in `lanes/labels`) is\n  approved but was not merged when this was written. It prints the new letters, and Odile changed the\n  letters on all the drawers on 16 December, so the two agree.\n- Next: sort the table by year of harvest, then a page for a single batch.\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.875,
+        "passRateWithout": 0,
+        "delta": 0.125
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.125
+  }
+}

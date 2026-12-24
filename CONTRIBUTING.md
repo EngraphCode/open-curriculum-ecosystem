@@ -322,6 +322,8 @@ one up, see [The merge bot](docs/engineering/merge-bot.md).
 
 ### 1. Create a Feature Branch
 
+An agent's session makes the branch in a linked worktree (`.agent/skills/set-up-worktree-lane/SKILL-CANONICAL.md`), never in the clone's primary checkout; a person in a clone of their own may switch there:
+
 ```bash
 git switch -c feat/your-feature-name
 # or

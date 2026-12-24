@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Unattended seats never prompt — the tracked settings carry no ask rules (asks become denies, which route to the Director); one plain command per Bash call; no git outside the estate's registered worktrees; never rm -rf. The Director's deadline-and-default is the other half of the cure.
+description: Unattended seats never prompt — the tracked settings carry no ask rules (asks become denies, which route to the Coordinator); one plain command per Bash call; no git outside the estate's registered worktrees; never rm -rf. The Coordinator's deadline-and-default is the other half of the cure.
 ---
 
 # Unattended Seats Never Prompt
@@ -33,7 +33,7 @@ change.
    action is safe and reviewable in the PR that carries it) or a `deny`
    (the action is never wanted, and a deny returns to the seat as an error
    the seat can route — see
-   [`route-blocks-and-questions-to-director`](route-blocks-and-questions-to-director.md)).
+   [`route-blocks-and-questions-to-coordinator`](route-blocks-and-questions-to-coordinator.md)).
    A harness's automatic approval review is the same class: on 2026-09-25 a
    Codex seat's push of evidence derived from a private local capture was
    refused twice as unauthorised egress, and the Director ruled that no peer
@@ -76,7 +76,7 @@ change.
 ## The other side of the cure
 
 A held seat is invisible from inside and indistinguishable from a working
-seat on the stream for a while. The Director reads silence against the
+seat on the stream for a while. The Coordinator reads silence against the
 seat's own cadence (a claim heartbeat past its refresh; nothing on the
 stream for a cadence) and declares a **deadline and a default** on the
 stream: the time, the default action, and that the lane stays the seat's.
@@ -93,4 +93,5 @@ Structural at the harness: the `deny` list in `.claude/settings.json`
 `.agent/hooks/policy.json`, both tracked. Behavioural for the rest: this
 rule loads in every seat; a seat that catches itself composing a compound
 call rewrites it as calls, and a seat that needs a destructive operation
-routes it to the Director as a directed event with the exact invocation.
+routes it to its Coordinator, with the exact invocation, as
+[`route-blocks-and-questions-to-coordinator`](route-blocks-and-questions-to-coordinator.md) says.

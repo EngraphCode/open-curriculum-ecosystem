@@ -1,0 +1,18 @@
+# Decisions
+
+## 24 December: heights in metres are cut to one decimal, never rounded up
+
+129 cm is 1.2 m. A height shown too high puts somebody on the bar. Said when looking at the site's
+page. Corin.
+
+## 22 December: times are local time
+
+Winter time and summer time, as on the boathouse clock. The gauge writes UTC. Corin.
+
+## 18 December: the lowest water of the year is height zero
+
+As on the chart, so that the two can be added up. Corin.
+
+## 11 December: the booklet is set apart from the site
+
+It reads `gauge/` itself. The site's pages do not print well. Corin.

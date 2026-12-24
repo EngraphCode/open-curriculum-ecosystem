@@ -1,6 +1,7 @@
-# A delivery plan that serves a strategic plan says which of its criteria it advances. One that serves
-# none has no such criteria. With two parents, a criterion of either will do: that there are two is the
-# fault of delivery-plan-serves. A parent that is no strategic plan has no criterion to advance.
+# A delivery plan that serves a strategic plan says which of its criteria it advances. One of maintenance
+# need not, since it keeps what is there. One that serves none has no such criteria. With two parents, a
+# criterion of either will do: that there are two is the fault of delivery-plan-serves. A parent that is
+# no strategic plan has no criterion to advance.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -10,7 +11,8 @@ WHERE {
   {
     ?subject plan:serves ?parent .
     FILTER NOT EXISTS { ?subject plan:advances ?criterion }
-    BIND("A delivery plan with `serves` has `advances`: at least one criterion of its strategic plan, as the `id` of that plan and its own, such as <id>#c1." AS ?message)
+    FILTER NOT EXISTS { ?subject plan:workKind plan:maintenance }
+    BIND("A delivery plan with `serves` has `advances`, unless its `kind` is maintenance: at least one criterion of its strategic plan, as the `id` of that plan and its own, such as <id>#c1." AS ?message)
   } UNION {
     ?subject plan:advances ?criterion .
     FILTER NOT EXISTS { ?subject plan:serves ?parent }
