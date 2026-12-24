@@ -28,7 +28,7 @@ domain-specific flows:
 
 - `agent-identity`: derive deterministic agent display names from explicit stable seeds.
 - `collaboration-state`: safely mutate shared collaboration state with identity preflight, immutable comms events, transaction-guarded JSON writes, and TTL cleanup.
-- `commit-queue`: coordinate short-lived git index/head commit windows and verify staged bundles before commit.
+- `commit-queue`: coordinate short-lived git index/head commit windows and verify staged bundles before commit. No commit needs it: each is made by path, in a worktree. It is to be removed.
 - `branch-touched-files`: report the files touched by a branch against a base ref.
 - `compare-env-examples`: show a person or an agent how the real `.env` and `.env.local` files differ from the committed `.env.example` beside each: names a real file lacks, holds in another order or section, or has that the example does not name (`pnpm agent-tools:compare-env-examples`). It shows no value and no comment of a real file, and shows a name only when an example, or the code or docs, holds it as a variable at `HEAD`; any other is given by its line number. Exit 0: every file was read whole, whether or not they differ. Exit 1: a file was not read, or was read only in part, and the report says which; or git could not read the committed files, and there is no report, only a line on stderr. A quote left open that a later line closes reads as one value; names inside it are not seen.
 - `context-cost`: estimate chars/4 token cost for an arbitrary fileset from repeatable glob inputs.
@@ -131,6 +131,67 @@ that is misspelt is not seen here. Both also refuse the words of a heading that
 would end the comment they stand in.
 
 `pnpm agent-tools:session-cost <session id> --project <folder>` prints what a Claude Code session has cost so far, at list price: the main session, each agent below it, and the sum. It writes no file and prints no text of a transcript. It needs `pnpm agent-tools:build` first. `--help` has the rest.
+
+### Is the human engineer here?
+
+`pnpm --silent agent-tools:presence` prints, on standard output, `here`, `away` or `unknown` on the
+first line and the reason on the next. It needs `pnpm agent-tools:build` first. The first rule that
+matches decides:
+
+1. They said "I'm away", and have not said "I'm back" since: `away`.
+2. The screen is locked: `away`.
+3. A session has waited for them for more than ten minutes, and they have written to no session
+   since it began to wait: `away`.
+4. A key or the mouse was used here in the last 15 minutes: `here`.
+5. Otherwise: `away`.
+
+If what they said, the lock or the idle time cannot be read, the answer is `away`. If the sessions
+cannot be told, or whether they wrote to one, rule 3 is passed over.
+
+It is a best guess, and only a Mac can be read: on another computer the answer is `unknown`, unless
+they said that they are away. Whether the idle time is right after the computer slept without a lock
+is not proven. No reason gives a measured time, so no record of a person builds up in the transcripts.
+
+When they say "I'm away" or "I'm back" to a session, that session runs
+`pnpm agent-tools:presence away` or `pnpm agent-tools:presence back`. What they said holds for the
+whole computer. `away` outranks what is measured, and `back` goes back to measuring.
+
+**The exit code gives the answer too**: 0 for `here`, 10 for `away`, 11 for `unknown`. Anything else
+is no answer. pnpm reports 10 and 11 as a failed command, which they are not.
+
+**From another program**, run the built file with Node, from any folder:
+`node <checkout>/agent-tools/dist/src/bin/presence.js`. It starts at most three programs, one
+after another, and stops each after one second.
+
+### Put lines into this computer's Claude Code settings
+
+`pnpm agent-tools:local-settings add <lines file>` puts the lines of a small JSON file into
+`.claude/settings.local.json` of the checkout it is run in, and `remove` takes the same lines out
+again. That file must exist; one that holds `{}` is enough. The human engineer runs the command, in
+their own terminal. It needs a terminal, which stops an accidental run and not a determined program.
+A lines file holds `env`, `hooks` or both, and
+nothing else. The command:
+
+- shows the settings file's name and the exact lines, and writes only when they type `yes`; any
+  character outside printable ASCII is shown as a `\u` escape;
+- shows nothing of the settings file, which can hold secrets;
+- changes nothing else in the file, and nothing at all if the lines are there already, or if a
+  variable is there with another value;
+- replaces the file whole, with the same access rights, and leaves no copy of it. Only a forced kill or
+  a loss of power in the middle of the write can leave one, `settings.local.json.<number>.tmp` beside
+  it: delete that, since it holds the same secrets.
+
+A hook can run any program, and can answer a permission prompt, so read the lines before you type
+`yes`.
+
+[`local-settings/presence-sound.json`](local-settings/presence-sound.json) is a short sound, played
+only when `presence` answers `here`. A question card or a permission prompt sounds once nothing has
+been typed in its session for about six seconds: each key press there puts the sound off.
+
+```bash
+pnpm agent-tools:local-settings add agent-tools/local-settings/presence-sound.json
+pnpm agent-tools:local-settings remove agent-tools/local-settings/presence-sound.json
+```
 
 ## CLI Norms
 
@@ -502,6 +563,8 @@ pnpm agent-tools commit-queue status
   into the ledger row's Notes.
 
 ## `commit-queue` quick reference
+
+No commit needs this command: each is made by path, in a worktree. It is to be removed.
 
 - `enqueue` — register a commit intent against an active claim and print the
   generated or supplied `intent_id`.

@@ -3,6 +3,7 @@ import { minimatch } from 'minimatch';
 import type { TSESTree } from '@typescript-eslint/utils';
 
 import { createMessage, type RuleWithReappraisingMessages } from '../reappraising-message.js';
+import { isProcessIdentifier, isPropertyNamed } from './process-global.js';
 
 /**
  * ESLint rule banning real IO in test files.
@@ -173,27 +174,6 @@ function isLocalhostFetchLiteral(value: string): boolean {
   } catch {
     return false;
   }
-}
-
-function isPropertyNamed(property: TSESTree.Node, expected: string): boolean {
-  if (property.type === 'Identifier') return property.name === expected;
-  if (property.type === 'Literal') return property.value === expected;
-  return false;
-}
-
-function isProcessIdentifier(node: TSESTree.Node): boolean {
-  if (node.type === 'Identifier' && node.name === 'process') return true;
-  if (node.type === 'MemberExpression') {
-    const object = node.object;
-    if (
-      object.type !== 'Identifier' ||
-      (object.name !== 'globalThis' && object.name !== 'global')
-    ) {
-      return false;
-    }
-    return isPropertyNamed(node.property, 'process');
-  }
-  return false;
 }
 
 const noRealIoInTestsRule: RuleWithReappraisingMessages<MessageId, [NoRealIoInTestsOptions?]> = {

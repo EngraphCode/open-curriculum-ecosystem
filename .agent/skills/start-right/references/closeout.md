@@ -4,11 +4,11 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this before leavi
 
 ## Closeout Contract
 
-The knowledge loop needs no Director, and the close is the same procedure for a
+The knowledge loop needs no Coordinator, and the close is the same procedure for a
 seat working alone and for a team; only who runs it differs. Every seat keeps `field-notes` from its
 first action, in every session. Every session closes with `checkpoint`, and
 `graduate` runs when the checkpoint's consolidation gate fires or the owner sets
-a dedicated pass. A Director exists only in some sessions of two or more seats;
+a dedicated pass. A Coordinator exists only in some sessions of two or more seats;
 who runs the close depends on who is in the session:
 
 | Session                           | Runs `checkpoint` in full                               | Runs `graduate`                                             |
@@ -61,7 +61,7 @@ This prevents the 10-minute retirement rule from firing false-positive on
 an agent who closed cleanly but whose heartbeat cron stopped emitting.
 Symmetrically, an observer who reads a 10-minute silence MUST apply
 [`ping-before-escalate`](../../../rules/ping-before-escalate.md) (cross-check
-git work-evidence, commit queue, directed inbox; direct-ping first)
+git work-evidence, directed inbox; direct-ping first)
 before broadcasting any retirement-detection event. The final heartbeat
 is paired with the team-member closeout broadcast below and serves as
 the team's signal that the agent has stood down by intent.
@@ -104,7 +104,7 @@ Team member closeout:
 - Boundary owned:
 - Outcome:
 - Evidence:
-- Claims / queue / git state:
+- Claims / git state:
 - Open pull requests owned (each merged, closed out, or taken on by a named session, with its next step):
 - Session complete announcement:
 - Retained claims, if any, and handoff reason:
@@ -116,7 +116,7 @@ Team member closeout:
 ```
 
 The closeout owner reads those syntheses, current comms, directed messages,
-claims, queue state, git status/log, and the relevant plan before updating
+claims, git status/log, and the relevant plan before updating
 canonical continuity surfaces.
 
 ## Closeout consolidation discipline for failure-mode events

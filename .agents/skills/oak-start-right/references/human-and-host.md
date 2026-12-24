@@ -32,7 +32,7 @@ resolution sources for who is here now.
 
 ## 7. Host health
 
-A Director runs no gate, so it leaves this check to the delegate that does.
+The Coordinator runs no gate, so it leaves this check to the delegate that does.
 
 Run the commands of your platform, each in a call of its own:
 

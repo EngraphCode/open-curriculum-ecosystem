@@ -50,6 +50,6 @@ WHERE {
   BIND(CONCAT(
     "The appetite of this strategic plan, ", STR(?appetite), ", is reached: ", STR(?count),
     " of its delivery plans are done or stopped (", ?names,
-    "), and at least one of its `criteria` still has `accepted: false`. Close the strategic plan with `state: closed`, and put what is still wanted in a new one."
+    "), and at least one of its `criteria` still has `accepted: false`. First say what the whole plan is for, what it has taken, and whether it is still worth it. Then close it, and put only what is still wanted in new ones."
   ) AS ?message)
 }

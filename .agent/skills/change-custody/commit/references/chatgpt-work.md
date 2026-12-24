@@ -1,15 +1,15 @@
 # Commit: the ChatGPT Work cloud fast path
 
-Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when the host classifies as ChatGPT Work cloud, before any package-manager, queue, hook, identity or gate work.
+Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when the host classifies as ChatGPT Work cloud, before any package-manager, hook, identity or gate work.
 
 ## ChatGPT Work Cloud Fast Path
 
-Before package-manager, queue, hook, identity or gate work, use the tri-state
+Before package-manager, hook, identity or gate work, use the tri-state
 classification in
 [`cloud-environment-routing.md`](../../../references/cloud-environment-routing.md).
 When it selects ChatGPT Work, use this section instead of Tooling, the
 package-manager invocations in Before You Draft (its constraint enumeration
-still applies, as text), Commit Queue and Window Protocol, Process execution
+still applies, as text), `worktree.md`, Process execution
 and local-gate instructions in the other files. The Safety Rules still bind except for the
 exact standing `HUSKY=0` ruling recorded in
 [`no-verify-requires-fresh-authorisation`](../../../../rules/no-verify-requires-fresh-authorisation.md).
@@ -17,8 +17,8 @@ exact standing `HUSKY=0` ruling recorded in
 1. Check the proposed message by hand against the constraints enumerated in
    Before You Draft in the skill's main file: its step 4 table of the preset's rules (the type
    list, the 100-character limits on the header and on each body and footer line,
-   the subject and footer rules and the first `footer-leading-blank` trap); the
-   second trap, in `footer-trap-amend.md`; and, for every message, the marks of a
+   the subject and footer rules); both
+   `footer-leading-blank` traps, in `footer-trap-amend.md`; and, for every message, the marks of a
    breaking change, step 5 in `change-kinds.md`. Measure the
    length limits with a tool the host already has, never by eye, and one that counts
    characters: `awk` can count bytes, and then reports an accented line as too long. This
@@ -43,7 +43,14 @@ exact standing `HUSKY=0` ruling recorded in
    scan the outgoing commits — `origin/<branch>..HEAD` when the remote branch
    exists, and on a lane's first push, where it does not, `HEAD --not
    --remotes=origin` (the shape the estate's pre-push scan uses for a new
-   remote ref), with `--remerge-diff --no-color` before the range so that a
+   remote ref) — with the options that `secrets:scan` in `package.json` names:
+
+   ```bash
+   gitleaks detect --redact=100 --config .gitleaks.toml --source . --log-opts="--remerge-diff --text --no-color <range>"
+   ```
+
+   `--config .gitleaks.toml` is the repository's own configuration, and
+   `--remerge-diff --text --no-color` stands before the range so that a
    merge's own changes are read whatever git's colour setting; the exit code speaks
    of leaks alone, and a log line of level `ERR` means the scan did not finish — then
    push; a scan of the index before the commit exists reads

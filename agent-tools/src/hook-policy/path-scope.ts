@@ -33,7 +33,7 @@ export interface PathScopeOptions {
 }
 
 /** The path with the host's separators read as `/`, so every scope form compares one way. */
-function withSlashes(filePath: string, separator: '/' | '\\'): string {
+export function withSlashes(filePath: string, separator: '/' | '\\' = hostSeparator()): string {
   return separator === '\\' ? filePath.replaceAll('\\', '/') : filePath;
 }
 

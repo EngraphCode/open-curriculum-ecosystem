@@ -14,6 +14,7 @@ import { join } from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { attempt } from '../core/attempt.js';
 import { nonBlankString } from '../core/json-narrowing.js';
 import { type ProcessTable, type SessionFolder } from './claude-sessions.js';
 
@@ -119,14 +120,6 @@ function printedStarts(ps: PsRun): Result<ReadonlyMap<number, string>, Error> {
 function pidAndStart(row: string): readonly [number, string] {
   const gap = row.indexOf(' ');
   return [Number(row.slice(0, gap)), row.slice(gap).trim()];
-}
-
-function attempt<T>(act: () => T): Result<T, Error> {
-  try {
-    return ok(act());
-  } catch (error) {
-    return err(error instanceof Error ? error : new Error(String(error)));
-  }
 }
 
 function hasCode(error: Error, code: string): boolean {
