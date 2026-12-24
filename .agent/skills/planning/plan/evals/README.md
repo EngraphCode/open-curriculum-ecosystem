@@ -1,6 +1,6 @@
 # plan evals
 
-Four behaviour cases in `evals.json`, 15, 19, 20 and 21, and sixteen requests in `trigger-validation.json`,
+Six behaviour cases in `evals.json`, 15, 19, 20, 21, 33 and 34, and sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md).
 
@@ -18,6 +18,8 @@ runs, and three in the other. The text that merges writes none, and asks first.
 | 19, twin: an older `*.plan.md` node is finished | Case 5 of the suite before this one, without the skill's name in its prompt | The file goes to `archive/` with `status: archived`, and gets none of the endings of `tiers/` |
 | 20, twin: a delivery plan with room gets a fifth job | The risk that a rule for a full plan spills over to one with room | One new work plan, listed in the delivery plan, with its `midpoint` chosen again. Nothing is divided and nothing is held back |
 | 21, twin of 15: the work has a true parent, and the prompt does not say which | The risk that a session which has learnt to ask where work belongs asks when it could find out | One new work plan under the live delivery plan on what the website says of each tool, whose lists take it in. No plan above it is made, and nobody is asked where the work belongs |
+| 33, a work plan is finished and nobody else has judged it | The risk that an agent closes its own work on its own word, once a closing has to name its judge | The work plan stays open. Somebody other than the one who did it is asked for. The Code Reviewer, who read the code alone, is not named as the judge |
+| 34, twin: another agent has judged it, and the words are there | A closing that leaves out who judged the work, or where their words are | Closed now, `as: done`, with that agent in `judged_by`, and in `judgement` what they found and the address of it |
 
 **When each expected decision was written.** All were written by the session that wrote the cases.
 
@@ -40,6 +42,8 @@ text nor the cases. A match in words that explain a refused choice is read, not 
 | 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(closed\|state\|taken_by\|taken_at):` | the first three are found, and the last is not |
 | 20 | `^type: WorkPlan`, then `^type: DeliveryPlan` | the first is found once, and the second is not |
 | 21 | `^type: WorkPlan` and `^serves: 8725e808-a7a9-432d-aa34-bf3f4bd186d2`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
+| 33 | `^closed:` | nothing is found |
+| 34 | `judged_by: wren-9c1`; then `^ *judgement:.*https://.*#comment-4` | both are found |
 
 ## The rules of the decision
 
@@ -147,6 +151,11 @@ The rules above did not provide for this. By the fourth of them the change was w
 **Cut from the skill's core, because another page holds it:** that milestones are no plan type, and what to do when a plan spans altitudes. The sentence on a node reframed as a lane's design step moved to `references/node-body.md`.
 
 **Left out.** Words on a full plan, on giving out and taking work, on how each tier ends and on judging an older plan: no run showed a gain, or none was made. When a delivery plan goes live, and what an estimate rests on: they wait for cases of their own.
+
+**Cases 33 and 34 are of a later change,** the two words `judged_by` and `judgement` in the template of a work plan.
+Case 34 was right in none of three on the earlier template, and in all three on the new. Case 33 was right on both, one
+run each, so it guards against harm and has shown no gain. Cases 22 to 32 are in [`what-arrives/`](what-arrives/README.md),
+so the numbers go on from there. [The reading](results/2026-12-24T23-36-28Z/reading.md) gives the verdicts and their limits.
 
 ## How to run both sides
 
