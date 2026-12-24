@@ -1,7 +1,7 @@
 ---
 name: plan
 classification: active
-description: "Write a plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs sequencing before it starts or is given out, or a plan is revised, split or closed. Not for usefulness (user-value)."
+description: "Write a plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs sequencing before it starts, or a plan is revised, split or closed. Not for usefulness (user-value)."
 ---
 
 # Plan
