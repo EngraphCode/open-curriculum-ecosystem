@@ -275,6 +275,7 @@ rule:delivery-plan-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:pageHeading plan:pageHasSummary
     plan:title plan:hasTheme plan:state plan:place plan:serves plan:restores plan:workKind
     plan:upkeepReason plan:hasCriterion plan:advances plan:hasReview plan:agreed
     plan:hasWorkPlanReview plan:briefedBy plan:hasCheckpoint plan:stages plan:midpoint

@@ -16,8 +16,8 @@
 #   a part, nor reach a shape of this file by sh:node: the same fault would then be found twice, the
 #   second time under the name of the tier's rule.
 # - A field that a tier does not have is the fault of `<tier>-no-other`, a closed shape. That
-#   shape allows what a program adds to every plan: rdf:type, plan:heldIn, plan:lineCount and
-#   plan:characterCount.
+#   shape allows what a program adds to every plan: rdf:type, plan:heldIn, plan:lineCount,
+#   plan:characterCount, plan:pageHeading and plan:pageHasSummary.
 # - What depends on the plan around a part is here when the rule has the name of the part:
 #   `accepted` by the plan's type, and the fields of `upkeep` by the plan's `kind`. Whether a plan
 #   has an `upkeep` at all is its tier's rule.

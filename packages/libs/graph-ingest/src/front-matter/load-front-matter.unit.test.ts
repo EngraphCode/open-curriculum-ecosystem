@@ -43,6 +43,8 @@ const CONTEXT = {
   page: '@nest',
   lines: `${TERM}lines`,
   characters: `${TERM}characters`,
+  page_heading: `${TERM}pageHeading`,
+  page_summary: `${TERM}pageHasSummary`,
   held_in: {
     '@id': `${TERM}heldIn`,
     '@type': '@id',
@@ -123,6 +125,19 @@ describe('loadFrontMatter, on files with no fault', () => {
     expect(statementsOf(quads, job)).toEqual(
       expect.arrayContaining(['empty false', expect.stringMatching(/^digest [0-9a-f]{64}$/u)]),
     );
+  });
+
+  it('gives the heading of a page that has one, and whether it has a summary', async () => {
+    const opened = plan(ONE);
+    const text = opened.text.replace('## Job', '# The terms\n\nWhat they are.\n\n## Job');
+    const { quads } = await graphOf({ ...opened, text }, plan(TWO));
+
+    expect(statementsOf(quads, `${BASE}${ONE}`)).toEqual(
+      expect.arrayContaining(['pageHeading The terms', 'pageHasSummary true']),
+    );
+    expect(
+      statementsOf(quads, `${BASE}${TWO}`).filter((line) => line.startsWith('page')),
+    ).toStrictEqual(['pageHasSummary false']);
   });
 
   it('keeps the nameless parts of two files apart, and says which file each came from', async () => {

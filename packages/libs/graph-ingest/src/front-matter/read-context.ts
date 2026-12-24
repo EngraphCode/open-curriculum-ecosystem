@@ -28,6 +28,8 @@ export async function readContext(
   const page = {
     lines: 0,
     characters: 0,
+    heading: 'none',
+    summary: false,
     sections: options.headings.map((heading) => ({ heading, empty: true, digest: 'none' })),
   };
   const added = addedByProgram('none', page);

@@ -34,6 +34,8 @@ const LOADER_WORDS = {
   page: '@nest',
   lines: `${PLAN}lineCount`,
   characters: `${PLAN}characterCount`,
+  page_heading: `${PLAN}pageHeading`,
+  page_summary: `${PLAN}pageHasSummary`,
   held_in: { '@id': `${PLAN}heldIn`, '@type': '@id' },
   empty: `${PLAN}empty`,
   digest: `${PLAN}digest`,

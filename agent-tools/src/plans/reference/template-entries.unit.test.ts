@@ -49,6 +49,7 @@ plan:whyGrow skos:definition "What the garden is for."@en ; rdfs:range plan:Sect
 const GARDEN_SHAPES = `
 rule:garden-plan-no-other sh:targetClass plan:GardenPlan ; sh:closed true ;
   sh:ignoredProperties ( rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:pageHeading plan:pageHasSummary
     plan:waterBy plan:hasBed plan:whyGrow plan:place plan:jobs plan:helps plan:after ) .
 rule:garden-plan-water-by sh:message "One name." ;
   sh:or ( [ sh:path plan:helps ] [ sh:node [ sh:property [ sh:path plan:waterBy ; sh:maxCount 1 ] ] ] ) .

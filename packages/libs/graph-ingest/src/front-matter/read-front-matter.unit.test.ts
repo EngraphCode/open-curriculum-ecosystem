@@ -202,15 +202,21 @@ describe('readFrontMatter', () => {
     });
   });
 
-  it.each(['page', 'lines', 'characters', 'held_in', 'empty', 'digest'])(
-    'refuses %s, which only the program adds, at any depth',
-    (key) => {
-      const fault = { ok: false, error: [{ name: 'program-key', key }] };
+  it.each([
+    'page',
+    'lines',
+    'characters',
+    'page_heading',
+    'page_summary',
+    'held_in',
+    'empty',
+    'digest',
+  ])('refuses %s, which only the program adds, at any depth', (key) => {
+    const fault = { ok: false, error: [{ name: 'program-key', key }] };
 
-      expect(readFrontMatter(planText(`${key}: 1`), HEADINGS)).toMatchObject(fault);
-      expect(readFrontMatter(planText(`criteria: [{ ${key}: 1 }]`), HEADINGS)).toMatchObject(fault);
-    },
-  );
+    expect(readFrontMatter(planText(`${key}: 1`), HEADINGS)).toMatchObject(fault);
+    expect(readFrontMatter(planText(`criteria: [{ ${key}: 1 }]`), HEADINGS)).toMatchObject(fault);
+  });
 
   it('refuses a heading of the page typed as a field, at any depth', () => {
     const fault = { ok: false, error: [{ name: 'heading-as-field', key: 'Who gains' }] };

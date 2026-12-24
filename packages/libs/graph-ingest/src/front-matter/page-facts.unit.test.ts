@@ -95,6 +95,38 @@ describe('readPageFacts', () => {
     });
   });
 
+  it.each([
+    ['a summary under it', ['# The terms', '', 'What they are.'], 'The terms', true],
+    ['nothing under it', ['# The terms', ''], 'The terms', false],
+    ['only a comment under it', ['# The terms', '<!-- to do -->'], 'The terms', false],
+    ['only lower headings under it', ['# The terms', '### A part'], 'The terms', false],
+    ['only a second one under it', ['# The terms', '# Notes'], 'The terms', false],
+    ['only a bare one under it', ['# The terms', '#'], 'The terms', false],
+    ['a fenced block under it', ['# The terms', '```', '# A comment', '```'], 'The terms', true],
+    ['a comment above it', ['<!--', '# Draft', '-->', '', '# The terms'], 'The terms', false],
+    ['hashes at its end', ['# The terms ##'], 'The terms', false],
+    ['text above it', ['Read this.', '# The terms'], undefined, true],
+    ['text after a comment above it', ['<!-- a --> Read this.', '# The terms'], undefined, true],
+    ['a lower heading above it', ['### A part', '# The terms'], undefined, false],
+    ['no words', ['#', '', 'What they are.'], undefined, true],
+  ])('reads a title heading with %s', (_name, lines, heading, summary) => {
+    expect(readPageFacts(pageText('', ...lines, '## Job', 'Build it.'), HEADINGS)).toMatchObject({
+      ok: true,
+      value: { heading, summary },
+    });
+  });
+
+  it('reads the opening of a page with no section, and none from inside a section', () => {
+    expect(readPageFacts(pageText('# The terms', 'What they are.'), HEADINGS)).toMatchObject({
+      ok: true,
+      value: { heading: 'The terms', summary: true },
+    });
+    expect(readPageFacts(pageText('## Job', '# The terms', 'Text.'), HEADINGS)).toMatchObject({
+      ok: true,
+      value: { heading: undefined, summary: false },
+    });
+  });
+
   it('gives one digest to a text whose white space alone differs, and another to another text', () => {
     const digest = digestOf(pageText('## Job', 'Build it  now.'));
 
@@ -115,7 +147,7 @@ describe('readPageFacts', () => {
   it('counts nothing in a file that ends with its front matter', () => {
     expect(readPageFacts('', HEADINGS)).toStrictEqual({
       ok: true,
-      value: { lines: 0, characters: 0, sections: [] },
+      value: { lines: 0, characters: 0, heading: undefined, summary: false, sections: [] },
     });
   });
 

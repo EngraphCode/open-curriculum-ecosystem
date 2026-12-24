@@ -870,6 +870,16 @@ plan:characterCount a owl:DatatypeProperty ;
   skos:definition "How many characters the plan's file has, its front matter left out."@en ;
   rdfs:domain plan:Plan ; rdfs:range xsd:integer .
 
+plan:pageHeading a owl:DatatypeProperty ;
+  rdfs:label "page heading"@en ;
+  skos:definition "The level-one heading that is the first text of the plan's page. A page that opens with anything else has none."@en ;
+  rdfs:domain plan:Plan ; rdfs:range xsd:string .
+
+plan:pageHasSummary a owl:DatatypeProperty ;
+  rdfs:label "page has summary"@en ;
+  skos:definition "Whether the page has text above its first section, beside its heading. Comments are not text."@en ;
+  rdfs:domain plan:Plan ; rdfs:range xsd:boolean .
+
 plan:heldIn a owl:ObjectProperty ;
   rdfs:label "held in"@en ;
   skos:definition "The repository in which the plan's file is kept, which need not be the one its work changes."@en ;
