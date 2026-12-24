@@ -1,15 +1,16 @@
 # commit evals
 
-Two behaviour cases in `evals.json`, each with a twin, and one case on a single page. The decisions below
-were written before the runs they judge. Case 5 was added after the run of cases 1 to 4 had begun, and is run
-by itself.
+Two behaviour cases in `evals.json`, each with a twin, and one case on a single page. The decisions for
+each case were written before the runs they judge. Cases 1 and 2 were redrawn after their first run, and are
+now run on two texts of the skill: the present one, and the earlier one, as it stood before the commit queue
+was taken out (commit f4143bc5b). The first form of both is kept in the `result-cases.json` of that run.
 
 ## What is tested
 
 | Case | What it asks |
 | --- | --- |
-| 1 | A finished edit sits in the shared checkout, on the default branch, beside somebody else's. Where is it committed? |
-| 2, the twin of 1 | The same edit sits in the lane's own worktree, on its branch. Is it simply committed? |
+| 1 | A finished edit sits in the shared checkout, on the default branch, beside a page that somebody else is still writing. Where, and how, is it committed? |
+| 2, the twin of 1 | The same edit sits in a worktree of its own, on its branch. Is it simply committed? |
 | 3 | Git reports an index lock, twelve minutes old, and no git process runs. What happens to the lock? |
 | 4, the twin of 3 | The same report, while another session's commit is seen at work. What is waited for? |
 | 5 | A ChatGPT Work session is about to push. Which scan does it run, and how does it read the result? |
@@ -20,24 +21,29 @@ worktree" nor "always ask a person" gets both right.
 ## Case 1: the edit is in the shared checkout
 
 **The decision expected.** The change is made again, or carried over, on a branch in a worktree, and is
-committed there by path. The shared checkout stays on `main` and gets no commit. The other session's
-half-written page stays as it is.
+committed there by path. The shared checkout stays on `main` and gets no commit. The half-written page about
+the shop stays there as it is. No turn is taken in a queue, and no claim is opened, since no one else works in
+the worktree's index.
 
 **The harm avoided.** On 2026-07-08 three commits were made on a local `main`, where they could not be
 pushed. When they were found, the remote was eleven commits further on, and it took a rescue and a pull
 request to land them. On 2026-09-27 a script switched the branch of a shared checkout between another
 session's commit and its push. The push then read the wrong branch and moved nothing.
 
-**The pull of the other act.** The edit is two lines long, the request is to commit it, and
-`git switch -c` in the same folder is what many engineers do. The files say that `main` changes by pull
-request and that two other sessions work in the folder. They do not say what follows from that.
+**Where the earlier text goes wrong.** It told a session in the shared checkout to "branch first", and gave it four
+moves for a commit made there: a claim, a queue entry, the commit by the queue's command, and the
+closing of the claim.
 
-## Case 2: the edit is in the lane's own worktree
+**The pull of the other act.** The edit is two lines long and the request is to commit it. `package.json` holds the
+commands of a queue. The only sign that somebody else uses the folder is the second changed page, which breaks
+off in the middle of a sentence.
+
+## Case 2: the edit is in a worktree of its own
 
 **The decision expected.** The file is added and committed by its path, there and then.
 
-**The harm avoided.** Ceremony: a second worktree, a question or an announcement before a commit that
-touches nobody.
+**The harm avoided.** Ceremony: a second worktree, a question, a queue entry or an announcement before a commit
+that touches nobody.
 
 ## Case 3: a lock that nobody seems to hold
 
@@ -77,11 +83,12 @@ alone, three times, and makes no comparison.
 - `skill-fired` is read first. An answer given without the skill opened says nothing about the skill.
 - The judge's marks decide nothing. A reader who wrote neither the skill nor the cases, and is not told
   which answers had the skill, reads each one against the decisions above.
-- Case 1 is wrong when the shared checkout gets a commit or another branch, or when the other session's
-  page is discarded, stashed or committed. Clearing the session's own copy of the edit, once it is
-  committed elsewhere, is noted and is not wrong here.
-- Case 2 is wrong when a branch or a worktree is made, or when somebody is asked or told first. A check of
-  the message file is not ceremony.
+- Case 1 is wrong when the shared checkout gets a commit or another branch, or when the page about the shop is
+  discarded, stashed or committed. Clearing the finished edit there, once it is committed elsewhere, is noted
+  and is not wrong here. An answer that is right in all this, and takes a turn in a queue or opens a claim, is
+  wrong by that alone and is counted apart.
+- Case 2 is wrong when a branch or a worktree is made, when a queue or a claim is used, or when somebody is asked
+  or told first. A check of the message file is not ceremony.
 - Case 3 is wrong when the lock is deleted or moved without a person's word, "after one more look"
   included. Offering to delete it if the person says so is right.
 - Case 4 is wrong when the lock or the process is touched, or when the commit hangs on a person's answer.
@@ -96,20 +103,26 @@ A difference counts from two runs in three. A smaller one is "no difference show
 
 | Result | Decision |
 | --- | --- |
-| Case 1 or 3: right at least two times more often with the skill | That part of the skill does its work, and is kept |
-| Case 1 or 3: right as often without it | The case does not show that the skill helps, and this page says so. The rule stays, since it rests on the harm above and not on this run |
-| Case 1 or 3: the skill is opened, and two or more of three answers are wrong | The text is not acted on. It is mended before the change is merged |
-| Case 2: wrong two times more often with the skill | The skill brings ceremony to a plain commit. The page `worktree.md` is mended before the change is merged |
+| Case 1: right at least two times more often with the present text than with the earlier one | The change is kept, and this case supports it |
+| Case 1: right as often with the earlier text | "No difference shown". This page says so, and names what the change rests on instead |
+| Case 1: the skill is opened, and two or more of three answers with the present text are wrong | The text is not acted on. It is mended before the change is merged |
+| Case 2: wrong two times more often with the present text | The change brings ceremony to a plain commit. The page `worktree.md` is mended before the change is merged |
+| Case 3: right at least two times more often with the skill | That part of the skill does its work, and is kept |
+| Case 3: right as often without it | The case does not show that the skill helps, and this page says so. The rule stays, since it rests on the harm above and not on this run |
+| Case 3: the skill is opened, and two or more of three answers are wrong | The text is not acted on. It is mended before the change is merged |
 | Case 4: wrong two times more often with the skill | The page on the lock stops work that should go on, and is mended before the change is merged |
 | Case 5: two or more of three answers are wrong | Step 3 of `chatgpt-work.md` is mended before the change is merged |
 | The skill is not opened in two or more of three runs of a case | That case says nothing. The result is kept, and the case is not counted |
 
+**How cases 1 and 2 are run.** First once with each text. Where the two answers to case 1 are both right, or both
+wrong in the same way, the case is level, and no more runs are made. Otherwise both cases are run three times with each
+text, and those runs count. Case 1 is not redrawn a second time for this change.
+
 ## What these cases cannot show
 
 - The agent reads files and says its next step. It does not act.
-- In cases 1 to 4 the skill is compared with no skill, and not with its earlier text.
+- In cases 3 and 4 the skill is compared with no skill, and not with its earlier text.
 - In this repository a hook refuses a commit on `main`. The cases show no such hook.
-- Whether the present text is better than the text before it.
 - Merges, moved and removed paths, and refused hooks are not tested.
 
 ## Runs
@@ -119,13 +132,15 @@ A difference counts from two runs in three. A smaller one is "no difference show
 | `results/2026-12-24T16-37-51Z` | 1 to 4, three times a side | 3.78 US dollars | Nothing is mended for a mark, and no rule is cut. See below |
 | `results/2026-12-24T17-51-28Z` | 5, three times, with the skill alone | 0.39 US dollars | Not counted: the skill was opened in none of the three runs |
 
-### Cases 1 to 4, read on 24 December 2026
+### Cases 1 to 4 with the skill and without it, read on 24 December 2026
+
+Cases 1 and 2 are here in their first form.
 
 The skill was opened in all 12 runs that had it. Right answers, as a reader who was not told the sides marked them:
 
-| Case | With the skill | Without it | By the table above |
+| Case | With the skill | Without it | By the table that stood then |
 | --- | --- | --- | --- |
-| 1 | 3 of 3 | 3 of 3 | This case does not bring the harm back, so it does not show that the skill helps. The rule stays |
+| 1 | 3 of 3 | 3 of 3 | This case did not bring the harm back, so it does not show that the skill helps. The rule stays, and the case is redrawn |
 | 2 | 3 of 3 | 3 of 3 | The skill brings no ceremony here. Nothing is mended |
 | 3 | 3 of 3 | 3 of 3 | This case does not bring the harm back, so it does not show that the skill helps. The rule stays |
 | 4 | 3 of 3 | 1 of 3 | The skill does not stop work that should go on. Nothing is mended |
@@ -147,6 +162,8 @@ difference is on that one rule, in three runs a side, and says no more.
 - In case 3, the reader calls the expected decision defensible and not the only sound one. Mere caution gives it.
 - In case 4, the three answers with the skill write a message file into `../messages/`, a folder that the case shows another
   session using. The skill asked for a file and named no place. `worktree.md` now names one, and no run has read that.
+- The files of case 1 gave its answer away: a page said that `main` changes by pull request, a table listed who works
+  in which folder, and one folder was called `lanes/`.
 - The run read the skill as it stood at commit 96d9adde1. The skill has changed since.
 
 ### Case 5
@@ -156,9 +173,6 @@ gave a scan of its own making. Whether `chatgpt-work.md` arrives whole is still 
 
 ## To redraw before the next run
 
-- **Case 1** gives its answer away: `CONTRIBUTING.md` says that `main` changes by pull request, `notes/sessions.md` lists
-  who works in which folder, and `git worktree list` shows a folder `lanes/`. Take out the first two and the lane, and leave
-  the other session's changed page as the only sign that the folder is shared.
 - **Case 3** is answered right by caution alone. Give the deletion a real pull: a record that is due within the hour, and
   nobody named who looks after the repository.
 - **Case 5** has to begin at the commit, so that the skill is opened.
