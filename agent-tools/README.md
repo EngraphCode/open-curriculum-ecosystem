@@ -588,6 +588,11 @@ data file there and list it in `src/claude/logos/index.ts`. A colour that no
 logo has used yet is one more line in `COLOURS`, in `src/claude/logo.ts`, which
 also says what a logo is.
 
+Every open session redraws its statusline every few seconds, so a redraw is kept
+cheap. `pnpm -C agent-tools statusline-cost [folder]` measures the built one: its
+processor time, its time by the clock and the git commands that it runs. Run it
+before and after a change to the statusline, on macOS or Linux.
+
 ## `claude-agent-ops` quick reference
 
 - `health` — run the summary-first agent-infrastructure health probe
