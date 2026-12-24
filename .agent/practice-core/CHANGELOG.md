@@ -16,6 +16,29 @@ Practice Core package.
   the design review of expensive fleets follows: below the limit, whoever signs for the work prices
   the fleet.
 
+## [open-curriculum-ecosystem] 2026-12-24 — the commit queue is for a host whose agents share one index
+
+- **The change.** PDR-026, 029, 054, 059, 063, 064, 077 and 082 each take a dated note: the commit
+  queue, the commit window and the check `verify-staged` are for a host whose agents share one git
+  index, and are not used where each agent commits in a worktree of its own. PDR-026 says that each
+  lane commits in its own worktree. PDR-082 no longer makes the queue's entries mandatory at n=2.
+  `practice-verification.md` and `practice.md` no longer list the queue.
+- **Why.** In this host no commit is made in the primary checkout, so the queue had nothing left to
+  put in order. The human engineer approved the notes, and the words that go in PDR-026 and PDR-082,
+  on 2026-12-24. The other edits follow from them.
+- **What a receiving repo does.** Where its agents share one index, keep the queue. Where each
+  commits in a worktree of its own, adopt the notes; it needs no queue.
+
+## [open-curriculum-ecosystem] 2026-12-24 — the Core speaks of one way of planning
+
+- **The change.** `practice.md` and `practice-bootstrap.md` no longer describe the older layers and
+  lanes of plans; the host's planning skill says which kinds there are. PDR-121 says once, for every
+  record, what a lane, a promotion trigger or a row for work in the pending-graduations register
+  means in a host with a planning ontology, and PDR-060 what stands in place of a tooling backlog.
+- **Why.** Records sent work to folders and lists that such a host does not have.
+- **What a receiving repo does.** Adopt the text. A repo without a planning ontology keeps its lanes:
+  the entry in PDR-121 does not speak to it.
+
 ## [open-curriculum-ecosystem] 2026-12-24 — a specialist's companion skill is optional
 
 - **The change.** PDR-010: a domain specialist needs a reviewer and a situational rule. A companion

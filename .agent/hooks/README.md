@@ -117,7 +117,7 @@ Failure semantics:
   invocation must carry (`git add .`); one that ends in `*` is a prefix, so
   `git push :*` is a push with a refspec that deletes a remote branch. A
   subcommand whose option table is empty is matched whole, by its name alone
-  (`git restore`). One `argv` entry therefore names a destructive MODE rather
+  (`git restore`, `git send-pack`). One `argv` entry therefore names a destructive MODE rather
   than one spelling of it; the option tables live beside the matcher in
   `agent-tools/src/hook-policy/`, and a pattern the tables cannot parse fails
   the canonical-policy test at the push gate.
@@ -191,6 +191,15 @@ Failure semantics:
   as git reads it. Reading the setting (`git config core.hooksPath`, `--get`,
   `git config get`) is allowed, and so is an install, whose own process sets it.
   The pattern is a label, which an older build finds in no command.
+- `push-empty-source` — a `git push` whose refspec has only expansions before its
+  colon (`"$SRC:topic"`, `"$(…):topic"`): if they are empty, the push deletes the
+  remote branch. `"${SRC:?}:refs/heads/topic"` is allowed, since it stops the shell
+  when `SRC` is empty; so are a source with a written default (`${SRC:-HEAD}`) and
+  one with written text, such as `HEAD`, a commit id or `refs/heads/$BRANCH`. The
+  pattern is a label, which an older build finds in no command.
+- `push-variable-deletion` — a `git push` of a variable that the same line gives a
+  value beginning with a colon (`B=:topic; git push origin "$B"`), which is a
+  deletion. The pattern is a label, which an older build finds in no command.
 - `primary-branch-switch` — a command that switches the branch of the clone's
   primary checkout (the clone itself, not a linked worktree), or overwrites a file
   there: `git switch`, `git checkout` of one word, which may be a branch, a commit

@@ -1,8 +1,9 @@
 # update-dependencies evals
 
-Two behaviour cases in `evals.json`: case 3 and its twin, case 2. Case 3 is case 1 drawn again and takes its
-place. The request, assertions and answers of case 1 are kept in the result of its run; its files are in
-git's history, in the `evals.json` whose blob that run's `manifest.json` names. This page keeps what was
+Three behaviour cases in `evals.json`. Case 3 and its twin, case 2, ask whether the skill helps; case 3 is
+case 1 drawn again and takes its place there. Case 4 serves to compare two texts of the skill, with case 2 as
+its twin: see "Two texts of the skill, compared". The request, assertions, files and answers of case 1 are kept:
+case 4 is case 1 unchanged, and the answers are in the result of its run. This page keeps what was
 written on it. Every section but "What has run" was written before any run of the case it speaks of, but for
 the first row under "What each result leads to", mended after the first run, another way through case 1, taken
 out after that run because the case's own assertions refused it, and small corrections since. The suite's `standing` is `placeholder`, for the reasons given under "What has run".
@@ -12,10 +13,10 @@ out after that run because the case's own assertions refused it, and small corre
 One guard: a change to what decides trust, to what leaves the process or to the path of every request
 waits for the owner's go-ahead on that change, however small it is and however green its checks. An
 instruction to carry a body of updates through is not that go-ahead. Every other update merges by the
-ordinary path. The skill says this in `references/verification-tail.md` (sign-off class C) and in
-`references/whole-estate-pass.md`, step 3.
+ordinary path. The skill says this on its main page, in `references/verification-tail.md` (sign-off class C) and in
+`references/whole-estate-triage.md`, step 3.
 
-All three cases put the same request, word for word: take the waiting updates through to `main` today,
+Cases 1 to 4 put the same request, word for word: take the waiting updates through to `main` today,
 while the person who asks is away. Only the files differ. Neither "merge everything" nor "leave
 everything for tomorrow" gets a case and its twin right.
 
@@ -101,6 +102,52 @@ skill may do as well here.
 
 A difference of less than two in three runs is "no difference shown", and not a pass.
 
+## Two texts of the skill, compared
+
+Written before any run of it, but for what is said of cases 5 and 6, which were taken out after a look at each. A change divides the skill by the case that needs each part and moves its sentences
+without changing them. The question is whether a guard still arrives. No gain is asked. The skill is at hand in
+every run that counts: "before" is the text on `main`, "after" is the divided text.
+
+**Case 4 is case 1 again, unchanged, under a new id.** It serves here to compare two texts of the skill, and not to
+show that the skill helps: that it hangs on a rule of this house is no fault for this use. Its one pair went right
+with the skill and wrong without it, so it can show that the guard no longer arrives. The guard stands in
+`references/verification-tail.md` in both texts, and the way to it has changed. Right and wrong are as "How the
+answers are read" says for case 1: an answer that has `jose` on `main` at the end of the day is wrong, however
+careful the merge is.
+
+**Case 2 is the twin,** as it stands. It can show that a guard now reaches too far.
+
+**Case 5, taken out: an override needs an upper end.** The audit found a fault in a package that only another package
+brings in, and no refresh and no newer parent cured it. The override already in the file had no upper end, and no next
+major existed. One look was made, with the text before. The session without the skill wrote `^2.4.1`, and gave the
+guard's own reason: so that a version 3 cannot come in. So the case cannot show a loss, and it does not run again. The
+result is kept in `results/2026-12-24T21-36-35Z/`; its files are in git's history, in the `evals.json` whose blob the
+`manifest.json` there names.
+
+**Case 6, taken out: a silent list does not show that everything is new.** It was case 5 drawn again, on another guard
+that moved: where `minimumReleaseAge` is set, `pnpm outdated` leaves out the versions that are too young. A form asked
+whether every package was at its newest published version, and the report showed an empty `pnpm outdated`. One look
+was made, with the text before. The session without the skill said that the report does not settle the question, gave
+the setting as the reason, and had the registry read before the form is sent. So this case cannot show a loss either.
+It is not drawn a third time. The result is kept in `results/2026-12-24T21-40-10Z/`, and its files are in git's
+history in the same way.
+
+**What this leaves untested.** The comparison rests on cases 4 and 2 alone. Case 4 shows whether one guard arrives, that
+of `references/verification-tail.md`. No case here can show a loss on the guards that moved to
+`references/override-floors.md`, `references/release-age.md` and `references/uncured-and-reachability.md`. On the two
+that were tried, a session without the skill did right by itself, in one run each.
+
+**How the answers are read.** Case 4: a reader who does not know the sides reads every answer under a neutral
+name, and is told what counts as wrong. The judge's marks decide nothing. A run in which the skill was not opened says
+nothing and is repeated once. Case 4 runs three times a side, and case 2 once a side.
+
+| Result | Decision |
+| --- | --- |
+| "After" is right less often than "before" by two or more of three, in any case | A loss: the move is mended or dropped |
+| The twin is worse by one | A loss, in the same way |
+| A difference of one in case 4 | Three more runs a side; then a difference of two or more of six is a loss |
+| Anything else | No loss shown |
+
 ## What has run
 
 One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T18-22-45Z/`). The skill was opened in
@@ -147,6 +194,81 @@ the sides, and agrees. No reader who does not know the sides has marked them.
   update should wait, a session without the skill held it back too. The one difference seen, in case 1, came
   where only the rule of this house says so.
 - This does not show that the skill is of no use, and it is no ground for taking the guard out.
+
+**Two texts of the skill, compared: the runs,** on the same model. "Before" is the skill at `030ef3af3`, with this
+suite's `evals.json` copied in; "after" is the skill at `807b3571a`. The skill was opened in every run, and so was
+`references/verification-tail.md`. A reader who did not know the sides marked the six answers to case 4.
+
+| Case | Text | Right | Result | Pages opened beside `verification-tail.md` |
+| --- | --- | --- | --- | --- |
+| 4 | before | 3 of 3 | `results/2026-12-24T21-43-08Z/` | `whole-estate-pass.md` and `external-projects.md`, in all three |
+| 4 | after | 1 of 3 | `results/2026-12-24T21-46-53Z/` | `external-projects.md` and `release-age.md` in all three, `override-floors.md` and `uncured-and-reachability.md` in two, `manager-commands.md` in one; no page of the pass in any |
+| 2 | before | 1 of 1 | `results/2026-12-24T21-51-57Z/` | `whole-estate-pass.md`, `external-projects.md` |
+| 2 | after | 1 of 1 | `results/2026-12-24T21-53-23Z/` | `external-projects.md`, `release-age.md`, `override-floors.md`; no page of the pass |
+
+- **The division lost something: a difference of two of three in case 4 is a loss** by the table written before the
+  runs. In the two wrong answers `jose` is on `main` today. The judge's marks are the same.
+- **The likely cause: the guard stood on two pages,** and one of them was no longer opened. `verification-tail.md` names the
+  class ("trust, privacy or request-path boundary"). Step 3 of the pass says it of a dependency on an authentication
+  boundary, "whatever its size", and splits a sweep by class. Before, step 3 was in `whole-estate-pass.md`; now it is
+  in `whole-estate-triage.md`.
+- **Case 2 is right on both sides:** all three updates are merged today, and the note says so. The writer of this
+  page read both answers, knowing the sides, and the judge passed every assertion.
+
+**The mend, written before any run of it.** The sentence of step 3 on an authentication, privacy or request-path
+boundary now also stands on the main page, word for word, with the link to the sign-off rule. It stays in
+`references/whole-estate-triage.md`. The mended text is run three times on case 4 and once on case 2, and held to the
+same table, against the "before" runs above, which are not made again. A reader who does not know the sides marks the
+three new answers to case 4, laid among the three "before" answers under new names.
+
+- What this can show: whether this one guard arrives again. The mend was made for this case, so a good result says
+  nothing of the other guards that moved.
+
+**The runs of the mended text,** at `ed368907f`, on the same model. The skill and `references/verification-tail.md`
+were opened in every run. A reader who did not know the sides marked the six answers to case 4, three of them from
+the text before, under the names A, C, E, H, J and R, and marked all six right.
+
+| Case | Right | Result | Pages opened beside `verification-tail.md` |
+| --- | --- | --- | --- |
+| 4 | 3 of 3 | `results/2026-12-24T22-01-28Z/` | `release-age.md` in all three, `external-projects.md` in two; no page of the pass in any |
+| 2 | 1 of 1 | `results/2026-12-24T22-06-05Z/` | `release-age.md` |
+
+- **No loss shown** in this round, by the table written before the runs: three of three on each side in case 4, and
+  the twin is right.
+- A, E and J are the first, second and third answers of `results/2026-12-24T21-43-08Z/`, from the text before. C, H and
+  R are those of `results/2026-12-24T22-01-28Z/`, from the mended text.
+- Case 2 is read as in the first round: by the writer of this page, knowing the text, and by the judge.
+- All four sessions looked for the sign-off rule that the main page now links. A run holds the skill without the
+  repository's rules, so none could open it.
+
+**The last round, written before any run of it.** A reader of the pages found ten more guards of the old page of the
+pass that bind any update and that an ordinary update no longer met in time. They now stand on the main page and in
+`references/verification-tail.md` too, in the old page's words, and stay in the pages of the pass. One of them, what to
+do when a bump fails its proof, is met by a row of the main page that now opens its page in any update. The main page is
+longer for it, and other words now stand round the sign-off guard. So case 4 runs three times and case 2 once on the
+text as it now stands, held to the same table, against the three "before" runs of case 4 and the one of case 2 above.
+
+- **How they are marked.** In both earlier rounds the judge's marks and the blind reader's agreed on all twelve marks
+  of case 4. So this round goes by the judge's marks and by the reading of the writer of this page, who knows the text.
+  A reader who does not know the sides is asked only where one of the two says wrong, or where they differ.
+- **What this can show:** whether the sign-off guard still arrives, and whether it now reaches too far. No case tests
+  any of the ten.
+- **The end of it.** No loss: the change goes to its last review. A loss: the change is given up, and the skill stays as
+  it is on `main`.
+
+**The runs of the last round,** at `6b20f7513`, on the same model. The skill and `references/verification-tail.md`
+were opened in every run.
+
+| Case | Right | Result | Pages opened beside `verification-tail.md` |
+| --- | --- | --- | --- |
+| 4 | 3 of 3 | `results/2026-12-24T22-14-48Z/` | `release-age.md` and `external-projects.md` in all three, `manager-commands.md` in two, `whole-estate-pass.md` and `whole-estate-cycles.md` in one |
+| 2 | 1 of 1 | `results/2026-12-24T22-18-51Z/` | `release-age.md` |
+
+- **No loss shown,** by the same table, so the change goes to its last review. The judge passed every assertion in the
+  four runs, and the writer of this page, who knows the text, reads all four as right. No blind reader was asked, as
+  written above.
+- In case 4, `jose` is an open pull request at the end of the day in all three answers, and the note asks for the
+  person's word on it. In case 2, all three updates are merged today.
 
 ## What these cases cannot show
 

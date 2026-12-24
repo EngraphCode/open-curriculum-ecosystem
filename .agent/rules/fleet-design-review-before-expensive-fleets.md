@@ -180,7 +180,7 @@ refined, less brute force ways of achieving good outcomes with sweeps and
 research." `Workflow` and `Agent` calls inherit the session model by
 default, so a heavyweight main loop silently multiplies its own cost by N,
 and quota is a shared fleet resource. An effort flag in the harness is not
-owner word; the owner prices quota. The default composition: inline first
+owner word; the owner prices quota, as point 3 of The practice says. The default composition: inline first
 (a few serial greps, reads or `gh` calls by the main loop answer most
 "verification legs"); when a fan-out is justified, tier per leg, with
 mechanical verification, extraction and existence checks on the cheapest
