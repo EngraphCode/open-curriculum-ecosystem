@@ -187,14 +187,6 @@ tension that is causing incomplete work to proliferate.
   at least two, iterating until each fits. Maintenance arriving in a live delivery plan follows
   "Where an item goes".
 
-## Giving out work
-
-- **Who does what.** The Coordinator who runs the delivery plan gives the work out. The agent that
-  takes it writes `taken_by`, which names the role and the agent, and `taken_at`, read from a clock,
-  in the work plan, in its first commit, before any of the work. Until then the command prints the work as ready to everybody who looks.
-- **What is listed.** The command lists, as ready or as not ready, only work that serves a delivery
-  plan with `state: live`, or that `restores` something.
-
 ## When a criterion is missed
 
 This is about work plans and delivery plans.
