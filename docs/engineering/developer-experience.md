@@ -65,6 +65,14 @@ state support, and deliberately drops what is absent.
 
 #### What the rows show
 
+- **The `needs you:` line** — above everything else, in yellow, and only when
+  it has something to say. It names every Claude Code session on the computer,
+  in any repository, that waits for a person: a question, a permission, a
+  sandbox request or a worker's request. The longest wait comes first. A name ends at its first bracket, and a session with
+  no name shows the first six characters of its id. A menu left open in a
+  window is not named. `needs you: ?` means that it cannot be told whether
+  anybody waits, and a `?` after names means that there may be more: see
+  [Where the `needs you:` line comes from](#where-the-needs-you-line-comes-from).
 - **Identity row** — the session's derived agent name and join-key
   prefix, e.g. `Panther rides Midnight (7efb00)`, with coordination
   glyphs:
@@ -101,6 +109,33 @@ state support, and deliberately drops what is absent.
 - **The logo column** — absent unless you ask for it in your own settings: the
   Oak National Academy logo, and a Christmas tree from 1 December to 6 January
   (see the controls below). Each moves one frame at each redraw.
+
+#### Where the `needs you:` line comes from
+
+Claude Code keeps a small file for each running session, `<pid>.json` in the
+`sessions` folder of `~/.claude`, or of the folder that `CLAUDE_CONFIG_DIR`
+names. Each statusline reads those files itself at each redraw. It starts a
+program only when a session is about to be named, or when a file cannot be told:
+`ps` then says whether the process that wrote the file still runs, since a
+window that died can leave its file, and its process number can be used again.
+
+The line shows `?` when:
+
+- the folder cannot be read, as on a computer where Claude Code has never
+  written such files;
+- the file of the session whose statusline it is, is not there, or has no
+  status;
+- the file of a running process does not parse, lacks a field that is used, or
+  holds a status or a reason to wait that the code does not know;
+- it cannot be looked up when a process started.
+
+**The files are Claude Code's own.** Its documentation says that they exist,
+and not what is in them, so a new version may change them. If the `?` stays
+after an update of Claude Code, that is the first thing to suspect: compare the
+files with `agent-tools/src/claude/claude-session-file.ts`. The way back is
+[`claude agents --json`](https://code.claude.com/docs/en/agent-view#list-sessions-as-json),
+which is documented and gives the same facts. It is slower, since it starts a
+program.
 
 #### Why a segment may be absent
 

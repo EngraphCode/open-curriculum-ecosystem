@@ -39,6 +39,7 @@ import { fileURLToPath } from 'node:url';
 import { sessionIdPrefix } from '../collaboration-state/identity.js';
 import { parseCollaborationRegistry } from '../collaboration-state/state-parsers.js';
 import { type CollaborationRegistry } from '../collaboration-state/types.js';
+import { PROCESS_TABLE, SESSION_FOLDER } from './claude-sessions-io.js';
 import { localCalendarDay } from './logo-choice.js';
 import { type Logo } from './logo.js';
 import { BUILT_IN_LOGOS } from './logos/index.js';
@@ -47,6 +48,7 @@ import { emitStatusline, type RenderInputs } from './statusline-emit.js';
 import { createFsFrameStore, LOGO_FRAME_STATE_DIR } from './statusline-frame-store.js';
 import { gatherGitFacts } from './statusline-git-io.js';
 import { redrawCount } from './statusline-logo-cycle.js';
+import { needsYouLine } from './statusline-needs-you.js';
 import { renderStatusline } from './statusline-render.js';
 import { gatherOwnerJobs } from './statusline-owner-jobs-io.js';
 import {
@@ -107,6 +109,7 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       effortLevel: inputs.effortLevel,
     },
     {
+      needsYou: needsYouLine(SESSION_FOLDER, PROCESS_TABLE, inputs.sessionId),
       logo,
       logoFrame: redrawCount(
         logo?.frames.length ?? 0,
