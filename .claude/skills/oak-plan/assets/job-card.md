@@ -1,7 +1,7 @@
 ---
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
-# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`.
+# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: JobCard
@@ -17,6 +17,10 @@ themes:
 serves:
 # Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own.
 # A job card states exactly one `kind` of its own: new work, critical advisory, bug fix or maintenance.
+# `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
+# `critical advisory`: Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure.
+# `bug fix`: Upkeep that restores accepted behaviour that no longer works, whatever broke it. The behaviour was accepted before the plan began: putting right the plan's own work is not a bug fix.
+# `maintenance`: Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses.
 kind:
 # The fact that calls for this work, when it is a critical advisory or maintenance.
 # A job card of `kind: critical advisory` or `kind: maintenance` has one `upkeep`, its reason. One of any other kind, or with no `kind`, has none. Add it, or take it out.

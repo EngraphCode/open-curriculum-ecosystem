@@ -13,7 +13,7 @@ import type { FieldEntry, PartEntry, TemplateEntry, TierEntries } from './templa
 const HEAD = [
   'Fill in every value left empty, or take out the field, the entry or the heading where its words let you.',
   'Then take out these comments and those of the page.',
-  'Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`.',
+  'Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.',
 ];
 /** `id` is RDF's own, so the ontology has no words for it. */
 const ID_WORDS = 'A random UUID in lower case, written once, such as `uuidgen` gives.';
@@ -24,11 +24,15 @@ const ITEM = '- ';
 /** A comment ends with its line, so words of more than one line are put on one. */
 const comment = (words: string): string => `# ${words.replaceAll(/\s+/gu, ' ')}`;
 
-/** What is said of a field or a heading, a line for each. */
-function wordsOf({ definition, message, example }: TemplateEntry): readonly string[] {
+/** What is said of a field or a heading, a line for each, and a line for each value that a field allows. */
+function wordsOf(
+  { definition, message, example }: TemplateEntry,
+  values: FieldEntry['values'] = [],
+): readonly string[] {
   return [
     definition,
     ...(message === undefined ? [] : [message]),
+    ...values.map((value) => `\`${value.word}\`: ${value.definition}`),
     ...(example === undefined ? [] : [`Such as \`${example}\`.`]),
   ];
 }
@@ -66,7 +70,8 @@ function valueLines({ many, part }: FieldEntry): readonly string[] {
 }
 
 function fieldLines(field: FieldEntry): readonly string[] {
-  return [...wordsOf(field).map(comment), `${field.word}:`, ...indented(valueLines(field))];
+  const words = wordsOf(field, field.values).map(comment);
+  return [...words, `${field.word}:`, ...indented(valueLines(field))];
 }
 
 function headingLines(heading: TemplateEntry): readonly string[] {

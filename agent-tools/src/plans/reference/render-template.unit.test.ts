@@ -18,6 +18,7 @@ function field(word: string, given: Partial<FieldEntry> = {}): FieldEntry {
     message: `The rule of ${word}.`,
     example: undefined,
     many: false,
+    values: [],
     part: undefined,
     ...given,
   };
@@ -29,6 +30,11 @@ const WHY: TemplateEntry = {
   message: 'Say why.',
   example: undefined,
 };
+
+const SOILS = [
+  { word: 'loam', definition: 'It holds water.' },
+  { word: 'fine sand', definition: 'It drains.' },
+];
 
 const GARDEN: TierEntries = {
   type: 'GardenPlan',
@@ -42,7 +48,7 @@ const GARDEN: TierEntries = {
       part: {
         idMessage: 'Give the bed an `id`, in quotes, such as "#b1".',
         fields: [
-          field('soil', { example: 'loam' }),
+          field('soil', { example: 'loam', values: SOILS }),
           field('rows', {
             many: true,
             part: { idMessage: undefined, fields: [field('crop'), field('gap')] },
@@ -61,7 +67,7 @@ const GARDEN: TierEntries = {
 const GARDEN_TEXT = `---
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
-# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after \`Such as\`.
+# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after \`Such as\`. Where only some values are allowed, a line for each says what it means.
 # Keep it to one garden.
 # A random UUID in lower case, written once, such as \`uuidgen\` gives.
 id:
@@ -79,6 +85,8 @@ beds:
   - id: "#b1"
     # What soil means.
     # The rule of soil.
+    # \`loam\`: It holds water.
+    # \`fine sand\`: It drains.
     # Such as \`loam\`.
     soil:
     # What rows means.
@@ -130,15 +138,10 @@ describe('the text of a template', () => {
   });
 
   it('has no line for a note that the tier does not have', () => {
-    expect(renderTemplate(BARE)).toBe(`---
-# Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
-# Then take out these comments and those of the page.
-# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after \`Such as\`.
-# A random UUID in lower case, written once, such as \`uuidgen\` gives.
-id:
-type: NotePlan
----
-`);
+    const noted = renderTemplate({ ...BARE, note: 'Keep it short.' });
+
+    expect(noted).toContain('\n# Keep it short.\n');
+    expect(renderTemplate(BARE)).toBe(noted.replace('# Keep it short.\n', ''));
   });
 
   it('keeps words of more than one line inside the comment', () => {

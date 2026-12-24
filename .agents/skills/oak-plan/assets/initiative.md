@@ -1,7 +1,7 @@
 ---
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
-# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`.
+# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: Initiative
@@ -14,6 +14,10 @@ themes:
   -
 # Where the plan is in its life now.
 # An initiative has exactly one `state`: active, inactive, met or retired.
+# `active`: Chosen to be pursued now.
+# `inactive`: Kept, and not pursued now.
+# `met`: Ended, because the owner judged that the impact had come about.
+# `retired`: Ended by the owner without a judgement that the impact had come about.
 state:
 # How early an initiative's work is chosen when there is a choice between initiatives. The initiative numbered 1 is chosen first.
 # An initiative has exactly one `priority`, a whole number from 1 up: its place in the order of initiatives.

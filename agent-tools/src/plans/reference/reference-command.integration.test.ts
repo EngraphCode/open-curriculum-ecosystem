@@ -124,15 +124,18 @@ describe('the comparison of the templates with the ontology', () => {
     },
   ];
 
-  it.each(CHANGES)('refuses a template with $what, and names the line', async ({ line, change }) => {
-    const { exitCode, errors, written } = await run(await withNote(change), []);
+  it.each(CHANGES)(
+    'refuses a template with $what, and names the line',
+    async ({ line, change }) => {
+      const { exitCode, errors, written } = await run(await withNote(change), []);
 
-    expect(exitCode).toBe(1);
-    expect(errors).toStrictEqual([
-      expect.stringContaining(`\`${NOTE}\` differs from the ontology from line ${line}.`),
-    ]);
-    expect(written).toStrictEqual({});
-  });
+      expect(exitCode).toBe(1);
+      expect(errors).toStrictEqual([
+        expect.stringContaining(`\`${NOTE}\` differs from the ontology from line ${line}.`),
+      ]);
+      expect(written).toStrictEqual({});
+    },
+  );
 
   it('names every template that is not there, also where their folder is not', async () => {
     const { exitCode, errors } = await run(ontology, []);
@@ -188,7 +191,11 @@ describe('the making of the templates', () => {
   it('leaves alone what no tier has, and names it', async () => {
     const mine = { [`/repo/${TEMPLATES_FOLDER}/mine.md`]: 'Mine.' };
     const macOS = { [`/repo/${TEMPLATES_FOLDER}/.DS_Store`]: '' };
-    const { exitCode, output, written } = await run({ ...ontology, ...mine, ...macOS }, [], '--fix');
+    const { exitCode, output, written } = await run(
+      { ...ontology, ...mine, ...macOS },
+      [],
+      '--fix',
+    );
 
     expect(exitCode).toBe(0);
     expect(output.at(-1)).toBe(

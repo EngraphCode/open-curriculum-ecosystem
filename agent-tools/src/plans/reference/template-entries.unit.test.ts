@@ -95,6 +95,26 @@ rule:note-plan-no-other sh:targetClass plan:NotePlan ; sh:closed true ;
 const TITLE_RULE = 'rule:note-plan-title sh:path plan:title ; sh:message "One name." .';
 const TITLE_WORDS = { NotePlan: `${PLAN}NotePlan`, title: `${PLAN}title` };
 
+/** An ontology of one tier with one field, `mood`, which takes a value of a closed list. */
+function moodOntology(values: string, words: object): PlanningOntology {
+  return ontologyOf(
+    `plan:NotePlan rdfs:subClassOf plan:Plan .
+     plan:mood skos:definition "How it reads."@en .
+     ${values}`,
+    `rule:note-plan-no-other sh:targetClass plan:NotePlan ; sh:closed true ;
+       sh:ignoredProperties ( plan:mood ) .
+     rule:note-plan-mood sh:message "One mood." ;
+       sh:node [ sh:property [ sh:path plan:mood ; sh:maxCount 1 ; sh:class plan:Mood ] ] .`,
+    {
+      NotePlan: `${PLAN}NotePlan`,
+      mood: { '@id': `${PLAN}mood`, '@type': '@vocab', '@context': words },
+    },
+  );
+}
+
+const MOOD_WORDS = { glad: `${PLAN}pleased`, calm: `${PLAN}calm` };
+const CALM = 'plan:calm a plan:Mood ; skos:definition "It soothes."@en .';
+
 /** Each gap by its name, with an ontology of one tier that has no other. */
 const GAPS = [
   {
@@ -138,6 +158,19 @@ const GAPS = [
     term: 'title',
     ontology: ontologyOf(TITLE_TERMS, TITLE_LIST, TITLE_WORDS),
   },
+  {
+    lacks: 'a definition',
+    term: 'pleased',
+    ontology: moodOntology(`${CALM} plan:pleased a plan:Mood .`, MOOD_WORDS),
+  },
+  {
+    lacks: 'a spelling',
+    term: 'pleased',
+    ontology: moodOntology(
+      `${CALM} plan:pleased a plan:Mood ; skos:definition "It pleases."@en .`,
+      { calm: `${PLAN}calm` },
+    ),
+  },
 ];
 
 /** What is said twice, each in statements that are added to an ontology without a gap. */
@@ -163,7 +196,7 @@ const DOUBLED = [
 describe('the entries of a template', () => {
   it('are the fields and the headings of a tier in the order of its closed list', () => {
     const garden = ontologyOf(GARDEN_TERMS, GARDEN_SHAPES, GARDEN_WORDS);
-    const none = { message: undefined, example: undefined, part: undefined };
+    const none = { message: undefined, example: undefined, values: [], part: undefined };
 
     expect(templateEntries(garden)).toStrictEqual(
       ok([
@@ -257,6 +290,26 @@ describe('the entries of a template', () => {
         },
       ]),
     );
+  });
+
+  it('have the values of a closed list, in the order of their words in the context', () => {
+    const pleased = 'plan:pleased a plan:Mood ; skos:definition "It pleases."@en .';
+
+    expect(templateEntries(moodOntology(`${CALM}${pleased}`, MOOD_WORDS))).toMatchObject({
+      value: [
+        {
+          fields: [
+            {
+              word: 'mood',
+              values: [
+                { word: 'glad', definition: 'It pleases.' },
+                { word: 'calm', definition: 'It soothes.' },
+              ],
+            },
+          ],
+        },
+      ],
+    });
   });
 
   it.each(GAPS)('are refused where $term lacks $lacks', ({ ontology, term, lacks }) => {

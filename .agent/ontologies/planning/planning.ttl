@@ -309,7 +309,7 @@ plan:ordinary a plan:Risk ;
 
 plan:high a plan:Risk ;
   rdfs:label "high"@en ;
-  skos:definition "A change on which much else relies, so that a mistake would spread."@en .
+  skos:definition "A change on which much else relies when it is merged, so that a mistake would spread, or one that guards something, such as a check or a hook. What later work will build on it does not count."@en .
 
 # ---------------------------------------------------------------- kinds of fact
 
@@ -509,7 +509,7 @@ plan:hasProof a owl:ObjectProperty ;
 
 plan:proofKind a owl:ObjectProperty ;
   rdfs:label "kind of proof"@en ;
-  skos:definition "How the proof is decided. In a test, a program gives the verdict itself. In a measurement, a program or a person takes a figure or a list, and somebody then sets it against what the criterion asks. In a reading, a named reader, who is not the owner, judges against criteria written beforehand. It is owner where only the owner can decide it."@en ;
+  skos:definition "How the proof is decided."@en ;
   rdfs:domain plan:Proof ; rdfs:range plan:ProofKind .
 
 plan:shows a owl:DatatypeProperty ;
@@ -609,7 +609,7 @@ plan:pullRequests a owl:ObjectProperty ;
 
 plan:risk a owl:ObjectProperty ;
   rdfs:label "risk"@en ;
-  skos:definition "The risk of the changes that the pull request carries. It is high where much else relies on what changes, so that a mistake would spread. It is plain where the change is small, its whole effect can be seen in the change itself, and little else relies on it. It is ordinary where it is neither."@en ;
+  skos:definition "The risk of the changes that the pull request carries."@en ;
   rdfs:domain plan:PullRequest ; rdfs:range plan:Risk .
 
 plan:containsWorkPlan a owl:ObjectProperty ;

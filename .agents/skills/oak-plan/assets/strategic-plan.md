@@ -1,7 +1,7 @@
 ---
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
-# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`.
+# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: StrategicPlan
@@ -14,6 +14,9 @@ themes:
   -
 # Where the plan is in its life now.
 # A strategic plan has exactly one `state`: sketch, active or closed.
+# `active`: Chosen to be pursued now.
+# `sketch`: Written down as a possible next bet, and not yet pursued.
+# `closed`: The bet has ended, whether or not its outcome was reached.
 state:
 # The plan's position in the order in which its parent's plans are taken up, counted from 1.
 # A strategic plan has exactly one `place`, a whole number from 1 up: its place among the strategic plans of its initiative.
@@ -37,8 +40,12 @@ criteria:
     # A proof that the criterion needs before it counts as met.
     # A criterion has no `proofs`. Give it at least one, with its `kind` and what it `shows`.
     proofs:
-      # How the proof is decided. In a test, a program gives the verdict itself. In a measurement, a program or a person takes a figure or a list, and somebody then sets it against what the criterion asks. In a reading, a named reader, who is not the owner, judges against criteria written beforehand. It is owner where only the owner can decide it.
+      # How the proof is decided.
       # A proof has exactly one `kind`: test, measurement, reading or owner. Look for the proof with none, with two, or with another word.
+      # `test`: A program gives the verdict itself, whatever it compares.
+      # `measurement`: A program or a person takes a figure or a list, and somebody then sets it against what the criterion asks.
+      # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
+      # `owner`: Only the owner can decide it.
       - kind:
         # What will be seen if the criterion is met, said before the work begins.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.

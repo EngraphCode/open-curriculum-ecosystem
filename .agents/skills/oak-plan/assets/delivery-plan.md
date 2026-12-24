@@ -1,7 +1,7 @@
 ---
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
-# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`.
+# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # For a plan that is only named, keep `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, and, where it serves, `place` and `advances`, and of the headings only Intent.
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
@@ -15,6 +15,11 @@ themes:
   -
 # Where the plan is in its life now.
 # A delivery plan has exactly one `state`: named, written, live, done or abandoned. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too.
+# `named`: Placed in its strategic plan's order with a one-line intent, and not yet written in full.
+# `written`: Written in full, and not started.
+# `live`: Started, and not ended.
+# `done`: Ended with every one of its criteria met.
+# `abandoned`: Ended without every one of its criteria met, for whatever reason.
 state:
 # The plan's position in the order in which its parent's plans are taken up, counted from 1.
 # A delivery plan with `serves` has one `place`: a whole number, counted from 1, for its turn among the delivery plans of its strategic plan. One without `serves` has none. Add it, mend it, take it out, or write the `serves` that is missing.
@@ -27,6 +32,10 @@ serves:
 restores:
 # Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own.
 # A delivery plan that is more than named has exactly one `kind`: new work, critical advisory, bug fix or maintenance.
+# `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
+# `critical advisory`: Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure.
+# `bug fix`: Upkeep that restores accepted behaviour that no longer works, whatever broke it. The behaviour was accepted before the plan began: putting right the plan's own work is not a bug fix.
+# `maintenance`: Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses.
 kind:
 # The fact that calls for this work, when it is a critical advisory or maintenance.
 # A delivery plan of `kind: critical advisory` or `kind: maintenance` has one `upkeep`, the reason for the work. One of new work or a bug fix, or with no `kind`, has none. Add it, take it out, or mend the `kind`.
@@ -56,8 +65,12 @@ criteria:
     # A proof that the criterion needs before it counts as met.
     # A criterion has no `proofs`. Give it at least one, with its `kind` and what it `shows`.
     proofs:
-      # How the proof is decided. In a test, a program gives the verdict itself. In a measurement, a program or a person takes a figure or a list, and somebody then sets it against what the criterion asks. In a reading, a named reader, who is not the owner, judges against criteria written beforehand. It is owner where only the owner can decide it.
+      # How the proof is decided.
       # A proof has exactly one `kind`: test, measurement, reading or owner. Look for the proof with none, with two, or with another word.
+      # `test`: A program gives the verdict itself, whatever it compares.
+      # `measurement`: A program or a person takes a figure or a list, and somebody then sets it against what the criterion asks.
+      # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
+      # `owner`: Only the owner can decide it.
       - kind:
         # What will be seen if the criterion is met, said before the work begins.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
@@ -113,6 +126,10 @@ work_plan_reviews:
 briefed_by:
 # A checkpoint the delivery plan keeps. A step back follows every work plan without being listed; listing the first work plan says that its step back also judges it as a sample of the rest.
 # A delivery plan that is more than named has `checkpoints`: at least one, and each of them first work plan, tripwire, midpoint or pull request.
+# `first work plan`: When the first work plan has ended, taken as a sample of the rest.
+# `tripwire`: When a limit that was set as a warning is passed, such as an estimate.
+# `midpoint`: When the point set as the middle of the delivery plan is reached.
+# `pull request`: When a pull request is ready, and before it opens.
 checkpoints:
   -
 # The one or two parts into which the delivery plan's work falls, in order: a list with one list of work plans for each. A delivery plan that is more than named has them. Only a work plan that has a file is listed, and its `serves` is this plan. The boundary between two stages is the midpoint.
@@ -130,8 +147,11 @@ pull_requests:
     # Each of the `pull_requests` has exactly one `repository`, by its name alone, with no owner before it, such as open-curriculum-ecosystem.
     # Such as `open-curriculum-ecosystem`.
     repository:
-    # The risk of the changes that the pull request carries. It is high where much else relies on what changes, so that a mistake would spread. It is plain where the change is small, its whole effect can be seen in the change itself, and little else relies on it. It is ordinary where it is neither.
+    # The risk of the changes that the pull request carries.
     # Each of the `pull_requests` has exactly one `risk`: plain, ordinary or high.
+    # `plain`: A small change, fix or not, whose whole effect can be seen in the change itself, and on which little else relies.
+    # `ordinary`: A change that is neither plain nor high.
+    # `high`: A change on which much else relies when it is merged, so that a mistake would spread, or one that guards something, such as a check or a hook. What later work will build on it does not count.
     risk:
     # A work plan whose changes the pull request carries. Only a work plan that has a file is listed. Each pull request has at least one, so leave a pull request out until one of its work plans has a file.
     # Each of the `pull_requests` has `work_plans`: the `id` of one work plan or more, and of nothing else.
@@ -142,6 +162,9 @@ pull_requests:
 edges:
   # Which of the relations the edge states.
   # An edge has exactly one `kind`: ordering, interface or conflict. Look for the edge with none, with two, or with another word.
+  # `ordering`: This work needs a result of the other before it can start.
+  # `interface`: One of the two provides a contract that the other uses, so both hold to it, and neither waits for the other. If one waits, it is an ordering.
+  # `conflict`: Both change the same files or resources, so they cannot run at the same time.
   - kind:
     # The delivery plan or work plan to which the edge runs.
     # An edge has either a `plan`, the `id` of one delivery plan or work plan, or a `pull_request`, and not both. Look for the edge with neither, with both, or with a `plan` of another tier.

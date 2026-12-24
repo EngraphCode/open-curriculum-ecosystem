@@ -11,16 +11,16 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { JsonObject } from '../../core/json.js';
 import { ruleName, type PlanningOntology } from '../build-graph.js';
 import { PLAN, RDF_TYPE } from '../vocabulary.js';
+import { valueEntries, type ValueEntry } from './closed-lists.js';
+import { wordOf, wordsInside } from './context-words.js';
 import {
   askOntology,
   type FactsError,
   type OntologyFacts,
   type RuleFacts,
   type TierFacts,
-  shortName,
-  wordOf,
-  wordsIn,
 } from './ontology-facts.js';
+import { gapsOf, gapWhere, together, type Read, type TemplateGap } from './template-gaps.js';
 
 /** What the template says of one field or one heading. */
 export interface TemplateEntry {
@@ -37,6 +37,8 @@ export interface TemplateEntry {
 export interface FieldEntry extends TemplateEntry {
   /** Whether it takes a list, and not one value. */
   readonly many: boolean;
+  /** The values that it allows, where the ontology closes their list. */
+  readonly values: readonly ValueEntry[];
   /** What stands inside it, where it has fields of its own. */
   readonly part: PartEntry | undefined;
 }
@@ -58,22 +60,6 @@ export interface TierEntries {
   readonly note: string | undefined;
   readonly fields: readonly FieldEntry[];
   readonly headings: readonly TemplateEntry[];
-}
-
-/** Something that a template needs and the ontology does not say. */
-interface TemplateGap {
-  readonly name: 'template-gap';
-  /** The term that lacks it, such as `plan:title`. */
-  readonly term: string;
-  /** The tier or the part in which the term stands. */
-  readonly within: string;
-  readonly lacks:
-    | 'a definition'
-    | 'a spelling'
-    | 'a closed shape'
-    | 'a message in its rule'
-    | 'a rule or an example';
-  readonly message: string;
 }
 
 /** Why no template can be made. */
@@ -98,34 +84,6 @@ interface Place {
   /** The words of the context that hold there. */
   readonly words: JsonObject;
   readonly facts: OntologyFacts;
-}
-
-/** What is read, or every gap that is in the way. */
-type Read<T> = Result<T, readonly TemplateGap[]>;
-
-/** The gap of a term that lacks something, or none where it lacks nothing. */
-function gapWhere(
-  isLacking: boolean,
-  term: string,
-  within: string,
-  lacks: TemplateGap['lacks'],
-): readonly TemplateGap[] {
-  if (!isLacking) {
-    return [];
-  }
-  const short = shortName(term);
-  const message = `${within}: ${short} lacks ${lacks}.`;
-  return [{ name: 'template-gap', term: short, within, lacks, message }];
-}
-
-function gapsOf(read: Read<unknown>): readonly TemplateGap[] {
-  return read.ok ? [] : read.error;
-}
-
-/** Put together everything that was read, or every gap in any of it. */
-function together<T>(reads: readonly Read<T>[]): Read<readonly T[]> {
-  const gaps = reads.flatMap(gapsOf);
-  return gaps.length === 0 ? ok(reads.flatMap((read) => (read.ok ? [read.value] : []))) : err(gaps);
 }
 
 /** The name of what a closed shape closes: a tier, or a part. */
@@ -172,26 +130,40 @@ function takesMany(term: string, { word, example }: TemplateEntry, place: Place)
   return rule === undefined ? example?.startsWith('- ') === true : !rule.single.has(term);
 }
 
+/** Read the values that a field allows. None is said of a field whose list is not closed. */
+function readValues(term: string, word: string, place: Place): Read<readonly ValueEntry[]> {
+  const { within, words } = place;
+  const listed = (ruleOf(term, word, place)?.values ?? []).filter((one) => one.term === term);
+  const inside = wordsInside(term, words);
+  const gaps = listed.flatMap(({ value, definition }) => [
+    ...gapWhere(definition === undefined, value, within, 'a definition'),
+    ...gapWhere(wordOf(value, inside) === undefined, value, within, 'a spelling'),
+  ]);
+  return gaps.length === 0 ? ok(valueEntries(listed, inside)) : err(gaps);
+}
+
 function readField(term: string, place: Place): Read<FieldEntry> {
   const entry = readEntry(term, place);
+  const values = entry.ok ? readValues(term, entry.value.word, place) : ok([]);
   const shape = place.facts.parts.get(term);
   const part = shape === undefined ? ok(undefined) : readPart(term, shape, place);
-  return entry.ok && part.ok
-    ? ok({ ...entry.value, many: takesMany(term, entry.value, place), part: part.value })
-    : err([...gapsOf(entry), ...gapsOf(part)]);
+  if (!entry.ok || !values.ok || !part.ok) {
+    return err([...gapsOf(entry), ...gapsOf(values), ...gapsOf(part)]);
+  }
+  const many = takesMany(term, entry.value, place);
+  return ok({ ...entry.value, many, values: values.value, part: part.value });
 }
 
 /**
- * Read what stands inside a field, where the field's own words come first and hide those outside.
+ * Read what stands inside a field.
  *
  * A part that contained itself would be read without end, and the stack would overflow: the
  * ontology has none.
  */
 function readPart(term: string, shape: string, outside: Place): Read<PartEntry> {
   const { facts } = outside;
-  const own = wordsIn(wordOf(term, outside.words)?.[1]);
   const within = closedBy(shape);
-  const place = { within, words: { ...own, ...outside.words, ...own }, facts };
+  const place = { within, words: wordsInside(term, outside.words), facts };
   const terms = facts.members.get(shape) ?? [];
   const fields = together(terms.map((inner) => readField(inner, place)));
   const idRule = facts.rules.get(`${within}-id`);

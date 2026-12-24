@@ -1,7 +1,7 @@
 ---
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
-# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`.
+# Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: WorkPlan
@@ -26,6 +26,10 @@ restores:
 takes_slot_of:
 # Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own.
 # A work plan has one `kind`: new work, critical advisory, bug fix or maintenance. One with `restores` states its own, and one with `serves` may leave it to its delivery plan, if that gives one. Add it here, or mend it.
+# `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
+# `critical advisory`: Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure.
+# `bug fix`: Upkeep that restores accepted behaviour that no longer works, whatever broke it. The behaviour was accepted before the plan began: putting right the plan's own work is not a bug fix.
+# `maintenance`: Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses.
 kind:
 # The fact that calls for this work, when it is a critical advisory or maintenance.
 # A work plan that itself states `kind: critical advisory` or `kind: maintenance` has one `upkeep`, its reason. One that states another kind, or leaves the kind to its delivery plan, has none. Add it, or take it out.
@@ -55,8 +59,12 @@ criteria:
     # A proof that the criterion needs before it counts as met.
     # A criterion has no `proofs`. Give it at least one, with its `kind` and what it `shows`.
     proofs:
-      # How the proof is decided. In a test, a program gives the verdict itself. In a measurement, a program or a person takes a figure or a list, and somebody then sets it against what the criterion asks. In a reading, a named reader, who is not the owner, judges against criteria written beforehand. It is owner where only the owner can decide it.
+      # How the proof is decided.
       # A proof has exactly one `kind`: test, measurement, reading or owner. Look for the proof with none, with two, or with another word.
+      # `test`: A program gives the verdict itself, whatever it compares.
+      # `measurement`: A program or a person takes a figure or a list, and somebody then sets it against what the criterion asks.
+      # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
+      # `owner`: Only the owner can decide it.
       - kind:
         # What will be seen if the criterion is met, said before the work begins.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
@@ -84,6 +92,9 @@ reviews:
 edges:
   # Which of the relations the edge states.
   # An edge has exactly one `kind`: ordering, interface or conflict. Look for the edge with none, with two, or with another word.
+  # `ordering`: This work needs a result of the other before it can start.
+  # `interface`: One of the two provides a contract that the other uses, so both hold to it, and neither waits for the other. If one waits, it is an ordering.
+  # `conflict`: Both change the same files or resources, so they cannot run at the same time.
   - kind:
     # The delivery plan or work plan to which the edge runs.
     # An edge has either a `plan`, the `id` of one delivery plan or work plan, or a `pull_request`, and not both. Look for the edge with neither, with both, or with a `plan` of another tier.
@@ -131,6 +142,8 @@ closed:
   at:
   # Whether the work plan ended with its criteria met.
   # `closed` has exactly one `as`: done or abandoned.
+  # `done`: Ended with every one of its criteria met.
+  # `abandoned`: Ended without every one of its criteria met, for whatever reason.
   as:
 ---
 

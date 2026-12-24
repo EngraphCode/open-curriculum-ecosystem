@@ -12,15 +12,12 @@ import { openGraph, select, type GraphError, type Row } from '@oaknational/graph
 import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
-import {
-  getJsonValue,
-  isJsonObject,
-  parseJsonTextResult,
-  type JsonObject,
-} from '../../core/json.js';
+import type { JsonObject } from '../../core/json.js';
 import { textOf } from '../answer-rows.js';
 import { ruleName, type PlanningOntology } from '../build-graph.js';
 import { PLAN, RULE_BASE } from '../vocabulary.js';
+import { readListed, VALUES_QUESTION, type ListedValue } from './closed-lists.js';
+import { readContext, type ContextError } from './context-words.js';
 
 const PREFIXES = `
 PREFIX plan: <${PLAN}>
@@ -60,6 +57,7 @@ const QUESTIONS = {
     ?inner sh:path ?term ; sh:maxCount 1 .
     ?rule (sh:property|sh:node|sh:or|sh:xone|sh:and|rdf:rest|rdf:first)* ?inner
   }`,
+  values: VALUES_QUESTION,
   /** The closed shape of what stands inside a field: of its value, or of each member of its list. */
   parts: `SELECT DISTINCT ?term ?shape {
     { ?shape sh:targetObjectsOf ?term }
@@ -97,6 +95,8 @@ export interface RuleFacts {
   readonly message: string | undefined;
   /** The addresses of the terms that it holds to one value. */
   readonly single: ReadonlySet<string>;
+  /** Every value of a closed list that it allows, whichever term takes it. */
+  readonly values: readonly ListedValue[];
 }
 
 /** The answers. Shapes and terms go by their addresses, and rules by their names. */
@@ -110,13 +110,6 @@ export interface OntologyFacts {
   readonly rules: ReadonlyMap<string, RuleFacts>;
   /** The closed shape of what stands inside a field, by the field. */
   readonly parts: ReadonlyMap<string, string>;
-}
-
-/** The text of the context is no JSON object with an `@context`. */
-interface ContextError {
-  readonly name: 'bad-context';
-  readonly message: string;
-  readonly cause?: Error;
 }
 
 /** A term or a rule says something twice, and the order of the triples would choose the words. */
@@ -139,30 +132,6 @@ function readDoubled(row: Row): DoubledError {
   const term = shortName(givenIn(row, 'term'));
   const message = `${term} has more than one ${givenIn(row, 'what')}.`;
   return { name: 'doubled-answer', term, message };
-}
-
-/** The words of the `@context` that an object holds, where it holds one. */
-export function wordsIn(holder: unknown): JsonObject | undefined {
-  const words = isJsonObject(holder) ? getJsonValue(holder, '@context') : undefined;
-  return isJsonObject(words) ? words : undefined;
-}
-
-function readContext(text: string): Result<JsonObject, ContextError> {
-  const json = parseJsonTextResult(text, 'The context');
-  if (!json.ok) {
-    return err({ name: 'bad-context', message: json.error.message, cause: json.error });
-  }
-  const words = wordsIn(json.value);
-  return words === undefined
-    ? err({ name: 'bad-context', message: 'The context is no JSON object with an @context.' })
-    : ok(words);
-}
-
-/** The word for a term, with what the context says of it. */
-export function wordOf(term: string, words: JsonObject): readonly [string, unknown] | undefined {
-  return typeSafeEntries(words).find(
-    ([, said]) => (isJsonObject(said) ? getJsonValue(said, '@id') : said) === term,
-  );
 }
 
 /** The text of a column that every row of its question has. */
@@ -194,6 +163,7 @@ function readTerm(row: Row): TermFacts {
 /** Turn the rows of every question into what each is looked up by. */
 function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<OntologyFacts, 'words'> {
   const single = groupsOf(rowsOf('single'), 'rule', 'term');
+  const listed = rowsOf('values').map(readListed);
   return {
     tiers: rowsOf('tiers').map((row) => ({
       tier: givenIn(row, 'tier'),
@@ -205,7 +175,11 @@ function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<Ontol
     rules: new Map(
       rowsOf('rules').map((row) => {
         const rule = givenIn(row, 'rule');
-        const facts = { message: textOf(row, 'message'), single: new Set(single.get(rule)) };
+        const facts = {
+          message: textOf(row, 'message'),
+          single: new Set(single.get(rule)),
+          values: listed.filter((value) => value.rule === rule),
+        };
         return [ruleName(rule), facts];
       }),
     ),
