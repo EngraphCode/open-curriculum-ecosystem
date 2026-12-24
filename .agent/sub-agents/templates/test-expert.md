@@ -133,8 +133,8 @@ For each test file:
   does it exchange protocol with a separate running system?), not just its
   name. Between the two checks, the discriminator is what the check proves:
   feature behaviour through the system's protocol channel makes it an E2E
-  check; the viability of the shipped artefact, invoked as production
-  invokes it, makes it a smoke check.
+  check; broad user behaviour through the shipped artefact, invoked as
+  production invokes it, makes it a smoke check.
 - Verify the naming convention matches the classification (`*.unit.test.ts`,
   `*.integration.test.ts`). A file named as an E2E check that imports product
   code and runs it in the test process is an integration test under the wrong
@@ -146,7 +146,10 @@ For each test file:
 
 ### Step 3: Apply the Immediate-Fail Screen
 
-Run every test in scope against `.agent/rules/test-immediate-fails.md`. Any
+Run every test in scope against `.agent/rules/test-immediate-fails.md`. Read
+its opening paragraph on in-process and out-of-process tests first: the items
+on IO bind every in-process test without exception, whatever its file is
+called, and do not reject an E2E check for driving its test instance. Any
 single hit is an immediate fail — record it and block approval. No deeper
 analysis is needed for a test that triggers an immediate fail; the immediate
 fails are deliberately the ones whose answer is structural, not stylistic.
@@ -243,7 +246,7 @@ For every issue found:
   this step.
 - **If the fix is in product code rather than test code**, say so
   explicitly and recommend the relevant specialist (`code-expert`,
-  `architecture-expert`).
+  `architecture-expert-barney` or `architecture-expert-fred`).
 
 ### Step 8: Report Findings
 
@@ -272,12 +275,12 @@ out-of-process test: it runs against a test instance of one of our systems,
 may use IO, and is held to every standard an in-process test is. A smoke check
 is a test of broad user behaviour, run as a script and never by the test runner
 (`testing-strategy.md` §Out-of-process checks). The process boundary, never the
-file's name, decides which tier a test is in.
+file's name or directory, decides which tier a test is in.
 
 | Type | Purpose | Mocks | IO | Naming |
 |------|---------|-------|-----|--------|
 | **E2E check** | Running system behaviour | Minimal, largely around network IO | The system's protocol channel (stdio or HTTP for a server; the browser for a UI) | The workspace's end-to-end directory and the suffix the host declares: protocol and CLI checks in `e2e-tests/`, Playwright-driven checks in the directory the workspace's Playwright config names as its `testDir`; a name, never a classification |
-| **Smoke check** | The shipped form is viable | NONE | All types | Files under `smoke-tests/` matching the workspace runner's glob, or standalone scripts |
+| **Smoke check** | The shipped form's behaviour, as broad user-interface interactions | NONE | All types | Files under `smoke-tests/` matching the workspace runner's glob, or standalone scripts |
 
 ### The Critical Distinction
 
@@ -544,7 +547,7 @@ For each test (or test group), state:
 |------------|------------------------|
 | Product code needs refactoring for testability | `code-expert` |
 | Type safety issues in test boundaries | `type-expert` |
-| Architectural violations forcing audit-shaped tests | `architecture-expert` |
+| Architectural violations forcing audit-shaped tests | `architecture-expert-barney` or `architecture-expert-fred` |
 | Security-critical test gaps | `security-expert` |
 | Component tests coupled to hooks, hydration or server/client boundaries | `react-component-expert` |
 | Rendered-proof gaps for visual work | `design-system-expert` or `accessibility-expert` |

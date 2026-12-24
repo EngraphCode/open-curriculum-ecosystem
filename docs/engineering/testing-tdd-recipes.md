@@ -172,10 +172,13 @@ If tests lag behind code at any level, TDD was not followed at that level.
 ## Red Specs And File Naming
 
 Write red-phase specs that describe not-yet-implemented system behaviour as
-E2E checks, not in `*.unit.test.ts` files. A protocol or CLI E2E check is a
-`*.e2e.test.ts` file in the workspace's `e2e-tests/` directory, run by its
-`test:e2e`; a Playwright check goes where the workspace's Playwright config
-says (testing-strategy.md §Development Workflow). The pre-commit hook runs no
+E2E checks, not in `*.unit.test.ts` files. A protocol or CLI E2E check lives
+in a `*.e2e.test.ts` file in the workspace's `e2e-tests/` directory and is run
+by its `test:e2e`; a Playwright check goes where the workspace's Playwright
+config says (testing-strategy.md §Development Workflow). The name and the
+directory never make a file an E2E check: one that imports product code and
+runs it in the test process is an integration test under the wrong name, and
+may use no IO. The pre-commit hook runs no
 tests and no type-check, so a red spec can be committed. The pre-push hook and CI
 run the `test` task and `test:e2e` alike, so every spec must be green before
 push/merge unless the owner explicitly authorises staged WIP.

@@ -39,7 +39,7 @@ directly, with literal request and response values; an E2E check boots the
 built app as a separate process and drives it over its protocol channel. An app
 bootstrapper that reads configuration or the clock is never imported into a
 test ([`test-immediate-fails`](../../.agent/rules/test-immediate-fails.md)
-item 1). Tests use and create no IO
+item 1). In-process tests use and create no IO
 ([testing-strategy.md](../../.agent/directives/testing-strategy.md) §Philosophy),
 and a listener is a socket, so the listener lives in the separately running
 system. The suites that call `request(app)` on an imported app break that
@@ -105,7 +105,7 @@ over its protocol channel and never construct, import or listen on the app
 
 ### Subprocess-Spawned Checks
 
-A test never spawns a process (`testing-strategy.md` §Rules). A check that
+An in-process test never spawns a process (`testing-strategy.md` §Rules). A check that
 spawns a built command as a **separate process** (a smoke check using
 `spawn('node', [entryPoint], { env })`) may pass environment variables via the
 spawn `env` option: they are scoped to the child process.

@@ -19,6 +19,15 @@ Violations indicate product-code design problems, not test-authorship
 problems — the fix is usually at the product-code level (expose a
 seam, extract a pure function, inject a dependency).
 
+Items 3, 4, 8 and 9 bind every in-process test without exception,
+whatever its file is called: a file that runs imported product code in
+the test process is in-process. An out-of-process test (an E2E check)
+drives a test instance of one of our systems, which only its harness
+boots, over its protocol channel; items 3, 4 and 9 do not reject it for
+that IO, nor item 8 its harness for booting the system
+(`testing-strategy.md` §Philosophy and §Out-of-process checks; owner,
+2026-11-01).
+
 ## Boundary Immediate Fails
 
 1. **Test imports product code that is not directly under test.**
@@ -42,7 +51,7 @@ seam, extract a pure function, inject a dependency).
    HTTP client. A test never receives a real instance of an object
    that does IO, whether or not it asserts on that object's
    behaviour: the object's pure logic (an adapter's mapping) is
-   tested, and its IO is proven by validation, never by a test. A
+   tested, and its IO is proven out of process, never by an in-process test. A
    real object without IO is part of the composition the test proves
    when the asserted result depends on its behaviour; any other is
    replaced with a fake.
@@ -82,11 +91,11 @@ seam, extract a pure function, inject a dependency).
    in-process test run. The directive is the authority; this item
    points at it.
 9. **Any test makes a real network or socket call.** Driving a
-   separately running system is an E2E check, a validation surface.
+   separately running system is an E2E check, an out-of-process test.
    Code imported into the test process is proven at the handler
    seam, called directly: a harness's loopback listener is a socket.
-   Network reach lives in validation checks run by CI-gated tasks, the
-   deploy pipeline and operator context; never in a test (OCE records
+   Network reach lives in out-of-process checks run by CI-gated tasks, the
+   deploy pipeline and operator context; never in an in-process test (OCE records
    that boundary as its ADR-161, the network-free PR-check CI boundary).
 
 ## Mock/Stub Immediate Fails
@@ -149,9 +158,9 @@ seam, extract a pure function, inject a dependency).
     `*.unit.test.ts` that exercises several units working together is an
     integration test under the wrong name: rename it. The name must
     match the category the test's behaviour puts it in; a suffix names a
-    file and never classifies it. A test that touches IO is item 4's
-    defect under any name; its cure is an injected seam or a move to
-    validation.
+    file and never classifies it. An in-process test that touches IO is
+    item 4's defect under any name; its cure is an injected seam or a
+    move of the proof out of process.
 21. **Test is named `*.integration.test.ts` but opens a socket, hits
     the network, or spawns processes.** Classify by the boundary,
     then cure: a genuine separately-running-system exchange is an
@@ -182,8 +191,8 @@ problems:
 
 - "Test imports production factory X" → product code lacks a DI seam;
   refactor to accept X as a parameter.
-- "A test touches IO" → inject the seam or extract a pure core; what
-  needs real IO moves to validation.
+- "An in-process test touches IO" → inject the seam or extract a pure
+  core; what needs real IO is proven out of process.
 - "Integration test has complex mock" → the dependency surface is too
   wide; split the responsibility in product code.
 

@@ -38,9 +38,11 @@ When changing system behaviour, update tests at the same level first:
 | Integration behaviour   | Integration tests (`*.integration.test.ts`) |
 | System behaviour        | E2E checks (out-of-process tests)           |
 
-A protocol or CLI E2E check is a `*.e2e.test.ts` file in the workspace's `e2e-tests/`
-directory, run by its `test:e2e`. A Playwright check goes where the workspace's Playwright
-config says.
+A protocol or CLI E2E check lives in a `*.e2e.test.ts` file in the workspace's `e2e-tests/`
+directory and is run by its `test:e2e`. A Playwright check goes where the workspace's
+Playwright config says. The name and the directory never make a file an E2E check: one that
+imports product code and runs it in the test process is an integration test under the wrong
+name, and may use no IO.
 
 See [Testing Strategy](../../.agent/directives/testing-strategy.md) for full details.
 
