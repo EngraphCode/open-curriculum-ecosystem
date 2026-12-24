@@ -19,7 +19,7 @@ themes:
 # `written`: Written in full, and not started.
 # `live`: Started, and not ended.
 # `done`: Ended with every one of its criteria met.
-# `abandoned`: Ended without every one of its criteria met, for whatever reason.
+# `abandoned`: Ended by a decision, because what it was for is no longer wanted, and nothing that it made is in use. Work that is in use or still wanted, and misses a criterion, has not ended: it stays open.
 state:
 # The plan's position in the order in which its parent's plans are taken up, counted from 1.
 # A delivery plan with `serves` has one `place`: a whole number, counted from 1, for its turn among the delivery plans of its strategic plan. One without `serves` has none. Add it, mend it, take it out, or write the `serves` that is missing.

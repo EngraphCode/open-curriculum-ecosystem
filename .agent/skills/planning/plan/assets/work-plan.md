@@ -140,10 +140,10 @@ closed:
   # The time, read from a clock, at which the work plan ended.
   # `closed` has exactly one `at`: the time at which the work plan ended, with its zone, such as 2026-12-23T12:32:15Z.
   at:
-  # Whether the work plan ended with its criteria met.
+  # How the work plan ended.
   # `closed` has exactly one `as`: done or abandoned.
   # `done`: Ended with every one of its criteria met.
-  # `abandoned`: Ended without every one of its criteria met, for whatever reason.
+  # `abandoned`: Ended by a decision, because what it was for is no longer wanted, and nothing that it made is in use. Work that is in use or still wanted, and misses a criterion, has not ended: it stays open.
   as:
 ---
 

@@ -116,6 +116,15 @@ tension that is causing incomplete work to proliferate.
   at least two, iterating until each fits. Maintenance arriving in a live delivery plan follows
   "Where an item goes".
 
+## When a criterion is missed
+
+- **The work stays open** until the criterion is met. Work called done that turns out to miss one is
+  opened again, and a plan that has started is not put back to `written`.
+- **A criterion or its proof is taken out or loosened**, by new wording too, only when a Reviewer who
+  neither planned nor built the work has assessed it critically and found that it was not appropriate.
+  A Coordinator who does not run the plan then agrees, and the owner is told; where the owner approved
+  the criterion, the owner decides.
+
 ## Upkeep
 
 - **Upkeep** is work that keeps a delivered thing doing what it was accepted to do, without changing
