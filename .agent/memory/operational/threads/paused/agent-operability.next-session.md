@@ -110,6 +110,8 @@ research-names-the-rationalisation; the owner decides the shape.
 Additive per [PDR-027](../../../../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md);
 joining adds a row, never replaces.
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Tuna stirs Fathom` | `claude` | `Opus 4.8 (1M)` | `9767ba` | created this thread record (orphan-fix); reconciled the branch/ground instruction to the post-merge git reality (enablers committed on `docs/consolidations`); no spawn-flow build | 2026-06-30 | 2026-07-01 |
