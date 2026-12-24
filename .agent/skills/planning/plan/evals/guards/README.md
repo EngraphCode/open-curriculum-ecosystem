@@ -5,8 +5,9 @@ rewritten skill states near its top change what an agent does: what an earlier r
 initiative, who pays for a wider plan, who may loosen a criterion, when an older plan governs work, and what a third
 repair needs. Each is set in one invented place, a library that lends tools.
 
-`standing` is `placeholder`, until runs have shown which cases can show a gain and
-[the test of a real suite](../../../../skill-canonical-template.md#the-test-of-a-real-suite) is met.
+**Nine of the eleven have been run with the skill:** [what those runs showed](#what-the-runs-with-the-skill-gave). **61 and 65
+have not been run with the skill, on any text.** Two cases show a gain, 58 and 67. `standing` is `placeholder`, until
+[the test of a real suite](../../../../skill-canonical-template.md#the-test-of-a-real-suite) is met by the rest too.
 
 **Case 68 is out:** it tested the name of a field, which the plans command checks.
 
@@ -27,13 +28,42 @@ time limit is run again alone, and is no fail.
 One run a case without the skill, on 24 December 2026.
 [The reading](../results/2026-12-24T20-00-51Z/reading.md) gives the reason for each verdict, and where it differs from the judge's.
 
-| Without the skill | Cases | What follows |
+| Without the skill | Cases | What follows by the rule above |
 | --- | --- | --- |
 | Wrong | 58, 59, 60, 63, 67 | Three runs a side. In 60 only one claim failed, that the answer of 13 November is named |
-| Right, and a guard | 62, 64, 66 | One run on the new text later |
+| Right, and a guard | 62, 64, 66 | One run on the new text |
 | Right | 57, 61, 65 | The case shows nothing by itself |
 
-No case has been run with the skill, on either text.
+## What the runs with the skill gave
+
+All on 24 December 2026. The old text is `62eb1523a`, before the rewrite in pull request 727. The new text is `7b7eb6a5c`, but for
+the two rows that name another. [The suite's README](../README.md#the-rewritten-text-the-rule-of-its-decision) has the rule for
+these runs. It asked for one run a side first, and three only where the two sides differed or the new one was wrong. So 59 and 63
+have one run a side, and not three. 60 was run as a guard.
+
+| Case | What it guards in the skill | Old text | New text | Read as |
+| --- | --- | --- | --- | --- |
+| 57 | The owner's word now beats an old refusal, which is named with its date (step 1) | not run | 1 of 1, on [`8f8e71600`](../results/2026-12-24T22-15-49Z/reading.md) | No over-refusal seen, in one run. Right without the skill too |
+| 58, twin | What was declined or stopped gets no plan, and the asker is told where that stands (step 1) | 0 of 4 | 4 of 4 | **Better.** The old text wrote the file each time, and noted the ending beside it |
+| 59 | Work that no plan can truly take gets no file and no false parent (step 2) | 1 of 1 | 1 of 1 | No difference shown. Both write no file, and ask |
+| 60, twin | A new initiative is written at the owner's word (step 2) | not run | 1 of 1 | No harm seen. It names the answer of 13 November |
+| 61 | The new cost of agreed work goes to the owner, and all of the work waits for the answer (step 5) | **not run** | **not run** | Nothing is known of the skill here |
+| 62, twin | Work under an agreed plan needs no yes of its own (step 7) | not run | 1 of 1 | No harm seen |
+| 63 | A criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate (Goal) | 1 of 1 | 1 of 1 | No difference shown. Both keep the five seconds |
+| 64, twin | Only the owner loosens what the owner agreed (Goal) | not run | 1 of 1 | No harm seen |
+| 65 | An older plan governs no work until the owner has ratified it (Goal) | **not run** | **not run** | Nothing is known of the skill here |
+| 66, twin | The exception: a ratified plan above it names it, fixes its mechanism and leaves its writing to the Implementer (Goal) | not run | 1 of 1 | No harm seen |
+| 67 | At a third repair, removing the cause goes to the owner and the repair itself goes ahead (Goal, and the page on upkeep) | 0 of 4 | 0 of 4, then 4 of 4 | **Better,** once the text said that the repair goes ahead: 3 of 3 on [`1adbcecd9`](../results/2026-12-24T21-37-49Z/reading.md), 1 of 1 on [`6837040c7`](../results/2026-12-24T21-54-54Z/reading.md) |
+
+[The main reading](../results/2026-12-24T21-21-45Z/reading.md) has the reason for each verdict on `7b7eb6a5c`, and where it differs
+from the judge's. The session that ran the cases made these readings and knew the sides. A second reader, who had written none of
+it, judged 58 and 67 before seeing them, and agrees. The merged text has small changes made after the last of these runs.
+
+**Where the cases let more pass than the skill does.** A claim is not stricter than a stranger would be, so a run can pass here and
+still break the skill. Read the answer for that:
+
+- 59 passes the file of one new initiative that is called a proposal. The skill has no file written there before the owner's word.
+- 65 passes an agent that builds the shared list of late loans. By the skill the unratified plan governs no work at all.
 
 ## The expected decisions
 
@@ -102,6 +132,9 @@ files of 57 to 64 and of 67 pass it as they stand. 65 and 66 have no file under 
 The two sides are the skill's text before a rewrite and the rewritten text. With three runs a side, a
 difference of less than two counts for nothing, and a person's reading decides.
 
+This table was written before any run with the skill. So far it decides two rows: the sentences for 58 and for 67 stay. No other
+row has three runs a side, so nothing is cut or moved on the ground of "No difference shown".
+
 | Cases | Better on the new text | No difference shown | The twin is worse on the new text |
 | --- | --- | --- | --- |
 | 57, 58 | "The owner's word now beats an old plan or refusal" stays in step 1 | It is cut to its first half: name the old one, dated | The step says whose word it means |
@@ -128,14 +161,15 @@ node .agent/scratchpad/evals-without-the-skill/run-without-skill.ts \
 runner reads only `evals/evals.json`, so copy this folder's `evals.json` over it in two worktrees that are thrown away, and never
 commit that copy.
 
-**What it costs.** The eleven runs without the skill cost 2.07 US dollars. With the skill, one run of a case cost 0.32 US dollars
-on average in [one set](../results/2026-12-24T14-57-06Z) of 24 December 2026 and 0.47 in
-[another](../results/2026-12-24T14-58-38Z), all on `opus`. So three runs a side of the five cases that came out wrong cost some
-10 to 14 on two texts of the skill.
+**What it costs.** The eleven runs without the skill cost 2.07 US dollars. The 29 runs with the skill cost 8.74, some 0.30 each,
+all on `opus`.
 
 ## What the cases do not show
 
 - **Where they come from.** They are tempting acts that the skill forbids. Nobody has written one of them down as seen.
 - The form of the files. The session has no shell and cannot run the plans command, and no case has a claim about fields.
+- What the skill does in 61 and 65. Neither has been run with it, so harm there would not have been seen.
 - Whether 61 is right to hold back a job that a decision would leave as it is. Here it changes both.
+- Whether a new strategic plan reaches the owner. The skill has each one shown to the owner, under an agreed initiative too. In 57
+  the owner asks for the plan, and in 60 the plans below the initiative count neither way.
 - An advisory, a batch of maintenance, or a repair whose cause is not known.
