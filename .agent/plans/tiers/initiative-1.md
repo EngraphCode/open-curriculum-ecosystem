@@ -4,6 +4,7 @@ type: Initiative
 title: Growers act before the frost (invented, for a trial of the gate)
 themes: []
 state: inactive
+priority: 1
 reviews:
   - perspective: is the change worth wanting
     reviewer: Reviewer (strong)
