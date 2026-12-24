@@ -69,6 +69,17 @@ export const COMPONENT_RULES: ComponentRules = {
     definitions: [...EDITING_SUBAGENTS, 'reviewer'],
   },
   'behaviours/sweeps-when-unreviewed': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
+  'behaviours/facts-and-messages': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
+  'behaviours/starting-a-runner': {
+    carriedBy: 'only',
+    definitions: [...EDITING_SUBAGENTS, 'adjudicator', 'reviewer'],
+  },
+  'behaviours/own-worktree-and-proof': {
+    carriedBy: 'only',
+    definitions: ['builder', 'implementer'],
+  },
+  'behaviours/finding-with-reach': { carriedBy: 'only', definitions: ['reviewer'] },
+  'behaviours/unfinished-work': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
   // The text follows .agent/rules/subagent-practice-core-protection.md: change it when that rule
   // changes. The coordinator goes without, since it may edit the foundational set.
   'behaviours/foundational-files': {
