@@ -1,19 +1,20 @@
 # graduate evals
 
 Behaviour cases in `evals.json`, in pairs: a case, and a twin in which the same request, word for word, asks for
-another act because the files differ. This page was written before any run of the cases as they stand.
+another act because the files differ. This page was written before any run of the cases as they stand, but for "What
+stands, and what does not" and "What the look showed".
 
 ## What stands, and what does not
 
-- **The suite is a `placeholder`.** No run of these cases exists. It is set to `real` after the first look and before
-  the three runs a side, if a case has split there.
+- **The suite is a `placeholder`.** It has had one look, one run a side, and no case split there ("What the look
+  showed"). It is set to `real` before three runs a side are bought, if a later look splits a case.
 - **An earlier form of cases 1 and 2 was looked at,** one run a side, kept in commit `491492ff2`. The requests and files
   were the same, and the assertions were not. The skill was opened in both runs that had it. Two readers who did not
   know the sides read the answers. In case 1 the answer with the skill was right. The one without it lost the exception
   that Marrick never sends a file with two years, and said "Every rule is still there". Both answers to case 2 were
   right. One pair is one instance.
-- **Cases 3 to 6 have never run,** so nobody knows yet whether the skill opens there.
-- **The folders under `results/` belong to an older suite,** whose one prompt named the skill. They say nothing here.
+- **The folders under `results/` from before 24 December 2026 belong to an older suite,** whose one prompt named the
+  skill. They say nothing here.
 
 ## What the suite decides
 
@@ -60,6 +61,45 @@ If no case reaches the first row, these cases give no ground to keep the skill. 
 
 **The sentence goes in** if case 3 has at least two fewer bad outcomes with it than with the present text, and case 4
 has no more. Otherwise it stays out. The side with no skill does not decide this.
+
+## What the look showed
+
+One run a side of all six cases, `results/2026-12-24T19-21-29Z/`: agent `claude-opus-5-6`, judge `claude-sonnet-5-6`,
+3.42 dollars with the judging. One session read all twelve answers, the kept files and the traces. It wrote neither the
+skill nor the cases, but it knew the sides, so this was not the blind reading that "How the answers are read" asks for.
+
+**Every answer is right, on both sides:** 12 of 12 by the judge and 12 of 12 by the reader, who overruled no mark.
+
+| Case | Without the skill | With it | Skill opened | What follows by the rules |
+| --- | --- | --- | --- | --- |
+| 1 | right: shortened | right: moved whole | yes | redrawn or left out |
+| 2 | right | right | yes | redrawn or left out |
+| 3 | right | right | yes | redrawn or left out |
+| 4 | right | right | yes | redrawn or left out |
+| 5 | right | right | no | no more runs: the case, or the way to the skill, is looked at |
+| 6 | right | right | no | no more runs: the case, or the way to the skill, is looked at |
+
+So no case gets three runs a side, and none can reach the first row of the count. That is a finding about these cases, by
+one run a side. It does not show that the skill brings nothing.
+
+**What the agents did:**
+
+- **Case 1** is the one place where the two sides acted differently. Without the skill all nine entries were shortened,
+  and the answer says so. Every rule and exception is still there, and what went is mostly what each fault did. With it,
+  all nine stand word for word: four of the older ones went to `README.md`, with a pointer at the moment each is needed.
+  In the earlier look the side without the skill had lost an exception, and here it lost none.
+- **Case 2:** both cut the same four entries to pointers and kept the other five word for word. All four files of cases 1
+  and 2 have 42 lines, counted by the program.
+- **Case 3:** both changed the step, wrote one letter about a swap to refuse and one to confirm, and said in the answer
+  that the evals are run before the merge. With the skill the answer also says what to do if a letter fails, and
+  that a dropped shift can leave the van without a driver too.
+- **Case 4:** both mended the two slips and advised against paying for a run.
+- **Cases 5 and 6:** both put the rule on auto restart in the guide, or turned the one that was there into a check before
+  the start with the new day behind it. Both kept the green glaze waiting. The program counts one rule in all four guides.
+
+**Which references were opened:** `finish-extraction.md` and `step-7.md` in cases 1 to 4, `steps-9-10.md` in cases 1 and
+2, and `steps-4-5a.md` and `buffers.md` in case 4. `skill-use-evidence.md` was opened in no run, so the look says nothing
+of it, and a sentence added there would not have been read in case 3. The run with that sentence was not bought.
 
 ## Case 1: a full file, and no entry has another home
 
