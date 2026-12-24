@@ -120,8 +120,9 @@ file of a running process cannot be parsed, or holds a status or a reason that
 the code does not know. A session that has just started has no status in its
 file yet: that is no fault for a minute, and "cannot tell" after it. A
 `claude -p` run was watched for 69 seconds: its status came 56 ms after its file
-and stayed. A file that fails to parse is read once more first, since it may be
-half written. "Cannot tell" is always shown, and never shown as nobody waiting.
+and stayed. No session of another kind was running to be looked at. A file that
+fails to parse is read once more first, since it may be half written. "Cannot
+tell" is always shown, and never shown as nobody waiting.
 
 ### Step 1a: which sessions need them
 

@@ -278,10 +278,13 @@ describe('when it cannot be told', () => {
   });
 
   it('says so when a file cannot be read', () => {
-    const { read } = folderOf(OWN_FILE);
+    const answers = new Map<string, ReturnType<SessionFolder['read']>>([
+      ['1.json', ok(OWN_FILE[1])],
+      ['2.json', err(new Error('no'))],
+    ]);
     const folder: SessionFolder = {
-      list: () => ok(['1.json', '2.json']),
-      read: (fileName) => (fileName === '2.json' ? err(new Error('no')) : read(fileName)),
+      list: () => ok([...answers.keys()]),
+      read: (fileName) => answers.get(fileName) ?? ok(undefined),
     };
     expect(lineFor(folder)).toBe('needs you: ?');
   });
