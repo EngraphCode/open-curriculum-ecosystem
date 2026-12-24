@@ -27,16 +27,21 @@ One cure is not yours to make: in a shared checkout, a file that another agent
 is changing now. Leave it, tell that agent, and push your own commits from a
 clean worktree ([`worktree-hygiene`](../../../rules/worktree-hygiene.md) §8).
 
+A check on GitHub that failed for a cause outside the repository, such as a
+download that was down, is not cured in the code. Read the cause in its log, and
+re-run the check once the cause has settled
+([how](../pr-lifecycle/references/phase-5-watch.md)).
+
 After each fix the hook **re-runs the quality gate sequence from the
 beginning**. This prevents regressions to earlier gates from later fixes.
 
 Treat the gate surface as a stack, not a flat list. An upstream red gate can
 hide downstream failures because later stages do not become trustworthy until
 the earlier stage is green. When one gate clears, expect the next gate to
-surface a previously hidden problem. Discovery helpers such as
-`pnpm check:profile --dry-run` or a continue-mode run can reveal more of the
-stack, but final acceptance still requires the sequence below to pass cleanly
-from the beginning.
+surface a previously hidden problem. In the push hook each turbo leg runs with
+`--continue`, so one refusal can name several failures of that leg; a later leg
+shows its own only when the earlier legs pass. Final acceptance still requires
+the sequence below to pass cleanly from the beginning.
 
 The sequence is the current `pnpm check` script — the canonical read-only
 aggregate local proof gate — unrolled one leg per line, followed by the host's
@@ -52,7 +57,15 @@ code-formatted `.agent/` or `docs/` path that does not exist).
 ## The Sequence
 
 The hook runs each gate in order; when one refuses, fix the issue, then
-commit or push again. The legs of `check` here are OCE's:
+commit or push again.
+
+One refusal at the push is not a broken gate: `review-cost gate` prints `HELD`
+when the pull request's reviews have used its declared budget. Decide whether
+another round is worth its cost; if it is, write that decision as the one line
+the refusal asks for, in the worktree that pushes, and push again
+([the review-round state machine](../pr-lifecycle/references/review-round-state-machine.md)).
+
+The legs of `check` here are OCE's:
 
 ```bash
 # OCE: pnpm check, as the push hook runs it (the TypeScript family's sequence, with this
@@ -79,16 +92,17 @@ pnpm docs-validators:check
 
 The host's gates outside `check` (OCE: the pull request's checks also run CodeQL,
 Sonar and, unless it changes only Markdown, the Windows job; ADR-121, design
-principle 1, names every check that runs only on GitHub):
+principle 1, names every check that runs only on GitHub) are not in that block.
+Nor is this command, which is no gate:
 
 ```bash
-pnpm check:profile --dry-run    # the gate profile a push would run, without running it
+pnpm check:profile --dry-run    # writes the turbo task graph of `pnpm check` under .logs/check-profiles/
 ```
 
 Use mutating repair commands such as `pnpm fix` (the mutating aggregate),
 `pnpm lint:fix`, `pnpm markdownlint:root` or `pnpm format:root` only to fix a
-failing proof, then re-run the proof sequence from the beginning (`pnpm
-fix:docs` repairs and re-proves the docs subset). In a shared checkout, run one
+failing proof, then commit or push again, so that the checks run from the
+beginning (`pnpm fix:docs` repairs and re-proves the docs subset). In a shared checkout, run one
 only while no live peer's file it covers is uncommitted; otherwise fix the
 settled files by name, with the commands in
 [`stage-by-explicit-pathspec`](../../../rules/stage-by-explicit-pathspec.md). Do not treat mutating
@@ -98,7 +112,7 @@ repair commands as final evidence that the tree is clean.
 
 1. **All issues are blocking** - There is no such thing as "someone else's problem"; a peer's live file is cured by the peer, once you have told them
 2. **Fix, don't disable** - Never use `eslint-disable`, `@ts-ignore`, or similar escapes
-3. **Restart on fix** - After fixing any issue, restart from the beginning
+3. **Restart on fix** - After fixing any issue, commit or push again, so that the checks run from the beginning
 4. **No skipping** - Every gate must pass before proceeding to the next
 
 ## Process

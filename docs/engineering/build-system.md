@@ -366,7 +366,7 @@ pnpm check:profile --dry-run
 ```
 
 This writes the Turbo dry graph for the `pnpm check` Turbo task set under
-`.turbo/profiles/`. Run `pnpm check:profile` without `--dry-run` when you want
+`.logs/check-profiles/`. Run `pnpm check:profile` without `--dry-run` when you want
 the same graph snapshot plus wall-clock timing for the full `pnpm check`
 process.
 
