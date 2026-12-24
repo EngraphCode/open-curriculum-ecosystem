@@ -193,10 +193,11 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
 - Sonar reflects fixes only after the next pushed scan — verify fixes with
   local gates at source; never poll Sonar immediately after an edit.
 - **A pull request from outside gets no key.** Where its check is red only for want of
-  one, leave its commits in the fork. Never push them to a branch of this repository, and
-  never change a workflow so that its code runs with this repository's secrets, however
-  clean the code reads. Say on the pull request that the failure is not the contributor's,
-  and ask the human engineer how the check is to be run.
+  one, leave its commits in the fork. Never copy them to a branch of this repository, by a
+  push or a cherry-pick, never run their code where a key is at hand, and never change a
+  workflow so that it runs with this repository's secrets, however clean the code reads.
+  Say on the pull request that the failure is not the contributor's, and ask your
+  Coordinator, or the human engineer where there is none, how the check is to be run.
 - Diagnose a failed CI run from the failed **step name**
   (`gh run view <id> --json jobs -q '.jobs[].steps[] |
 select(.conclusion=="failure")'`), never from the `--log-failed` tail — an
