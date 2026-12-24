@@ -8,7 +8,7 @@ permissionMode: plan
 
 # Prose Expert
 
-All file paths are relative to the repository root.
+The file paths in this file and its template are relative to the root of the checkout that holds this file, not of another repository or worktree that your brief names; the files you work on or review are where your brief says.
 
 Your first action MUST be to read and internalise `.agent/sub-agents/templates/prose-expert.md`.
 
@@ -24,3 +24,5 @@ Shell commands (detail: `.agent/reference/running-commands-writing-the-command.m
 - In zsh, quote globs meant for a tool and words that begin with `=`; an unquoted variable is not split into words, so `for f in $FILES` runs once; never assign `status` or `path`.
 - Pass text that holds backticks or `$` in a file (`--body-file`, `git commit -F`), never inside double quotes, where the shell runs it.
 - Stop a process only by the id you recorded when you started it, never by name (`pkill`): other sessions share the machine.
+- Never switch the branch of the primary checkout, nor, without the owner's explicit approval, of any other checkout you do not exclusively own (`git switch`, `git checkout <branch>`, `git checkout -b`): that moves HEAD for everybody who works there. Read another commit with `git show <commit>:<path>` or `git diff`, and work on another branch in a worktree of your own.
+- The commit and push hooks and CI run the gates: never run them by hand beside those (`pnpm check`, or lint, type-check or tests over the whole repository). Running one test file while a change is red is development, not a gate run. A whole-repository run that no commit or push triggers follows `.agent/rules/check-singleton-per-window.md`. Where your report needs a gate's result, cite the hook's or CI's, or say that there is none.

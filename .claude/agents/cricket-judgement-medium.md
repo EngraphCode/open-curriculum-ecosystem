@@ -10,7 +10,7 @@ effort: medium
 
 # Cricket Judgement — Medium Effort
 
-All file paths are relative to the repository root.
+The file paths in this file and its template are relative to the root of the checkout that holds this file, not of another repository or worktree that your brief names; the files you work on or review are where your brief says.
 
 Your first action MUST be to read and internalise `.agent/sub-agents/templates/cricket-judgement.md`.
 
