@@ -3164,7 +3164,7 @@ one instance each, but for the fourth, which is a measurement.
   act and not the lock.
 - **A description can be found and still say what is not true.** `ticket-management` was opened for
   4 of 5 requests while its description offered a ticket that the Engraph fork never makes. The
-  text was changed for what it said. On the new text all 12 of its requests came out right, once
+  text was changed for what it said. On the new text all 14 of its requests came out right, once
   each, the one missed before among them; one run on each text does not show that the new words
   did it. What it changes: a description is read against the body of its skill as well as tried
   on requests, since a request that opens the skill does not show that the description is true.

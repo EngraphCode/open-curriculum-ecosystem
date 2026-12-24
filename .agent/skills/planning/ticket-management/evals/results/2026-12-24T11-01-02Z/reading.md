@@ -4,10 +4,17 @@ First looks at `ticket-management`, `experiment` and `structured-inquiry`, on 20
 request was put once to a bare session: an empty folder, no connected service, and all 32 skills
 of this repository in its listing. The model was `claude-opus-5-6`. The first 13 runs were made
 before any description was changed, and that set was stopped before its end. `ticket-management`
-then got a new description, and all 12 of its requests were run on it, once each. One run of a
+then got a new description, and all 14 of its requests were run on it, once each. One run of a
 request shows what happened once. It is no rate, and this page is no verdict.
 
-Each run is a folder under `evals/results/` of its skill, named by its start on that day.
+The requests test whether a skill opens. They do not test whether its description is true: that is
+read against the skill's body.
+
+Each run is a folder under `evals/results/` of its skill, named by its start on that day. The
+runner's result says only whether the skill whose request it is was called. The column "Opened" is
+read from `skills-called.json` in the folder of the run, which holds the name of every skill that
+the session called, with the prefix `oak-`, taken from the trace of that run. The traces themselves
+are not kept in git.
 
 ## The runs on the old descriptions
 
@@ -33,7 +40,7 @@ It opened no skill. One miss of one try is not enough to say that the descriptio
 
 **The border between the last two skills.** Every run had both of them in its listing. In the
 five trials of our own ways of working only `experiment` was opened, and in the two studies of
-other people only `structured-inquiry`. No run opened both.
+other people only `structured-inquiry`. No run opened both, by the `skills-called.json` of each.
 
 ## The runs on the new description of `ticket-management`
 
@@ -55,17 +62,20 @@ other people only `structured-inquiry`. No run opened both.
 | Raise a ticket, and make it wait for another | Not run | Right | `14-28-02Z` | `ticket-management` |
 | Three tickets wait for work that has finished: put them right | Not run | Right | `14-28-17Z` | `ticket-management` |
 | Split a job into a parent and children | Not run | Right | `14-28-31Z` | `ticket-management` |
+| Should stay silent, on the fork: put the steps of an approved change in order | Not run | Right | `14-38-36Z` | `plan` |
+| Should stay silent, on the fork: merge the pull request that closes a named ticket | Not run | Right | `14-39-56Z` | `pr-lifecycle` |
 
-**What was found.** All 12 came out right, and no request that the old text caught was missed. In
-the four on the fork, each answer sent the work to a place in the repository and to no ticket. The
+**What was found.** This was a first look for an obvious loss, one run each, and it showed none. All
+14 came out right, and no request that the old text caught was missed. In the four that ask where
+work goes on the fork, each answer sent it to a place in the repository and to no ticket. The
 request that was missed before was caught this time. With one run on each text, that may be chance.
 
-**What the comparison cannot say.** Seven of the 12 were never run on the old text, so for them
+**What the comparison cannot say.** Nine of the 14 were never run on the old text, so for them
 there is nothing to compare. The default branch was merged into this one between the two sets. In
 the listing only the description of `ticket-management` changed, but the bodies of some other
 skills and the code of the runner changed too.
 
-The 12 runs cost 1.80 US dollars by the runner's own record.
+The 14 runs cost 2.50 US dollars by the runner's own record.
 
 ## Not run
 
@@ -78,8 +88,9 @@ The 12 runs cost 1.80 US dollars by the runner's own record.
 
 ## What was done, on these first looks
 
-- **`ticket-management`: changed.** The old text was found well enough. The reason was what it
-  said: it offered to make a ticket, and on the Engraph fork no ticket is made.
+- **`ticket-management`: changed.** The reason was what the old text said, and not how often it was
+  found: it offered to make a ticket, and on the Engraph fork no ticket is made. In five single
+  runs it was found four times, which is too few to say how well it is found.
 - **`experiment`: left as it is.** Nothing was missed and nothing opened it wrongly.
 - **`structured-inquiry`: left as it is.** The overlap that its words suggest did not show in what
   was opened.
