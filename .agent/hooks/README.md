@@ -193,10 +193,12 @@ Failure semantics:
   The pattern is a label, which an older build finds in no command.
 - `push-empty-source` — a `git push` whose refspec has only expansions before its
   colon (`"$SRC:topic"`, `"$(…):topic"`): if they are empty, the push deletes the
-  remote branch. `"${SRC:?}:refs/heads/topic"` is allowed, since it stops the shell
-  when `SRC` is empty; so are a source with a written default (`${SRC:-HEAD}`) and
-  one with written text, such as `HEAD`, a commit id or `refs/heads/$BRANCH`. The
-  pattern is a label, which an older build finds in no command.
+  remote branch. A variable that the same line gives such a refspec is refused with
+  it (`B="$SRC:topic"; git push origin "$B"`). `"${SRC:?}:refs/heads/topic"` is
+  allowed, since it stops the shell when `SRC` is empty; so are a source with a
+  written default (`${SRC:-HEAD}`) and one with written text, such as `HEAD`, a
+  commit id or `refs/heads/$BRANCH`. The pattern is a label, which an older build
+  finds in no command.
 - `push-variable-deletion` — a `git push` of a variable that the same line gives a
   value beginning with a colon (`B=:topic; git push origin "$B"`), which is a
   deletion. The pattern is a label, which an older build finds in no command.
