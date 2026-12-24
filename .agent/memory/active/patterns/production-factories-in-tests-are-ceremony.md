@@ -83,12 +83,13 @@ relaxations.
 
 ## Enforcement
 
-OCE's `eslint-plugin-standards` package's `testRules` enforces this
-structurally:
+OCE's `eslint-plugin-standards` package enforces this structurally:
 
-- `no-restricted-imports` (error) on known production-factory paths
-  (`runtime-config`, `observability/http-observability`), with
-  `allowTypeImports: true` for type-only use.
+- `no-env-files-in-tests` (error) on readers of `.env` files, a
+  `runtime-config` module among them; type-only imports are let through.
+- `no-restricted-imports` in `testRules` (error) on
+  `observability/http-observability`, with `allowTypeImports: true` for
+  type-only use.
 - Per-workspace `eslint.config.ts` allowlists the current backlog
   (each listed file is a known ceremony violation); migration
   deletes a line per file.
