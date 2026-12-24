@@ -43,17 +43,19 @@ exclude token-like lines before printing. The same discipline applies to
 sub-agent briefs: never ask a sub-agent to "grep the config" when it can
 `Read` it under the scanner.
 
-### Line-Specific Exceptions
+### Exceptions to the Secret Scan
 
-The repo is scanned with `gitleaks` by the commit hook (what is staged), by the
-push hook and in CI. Broad allowlisting is not permitted. If a token-like
-placeholder must remain in tracked docs, use a line-specific allowlist comment:
+The repo is scanned with `gitleaks` by the commit hook (what is staged, each
+file shown by git as text), by the push hook and in CI. An example in tracked docs holds a placeholder that does not
+look like a token, such as `your_oak_api_key_here`, and a test builds a token-like
+value when it runs. Broad allowlisting is not permitted. An exception that must
+remain is an entry of `.gitleaks.toml`, held as narrowly as it can be, by the rule,
+the path or the exact line it is for, or, for one finding in history that was read
+and is no secret, its exact fingerprint in `.gitleaksignore`. No comment in a file
+leaves its line out of the scan.
 
-```text
-OAK_API_KEY=oak_example_token # gitleaks:allow
-```
-
-Path-level allowlists exist only where `.gitleaks.toml` declares them.
+The scans of commits refuse a merge of three or more parents, and name it. Merge the
+branches one at a time.
 
 Escalation path:
 

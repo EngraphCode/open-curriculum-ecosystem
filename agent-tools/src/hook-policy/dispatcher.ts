@@ -8,7 +8,7 @@ import {
   REQUEST_READ_BUDGET,
 } from './prior-content-read.js';
 import { primaryCheckoutOf, type PrimaryCheckout } from './primary-checkout.js';
-import { protectedNameIn, type ProtectedNameOf } from './protected-files.js';
+import { protectedFileTest, type FindProtected } from './protected-files.js';
 import { otherRepositoryTest } from './repository-identity.js';
 import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
 
@@ -48,8 +48,8 @@ export interface PolicyRouteContext {
   readonly readPriorContent: (filePath: string) => string | null;
   /** Whether an absolute path lies in a git repository other than the session's (disk by default). */
   readonly isInOtherRepository: (filePath: string) => boolean;
-  /** The name by which a file is on the list of those no subagent changes (disk by default). */
-  readonly protectedNameOf: ProtectedNameOf;
+  /** What the list of files that no subagent changes holds against an act (disk by default). */
+  readonly findProtected: FindProtected;
   /** The clone's primary checkout, whose branch the bash route keeps (disk by default). */
   readonly primaryCheckout: PrimaryCheckout;
 }
@@ -100,7 +100,7 @@ export interface RunPreToolUseDispatchOptions {
   readonly scopedBlocks?: readonly ScopedContentBlockGroup[];
   readonly readPriorContent?: (filePath: string) => string | null;
   readonly isInOtherRepository?: (filePath: string) => boolean;
-  readonly protectedNameOf?: ProtectedNameOf;
+  readonly findProtected?: FindProtected;
   readonly primaryCheckout?: PrimaryCheckout;
   readonly loadSnapshot?: (policyUrl: URL) => Promise<PolicySnapshot>;
 }
@@ -127,7 +127,7 @@ function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
     readPriorContent:
       options.readPriorContent ?? priorContentReader(diskPriorReadEdge, REQUEST_READ_BUDGET),
     isInOtherRepository: options.isInOtherRepository ?? otherRepositoryTest(REPO_ROOT),
-    protectedNameOf: options.protectedNameOf ?? protectedNameIn(REPO_ROOT),
+    findProtected: options.findProtected ?? protectedFileTest(REPO_ROOT),
     primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
     loadSnapshot: options.loadSnapshot ?? loadPolicySnapshot,
   };
@@ -205,7 +205,7 @@ export async function dispatchPreToolUse(
       scopedBlocks: seams.scopedBlocks,
       readPriorContent: seams.readPriorContent,
       isInOtherRepository: seams.isInOtherRepository,
-      protectedNameOf: seams.protectedNameOf,
+      findProtected: seams.findProtected,
       primaryCheckout: seams.primaryCheckout,
     });
     render(decision, seams.stdout, seams.stderr);
