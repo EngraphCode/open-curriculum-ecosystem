@@ -80,17 +80,15 @@ rule:work-plan-parent a sh:NodeShape ;
   ) ;
   sh:message "A work plan has either `serves`, the delivery plan that it belongs to, or `restores`, what it puts right, and not both. Add the one that is true, or take out the other." .
 
-# Where the work plan states no `kind`, work-plan-kind says so. What it restores is then only checked to
-# be one of the two things that some kind allows.
+# Where the work plan states no `kind`, work-plan-kind says so, and only what it restores is checked here.
 rule:work-plan-restores a sh:NodeShape ;
   sh:targetClass plan:WorkPlan ;
   sh:or (
     [ sh:path plan:restores ; sh:maxCount 0 ]
-    [ sh:property
-        [ sh:path plan:workKind ; sh:hasValue plan:bugFix ] ,
-        [ sh:path plan:restores ; sh:maxCount 1 ; sh:node _:acceptedCriterion ] ]
     [ sh:or (
+        [ sh:path plan:workKind ; sh:hasValue plan:bugFix ]
         [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ]
+        [ sh:path plan:workKind ; sh:hasValue plan:maintenance ]
         [ sh:path plan:workKind ; sh:maxCount 0 ]
       ) ;
       sh:property
@@ -101,7 +99,7 @@ rule:work-plan-restores a sh:NodeShape ;
               sh:pattern "^(pkg:.|https?://(?!example\\.org/oce/planning/).)" ]
           ) ] ]
   ) ;
-  sh:message "Only a work plan of `kind: bug fix` or `kind: critical advisory` has `restores`, and it restores one thing: a criterion of a strategic plan with `accepted: true`, as that plan's `id`, `#` and its own, or, for an advisory, a thing that we run, as a package URL (pkg:...) or a web address." .
+  sh:message "Only a work plan of `kind: bug fix`, `kind: critical advisory` or `kind: maintenance` has `restores`, and it restores one thing: a criterion of a strategic plan with `accepted: true`, as that plan's `id`, `#` and its own, or the thing in use, as a package URL (pkg:...) or a web address." .
 
 _:acceptedCriterion a sh:NodeShape ;
   sh:property
