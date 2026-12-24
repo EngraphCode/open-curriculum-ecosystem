@@ -20,6 +20,7 @@
 import { spawnSync } from 'node:child_process';
 import { basename } from 'node:path';
 
+import { parseGitWorktreeList } from '../collaboration-state/git-worktree-list.js';
 import {
   classifyGitOutcome,
   coordinationToParts,
@@ -47,12 +48,15 @@ export interface GitFacts {
   readonly error: string | undefined;
   /** The primary checkout root, for the coordination-shape reads. */
   readonly primaryRoot: string | undefined;
+  /** Every checkout of the repository, the primary one first; empty where git lists none. */
+  readonly checkouts: readonly string[];
 }
 
 /**
  * Gather every git fact the statusline renders, from the session's working
  * directory. One `git worktree list` read is shared by the coordination
- * resolution and the returned `primaryRoot` (which the session-shape reads need).
+ * resolution, the returned `primaryRoot` (which the session-shape reads need) and
+ * the returned `checkouts` (which the session marks need).
  *
  * @param cwd - The session's working directory.
  * @returns The resolved git facts; see {@link GitFacts}.
@@ -71,6 +75,10 @@ export function gatherGitFacts(cwd: string): GitFacts {
     coordinationPlace: coordination.coordinationPlace,
     error: combineErrors(working.error, coordination.error),
     primaryRoot,
+    checkouts:
+      listing.kind === 'value'
+        ? parseGitWorktreeList(listing.value).map((worktree) => worktree.path)
+        : [],
   };
 }
 

@@ -91,7 +91,11 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       // Not folded into `identity`: the raw name below also feeds session-shape
       // registry matching, which matches on the bare agent_name.
       identityPrefix,
-      sessionMarks: gatherSessionMarks(process.env.CLAUDE_PROJECT_DIR, identityPrefix),
+      sessionMarks: gatherSessionMarks(
+        process.env.CLAUDE_PROJECT_DIR,
+        identityPrefix,
+        git.checkouts,
+      ),
       dir: basename(cwd),
       branch: git.branch,
       dirty: git.dirty,

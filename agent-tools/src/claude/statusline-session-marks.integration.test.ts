@@ -48,12 +48,12 @@ const computerWith = (leadFile: string): SessionMarksReadings => ({
 const statuslineOf = (
   sessionPrefix: string | undefined,
   readings: SessionMarksReadings,
-  projectDir: string | undefined = '/srv/worktree',
+  checkouts: readonly string[] = ['/srv/elsewhere'],
 ): string =>
   renderStatusline({
     ...PARTS,
     identityPrefix: sessionPrefix,
-    sessionMarks: gatherSessionMarks(projectDir, sessionPrefix, readings),
+    sessionMarks: gatherSessionMarks('/srv/worktree', sessionPrefix, checkouts, readings),
   }).replaceAll(COLOUR, '');
 
 /** The statusline of a session that has no mark. */
@@ -125,6 +125,12 @@ describe('the marks for the Lead and for a finished job', () => {
     );
   });
 
+  it('finds the file from the checkouts already read, where they hold the starting folder', () => {
+    const gitGivesNothing = { ...computerWith(LEAD_FILE), primaryCheckoutOf: () => undefined };
+    const checkouts = ['/srv/primary', '/srv/another', '/srv/worktree'];
+    expect(statuslineOf('a1b2c3', gitGivesNothing, checkouts)).toContain('· Lead');
+  });
+
   it('shows no mark when there is no file', () => {
     const noFile = { primaryCheckoutOf: () => '/srv/primary', readText: () => undefined };
     expect(statuslineOf('a1b2c3', noFile)).toBe(unmarked('a1b2c3'));
@@ -140,8 +146,8 @@ describe('the marks for the Lead and for a finished job', () => {
     const readings = computerWith(LEAD_FILE);
     const plain = renderStatusline({ ...parts, sessionMarks: undefined });
     for (const sessionMarks of [
-      gatherSessionMarks(undefined, 'a1b2c3', readings),
-      gatherSessionMarks('/srv/worktree', undefined, readings),
+      gatherSessionMarks(undefined, 'a1b2c3', [], readings),
+      gatherSessionMarks('/srv/worktree', undefined, [], readings),
     ]) {
       expect(renderStatusline({ ...parts, sessionMarks })).toBe(plain);
     }

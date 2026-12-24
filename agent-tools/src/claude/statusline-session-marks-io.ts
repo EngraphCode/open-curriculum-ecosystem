@@ -7,6 +7,11 @@
  * mark must not go out when a session moves to a worktree or to another
  * repository. `statusline-session-marks.ts` says what the file holds.
  *
+ * The statusline is drawn often, and asking git for a repository's checkouts
+ * is slow where there are many. So the list that the statusline has already
+ * read, of the repository that the session works in now, is used where it holds
+ * the starting folder, and git is asked only where it does not.
+ *
  * @packageDocumentation
  */
 
@@ -32,17 +37,21 @@ const COMPUTER: SessionMarksReadings = {
  *
  * @param projectDir - `CLAUDE_PROJECT_DIR`: the folder the session was started in.
  * @param ownPrefix - The first six characters of the session's own id.
+ * @param checkouts - The checkouts of the repository the session works in now, the primary first.
  * @param readings - The computer's readings; injected in tests.
  */
 export function gatherSessionMarks(
   projectDir: string | undefined,
   ownPrefix: string | undefined,
+  checkouts: readonly string[],
   readings: SessionMarksReadings = COMPUTER,
 ): SessionMarks | undefined {
   if (projectDir === undefined || ownPrefix === undefined) {
     return undefined;
   }
-  const primary = readings.primaryCheckoutOf(projectDir);
+  const primary = checkouts.includes(projectDir)
+    ? checkouts[0]
+    : readings.primaryCheckoutOf(projectDir);
   if (primary === undefined) {
     return undefined;
   }
