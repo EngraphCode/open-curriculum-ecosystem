@@ -69,7 +69,7 @@ Read the file for the point you are at, in full, before acting.
 
 | Read | When |
 | --- | --- |
-| [`references/planning-ontology.md`, Giving out work](references/planning-ontology.md#giving-out-work) | Before work is given out or taken |
+| [`references/planning-ontology.md`, Giving out work](references/planning-ontology.md#giving-out-work) | Before work is given out or taken, and before a delivery plan goes live |
 | [`references/design-gate.md`](references/design-gate.md) | Before putting a question or options to the owner (Before Writing, steps 1 and 5), and when "plan X" spans altitudes. Also before rewriting a plan stack that has drifted from the implementation |
 | [`references/frontmatter.md`](references/frontmatter.md) | For a `*.plan.md` node only: when filling its frontmatter, or listing its delivery plans. Also when it awaits a decision from the owner |
 | [`references/node-body.md`](references/node-body.md) | For a `*.plan.md` node only: before writing or revising its body. Also when slicing its work at pickup, and when a fresh session is to implement it |

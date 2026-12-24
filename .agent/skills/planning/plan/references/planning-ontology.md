@@ -194,9 +194,19 @@ tension that is causing incomplete work to proliferate.
 
 - **Who does what.** The Coordinator who runs the delivery plan gives the work out. The agent that
   takes it writes `taken_by`, which names the role and the agent, and `taken_at`, read from a clock,
-  in the work plan, in its first commit, before any of the work. Until then the command prints the work as ready to everybody who looks.
-- **What is listed.** The command lists, as ready or as not ready, only work that serves a delivery
-  plan with `state: live`, or that `restores` something.
+  in the work plan, in its first commit, before any of the work. Until then the command prints the
+  work as ready to everybody who looks.
+- **When a delivery plan goes live.** The Coordinator who runs a delivery plan sets `state: live`, in
+  a commit of its own, when all of this is true:
+  - the plans command finds no error in it;
+  - its strategic plan, where it has one, is `active`;
+  - the limits on live plans allow it;
+  - what the whole plan waits for is there;
+  - somebody who wrote none of it has read it, with each work plan that has a file, and says that
+    nothing is left that must be mended first.
+
+  Until then, the command lists none of its work as ready: it lists, as ready or as not ready, only
+  work that serves a delivery plan with `state: live`, or that `restores` something.
 
 ## When a criterion is missed
 
