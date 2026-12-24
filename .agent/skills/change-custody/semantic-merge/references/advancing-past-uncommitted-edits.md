@@ -5,14 +5,15 @@ Part of [the `semantic-merge` skill](../SKILL-CANONICAL.md). Read this when unco
 ## Mechanics that respect the repo rules
 
 Do not reach for `git stash`, `git reset`, or `git checkout -- <file>` to clear the working
-tree here: `git checkout -- <file>` discards uncommitted work (forbidden by
-`never-use-git-to-remove-work`), `git stash` is owner-disfavoured, and `git reset` needs
-owner consent. What to do instead depends on whose checkout holds the edits.
+tree here: `never-use-git-to-remove-work` forbids all three while the tree holds uncommitted
+work, whatever the purpose. What to do instead depends on whose checkout holds the edits.
 
 **A worktree in which you alone run git**, on the branch the edits belong on: commit them
-there, then `git merge origin/main`. The conflict markers land exactly on the divergent
-entries — resolve them as a concept union, then review the whole file. This is the path that
-surfaces the divergence for hand-merge rather than hiding it behind a silent auto-merge. The
+there, then `git merge --no-commit --no-ff origin/<base>`, which stops before the commit even
+where git finds no conflict. Conflict markers show only the entries git could not combine:
+resolve those as a concept union, review the whole of every memory file that both sides changed,
+then commit (`commit`, `references/merge.md`). This is the path that surfaces the divergence for
+hand-merge rather than hiding it behind a silent auto-merge. The
 coordination worktree is this case for the one seat that runs git in it
 (`coordination-branch-rotation` clause 5).
 

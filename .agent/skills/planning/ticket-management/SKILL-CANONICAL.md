@@ -22,7 +22,7 @@ What a skill sends to a ticket goes here instead:
 
 | What the ticket would hold | Where it goes on the fork |
 | --- | --- |
-| A review finding that its pull request does not cure | A dated row in the `## Review dispositions` section of the plan node that owns the work, or in the thread record where no node owns it. The reply on the thread names that row, and [PDR-140](../../../practice-core/decision-records/PDR-140-review-response-pricing.md) says which push carries it |
+| A review finding that its pull request does not cure | A dated row in the `## Review dispositions` section of the plan node that owns the work, or in the thread record where no node owns it. The reply on the thread names that row, and [PDR-140](../../../practice-core/decision-records/PDR-140-review-response-pricing.md) says which push carries it; for a route that comes after the ledger push of a records-class pull request, its clause 9(c) names another home, and the reply names that one |
 | Work to be done later, such as a class D major version | The plan node that owns it, or a new sketch node where none does; its order is a `depends_on` edge |
 | Dates, milestones, versions, delivery state, public deployment addresses, the record of a ratification | The lane's thread record. A plan under `.agent/plans/tiers/` states its own delivery state and holds the record of what was `agreed` |
 | Anything internal | No file of this public repository. Give it to the coordinator, or to the owner where there is none |
@@ -38,7 +38,7 @@ curation practice that keeps it navigable by someone who did not write it.
 
 - **One story per ticket.** The test is the same as small-PRs: a reviewer (or picker-upper) can
   hold the whole story at once. A ticket needing "and" twice in its title is usually two tickets.
-- **Pointers, never specs** (`future-work-items-are-pointers`): carry the finding, its evidence
+- **Pointers, never specs**: carry the finding, its evidence
   home (PR thread, report, comment id), the cure SHAPE, and the decision moments — never
   co-designed implementation detail that will be stale at pickup.
 - **Provenance and evidence ride the ticket**: who found it, where the first-hand evidence lives,
@@ -48,7 +48,8 @@ curation practice that keeps it navigable by someone who did not write it.
   "BLOCKS / DOES NOT BLOCK <gate>" header line in the description (instance: the Wednesday
   submission record on MCP-201..213).
 - Team and project hygiene per `linear-mcp-team-and-project-hygiene`; milestone homes are
-  PROPOSE-AND-AGREE with the owner, in prose — never set unilaterally, never dangled.
+  PROPOSE-AND-AGREE with the owner, on a card that says in words what each ticket is about —
+  never set unilaterally, never dangled.
   Three owner rulings from one milestone-reshape sitting (2026-07-26): "Milestones are not
   mine only, they require my agreement, you can suggest changes" — the guard bans unilateral
   changes, not proposals, and a proposal complements every ticket number with prose ("I
@@ -96,7 +97,7 @@ still be found.
 - **Sequencing lives in blockedBy edges, not in description prose.** Deferred work is legitimate
   ONLY as an explicit chain (owner ruling 2026-07-26: deferrals need "explicit tickets and
   explicit sequencing for pick up"; worked instance: MCP-152 → MCP-214 (build) → MCP-215 (serve)).
-  "Later" without an edge and a carrier is ignoring, not sequencing (`no-stopgaps`).
+  "Later" without an edge and a carrier is ignoring, not sequencing.
 - **Every edge answers a question a picker-upper would ask**: what must be true before this
   starts (blockedBy), what waits on this (blocks), what shares its evidence base (relatedTo).
   Edges that merely cluster topics are noise — remove them.
@@ -115,7 +116,8 @@ lose their carriers. Curation is a periodic, deliberate pass — Director-owned 
 1. **Discharged blockers**: tickets whose blockedBy resolved — unblock explicitly and route or
    backlog deliberately.
 2. **Stale scopes**: tickets whose described world has moved (superseded rulings, landed cures) —
-   re-true the description or close with the superseding pointer; a ticket steering a future
+   re-true the description (its Definition of Done only by the ceremony below) or close with the
+   superseding pointer; a ticket steering a future
    reader wrong is worse than no ticket (`no-moving-targets-in-permanent-docs` applies in spirit).
 3. **Orphan edges and dangling deferred work**: chains whose carrier evaporated get re-carried or
    surfaced to the owner; dense subgraphs only their author can navigate get a one-paragraph map
@@ -129,10 +131,13 @@ ticket is a false signal.
 
 ## Linear Platform Behaviours (operational facts, recorded 2026-07-31)
 
-- **PR-merge automation auto-closes multi-slice tickets at EVERY slice
-  merge**, even with slices outstanding — manually reopen at each landing
-  until the final one, or the programme ticket silently reads Done at
-  slice 1 of N.
+- **A closing keyword closes its ticket at the merge.** Work that takes more
+  than one pull request is a parent with child tickets: each child is closed
+  by its one pull request with `Fixes`, and the pull request names the parent
+  only with `References`, which does not close it
+  ([`one-pr-per-leaf-issue`](../../../rules/one-pr-per-leaf-issue.md)). Reopen
+  a parent that a merge closed before its last child was done, or it silently
+  reads Done.
 - **A ticket's state is not the work's state.** After a merge that names a
   ticket, read the ticket's state against the work: a merge can close a
   ticket whose work is unfinished, and a ticket can read Done while the

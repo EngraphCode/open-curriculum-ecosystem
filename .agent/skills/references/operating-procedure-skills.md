@@ -10,7 +10,7 @@ differ.
 A skill is operating procedure when a directive, a rule, or a workflow that
 opens or closes a session names it. The session did not pick it from the
 skill listing. `AGENT.md` sends every session to `start-right`; a rule
-sends every commit to `commit`; `checkpoint` runs `retrospective`.
+sends every commit to `commit`; `checkpoint` offers `retrospective`.
 
 Two consequences follow.
 

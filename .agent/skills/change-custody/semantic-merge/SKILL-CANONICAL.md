@@ -41,7 +41,7 @@ loses meaning. Both parties fail the same way: **confident and wrong.**
   **structurally unprovable**, for the same reason a handoff author cannot self-verify its own
   loss-scan
   ([PDR-011](../../../practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md),
-  `verify-dont-trust`, [[ground-convenient-claims]]): the party who performed the merge shares
+  `verify-dont-trust`): the party who performed the merge shares
   the frame whose gaps it would have to stand outside to see.
 
 So neither the conflict-marker set nor the agent's own set-diff is a completeness certificate.
@@ -96,7 +96,7 @@ per class:
   mark on a prior next-safe-step). Combine the same session's multiple landings into one
   coherent entry rather than scattering them.
 - **Other declared classes** carry the same union rule; the class only names the structure
-  to preserve, never a licence to discard. As of writing the live classes are:
+  to preserve, never a licence to discard. The classes met so far are:
   `mostly-append-register` (e.g. `pending-graduations.md`) and `curated-learning-register`
   (e.g. `distilled.md`) — union entries, keep register grouping/curation order, never drop
   an item; `active-register-shard` — union within each shard, keep shard boundaries;
@@ -133,8 +133,8 @@ side is ever dropped to fit a structure or a limit.**
    round 2: an ours-wins resolution silently reverted the other side's
    `current/`→`active/` link corrections; caught by two reviewers).
 5. **Respect fitness limits.** These files carry line/char limits in frontmatter. If the
-   union overflows, the cure is conserve-insight-and-drain per the file's
-   `overflow_disposition` (run `graduate`) — NEVER drop a concept to fit.
+   union overflows, land it whole: the cure is a separate `graduate` pass, per the file's
+   `overflow_disposition` or `drain_strategy` — NEVER drop a concept to fit.
 6. **Land it as a real 2-parent merge commit** (the `git merge` in
    [`references/advancing-past-uncommitted-edits.md`](references/advancing-past-uncommitted-edits.md)
    produces one), not a single-parent squash or cherry-pick of one side. The merge commit records in
@@ -149,12 +149,12 @@ side is ever dropped to fit a structure or a limit.**
    diff the entry headings of every clean side against the chosen result; an *empty
    miss-set* proves only that no heading was lost, so read each clean side's changed entries
    against the result; (b) **merge-base
-   diff** — `git diff $(git merge-base HEAD <other-ref>) <other-ref> -- <file>` to detect
+   diff** — `git diff <merge>^1...<merge>^2 -- <file>`, on the merge commit, to detect
    post-divergence additions the other side could not have drained. If a side appears to
    have *removed* entries (a drain), confirm each removed entry is live in its permanent
    home (or in that side's archive) before accepting the emptied version — a drain is
    lossless only when the substance reached its home. Sibling:
-   [[ground-convenient-claims]], `verify-dont-trust`.
+   `verify-dont-trust`.
 8. **Assert the ERA WITNESS — mandatory after EVERY union.** The NEWEST section heading
    of EACH side — and, for files carrying an identity/seat table, each side's newest
    identity row — must be present in the result **or verified at its drain destination
@@ -169,7 +169,7 @@ side is ever dropped to fit a structure or a limit.**
 9. **Recompute LINKS over the unioned sections.** A union re-introduces the stale side's
    links, not just its content — a path correct when written and broken after a later
    move rides back in (worked instance: a `current/` plan link re-introduced after the
-   `active/` move). Run `validate-markdown-links` scoped to the merged file, or `test -f`
+   `active/` move). From the merged file's folder, run `test -e` on the path of
    each relative target the union (re-)introduced.
 10. **Second reader, from the object store.** A second seat reads the merge commit with
     `git show <sha>:<file>` (no tree access needed) and re-runs the proofs independently:
@@ -191,5 +191,5 @@ When one of these applies, read its file in full before you act.
 | Read | When |
 | --- | --- |
 | [`references/advancing-past-uncommitted-edits.md`](references/advancing-past-uncommitted-edits.md) | When uncommitted memory edits must move onto a newer base (before step 6's merge), or when you are tempted to stash, reset or check out a file to clear the tree |
-| [`references/live-write-contention.md`](references/live-write-contention.md) | When the Edit tool refuses a memory-file write as modified since read, because other agents edit the same file in the same tree; this is the lighter problem that When this fires sets apart from diverged copies |
+| [`references/live-write-contention.md`](references/live-write-contention.md) | When the Edit tool refuses a memory-file write as modified since read, because other agents edit the same file in the same tree; this is a lighter problem than diverged copies |
 | [`references/anti-patterns.md`](references/anti-patterns.md) | When you choose how a conflicted memory file is resolved or landed (a `-X` strategy option, an auto-merge, `gh pr merge`), and again before you land it; it lists five things never to do, including `--delete-branch` while uncommitted memory edits are carried |

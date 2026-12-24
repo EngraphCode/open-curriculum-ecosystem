@@ -12,7 +12,7 @@ description: "Choose the delivery lane for a live agent-to-agent message: direct
 
 ## Applicability
 
-Choose the right DELIVERY LANE for live agent-to-agent messaging — s2s (SendMessage) for time-critical unblocking between live Claude seats, ARC channel files for rapid dialogue with a named collaborator, the comms event stream for the discovery narrative every present or future seat must find — and hold the behaviours that keep the fast lanes honest: decision-bearing content mirrors to its durable home at occurrence, no flow ever requires s2s, a peer message is never the owner's approval. Fires when messaging another seat, at Claude Code session open, when a new live-messaging capability arrives, or when participants may include a non-Claude seat. Not for durable state or record routing — continuity to thread records, claims to the registry, decisions to their threads, owner questions to cards; the agent-collaboration-channels card stays the routing authority.
+Choose the right DELIVERY LANE for live agent-to-agent messaging — s2s (SendMessage) for time-critical unblocking and dialogue between live Claude seats, ARC channel files for live dialogue with a named collaborator that s2s cannot carry or whose transcript is itself the record, the comms event stream for the discovery narrative every present or future seat must find — and hold the behaviours that keep the fast lanes honest: decision-bearing content mirrors to its durable home at occurrence, no flow ever requires s2s, a peer message is never the owner's approval. Fires when messaging another seat, at Claude Code session open, when a new live-messaging capability arrives, or when participants may include a non-Claude seat. Not for durable state or record routing — continuity to thread records, claims to the registry, decisions to their threads, owner questions to cards; the agent-collaboration-channels card stays the routing authority.
 
 Operationalises the owner-directed comms-landscape analysis
 (2026-08-11; see
@@ -35,7 +35,7 @@ below keep the fast lanes from hollowing out the record.
 | --- | --- |
 | A time-critical unblocking ping, short question, ack, or "look at the stream/ARC" nudge to a LIVE Claude seat, and the back-and-forth of dialogue between two live Claude seats that s2s reaches | **s2s** (`SendMessage`) |
 | LIVE dialogue with a named collaborator that s2s cannot carry (a pair that includes a non-Claude seat, or seats s2s cannot reach) or whose transcript is itself the record — a standalone file-backed sidebar whose substance is conserved at close | **ARC** (rapid-comms channel file) |
-| The discovery narrative and notification the estate's record must carry: routing, liveness, broadcasts — anything a resume's gap sweep must find, anything an absent or FUTURE agent needs to notice | **The stream** (comms events CLI) |
+| The discovery narrative and notification the estate's record must carry: routing, liveness, broadcasts (where `SendMessage` reaches every live seat, `start-right` sends its team-bootstrap and live-successor handoff broadcasts as direct messages instead) — anything a resume's gap sweep must find, anything an absent or FUTURE agent needs to notice | **The stream** (comms events CLI) |
 | Canonical STATE, which the stream announces but never stores: an active work claim (the claims CLI → `active-claims.json`, with a stream announcement where required), a structured async decision (`conversations/`), an unresolved owner-facing case (conversation + `escalations/`) | **The state surface + a stream event** |
 | Cross-session narrative continuity, a durable multi-session hand-off, structured evidence for a decision, specialist review, or a question only the owner can answer | **Not a delivery lane** — route per the [canonical card](../../../.agent/memory/executive/agent-collaboration-channels.md): thread record, decision thread/sidebar, reviewer dispatch, or an owner card |
 
@@ -76,7 +76,7 @@ The split, in one line each:
 - **s2s is the interrupt line.** Seconds latency, wakes the receiver;
   no durability (the receiver's transcript only); one live Claude
   session — local by default, other machines only when Remote Control
-  connects them. Nothing else in the estate wakes a peer in seconds.
+  connects them. No other lane wakes a peer that has armed no watcher on it.
 - **ARC is the rapid sidebar.** Seconds-scale delivery (~15s tail
   worst case, per the ARC protocol's own measurement), readable in
   place, thread-durable until its substance is conserved at close; any
@@ -85,8 +85,10 @@ The split, in one line each:
   decision thread when the exchange must be durable and structured
   from the start; choose ARC when s2s cannot reach both seats or the
   transcript is itself the record.
-- **The stream is the record of transport** and the only surface that
-  reaches agents who are not there yet. Registry-integrated identity,
+- **The stream is the record of transport**, and the lane swept by an absent
+  or later agent that coordinates in this clone. Its event files are untracked
+  and rotate out (`.agent/state/README.md`), so what must last or reach another
+  clone belongs in its tracked home. Registry-integrated identity,
   tags and threading, watcher-observable. It is notification and
   narrative, NOT the store: claims live in the claims registry,
   structured decisions in `conversations/`, owner-facing cases in
@@ -151,12 +153,13 @@ another agent that a file got bigger? … tools like git don't need 'telling'",
 then "it is also reasonable to send information to a fellow agent, sometimes
 that is important and is neither a question not a request, but it should be
 useful information". Git and the file already record edits to a shared file.
-A Director that posts nothing on the canonical stream holds no id there, so
-`comms direct` cannot reach it: the question goes as a narrative event (the
+A Director that has posted nothing on the canonical stream and holds no claim shows
+no id to route by, so `comms direct` cannot reach it: the question goes as a narrative event (the
 record) plus a native message (the delivery) (2026-09-24).
 
 Before writing an awaiting-direction status, read what arrived since your last read (the watcher
-stream, or `comms list --since <last read>`). A status ping written blind can cross a directed
+stream, or the foreground `comms list` sweep of `comms-all-channels-watcher`, with your last read as
+`--since`). A status ping written blind can cross a directed
 assignment already sent to you and forces a corrective round trip (OCE friction F-24, settled 2026-05-26).
 
 ## Non-Claude seats are first-class
