@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/presence.js\" >/dev/null 2>&1 && afplay /System/Library/Sounds/Glass.aiff >/dev/null 2>&1 || true",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/agent-tools/dist/src/bin/presence.js\" sound >/dev/null 2>&1 || true",
             "async": true
           }
         ]

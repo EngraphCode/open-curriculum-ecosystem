@@ -3,8 +3,12 @@
  *
  * @remarks
  * The rules hold no I/O. Each reading is asked for only when a rule needs it, so an answer that an
- * early rule gives costs none of the later readings. A reading that fails gives `away`: a question
- * then goes to their phone, where a wrong `here` would leave it unheard.
+ * early rule gives costs none of the later readings. If what they said, the lock or the idle time
+ * cannot be read, the answer is `away`: a question then goes to their phone, where a wrong `here`
+ * would leave it unheard. If the sessions cannot be told, their rule is passed over.
+ *
+ * A reason carries no measured time, since it would leave a dated record of a person in every
+ * transcript.
  *
  * @packageDocumentation
  */
@@ -72,14 +76,15 @@ function measure(readings: PresenceReadings): Presence {
   }
   const unanswered = unansweredFor(readings.attention(), readings.now());
   if (unanswered !== undefined && unanswered > UNANSWERED_LIMIT) {
-    return away(`a session asked for them ${minutes(unanswered)} ago, and nothing was answered`);
+    return away('a session asked for them over ten minutes ago, and nothing was answered');
   }
   const idle = readings.idleTime();
   if (!idle.ok) {
     return away(`the last use of a key or the mouse cannot be read: ${idle.error.message}`);
   }
-  const lastUse = `a key or the mouse was last used ${minutes(idle.value)} ago`;
-  return idle.value <= IDLE_LIMIT ? { answer: 'here', reason: lastUse } : away(lastUse);
+  return idle.value <= IDLE_LIMIT
+    ? { answer: 'here', reason: 'a key or the mouse was used here in the last 15 minutes' }
+    : away('no key or mouse was used here for over 15 minutes');
 }
 
 /**
@@ -99,9 +104,4 @@ function unansweredFor(attention: AttentionReading, now: number): number | undef
 
 function away(reason: string): Presence {
   return { answer: 'away', reason };
-}
-
-function minutes(time: number): string {
-  const whole = Math.floor(time / MINUTE);
-  return whole === 1 ? '1 minute' : `${String(whole)} minutes`;
 }

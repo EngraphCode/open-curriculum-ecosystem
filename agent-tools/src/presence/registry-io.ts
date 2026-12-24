@@ -4,11 +4,10 @@
  * @packageDocumentation
  */
 
-import { spawnSync } from 'node:child_process';
-
-import { err, ok, type Result } from '@oaknational/result';
+import { type Result } from '@oaknational/result';
 
 import { parseIdleTime, parseScreenLocked } from './registry-readings.js';
+import { runBriefly } from './run-briefly.js';
 
 /** Fifty times what a reading takes, and short enough that no caller is held up for long. */
 const TIMEOUT_MS = 1000;
@@ -26,18 +25,5 @@ export function readScreenLocked(): Result<boolean, Error> {
 }
 
 function registry(selection: readonly string[]): Result<string, Error> {
-  return printedBy('/usr/sbin/ioreg', ['-r', '-d', '1', ...selection]);
-}
-
-/** What a program prints. One that does not end in time is killed, and is a failure. */
-export function printedBy(program: string, args: readonly string[]): Result<string, Error> {
-  const run = spawnSync(program, args, {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'ignore'],
-    timeout: TIMEOUT_MS,
-    killSignal: 'SIGKILL',
-  });
-  return run.error === undefined && run.status === 0
-    ? ok(run.stdout)
-    : err(run.error ?? new Error(`${program} ended with ${String(run.status ?? run.signal)}`));
+  return runBriefly('/usr/sbin/ioreg', ['-r', '-d', '1', ...selection], TIMEOUT_MS);
 }

@@ -2,8 +2,9 @@
  * The lines to put into a Claude Code settings file or take out of it, read from a file of their own.
  *
  * @remarks
- * Only `env` and `hooks` are accepted. A `permissions` line would widen what a session may do, so it
- * is never written by a program.
+ * Only `env` and `hooks` are accepted, and never `permissions`. That is not enough to make a line
+ * safe: a hook runs a program and can answer a permission prompt, and a variable can change what a
+ * session may do. So a person reads the exact lines, and confirms them, before any is written.
  *
  * @packageDocumentation
  */
@@ -44,9 +45,20 @@ export function parseSettingsLines(text: string): Result<readonly SettingsLine[]
   return lines.length === 0 ? err(new Error('the lines file holds no line')) : ok(lines);
 }
 
-/** A line as the person who runs the command reads it. */
+/** A line as the person who runs the command reads it: exactly what is written. */
 export function describeLine({ kind, name, value }: SettingsLine): string {
-  return `${kind === 'env' ? 'env' : 'hooks'}.${name}: ${JSON.stringify(value)}`;
+  return `${kind === 'env' ? 'env' : 'hooks'}.${name}: ${escapeUnseen(JSON.stringify(value))}`;
+}
+
+/**
+ * JSON with every character outside printable ASCII as a `\u` escape, which means the same. One
+ * that is invisible, or turns the text round, could else make a line look like another.
+ */
+function escapeUnseen(json: string): string {
+  return json.replaceAll(
+    /[^ -~]/g,
+    (unit) => String.raw`\u` + (unit.codePointAt(0) ?? 0).toString(16).padStart(4, '0'),
+  );
 }
 
 function parseJson(text: string): unknown {

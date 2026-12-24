@@ -4,22 +4,28 @@
  * @packageDocumentation
  */
 
-import { readFileSync, realpathSync, statSync } from 'node:fs';
+import { fsyncSync, readFileSync, realpathSync, statSync } from 'node:fs';
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { attempt } from '../core/attempt.js';
 import { nodeOwnerOnlyWriteOps } from '../mcp-conformance/owner-only-write-ops.js';
 import { type SettingsFile } from './command.js';
-import { replaceWhole } from './replace-whole.js';
+import { decodeText } from './decode-text.js';
+import { replaceWhole, type ReplaceOps } from './replace-whole.js';
 
 const PERMISSION_BITS = 0o777;
+const SETTINGS_FILE = '.claude/settings.local.json';
+
+const nodeReplaceOps: ReplaceOps = { ...nodeOwnerOnlyWriteOps, fsync: fsyncSync };
 
 /** The file at `path`; if that is a link, the file it leads to. */
 export function nodeSettingsFile(path: string): SettingsFile {
   return {
-    read: () => readText(path, 'the settings file'),
+    path,
+    read: () => readText(path, SETTINGS_FILE),
     replace: (before, after) => {
-      const now = readText(path, 'the settings file');
+      const now = readText(path, SETTINGS_FILE);
       if (!now.ok) {
         return now;
       }
@@ -31,7 +37,7 @@ export function nodeSettingsFile(path: string): SettingsFile {
         ? replaceWhole(
             { ...target.value, text: after },
             `${target.value.path}.${String(process.pid)}.tmp`,
-            nodeOwnerOnlyWriteOps,
+            nodeReplaceOps,
           )
         : target;
     },
@@ -49,9 +55,8 @@ function existingFile(path: string): Result<{ path: string; mode: number }, Erro
 
 /** A file's text. The error names the file by what it is, and says nothing of its content. */
 export function readText(path: string, what: string): Result<string, Error> {
-  try {
-    return ok(readFileSync(path, 'utf8'));
-  } catch {
-    return err(new Error(`${what} is not there or cannot be read`));
-  }
+  const bytes = attempt(() => readFileSync(path));
+  return bytes.ok
+    ? decodeText(bytes.value, what)
+    : err(new Error(`${what} is not there or cannot be read`));
 }

@@ -15,6 +15,8 @@ function folder(...failing: readonly (keyof ReplaceOps)[]): {
   readonly ops: ReplaceOps;
 } {
   const files = new Map([['settings', OLD]]);
+  // What a loss of power would leave of the new file: only what was flushed.
+  let flushed: MadeFile = { text: '', mode: 0 };
   const step = (name: keyof ReplaceOps): void => {
     if (failing.includes(name)) {
       throw new Error('a made failure');
@@ -37,12 +39,16 @@ function folder(...failing: readonly (keyof ReplaceOps)[]): {
       step('fchmod');
       change({ mode });
     },
+    fsync: () => {
+      step('fsync');
+      flushed = files.get('beside') ?? OLD;
+    },
     close: () => {
       step('close');
     },
     rename: () => {
       step('rename');
-      files.set('settings', files.get('beside') ?? OLD);
+      files.set('settings', flushed);
       files.delete('beside');
     },
     unlink: (path) => {
@@ -62,7 +68,7 @@ describe('replaceWhole', () => {
     expect([...files]).toEqual([['settings', { text: 'new', mode: 0o640 }]]);
   });
 
-  it.each(['open', 'write', 'fchmod', 'close', 'rename'] as const)(
+  it.each(['open', 'write', 'fchmod', 'fsync', 'close', 'rename'] as const)(
     'leaves the old file alone when %s fails',
     (call) => {
       const { files, ops } = folder(call);

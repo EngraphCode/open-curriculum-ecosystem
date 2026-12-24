@@ -12,7 +12,10 @@ import { type OwnerOnlyWriteOps } from '../mcp-conformance/owner-only-write-ops.
 export type ReplaceOps = Pick<
   OwnerOnlyWriteOps,
   'open' | 'write' | 'fchmod' | 'close' | 'rename' | 'unlink'
->;
+> & {
+  /** Flush the file to the disk. */
+  readonly fsync: (fd: number) => void;
+};
 
 /** The file to replace: its new text, and the access rights it has and keeps. */
 export interface Replacement {
@@ -23,7 +26,8 @@ export interface Replacement {
 
 /**
  * Write the new text to a file beside the old one, readable by its owner alone until it is whole, and
- * rename it into place. If any step fails, the file beside it is removed and the old one stands.
+ * rename it into place once it is on the disk, so that a loss of power leaves one of the two whole.
+ * If any step fails, the file beside it is removed and the old one stands.
  */
 export function replaceWhole(
   { path, text, mode }: Replacement,
@@ -37,6 +41,7 @@ export function replaceWhole(
     try {
       ops.write(file, text);
       ops.fchmod(file, mode);
+      ops.fsync(file);
     } finally {
       ops.close(file);
     }

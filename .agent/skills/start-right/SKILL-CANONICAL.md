@@ -39,7 +39,6 @@ description: "Ground a session before it works: the reading order, the live stat
    and anything they might object to.
 6. **If they are away, raise no question card and run nothing that would prompt for permission**:
    either holds you until they are back. Record the question and send a push notification.
-   `pnpm agent-tools:presence` says which: they count as here only when it prints `here`.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
    Silence is not a yes, and neither is a deadline that passes.
 8. **In a team with a coordinator, your questions go to the coordinator.** If the engineer directs

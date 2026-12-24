@@ -8,6 +8,7 @@ import { finishRun } from '../core/terminal-output.js';
 import { runPresence } from '../presence/command.js';
 import { readIdleTime, readScreenLocked } from '../presence/registry-io.js';
 import { readSaidAway, recordSaidAway, resolveSaidAwayFile } from '../presence/said-away.js';
+import { playSound } from '../presence/sound-io.js';
 
 const saidAwayFile = resolveSaidAwayFile(process.env, homedir());
 
@@ -24,5 +25,6 @@ finishRun(
       attention: () => ({ legible: false, waitingForPerson: [], sessions: [] }),
     },
     recordSaidAway: (saidAway) => recordSaidAway(saidAwayFile, saidAway),
+    playSound,
   }),
 );

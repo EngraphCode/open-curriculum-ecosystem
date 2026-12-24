@@ -39,6 +39,10 @@ function answerTo(changes: Partial<PresenceReadings>): string {
   return decidePresence({ ...inUse, ...changes }).answer;
 }
 
+function reasonFor(changes: Partial<PresenceReadings>): string {
+  return decidePresence({ ...inUse, ...changes }).reason;
+}
+
 describe('decidePresence', () => {
   it('is here while a key or the mouse was used in the last 15 minutes', () => {
     expect(answerTo({})).toBe('here');
@@ -82,6 +86,14 @@ describe('decidePresence', () => {
     expect(answerTo({ saidAway: unreadable })).toBe('away');
     expect(answerTo({ screenLocked: unreadable })).toBe('away');
     expect(answerTo({ idleTime: unreadable })).toBe('away');
+  });
+
+  it('gives no measured time in its reason, so that no record of a person builds up', () => {
+    expect(reasonFor({ idleTime: () => ok(14 * MINUTE) })).toBe(reasonFor({}));
+    expect(reasonFor({ idleTime: () => ok(16 * MINUTE) })).toBe(
+      reasonFor({ idleTime: () => ok(99 * MINUTE) }),
+    );
+    expect(reasonFor({ attention: question(11) })).toBe(reasonFor({ attention: question(99) }));
   });
 
   it('is unknown on another kind of computer, unless they said that they are away', () => {

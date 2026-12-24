@@ -37,10 +37,16 @@ try {
   const forgotten = run('back');
   const left = readdirSync(join(state, 'practice-presence'));
   const measured = run();
+  const help = run('--help');
+  const unknownWord = run('nowhere');
   const faults = [
     recorded.status === 0 ? '' : `away ended with ${String(recorded.status)}`,
     away.status === 10 && away.first === 'away' ? '' : `after away: ${JSON.stringify(away)}`,
     forgotten.status === 0 && left.length === 0 ? '' : `back left ${left.join(', ')}`,
+    help.status === 0 && help.first.startsWith('Usage:') ? '' : `--help: ${JSON.stringify(help)}`,
+    unknownWord.status === 2 && unknownWord.first === ''
+      ? ''
+      : `an unknown word: ${JSON.stringify(unknownWord)}`,
     EXIT_CODES.get(measured.first) === measured.status
       ? ''
       : `measured: ${JSON.stringify(measured)}`,

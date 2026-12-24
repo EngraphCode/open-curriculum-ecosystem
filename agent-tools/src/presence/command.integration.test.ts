@@ -5,8 +5,10 @@ import { type CommandRun } from '../core/terminal-output.js';
 import { runPresence } from './command.js';
 import { type PresenceReadings } from './decide-presence.js';
 
+const silent = (): Result<string, Error> => ok('');
+
 /** A computer in use, which remembers what was last said unless its disk is full. */
-function computer({ isMac = true, diskFull = false } = {}): (
+function computer({ isMac = true, diskFull = false, playSound = silent } = {}): (
   ...argv: readonly string[]
 ) => CommandRun {
   let saidAway = false;
@@ -25,7 +27,7 @@ function computer({ isMac = true, diskFull = false } = {}): (
     saidAway = said;
     return ok(undefined);
   };
-  return (...argv) => runPresence({ argv, readings, recordSaidAway });
+  return (...argv) => runPresence({ argv, readings, recordSaidAway, playSound });
 }
 
 describe('runPresence', () => {
@@ -50,6 +52,21 @@ describe('runPresence', () => {
     expect(mac('here')).toMatchObject({ exitCode: 2, output: [] });
     expect(mac('away', 'now')).toMatchObject({ exitCode: 2, output: [] });
     expect(mac().output[0]).toBe('here');
+  });
+
+  it('plays the sound only when they are here, and says when it did not play', () => {
+    let played = 0;
+    const playSound = (): Result<string, Error> => {
+      played += 1;
+      return played === 1 ? ok('') : err(new Error('ETIMEDOUT'));
+    };
+    const mac = computer({ playSound });
+    mac('away');
+    expect(mac('sound').exitCode).toBe(0);
+    expect(played).toBe(0);
+    mac('back');
+    expect(mac('sound').exitCode).toBe(0);
+    expect(mac('sound')).toEqual({ exitCode: 2, output: [], errors: ['Not played: ETIMEDOUT'] });
   });
 
   it('says so when what they said could not be recorded', () => {

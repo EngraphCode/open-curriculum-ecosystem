@@ -133,41 +133,58 @@ would end the comment they stand in.
 
 ### Is the human engineer here?
 
-`pnpm --silent agent-tools:presence` prints `here`, `away` or `unknown` on its first line, and the
-reason on the next. It needs `pnpm agent-tools:build` first. The first rule that matches decides:
+`pnpm --silent agent-tools:presence` prints, on standard output, `here`, `away` or `unknown` on the
+first line and the reason on the next. It needs `pnpm agent-tools:build` first. The first rule that
+matches decides:
 
 1. They said "I'm away", and have not said "I'm back" since: `away`.
 2. The screen is locked: `away`.
 3. A session asked them something more than ten minutes ago, and they have written to no session
-   since: `away`.
+   since: `away`. **Not yet in force:** the command does not read the sessions yet.
 4. A key or the mouse was used here in the last 15 minutes: `here`.
-5. Otherwise, or if a reading fails: `away`.
+5. Otherwise: `away`.
+
+If what they said, the lock or the idle time cannot be read, the answer is `away`. If the sessions
+cannot be told, rule 3 is passed over.
 
 It is a best guess, and only a Mac can be read: on another computer the answer is `unknown`, unless
-they said that they are away. When they say "I'm away" or "I'm back" to a session, that session runs
+they said that they are away. Whether the idle time is right after the computer slept without a lock
+is not proven. No reason gives a measured time, so no record of a person builds up in the transcripts.
+
+When they say "I'm away" or "I'm back" to a session, that session runs
 `pnpm agent-tools:presence away` or `pnpm agent-tools:presence back`. What they said holds for the
-whole computer.
+whole computer. `away` outranks what is measured, and `back` goes back to measuring.
+
+**The exit code gives the answer too**: 0 for `here`, 10 for `away`, 11 for `unknown`. Anything else
+is no answer. pnpm reports 10 and 11 as a failed command, which they are not.
 
 **From another program**, run the built file with Node, from any folder:
-`node <checkout>/agent-tools/dist/src/bin/presence.js`. The exit code gives the answer: 0 for `here`,
-10 for `away`, 11 for `unknown`. Anything else is no answer. The programs that it starts are killed
-after one second each, at most four of them one after another, so it cannot hang on them.
+`node <checkout>/agent-tools/dist/src/bin/presence.js`. It starts at most two programs, one after
+another, and kills each after one second, so it cannot hang on them.
 
 ### Put lines into this computer's Claude Code settings
 
 `pnpm agent-tools:local-settings add <lines file>` puts the lines of a small JSON file into
 `.claude/settings.local.json` of the checkout it is run in, and `remove` takes the same lines out
-again. The human engineer runs it, in their own terminal; an agent does not. A lines file holds
-`env`, `hooks` or both, and nothing else. The command:
+again. That file must exist; one that holds `{}` is enough. The human engineer runs the command, in
+their own terminal: it refuses to run anywhere else. A lines file holds `env`, `hooks` or both, and
+nothing else. The command:
 
-- shows the lines that it adds or removes, and nothing of the settings file, which can hold secrets;
+- shows the settings file's name and the exact lines, and writes only when they type `yes`; any
+  character outside printable ASCII is shown as a `\u` escape;
+- shows nothing of the settings file, which can hold secrets;
 - changes nothing else in the file, and nothing at all if the lines are there already, or if a
   variable is there with another value;
-- replaces the file whole, with the same access rights, and leaves no copy of it.
+- replaces the file whole, with the same access rights, and leaves no copy of it. Only a forced kill or
+  a loss of power in the middle of the write can leave one, `settings.local.json.<number>.tmp` beside
+  it: delete that, since it holds the same secrets.
 
-[`local-settings/presence-sound.json`](local-settings/presence-sound.json) is the short sound: it
-plays when a session opens a question card or a permission prompt that has stood for about six
-seconds, and only when `presence` answers `here`:
+A hook can run any program, and can answer a permission prompt, so read the lines before you type
+`yes`.
+
+[`local-settings/presence-sound.json`](local-settings/presence-sound.json) is a short sound, played
+only when `presence` answers `here`. A question card or a permission prompt sounds once nothing has
+been typed in its session for about six seconds: each key press there puts the sound off.
 
 ```bash
 pnpm agent-tools:local-settings add agent-tools/local-settings/presence-sound.json
