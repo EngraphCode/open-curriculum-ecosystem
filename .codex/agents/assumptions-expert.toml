@@ -1,5 +1,5 @@
 name = "assumptions-expert"
-description = "Meta-level plan specialist for both read-only review and active-workflow planning support, focused on proportionality, assumption validity, and blocking legitimacy."
+description = "Meta-level plan specialist, read-only, focused on proportionality, assumption validity, and blocking legitimacy. Not for code, tests, boundaries or documentation, which go to code-expert, test-expert, an architecture-expert and docs-adr-expert."
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 approval_policy = "never"

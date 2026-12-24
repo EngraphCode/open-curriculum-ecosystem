@@ -80,11 +80,17 @@ export const COMPONENT_RULES: ComponentRules = {
   },
   'behaviours/evidence-of-a-finding': {
     carriedBy: 'only',
-    definitions: ['code-expert', 'docs-adr-expert'],
+    definitions: ['assumptions-expert', 'code-expert', 'config-expert', 'docs-adr-expert'],
   },
   'behaviours/finding-with-reach': {
     carriedBy: 'only',
-    definitions: ['code-expert', 'docs-adr-expert', 'reviewer'],
+    definitions: [
+      'assumptions-expert',
+      'code-expert',
+      'config-expert',
+      'docs-adr-expert',
+      'reviewer',
+    ],
   },
   'behaviours/unfinished-work': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
   // The text follows .agent/rules/subagent-practice-core-protection.md: change it when that rule
