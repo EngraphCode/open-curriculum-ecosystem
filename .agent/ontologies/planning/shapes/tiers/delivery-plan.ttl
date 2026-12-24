@@ -235,7 +235,7 @@ rule:issue-left a sh:NodeShape ;
       sh:qualifiedValueShape [ sh:in ( plan:done plan:stopped ) ] ; sh:qualifiedMaxCount 0 ]
     [ sh:path plan:state ; sh:minCount 2 ]
   ) ;
-  sh:message "A delivery plan with `state: done` or `state: stopped` still has `issues`. Have the `reader` of each judge it: make it work, with a place in a plan, or drop it. Then take it out of the list, and say in the message of that commit what became of it." .
+  sh:message "A delivery plan with `state: done` or `state: stopped` still has `issues`. Have the `reader` of each judge it: it becomes work, done or given a place in a plan, or it is dropped. Do not move it unjudged to another plan. Then take it out of the list, and say in the message of that commit what became of it." .
 
 # ================================================================ only named
 
