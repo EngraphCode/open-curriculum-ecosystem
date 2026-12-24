@@ -1,0 +1,17 @@
+# A stretch begins before the event starts, or ends after the event ends. That the stretches add up to
+# the working time is held by the program, since the query engine adds up no lengths of time.
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX usage: <https://example.org/oce/usage-events#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject usage:startedAt ?start ;
+    usage:endedAt ?end ;
+    usage:stretches/rdf:rest*/rdf:first ?stretch .
+  ?stretch usage:from ?from ;
+    usage:to ?to .
+  FILTER(?start > ?from || ?to > ?end)
+  BIND("stretches" AS ?message)
+  BIND(sh:Violation AS ?severity)
+}

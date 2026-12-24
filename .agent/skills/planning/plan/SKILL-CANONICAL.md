@@ -158,6 +158,9 @@ What every non-trivial `*.plan.md` node must define, what never goes in its body
 plan for a fresh session holds are in [`references/node-body.md`](references/node-body.md): read
 it before writing or revising a plan's body, and when slicing its work at pickup.
 
+Ask of each acceptance criterion what result would fail it; if none would, it is a record, not a
+criterion.
+
 ## Authoring Disciplines
 
 ### Pre-Author Scope-Vocabulary Check

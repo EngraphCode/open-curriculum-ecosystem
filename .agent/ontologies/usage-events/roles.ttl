@@ -1,0 +1,79 @@
+@prefix usage: <https://example.org/oce/usage-events#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+# The roles that an event may name, and the platform's names for each.
+#
+# - The roles are those of .agent/sub-agents/roles.md, which is their home: change them there first, and
+#   then here. The one that it calls Director is called coordinator here. The owner is not here, since
+#   the owner runs no session.
+# - The names are the agent definitions that .agent/sub-agents/README.md, under its heading Roles, lists
+#   for each role, with every variant that a platform has a definition of. No definition is a delivery
+#   lead or intake.
+
+usage:coordinator a usage:Role ;
+  rdfs:label "coordinator"@en ;
+  skos:definition "Decides which work runs and who runs it, and speaks with the owner."@en ;
+  usage:platformName "coordinator" , "director" .
+
+usage:planner a usage:Role ;
+  rdfs:label "planner"@en ;
+  skos:definition "Writes a plan, and does not steer it."@en ;
+  usage:platformName "planner" .
+
+usage:deliveryLead a usage:Role ;
+  rdfs:label "delivery lead"@en ;
+  skos:definition "Steers one delivery plan to its outcome."@en .
+
+usage:implementer a usage:Role ;
+  rdfs:label "implementer"@en ;
+  skos:definition "Carries one bounded job to its end."@en ;
+  usage:platformName "implementer" , "builder" .
+
+usage:runner a usage:Role ;
+  rdfs:label "runner"@en ;
+  skos:definition "Carries out one job card exactly."@en ;
+  usage:platformName "corpus-mapper" , "corpus-reducer" .
+
+usage:reviewer a usage:Role ;
+  rdfs:label "reviewer"@en ;
+  skos:definition "Makes one judgement that its caller cannot make of its own work."@en ;
+  usage:platformName
+    "reviewer" ,
+    "adjudicator" ,
+    "accessibility-expert" ,
+    "architecture-expert" ,
+    "architecture-expert-barney" ,
+    "architecture-expert-betty" ,
+    "architecture-expert-fred" ,
+    "architecture-expert-wilma" ,
+    "assumptions-expert" ,
+    "clerk-expert" ,
+    "code-expert" ,
+    "config-expert" ,
+    "corpus-meta" ,
+    "corpus-voter" ,
+    "cricket-judgement" ,
+    "cricket-judgement-high" ,
+    "cricket-judgement-low" ,
+    "cricket-judgement-medium" ,
+    "cricket-procedure" ,
+    "cricket-procedure-xhigh" ,
+    "design-system-expert" ,
+    "docs-adr-expert" ,
+    "elasticsearch-expert" ,
+    "ground-truth-designer" ,
+    "mcp-expert" ,
+    "onboarding-expert" ,
+    "prose-expert" ,
+    "react-component-expert" ,
+    "release-readiness-expert" ,
+    "security-expert" ,
+    "sentry-expert" ,
+    "subagent-architect" ,
+    "test-expert" ,
+    "type-expert" .
+
+usage:intake a usage:Role ;
+  rdfs:label "intake"@en ;
+  skos:definition "Records each of the owner's requests, and routes it."@en .

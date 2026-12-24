@@ -96,7 +96,7 @@ Dynamics: work the story does not require is routed to a named home, never absor
   `hook-policy/matchers.ts:73` (backticks only)). Two of the three CommonMark fence patterns are analyser findings and take one shared
   helper; the six toggling detectors are no finding's site, and moving them would change
   their behaviour on nested, longer and tilde fences. Routed: §Out of scope.
-- `isSignedSelfReply` (`pr-watch/reviewer-legs.ts:107`) reads only the body's last line, so any
+- `isSignedSelfReply` (`pr-watch/signed-self-reply.ts:33`) reads only the body's last line, so any
   commenter can sign as a seat, and pr-tally would read such a comment as the seat's disposition,
   where the pr-lifecycle skill requires self-AUTHORED signed replies. Routed to its owner: the
   `pr-tally` node carries the author check in its review-dispositions ledger (2026-10-27).

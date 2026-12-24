@@ -140,6 +140,7 @@ const config: KnipConfig = {
         'src/validators/check-ci-parity/validate-check-ci-parity.ts',
         'src/validators/plan-schema/validate-plan-corpus.ts',
         'src/validators/planning-ontology/validate-planning-ontology.ts',
+        'src/validators/usage-events/validate-usage-events.ts',
         'src/validators/workspace-config-isolation/validate-workspace-config-isolation.ts',
         'src/validators/notion-fence/validate-notion-fence.ts',
         'src/validators/reference-direction/validate-reference-direction.ts',

@@ -1,0 +1,14 @@
+# A stretch begins before the one before it in the list has ended. Two that touch are in order.
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX usage: <https://example.org/oce/usage-events#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject usage:stretches/rdf:rest* ?place .
+  ?place rdf:first/usage:to ?to ;
+    rdf:rest/rdf:first/usage:from ?nextFrom .
+  FILTER(?to > ?nextFrom)
+  BIND("stretches" AS ?message)
+  BIND(sh:Violation AS ?severity)
+}

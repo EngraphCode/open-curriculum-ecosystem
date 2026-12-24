@@ -91,8 +91,8 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    (a Director's ruling, 2026-09-25; one instance). Every finding of the 2026-09-28
    rollover fold's review was a records slip; before the fold PR is marked
    ready, a read-only reviewer checks every carried record against the day's
-   landings (shas, PR numbers, states), and on a repository whose Copilot
-   request is the operator's the timeline is read after the mark. The pass
+   landings (shas, PR numbers, states), and where Copilot reviews
+   by itself at the ready mark, the timeline is read after the mark. The pass
    runs BESIDE the opening push's gate, never after it (the gate was two to
    four minutes on a records push where the retrospective of 2026-10-10
    measured it, the pass about the same, and run in series the two spend

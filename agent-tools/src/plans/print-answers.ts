@@ -19,7 +19,7 @@ const planText = ({ place, title }: PlanName): string =>
 const withResult = (text: string, result: string | undefined): string =>
   result === undefined ? text : `${text}: ${result}`;
 
-/** What is said of a blocked work plan, and where that stands among the lines of the same one. */
+/** What is said of a blocked work plan, and where that stands among the lines under it. */
 interface BlockerLine {
   readonly rank: number;
   readonly text: string;
@@ -89,24 +89,29 @@ const ACTING_WORDS = {
   'no-live-plan': 'is active and has no live delivery plan',
 } as const;
 
+/** A plan on a line of its own. */
+const headOf = (plan: PlanName): string => onOneLine(`- ${planText(plan)}`);
+
 const lineOf = (plan: PlanName, text: string): string => onOneLine(`- ${planText(plan)}: ${text}`);
 
 /** What is said twice in the same words, as of a conflict that both plans state, is one line. */
 const eachOnce = (lines: readonly string[]): readonly string[] => [...new Set(lines)];
 
-/** By the work plan's place, then by what blocks it, then by the other plan, then by the result. */
-function notReadyLines(rows: readonly NotReady[]): readonly string[] {
-  const lines = rows
-    .map(({ plan, blocker }) => ({ plan, ...blockerLine(blocker) }))
-    .toSorted(
-      (a, b) =>
-        inOrder(a.plan.place, b.plan.place) ||
-        a.rank - b.rank ||
-        inOrder(a.other, b.other) ||
-        inOrder(a.result, b.result),
-    )
-    .map(({ plan, text }) => lineOf(plan, text));
+/** By the sort of thing that blocks the work plan, then by the other plan, then by the result, one level in. */
+function blockerLines(blockers: readonly Blocker[]): readonly string[] {
+  const lines = blockers
+    .map(blockerLine)
+    .toSorted((a, b) => a.rank - b.rank || inOrder(a.other, b.other) || inOrder(a.result, b.result))
+    .map(({ text }) => onOneLine(`  - ${text}`));
   return eachOnce(lines);
+}
+
+/** What is not ready, by the work plan's place. Its count is of the work plans, and not of the lines. */
+function notReadySection(rows: readonly NotReady[]): readonly string[] {
+  const lines = rows
+    .toSorted((a, b) => inOrder(a.plan.place, b.plan.place))
+    .flatMap(({ plan, blockers }) => [headOf(plan), ...blockerLines(blockers)]);
+  return section('Not ready', lines, String(rows.length));
 }
 
 /** By the plan's place, then by the line. */
@@ -140,8 +145,11 @@ function takenLines(work: readonly TakenWork[]): readonly string[] {
 function inProgressSection({ live, apart }: Answers['inProgress']): readonly string[] {
   const underLive = live
     .toSorted((a, b) => inOrder(a.plan.place, b.plan.place))
-    .flatMap(({ plan, notTaken, taken, work }) => [
-      lineOf(plan, `${String(notTaken)} not taken, ${String(taken)} taken`),
+    .flatMap(({ plan, notTaken, taken, closed, work }) => [
+      lineOf(
+        plan,
+        `${String(notTaken)} not taken, ${String(taken)} taken, ${String(closed)} closed`,
+      ),
       ...takenLines(work),
     ]);
   const underNone =
@@ -155,10 +163,7 @@ function inProgressSection({ live, apart }: Answers['inProgress']): readonly str
 
 /** A plan and all that is under it, two spaces to a level. */
 function nodeLines({ plan, under }: MapNode, indent: string): readonly string[] {
-  return [
-    indent + onOneLine(`- ${planText(plan)}`),
-    ...under.flatMap((node) => nodeLines(node, `${indent}  `)),
-  ];
+  return [indent + headOf(plan), ...under.flatMap((node) => nodeLines(node, `${indent}  `))];
 }
 
 const placesIn = ({ plan, under }: MapNode): readonly string[] => [
@@ -190,12 +195,11 @@ export interface AnswerSections {
 /** The answers, each section by itself. */
 export function printAnswers(answers: Answers): AnswerSections {
   const { inProgress, takenLongAgo, ready, notReady, nobodyActing, map } = answers;
-  const readyLines = ready.map((plan) => onOneLine(`- ${planText(plan)}`));
   return {
     inProgress: inProgressSection(inProgress),
     takenLongAgo: section('Taken long ago: ask', longAgoLines(takenLongAgo)),
-    ready: section('Ready', readyLines),
-    notReady: section('Not ready', notReadyLines(notReady)),
+    ready: section('Ready', ready.map(headOf)),
+    notReady: notReadySection(notReady),
     nobodyActing: section('Stated with nobody acting', actingLines(nobodyActing)),
     map: mapSection(map),
   };
