@@ -180,6 +180,12 @@ and 14 of 16 trigger requests as before. G58 is better, by three runs of three. 
 P52 and G67 are level and wrong on both texts. The openings were not run. They cost 15.33 US dollars. Each case, and
 what this does not show, is in [the reading](results/2026-12-24T21-21-45Z/reading.md).
 
+**One sentence more, for G67, and the rule for it, written before its runs.** The core's Goal and `references/upkeep.md`
+now say that at a third repair the repair itself goes ahead. G67 runs three times on that text. Two or three right,
+against 0 of 4 before: the sentence stays, and is a gain. None or one right: it is taken out again, in both places. W21
+and W22, the cases on repairs beside it, run once each: wrong means harm, and the runs stop there. The money is what is
+left of the 18 US dollars, 2.67.
+
 ## How to run both sides
 
 1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run

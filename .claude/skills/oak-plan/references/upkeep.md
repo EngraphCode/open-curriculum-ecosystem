@@ -70,7 +70,7 @@ Two things are not yet work:
 - **An issue** is something that may be wrong and that nobody has judged. Note what was seen, the evidence, and the role that will judge it. If that is done at the end of a delivery plan, it stands in that plan's `issues`, once the plan is written in full; if at another point, on the page that it is about. When it is judged, it becomes work or is dropped.
 - **An idea** is a line on the page of its subject that begins `Idea for` and names an initiative. It is looked at when that initiative is next planned, and lapses if nobody takes it up then.
 
-**The same thing repaired a third time is a step back.** Removing the cause is a bet, and is put to the owner.
+**The same thing repaired a third time is a step back.** The repair itself goes ahead now. Removing the cause is a bet, and is put to the owner.
 
 ## Judgement, not machinery
 
