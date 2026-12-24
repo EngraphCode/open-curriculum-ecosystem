@@ -1,2 +1,2 @@
 Errors (1)
-- alpha/work-plan-3.md (Labels that carry the soil) [edges]: edge-plan
+- alpha/work-plans/work-plan-3.md (Labels that carry the soil) [edges]: edge-plan

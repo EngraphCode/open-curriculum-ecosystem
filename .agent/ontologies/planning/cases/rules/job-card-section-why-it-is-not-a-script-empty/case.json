@@ -4,7 +4,7 @@
     "job-card-section-why-it-is-not-a-script": {
       "severity": "error",
       "places": [
-        "alpha/job-card-2.md"
+        "alpha/job-cards/job-card-2.md"
       ]
     }
   }

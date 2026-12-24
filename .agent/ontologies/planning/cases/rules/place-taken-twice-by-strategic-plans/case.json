@@ -6,8 +6,8 @@
     "place-taken-twice": {
       "severity": "error",
       "places": [
-        "alpha/strategic-plan-1.md",
-        "beta/strategic-plan-8.md"
+        "alpha/strategic-plans/strategic-plan-1.md",
+        "beta/strategic-plans/strategic-plan-8.md"
       ]
     }
   }

@@ -1,2 +1,2 @@
 Ready (1)
-- Labels that carry the soil (alpha/work-plan-3.md)
+- Labels that carry the soil (alpha/work-plans/work-plan-3.md)

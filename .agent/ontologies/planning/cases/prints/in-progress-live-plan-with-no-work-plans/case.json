@@ -4,7 +4,7 @@
   "breaks": {
     "delivery-plan-stages": {
       "severity": "error",
-      "places": ["beta/delivery-plan-8.md"]
+      "places": ["beta/delivery-plans/delivery-plan-8.md"]
     }
   }
 }

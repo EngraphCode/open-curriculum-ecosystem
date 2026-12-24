@@ -4,7 +4,7 @@
     "delivery-plan-midpoint": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-1.md"
+        "alpha/delivery-plans/delivery-plan-1.md"
       ]
     }
   }

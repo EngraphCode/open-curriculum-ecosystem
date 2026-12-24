@@ -6,8 +6,8 @@
     "place-taken-twice": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md",
-        "alpha/delivery-plan-8.md"
+        "alpha/delivery-plans/delivery-plan-3.md",
+        "alpha/delivery-plans/delivery-plan-8.md"
       ]
     }
   }

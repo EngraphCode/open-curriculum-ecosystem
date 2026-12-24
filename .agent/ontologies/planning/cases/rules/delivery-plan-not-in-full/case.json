@@ -4,73 +4,73 @@
     "delivery-plan-kind": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-criteria": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-reviews": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-work-plan-reviews": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-briefed-by": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-checkpoints": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-stages": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-pull-requests": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-edges": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-section-who-gains": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-section-riskiest-assumption": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-section-when-it-stops": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     }
   }
