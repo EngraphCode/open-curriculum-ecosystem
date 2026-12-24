@@ -217,18 +217,27 @@ Every skill has evals. That means:
 2. **The prompt is the situation as an agent meets it.** It does not name the
    skill or hand over the answer.
 3. **The session without the skill tried, and decided worse.** Where a change
-   is tested, that is the session with the earlier text. If it did as well, or
-   only said that the skill was missing, redraw the case.
+   is tested, that is the session with the earlier text. Read that side first,
+   from a look with `--runs 1`, before a full run is paid for. If it did as
+   well, the case shows nothing: redraw it, or do without the skill. If it only
+   said that the skill was missing, redraw the case.
 4. **A person who never read the skill would call that answer worse,** for the
    reason the assertion gives. An assertion makes one claim and uses no number
-   or term found only in the skill. A plain fact is checked by a text search of
-   the kept answers. A house command may be asserted, labelled a guard: it is
-   not proof that the skill helps.
+   or term found only in the skill. A house command may be asserted, labelled a
+   guard: it is not proof that the skill helps.
 5. **A twin case shows where the skill should hold back.**
-6. **The expected decision, and what each result will lead to, are written
-   first.** The wording may be tuned after a first look and is frozen before
-   the run that counts. Then somebody reads the answers of both sides and
-   writes keep, change or restore.
+6. **Before the run that counts, the author writes** the expected decision,
+   which cases the change should mend, and what loss would restore the earlier
+   text. The wording may be tuned after a first look and is then frozen.
+7. **The default judge model never decides alone.** A text search of the kept
+   answers decides where one can. A person, or a session that wrote neither the
+   skill nor the cases, reads the rest, on both sides.
+8. **The decision is written: keep, change or restore.** With three runs a
+   side, a case shows a difference only where the sides differ by at least two.
+   A difference of one says nothing: moving a skill's text, with no word
+   changed, has shifted a case by more
+   (`.agent/skills/change-custody/pr-lifecycle/evals/README.md`). Below two, the
+   decision rests on judgement, and says so.
 
 "No difference shown" is recorded as that, never as a pass. A run in which the
 skill did not load says nothing about whether it helps.
