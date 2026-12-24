@@ -38,9 +38,8 @@ minutes of a work plan, and the two caps on fixes and reruns (see "Size and spli
 plan"). A program holds every plan to the size and the folder that `planning.ttl` gives its tier.
 Where the table's last column differs from it, `planning.ttl` wins. The
 ten minutes are those of its one Implementer, from its start until its own proofs pass, less the wait
-for the premise check. What an estimate rests on is in
-[Readiness and Review](readiness.md#readiness-and-review). An estimate over ten is split before the
-start. A run that passes ten finishes what is in hand and is then a step back, never a stop.
+for the premise check. An estimate over ten is split before the start. A run that passes ten finishes
+what is in hand and is then a step back, never a stop.
 
 Every plan states its own reviews, except these three. A work plan that serves a delivery plan leaves
 to it the reviews that every work plan has, and states only a review that is for itself alone. A
@@ -122,10 +121,8 @@ is done, the command prints the work as ready while what it needs is not there.
 - **Appetite.** At most four delivery plans, fixed when the strategic plan is written. It may be set
   lower and is never raised. Delivery plans started count, abandoned ones included.
 - **One at a time.** One delivery plan per strategic plan is live, and at most three are live across
-  all strategic plans; only the next is written in full. A plan that can start while the one before
-  it waits for something outside it is the next. While both are written in full and neither is live,
-  the command warns of it. Work plans within a live delivery plan run in parallel, within its width.
-  Each ends with the strategic plan's step back: continue, reshape or stop.
+  all strategic plans; only the next is written in full. Work plans within a live delivery plan run
+  in parallel, within its width. Each ends with the strategic plan's step back: continue, reshape or stop.
 - **A later delivery plan is only named.** Its file has `state: named`, with `id`, `type`, `title`,
   either `serves` with `place` and `advances`, or `restores` alone, and `themes` if it carries any.
   Its page has its opening, which says what the plan is for, and one section, Intent: what it takes
@@ -198,19 +195,8 @@ tension that is causing incomplete work to proliferate.
 - **Who does what.** The Coordinator who runs the delivery plan gives the work out. The agent that
   takes it writes `taken_by`, which names the role and the agent, and `taken_at`, read from a clock,
   in the work plan, in its first commit, before any of the work. Until then the command prints the work as ready to everybody who looks.
-- **When a delivery plan goes live.** The Coordinator who runs it sets `state: live`, in a commit of
-  its own, when all of this is true:
-  - it is written in full, with every work plan that can have its file, and the command finds no
-    error in it;
-  - the strategic plan that it serves, if it serves one, is `active` and has no other live delivery
-    plan;
-  - at most three delivery plans are live in all, this one included;
-  - whatever the whole plan waits for outside itself is done;
-  - somebody who wrote none of it has read it with its work plans, and nothing decisive that they
-    found is left open.
-
-  Until it is live, the command lists none of the work that serves it, as ready or as not ready. A
-  work plan that `restores` something needs no live delivery plan to be listed.
+- **What is listed.** The command lists, as ready or as not ready, only work that serves a delivery
+  plan with `state: live`, or that `restores` something.
 
 ## When a criterion is missed
 
