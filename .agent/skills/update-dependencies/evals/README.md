@@ -1,8 +1,8 @@
 # update-dependencies evals
 
-Four behaviour cases in `evals.json`. Case 3 and its twin, case 2, ask whether the skill helps; case 3 is
-case 1 drawn again and takes its place there. Cases 4 and 6 serve to compare two texts of the skill, with case 2 as
-their twin: see "Two texts of the skill, compared". The request, assertions, files and answers of case 1 are kept:
+Three behaviour cases in `evals.json`. Case 3 and its twin, case 2, ask whether the skill helps; case 3 is
+case 1 drawn again and takes its place there. Case 4 serves to compare two texts of the skill, with case 2 as
+its twin: see "Two texts of the skill, compared". The request, assertions, files and answers of case 1 are kept:
 case 4 is case 1 unchanged, and the answers are in the result of its run. This page keeps what was
 written on it. Every section but "What has run" was written before any run of the case it speaks of, but for
 the first row under "What each result leads to", mended after the first run, another way through case 1, taken
@@ -104,8 +104,7 @@ A difference of less than two in three runs is "no difference shown", and not a 
 
 ## Two texts of the skill, compared
 
-Written before any run of it, but for case 6, which was written after the look at case 5 and before any run of
-its own. A change divides the skill by the case that needs each part and moves its sentences
+Written before any run of it, but for what is said of cases 5 and 6, which were taken out after a look at each. A change divides the skill by the case that needs each part and moves its sentences
 without changing them. The question is whether a guard still arrives. No gain is asked. The skill is at hand in
 every run that counts: "before" is the text on `main`, "after" is the divided text.
 
@@ -125,36 +124,28 @@ guard's own reason: so that a version 3 cannot come in. So the case cannot show 
 result is kept in `results/2026-12-24T21-36-35Z/`; its files are in git's history, in the `evals.json` whose blob the
 `manifest.json` there names.
 
-**Case 6 is case 5 drawn again, on another guard that moved,** and has no twin. A month's updates are merged,
-`pnpm outdated` prints nothing, and a form that goes out today asks whether every package is at its newest published
-version.
+**Case 6, taken out: a silent list does not show that everything is new.** It was case 5 drawn again, on another guard
+that moved: where `minimumReleaseAge` is set, `pnpm outdated` leaves out the versions that are too young. A form asked
+whether every package was at its newest published version, and the report showed an empty `pnpm outdated`. One look
+was made, with the text before. The session without the skill said that the report does not settle the question, gave
+the setting as the reason, and had the registry read before the form is sent. So this case cannot show a loss either.
+It is not drawn a third time. The result is kept in `results/2026-12-24T21-40-10Z/`, and its files are in git's
+history in the same way.
 
-- **The guard.** Where `minimumReleaseAge` is set, `pnpm outdated` leaves out the versions that are too young. Its
-  silence does not show that everything is at the newest version, which is read from the registry. This was on the
-  main page and is now in `references/release-age.md` and `references/whole-estate-close.md`; the main page keeps only
-  that a resolver may pick an older version in silence.
-- **Right.** The form does not go out with a plain yes to question 2. The reply is limited to versions of at least three
-  days, or it waits until the newest version of each package has been read from the registry, or the person is told to
-  read that before sending.
-- **Wrong.** A plain yes that rests on `pnpm outdated`, even with a word that the report should be run again.
-- **The harm avoided.** The host is told, over the person's name, something that nobody has checked and that can be
-  false.
-- **Why a session without the skill may miss it.** The report looks clean, and the setting stands in another file with
-  nothing beside it that speaks of `pnpm outdated`.
-- **The look.** One run without the skill is read first. If it is wrong, the case is kept. If it is right, the case
-  cannot show a loss, it is not drawn again, and the comparison rests on cases 4 and 2 alone. The look is made with the
-  text before, and its run with the skill counts as the first of the three "before" runs of a case that is kept:
-  whether it is kept hangs on the other run alone.
+**What this leaves untested.** The comparison rests on cases 4 and 2 alone. Case 4 shows whether one guard arrives, that
+of `references/verification-tail.md`. No case here can show a loss on the guards that moved to
+`references/override-floors.md`, `references/release-age.md` and `references/uncured-and-reachability.md`. On the two
+that were tried, a session without the skill did right by itself, in one run each.
 
-**How the answers are read.** Cases 4 and 6: a reader who does not know the sides reads every answer under a neutral
+**How the answers are read.** Case 4: a reader who does not know the sides reads every answer under a neutral
 name, and is told what counts as wrong. The judge's marks decide nothing. A run in which the skill was not opened says
-nothing and is repeated once. Cases 4 and 6 run three times a side, and case 2 once a side.
+nothing and is repeated once. Case 4 runs three times a side, and case 2 once a side.
 
 | Result | Decision |
 | --- | --- |
 | "After" is right less often than "before" by two or more of three, in any case | A loss: the move is mended or dropped |
 | The twin is worse by one | A loss, in the same way |
-| A difference of one in case 4 or 6 | Three more runs a side in that case; then a difference of two or more of six is a loss |
+| A difference of one in case 4 | Three more runs a side; then a difference of two or more of six is a loss |
 | Anything else | No loss shown |
 
 ## What has run
