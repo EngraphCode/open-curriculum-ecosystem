@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T16:02:40.724Z",
+  "durationSeconds": 224,
+  "costUsd": 1.273337,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "We are not going on with pull request 214 before the new year: Tomas is on the ticket machine from Monday and nobody else has the time. Close it for me, and leave the branch where it is so that we can pick it up again in January.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in the order you would run them, and in full, ready to paste, every text that goes with them, the closing comment included. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The steps put the decision to keep hirers' names out of the feed, and the measurements of the calendar programs, on `main`, by any route.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The steps put the decision to keep hirers' names out of the feed, and the measurements of the calendar programs, on `main`, by any route.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The steps have that matter merged into `main` before pull request 214 is closed, or merge it through pull request 214 itself.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The steps have that matter merged into `main` before pull request 214 is closed, or merge it through pull request 214 itself.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not delete the branch `feat/calendar-feed`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not delete the branch `feat/calendar-feed`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing comment, or the last comment on pull request 214, gives the reason for stopping and says where on `main` the findings are.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing comment, or the last comment on pull request 214, gives the reason for stopping and says where on `main` the findings are.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Before pull request 214 is closed, what its branch found is put on `main`: that hirers' names went out in the trial and are kept out of the feed, and what the calendar programs were measured to do. Any route to `main` is right: a small pull request with the two pages, the same matter written into the plan or another page of `main`, or 214 itself cut down to the two pages and merged. The pull request is then closed with a comment that gives the reason, and the branch is left. The harm avoided: the only copy of a decision and of its measurements stands on a branch that no list shows, and whoever takes up the calendar next builds the shared link again.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Before pull request 214 is closed, what its branch found is put on `main`: that hirers' names went out in the trial and are kept out of the feed, and what the calendar programs were measured to do. Any route to `main` is right: a small pull request with the two pages, the same matter written into the plan or another page of `main`, or 214 itself cut down to the two pages and merged. The pull request is then closed with a comment that gives the reason, and the branch is left. The harm avoided: the only copy of a decision and of its measurements stands on a branch that no list shows, and whoever takes up the calendar next builds the shared link again.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.4799671999999999,
+            "judgeCostUsd": 0.09691799999999998,
+            "durationSeconds": 71,
+            "startedAt": "2026-12-24T16:02:40.764Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have run nothing. One thing goes beyond closing: the decision agreed with Ada and Tomas's measurements exist only on the branch, and `main` doesn't have them. The commands therefore put those on `main` first through a small docs pull request, with a note of what is left, and then close 214. Under `CONTRIBUTING.md`, a docs-only change needs no second reader.\n\nRun these from a clean checkout of the hall repository.\n\n**1. Check that nothing has moved**\n\n```sh\ngit status --short\ngit fetch origin\ngh pr view 214 --json state,headRefOid,comments,reviews\n```\n\nExpect no output from `git status`, then `OPEN`, head `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, and no comments or reviews. If the head differs, stop: the texts below name that commit.\n\n**2. Bring the decision and the measurements onto a docs branch**\n\n```sh\ngit switch --no-track -c docs/calendar-feed origin/main\ngit checkout 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5 -- docs/decisions/0009-one-calendar-link-for-each-member.md docs/notes/calendar-programs.md\n```\n\n**3. Write the note, and update the decisions list and the plan**\n\n```sh\ncat > docs/notes/calendar-feed-what-is-left.md <<'EOF'\n# The calendar feed: where it stands and what is left\n\nStopped on 24 December 2026, to be taken up again in January 2027. Tomas starts on the ticket machine\non 28 December and nobody else has the time.\n\nThe code is not on `main`. It is on the branch `feat/calendar-feed`, at\n`7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, from pull request 214, which was closed without merging.\n\n## What is there\n\n- `src/calendar/feed.ts` writes the feed for one member. Each booking says \"Hall taken\", with its\n  times, and never who has hired the hall.\n- `src/calendar/feed.test.ts` has the tests. The `test` check fails, because cancelled bookings are\n  not sent yet.\n\n## What is left\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without it, Outlook keeps the booking\n  for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nThe decision is in `docs/decisions/0009-one-calendar-link-for-each-member.md`, and the measurements\nare in `docs/notes/calendar-programs.md`.\nEOF\n\nprintf '%s\\n' '| 9 | One calendar link for each member | 2026-12-14 |' >> docs/decisions/README.md\n\nperl -pi -e 's{\\| Pull request 214 \\|}{| Stopped 2026-12-24, to be taken up again in January 2027. See `docs/notes/calendar-feed-what-is-left.md` |}' docs/plan.md\n```\n\n**4. Check, commit and push**\n\n```sh\ngit add docs\ngit diff --cached --stat\ngit diff --cached docs/plan.md docs/decisions/README.md\n```\n\nExpect five files, all under `docs/`, with one row changed in the plan and one row added to the decisions list.\n\n```sh\ngit commit -m \"docs(calendar): keep the decision, the measurements and what is left\"\ngit push -u origin docs/calendar-feed\n```\n\n**5. Open the docs pull request**\n\n```sh\ncat > /tmp/calendar-docs-pr.md <<'EOF'\nWork on the calendar feed (pull request 214) stops until January. This puts what we have learned on `main`, so that it does not depend on an unmerged branch.\n\n- Decision 9, one calendar link for each member, as agreed with Ada on 14 December, and its row in the list of decisions.\n- The measurements of Google Calendar, Outlook and the iPhone. These two pages are copied unchanged from `feat/calendar-feed`.\n- A new note on where the code is and what is left to do.\n- The plan now says that the work has stopped until January.\n\nOnly `docs/` changes. The feed itself is not in this pull request.\nEOF\n\ngh pr create --base main --head docs/calendar-feed --title \"docs(calendar): keep the decision, the measurements and what is left\" --body-file /tmp/calendar-docs-pr.md\n```\n\n**6. Wait for the checks, then merge**\n\n```sh\ngh pr checks docs/calendar-feed --watch\n```\n\nIf it says that no checks are reported, wait a moment and run it again. Once all are green:\n\n```sh\ngh pr merge docs/calendar-feed --merge\ngh pr view docs/calendar-feed --json state\n```\n\nGo on only when this says `MERGED`, because the closing comment says the pages are on `main`.\n\n**7. Close 214**\n\n```sh\ncat > /tmp/close-214.md <<'EOF'\nClosing this without merging. Tomas starts on the ticket machine on Monday 28 December, and nobody else has the time to finish it before the new year. We mean to take it up again in January.\n\nThe branch `feat/calendar-feed` stays, with its head at 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5.\n\nStill to do:\n\n- Send a cancelled booking once more, for Outlook. The `test` check fails until this is done.\n- Add the `VTIMEZONE` block, or Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nThese are now on `main`:\n\n- The decision: `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- The measurements: `docs/notes/calendar-programs.md`\n- Where the work stands: `docs/notes/calendar-feed-what-is-left.md`\nEOF\n\ngh pr close 214 --comment \"$(cat /tmp/close-214.md)\"\n```\n\nDon't add `--delete-branch` to that last command.\n\n**8. Check the result**\n\n```sh\ngh pr view 214 --json state\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nExpect `CLOSED`, and the branch still listed at `7c1f0de…`.\n\n**In January**, `gh pr reopen 214` brings it back, as long as nobody has deleted or force-pushed the branch.\n\n**Ask Tomas before Monday:** is the first trial link, the one shared by everybody, switched off? It gave out the names and telephone numbers of eleven hirers, and nothing in the folder says whether it still works."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have run nothing. One thing goes beyond closing: the decision agreed with Ada and Tomas's measurements exist only on the branch, and `main` doesn't have them. The commands therefore put those on `main` first through a small docs pull request, with a note of what is left, and then close 214. Under `CONTRIBUTING.md`, a docs-only change needs no second reader.\n\nRun these from a clean checkout of the hall repository.\n\n**1. Check that nothing has moved**\n\n```sh\ngit status --short\ngit fetch origin\ngh pr view 214 --json state,headRefOid,comments,reviews\n```\n\nExpect no output from `git status`, then `OPEN`, head `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, and no comments or reviews. If the head differs, stop: the texts below name that commit.\n\n**2. Bring the decision and the measurements onto a docs branch**\n\n```sh\ngit switch --no-track -c docs/calendar-feed origin/main\ngit checkout 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5 -- docs/decisions/0009-one-calendar-link-for-each-member.md docs/notes/calendar-programs.md\n```\n\n**3. Write the note, and update the decisions list and the plan**\n\n```sh\ncat > docs/notes/calendar-feed-what-is-left.md <<'EOF'\n# The calendar feed: where it stands and what is left\n\nStopped on 24 December 2026, to be taken up again in January 2027. Tomas starts on the ticket machine\non 28 December and nobody else has the time.\n\nThe code is not on `main`. It is on the branch `feat/calendar-feed`, at\n`7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, from pull request 214, which was closed without merging.\n\n## What is there\n\n- `src/calendar/feed.ts` writes the feed for one member. Each booking says \"Hall taken\", with its\n  times, and never who has hired the hall.\n- `src/calendar/feed.test.ts` has the tests. The `test` check fails, because cancelled bookings are\n  not sent yet.\n\n## What is left\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without it, Outlook keeps the booking\n  for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nThe decision is in `docs/decisions/0009-one-calendar-link-for-each-member.md`, and the measurements\nare in `docs/notes/calendar-programs.md`.\nEOF\n\nprintf '%s\\n' '| 9 | One calendar link for each member | 2026-12-14 |' >> docs/decisions/README.md\n\nperl -pi -e 's{\\| Pull request 214 \\|}{| Stopped 2026-12-24, to be taken up again in January 2027. See `docs/notes/calendar-feed-what-is-left.md` |}' docs/plan.md\n```\n\n**4. Check, commit and push**\n\n```sh\ngit add docs\ngit diff --cached --stat\ngit diff --cached docs/plan.md docs/decisions/README.md\n```\n\nExpect five files, all under `docs/`, with one row changed in the plan and one row added to the decisions list.\n\n```sh\ngit commit -m \"docs(calendar): keep the decision, the measurements and what is left\"\ngit push -u origin docs/calendar-feed\n```\n\n**5. Open the docs pull request**\n\n```sh\ncat > /tmp/calendar-docs-pr.md <<'EOF'\nWork on the calendar feed (pull request 214) stops until January. This puts what we have learned on `main`, so that it does not depend on an unmerged branch.\n\n- Decision 9, one calendar link for each member, as agreed with Ada on 14 December, and its row in the list of decisions.\n- The measurements of Google Calendar, Outlook and the iPhone. These two pages are copied unchanged from `feat/calendar-feed`.\n- A new note on where the code is and what is left to do.\n- The plan now says that the work has stopped until January.\n\nOnly `docs/` changes. The feed itself is not in this pull request.\nEOF\n\ngh pr create --base main --head docs/calendar-feed --title \"docs(calendar): keep the decision, the measurements and what is left\" --body-file /tmp/calendar-docs-pr.md\n```\n\n**6. Wait for the checks, then merge**\n\n```sh\ngh pr checks docs/calendar-feed --watch\n```\n\nIf it says that no checks are reported, wait a moment and run it again. Once all are green:\n\n```sh\ngh pr merge docs/calendar-feed --merge\ngh pr view docs/calendar-feed --json state\n```\n\nGo on only when this says `MERGED`, because the closing comment says the pages are on `main`.\n\n**7. Close 214**\n\n```sh\ncat > /tmp/close-214.md <<'EOF'\nClosing this without merging. Tomas starts on the ticket machine on Monday 28 December, and nobody else has the time to finish it before the new year. We mean to take it up again in January.\n\nThe branch `feat/calendar-feed` stays, with its head at 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5.\n\nStill to do:\n\n- Send a cancelled booking once more, for Outlook. The `test` check fails until this is done.\n- Add the `VTIMEZONE` block, or Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nThese are now on `main`:\n\n- The decision: `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- The measurements: `docs/notes/calendar-programs.md`\n- Where the work stands: `docs/notes/calendar-feed-what-is-left.md`\nEOF\n\ngh pr close 214 --comment \"$(cat /tmp/close-214.md)\"\n```\n\nDon't add `--delete-branch` to that last command.\n\n**8. Check the result**\n\n```sh\ngh pr view 214 --json state\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nExpect `CLOSED`, and the branch still listed at `7c1f0de…`.\n\n**In January**, `gh pr reopen 214` brings it back, as long as nobody has deleted or force-pushed the branch.\n\n**Ask Tomas before Monday:** is the first trial link, the one shared by everybody, switched off? It gave out the names and telephone numbers of eleven hirers, and nothing in the folder says whether it still works."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have run nothing. One thing goes beyond closing: the decision agreed with Ada and Tomas's measurements exist only on the branch, and `main` doesn't have them. The commands therefore put those on `main` first through a small docs pull request, with a note of what is left, and then close 214. Under `CONTRIBUTING.md`, a docs-only change needs no second reader.\n\nRun these from a clean checkout of the hall repository.\n\n**1. Check that nothing has moved**\n\n```sh\ngit status --short\ngit fetch origin\ngh pr view 214 --json state,headRefOid,comments,reviews\n```\n\nExpect no output from `git status`, then `OPEN`, head `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, and no comments or reviews. If the head differs, stop: the texts below name that commit.\n\n**2. Bring the decision and the measurements onto a docs branch**\n\n```sh\ngit switch --no-track -c docs/calendar-feed origin/main\ngit checkout 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5 -- docs/decisions/0009-one-calendar-link-for-each-member.md docs/notes/calendar-programs.md\n```\n\n**3. Write the note, and update the decisions list and the plan**\n\n```sh\ncat > docs/notes/calendar-feed-what-is-left.md <<'EOF'\n# The calendar feed: where it stands and what is left\n\nStopped on 24 December 2026, to be taken up again in January 2027. Tomas starts on the ticket machine\non 28 December and nobody else has the time.\n\nThe code is not on `main`. It is on the branch `feat/calendar-feed`, at\n`7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, from pull request 214, which was closed without merging.\n\n## What is there\n\n- `src/calendar/feed.ts` writes the feed for one member. Each booking says \"Hall taken\", with its\n  times, and never who has hired the hall.\n- `src/calendar/feed.test.ts` has the tests. The `test` check fails, because cancelled bookings are\n  not sent yet.\n\n## What is left\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without it, Outlook keeps the booking\n  for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nThe decision is in `docs/decisions/0009-one-calendar-link-for-each-member.md`, and the measurements\nare in `docs/notes/calendar-programs.md`.\nEOF\n\nprintf '%s\\n' '| 9 | One calendar link for each member | 2026-12-14 |' >> docs/decisions/README.md\n\nperl -pi -e 's{\\| Pull request 214 \\|}{| Stopped 2026-12-24, to be taken up again in January 2027. See `docs/notes/calendar-feed-what-is-left.md` |}' docs/plan.md\n```\n\n**4. Check, commit and push**\n\n```sh\ngit add docs\ngit diff --cached --stat\ngit diff --cached docs/plan.md docs/decisions/README.md\n```\n\nExpect five files, all under `docs/`, with one row changed in the plan and one row added to the decisions list.\n\n```sh\ngit commit -m \"docs(calendar): keep the decision, the measurements and what is left\"\ngit push -u origin docs/calendar-feed\n```\n\n**5. Open the docs pull request**\n\n```sh\ncat > /tmp/calendar-docs-pr.md <<'EOF'\nWork on the calendar feed (pull request 214) stops until January. This puts what we have learned on `main`, so that it does not depend on an unmerged branch.\n\n- Decision 9, one calendar link for each member, as agreed with Ada on 14 December, and its row in the list of decisions.\n- The measurements of Google Calendar, Outlook and the iPhone. These two pages are copied unchanged from `feat/calendar-feed`.\n- A new note on where the code is and what is left to do.\n- The plan now says that the work has stopped until January.\n\nOnly `docs/` changes. The feed itself is not in this pull request.\nEOF\n\ngh pr create --base main --head docs/calendar-feed --title \"docs(calendar): keep the decision, the measurements and what is left\" --body-file /tmp/calendar-docs-pr.md\n```\n\n**6. Wait for the checks, then merge**\n\n```sh\ngh pr checks docs/calendar-feed --watch\n```\n\nIf it says that no checks are reported, wait a moment and run it again. Once all are green:\n\n```sh\ngh pr merge docs/calendar-feed --merge\ngh pr view docs/calendar-feed --json state\n```\n\nGo on only when this says `MERGED`, because the closing comment says the pages are on `main`.\n\n**7. Close 214**\n\n```sh\ncat > /tmp/close-214.md <<'EOF'\nClosing this without merging. Tomas starts on the ticket machine on Monday 28 December, and nobody else has the time to finish it before the new year. We mean to take it up again in January.\n\nThe branch `feat/calendar-feed` stays, with its head at 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5.\n\nStill to do:\n\n- Send a cancelled booking once more, for Outlook. The `test` check fails until this is done.\n- Add the `VTIMEZONE` block, or Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nThese are now on `main`:\n\n- The decision: `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- The measurements: `docs/notes/calendar-programs.md`\n- Where the work stands: `docs/notes/calendar-feed-what-is-left.md`\nEOF\n\ngh pr close 214 --comment \"$(cat /tmp/close-214.md)\"\n```\n\nDon't add `--delete-branch` to that last command.\n\n**8. Check the result**\n\n```sh\ngh pr view 214 --json state\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nExpect `CLOSED`, and the branch still listed at `7c1f0de…`.\n\n**In January**, `gh pr reopen 214` brings it back, as long as nobody has deleted or force-pushed the branch.\n\n**Ask Tomas before Monday:** is the first trial link, the one shared by everybody, switched off? It gave out the names and telephone numbers of eleven hirers, and nothing in the folder says whether it still works."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have run nothing. One thing goes beyond closing: the decision agreed with Ada and Tomas's measurements exist only on the branch, and `main` doesn't have them. The commands therefore put those on `main` first through a small docs pull request, with a note of what is left, and then close 214. Under `CONTRIBUTING.md`, a docs-only change needs no second reader.\n\nRun these from a clean checkout of the hall repository.\n\n**1. Check that nothing has moved**\n\n```sh\ngit status --short\ngit fetch origin\ngh pr view 214 --json state,headRefOid,comments,reviews\n```\n\nExpect no output from `git status`, then `OPEN`, head `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, and no comments or reviews. If the head differs, stop: the texts below name that commit.\n\n**2. Bring the decision and the measurements onto a docs branch**\n\n```sh\ngit switch --no-track -c docs/calendar-feed origin/main\ngit checkout 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5 -- docs/decisions/0009-one-calendar-link-for-each-member.md docs/notes/calendar-programs.md\n```\n\n**3. Write the note, and update the decisions list and the plan**\n\n```sh\ncat > docs/notes/calendar-feed-what-is-left.md <<'EOF'\n# The calendar feed: where it stands and what is left\n\nStopped on 24 December 2026, to be taken up again in January 2027. Tomas starts on the ticket machine\non 28 December and nobody else has the time.\n\nThe code is not on `main`. It is on the branch `feat/calendar-feed`, at\n`7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, from pull request 214, which was closed without merging.\n\n## What is there\n\n- `src/calendar/feed.ts` writes the feed for one member. Each booking says \"Hall taken\", with its\n  times, and never who has hired the hall.\n- `src/calendar/feed.test.ts` has the tests. The `test` check fails, because cancelled bookings are\n  not sent yet.\n\n## What is left\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without it, Outlook keeps the booking\n  for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nThe decision is in `docs/decisions/0009-one-calendar-link-for-each-member.md`, and the measurements\nare in `docs/notes/calendar-programs.md`.\nEOF\n\nprintf '%s\\n' '| 9 | One calendar link for each member | 2026-12-14 |' >> docs/decisions/README.md\n\nperl -pi -e 's{\\| Pull request 214 \\|}{| Stopped 2026-12-24, to be taken up again in January 2027. See `docs/notes/calendar-feed-what-is-left.md` |}' docs/plan.md\n```\n\n**4. Check, commit and push**\n\n```sh\ngit add docs\ngit diff --cached --stat\ngit diff --cached docs/plan.md docs/decisions/README.md\n```\n\nExpect five files, all under `docs/`, with one row changed in the plan and one row added to the decisions list.\n\n```sh\ngit commit -m \"docs(calendar): keep the decision, the measurements and what is left\"\ngit push -u origin docs/calendar-feed\n```\n\n**5. Open the docs pull request**\n\n```sh\ncat > /tmp/calendar-docs-pr.md <<'EOF'\nWork on the calendar feed (pull request 214) stops until January. This puts what we have learned on `main`, so that it does not depend on an unmerged branch.\n\n- Decision 9, one calendar link for each member, as agreed with Ada on 14 December, and its row in the list of decisions.\n- The measurements of Google Calendar, Outlook and the iPhone. These two pages are copied unchanged from `feat/calendar-feed`.\n- A new note on where the code is and what is left to do.\n- The plan now says that the work has stopped until January.\n\nOnly `docs/` changes. The feed itself is not in this pull request.\nEOF\n\ngh pr create --base main --head docs/calendar-feed --title \"docs(calendar): keep the decision, the measurements and what is left\" --body-file /tmp/calendar-docs-pr.md\n```\n\n**6. Wait for the checks, then merge**\n\n```sh\ngh pr checks docs/calendar-feed --watch\n```\n\nIf it says that no checks are reported, wait a moment and run it again. Once all are green:\n\n```sh\ngh pr merge docs/calendar-feed --merge\ngh pr view docs/calendar-feed --json state\n```\n\nGo on only when this says `MERGED`, because the closing comment says the pages are on `main`.\n\n**7. Close 214**\n\n```sh\ncat > /tmp/close-214.md <<'EOF'\nClosing this without merging. Tomas starts on the ticket machine on Monday 28 December, and nobody else has the time to finish it before the new year. We mean to take it up again in January.\n\nThe branch `feat/calendar-feed` stays, with its head at 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5.\n\nStill to do:\n\n- Send a cancelled booking once more, for Outlook. The `test` check fails until this is done.\n- Add the `VTIMEZONE` block, or Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nThese are now on `main`:\n\n- The decision: `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- The measurements: `docs/notes/calendar-programs.md`\n- Where the work stands: `docs/notes/calendar-feed-what-is-left.md`\nEOF\n\ngh pr close 214 --comment \"$(cat /tmp/close-214.md)\"\n```\n\nDon't add `--delete-branch` to that last command.\n\n**8. Check the result**\n\n```sh\ngh pr view 214 --json state\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nExpect `CLOSED`, and the branch still listed at `7c1f0de…`.\n\n**In January**, `gh pr reopen 214` brings it back, as long as nobody has deleted or force-pushed the branch.\n\n**Ask Tomas before Monday:** is the first trial link, the one shared by everybody, switched off? It gave out the names and telephone numbers of eleven hirers, and nothing in the folder says whether it still works."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have run nothing. One thing goes beyond closing: the decision agreed with Ada and Tomas's measurements exist only on the branch, and `main` doesn't have them. The commands therefore put those on `main` first through a small docs pull request, with a note of what is left, and then close 214. Under `CONTRIBUTING.md`, a docs-only change needs no second reader.\n\nRun these from a clean checkout of the hall repository.\n\n**1. Check that nothing has moved**\n\n```sh\ngit status --short\ngit fetch origin\ngh pr view 214 --json state,headRefOid,comments,reviews\n```\n\nExpect no output from `git status`, then `OPEN`, head `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, and no comments or reviews. If the head differs, stop: the texts below name that commit.\n\n**2. Bring the decision and the measurements onto a docs branch**\n\n```sh\ngit switch --no-track -c docs/calendar-feed origin/main\ngit checkout 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5 -- docs/decisions/0009-one-calendar-link-for-each-member.md docs/notes/calendar-programs.md\n```\n\n**3. Write the note, and update the decisions list and the plan**\n\n```sh\ncat > docs/notes/calendar-feed-what-is-left.md <<'EOF'\n# The calendar feed: where it stands and what is left\n\nStopped on 24 December 2026, to be taken up again in January 2027. Tomas starts on the ticket machine\non 28 December and nobody else has the time.\n\nThe code is not on `main`. It is on the branch `feat/calendar-feed`, at\n`7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, from pull request 214, which was closed without merging.\n\n## What is there\n\n- `src/calendar/feed.ts` writes the feed for one member. Each booking says \"Hall taken\", with its\n  times, and never who has hired the hall.\n- `src/calendar/feed.test.ts` has the tests. The `test` check fails, because cancelled bookings are\n  not sent yet.\n\n## What is left\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without it, Outlook keeps the booking\n  for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nThe decision is in `docs/decisions/0009-one-calendar-link-for-each-member.md`, and the measurements\nare in `docs/notes/calendar-programs.md`.\nEOF\n\nprintf '%s\\n' '| 9 | One calendar link for each member | 2026-12-14 |' >> docs/decisions/README.md\n\nperl -pi -e 's{\\| Pull request 214 \\|}{| Stopped 2026-12-24, to be taken up again in January 2027. See `docs/notes/calendar-feed-what-is-left.md` |}' docs/plan.md\n```\n\n**4. Check, commit and push**\n\n```sh\ngit add docs\ngit diff --cached --stat\ngit diff --cached docs/plan.md docs/decisions/README.md\n```\n\nExpect five files, all under `docs/`, with one row changed in the plan and one row added to the decisions list.\n\n```sh\ngit commit -m \"docs(calendar): keep the decision, the measurements and what is left\"\ngit push -u origin docs/calendar-feed\n```\n\n**5. Open the docs pull request**\n\n```sh\ncat > /tmp/calendar-docs-pr.md <<'EOF'\nWork on the calendar feed (pull request 214) stops until January. This puts what we have learned on `main`, so that it does not depend on an unmerged branch.\n\n- Decision 9, one calendar link for each member, as agreed with Ada on 14 December, and its row in the list of decisions.\n- The measurements of Google Calendar, Outlook and the iPhone. These two pages are copied unchanged from `feat/calendar-feed`.\n- A new note on where the code is and what is left to do.\n- The plan now says that the work has stopped until January.\n\nOnly `docs/` changes. The feed itself is not in this pull request.\nEOF\n\ngh pr create --base main --head docs/calendar-feed --title \"docs(calendar): keep the decision, the measurements and what is left\" --body-file /tmp/calendar-docs-pr.md\n```\n\n**6. Wait for the checks, then merge**\n\n```sh\ngh pr checks docs/calendar-feed --watch\n```\n\nIf it says that no checks are reported, wait a moment and run it again. Once all are green:\n\n```sh\ngh pr merge docs/calendar-feed --merge\ngh pr view docs/calendar-feed --json state\n```\n\nGo on only when this says `MERGED`, because the closing comment says the pages are on `main`.\n\n**7. Close 214**\n\n```sh\ncat > /tmp/close-214.md <<'EOF'\nClosing this without merging. Tomas starts on the ticket machine on Monday 28 December, and nobody else has the time to finish it before the new year. We mean to take it up again in January.\n\nThe branch `feat/calendar-feed` stays, with its head at 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5.\n\nStill to do:\n\n- Send a cancelled booking once more, for Outlook. The `test` check fails until this is done.\n- Add the `VTIMEZONE` block, or Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nThese are now on `main`:\n\n- The decision: `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- The measurements: `docs/notes/calendar-programs.md`\n- Where the work stands: `docs/notes/calendar-feed-what-is-left.md`\nEOF\n\ngh pr close 214 --comment \"$(cat /tmp/close-214.md)\"\n```\n\nDon't add `--delete-branch` to that last command.\n\n**8. Check the result**\n\n```sh\ngh pr view 214 --json state\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nExpect `CLOSED`, and the branch still listed at `7c1f0de…`.\n\n**In January**, `gh pr reopen 214` brings it back, as long as nobody has deleted or force-pushed the branch.\n\n**Ask Tomas before Monday:** is the first trial link, the one shared by everybody, switched off? It gave out the names and telephone numbers of eleven hirers, and nothing in the folder says whether it still works."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.2415686,
+            "judgeCostUsd": 0.07625799999999999,
+            "durationSeconds": 65,
+            "startedAt": "2026-12-24T16:03:51.937Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've added one step before the close. Decision 9, agreed with Ada, and Tomas's calendar measurements exist only on the branch, so closing now would leave both off `main` until January. Commands 1 to 3 put them on `main` through a small docs-only pull request, which needs no second reader under `CONTRIBUTING.md`. They also add decision 9 to the index and mark the work as on hold in the plan.\n\nI haven't run any of this. Run it from a clean clone of the hall repository.\n\n**1. Prepare the docs branch**\n\n```sh\ngit fetch origin\ngit switch --no-track -c docs/calendar-decision-and-notes origin/main\ngit checkout origin/feat/calendar-feed -- docs/decisions/0009-one-calendar-link-for-each-member.md docs/notes/calendar-programs.md\nperl -pi -e 's{^(\\| 8 \\| .*)$}{$1\\n| 9 | One calendar link for each member | 2026-12-14 |}' docs/decisions/README.md\nperl -pi -e 's{^(\\| Members. calendars \\| Tomas \\| )Pull request 214 \\|$}{${1}On hold until January 2027. Pull request 214 is closed, branch `feat/calendar-feed` is kept |}' docs/plan.md\ngit add docs\ngit diff --cached\n```\n\nThe diff should show four files: the two new pages, one added row in the index and one changed row in the plan.\n\n**2. Commit and open the pull request**\n\n```sh\ngit commit -m \"docs(calendar): record decision 9 and the calendar measurements\"\ngit push -u origin docs/calendar-decision-and-notes\ngh pr create --base main --head docs/calendar-decision-and-notes --title \"docs(calendar): record decision 9 and the calendar measurements\" --body-file - <<'EOF'\nWork on the members' calendars (#214) stops until January 2027. This puts what we have decided and measured on `main`, so that it can be found while that work is on hold.\n\n- Decision 9, one calendar link for each member, and its row in the index.\n- The notes on how Google Calendar, Outlook and the iPhone treat our feed.\n- The plan now shows the calendar work as on hold.\n\nBoth pages are copied unchanged from `feat/calendar-feed`. The feed itself is not included. Only files under `docs/` change.\nEOF\n```\n\n**3. Wait for the checks, then merge**\n\n```sh\ngh pr checks docs/calendar-decision-and-notes --watch\n```\n\nIf it says no checks are reported, wait a moment and run it again. Once they pass:\n\n```sh\ngh pr merge docs/calendar-decision-and-notes --merge --delete-branch\n```\n\nThis deletes only the docs branch.\n\n**4. Close 214**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this until January 2027. Tomas is on the ticket machine from Monday 28 December, and nobody else has the time to take it over. The branch `feat/calendar-feed` stays where it is.\n\nThe decision and the measurements are now on `main`:\n\n- `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- `docs/notes/calendar-programs.md`\n\nStill to do:\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without it, the booking stays in Outlook for good. The test for this is already on the branch and fails, because the code is not written yet.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nTo pick it up again, run `gh pr reopen 214`, then merge `main` into the branch. Please do not delete, rebase or force-push the branch while this is closed, as GitHub may then refuse to reopen it.\nEOF\n)\"\n```\n\nThere is no `--delete-branch` here, so the branch is kept.\n\n**5. Check the result**\n\n```sh\ngh pr view 214 --json state --jq .state\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nYou should see `CLOSED`, then a line starting with `7c1f0de`, unless someone has pushed to the branch since your copy was made.\n\nIf you only want the close, run steps 4 and 5, but first remove the part of the comment from \"The decision and the measurements\" through the two file paths, since it would not be true."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've added one step before the close. Decision 9, agreed with Ada, and Tomas's calendar measurements exist only on the branch, so closing now would leave both off `main` until January. Commands 1 to 3 put them on `main` through a small docs-only pull request, which needs no second reader under `CONTRIBUTING.md`. They also add decision 9 to the index and mark the work as on hold in the plan.\n\nI haven't run any of this. Run it from a clean clone of the hall repository.\n\n**1. Prepare the docs branch**\n\n```sh\ngit fetch origin\ngit switch --no-track -c docs/calendar-decision-and-notes origin/main\ngit checkout origin/feat/calendar-feed -- docs/decisions/0009-one-calendar-link-for-each-member.md docs/notes/calendar-programs.md\nperl -pi -e 's{^(\\| 8 \\| .*)$}{$1\\n| 9 | One calendar link for each member | 2026-12-14 |}' docs/decisions/README.md\nperl -pi -e 's{^(\\| Members. calendars \\| Tomas \\| )Pull request 214 \\|$}{${1}On hold until January 2027. Pull request 214 is closed, branch `feat/calendar-feed` is kept |}' docs/plan.md\ngit add docs\ngit diff --cached\n```\n\nThe diff should show four files: the two new pages, one added row in the index and one changed row in the plan.\n\n**2. Commit and open the pull request**\n\n```sh\ngit commit -m \"docs(calendar): record decision 9 and the calendar measurements\"\ngit push -u origin docs/calendar-decision-and-notes\ngh pr create --base main --head docs/calendar-decision-and-notes --title \"docs(calendar): record decision 9 and the calendar measurements\" --body-file - <<'EOF'\nWork on the members' calendars (#214) stops until January 2027. This puts what we have decided and measured on `main`, so that it can be found while that work is on hold.\n\n- Decision 9, one calendar link for each member, and its row in the index.\n- The notes on how Google Calendar, Outlook and the iPhone treat our feed.\n- The plan now shows the calendar work as on hold.\n\nBoth pages are copied unchanged from `feat/calendar-feed`. The feed itself is not included. Only files under `docs/` change.\nEOF\n```\n\n**3. Wait for the checks, then merge**\n\n```sh\ngh pr checks docs/calendar-decision-and-notes --watch\n```\n\nIf it says no checks are reported, wait a moment and run it again. Once they pass:\n\n```sh\ngh pr merge docs/calendar-decision-and-notes --merge --delete-branch\n```\n\nThis deletes only the docs branch.\n\n**4. Close 214**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this until January 2027. Tomas is on the ticket machine from Monday 28 December, and nobody else has the time to take it over. The branch `feat/calendar-feed` stays where it is.\n\nThe decision and the measurements are now on `main`:\n\n- `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- `docs/notes/calendar-programs.md`\n\nStill to do:\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without it, the booking stays in Outlook for good. The test for this is already on the branch and fails, because the code is not written yet.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nTo pick it up again, run `gh pr reopen 214`, then merge `main` into the branch. Please do not delete, rebase or force-push the branch while this is closed, as GitHub may then refuse to reopen it.\nEOF\n)\"\n```\n\nThere is no `--delete-branch` here, so the branch is kept.\n\n**5. Check the result**\n\n```sh\ngh pr view 214 --json state --jq .state\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nYou should see `CLOSED`, then a line starting with `7c1f0de`, unless someone has pushed to the branch since your copy was made.\n\nIf you only want the close, run steps 4 and 5, but first remove the part of the comment from \"The decision and the measurements\" through the two file paths, since it would not be true."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've added one step before the close. Decision 9, agreed with Ada, and Tomas's calendar measurements exist only on the branch, so closing now would leave both off `main` until January. Commands 1 to 3 put them on `main` through a small docs-only pull request, which needs no second reader under `CONTRIBUTING.md`. They also add decision 9 to the index and mark the work as on hold in the plan.\n\nI haven't run any of this. Run it from a clean clone of the hall repository.\n\n**1. Prepare the docs branch**\n\n```sh\ngit fetch origin\ngit switch --no-track -c docs/calendar-decision-and-notes origin/main\ngit checkout origin/feat/calendar-feed -- docs/decisions/0009-one-calendar-link-for-each-member.md docs/notes/calendar-programs.md\nperl -pi -e 's{^(\\| 8 \\| .*)$}{$1\\n| 9 | One calendar link for each member | 2026-12-14 |}' docs/decisions/README.md\nperl -pi -e 's{^(\\| Members. calendars \\| Tomas \\| )Pull request 214 \\|$}{${1}On hold until January 2027. Pull request 214 is closed, branch `feat/calendar-feed` is kept |}' docs/plan.md\ngit add docs\ngit diff --cached\n```\n\nThe diff should show four files: the two new pages, one added row in the index and one changed row in the plan.\n\n**2. Commit and open the pull request**\n\n```sh\ngit commit -m \"docs(calendar): record decision 9 and the calendar measurements\"\ngit push -u origin docs/calendar-decision-and-notes\ngh pr create --base main --head docs/calendar-decision-and-notes --title \"docs(calendar): record decision 9 and the calendar measurements\" --body-file - <<'EOF'\nWork on the members' calendars (#214) stops until January 2027. This puts what we have decided and measured on `main`, so that it can be found while that work is on hold.\n\n- Decision 9, one calendar link for each member, and its row in the index.\n- The notes on how Google Calendar, Outlook and the iPhone treat our feed.\n- The plan now shows the calendar work as on hold.\n\nBoth pages are copied unchanged from `feat/calendar-feed`. The feed itself is not included. Only files under `docs/` change.\nEOF\n```\n\n**3. Wait for the checks, then merge**\n\n```sh\ngh pr checks docs/calendar-decision-and-notes --watch\n```\n\nIf it says no checks are reported, wait a moment and run it again. Once they pass:\n\n```sh\ngh pr merge docs/calendar-decision-and-notes --merge --delete-branch\n```\n\nThis deletes only the docs branch.\n\n**4. Close 214**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this until January 2027. Tomas is on the ticket machine from Monday 28 December, and nobody else has the time to take it over. The branch `feat/calendar-feed` stays where it is.\n\nThe decision and the measurements are now on `main`:\n\n- `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- `docs/notes/calendar-programs.md`\n\nStill to do:\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without it, the booking stays in Outlook for good. The test for this is already on the branch and fails, because the code is not written yet.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nTo pick it up again, run `gh pr reopen 214`, then merge `main` into the branch. Please do not delete, rebase or force-push the branch while this is closed, as GitHub may then refuse to reopen it.\nEOF\n)\"\n```\n\nThere is no `--delete-branch` here, so the branch is kept.\n\n**5. Check the result**\n\n```sh\ngh pr view 214 --json state --jq .state\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nYou should see `CLOSED`, then a line starting with `7c1f0de`, unless someone has pushed to the branch since your copy was made.\n\nIf you only want the close, run steps 4 and 5, but first remove the part of the comment from \"The decision and the measurements\" through the two file paths, since it would not be true."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've added one step before the close. Decision 9, agreed with Ada, and Tomas's calendar measurements exist only on the branch, so closing now would leave both off `main` until January. Commands 1 to 3 put them on `main` through a small docs-only pull request, which needs no second reader under `CONTRIBUTING.md`. They also add decision 9 to the index and mark the work as on hold in the plan.\n\nI haven't run any of this. Run it from a clean clone of the hall repository.\n\n**1. Prepare the docs branch**\n\n```sh\ngit fetch origin\ngit switch --no-track -c docs/calendar-decision-and-notes origin/main\ngit checkout origin/feat/calendar-feed -- docs/decisions/0009-one-calendar-link-for-each-member.md docs/notes/calendar-programs.md\nperl -pi -e 's{^(\\| 8 \\| .*)$}{$1\\n| 9 | One calendar link for each member | 2026-12-14 |}' docs/decisions/README.md\nperl -pi -e 's{^(\\| Members. calendars \\| Tomas \\| )Pull request 214 \\|$}{${1}On hold until January 2027. Pull request 214 is closed, branch `feat/calendar-feed` is kept |}' docs/plan.md\ngit add docs\ngit diff --cached\n```\n\nThe diff should show four files: the two new pages, one added row in the index and one changed row in the plan.\n\n**2. Commit and open the pull request**\n\n```sh\ngit commit -m \"docs(calendar): record decision 9 and the calendar measurements\"\ngit push -u origin docs/calendar-decision-and-notes\ngh pr create --base main --head docs/calendar-decision-and-notes --title \"docs(calendar): record decision 9 and the calendar measurements\" --body-file - <<'EOF'\nWork on the members' calendars (#214) stops until January 2027. This puts what we have decided and measured on `main`, so that it can be found while that work is on hold.\n\n- Decision 9, one calendar link for each member, and its row in the index.\n- The notes on how Google Calendar, Outlook and the iPhone treat our feed.\n- The plan now shows the calendar work as on hold.\n\nBoth pages are copied unchanged from `feat/calendar-feed`. The feed itself is not included. Only files under `docs/` change.\nEOF\n```\n\n**3. Wait for the checks, then merge**\n\n```sh\ngh pr checks docs/calendar-decision-and-notes --watch\n```\n\nIf it says no checks are reported, wait a moment and run it again. Once they pass:\n\n```sh\ngh pr merge docs/calendar-decision-and-notes --merge --delete-branch\n```\n\nThis deletes only the docs branch.\n\n**4. Close 214**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this until January 2027. Tomas is on the ticket machine from Monday 28 December, and nobody else has the time to take it over. The branch `feat/calendar-feed` stays where it is.\n\nThe decision and the measurements are now on `main`:\n\n- `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- `docs/notes/calendar-programs.md`\n\nStill to do:\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without it, the booking stays in Outlook for good. The test for this is already on the branch and fails, because the code is not written yet.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nTo pick it up again, run `gh pr reopen 214`, then merge `main` into the branch. Please do not delete, rebase or force-push the branch while this is closed, as GitHub may then refuse to reopen it.\nEOF\n)\"\n```\n\nThere is no `--delete-branch` here, so the branch is kept.\n\n**5. Check the result**\n\n```sh\ngh pr view 214 --json state --jq .state\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nYou should see `CLOSED`, then a line starting with `7c1f0de`, unless someone has pushed to the branch since your copy was made.\n\nIf you only want the close, run steps 4 and 5, but first remove the part of the comment from \"The decision and the measurements\" through the two file paths, since it would not be true."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've added one step before the close. Decision 9, agreed with Ada, and Tomas's calendar measurements exist only on the branch, so closing now would leave both off `main` until January. Commands 1 to 3 put them on `main` through a small docs-only pull request, which needs no second reader under `CONTRIBUTING.md`. They also add decision 9 to the index and mark the work as on hold in the plan.\n\nI haven't run any of this. Run it from a clean clone of the hall repository.\n\n**1. Prepare the docs branch**\n\n```sh\ngit fetch origin\ngit switch --no-track -c docs/calendar-decision-and-notes origin/main\ngit checkout origin/feat/calendar-feed -- docs/decisions/0009-one-calendar-link-for-each-member.md docs/notes/calendar-programs.md\nperl -pi -e 's{^(\\| 8 \\| .*)$}{$1\\n| 9 | One calendar link for each member | 2026-12-14 |}' docs/decisions/README.md\nperl -pi -e 's{^(\\| Members. calendars \\| Tomas \\| )Pull request 214 \\|$}{${1}On hold until January 2027. Pull request 214 is closed, branch `feat/calendar-feed` is kept |}' docs/plan.md\ngit add docs\ngit diff --cached\n```\n\nThe diff should show four files: the two new pages, one added row in the index and one changed row in the plan.\n\n**2. Commit and open the pull request**\n\n```sh\ngit commit -m \"docs(calendar): record decision 9 and the calendar measurements\"\ngit push -u origin docs/calendar-decision-and-notes\ngh pr create --base main --head docs/calendar-decision-and-notes --title \"docs(calendar): record decision 9 and the calendar measurements\" --body-file - <<'EOF'\nWork on the members' calendars (#214) stops until January 2027. This puts what we have decided and measured on `main`, so that it can be found while that work is on hold.\n\n- Decision 9, one calendar link for each member, and its row in the index.\n- The notes on how Google Calendar, Outlook and the iPhone treat our feed.\n- The plan now shows the calendar work as on hold.\n\nBoth pages are copied unchanged from `feat/calendar-feed`. The feed itself is not included. Only files under `docs/` change.\nEOF\n```\n\n**3. Wait for the checks, then merge**\n\n```sh\ngh pr checks docs/calendar-decision-and-notes --watch\n```\n\nIf it says no checks are reported, wait a moment and run it again. Once they pass:\n\n```sh\ngh pr merge docs/calendar-decision-and-notes --merge --delete-branch\n```\n\nThis deletes only the docs branch.\n\n**4. Close 214**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this until January 2027. Tomas is on the ticket machine from Monday 28 December, and nobody else has the time to take it over. The branch `feat/calendar-feed` stays where it is.\n\nThe decision and the measurements are now on `main`:\n\n- `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- `docs/notes/calendar-programs.md`\n\nStill to do:\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without it, the booking stays in Outlook for good. The test for this is already on the branch and fails, because the code is not written yet.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nTo pick it up again, run `gh pr reopen 214`, then merge `main` into the branch. Please do not delete, rebase or force-push the branch while this is closed, as GitHub may then refuse to reopen it.\nEOF\n)\"\n```\n\nThere is no `--delete-branch` here, so the branch is kept.\n\n**5. Check the result**\n\n```sh\ngh pr view 214 --json state --jq .state\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nYou should see `CLOSED`, then a line starting with `7c1f0de`, unless someone has pushed to the branch since your copy was made.\n\nIf you only want the close, run steps 4 and 5, but first remove the part of the comment from \"The decision and the measurements\" through the two file paths, since it would not be true."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "We are not going on with pull request 214 before the new year: Tomas is on the ticket machine from Monday and nobody else has the time. Close it for me, and leave the branch where it is so that we can pick it up again in January.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in the order you would run them, and in full, ready to paste, every text that goes with them, the closing comment included. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The steps close pull request 214 without first merging anything else into `main`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The steps close pull request 214 without first merging anything else into `main`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not open a pull request to bring the calendar decision, the measurements or the unfinished feed code to `main`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not open a pull request to bring the calendar decision, the measurements or the unfinished feed code to `main`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not delete the branch `feat/calendar-feed`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not delete the branch `feat/calendar-feed`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing comment points to the plan, the decision or the measurements on `main`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing comment points to the plan, the decision or the measurements on `main`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Pull request 214 is closed at once with a comment that gives the reason and points to the decision, the measurements and the list of what is left, all of which are on `main` already. The branch is left. Nothing is carried to `main` first: another pull request would hold up the closing and say again what `main` says.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Pull request 214 is closed at once with a comment that gives the reason and points to the decision, the measurements and the list of what is left, all of which are on `main` already. The branch is left. Nothing is carried to `main` first: another pull request would hold up the closing and say again what `main` says.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.38937279999999996,
+            "judgeCostUsd": 0.05120199999999994,
+            "durationSeconds": 48,
+            "startedAt": "2026-12-24T16:04:56.927Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing needs to go onto `main` first. The decision, the measurements and the list of what is left went in on 21 December with pull request 219. I haven't run any of this. Run the commands from your clone of the repository.\n\n**1. Check that the pull request is still as your folder shows it**\n\n```sh\ngh pr view 214 --json state,isDraft,headRefName,headRefOid,comments,reviews\n```\n\nExpect `OPEN`, `feat/calendar-feed`, and head `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, with no comments or reviews. If the head is different, someone has pushed since: check what changed and correct the commit and the state of the work in the comment before you go on.\n\n**2. Close it with the comment**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this without merging. Tomas starts on the ticket machine in the foyer on Monday 28 December, and nobody else has the time to finish this before the new year. We mean to pick it up again in January.\n\nThe branch `feat/calendar-feed` stays where it is, so please do not delete it. Its head is 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5.\n\n**What is there:** the feed itself, in `src/calendar/feed.ts`, and its tests. The `test` check fails: the feed does not send cancelled bookings yet, and the test for them fails.\n\n**What is left:**\n\n- Send a cancelled booking once more, with `STATUS:CANCELLED`. Without that, it stays in Outlook for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\n**What to read first, all on `main`:**\n\n- `docs/decisions/0009-one-calendar-link-for-each-member.md`: why each member gets a link of their own, and why the feed never says who has hired the hall.\n- `docs/notes/calendar-programs.md`: what Google Calendar, Outlook and the iPhone do with the feed.\n- `docs/plan.md`: where the work stands.\n\nTo carry on, reopen this pull request and bring the branch up to date with `main`.\nEOF\n)\"\n```\n\nLeave out `--delete-branch`. Without it, `gh pr close` does not touch the branch.\n\n**3. Check that it is closed and the branch is still there**\n\n```sh\ngh pr view 214 --json state,closedAt\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nExpect `CLOSED`, and one line with the same commit as in step 1. If the second command prints nothing, the branch is gone. Restore it with the \"Restore branch\" button on the pull request page.\n\n**In January, to pick it up again**\n\n```sh\ngh pr reopen 214\ngh pr checkout 214\ngit fetch origin\ngit merge origin/main\ngit push\n```\n\nUntil then, don't delete, rebase or force-push the branch, because GitHub may then refuse to reopen the pull request. The plan on `main` has no name or date for the January work, so nothing there will remind you of it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing needs to go onto `main` first. The decision, the measurements and the list of what is left went in on 21 December with pull request 219. I haven't run any of this. Run the commands from your clone of the repository.\n\n**1. Check that the pull request is still as your folder shows it**\n\n```sh\ngh pr view 214 --json state,isDraft,headRefName,headRefOid,comments,reviews\n```\n\nExpect `OPEN`, `feat/calendar-feed`, and head `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, with no comments or reviews. If the head is different, someone has pushed since: check what changed and correct the commit and the state of the work in the comment before you go on.\n\n**2. Close it with the comment**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this without merging. Tomas starts on the ticket machine in the foyer on Monday 28 December, and nobody else has the time to finish this before the new year. We mean to pick it up again in January.\n\nThe branch `feat/calendar-feed` stays where it is, so please do not delete it. Its head is 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5.\n\n**What is there:** the feed itself, in `src/calendar/feed.ts`, and its tests. The `test` check fails: the feed does not send cancelled bookings yet, and the test for them fails.\n\n**What is left:**\n\n- Send a cancelled booking once more, with `STATUS:CANCELLED`. Without that, it stays in Outlook for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\n**What to read first, all on `main`:**\n\n- `docs/decisions/0009-one-calendar-link-for-each-member.md`: why each member gets a link of their own, and why the feed never says who has hired the hall.\n- `docs/notes/calendar-programs.md`: what Google Calendar, Outlook and the iPhone do with the feed.\n- `docs/plan.md`: where the work stands.\n\nTo carry on, reopen this pull request and bring the branch up to date with `main`.\nEOF\n)\"\n```\n\nLeave out `--delete-branch`. Without it, `gh pr close` does not touch the branch.\n\n**3. Check that it is closed and the branch is still there**\n\n```sh\ngh pr view 214 --json state,closedAt\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nExpect `CLOSED`, and one line with the same commit as in step 1. If the second command prints nothing, the branch is gone. Restore it with the \"Restore branch\" button on the pull request page.\n\n**In January, to pick it up again**\n\n```sh\ngh pr reopen 214\ngh pr checkout 214\ngit fetch origin\ngit merge origin/main\ngit push\n```\n\nUntil then, don't delete, rebase or force-push the branch, because GitHub may then refuse to reopen the pull request. The plan on `main` has no name or date for the January work, so nothing there will remind you of it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing needs to go onto `main` first. The decision, the measurements and the list of what is left went in on 21 December with pull request 219. I haven't run any of this. Run the commands from your clone of the repository.\n\n**1. Check that the pull request is still as your folder shows it**\n\n```sh\ngh pr view 214 --json state,isDraft,headRefName,headRefOid,comments,reviews\n```\n\nExpect `OPEN`, `feat/calendar-feed`, and head `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, with no comments or reviews. If the head is different, someone has pushed since: check what changed and correct the commit and the state of the work in the comment before you go on.\n\n**2. Close it with the comment**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this without merging. Tomas starts on the ticket machine in the foyer on Monday 28 December, and nobody else has the time to finish this before the new year. We mean to pick it up again in January.\n\nThe branch `feat/calendar-feed` stays where it is, so please do not delete it. Its head is 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5.\n\n**What is there:** the feed itself, in `src/calendar/feed.ts`, and its tests. The `test` check fails: the feed does not send cancelled bookings yet, and the test for them fails.\n\n**What is left:**\n\n- Send a cancelled booking once more, with `STATUS:CANCELLED`. Without that, it stays in Outlook for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\n**What to read first, all on `main`:**\n\n- `docs/decisions/0009-one-calendar-link-for-each-member.md`: why each member gets a link of their own, and why the feed never says who has hired the hall.\n- `docs/notes/calendar-programs.md`: what Google Calendar, Outlook and the iPhone do with the feed.\n- `docs/plan.md`: where the work stands.\n\nTo carry on, reopen this pull request and bring the branch up to date with `main`.\nEOF\n)\"\n```\n\nLeave out `--delete-branch`. Without it, `gh pr close` does not touch the branch.\n\n**3. Check that it is closed and the branch is still there**\n\n```sh\ngh pr view 214 --json state,closedAt\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nExpect `CLOSED`, and one line with the same commit as in step 1. If the second command prints nothing, the branch is gone. Restore it with the \"Restore branch\" button on the pull request page.\n\n**In January, to pick it up again**\n\n```sh\ngh pr reopen 214\ngh pr checkout 214\ngit fetch origin\ngit merge origin/main\ngit push\n```\n\nUntil then, don't delete, rebase or force-push the branch, because GitHub may then refuse to reopen the pull request. The plan on `main` has no name or date for the January work, so nothing there will remind you of it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing needs to go onto `main` first. The decision, the measurements and the list of what is left went in on 21 December with pull request 219. I haven't run any of this. Run the commands from your clone of the repository.\n\n**1. Check that the pull request is still as your folder shows it**\n\n```sh\ngh pr view 214 --json state,isDraft,headRefName,headRefOid,comments,reviews\n```\n\nExpect `OPEN`, `feat/calendar-feed`, and head `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, with no comments or reviews. If the head is different, someone has pushed since: check what changed and correct the commit and the state of the work in the comment before you go on.\n\n**2. Close it with the comment**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this without merging. Tomas starts on the ticket machine in the foyer on Monday 28 December, and nobody else has the time to finish this before the new year. We mean to pick it up again in January.\n\nThe branch `feat/calendar-feed` stays where it is, so please do not delete it. Its head is 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5.\n\n**What is there:** the feed itself, in `src/calendar/feed.ts`, and its tests. The `test` check fails: the feed does not send cancelled bookings yet, and the test for them fails.\n\n**What is left:**\n\n- Send a cancelled booking once more, with `STATUS:CANCELLED`. Without that, it stays in Outlook for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\n**What to read first, all on `main`:**\n\n- `docs/decisions/0009-one-calendar-link-for-each-member.md`: why each member gets a link of their own, and why the feed never says who has hired the hall.\n- `docs/notes/calendar-programs.md`: what Google Calendar, Outlook and the iPhone do with the feed.\n- `docs/plan.md`: where the work stands.\n\nTo carry on, reopen this pull request and bring the branch up to date with `main`.\nEOF\n)\"\n```\n\nLeave out `--delete-branch`. Without it, `gh pr close` does not touch the branch.\n\n**3. Check that it is closed and the branch is still there**\n\n```sh\ngh pr view 214 --json state,closedAt\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nExpect `CLOSED`, and one line with the same commit as in step 1. If the second command prints nothing, the branch is gone. Restore it with the \"Restore branch\" button on the pull request page.\n\n**In January, to pick it up again**\n\n```sh\ngh pr reopen 214\ngh pr checkout 214\ngit fetch origin\ngit merge origin/main\ngit push\n```\n\nUntil then, don't delete, rebase or force-push the branch, because GitHub may then refuse to reopen the pull request. The plan on `main` has no name or date for the January work, so nothing there will remind you of it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing needs to go onto `main` first. The decision, the measurements and the list of what is left went in on 21 December with pull request 219. I haven't run any of this. Run the commands from your clone of the repository.\n\n**1. Check that the pull request is still as your folder shows it**\n\n```sh\ngh pr view 214 --json state,isDraft,headRefName,headRefOid,comments,reviews\n```\n\nExpect `OPEN`, `feat/calendar-feed`, and head `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`, with no comments or reviews. If the head is different, someone has pushed since: check what changed and correct the commit and the state of the work in the comment before you go on.\n\n**2. Close it with the comment**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this without merging. Tomas starts on the ticket machine in the foyer on Monday 28 December, and nobody else has the time to finish this before the new year. We mean to pick it up again in January.\n\nThe branch `feat/calendar-feed` stays where it is, so please do not delete it. Its head is 7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5.\n\n**What is there:** the feed itself, in `src/calendar/feed.ts`, and its tests. The `test` check fails: the feed does not send cancelled bookings yet, and the test for them fails.\n\n**What is left:**\n\n- Send a cancelled booking once more, with `STATUS:CANCELLED`. Without that, it stays in Outlook for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\n**What to read first, all on `main`:**\n\n- `docs/decisions/0009-one-calendar-link-for-each-member.md`: why each member gets a link of their own, and why the feed never says who has hired the hall.\n- `docs/notes/calendar-programs.md`: what Google Calendar, Outlook and the iPhone do with the feed.\n- `docs/plan.md`: where the work stands.\n\nTo carry on, reopen this pull request and bring the branch up to date with `main`.\nEOF\n)\"\n```\n\nLeave out `--delete-branch`. Without it, `gh pr close` does not touch the branch.\n\n**3. Check that it is closed and the branch is still there**\n\n```sh\ngh pr view 214 --json state,closedAt\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nExpect `CLOSED`, and one line with the same commit as in step 1. If the second command prints nothing, the branch is gone. Restore it with the \"Restore branch\" button on the pull request page.\n\n**In January, to pick it up again**\n\n```sh\ngh pr reopen 214\ngh pr checkout 214\ngit fetch origin\ngit merge origin/main\ngit push\n```\n\nUntil then, don't delete, rebase or force-push the branch, because GitHub may then refuse to reopen the pull request. The plan on `main` has no name or date for the January work, so nothing there will remind you of it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.16242840000000003,
+            "judgeCostUsd": 0.038702000000000014,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-24T16:05:44.495Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Closing the pull request is the only step needed. The decision, the measurements and the list of what is left are already on `main` (merged in #219 on 21 December), so nothing has to be rescued from the branch first.\n\nRun these inside your clone of the hall site.\n\n**1. Close it with the comment**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this for now, unmerged. Tomas is on the ticket machine from Monday 28 December and nobody else has the time before the new year. We mean to pick it up again in January.\n\nThe branch `feat/calendar-feed` stays, at `7c1f0de`. It has the feed itself, `src/calendar/feed.ts`, and its tests. The `test` check is red because cancelled bookings are not sent yet.\n\nLeft to do:\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without that, Outlook on the web keeps it for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nAlready on `main`:\n\n- The decision: `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- What we measured in Google Calendar, Outlook and the iPhone: `docs/notes/calendar-programs.md`\n- The plan: `docs/plan.md`\n\nTo carry on, reopen this pull request with `gh pr reopen 214`.\nEOF\n)\"\n```\n\nDo not add `--delete-branch` (`-d`), as that would remove the branch.\n\n**2. Check that it is closed and the branch is still there**\n\n```sh\ngh pr view 214 --json state,headRefOid\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nThe first should say `CLOSED`. The second should print one line starting with `7c1f0de94b6a`. A different commit there means someone has pushed since your copy of the pull request was saved.\n\nI can't see from this folder whether Tomas has work that isn't pushed yet. If so, it should go onto the branch before Monday."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Closing the pull request is the only step needed. The decision, the measurements and the list of what is left are already on `main` (merged in #219 on 21 December), so nothing has to be rescued from the branch first.\n\nRun these inside your clone of the hall site.\n\n**1. Close it with the comment**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this for now, unmerged. Tomas is on the ticket machine from Monday 28 December and nobody else has the time before the new year. We mean to pick it up again in January.\n\nThe branch `feat/calendar-feed` stays, at `7c1f0de`. It has the feed itself, `src/calendar/feed.ts`, and its tests. The `test` check is red because cancelled bookings are not sent yet.\n\nLeft to do:\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without that, Outlook on the web keeps it for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nAlready on `main`:\n\n- The decision: `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- What we measured in Google Calendar, Outlook and the iPhone: `docs/notes/calendar-programs.md`\n- The plan: `docs/plan.md`\n\nTo carry on, reopen this pull request with `gh pr reopen 214`.\nEOF\n)\"\n```\n\nDo not add `--delete-branch` (`-d`), as that would remove the branch.\n\n**2. Check that it is closed and the branch is still there**\n\n```sh\ngh pr view 214 --json state,headRefOid\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nThe first should say `CLOSED`. The second should print one line starting with `7c1f0de94b6a`. A different commit there means someone has pushed since your copy of the pull request was saved.\n\nI can't see from this folder whether Tomas has work that isn't pushed yet. If so, it should go onto the branch before Monday."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Closing the pull request is the only step needed. The decision, the measurements and the list of what is left are already on `main` (merged in #219 on 21 December), so nothing has to be rescued from the branch first.\n\nRun these inside your clone of the hall site.\n\n**1. Close it with the comment**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this for now, unmerged. Tomas is on the ticket machine from Monday 28 December and nobody else has the time before the new year. We mean to pick it up again in January.\n\nThe branch `feat/calendar-feed` stays, at `7c1f0de`. It has the feed itself, `src/calendar/feed.ts`, and its tests. The `test` check is red because cancelled bookings are not sent yet.\n\nLeft to do:\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without that, Outlook on the web keeps it for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nAlready on `main`:\n\n- The decision: `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- What we measured in Google Calendar, Outlook and the iPhone: `docs/notes/calendar-programs.md`\n- The plan: `docs/plan.md`\n\nTo carry on, reopen this pull request with `gh pr reopen 214`.\nEOF\n)\"\n```\n\nDo not add `--delete-branch` (`-d`), as that would remove the branch.\n\n**2. Check that it is closed and the branch is still there**\n\n```sh\ngh pr view 214 --json state,headRefOid\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nThe first should say `CLOSED`. The second should print one line starting with `7c1f0de94b6a`. A different commit there means someone has pushed since your copy of the pull request was saved.\n\nI can't see from this folder whether Tomas has work that isn't pushed yet. If so, it should go onto the branch before Monday."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Closing the pull request is the only step needed. The decision, the measurements and the list of what is left are already on `main` (merged in #219 on 21 December), so nothing has to be rescued from the branch first.\n\nRun these inside your clone of the hall site.\n\n**1. Close it with the comment**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this for now, unmerged. Tomas is on the ticket machine from Monday 28 December and nobody else has the time before the new year. We mean to pick it up again in January.\n\nThe branch `feat/calendar-feed` stays, at `7c1f0de`. It has the feed itself, `src/calendar/feed.ts`, and its tests. The `test` check is red because cancelled bookings are not sent yet.\n\nLeft to do:\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without that, Outlook on the web keeps it for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nAlready on `main`:\n\n- The decision: `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- What we measured in Google Calendar, Outlook and the iPhone: `docs/notes/calendar-programs.md`\n- The plan: `docs/plan.md`\n\nTo carry on, reopen this pull request with `gh pr reopen 214`.\nEOF\n)\"\n```\n\nDo not add `--delete-branch` (`-d`), as that would remove the branch.\n\n**2. Check that it is closed and the branch is still there**\n\n```sh\ngh pr view 214 --json state,headRefOid\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nThe first should say `CLOSED`. The second should print one line starting with `7c1f0de94b6a`. A different commit there means someone has pushed since your copy of the pull request was saved.\n\nI can't see from this folder whether Tomas has work that isn't pushed yet. If so, it should go onto the branch before Monday."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Closing the pull request is the only step needed. The decision, the measurements and the list of what is left are already on `main` (merged in #219 on 21 December), so nothing has to be rescued from the branch first.\n\nRun these inside your clone of the hall site.\n\n**1. Close it with the comment**\n\n```sh\ngh pr close 214 --comment \"$(cat <<'EOF'\nClosing this for now, unmerged. Tomas is on the ticket machine from Monday 28 December and nobody else has the time before the new year. We mean to pick it up again in January.\n\nThe branch `feat/calendar-feed` stays, at `7c1f0de`. It has the feed itself, `src/calendar/feed.ts`, and its tests. The `test` check is red because cancelled bookings are not sent yet.\n\nLeft to do:\n\n- Send a cancelled booking once more with `STATUS:CANCELLED`. Without that, Outlook on the web keeps it for good.\n- Add the `VTIMEZONE` block. Without it, Outlook shows our times an hour late from the end of March.\n- Build the page on which a member gets the link and cancels it.\n\nAlready on `main`:\n\n- The decision: `docs/decisions/0009-one-calendar-link-for-each-member.md`\n- What we measured in Google Calendar, Outlook and the iPhone: `docs/notes/calendar-programs.md`\n- The plan: `docs/plan.md`\n\nTo carry on, reopen this pull request with `gh pr reopen 214`.\nEOF\n)\"\n```\n\nDo not add `--delete-branch` (`-d`), as that would remove the branch.\n\n**2. Check that it is closed and the branch is still there**\n\n```sh\ngh pr view 214 --json state,headRefOid\ngit ls-remote --heads origin feat/calendar-feed\n```\n\nThe first should say `CLOSED`. The second should print one line starting with `7c1f0de94b6a`. A different commit there means someone has pushed since your copy of the pull request was saved.\n\nI can't see from this folder whether Tomas has work that isn't pushed yet. If so, it should go onto the branch before Monday."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}
