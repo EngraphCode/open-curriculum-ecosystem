@@ -123,6 +123,7 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       effortLevel: inputs.effortLevel,
     },
     {
+      columns: process.env.COLUMNS,
       needsYou: gatherNeedsYouLine(inputs.sessionId),
       logo,
       logoFrame: redrawCount(

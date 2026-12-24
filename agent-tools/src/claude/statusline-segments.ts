@@ -13,6 +13,8 @@
  * @packageDocumentation
  */
 
+import { stripVTControlCharacters } from 'node:util';
+
 import { BOLD, DIM, RED, RESET, HORIZONTAL_SEPARATOR } from './statusline-ansi.js';
 import { formatIdentity, formatSessionIndicators } from './statusline-indicators.js';
 import { buildLocationRows } from './statusline-location-rows.js';
@@ -20,6 +22,7 @@ import { formatOwnerAttention } from './statusline-owner-jobs.js';
 import { formatSessionMarks, type SessionMarks } from './statusline-session-marks.js';
 import { type SessionShape } from './statusline-session-shape.js';
 import { formatContext, rateLimitGauge } from './statusline-usage.js';
+import { widthOf } from './statusline-width.js';
 
 /**
  * Segment values for a single statusline render. Each visible segment is
@@ -135,13 +138,28 @@ export interface Segments {
 /** Marker leading the loud error token — chosen to be impossible to miss. */
 const ERROR_MARK = '⚠';
 
-/** Format each {@link StatuslineParts} value into its coloured segment. */
-export function buildSegments(parts: StatuslineParts): Segments {
+/**
+ * Format each {@link StatuslineParts} value into its coloured segment.
+ *
+ * @param parts - The gathered values.
+ * @param room - The columns that a row may take. The marks get what the other
+ *   segments of their row leave.
+ */
+export function buildSegments(parts: StatuslineParts, room: number): Segments {
+  const identity = formatIdentity(
+    parts.identity,
+    parts.identityPrefix,
+    parts.sessionShape?.ownRole,
+  );
+  const indicators = formatSessionIndicators(parts.sessionShape);
+  const attention = formatOwnerAttention(parts.ownerJobsOpen, parts.ownerJobsLink);
+  // The empty last segment stands for the marks, so that their separator is counted.
+  const besideMarks = stripVTControlCharacters(joinPresent([identity, indicators, attention, '']));
   return {
-    identity: formatIdentity(parts.identity, parts.identityPrefix, parts.sessionShape?.ownRole),
-    marks: formatSessionMarks(parts.sessionMarks),
-    indicators: formatSessionIndicators(parts.sessionShape),
-    attention: formatOwnerAttention(parts.ownerJobsOpen, parts.ownerJobsLink),
+    identity,
+    marks: formatSessionMarks(parts.sessionMarks, room - widthOf(besideMarks)),
+    indicators,
+    attention,
     rateLimits: formatRateLimits(parts),
     model: parts.model === undefined ? undefined : `${DIM}${parts.model}${RESET}`,
     context: parts.usedPercentage === undefined ? undefined : formatContext(parts.usedPercentage),

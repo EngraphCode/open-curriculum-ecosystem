@@ -25,6 +25,7 @@
  */
 
 import { BOLD, CYAN, GREEN, HORIZONTAL_SEPARATOR, RESET } from './statusline-ansi.js';
+import { cutTo, widthOf } from './statusline-width.js';
 
 /** What the file says of one session. */
 export interface SessionMarks {
@@ -60,11 +61,30 @@ export function parseSessionMarks(content: string, ownPrefix: string): SessionMa
   };
 }
 
-/** The marks as one segment, or undefined when the session has none. */
-export function formatSessionMarks(marks: SessionMarks | undefined): string | undefined {
-  const present = [
-    marks?.isLead === true ? `${CYAN}${BOLD}Lead${RESET}` : undefined,
-    marks?.finishedJob === undefined ? undefined : `${GREEN}finished: ${marks.finishedJob}${RESET}`,
-  ].filter((mark) => mark !== undefined);
+/**
+ * The marks as one segment, or undefined when the session has none.
+ *
+ * @param marks - What the file says of the session.
+ * @param room - The columns that the segment may take. The name of a job is cut
+ *   short to fit; the words `Lead` and `finished:` never are.
+ */
+export function formatSessionMarks(
+  marks: SessionMarks | undefined,
+  room: number,
+): string | undefined {
+  if (marks === undefined) {
+    return undefined;
+  }
+  const lead = marks.isLead ? `${CYAN}${BOLD}Lead${RESET}` : undefined;
+  const roomBesideLead = marks.isLead ? room - widthOf('Lead · ') : room;
+  const finished =
+    marks.finishedJob === undefined ? undefined : formatFinished(marks.finishedJob, roomBesideLead);
+  const present = [lead, finished].filter((mark) => mark !== undefined);
   return present.length === 0 ? undefined : present.join(HORIZONTAL_SEPARATOR);
+}
+
+function formatFinished(job: string, room: number): string {
+  const label = 'finished: ';
+  const jobRoom = room - widthOf(label);
+  return `${GREEN}${label}${widthOf(job) <= jobRoom ? job : cutTo(job, jobRoom)}${RESET}`;
 }

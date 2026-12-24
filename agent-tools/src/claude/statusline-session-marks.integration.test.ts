@@ -7,8 +7,13 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { type Logo } from './logo.js';
 import { gatherSessionMarks, type SessionMarksReadings } from './statusline-session-marks-io.js';
-import { renderStatusline, type StatuslineParts } from './statusline-render.js';
+import {
+  renderStatusline,
+  type StatuslineParts,
+  type StatuslineRenderOptions,
+} from './statusline-render.js';
 
 const LEAD_FILE = `lead: a1b2c3 2026-12-24T16:30:00Z
 finished: d4e5f6 the new names of the roles
@@ -57,6 +62,19 @@ const statuslineOf = (
     sessionMarks: gatherSessionMarks('/srv/worktree', sessionPrefix, checkouts, readings),
   }).replaceAll(COLOUR, '');
 
+/** The rendered top row of a session in a window of so many columns. */
+const topRow = (file: string, options: StatuslineRenderOptions): string => {
+  const sessionMarks = gatherSessionMarks(
+    '/srv/worktree',
+    'a1b2c3',
+    ['/srv/elsewhere'],
+    computerWith(file),
+  );
+  const parts = { ...PARTS, identityPrefix: 'a1b2c3', sessionMarks, ownerJobsOpen: 5 };
+  const [row = ''] = renderStatusline(parts, options).split('\n');
+  return row.replaceAll(COLOUR, '');
+};
+
 /** The statusline of a session that has no mark. */
 const unmarked = (sessionPrefix: string): string =>
   `Forge rides Brimstone (${sessionPrefix})\nrepo`;
@@ -94,6 +112,38 @@ describe('the marks for the Lead and for a finished job', () => {
   it('shows the job signed off last when the file names two for one session', () => {
     const file = 'finished: d4e5f6 the first job\nfinished: d4e5f6 the second job\n';
     expect(statuslineOf('d4e5f6', computerWith(file))).toContain('· finished: the second job\n');
+  });
+
+  describe('the name of a long job', () => {
+    const LEAD = 'lead: a1b2c3 2026-12-24T16:30:00Z\n';
+    const JOB = 'finished: a1b2c3 the new names of the roles\n';
+    const LOGO: Logo = { name: 'wide', frames: [[[{ text: 'aaaa', ink: 'green' }]]] };
+
+    // Each row that is cut, or just fits, takes the columns less four; the bell takes two.
+    it.each([
+      ['79', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F514}5'],
+      ['78', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the rol… · \u{1F514}5'],
+      ['60', 'Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}5'],
+      ['20', 'Forge rides Brimstone (a1b2c3) · finished: … · \u{1F514}5'],
+    ])('is cut to what the rest of its row leaves of %s columns', (columns, row) => {
+      expect(topRow(JOB, { columns })).toBe(row);
+    });
+
+    it('leaves room for the mark of the Lead', () => {
+      expect(topRow(LEAD + JOB, { columns: '67' })).toBe(
+        'Forge rides Brimstone (a1b2c3) · Lead · finished: the ne… · \u{1F514}5',
+      );
+    });
+
+    it('leaves room for a logo', () => {
+      expect(topRow(JOB, { columns: '66', logo: LOGO })).toBe(
+        'aaaa  Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}5',
+      );
+    });
+
+    it('is whole where the width of the window is not known', () => {
+      expect(topRow(JOB, {})).toContain('finished: the new names of the roles');
+    });
   });
 
   it('reads a file with Windows line endings', () => {
