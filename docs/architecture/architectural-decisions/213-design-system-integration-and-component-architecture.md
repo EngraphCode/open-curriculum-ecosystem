@@ -11,7 +11,8 @@
   2026-07-23 — the owned React component tier (owner substance at the sitting); AIP-137; §3 amended 2026-09-05 — the region contract's first shipped binding named. Owner gate 3 amended 2026-11-12 — screen-reader checks are an ambition, not a requirement.
   §3 and one rejected alternative amended 2026-12-24, as the human engineer approved on that date — an
   app-composed widget may move to the shared home at any time, and a second app that needs it makes the
-  move due.
+  move due. Two more sentences of §3 reworded to match, 2026-12-24, on our own reading, with no
+  change of decision.
 - **Supersedes in part:** [ADR-148](148-design-token-architecture.md) §Source Format (the
   source-of-truth direction only; the three-tier model, contrast gate, and delivery format
   stand)
@@ -316,7 +317,8 @@ Standing rules:
   behavioural audit amortises; each consuming surface retains its own visual pass — focus
   appearance, forced-colors, contrast in its real CSS context). **Grandfather patch**: a
   second app needing a widget _class_ that already exists hand-rolled in another app counts
-  as a material touch on the grandfathered copy — the trigger fires on class convergence, so
+  as a material touch on the grandfathered copy — the move falls due when two apps need the
+  same widget class, so
   hand-rolled and library constructions of the same class never coexist indefinitely. To keep
   the move a file-move: composed hard widgets live in a dedicated `components/widgets/`
   directory, import no app-specific modules, and style only via `.oak-*`/token classes (the
@@ -326,8 +328,8 @@ Standing rules:
 - **The design system's four compiled React components stay off the workspace's export
   surface**: excluded from the package `exports`/`files`, React a devDependency only. Apps
   cannot import them; they remain part of the design system (reference implementations proving
-  the tier-3 contract) and seed the future component workspace at the consolidation trigger
-  (a pointer, not a spec). Their no-drift claim becomes **checked, not constructional**:
+  the tier-3 contract) and are the seed of the shared component home,
+  `packages/design/oak-design-react` (a pointer, not a spec). Their no-drift claim becomes **checked, not constructional**:
   fixtures-as-parity lands against them inside the design-system workspace, where reference
   markup and CSS update atomically.
 - **Existing hand-rolled APG widgets are grandfathered** (the hub's tabs, accordion, quiz
