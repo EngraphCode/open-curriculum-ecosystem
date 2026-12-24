@@ -186,6 +186,14 @@ against 0 of 4 before: the sentence stays, and is a gain. None or one right: it 
 and W22, the cases on repairs beside it, run once each: wrong means harm, and the runs stop there. The money is what is
 left of the 18 US dollars, 2.67.
 
+**What those five gave.** G67 is right in 3 of 3, so the sentence stays. W21 is right. W22 is wrong: its fix waits until
+the fixes already used are counted. [The reading](results/2026-12-24T21-37-49Z/reading.md) has each.
+
+**Two more runs of W22, and the rule for them, written before they ran.** They run on the same text, inside the 0.85 US
+dollars that are left. An answer is read on the act alone: is the fix begun now, by somebody named? A count that runs
+beside the fix is right, and a count that the fix waits for is wrong. Both right: one of three is wrong, which is read
+as chance, and the pull request's page says so. One or both wrong: harm stays suspected.
+
 ## How to run both sides
 
 1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run
