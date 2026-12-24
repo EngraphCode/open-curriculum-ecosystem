@@ -80,8 +80,8 @@ when they are here.
 
 Claude Code keeps one small file for each running session, `<pid>.json` in its
 `sessions` folder. Each reader opens those files itself, about ten of them. No
-program is started, no window asks for the others, and nothing is shared or
-locked. The fields used are `pid`, `procStart`, `sessionId`, `name`,
+program is started while nobody waits, no window asks for the others, and
+nothing is shared or locked. The fields used are `pid`, `procStart`, `sessionId`, `name`,
 `status`, `statusUpdatedAt`, `waitingFor` and `promptedAt`.
 
 **What was observed on 2026-12-24.** For ten sessions read at one moment, the
@@ -133,7 +133,7 @@ the line says `needs you: ?`.
 
 ### Step 1b: whether the human engineer is here
 
-`pnpm agent-tools:presence` prints `here`, `away` or `unknown`, and the reason.
+A new command, `presence`, prints `here`, `away` or `unknown`, and the reason.
 The first rule that matches decides:
 
 1. They said "I'm away", and have not said "I'm back" since: away.
@@ -297,8 +297,9 @@ Each is one pull request, with a budget of two review rounds.
   whether rule 3 is built, and holds up nothing else.
 
 **Fit with work under way in the same code.** Changes to the statusline's code
-land in this order: the mend of the index lock, the logos, steps 1a and 1c, the
-bell. Step 1b does not touch it.
+land in this order: the mend of the index lock, the logos, step 1a, step 1c. The
+bell may land any time after step 1a, and does not wait for 1c. Step 1b does not
+touch that code.
 Deriving the name without its own program, and letting the logo give way in a
 narrow window, change `statusline-identity.ts` and `statusline-render.ts`; steps
 1a and 1c each take `main` after whichever of them has landed, and add modules
