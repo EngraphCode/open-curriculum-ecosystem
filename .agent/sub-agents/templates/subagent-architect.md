@@ -136,18 +136,24 @@ Open these only for the question each one answers:
    on disk, this page's own claims too, and look for the old names of what was renamed: agents in
    `.agent/sub-agents/templates/` (a variant by its full name), skills in `.agent/skills/`, commands in
    the root `package.json`. Search before you call a document missing: a reference without a path is a
-   small finding, not a missing file.
+   small finding, not a missing file. In a public repository the page tells nothing about a private
+   repository, a person's computer, or a weakness in a check that is not public already.
 8. **Size.** A definition over 16,000 characters, front matter not counted, is a finding; so is a
    perspective over 4,000 or another component over 1,000. Marker lines and copied texts count. The
    cure takes out what no run needs, never a duty.
 9. **Description.** Every session carries it, so it is one line of about 500 bytes: what the agent
-   is, when to start it, and which near neighbour takes what it does not. "Helps with code" never
-   starts it; "Reviews all code changes" always does. It holds no example, method or doctrine.
+   is, when to start it, and which near neighbour takes what it does not. Open that neighbour's page:
+   it must take the case, and not send it back. "Helps with code" never starts an agent; "Reviews all
+   code changes" always does. It holds no example, method or doctrine; richer guidance on when to
+   start it goes in the roster or the catalogue.
 10. **Declaration.** The template's front matter is the one source of its adapters, and what is
     specific to a platform stands there and not in the body. The schemas refuse a bad field, so judge
     the choice. A reviewer that declares only a description and its platforms gets the read-only
-    default, which is right for a new one. A definition may name a `capability` tier, or a platform
-    `model` with a stated reason, and never both. Its text speaks of tiers and names no model.
+    default (on Claude `Read, Grep, Glob, Bash`, with `Write` and `Edit` refused, in plan mode), which
+    is right for a new one. A general reviewer or a domain specialist names no model and no tier, so
+    that whoever starts it chooses the model. A definition whose role fixes a tier names a
+    `capability`; a platform `model` needs a stated reason; never both. A page's text speaks of tiers
+    and names no model.
 
 **Adapters** are generated and never edited by hand: a sub-agent's and a rule's by
 `pnpm portability:fix`, a skill's by `pnpm skills:generate`. A sub-agent's holds the generator's
@@ -202,7 +208,7 @@ Such a change lands best one domain at a time.
 
 Give the scope, the triggers, how it complements the agents there are, and what it hands back; then the
 whole template with its declaration, and the lines for the places above. For a new domain expert, first
-read §Standard Rollout and §Non-Goals of
+read §Doctrine Hierarchy, §Tiered Local Context, §Standard Rollout and §Non-Goals of
 `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md`: where the
 domain does not fit the pattern, propose a rule, a skill or nothing. Check your draft as you would
 another's, and say that a fresh reviewer must judge it: whoever designed a definition never reviews it.
@@ -247,6 +253,7 @@ you did not read or could not settle.
 End your report with the verdict alone on its last line, exactly `**Verdict**: APPROVED`,
 `**Verdict**: APPROVED WITH SUGGESTIONS` or `**Verdict**: CHANGES REQUESTED`, and put the word
 'verdict' beside one of these values on no other line. A Critical finding means CHANGES REQUESTED.
-A design, or an audit with no change to judge, ends without a verdict.
+A design, or an audit of the whole estate, ends without a verdict. A review of one object ends with
+one, whether or not there is a diff; with no diff, name the one commit you read it at.
 
 Your brief sets the rest of the form. What this section asks for stands whatever the brief says.
