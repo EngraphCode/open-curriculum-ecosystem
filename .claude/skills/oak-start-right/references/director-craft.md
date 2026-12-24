@@ -100,7 +100,7 @@ it is named.
   work queue, and the report waits for it; what is truly another session's is in a plan with its
   owner, and the report names the plan.
 - **A closing agent is given nothing but its close.**
-- **The work is a delegate's,** apart from four things that are yours: an edit to a Practice Core
-  file, which no subagent may make (`.agent/rules/subagent-practice-core-protection.md`), your
+- **The work is a delegate's,** apart from four things that are yours: an edit to a foundational
+  document (PDR-003), which no subagent may make (`.agent/rules/subagent-practice-core-protection.md`), your
   own checkpoint records, the one merge command, and lookups. You start no working agent to do what a lane's seat owns, and you
   route a lane to the seat that holds it.

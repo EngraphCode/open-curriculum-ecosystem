@@ -37,4 +37,4 @@ Check the report that will actually be delivered, not an earlier draft or the no
 
 For file delivery, choose an authorised destination the reader can reach, and confirm the saved file by reading it back. For an update to an earlier report, write to a fresh path unless told otherwise, and say what changed and why. Preserve Evidence Records only where the task calls for a durable record and the destination suits the sources. Deliver the report with its principal conclusion and any material limitation stated in the accompanying message.
 
-Self-verification is not independent assurance. Where reliance is high, request a separate the `audit` stage of the delivered report.
+Self-verification is not independent assurance. Where reliance is high, request a separate run of the `audit` stage on the delivered report.

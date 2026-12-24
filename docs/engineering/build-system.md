@@ -366,9 +366,13 @@ pnpm check:profile --dry-run
 ```
 
 This writes the Turbo dry graph for the `pnpm check` Turbo task set under
-`.turbo/profiles/`. Run `pnpm check:profile` without `--dry-run` when you want
+`.logs/check-profiles/`. Run `pnpm check:profile` without `--dry-run` when you want
 the same graph snapshot plus wall-clock timing for the full `pnpm check`
 process.
+
+The command reads each leg of `check` as a `pnpm <script>` call. While a leg
+calls turbo directly, it refuses, with or without `--dry-run`, and writes
+nothing.
 
 #### Aggregate gate doctrine
 
