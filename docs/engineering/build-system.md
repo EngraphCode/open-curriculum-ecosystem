@@ -381,21 +381,6 @@ knowledge. Specialised Markdown surfaces retain their owning validators; for
 example, skill or sub-agent definition changes also require their dedicated
 checks.
 
-To inspect the many-process shape without running the full gate, use:
-
-```bash
-pnpm check:profile --dry-run
-```
-
-This writes the Turbo dry graph for the `pnpm check` Turbo task set under
-`.logs/check-profiles/`. Run `pnpm check:profile` without `--dry-run` when you want
-the same graph snapshot plus wall-clock timing for the full `pnpm check`
-process.
-
-The command reads each leg of `check` as a `pnpm <script>` call. While a leg
-calls turbo directly, it refuses, with or without `--dry-run`, and writes
-nothing.
-
 #### Aggregate gate doctrine
 
 - `pnpm check` is executable truth and the only canonical full aggregate
@@ -510,16 +495,30 @@ task-level, `turbo.json`) and remove the clamp.
 
 ### Cached tasks (fast on repeat runs)
 
-| Task                         | Cached | Notes                                                                                |
-| ---------------------------- | ------ | ------------------------------------------------------------------------------------ |
-| `build`                      | ✅     | Rebuilds only when inputs change                                                     |
-| `sdk-codegen`                | ✅     | Regenerates only when _committed_ inputs change                                      |
-| `type-check`                 | ✅     | Re-checks only when source changes                                                   |
-| `lint`                       | ✅     | Re-lints only when source changes                                                    |
-| `test`                       | ✅     | Re-runs only when source/tests change                                                |
-| `test:e2e`                   | ✅     | Re-runs only when e2e tests change                                                   |
-| `test:ui`                    | ✅     | Re-runs only when UI tests change                                                    |
-| `validate-planning-ontology` | ✅     | Re-runs only when `agent-tools`, the planning ontology or the page of themes changes |
+| Task                         | Cached | Notes                                                                    |
+| ---------------------------- | ------ | ------------------------------------------------------------------------ |
+| `build`                      | ✅     | Rebuilds only when inputs change                                         |
+| `sdk-codegen`                | ✅     | Regenerates only when _committed_ inputs change                          |
+| `type-check`                 | ✅     | Re-checks only when source changes                                       |
+| `lint`                       | ✅     | Re-lints only when source changes                                        |
+| `test`                       | ✅     | Re-runs only when source/tests change                                    |
+| `test:e2e`                   | ✅     | Re-runs only when e2e tests change                                       |
+| `test:ui`                    | ✅     | Re-runs only when UI tests change                                        |
+| `validate-planning-ontology` | ✅     | Re-runs only when a file that the planning cases read changes: see below |
+
+### The inputs of `validate-planning-ontology` name what its run reads
+
+The planning cases take minutes, so the task does not hash the whole of
+`agent-tools`: its `inputs` in `turbo.json` name the source files that the run
+imports, its configuration, the planning ontology and the page of themes. The
+workspace packages that it imports are in its hash through `^build`.
+`validate-workspace-config-isolation`, a leg of `repo-validators:check`, compares
+the list with the run: it follows the run's imports and records the files that the
+run opens through its file system, and fails with the name of each one that the
+inputs leave out. It cannot see what an external import opens, so it refuses a new
+one until somebody has added it to the list in `planning-run-reads.ts`. No turbo
+task runs that validator, so no cache replays its verdict. In CI the job
+`planning-ontology` uses no shared cache, so there the cases run every time.
 
 ### A task's declared outputs must cover its full write-set
 
