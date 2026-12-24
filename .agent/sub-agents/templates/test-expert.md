@@ -280,7 +280,7 @@ file's name or directory, decides which tier a test is in.
 | Type | Purpose | Mocks | IO | Naming |
 |------|---------|-------|-----|--------|
 | **E2E check** | Running system behaviour | Minimal, largely around network IO | The system's protocol channel (stdio or HTTP for a server; the browser for a UI) | The workspace's end-to-end directory and the suffix the host declares: protocol and CLI checks in `e2e-tests/`, Playwright-driven checks in the directory the workspace's Playwright config names as its `testDir`; a name, never a classification |
-| **Smoke check** | The shipped form's behaviour, as broad user-interface interactions | NONE | All types | Files under `smoke-tests/` matching the workspace runner's glob, or standalone scripts |
+| **Smoke check** | The shipped form's behaviour, as broad user-interface interactions | NONE | All types | Files under `smoke-tests/` that the workspace's smoke script runs, or standalone scripts |
 
 ### The Critical Distinction
 

@@ -29,8 +29,8 @@ stays untouched. A test never imports a production config loader that
 reads files or the environment. The loader's parsing and validation are proven
 as a pure function over an injected input (the file's text, or an environment
 record passed in). The loader's own read of the file or environment is never
-exercised by a test: it is proven by non-test validation (a validator script's
-own self-proof, run by a CI-gated task) or by an observation made once at cure
+exercised by an in-process test: it is proven by out-of-process proof (a
+validator script's own self-proof, run by a CI-gated task) or by an observation made once at cure
 time and recorded (`testing-strategy.md` §Philosophy).
 
 The application itself is proven in one of two ways, and neither builds it
@@ -43,7 +43,7 @@ item 1). In-process tests use and create no IO
 ([testing-strategy.md](../../.agent/directives/testing-strategy.md) §Philosophy),
 and a listener is a socket, so the listener lives in the separately running
 system. The suites that call `request(app)` on an imported app break that
-invariant: each is a defect, cured by injection or moved to validation, never
+invariant: each is a defect, cured by injection or moved out of process, never
 exempted. See
 [Test File Classification](#test-file-classification).
 
@@ -96,8 +96,8 @@ over its protocol channel and never construct, import or listen on the app
 - Never import a runtime config loader that reads files or the environment
   into a test. Prove its parsing and validation as a pure function over an
   injected input (the file's text, or an environment record passed in). Its
-  own read of the file or environment is never a test's to prove: non-test
-  validation or an observation made once at cure time and recorded proves it.
+  own read of the file or environment is never an in-process test's to prove:
+  out-of-process proof or an observation made once at cure time and recorded proves it.
 - For tests needing multiple configurations (e.g. auth enabled
   vs disabled), create **separate config objects** for each case.
 - Functions like `enableAuthBypass()` that mutate `process.env`

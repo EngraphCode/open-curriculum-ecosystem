@@ -20,13 +20,17 @@ problems — the fix is usually at the product-code level (expose a
 seam, extract a pure function, inject a dependency).
 
 Items 3, 4, 8 and 9 bind every in-process test without exception,
-whatever its file is called: a file that runs imported product code in
-the test process is in-process. An out-of-process test (an E2E check)
-drives a test instance of one of our systems, which only its harness
-boots, over its protocol channel; items 3, 4 and 9 do not reject it for
-that IO, nor item 8 its harness for booting the system
-(`testing-strategy.md` §Philosophy and §Out-of-process checks; owner,
-2026-11-01).
+whatever its file is called. A test is out-of-process (an E2E check) only
+where it drives a separately running test instance of one of our systems
+over its protocol channel; every other test, and any file that runs
+imported product code in the test process, is in-process. Only an E2E
+check's harness boots that system, and the check never manipulates the
+surrounding environment. Items 3, 4 and 9 do not reject it for its IO
+against that instance, nor item 8 its harness for starting that system
+and no other process. Every other item binds it as written, items 5 to 7
+included: only its composition root may read the environment
+(`testing-strategy.md` §Philosophy, §Rules and §Out-of-process checks;
+owner, 2026-11-01).
 
 ## Boundary Immediate Fails
 
@@ -39,7 +43,7 @@ that IO, nor item 8 its harness for booting the system
    test, whether or not the test sets out to prove it. The unit that
    needs it takes a fake injected via DI; any parsing or validation it
    does is proven as a pure function over an injected input; its IO
-   is not a test's to prove. Rationale: imports define the test
+   is not an in-process test's to prove. Rationale: imports define the test
    boundary; a test that imports factory X is coupled to X's behaviour
    and breaks on unrelated refactors of X.
 2. **Test imports a complex test helper it does not own.** If the
@@ -76,7 +80,7 @@ that IO, nor item 8 its harness for booting the system
    is a defect under this item; existing code is evidence of the
    estate and carries no approval
    ([PDR-091](../practice-core/decision-records/PDR-091-precedence-is-not-approval.md)).
-5. **Any test (unit or integration) touches `process.env`.** Reading OR writing `process.env` is prohibited.
+5. **Any test touches `process.env`.** Reading OR writing `process.env` is prohibited.
    Pass literal inputs; do not inherit from shell state.
 6. **Any test touches `process.cwd()`.** A test has no file path to
    anchor (item 4); a path the unit needs is passed in as a literal.

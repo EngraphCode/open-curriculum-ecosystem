@@ -178,7 +178,7 @@ by its `test:e2e`; a Playwright check goes where the workspace's Playwright
 config says (testing-strategy.md §Development Workflow). The name and the
 directory never make a file an E2E check: one that imports product code and
 runs it in the test process is an integration test under the wrong name, and
-may use no IO. The pre-commit hook runs no
+may use no IO other than stdio. The pre-commit hook runs no
 tests and no type-check, so a red spec can be committed. The pre-push hook and CI
 run the `test` task and `test:e2e` alike, so every spec must be green before
 push/merge unless the owner explicitly authorises staged WIP.

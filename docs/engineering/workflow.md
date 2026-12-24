@@ -42,7 +42,7 @@ A protocol or CLI E2E check lives in a `*.e2e.test.ts` file in the workspace's `
 directory and is run by its `test:e2e`. A Playwright check goes where the workspace's
 Playwright config says. The name and the directory never make a file an E2E check: one that
 imports product code and runs it in the test process is an integration test under the wrong
-name, and may use no IO.
+name, and may use no IO other than stdio.
 
 See [Testing Strategy](../../.agent/directives/testing-strategy.md) for full details.
 
