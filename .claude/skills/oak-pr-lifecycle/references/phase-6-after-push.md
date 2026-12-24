@@ -84,8 +84,8 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this after every push to a
   **Declare a round settled, and merge-ready after it, only per the state
   machine's definitions (items 3–4)** — never from a "0 unresolved" moment.
   Bundle every finding from one round into
-  ONE fix push (each push mints a fresh round; per-finding pushes multiply
-  rounds without bound). **Keep the numeric round tally exactly as the
+  ONE fix push (where the repository's rules make pushes open rounds,
+  per-finding pushes multiply them). **Keep the numeric round tally exactly as the
   state machine's item 2 defines it.** When item 2's mechanical step-back
   trigger fires: **STOP
   fix-pushing.** Step back and run concept exploration over the FULL finding

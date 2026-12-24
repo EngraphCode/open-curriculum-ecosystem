@@ -610,7 +610,12 @@ patch-id --verbatim` of each commit's diff from GitHub's compare
    `merge-bot pull-request local-review` (above) and every finding is
    dispositioned on the pull request. A push that changes the content, a
    cure included, unbinds it: where the pull request rests on it alone, the
-   new head needs a new one, and a reason for no review is refused. With no
+   new head needs a new one, and a reason for no review is refused. Where the
+   merge command does not hold the review to the head (a reviewer on GitHub
+   has reviewed too, or the merge is made by another route), the seat records
+   on the pull request the commit the review read and every push since: those
+   pushes carry only cures of its findings, a pure sync or the cure of a red
+   required check, else the new head is reviewed again. With no
    review the door refuses; the seat requests a
    review where its assessment of risk calls for one, and otherwise merges
    with `--no-review-reason-file`. **A reviewer silent
@@ -850,8 +855,8 @@ create` on such a branch exits non-zero with "a pull request for branch …
   it under a bot token registers nothing, though it answers 201, and
   the roster read is ambiguous in both directions (Copilot leaves it the
   moment it starts). Verify via the issue TIMELINE's `review_requested`
-  events, which fire within seconds of the call. Cap identical REST
-  retries at two. Three mechanics of that read (2026-08-11/12): the
+  events, which fire within seconds of the call. Cap identical
+  requests at two. Three mechanics of that read (2026-08-11/12): the
   review lands under `copilot-pull-request-reviewer[bot]`, so watch for
   landings by the observed-login SUBSTRING (`copilot`), never an exact
   login written from memory (an exact-match filter ran silent ten minutes

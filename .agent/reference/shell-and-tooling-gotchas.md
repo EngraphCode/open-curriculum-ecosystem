@@ -674,9 +674,10 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **A seat's scripts take the repository root as an argument and never `cd`**: a foreground
   `cd` moves the session's working directory for every later command (2026-09-27, and again
   2026-10-01).
-- **Copilot's review can start by itself**: GitHub requests it when a pull request is marked
-  ready, and some pushes start one. Read the pull request's reviews and requested reviewers
-  before requesting a leg: an explicit request after an automatic one returns HTTP 422, and a
+- **Copilot's review can start by itself**, where the repository's rules and the organisation's
+  policy make it: when a pull request is marked ready, and on some pushes. Read the pull
+  request's timeline before requesting a leg, since the requested-reviewers list never shows a
+  bot. `merge-bot pull-request request-review` refuses while a review is pending, and a
   duplicate can cost a review round (four records, September 2026).
 - **A workflow re-run keeps the original `github.actor`** and that actor's privileges; it does
   not take the identity of whoever re-ran it (GitHub's contexts reference, read 2026-09-29). A

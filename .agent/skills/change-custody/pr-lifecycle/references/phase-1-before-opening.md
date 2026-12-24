@@ -25,8 +25,8 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    resolving it solo is how approved versions get silently reverted.
 2. **Tree and gates**: working tree clean. A push whose pre-push hook ran has
    already run the full gate suite, so a clean push IS the local-green proof —
-   do not re-run gates just to re-confirm it. A push made with `HUSKY=0` runs
-   no local gate and proves nothing local: the ChatGPT Work cloud profile
+   do not re-run gates just to re-confirm it. A push made with `HUSKY=0` skips
+   the hook's gates and is no local-green proof: the ChatGPT Work cloud profile
    pushes that way (its routing directive names the static checks it reports
    instead), and so does a Claude cloud push made under the fallback the
    owner's 2026-08-31 ruling now is
