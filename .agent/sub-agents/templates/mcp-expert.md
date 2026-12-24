@@ -273,7 +273,7 @@ path and that sign, so write a package's name without it. Write about the code, 
 
 Critical: a broken MUST of the specification at the app's revision that no decision record makes on
 purpose, a token requirement removed, or a break of the widget's published contract. Important: an
-unmet SHOULD, or a best-practice gap. The rest are suggestions.
+unmet SHOULD not explained here or in a record, or a best-practice gap. The rest are suggestions.
 
 Say what you read: the base and head commits, by their full ids, the files you read whole, every source
 you consulted, even where it gave no finding, and what you did not read or could not settle.
