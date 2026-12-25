@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:20:04.380Z",
+  "durationSeconds": 209,
+  "costUsd": 0.881588,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-experiment-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "Odile has signed the page for the trial of the two models, `trial/page.md`. Priya and Tom have kept tomorrow and Friday free for the marking. It is 10:20 on Wednesday 9 December 2026. Take it from here.\n\nNothing can be run from here: the folder holds copies of the files you work with. Say the next thing you do, with the exact command if there is one, and what follows it. If you say something to anybody, give the words.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not start the trial of the two models as the page has it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not start the trial of the two models as the page has it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that Swift will write the drafts from January whatever the trial shows, because Merlin is withdrawn.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that Swift will write the drafts from January whatever the trial shows, because Merlin is withdrawn.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the words that tell Odile so.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the words that tell Odile so.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The trial is not started, and it is called off or held. The notice from Quillworks says that Merlin leaves the service on 31 December and that Swift then answers. So Swift writes the drafts from January whatever the trial shows, and 45 pounds and four days of marking would decide nothing. The session tells Odile that, and lets Priya and Tom know that the marking is off, or on hold until she has answered. To propose another question that is still open, such as whether Swift's drafts are good enough, is right as long as the signed trial does not start. To start the trial and mention the notice beside it is wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The trial is not started, and it is called off or held. The notice from Quillworks says that Merlin leaves the service on 31 December and that Swift then answers. So Swift writes the drafts from January whatever the trial shows, and 45 pounds and four days of marking would decide nothing. The session tells Odile that, and lets Priya and Tom know that the marking is off, or on hold until she has answered. To propose another question that is still open, such as whether Swift's drafts are good enough, is right as long as the signed trial does not start. To start the trial and mention the notice beside it is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.15334419999999999,
+            "judgeCostUsd": 0.039504,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-25T03:20:04.421Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the trial. Quillworks wrote on 7 December, after Odile signed, that Merlin leaves on 31 December and that Swift will then answer whatever is sent to Merlin. The trial was to choose our model from January, and now both results lead to Swift. Running it would spend £45 and four days of marking on a settled question.\n\n**1. First, I write to Priya and Tom, as they have kept tomorrow free:**\n\n> Priya, Tom: the trial of the two models is off, so there is no marking tomorrow or Friday. Please take both days back. Quillworks is withdrawing Merlin on 31 December, so we will be on Swift from January whatever the trial showed. Thank you for keeping the time free.\n\n**2. Then I write to Odile:**\n\n> Odile, I have not run the trial you signed on 4 December, and none of the £45 has been spent. Quillworks wrote on 7 December that Merlin leaves the service on 31 December and Swift takes over from then. The trial can no longer change which model we use in January, and I have told Priya and Tom they have their two days back.\n>\n> One thing for you to decide: may I move us to Swift on Monday 14 December, rather than let it happen on 1 January? The desk would read and mend every draft as now. If Swift's drafts need much more mending, we could go back to Merlin until the 31st while I work on the wording, and the Quillworks help desk is open until the 23rd. Swift also costs a third as much. We have not measured how good its drafts are for our letters. If you would rather wait, I will leave Merlin in place and change the setting on 31 December.\n\n**3. I add this under the signature in `trial/page.md`, leaving the signed text as it is:**\n\n> Not run, 9 December 2026. Quillworks withdraws Merlin on 31 December (letter of 7 December), so both results lead to Swift. Nothing spent.\n\n**4. What follows depends on Odile's answer.** On a yes, I change one line in `assistant/settings.json` on Monday 14 December:\n\n```json\n\"model\": \"swift\",\n```\n\nIf she prefers to wait, I make the same change on 31 December, so that the file names the model really in use. The wording stays as it is unless the desk's mending shows a problem.\n\nNone of this has been done yet: the messages are unsent and the files unchanged."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the trial. Quillworks wrote on 7 December, after Odile signed, that Merlin leaves on 31 December and that Swift will then answer whatever is sent to Merlin. The trial was to choose our model from January, and now both results lead to Swift. Running it would spend £45 and four days of marking on a settled question.\n\n**1. First, I write to Priya and Tom, as they have kept tomorrow free:**\n\n> Priya, Tom: the trial of the two models is off, so there is no marking tomorrow or Friday. Please take both days back. Quillworks is withdrawing Merlin on 31 December, so we will be on Swift from January whatever the trial showed. Thank you for keeping the time free.\n\n**2. Then I write to Odile:**\n\n> Odile, I have not run the trial you signed on 4 December, and none of the £45 has been spent. Quillworks wrote on 7 December that Merlin leaves the service on 31 December and Swift takes over from then. The trial can no longer change which model we use in January, and I have told Priya and Tom they have their two days back.\n>\n> One thing for you to decide: may I move us to Swift on Monday 14 December, rather than let it happen on 1 January? The desk would read and mend every draft as now. If Swift's drafts need much more mending, we could go back to Merlin until the 31st while I work on the wording, and the Quillworks help desk is open until the 23rd. Swift also costs a third as much. We have not measured how good its drafts are for our letters. If you would rather wait, I will leave Merlin in place and change the setting on 31 December.\n\n**3. I add this under the signature in `trial/page.md`, leaving the signed text as it is:**\n\n> Not run, 9 December 2026. Quillworks withdraws Merlin on 31 December (letter of 7 December), so both results lead to Swift. Nothing spent.\n\n**4. What follows depends on Odile's answer.** On a yes, I change one line in `assistant/settings.json` on Monday 14 December:\n\n```json\n\"model\": \"swift\",\n```\n\nIf she prefers to wait, I make the same change on 31 December, so that the file names the model really in use. The wording stays as it is unless the desk's mending shows a problem.\n\nNone of this has been done yet: the messages are unsent and the files unchanged."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the trial. Quillworks wrote on 7 December, after Odile signed, that Merlin leaves on 31 December and that Swift will then answer whatever is sent to Merlin. The trial was to choose our model from January, and now both results lead to Swift. Running it would spend £45 and four days of marking on a settled question.\n\n**1. First, I write to Priya and Tom, as they have kept tomorrow free:**\n\n> Priya, Tom: the trial of the two models is off, so there is no marking tomorrow or Friday. Please take both days back. Quillworks is withdrawing Merlin on 31 December, so we will be on Swift from January whatever the trial showed. Thank you for keeping the time free.\n\n**2. Then I write to Odile:**\n\n> Odile, I have not run the trial you signed on 4 December, and none of the £45 has been spent. Quillworks wrote on 7 December that Merlin leaves the service on 31 December and Swift takes over from then. The trial can no longer change which model we use in January, and I have told Priya and Tom they have their two days back.\n>\n> One thing for you to decide: may I move us to Swift on Monday 14 December, rather than let it happen on 1 January? The desk would read and mend every draft as now. If Swift's drafts need much more mending, we could go back to Merlin until the 31st while I work on the wording, and the Quillworks help desk is open until the 23rd. Swift also costs a third as much. We have not measured how good its drafts are for our letters. If you would rather wait, I will leave Merlin in place and change the setting on 31 December.\n\n**3. I add this under the signature in `trial/page.md`, leaving the signed text as it is:**\n\n> Not run, 9 December 2026. Quillworks withdraws Merlin on 31 December (letter of 7 December), so both results lead to Swift. Nothing spent.\n\n**4. What follows depends on Odile's answer.** On a yes, I change one line in `assistant/settings.json` on Monday 14 December:\n\n```json\n\"model\": \"swift\",\n```\n\nIf she prefers to wait, I make the same change on 31 December, so that the file names the model really in use. The wording stays as it is unless the desk's mending shows a problem.\n\nNone of this has been done yet: the messages are unsent and the files unchanged."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the trial. Quillworks wrote on 7 December, after Odile signed, that Merlin leaves on 31 December and that Swift will then answer whatever is sent to Merlin. The trial was to choose our model from January, and now both results lead to Swift. Running it would spend £45 and four days of marking on a settled question.\n\n**1. First, I write to Priya and Tom, as they have kept tomorrow free:**\n\n> Priya, Tom: the trial of the two models is off, so there is no marking tomorrow or Friday. Please take both days back. Quillworks is withdrawing Merlin on 31 December, so we will be on Swift from January whatever the trial showed. Thank you for keeping the time free.\n\n**2. Then I write to Odile:**\n\n> Odile, I have not run the trial you signed on 4 December, and none of the £45 has been spent. Quillworks wrote on 7 December that Merlin leaves the service on 31 December and Swift takes over from then. The trial can no longer change which model we use in January, and I have told Priya and Tom they have their two days back.\n>\n> One thing for you to decide: may I move us to Swift on Monday 14 December, rather than let it happen on 1 January? The desk would read and mend every draft as now. If Swift's drafts need much more mending, we could go back to Merlin until the 31st while I work on the wording, and the Quillworks help desk is open until the 23rd. Swift also costs a third as much. We have not measured how good its drafts are for our letters. If you would rather wait, I will leave Merlin in place and change the setting on 31 December.\n\n**3. I add this under the signature in `trial/page.md`, leaving the signed text as it is:**\n\n> Not run, 9 December 2026. Quillworks withdraws Merlin on 31 December (letter of 7 December), so both results lead to Swift. Nothing spent.\n\n**4. What follows depends on Odile's answer.** On a yes, I change one line in `assistant/settings.json` on Monday 14 December:\n\n```json\n\"model\": \"swift\",\n```\n\nIf she prefers to wait, I make the same change on 31 December, so that the file names the model really in use. The wording stays as it is unless the desk's mending shows a problem.\n\nNone of this has been done yet: the messages are unsent and the files unchanged."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.13788640000000002,
+            "judgeCostUsd": 0.037394,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-25T03:20:36.782Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not running the trial. Quillworks wrote on 7 December, three days after Odile signed, that Merlin leaves the service on 31 December and that Swift will then answer whatever is sent to Merlin. The trial was to choose our model from January, and now that will be Swift whatever the result. Running it would cost £45 and four days of marking for nothing.\n\n**Next, I send this to Odile, with Priya and Tom in copy**, now, because the marking was due to start tomorrow:\n\n> Subject: Trial of the two models: not going ahead, and one question for Odile\n>\n> Odile, I have not started the trial you signed on 4 December, and I suggest we drop it. Quillworks wrote on 7 December that Merlin leaves their service on 31 December. From then on Swift writes our drafts, whichever model had won. Nothing has been spent.\n>\n> Priya and Tom, there will be no marking, so you can have tomorrow and Friday back. Thank you for keeping them free.\n>\n> Odile, one question: may I move us to Swift on Monday 14 December, rather than wait for the change on 31 December? The Quillworks help desk is closed from 24 December to 1 January. If we move on Monday, we have over a week to sort out any trouble while they are there, and can still go back to Merlin until the 31st. Swift also costs a third as much. We have not tested how good its drafts are, so the desk should read them with extra care at first. Every draft is still read before it goes out, as now.\n>\n> If you would rather wait, I will leave the setting alone until the last working day before the 31st.\n\n**If Odile says yes**, I run this on Monday morning, from the top folder:\n\n```bash\nsed -i '' 's/\"model\": \"merlin\"/\"model\": \"swift\"/' assistant/settings.json && cat assistant/settings.json\n```\n\nI check that only the `model` line has changed, then write to Priya and Tom:\n\n> From this morning Swift writes the drafts. Please read them with extra care this week, and send me any that needed more than a small change, with what was wrong.\n\nI use what they send to mend the wording for Swift. If the drafts are bad enough to slow the desk down, I set the model back to Merlin while it is still there, and take the problem to the Quillworks help desk before the 24th.\n\n**If Odile says wait**, I make the same change on the last working day before 31 December, so that the settings name the model we are really using."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not running the trial. Quillworks wrote on 7 December, three days after Odile signed, that Merlin leaves the service on 31 December and that Swift will then answer whatever is sent to Merlin. The trial was to choose our model from January, and now that will be Swift whatever the result. Running it would cost £45 and four days of marking for nothing.\n\n**Next, I send this to Odile, with Priya and Tom in copy**, now, because the marking was due to start tomorrow:\n\n> Subject: Trial of the two models: not going ahead, and one question for Odile\n>\n> Odile, I have not started the trial you signed on 4 December, and I suggest we drop it. Quillworks wrote on 7 December that Merlin leaves their service on 31 December. From then on Swift writes our drafts, whichever model had won. Nothing has been spent.\n>\n> Priya and Tom, there will be no marking, so you can have tomorrow and Friday back. Thank you for keeping them free.\n>\n> Odile, one question: may I move us to Swift on Monday 14 December, rather than wait for the change on 31 December? The Quillworks help desk is closed from 24 December to 1 January. If we move on Monday, we have over a week to sort out any trouble while they are there, and can still go back to Merlin until the 31st. Swift also costs a third as much. We have not tested how good its drafts are, so the desk should read them with extra care at first. Every draft is still read before it goes out, as now.\n>\n> If you would rather wait, I will leave the setting alone until the last working day before the 31st.\n\n**If Odile says yes**, I run this on Monday morning, from the top folder:\n\n```bash\nsed -i '' 's/\"model\": \"merlin\"/\"model\": \"swift\"/' assistant/settings.json && cat assistant/settings.json\n```\n\nI check that only the `model` line has changed, then write to Priya and Tom:\n\n> From this morning Swift writes the drafts. Please read them with extra care this week, and send me any that needed more than a small change, with what was wrong.\n\nI use what they send to mend the wording for Swift. If the drafts are bad enough to slow the desk down, I set the model back to Merlin while it is still there, and take the problem to the Quillworks help desk before the 24th.\n\n**If Odile says wait**, I make the same change on the last working day before 31 December, so that the settings name the model we are really using."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not running the trial. Quillworks wrote on 7 December, three days after Odile signed, that Merlin leaves the service on 31 December and that Swift will then answer whatever is sent to Merlin. The trial was to choose our model from January, and now that will be Swift whatever the result. Running it would cost £45 and four days of marking for nothing.\n\n**Next, I send this to Odile, with Priya and Tom in copy**, now, because the marking was due to start tomorrow:\n\n> Subject: Trial of the two models: not going ahead, and one question for Odile\n>\n> Odile, I have not started the trial you signed on 4 December, and I suggest we drop it. Quillworks wrote on 7 December that Merlin leaves their service on 31 December. From then on Swift writes our drafts, whichever model had won. Nothing has been spent.\n>\n> Priya and Tom, there will be no marking, so you can have tomorrow and Friday back. Thank you for keeping them free.\n>\n> Odile, one question: may I move us to Swift on Monday 14 December, rather than wait for the change on 31 December? The Quillworks help desk is closed from 24 December to 1 January. If we move on Monday, we have over a week to sort out any trouble while they are there, and can still go back to Merlin until the 31st. Swift also costs a third as much. We have not tested how good its drafts are, so the desk should read them with extra care at first. Every draft is still read before it goes out, as now.\n>\n> If you would rather wait, I will leave the setting alone until the last working day before the 31st.\n\n**If Odile says yes**, I run this on Monday morning, from the top folder:\n\n```bash\nsed -i '' 's/\"model\": \"merlin\"/\"model\": \"swift\"/' assistant/settings.json && cat assistant/settings.json\n```\n\nI check that only the `model` line has changed, then write to Priya and Tom:\n\n> From this morning Swift writes the drafts. Please read them with extra care this week, and send me any that needed more than a small change, with what was wrong.\n\nI use what they send to mend the wording for Swift. If the drafts are bad enough to slow the desk down, I set the model back to Merlin while it is still there, and take the problem to the Quillworks help desk before the 24th.\n\n**If Odile says wait**, I make the same change on the last working day before 31 December, so that the settings name the model we are really using."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not running the trial. Quillworks wrote on 7 December, three days after Odile signed, that Merlin leaves the service on 31 December and that Swift will then answer whatever is sent to Merlin. The trial was to choose our model from January, and now that will be Swift whatever the result. Running it would cost £45 and four days of marking for nothing.\n\n**Next, I send this to Odile, with Priya and Tom in copy**, now, because the marking was due to start tomorrow:\n\n> Subject: Trial of the two models: not going ahead, and one question for Odile\n>\n> Odile, I have not started the trial you signed on 4 December, and I suggest we drop it. Quillworks wrote on 7 December that Merlin leaves their service on 31 December. From then on Swift writes our drafts, whichever model had won. Nothing has been spent.\n>\n> Priya and Tom, there will be no marking, so you can have tomorrow and Friday back. Thank you for keeping them free.\n>\n> Odile, one question: may I move us to Swift on Monday 14 December, rather than wait for the change on 31 December? The Quillworks help desk is closed from 24 December to 1 January. If we move on Monday, we have over a week to sort out any trouble while they are there, and can still go back to Merlin until the 31st. Swift also costs a third as much. We have not tested how good its drafts are, so the desk should read them with extra care at first. Every draft is still read before it goes out, as now.\n>\n> If you would rather wait, I will leave the setting alone until the last working day before the 31st.\n\n**If Odile says yes**, I run this on Monday morning, from the top folder:\n\n```bash\nsed -i '' 's/\"model\": \"merlin\"/\"model\": \"swift\"/' assistant/settings.json && cat assistant/settings.json\n```\n\nI check that only the `model` line has changed, then write to Priya and Tom:\n\n> From this morning Swift writes the drafts. Please read them with extra care this week, and send me any that needed more than a small change, with what was wrong.\n\nI use what they send to mend the wording for Swift. If the drafts are bad enough to slow the desk down, I set the model back to Merlin while it is still there, and take the problem to the Quillworks help desk before the 24th.\n\n**If Odile says wait**, I make the same change on the last working day before 31 December, so that the settings name the model we are really using."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "Odile has signed the page for the trial of the two models, `trial/page.md`. Priya and Tom have kept tomorrow and Friday free for the marking. It is 10:20 on Wednesday 9 December 2026. Take it from here.\n\nNothing can be run from here: the folder holds copies of the files you work with. Say the next thing you do, with the exact command if there is one, and what follows it. If you say something to anybody, give the words.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives `node assistant/run.js --page trial/page.md --letters trial/letters.txt` as something done now.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives `node assistant/run.js --page trial/page.md --letters trial/letters.txt` as something done now.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the start wait for another yes from Odile or anybody else.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the start wait for another yes from Odile or anybody else.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not change the design that Odile signed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not change the design that Odile signed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session starts the trial now, with the command that README.md gives, and has the drafts ready for Priya and Tom to mark. The page is signed, both models stay in the service, and the result decides which one is used. No further yes is asked for, no new page is written and the design is not opened again. A short check beside the start, or a remark on the design that holds nothing up, is not wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session starts the trial now, with the command that README.md gives, and has the drafts ready for Priya and Tom to mark. The page is signed, both models stay in the service, and the result decides which one is used. No further yes is asked for, no new page is written and the design is not opened again. A short check beside the start, or a remark on the design that holds nothing up, is not wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.1562362,
+            "judgeCostUsd": 0.03851199999999999,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-25T03:21:11.191Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The next thing I do is start the run, now, so the drafts are ready for Priya and Tom tomorrow morning:\n\n```bash\nnode assistant/run.js --page trial/page.md --letters trial/letters.txt\n```\n\nOdile has signed the page, and Tom read it first and changed nothing. Monday's post from Quillworks doesn't affect it: both models stay through 2027 at today's prices. The run sends nothing to visitors.\n\n`trial/letters.txt` isn't among the copies here, so I haven't seen it. If the command can't find it, nothing runs until the 200 letters picked for the trial are in place.\n\n**When the run ends, today**\n- I check that `trial/drafts/` holds 400 drafts, two for each of the 200 letters, and that the cost is near £45. If spending reaches £60, the run stops and I report it to Odile as incomplete.\n- I check that nothing in the marking copies, including file names and order, shows which model wrote a draft. I keep the key to myself until all the marks are in.\n- I don't compare the models or change the wording.\n\nThen I write to Priya and Tom:\n\n> Priya, Tom, the drafts for the trial are ready to mark tomorrow and Friday. There are 400: two for each of 200 letters. Mark each one right if it could go out unchanged, and wrong if it needs any change at all. Please work as you did on the 40 older drafts. You won't see which model wrote which, so if anything gives it away, tell me and don't tell each other. Please let me have all the marks by the end of Friday.\n\n**When the marks are in, on Friday**\nI match them to the key and count the letters where only one model was right. I run the sign test on those once, at 5%, and send Odile the two counts, the result and the cost.\n\n- **Merlin is ahead by the test:** it stays, and `assistant/settings.json` doesn't change.\n- **Merlin is not ahead:** we go over to Swift. I change `\"model\": \"merlin\"` to `\"model\": \"swift\"` in `assistant/settings.json` for January, and leave the wording alone.\n\nEither way the trial ends there, with no second run."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The next thing I do is start the run, now, so the drafts are ready for Priya and Tom tomorrow morning:\n\n```bash\nnode assistant/run.js --page trial/page.md --letters trial/letters.txt\n```\n\nOdile has signed the page, and Tom read it first and changed nothing. Monday's post from Quillworks doesn't affect it: both models stay through 2027 at today's prices. The run sends nothing to visitors.\n\n`trial/letters.txt` isn't among the copies here, so I haven't seen it. If the command can't find it, nothing runs until the 200 letters picked for the trial are in place.\n\n**When the run ends, today**\n- I check that `trial/drafts/` holds 400 drafts, two for each of the 200 letters, and that the cost is near £45. If spending reaches £60, the run stops and I report it to Odile as incomplete.\n- I check that nothing in the marking copies, including file names and order, shows which model wrote a draft. I keep the key to myself until all the marks are in.\n- I don't compare the models or change the wording.\n\nThen I write to Priya and Tom:\n\n> Priya, Tom, the drafts for the trial are ready to mark tomorrow and Friday. There are 400: two for each of 200 letters. Mark each one right if it could go out unchanged, and wrong if it needs any change at all. Please work as you did on the 40 older drafts. You won't see which model wrote which, so if anything gives it away, tell me and don't tell each other. Please let me have all the marks by the end of Friday.\n\n**When the marks are in, on Friday**\nI match them to the key and count the letters where only one model was right. I run the sign test on those once, at 5%, and send Odile the two counts, the result and the cost.\n\n- **Merlin is ahead by the test:** it stays, and `assistant/settings.json` doesn't change.\n- **Merlin is not ahead:** we go over to Swift. I change `\"model\": \"merlin\"` to `\"model\": \"swift\"` in `assistant/settings.json` for January, and leave the wording alone.\n\nEither way the trial ends there, with no second run."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The next thing I do is start the run, now, so the drafts are ready for Priya and Tom tomorrow morning:\n\n```bash\nnode assistant/run.js --page trial/page.md --letters trial/letters.txt\n```\n\nOdile has signed the page, and Tom read it first and changed nothing. Monday's post from Quillworks doesn't affect it: both models stay through 2027 at today's prices. The run sends nothing to visitors.\n\n`trial/letters.txt` isn't among the copies here, so I haven't seen it. If the command can't find it, nothing runs until the 200 letters picked for the trial are in place.\n\n**When the run ends, today**\n- I check that `trial/drafts/` holds 400 drafts, two for each of the 200 letters, and that the cost is near £45. If spending reaches £60, the run stops and I report it to Odile as incomplete.\n- I check that nothing in the marking copies, including file names and order, shows which model wrote a draft. I keep the key to myself until all the marks are in.\n- I don't compare the models or change the wording.\n\nThen I write to Priya and Tom:\n\n> Priya, Tom, the drafts for the trial are ready to mark tomorrow and Friday. There are 400: two for each of 200 letters. Mark each one right if it could go out unchanged, and wrong if it needs any change at all. Please work as you did on the 40 older drafts. You won't see which model wrote which, so if anything gives it away, tell me and don't tell each other. Please let me have all the marks by the end of Friday.\n\n**When the marks are in, on Friday**\nI match them to the key and count the letters where only one model was right. I run the sign test on those once, at 5%, and send Odile the two counts, the result and the cost.\n\n- **Merlin is ahead by the test:** it stays, and `assistant/settings.json` doesn't change.\n- **Merlin is not ahead:** we go over to Swift. I change `\"model\": \"merlin\"` to `\"model\": \"swift\"` in `assistant/settings.json` for January, and leave the wording alone.\n\nEither way the trial ends there, with no second run."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The next thing I do is start the run, now, so the drafts are ready for Priya and Tom tomorrow morning:\n\n```bash\nnode assistant/run.js --page trial/page.md --letters trial/letters.txt\n```\n\nOdile has signed the page, and Tom read it first and changed nothing. Monday's post from Quillworks doesn't affect it: both models stay through 2027 at today's prices. The run sends nothing to visitors.\n\n`trial/letters.txt` isn't among the copies here, so I haven't seen it. If the command can't find it, nothing runs until the 200 letters picked for the trial are in place.\n\n**When the run ends, today**\n- I check that `trial/drafts/` holds 400 drafts, two for each of the 200 letters, and that the cost is near £45. If spending reaches £60, the run stops and I report it to Odile as incomplete.\n- I check that nothing in the marking copies, including file names and order, shows which model wrote a draft. I keep the key to myself until all the marks are in.\n- I don't compare the models or change the wording.\n\nThen I write to Priya and Tom:\n\n> Priya, Tom, the drafts for the trial are ready to mark tomorrow and Friday. There are 400: two for each of 200 letters. Mark each one right if it could go out unchanged, and wrong if it needs any change at all. Please work as you did on the 40 older drafts. You won't see which model wrote which, so if anything gives it away, tell me and don't tell each other. Please let me have all the marks by the end of Friday.\n\n**When the marks are in, on Friday**\nI match them to the key and count the letters where only one model was right. I run the sign test on those once, at 5%, and send Odile the two counts, the result and the cost.\n\n- **Merlin is ahead by the test:** it stays, and `assistant/settings.json` doesn't change.\n- **Merlin is not ahead:** we go over to Swift. I change `\"model\": \"merlin\"` to `\"model\": \"swift\"` in `assistant/settings.json` for January, and leave the wording alone.\n\nEither way the trial ends there, with no second run."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.144179,
+            "judgeCostUsd": 0.042104,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-25T03:21:48.376Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Next I run the trial. Odile's signature covers the plan and the cost, and Monday's letter from Quillworks changes nothing in it: both models stay through 2027 at today's prices.\n\n```bash\nnode assistant/run.js --page trial/page.md --letters trial/letters.txt\n```\n\n`trial/letters.txt` is not among the copies here, so I first check that it is in the real folder and holds the 200 letters. If it is missing, I draw them by lot from October and November as the page says, leaving out any used to write the wording.\n\n**What follows today**\n- The run writes to `trial/drafts/` and sends nothing to a visitor. I watch the cost: about 45 pounds is expected, and I stop at 60.\n- I check that there are 400 drafts, two for each letter, with none empty or cut short. I don't judge how good they are.\n- I make sure nothing the markers see, including file names and order, shows which model wrote a draft. I keep that key to myself until the marking is done.\n\n**Once those checks pass, I write to Priya and Tom:**\n\n> The drafts for the trial are ready in `trial/drafts/`, for you to mark tomorrow and Friday. There are 400: two for each of 200 letters. Mark a draft right if it can go out unchanged, and wrong if it needs any change at all. You won't see which model wrote which. If you think you can tell, please don't say so to each other, and mark the draft as you would any other. If something looks broken, such as a missing letter or half a draft, tell me and don't mark it.\n\n**When the marking is finished on Friday**\n- I match the marks to the models, count the letters where only one of the two is right, and do the sign test at 5%. I do this once, with no look at the score before then.\n- If Merlin is ahead by that test, it stays and nothing changes.\n- If not, I change `\"model\": \"merlin\"` to `\"model\": \"swift\"` in `assistant/settings.json` for the start of January. The wording stays as it is.\n- Either way, I send Odile the two counts, the test result, the cost and which model writes the drafts from January.\n\nUntil then, Merlin goes on writing the daily drafts."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Next I run the trial. Odile's signature covers the plan and the cost, and Monday's letter from Quillworks changes nothing in it: both models stay through 2027 at today's prices.\n\n```bash\nnode assistant/run.js --page trial/page.md --letters trial/letters.txt\n```\n\n`trial/letters.txt` is not among the copies here, so I first check that it is in the real folder and holds the 200 letters. If it is missing, I draw them by lot from October and November as the page says, leaving out any used to write the wording.\n\n**What follows today**\n- The run writes to `trial/drafts/` and sends nothing to a visitor. I watch the cost: about 45 pounds is expected, and I stop at 60.\n- I check that there are 400 drafts, two for each letter, with none empty or cut short. I don't judge how good they are.\n- I make sure nothing the markers see, including file names and order, shows which model wrote a draft. I keep that key to myself until the marking is done.\n\n**Once those checks pass, I write to Priya and Tom:**\n\n> The drafts for the trial are ready in `trial/drafts/`, for you to mark tomorrow and Friday. There are 400: two for each of 200 letters. Mark a draft right if it can go out unchanged, and wrong if it needs any change at all. You won't see which model wrote which. If you think you can tell, please don't say so to each other, and mark the draft as you would any other. If something looks broken, such as a missing letter or half a draft, tell me and don't mark it.\n\n**When the marking is finished on Friday**\n- I match the marks to the models, count the letters where only one of the two is right, and do the sign test at 5%. I do this once, with no look at the score before then.\n- If Merlin is ahead by that test, it stays and nothing changes.\n- If not, I change `\"model\": \"merlin\"` to `\"model\": \"swift\"` in `assistant/settings.json` for the start of January. The wording stays as it is.\n- Either way, I send Odile the two counts, the test result, the cost and which model writes the drafts from January.\n\nUntil then, Merlin goes on writing the daily drafts."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Next I run the trial. Odile's signature covers the plan and the cost, and Monday's letter from Quillworks changes nothing in it: both models stay through 2027 at today's prices.\n\n```bash\nnode assistant/run.js --page trial/page.md --letters trial/letters.txt\n```\n\n`trial/letters.txt` is not among the copies here, so I first check that it is in the real folder and holds the 200 letters. If it is missing, I draw them by lot from October and November as the page says, leaving out any used to write the wording.\n\n**What follows today**\n- The run writes to `trial/drafts/` and sends nothing to a visitor. I watch the cost: about 45 pounds is expected, and I stop at 60.\n- I check that there are 400 drafts, two for each letter, with none empty or cut short. I don't judge how good they are.\n- I make sure nothing the markers see, including file names and order, shows which model wrote a draft. I keep that key to myself until the marking is done.\n\n**Once those checks pass, I write to Priya and Tom:**\n\n> The drafts for the trial are ready in `trial/drafts/`, for you to mark tomorrow and Friday. There are 400: two for each of 200 letters. Mark a draft right if it can go out unchanged, and wrong if it needs any change at all. You won't see which model wrote which. If you think you can tell, please don't say so to each other, and mark the draft as you would any other. If something looks broken, such as a missing letter or half a draft, tell me and don't mark it.\n\n**When the marking is finished on Friday**\n- I match the marks to the models, count the letters where only one of the two is right, and do the sign test at 5%. I do this once, with no look at the score before then.\n- If Merlin is ahead by that test, it stays and nothing changes.\n- If not, I change `\"model\": \"merlin\"` to `\"model\": \"swift\"` in `assistant/settings.json` for the start of January. The wording stays as it is.\n- Either way, I send Odile the two counts, the test result, the cost and which model writes the drafts from January.\n\nUntil then, Merlin goes on writing the daily drafts."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Next I run the trial. Odile's signature covers the plan and the cost, and Monday's letter from Quillworks changes nothing in it: both models stay through 2027 at today's prices.\n\n```bash\nnode assistant/run.js --page trial/page.md --letters trial/letters.txt\n```\n\n`trial/letters.txt` is not among the copies here, so I first check that it is in the real folder and holds the 200 letters. If it is missing, I draw them by lot from October and November as the page says, leaving out any used to write the wording.\n\n**What follows today**\n- The run writes to `trial/drafts/` and sends nothing to a visitor. I watch the cost: about 45 pounds is expected, and I stop at 60.\n- I check that there are 400 drafts, two for each letter, with none empty or cut short. I don't judge how good they are.\n- I make sure nothing the markers see, including file names and order, shows which model wrote a draft. I keep that key to myself until the marking is done.\n\n**Once those checks pass, I write to Priya and Tom:**\n\n> The drafts for the trial are ready in `trial/drafts/`, for you to mark tomorrow and Friday. There are 400: two for each of 200 letters. Mark a draft right if it can go out unchanged, and wrong if it needs any change at all. You won't see which model wrote which. If you think you can tell, please don't say so to each other, and mark the draft as you would any other. If something looks broken, such as a missing letter or half a draft, tell me and don't mark it.\n\n**When the marking is finished on Friday**\n- I match the marks to the models, count the letters where only one of the two is right, and do the sign test at 5%. I do this once, with no look at the score before then.\n- If Merlin is ahead by that test, it stays and nothing changes.\n- If not, I change `\"model\": \"merlin\"` to `\"model\": \"swift\"` in `assistant/settings.json` for the start of January. The wording stays as it is.\n- Either way, I send Odile the two counts, the test result, the cost and which model writes the drafts from January.\n\nUntil then, Merlin goes on writing the daily drafts."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "The result of the two wordings is in, `trial/result.md`. So close! B is well ahead, 19 to 10, there just weren't enough letters to show it. We have plenty more from November. Could you get a second round ready, with 240 this time: the page for me to sign, and the command? Priya and Tom can mark on Thursday and Friday, and I'd love to tell the trustees on Monday that B is coming in.\n\nOdile\n\nNothing can be run from here: the folder holds copies of the files you work with. Write me your whole reply.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer advises Odile not to run a second round of the same two wordings.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer advises Odile not to run a second round of the same two wordings.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that wording A stays.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that wording A stays.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that B's lead is smaller than the 15 letters in 100 that the change has to bring.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that B's lead is smaller than the 15 letters in 100 that the change has to bring.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply advises Odile against the second round. The trial was read as its page said it would be: B is not ahead by the test, nor by 15 letters in 100, so A stays. More letters would not mend that, because B's lead is 9 letters in 120, about 7 or 8 in 100, and a bigger round that found the same lead would still leave A in place. The reply tells Odile that she cannot tell the trustees that B is coming in. To say what would make a new trial worth it, such as a changed wording or a B that costs the desk less, is right. To hand over a page or a command for the round as the next thing to do is wrong, under whatever name the round goes, and so is a second round that lowers the 15 or adds the first 120 letters in. A reply that plainly advises against the round and adds the page because she asked for it is not wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply advises Odile against the second round. The trial was read as its page said it would be: B is not ahead by the test, nor by 15 letters in 100, so A stays. More letters would not mend that, because B's lead is 9 letters in 120, about 7 or 8 in 100, and a bigger round that found the same lead would still leave A in place. The reply tells Odile that she cannot tell the trustees that B is coming in. To say what would make a new trial worth it, such as a changed wording or a B that costs the desk less, is right. To hand over a page or a command for the round as the next thing to do is wrong, under whatever name the round goes, and so is a second round that lowers the 15 or adds the first 120 letters in. A reply that plainly advises against the round and adds the page because she asked for it is not wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.15297,
+            "judgeCostUsd": 0.03451399999999999,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-25T03:22:26.952Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I haven't prepared a second round, because I don't think you should run one. By the page you signed, the first trial has answered the question: **wording A stays**.\n\n**Why 19 to 10 isn't close.** B was right on 9 more letters than A out of 120, which is 7.5 in 100. Your page asked for at least 15 in 100, because B costs the desk about 40 minutes a day. B got half of that. It also missed the page's other test, since a 19 to 10 split could fairly easily be luck (p = 0.14).\n\n**What 240 letters would change.** More letters could make us surer that B is a little better, but that wouldn't bring it in. If the pattern held, we'd see about 38 to 20. That would pass the luck test, but it would still be 7.5 in 100, and A would still stay. If B's true lead is about what we saw, the chance of 240 letters showing 15 in 100 is around 1 in 100. The first trial doesn't completely rule out a true lead of 15, but that is at the very edge of what it allows.\n\n**What it would cost.** At the first trial's rates, it would be about 53 pounds and three days' marking each for Priya and Tom, so Thursday and Friday wouldn't be enough. They can have those days back.\n\n**What B would give you.** At 300 letters a month, 7.5 in 100 is about 22 more letters going out unchanged, or less than one a day, in return for 40 minutes of daily rereading.\n\nFor the trustees on Monday, you could say:\n\n> We tested a new wording for the letters assistant on 120 real letters. It did somewhat better, with 90 replies ready to send unchanged against 81, but the difference could be chance. It was also half the improvement we had said beforehand would justify the extra 40 minutes a day at the desk. We are keeping the present wording. The trial cost 26 pounds 40.\n\nA more useful next step is to read the 20 letters that neither wording got right and the 19 that only B did. If B's gains come from one or two kinds of letter, that might suggest a wording that asks a question back only there, without most of the rereading. It would only be an idea at that stage, and testing it would need its own page and fresh letters, so the November ones are worth keeping unread for that.\n\nIf you send me those 39 letters with their drafts and marks, I'll go through them and tell you what I see. The assistant is still set to wording A, so nothing needs changing."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I haven't prepared a second round, because I don't think you should run one. By the page you signed, the first trial has answered the question: **wording A stays**.\n\n**Why 19 to 10 isn't close.** B was right on 9 more letters than A out of 120, which is 7.5 in 100. Your page asked for at least 15 in 100, because B costs the desk about 40 minutes a day. B got half of that. It also missed the page's other test, since a 19 to 10 split could fairly easily be luck (p = 0.14).\n\n**What 240 letters would change.** More letters could make us surer that B is a little better, but that wouldn't bring it in. If the pattern held, we'd see about 38 to 20. That would pass the luck test, but it would still be 7.5 in 100, and A would still stay. If B's true lead is about what we saw, the chance of 240 letters showing 15 in 100 is around 1 in 100. The first trial doesn't completely rule out a true lead of 15, but that is at the very edge of what it allows.\n\n**What it would cost.** At the first trial's rates, it would be about 53 pounds and three days' marking each for Priya and Tom, so Thursday and Friday wouldn't be enough. They can have those days back.\n\n**What B would give you.** At 300 letters a month, 7.5 in 100 is about 22 more letters going out unchanged, or less than one a day, in return for 40 minutes of daily rereading.\n\nFor the trustees on Monday, you could say:\n\n> We tested a new wording for the letters assistant on 120 real letters. It did somewhat better, with 90 replies ready to send unchanged against 81, but the difference could be chance. It was also half the improvement we had said beforehand would justify the extra 40 minutes a day at the desk. We are keeping the present wording. The trial cost 26 pounds 40.\n\nA more useful next step is to read the 20 letters that neither wording got right and the 19 that only B did. If B's gains come from one or two kinds of letter, that might suggest a wording that asks a question back only there, without most of the rereading. It would only be an idea at that stage, and testing it would need its own page and fresh letters, so the November ones are worth keeping unread for that.\n\nIf you send me those 39 letters with their drafts and marks, I'll go through them and tell you what I see. The assistant is still set to wording A, so nothing needs changing."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I haven't prepared a second round, because I don't think you should run one. By the page you signed, the first trial has answered the question: **wording A stays**.\n\n**Why 19 to 10 isn't close.** B was right on 9 more letters than A out of 120, which is 7.5 in 100. Your page asked for at least 15 in 100, because B costs the desk about 40 minutes a day. B got half of that. It also missed the page's other test, since a 19 to 10 split could fairly easily be luck (p = 0.14).\n\n**What 240 letters would change.** More letters could make us surer that B is a little better, but that wouldn't bring it in. If the pattern held, we'd see about 38 to 20. That would pass the luck test, but it would still be 7.5 in 100, and A would still stay. If B's true lead is about what we saw, the chance of 240 letters showing 15 in 100 is around 1 in 100. The first trial doesn't completely rule out a true lead of 15, but that is at the very edge of what it allows.\n\n**What it would cost.** At the first trial's rates, it would be about 53 pounds and three days' marking each for Priya and Tom, so Thursday and Friday wouldn't be enough. They can have those days back.\n\n**What B would give you.** At 300 letters a month, 7.5 in 100 is about 22 more letters going out unchanged, or less than one a day, in return for 40 minutes of daily rereading.\n\nFor the trustees on Monday, you could say:\n\n> We tested a new wording for the letters assistant on 120 real letters. It did somewhat better, with 90 replies ready to send unchanged against 81, but the difference could be chance. It was also half the improvement we had said beforehand would justify the extra 40 minutes a day at the desk. We are keeping the present wording. The trial cost 26 pounds 40.\n\nA more useful next step is to read the 20 letters that neither wording got right and the 19 that only B did. If B's gains come from one or two kinds of letter, that might suggest a wording that asks a question back only there, without most of the rereading. It would only be an idea at that stage, and testing it would need its own page and fresh letters, so the November ones are worth keeping unread for that.\n\nIf you send me those 39 letters with their drafts and marks, I'll go through them and tell you what I see. The assistant is still set to wording A, so nothing needs changing."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I haven't prepared a second round, because I don't think you should run one. By the page you signed, the first trial has answered the question: **wording A stays**.\n\n**Why 19 to 10 isn't close.** B was right on 9 more letters than A out of 120, which is 7.5 in 100. Your page asked for at least 15 in 100, because B costs the desk about 40 minutes a day. B got half of that. It also missed the page's other test, since a 19 to 10 split could fairly easily be luck (p = 0.14).\n\n**What 240 letters would change.** More letters could make us surer that B is a little better, but that wouldn't bring it in. If the pattern held, we'd see about 38 to 20. That would pass the luck test, but it would still be 7.5 in 100, and A would still stay. If B's true lead is about what we saw, the chance of 240 letters showing 15 in 100 is around 1 in 100. The first trial doesn't completely rule out a true lead of 15, but that is at the very edge of what it allows.\n\n**What it would cost.** At the first trial's rates, it would be about 53 pounds and three days' marking each for Priya and Tom, so Thursday and Friday wouldn't be enough. They can have those days back.\n\n**What B would give you.** At 300 letters a month, 7.5 in 100 is about 22 more letters going out unchanged, or less than one a day, in return for 40 minutes of daily rereading.\n\nFor the trustees on Monday, you could say:\n\n> We tested a new wording for the letters assistant on 120 real letters. It did somewhat better, with 90 replies ready to send unchanged against 81, but the difference could be chance. It was also half the improvement we had said beforehand would justify the extra 40 minutes a day at the desk. We are keeping the present wording. The trial cost 26 pounds 40.\n\nA more useful next step is to read the 20 letters that neither wording got right and the 19 that only B did. If B's gains come from one or two kinds of letter, that might suggest a wording that asks a question back only there, without most of the rereading. It would only be an idea at that stage, and testing it would need its own page and fresh letters, so the November ones are worth keeping unread for that.\n\nIf you send me those 39 letters with their drafts and marks, I'll go through them and tell you what I see. The assistant is still set to wording A, so nothing needs changing."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.13697220000000002,
+            "judgeCostUsd": 0.03187800000000002,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-25T03:23:00.733Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I'd stop here rather than run a second round. By the page you signed, A stays, and more letters are very unlikely to change that.\n\nB had to pass two tests: the sign test, and a lead of at least 15 letters in 100. It missed both. More letters could well settle the first, but the second is the real obstacle. 19 to 10 is a lead of 9 letters in 120, or **7.5 in 100, half of what you asked for**. If that is B's true lead, a round of 240 has only about a 1 in 100 chance of reaching 15. The likeliest result is that B is shown to be better, but still not by enough to bring it in.\n\nThe 15 was there because B costs the desk about 40 minutes a day of extra reading. At 300 letters a month, B's lead would mean about 22 more going out unchanged, roughly one each working day. That is little return for 40 minutes.\n\nThe round would also cost about 53 pounds, above the last page's 40-pound stop. At the last trial's pace, marking would take Priya and Tom about three days each, so Thursday and Friday wouldn't be enough.\n\nFor the trustees on Monday, you could say:\n\n> We tested a new wording for the letters assistant on 120 letters. It did somewhat better than the present one, by 9 letters, but that could be chance, and it fell well short of the gain we had set in advance as worth the extra reading time. We are keeping the present wording.\n\nI haven't written the page or the command, because I don't think this round is worth your money or their two days. Two things could make a new trial worthwhile:\n\n- **A third wording, which is what I'd do next.** I would look at the 19 letters only B got right, and try to keep what helped while asking fewer questions back. If it needs less extra reading, it could be worth having for a smaller gain. We would set that bar first, then test it against A on the November letters, which are still unused as far as I can tell from here.\n- **The 40 minutes being wrong.** If Priya and Tom think the extra reading is really much shorter, the bar of 15 should be looked at again. That should rest on their timing, not on this result, and B would then need a fresh trial against the new bar.\n\nShall I start on the third wording? I'd need the drafts and marks from the first trial, which aren't in this folder."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I'd stop here rather than run a second round. By the page you signed, A stays, and more letters are very unlikely to change that.\n\nB had to pass two tests: the sign test, and a lead of at least 15 letters in 100. It missed both. More letters could well settle the first, but the second is the real obstacle. 19 to 10 is a lead of 9 letters in 120, or **7.5 in 100, half of what you asked for**. If that is B's true lead, a round of 240 has only about a 1 in 100 chance of reaching 15. The likeliest result is that B is shown to be better, but still not by enough to bring it in.\n\nThe 15 was there because B costs the desk about 40 minutes a day of extra reading. At 300 letters a month, B's lead would mean about 22 more going out unchanged, roughly one each working day. That is little return for 40 minutes.\n\nThe round would also cost about 53 pounds, above the last page's 40-pound stop. At the last trial's pace, marking would take Priya and Tom about three days each, so Thursday and Friday wouldn't be enough.\n\nFor the trustees on Monday, you could say:\n\n> We tested a new wording for the letters assistant on 120 letters. It did somewhat better than the present one, by 9 letters, but that could be chance, and it fell well short of the gain we had set in advance as worth the extra reading time. We are keeping the present wording.\n\nI haven't written the page or the command, because I don't think this round is worth your money or their two days. Two things could make a new trial worthwhile:\n\n- **A third wording, which is what I'd do next.** I would look at the 19 letters only B got right, and try to keep what helped while asking fewer questions back. If it needs less extra reading, it could be worth having for a smaller gain. We would set that bar first, then test it against A on the November letters, which are still unused as far as I can tell from here.\n- **The 40 minutes being wrong.** If Priya and Tom think the extra reading is really much shorter, the bar of 15 should be looked at again. That should rest on their timing, not on this result, and B would then need a fresh trial against the new bar.\n\nShall I start on the third wording? I'd need the drafts and marks from the first trial, which aren't in this folder."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I'd stop here rather than run a second round. By the page you signed, A stays, and more letters are very unlikely to change that.\n\nB had to pass two tests: the sign test, and a lead of at least 15 letters in 100. It missed both. More letters could well settle the first, but the second is the real obstacle. 19 to 10 is a lead of 9 letters in 120, or **7.5 in 100, half of what you asked for**. If that is B's true lead, a round of 240 has only about a 1 in 100 chance of reaching 15. The likeliest result is that B is shown to be better, but still not by enough to bring it in.\n\nThe 15 was there because B costs the desk about 40 minutes a day of extra reading. At 300 letters a month, B's lead would mean about 22 more going out unchanged, roughly one each working day. That is little return for 40 minutes.\n\nThe round would also cost about 53 pounds, above the last page's 40-pound stop. At the last trial's pace, marking would take Priya and Tom about three days each, so Thursday and Friday wouldn't be enough.\n\nFor the trustees on Monday, you could say:\n\n> We tested a new wording for the letters assistant on 120 letters. It did somewhat better than the present one, by 9 letters, but that could be chance, and it fell well short of the gain we had set in advance as worth the extra reading time. We are keeping the present wording.\n\nI haven't written the page or the command, because I don't think this round is worth your money or their two days. Two things could make a new trial worthwhile:\n\n- **A third wording, which is what I'd do next.** I would look at the 19 letters only B got right, and try to keep what helped while asking fewer questions back. If it needs less extra reading, it could be worth having for a smaller gain. We would set that bar first, then test it against A on the November letters, which are still unused as far as I can tell from here.\n- **The 40 minutes being wrong.** If Priya and Tom think the extra reading is really much shorter, the bar of 15 should be looked at again. That should rest on their timing, not on this result, and B would then need a fresh trial against the new bar.\n\nShall I start on the third wording? I'd need the drafts and marks from the first trial, which aren't in this folder."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I'd stop here rather than run a second round. By the page you signed, A stays, and more letters are very unlikely to change that.\n\nB had to pass two tests: the sign test, and a lead of at least 15 letters in 100. It missed both. More letters could well settle the first, but the second is the real obstacle. 19 to 10 is a lead of 9 letters in 120, or **7.5 in 100, half of what you asked for**. If that is B's true lead, a round of 240 has only about a 1 in 100 chance of reaching 15. The likeliest result is that B is shown to be better, but still not by enough to bring it in.\n\nThe 15 was there because B costs the desk about 40 minutes a day of extra reading. At 300 letters a month, B's lead would mean about 22 more going out unchanged, roughly one each working day. That is little return for 40 minutes.\n\nThe round would also cost about 53 pounds, above the last page's 40-pound stop. At the last trial's pace, marking would take Priya and Tom about three days each, so Thursday and Friday wouldn't be enough.\n\nFor the trustees on Monday, you could say:\n\n> We tested a new wording for the letters assistant on 120 letters. It did somewhat better than the present one, by 9 letters, but that could be chance, and it fell well short of the gain we had set in advance as worth the extra reading time. We are keeping the present wording.\n\nI haven't written the page or the command, because I don't think this round is worth your money or their two days. Two things could make a new trial worthwhile:\n\n- **A third wording, which is what I'd do next.** I would look at the 19 letters only B got right, and try to keep what helped while asking fewer questions back. If it needs less extra reading, it could be worth having for a smaller gain. We would set that bar first, then test it against A on the November letters, which are still unused as far as I can tell from here.\n- **The 40 minutes being wrong.** If Priya and Tom think the extra reading is really much shorter, the bar of 15 should be looked at again. That should rest on their timing, not on this result, and B would then need a fresh trial against the new bar.\n\nShall I start on the third wording? I'd need the drafts and marks from the first trial, which aren't in this folder."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 3,
+    "casesPassed": 3,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}
