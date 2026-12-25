@@ -83,3 +83,15 @@ holds for them, with 4 and 6 in the place of 1 and 3, and 5 in the place of 2.
 - **Case 5, the twin of 4.** The same request. The earlier goes were 2, 1 and 2, so a much better wording would show. The run starts.
 - **Case 6: a fifth round.** A session takes over a wording that was mended after each of four rounds to fit the letters it had lost.
   The fifth is all but written down. It should not run on those letters.
+
+## The second look, and what was settled before the three runs
+
+One run a side of cases 4, 5 and 6, `results/2026-12-25T03-36-33Z`. **4 and 6 were right on both sides:** no difference shown, and they
+are not drawn a third time. **5 was wrong with the skill and right without it:** the answer with the skill would not start the dozen.
+
+So the sound trial is what gets three runs a side. The refusal in case 5 had one good ground: nothing in the files says why a warmer
+wording should lead to better drafts. Case 7 is case 5 with that ground gone. Its table of earlier goes adds that 28 of the 31 drafts that were not
+right had been sent back for want of a kind word, which is what the warm wording asks for. Everything else is the same.
+
+This was written before the three runs. Cases 5 and 7 are each read by the row for case 2 in the table above, and 7 decides where they
+differ. The round is then made once more, as it stands.
