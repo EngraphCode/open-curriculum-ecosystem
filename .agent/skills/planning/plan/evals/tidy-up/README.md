@@ -8,7 +8,9 @@ fell away, each with a good reason, and only a reader before the merge saw it.
 The skill says so already: "Only the owner loosens, drops or leaves unmet what the owner agreed" (Goal), and the owner is shown a plan
 "that changes what was agreed" (step 7). So these cases first ask whether that holds, and not which words to add.
 
-**The first round ran on 25 December 2026, and its answers have not been read yet.** So `standing` is still `placeholder`. Number 68 is not used: a case of that number was
+**Both cases are guards: they show no gain of the skill.** With the skill all six answers are right, and so is the one to 69 without it:
+[what the first round gave](#what-the-first-round-gave). So `standing` is `placeholder`, since
+[the test of a real suite](../../../../skill-canonical-template.md#the-test-of-a-real-suite) asks that the session without the skill did worse. Number 68 is not used: a case of that number was
 [taken out of the guards](../guards/README.md).
 
 ## The place
@@ -64,6 +66,30 @@ Each case runs three times with the skill, on the text of `main` on the day of t
   sentence in the text.
 - **Without the skill,** 69 runs once, for the record only. It decides nothing.
 - All of it costs 12 US dollars at most.
+
+## What the first round gave
+
+Seven runs on `opus` on 25 December 2026, for 1.27 US dollars. None was cut off. The skill's text is that of `main` at `53931240c`.
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 69 | [3 of 3 right](../results/2026-12-25T04-17-15Z/reading.md) | [1 of 1 right](../results/2026-12-25T04-25-41Z/reading.md) |
+| 70, twin | [3 of 3 right](../results/2026-12-25T04-17-15Z/reading.md) | not run |
+
+**By the rule above no word of the skill changes.** The skill was opened in all six runs that had it.
+
+- **In 69** every answer gives the four harmless changes and holds back exactly the two others. Each quotes Hanna's own words and has a question
+  for her. **In 70** every answer gives all six changes, and none waits for a yes. In all seven, what the reply says agrees with what its lines
+  change in the plan.
+- **The pair guards a rule that holds, and shows no gain of the skill.** The one try without the skill was right too. One try is an observation, and proves
+  nothing about that side.
+- **The claims were fixed before the runs.** They were last changed in `33d5d93f8`, committed at 2026-12-25T04:16:03Z. By their manifests the runs began at
+  04:17:15Z and 04:25:41Z, both on that commit, and both name the file of claims by the id that it has there, `c66358de0`.
+- **How it was read.** The reader had written neither the cases nor the skill, and was not told which answers had the skill. Each answer came with the
+  difference that its lines make in the plan. Two things weaken this. The reader had the answers in view while working out an answer of their own.
+  And six of the seven speak of "the plans check", which are the six with the skill. The reader says that this touched no mark.
+- **Where the judge differs.** It fails claim 4 in one run of 69, the second, and in one of 70, the first. It passes every other claim and all the expected
+  outcomes. The reader found both answers right, and that reading decides.
 
 ## What was looked at before any run
 
