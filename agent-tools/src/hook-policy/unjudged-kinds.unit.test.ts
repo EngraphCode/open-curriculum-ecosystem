@@ -57,14 +57,14 @@ describe('tellOnceOver', () => {
   it('tells once for one build and its kinds, and again for another of either', () => {
     const marker = markerIn({});
 
-    expect(tellOnceOver('build 1', marker)(['a'])).toBe(true);
-    expect(tellOnceOver('build 1', marker)(['a'])).toBe(false);
-    expect(tellOnceOver('build 1', marker)(['a', 'b'])).toBe(true);
-    expect(tellOnceOver('build 2', marker)(['a', 'b'])).toBe(true);
-    expect(tellOnceOver('build 2', marker)(['a', 'b'])).toBe(false);
+    expect(tellOnceOver({ ...marker, build: () => 1 })(['a'])).toBe(true);
+    expect(tellOnceOver({ ...marker, build: () => 1 })(['a'])).toBe(false);
+    expect(tellOnceOver({ ...marker, build: () => 1 })(['a', 'b'])).toBe(true);
+    expect(tellOnceOver({ ...marker, build: () => 2 })(['a', 'b'])).toBe(true);
+    expect(tellOnceOver({ ...marker, build: () => 2 })(['a', 'b'])).toBe(false);
   });
 
   it('tells, and does not throw, where the marker can be neither read nor written', () => {
-    expect(tellOnceOver('build', { read: refuse, write: refuse })(['a'])).toBe(true);
+    expect(tellOnceOver({ build: refuse, read: refuse, write: refuse })(['a'])).toBe(true);
   });
 });

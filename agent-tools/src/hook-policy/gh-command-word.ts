@@ -143,6 +143,15 @@ function stepWrapper(cursor: Cursor, name: string, valued: ReadonlySet<string>):
   cursor.at += TAKES_OPERAND.has(name) ? 1 : 0;
 }
 
+/** Whether the word is one that only a shell acts on; `lockf` starts a program, so behind it the word changes nothing. */
+function isLostOnLockf(cursor: Cursor): boolean {
+  const text = textAt(cursor);
+  return (
+    cursor.wrapper === 'lockf' &&
+    (ASSIGNMENT.test(text) || DECLARES.has(text) || /^(?:cd|pushd|popd|unset)$/u.test(text))
+  );
+}
+
 /** Step past the word at the cursor where it stands before the command word; `false` at the command word. */
 function step(cursor: Cursor): boolean {
   const text = textAt(cursor);
@@ -185,11 +194,11 @@ export function readCommandWord(segment: readonly ShellWord[], state: ShellState
     appendsArgs: false,
     wrapper: '',
   };
-  while (cursor.at < cursor.words.length && step(cursor)) {
+  while (cursor.at < cursor.words.length && !isLostOnLockf(cursor) && step(cursor)) {
     // Each step moves the cursor on.
   }
   return {
-    name: basename(textAt(cursor)) || cursor.wrapper,
+    name: (isLostOnLockf(cursor) ? '' : basename(textAt(cursor))) || cursor.wrapper,
     args: cursor.words.slice(cursor.at + 1),
     before: cursor.words.slice(0, cursor.at),
     token: cursor.token,

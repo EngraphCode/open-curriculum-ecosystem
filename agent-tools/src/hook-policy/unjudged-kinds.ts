@@ -37,12 +37,13 @@ export function unjudgedKindsNote(kinds: readonly string[], checkout: string): s
     `[hook-policy] The guard of the checkout ${JSON.stringify(checkout)} was built before its ` +
     `policy: it does not judge entries of the kind ${kinds.join(', ')}, and judges every other. ` +
     'To end this, run `pnpm agent-tools:build` at the top of that checkout; where others share it, ' +
-    'tell your coordinator instead. This is said once.'
+    'tell your coordinator instead.'
   );
 }
 
-/** Where the guard keeps what it told last. */
+/** Where the guard keeps what it told last, and which build this is. */
 interface Marker {
+  readonly build: () => number;
   readonly read: () => string | undefined;
   readonly write: (text: string) => void;
 }
@@ -60,14 +61,14 @@ function attempt<T>(act: () => T): T | undefined {
 export type TellOnce = (kinds: readonly string[]) => boolean;
 
 /** Tell once over a marker; where it cannot be kept, the kinds are told again. */
-export function tellOnceOver(build: string, marker: Marker): TellOnce {
+export function tellOnceOver({ build, read, write }: Marker): TellOnce {
   return (kinds) => {
-    const told = JSON.stringify([build, ...kinds]);
-    if (attempt(marker.read) === told) {
+    const told = JSON.stringify([attempt(build), ...kinds]);
+    if (attempt(read) === told) {
       return false;
     }
     attempt(() => {
-      marker.write(told);
+      write(told);
     });
     return true;
   };
@@ -79,16 +80,14 @@ const MARKER = '.claude/logs/guard-unjudged-kinds.json';
 /** Tell once for each build of this module, with the marker in the checkout on disk. */
 export function diskTellOnce(checkout: string): TellOnce {
   const path = join(checkout, MARKER);
-  return (kinds) => {
-    const build = attempt(() => String(statSync(fileURLToPath(import.meta.url)).mtimeMs)) ?? '';
-    return tellOnceOver(build, {
-      read: () => readFileSync(path, 'utf8'),
-      write: (text) => {
-        mkdirSync(dirname(path), { recursive: true });
-        writeFileSync(path, text);
-      },
-    })(kinds);
-  };
+  return tellOnceOver({
+    build: () => statSync(fileURLToPath(import.meta.url)).mtimeMs,
+    read: () => readFileSync(path, 'utf8'),
+    write: (text) => {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, text);
+    },
+  });
 }
 
 /** What a request tells of the policy it is judged by. */
