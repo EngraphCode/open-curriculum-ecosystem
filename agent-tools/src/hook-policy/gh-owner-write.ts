@@ -101,8 +101,12 @@ function writesUnnamed(command: CommandWord, level: Level): boolean {
 
 function levelHolds(segments: Segments, outer: Level, test: CommandTest): boolean {
   let level: Level = { ...outer, names: namesWithin(outer.names) };
+  // The folders are followed once for the whole level, and only where a test asks for one.
+  let placed: ReturnType<typeof placedCommands> | undefined;
+  const folderAt = (at: number) =>
+    (placed ??= placedCommands(segments, outer.folder()))[at]?.folder;
   for (const [at, words] of segments.entries()) {
-    level = { ...level, folder: () => placedCommands(segments, outer.folder())[at]?.folder };
+    level = { ...level, folder: () => folderAt(at) };
     const command = readCommandWord(words, level);
     if (test(command, level) || nestedHolds(words, command, level, test)) {
       return true;

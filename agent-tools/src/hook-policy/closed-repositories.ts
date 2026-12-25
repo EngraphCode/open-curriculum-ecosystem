@@ -83,16 +83,24 @@ export function closedRepositoriesOf(
 ): ClosedRepositories {
   let read: ReturnType<typeof readNames> | undefined;
   const names = () => (read ??= readNames(repoRoot, probe));
+  const known = new Map<string, boolean>();
+  const namesOneIn = (folder: string): boolean => {
+    const closed = names();
+    return (
+      closed !== 'unreadable' &&
+      closed.size > 0 &&
+      remotesOf(folder, probe).some((name) => closed.has(name))
+    );
+  };
   return {
     names,
     hasRemoteIn: (folder) => {
-      const closed = names();
-      return (
-        folder !== undefined &&
-        closed !== 'unreadable' &&
-        closed.size > 0 &&
-        remotesOf(folder, probe).some((name) => closed.has(name))
-      );
+      if (folder === undefined) {
+        return false;
+      }
+      const has = known.get(folder) ?? namesOneIn(folder);
+      known.set(folder, has);
+      return has;
     },
   };
 }
