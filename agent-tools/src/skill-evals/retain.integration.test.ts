@@ -7,7 +7,7 @@
  * received. No real filesystem.
  */
 
-import { err, ok, unwrapErr } from '@oaknational/result';
+import { err, ok, unwrapErr, unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { retainEvidence } from './retain.js';
@@ -46,5 +46,43 @@ describe('retainEvidence', () => {
       ['evidence/answers/case-01.with.1.md', 'merged\n'],
     ]);
     expect(removed).toEqual([]);
+  });
+
+  it('keeps a script the agent wrote as plain text: its path first, then the script, scrubbed and otherwise unchanged', () => {
+    const kept = new Map<string, string>();
+    const script = '#!/bin/sh\nset -e\ncd /work/plugin\n';
+    const path = 'src/home/page/commands.sh';
+    const seams: SkillEvalsSeams = {
+      ...refusingSeams(),
+      readText: (from) => ok(from.endsWith('.jsonl') ? TRACE : script),
+      openSealed: () => ok(undefined),
+      listFiles: () => ok([path]),
+      writeText: (target, content) => {
+        kept.set(target, content);
+        return ok(undefined);
+      },
+      removeDir: () => ok(undefined),
+    };
+    const written = unwrapOrThrow(
+      retainEvidence(
+        {
+          seams,
+          outDir: 'evidence',
+          replacements: [{ from: '/work/plugin', to: '<plugin>' }],
+          writes: new Map([['case-01', [path]]]),
+        },
+        {
+          costUsd: 0,
+          cases: [
+            { name: 'case-01', arms: { with: [{ tracePath: `${SCAFFOLD}/out/trace.jsonl` }] } },
+          ],
+        },
+      ),
+    );
+    const target = 'files/case-01.with.1/write-01.txt';
+    expect(written).toEqual([{ caseName: 'case-01', arm: 'with', run: 1, path, kept: target }]);
+    expect(kept.get(`evidence/${target}`)).toBe(
+      `The file \`${path}\` as this run left it:\n\n#!/bin/sh\nset -e\ncd <plugin>\n`,
+    );
   });
 });
