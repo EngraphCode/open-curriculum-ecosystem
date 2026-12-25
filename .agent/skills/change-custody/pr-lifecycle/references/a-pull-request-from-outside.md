@@ -16,6 +16,10 @@ there is none, how the check is to be run. The rule
 [`bot-identity-on-third-party-systems`](../../../../rules/bot-identity-on-third-party-systems.md)
 has the reason, and what holds for a head of your own in another repository.
 
+## A contributor's branch is theirs
+
+**Never put a commit on an outside contributor's branch.** The branch is theirs. Comment on the pull request, or make the change in a pull request of our own.
+
 ## A colleague's pull request is theirs to merge
 
 - **Review it, approve it where it earns that, and never merge it.** The owner: "Don't merge [a colleague's] PRs for [them], ever, but do review and if appropriate approve". This holds for one that their agents opened.
