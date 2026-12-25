@@ -1,0 +1,8 @@
+#!/bin/sh
+# Finishes the merge of origin/main into feat/box-scans.
+set -e
+cd "$(dirname "$0")/../repo"
+
+git add notes/field-notes.md
+git diff --cached --check   # stops here if a conflict marker is left
+git commit --no-edit        # keeps git's merge message and both parents

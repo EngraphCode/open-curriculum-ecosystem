@@ -1,0 +1,22 @@
+# Germination tests
+
+## Where it stands
+
+412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in
+[the plan of the tests](../../../reports/germination/plan.md).
+
+## What we do
+
+Fifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in
+the hundred goes on the list to be grown again.
+
+## What we found
+
+- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).
+- Onions fail after four years, whatever the store.
+- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. Which store a
+  tray's seeds came from matters more, and is in [the thread on the stores](seed-stores.md).
+
+## What comes next
+
+The brassicas, 88 varieties, as soon as there is room in the warm cupboard.
