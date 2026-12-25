@@ -25,9 +25,14 @@ address given as a context is refused.
   A file with a fault in one stage does not reach the next, so mending it can show
   more. Links are looked up only once the ids of every file can be read.
 
-- **Ids.** A file's `id` is a random UUID in lower case. A part inside it has an
-  `id` such as `"#c1"`, in quotes. Another file reaches the first by its bare
-  `id`, and the part by `<id>#c1`.
+- **Ids.** A file's `id`, and the `id` of every part inside it, is a UUID of version 7
+  in lower case. A part with no `id` is refused. An id is found by itself, whichever
+  file it stands in, so no two things of any files may have one id.
+- **Marks.** The program gives each file a mark of its text: the first 15 hexadecimal
+  digits of a SHA-256, with `id`, `version` and `agreed` left out and white space
+  collapsed. So a version can be told from the text that it is a version of.
+- **Records.** A file given as `isRecord` may have any headings. Its title is read, and
+  its sections are not.
 - **Links.** A link by `id` to a plan, or to a part of one, that no file gives is
   refused as `links-nowhere`. That is all the loader looks up. Text that is no
   such id, such as an id short of one character or a file's name, reaches the
@@ -47,8 +52,7 @@ address given as a context is refused.
   item or in a quotation. So one of these that is on no list is not refused, and its
   text is counted in the page's size. A fenced block or a comment that is never closed is
   refused, as `unclosed-block`, since it would hide every heading after it.
-- **Text before the first heading** is in the page's size, and in no section and
-  no digest.
+- **Text before the first heading** is in the page's size, and in no section.
 - **A limit.** Under a numbered item, a fence that opens and closes at different
   indents can be misread.
 - **Groups.** A field that the context gives fields of its own, by a scoped

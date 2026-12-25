@@ -6,10 +6,12 @@ import { loadFrontMatter, type FrontMatterOptions, type PlanText } from './index
 const BASE = 'https://example.test/plans/';
 const TERM = 'https://example.test/plans#';
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
-const ONE = '11111111-1111-4111-8111-11111111111a';
-const TWO = '22222222-2222-4222-8222-22222222222b';
-const THREE = '33333333-3333-4333-8333-33333333333c';
-const NOBODY = '99999999-9999-4999-8999-99999999999d';
+const ONE = '11111111-1111-7111-8111-11111111111a';
+const TWO = '22222222-2222-7222-8222-22222222222b';
+const THREE = '33333333-3333-7333-8333-33333333333c';
+const NOBODY = '99999999-9999-7999-8999-99999999999d';
+const FIRST = 'aaaaaaaa-aaaa-7aaa-8aaa-aaaaaaaaaaaa';
+const SECOND = 'bbbbbbbb-bbbb-7bbb-8bbb-bbbbbbbbbbbb';
 
 const CONTEXT = {
   '@version': 1.1,
@@ -44,14 +46,12 @@ const CONTEXT = {
   lines: `${TERM}lines`,
   characters: `${TERM}characters`,
   page_heading: `${TERM}pageHeading`,
-  page_summary: `${TERM}pageHasSummary`,
-  held_in: {
-    '@id': `${TERM}heldIn`,
-    '@type': '@id',
-    '@context': { '@base': 'https://example.test/repositories/' },
-  },
-  empty: `${TERM}empty`,
-  digest: `${TERM}digest`,
+  page_summary: `${TERM}summary`,
+  content_mark: `${TERM}contentMark`,
+  front_matter_characters: `${TERM}frontMatterCharacters`,
+  id_before: `${TERM}idBefore`,
+  read_from: `${TERM}readFrom`,
+  file_path: `${TERM}filePath`,
   Job: `${TERM}job`,
   'Who gains': `${TERM}whoGains`,
 };
@@ -87,80 +87,91 @@ async function graphOf(...files: readonly PlanText[]): Promise<{
   return result.ok ? result.value : { quads: [], origins: new Map() };
 }
 
+/** What a plan with these fields says of its own text. */
+async function markOf(...fields: readonly string[]): Promise<string | undefined> {
+  const { quads } = await graphOf(plan(ONE, ...fields));
+  return statementsOf(quads, `${BASE}${ONE}`).find((line) => line.startsWith('contentMark'));
+}
+
 describe('loadFrontMatter, on files with no fault', () => {
-  it('keeps "#c1" of two files apart, and reaches each from a third file', async () => {
+  it('addresses a part by its own id, and reaches it from another file', async () => {
     const { quads } = await graphOf(
-      plan(ONE, 'criteria: [{ id: "#c1", text: First }]'),
-      plan(TWO, 'criteria: [{ id: "#c1", text: Second }]'),
-      plan(THREE, `serves: ${ONE}`, `advances: ["${ONE}#c1", "${TWO}#c1"]`),
+      plan(ONE, `criteria: [{ id: ${FIRST}, text: First }]`),
+      plan(TWO, `serves: ${ONE}`, `advances: [${FIRST}]`),
     );
 
-    expect(statementsOf(quads, `${BASE}${ONE}#c1`)).toStrictEqual(['text First']);
-    expect(statementsOf(quads, `${BASE}${TWO}#c1`)).toStrictEqual(['text Second']);
-    expect(statementsOf(quads, `${BASE}${ONE}`)).toContain(`criteria ${BASE}${ONE}#c1`);
-    expect(statementsOf(quads, `${BASE}${THREE}`)).toEqual(
-      expect.arrayContaining([
-        `serves ${BASE}${ONE}`,
-        `advances ${BASE}${ONE}#c1`,
-        `advances ${BASE}${TWO}#c1`,
-      ]),
+    expect(statementsOf(quads, `${BASE}${FIRST}`)).toStrictEqual(['text First']);
+    expect(statementsOf(quads, `${BASE}${ONE}`)).toContain(`criteria ${BASE}${FIRST}`);
+    expect(statementsOf(quads, `${BASE}${TWO}`)).toEqual(
+      expect.arrayContaining([`serves ${BASE}${ONE}`, `advances ${BASE}${FIRST}`]),
     );
   });
 
   it('gives the fields, the repository and the facts of the page', async () => {
     const { quads } = await graphOf(plan(ONE, 'title: The terms', 'kind: new work'));
     const statements = statementsOf(quads, `${BASE}${ONE}`);
-    const job = quads.find((quad) => quad.predicate.value === `${TERM}job`)?.object.value ?? '';
 
     expect(statements).toEqual(
       expect.arrayContaining([
         `${RDF_TYPE} ${TERM}Plan`,
         'title The terms',
         `kind ${TERM}newWork`,
-        'heldIn https://example.test/repositories/alpha',
+        'readFrom alpha',
+        'filePath 1.md',
+        'job Build it.',
         'lines 4',
         'characters 18',
       ]),
     );
-    expect(statementsOf(quads, job)).toEqual(
-      expect.arrayContaining(['empty false', expect.stringMatching(/^digest [0-9a-f]{64}$/u)]),
-    );
   });
 
-  it('gives the heading of a page that has one, and whether it has a summary', async () => {
+  it('gives the heading of a page that has one, and what stands under it', async () => {
     const opened = plan(ONE);
     const text = opened.text.replace('## Job', '# The terms\n\nWhat they are.\n\n## Job');
     const { quads } = await graphOf({ ...opened, text }, plan(TWO));
 
     expect(statementsOf(quads, `${BASE}${ONE}`)).toEqual(
-      expect.arrayContaining(['pageHeading The terms', 'pageHasSummary true']),
+      expect.arrayContaining(['pageHeading The terms', 'summary What they are.']),
     );
     expect(
-      statementsOf(quads, `${BASE}${TWO}`).filter((line) => line.startsWith('page')),
-    ).toStrictEqual(['pageHasSummary false']);
+      statementsOf(quads, `${BASE}${TWO}`).filter((line) => /^(?:page|summary)/u.test(line)),
+    ).toStrictEqual(['summary ']);
   });
 
-  it('keeps the nameless parts of two files apart, and says which file each came from', async () => {
-    const { quads, origins } = await graphOf(
-      plan(ONE, 'criteria: [{ proofs: [{ shows: A }] }]'),
-      plan(TWO, 'criteria: [{ proofs: [{ shows: B }] }]'),
+  it('says which file each part came from', async () => {
+    const { origins } = await graphOf(
+      plan(ONE, `criteria: [{ id: ${FIRST}, text: One }]`),
+      plan(TWO, `criteria: [{ id: ${SECOND}, text: Two }]`),
     );
-    const originOf = (shows: string): string | undefined => {
-      const proofs = quads.filter((quad) => quad.object.value === shows);
-      return proofs.map((quad) => origins.get(quad.subject.value)?.path).join();
-    };
 
-    expect(originOf('A')).toBe('1.md');
-    expect(originOf('B')).toBe('2.md');
-    expect(origins.get(`${BASE}${ONE}`)).toStrictEqual({ repository: 'alpha', path: '1.md' });
+    expect(origins.get(`${BASE}${FIRST}`)).toStrictEqual({ repository: 'alpha', path: '1.md' });
+    expect(origins.get(`${BASE}${SECOND}`)?.path).toBe('2.md');
   });
 
-  it('says where a part with no field of its own came from', async () => {
-    const { quads, origins } = await graphOf(plan(ONE, 'serves: {}', 'criteria: [{ id: "#c1" }]'));
-    const serves = quads.find((quad) => quad.predicate.value === `${TERM}serves`);
+  it('marks a text, and gives another mark to another text alone', async () => {
+    const mark = await markOf('title: One');
 
-    expect(origins.get(serves?.object.value ?? '')?.path).toBe('1.md');
-    expect(origins.get(`${BASE}${ONE}#c1`)?.path).toBe('1.md');
+    expect(mark).toMatch(/^contentMark [0-9a-f]{15}$/u);
+    expect(await markOf('title:   One')).toBe(mark);
+    expect(await markOf('title: Two')).not.toBe(mark);
+  });
+
+  it('tells the title of a record, and nothing of its other headings', async () => {
+    const text = `---\nid: ${ONE}\ntype: Plan\n---\n\n# A choice\n\n## Context\n\nWhy.\n`;
+    const { quads } = await graphOf({ repository: 'alpha', path: '1.md', text, isRecord: true });
+
+    expect(statementsOf(quads, `${BASE}${ONE}`)).toStrictEqual([
+      `${RDF_TYPE} ${TERM}Plan`,
+      'filePath 1.md',
+      'pageHeading A choice',
+      'readFrom alpha',
+    ]);
+  });
+
+  it('gives the id that the file had before, where the caller knows of one', async () => {
+    const { quads } = await graphOf({ ...plan(ONE), idBefore: TWO });
+
+    expect(statementsOf(quads, `${BASE}${ONE}`)).toContain(`idBefore ${TWO}`);
   });
 
   it.each([
@@ -195,10 +206,14 @@ describe('loadFrontMatter, on files with no fault', () => {
 
   it('takes a name by its nearest meaning, where one is a group and the other is not', async () => {
     const { quads } = await graphOf(
-      plan(ONE, 'taken_by: { role: Implementer }', 'criteria: [{ id: "#c1", taken_by: Reviewer }]'),
+      plan(
+        ONE,
+        `taken_by: { id: ${SECOND}, role: Implementer }`,
+        `criteria: [{ id: ${FIRST}, taken_by: Reviewer }]`,
+      ),
     );
 
-    expect(statementsOf(quads, `${BASE}${ONE}#c1`)).toStrictEqual(['takenByText Reviewer']);
+    expect(statementsOf(quads, `${BASE}${FIRST}`)).toStrictEqual(['takenByText Reviewer']);
   });
 
   it('gives an empty graph for no file', async () => {
@@ -212,19 +227,24 @@ describe('loadFrontMatter, on files with no fault', () => {
 describe('loadFrontMatter, on files with a fault', () => {
   it.each([
     ['an unknown key', 'foo: 1', 'unknown-key', 'foo'],
-    ['an unknown key, nested', 'criteria: [{ id: "#c1", foo: { a: 1 } }]', 'unknown-key', 'foo'],
+    ['an unknown key, nested', `criteria: [{ id: ${FIRST}, foo: [1] }]`, 'unknown-key', 'foo'],
     ['a web address as a context', '"@context": https://example.test/c', 'unknown-key', '@context'],
     [
       'a web address as a context, nested',
-      'criteria: [{ "@context": https://example.test/c, text: One }]',
+      `criteria: [{ id: ${FIRST}, "@context": https://example.test/c, text: One }]`,
       'unknown-key',
       '@context',
     ],
-    ['a key that only the program adds', 'digest: abc', 'program-key', 'digest'],
+    ['a key that only the program adds', 'read_from: abc', 'program-key', 'read_from'],
     ['a heading typed as a field', 'Job: Build it', 'heading-as-field', 'Job'],
     ['a word with a space that is on no list', 'kind: old work', 'bad-value', 'kind'],
-    ['a type that can be no address', 'criteria: [{ type: Some thing }]', 'bad-value', 'type'],
-    ['a type that is a number', 'criteria: [{ type: 3 }]', 'bad-value', 'type'],
+    [
+      'a type that can be no address',
+      `criteria: [{ id: ${FIRST}, type: Some thing }]`,
+      'bad-value',
+      'type',
+    ],
+    ['a type that is a number', `criteria: [{ id: ${FIRST}, type: 3 }]`, 'bad-value', 'type'],
     ['an address with a character it cannot hold', 'serves: "http://x><b"', 'bad-value', 'serves'],
     ['a file name with a square bracket', 'serves: plan[1].md', 'bad-value', 'serves'],
     ['a percent sign that begins no code', 'state: 50%', 'bad-value', 'state'],
@@ -243,15 +263,25 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a text where a group belongs', 'taken_by: Implementer', 'bad-value', 'taken_by'],
     ['a number where a group belongs', 'closed: 5', 'bad-value', 'closed'],
     ['a boolean where a group belongs', 'closed: true', 'bad-value', 'closed'],
-    ['a text in a list of groups', 'criteria: [{ text: One }, Two]', 'bad-value', 'criteria'],
-    ['such a text, nested', 'criteria: [{ id: "#c1", proofs: seen }]', 'bad-value', 'proofs'],
+    [
+      'a text in a list of groups',
+      `criteria: [{ id: ${FIRST}, text: One }, Two]`,
+      'bad-value',
+      'criteria',
+    ],
+    ['such a text, nested', `criteria: [{ id: ${FIRST}, proofs: seen }]`, 'bad-value', 'proofs'],
     ['an empty map where a group belongs', 'taken_by: {}', 'bad-value', 'taken_by'],
     ['an empty map where a list of groups belongs', 'criteria: {}', 'bad-value', 'criteria'],
-    ['an empty map in a list of groups', 'criteria: [{ text: One }, {}]', 'bad-value', 'criteria'],
-    ['such a map, nested', 'criteria: [{ id: "#c1", proofs: {} }]', 'bad-value', 'proofs'],
+    [
+      'an empty map in a list of groups',
+      `criteria: [{ id: ${FIRST}, text: One }, {}]`,
+      'bad-value',
+      'criteria',
+    ],
+    ['such a map, nested', `criteria: [{ id: ${FIRST}, proofs: {} }]`, 'bad-value', 'proofs'],
     ['a value left empty', 'closed:', 'bad-value', 'closed'],
     ['an empty list that leaves no trace', 'closed: []', 'bad-value', 'closed'],
-    ['such a list, nested', 'criteria: [{ id: "#c1", proofs: [] }]', 'bad-value', 'proofs'],
+    ['such a list, nested', `criteria: [{ id: ${FIRST}, proofs: [] }]`, 'bad-value', 'proofs'],
     ['a link to no plan', `serves: ${NOBODY}`, 'links-nowhere', 'serves'],
     [
       'a link to no plan, in upper case',
@@ -259,12 +289,21 @@ describe('loadFrontMatter, on files with a fault', () => {
       'links-nowhere',
       'serves',
     ],
-    ['a link to no part of a plan', `advances: ["${ONE}#c9"]`, 'links-nowhere', 'advances'],
-    ['a link to no part of its own plan', 'advances: ["#c9"]', 'links-nowhere', 'advances'],
     ['a link in a list of lists', `stages: [["${ONE}"], ["${NOBODY}"]]`, 'links-nowhere', 'stages'],
-    ['a part whose id is no fragment', 'criteria: [{ id: c1 }]', 'bad-id', 'id'],
-    ['a part whose id holds a space', 'criteria: [{ id: "#c 1" }]', 'bad-id', 'id'],
-    ['an id twice in one file', 'criteria: [{ id: "#c1" }, { id: "#c1" }]', 'duplicate-id', '#c1'],
+    ['a part with no id', 'criteria: [{ text: One }]', 'bad-id', 'id'],
+    ['a part whose id is a name', 'criteria: [{ id: "#c1" }]', 'bad-id', 'id'],
+    [
+      'a part whose id is a random UUID',
+      'criteria: [{ id: 99999999-9999-4999-8999-99999999999d }]',
+      'bad-id',
+      'id',
+    ],
+    [
+      'an id twice in one file',
+      `criteria: [{ id: ${FIRST} }, { id: ${FIRST} }]`,
+      'duplicate-id',
+      FIRST,
+    ],
   ])('refuses %s, naming the file and the key', async (_name, field, name, key) => {
     const result = await loadFrontMatter([plan(ONE, field)], OPTIONS);
 
@@ -278,7 +317,7 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a word that the processor drops', 'state: "@foo"', 'state "@foo" is on no list'],
     [
       'a type that is on no list',
-      'criteria: [{ type: Work Plan }]',
+      `criteria: [{ id: ${FIRST}, type: Work Plan }]`,
       'type "Work Plan" is on no list',
     ],
     ['a day that no month has', 'taken_on: 2026-02-30', 'taken_on "2026-02-30" is not a real'],
@@ -302,7 +341,7 @@ describe('loadFrontMatter, on files with a fault', () => {
   });
 
   it('says which fields a group has, at the line of the text that stands for it', async () => {
-    const lines = ['criteria:', '  - text: One', '  - Two', 'taken_by: Implementer'];
+    const lines = ['criteria:', `  - id: ${FIRST}`, '  - Two', 'taken_by: Implementer'];
     const result = await loadFrontMatter([plan(ONE, ...lines)], OPTIONS);
 
     expect(result.ok ? [] : result.error.map(({ message }) => message)).toStrictEqual([
@@ -348,13 +387,11 @@ describe('loadFrontMatter, on files with a fault', () => {
   it('takes a repository named with its owner', async () => {
     const { quads } = await graphOf({ ...plan(ONE), repository: 'owner/.git-hub_1' });
 
-    expect(statementsOf(quads, `${BASE}${ONE}`)).toContain(
-      'heldIn https://example.test/repositories/owner/.git-hub_1',
-    );
+    expect(statementsOf(quads, `${BASE}${ONE}`)).toContain('readFrom owner/.git-hub_1');
   });
 
   it('names each broken link of a list, with its own line', async () => {
-    const broken = [`${NOBODY}#c1`, NOBODY];
+    const broken = [SECOND, NOBODY];
     const lines = ['advances:', `  - ${broken[0]}`, `  - ${ONE}`, `  - ${broken[1]}`];
     const result = await loadFrontMatter([plan(ONE, ...lines)], OPTIONS);
 
@@ -365,7 +402,7 @@ describe('loadFrontMatter, on files with a fault', () => {
   });
 
   it('names an unknown key once, at its own line, whatever it holds', async () => {
-    const lines = ['foo:', '  - { title: One }', '  - { title: Two }'];
+    const lines = ['foo:', `  - { id: ${FIRST}, title: One }`, `  - { id: ${SECOND}, title: Two }`];
     const result = await loadFrontMatter([plan(ONE, ...lines)], OPTIONS);
 
     expect(result.ok ? [] : result.error.map(({ message }) => message)).toStrictEqual([
@@ -378,6 +415,7 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['climbs out of the base', 'id: ../x'],
     ['is a number', 'id: 12'],
     ['is in upper case', `id: ${ONE.toUpperCase()}`],
+    ['is a random UUID', 'id: 99999999-9999-4999-8999-99999999999d'],
   ])('refuses a plan whose id %s', async (_name, field) => {
     expect(await loadFrontMatter([file('a.md', field)], OPTIONS)).toMatchObject({
       ok: false,
@@ -417,6 +455,18 @@ describe('loadFrontMatter, on files with a fault', () => {
     const [first, second] = result.ok ? [] : result.error.map(({ message }) => message);
     expect(first).toContain('beta/b.md');
     expect(second).toContain('alpha/a.md');
+  });
+
+  it('refuses an id that a plan and a part of another plan both have', async () => {
+    const files = [plan(ONE), plan(TWO, `criteria: [{ id: ${ONE} }]`)];
+
+    expect(await loadFrontMatter(files, OPTIONS)).toMatchObject({
+      ok: false,
+      error: [
+        { name: 'duplicate-id', key: ONE, path: '1.md' },
+        { name: 'duplicate-id', key: ONE, path: '2.md' },
+      ],
+    });
   });
 
   it('gives the faults of every file, and calls no link broken that it could not look up', async () => {

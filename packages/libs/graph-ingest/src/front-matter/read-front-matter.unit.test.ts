@@ -35,7 +35,7 @@ describe('readFrontMatter', () => {
             },
           ],
         },
-        page: { lines: 4, sections: [{ heading: 'Job', empty: false }] },
+        page: { lines: 4, sections: [{ heading: 'Job', text: 'Text.' }] },
       },
     });
   });
@@ -208,9 +208,11 @@ describe('readFrontMatter', () => {
     'characters',
     'page_heading',
     'page_summary',
-    'held_in',
-    'empty',
-    'digest',
+    'content_mark',
+    'front_matter_characters',
+    'id_before',
+    'read_from',
+    'file_path',
   ])('refuses %s, which only the program adds, at any depth', (key) => {
     const fault = { ok: false, error: [{ name: 'program-key', key }] };
 

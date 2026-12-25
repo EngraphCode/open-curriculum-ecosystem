@@ -8,23 +8,16 @@ function pageText(...lines: readonly string[]): string {
   return `${lines.join('\n')}\n`;
 }
 
-/** The facts of a page that is expected to have no fault. */
-function digestOf(page: string): string | undefined {
-  const result = readPageFacts(page, HEADINGS);
-  expect(result.ok ? [] : result.error).toStrictEqual([]);
-  return result.ok ? result.value.sections[0]?.digest : undefined;
-}
-
 describe('readPageFacts', () => {
-  it('gives each level-two heading in order, and whether its section is empty', () => {
+  it('gives each level-two heading in order, with the text under it', () => {
     const page = pageText('## Job', '', 'Build it.', '', '### A part', '', '## Who gains', '');
 
     expect(readPageFacts(page, HEADINGS)).toMatchObject({
       ok: true,
       value: {
         sections: [
-          { heading: 'Job', empty: false },
-          { heading: 'Who gains', empty: true },
+          { heading: 'Job', text: 'Build it.\n\n### A part' },
+          { heading: 'Who gains', text: '' },
         ],
       },
     });
@@ -37,17 +30,17 @@ describe('readPageFacts', () => {
   ])('calls a section empty that holds only %s', (_name, lines) => {
     expect(readPageFacts(pageText('## Job', ...lines), HEADINGS)).toMatchObject({
       ok: true,
-      value: { sections: [{ empty: true }] },
+      value: { sections: [{ text: '' }] },
     });
   });
 
   it.each([
-    ['text beside a comment', ['<!-- to do --> Build it.']],
-    ['a fenced block alone', ['```', '### not a heading', '```']],
-  ])('calls a section filled that holds %s', (_name, lines) => {
+    ['text beside a comment', ['<!-- to do --> Build it.'], 'Build it.'],
+    ['a fenced block alone', ['```', '### not a heading', '```'], '```\n### not a heading\n```'],
+  ])('gives the text of a section that holds %s', (_name, lines, text) => {
     expect(readPageFacts(pageText('## Job', ...lines), HEADINGS)).toMatchObject({
       ok: true,
-      value: { sections: [{ empty: false }] },
+      value: { sections: [{ text }] },
     });
   });
 
@@ -58,7 +51,7 @@ describe('readPageFacts', () => {
   ])('reads a heading with %s as Markdown does', (_name, line) => {
     expect(readPageFacts(pageText(line, 'Build it.'), HEADINGS)).toMatchObject({
       ok: true,
-      value: { sections: [{ heading: 'Job', empty: false }] },
+      value: { sections: [{ heading: 'Job', text: 'Build it.' }] },
     });
   });
 
@@ -67,7 +60,7 @@ describe('readPageFacts', () => {
 
     expect(readPageFacts(page, HEADINGS)).toMatchObject({
       ok: true,
-      value: { sections: [{ heading: 'Job', empty: true }] },
+      value: { sections: [{ heading: 'Job', text: '' }] },
     });
   });
 
@@ -96,19 +89,29 @@ describe('readPageFacts', () => {
   });
 
   it.each([
-    ['a summary under it', ['# The terms', '', 'What they are.'], 'The terms', true],
-    ['nothing under it', ['# The terms', ''], 'The terms', false],
-    ['only a comment under it', ['# The terms', '<!-- to do -->'], 'The terms', false],
-    ['only lower headings under it', ['# The terms', '### A part'], 'The terms', false],
-    ['only a second one under it', ['# The terms', '# Notes'], 'The terms', false],
-    ['only a bare one under it', ['# The terms', '#'], 'The terms', false],
-    ['a fenced block under it', ['# The terms', '```', '# A comment', '```'], 'The terms', true],
-    ['a comment above it', ['<!--', '# Draft', '-->', '', '# The terms'], 'The terms', false],
-    ['hashes at its end', ['# The terms ##'], 'The terms', false],
-    ['text above it', ['Read this.', '# The terms'], undefined, true],
-    ['text after a comment above it', ['<!-- a --> Read this.', '# The terms'], undefined, true],
-    ['a lower heading above it', ['### A part', '# The terms'], undefined, false],
-    ['no words', ['#', '', 'What they are.'], undefined, true],
+    ['a summary under it', ['# The terms', '', 'What they are.'], 'The terms', 'What they are.'],
+    ['nothing under it', ['# The terms', ''], 'The terms', ''],
+    ['only a comment under it', ['# The terms', '<!-- to do -->'], 'The terms', ''],
+    ['only lower headings under it', ['# The terms', '### A part'], 'The terms', ''],
+    ['only a second one under it', ['# The terms', '# Notes'], 'The terms', ''],
+    ['only a bare one under it', ['# The terms', '#'], 'The terms', ''],
+    [
+      'a fenced block under it',
+      ['# The terms', '```', '# A comment', '```'],
+      'The terms',
+      '```\n# A comment\n```',
+    ],
+    ['a comment above it', ['<!--', '# Draft', '-->', '', '# The terms'], 'The terms', ''],
+    ['hashes at its end', ['# The terms ##'], 'The terms', ''],
+    ['text above it', ['Read this.', '# The terms'], undefined, 'Read this.'],
+    [
+      'text after a comment above it',
+      ['<!-- a --> Read this.', '# The terms'],
+      undefined,
+      'Read this.',
+    ],
+    ['a lower heading above it', ['### A part', '# The terms'], undefined, ''],
+    ['no words', ['#', '', 'What they are.'], undefined, 'What they are.'],
   ])('reads a title heading with %s', (_name, lines, heading, summary) => {
     expect(readPageFacts(pageText('', ...lines, '## Job', 'Build it.'), HEADINGS)).toMatchObject({
       ok: true,
@@ -119,20 +122,18 @@ describe('readPageFacts', () => {
   it('reads the opening of a page with no section, and none from inside a section', () => {
     expect(readPageFacts(pageText('# The terms', 'What they are.'), HEADINGS)).toMatchObject({
       ok: true,
-      value: { heading: 'The terms', summary: true },
+      value: { heading: 'The terms', summary: 'What they are.' },
     });
     expect(readPageFacts(pageText('## Job', '# The terms', 'Text.'), HEADINGS)).toMatchObject({
       ok: true,
-      value: { heading: undefined, summary: false },
+      value: { heading: undefined, summary: '' },
     });
   });
 
-  it('gives one digest to a text whose white space alone differs, and another to another text', () => {
-    const digest = digestOf(pageText('## Job', 'Build it  now.'));
-
-    expect(digest).toMatch(/^[0-9a-f]{64}$/u);
-    expect(digestOf(pageText('## Job', '', 'Build', 'it now.', ''))).toBe(digest);
-    expect(digestOf(pageText('## Job', 'Build it later.'))).not.toBe(digest);
+  it('takes any headings, and any twice, where none are given', () => {
+    expect(readPageFacts(pageText('## Context', 'a', '## Context'), undefined)).toMatchObject({
+      ok: true,
+    });
   });
 
   it('counts every line, comments too, and characters as a reader does', () => {
@@ -147,7 +148,7 @@ describe('readPageFacts', () => {
   it('counts nothing in a file that ends with its front matter', () => {
     expect(readPageFacts('', HEADINGS)).toStrictEqual({
       ok: true,
-      value: { lines: 0, characters: 0, heading: undefined, summary: false, sections: [] },
+      value: { lines: 0, characters: 0, heading: undefined, summary: '', sections: [] },
     });
   });
 

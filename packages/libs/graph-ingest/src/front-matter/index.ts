@@ -10,6 +10,7 @@
  */
 
 export { loadFrontMatter } from './load-front-matter.js';
+export { PLAN_FILE_ERROR_NAMES } from './types.js';
 export type {
   FrontMatterError,
   FrontMatterGraph,

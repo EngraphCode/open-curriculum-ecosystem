@@ -14,6 +14,10 @@ export interface PlanText {
   /** The file's path from that root. It is passed through and never read. */
   readonly path: string;
   readonly text: string;
+  /** The id that this file had before, there or where it was moved from, where that is known. */
+  readonly idBefore?: string;
+  /** True for a file that is no plan, whose page may have any headings. */
+  readonly isRecord?: boolean;
 }
 
 export interface FrontMatterOptions {
@@ -34,9 +38,7 @@ export interface PlanOrigin {
 export interface FrontMatterGraph {
   readonly quads: readonly Quad[];
   /**
-   * The file of every subject, and of every part that is only pointed to, by
-   * its value. A nameless part is among them, by its label. The labels are
-   * unique in one graph, and differ from one run to the next.
+   * The file of every subject, by its address.
    */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
 }
@@ -83,20 +85,24 @@ interface Caused {
  *
  * `unclosed-block` is a fenced block or a comment without its end.
  */
-export type PlanFileErrorName =
-  | 'no-front-matter'
-  | 'bad-front-matter'
-  | 'second-front-matter'
-  | 'bad-id'
-  | 'duplicate-id'
-  | 'unknown-key'
-  | 'program-key'
-  | 'heading-as-field'
-  | 'bad-value'
-  | 'links-nowhere'
-  | 'unknown-heading'
-  | 'repeated-heading'
-  | 'unclosed-block';
+export type PlanFileErrorName = (typeof PLAN_FILE_ERROR_NAMES)[number];
+
+/** The names of them all, so that a caller can hold itself to a case of each. */
+export const PLAN_FILE_ERROR_NAMES = [
+  'no-front-matter',
+  'bad-front-matter',
+  'second-front-matter',
+  'bad-id',
+  'duplicate-id',
+  'unknown-key',
+  'program-key',
+  'heading-as-field',
+  'bad-value',
+  'links-nowhere',
+  'unknown-heading',
+  'repeated-heading',
+  'unclosed-block',
+] as const;
 
 /** A fault in one file, before the file is named beside it. */
 export interface PlanFault extends Caused {

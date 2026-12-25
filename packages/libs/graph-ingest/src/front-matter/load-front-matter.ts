@@ -7,7 +7,7 @@
 import { err, ok, type Result } from '@oaknational/result';
 
 import { loadPlan, type LoadedPlan, type ReadPlan } from './load-plan.js';
-import { addressesOf, readPlanIds } from './plan-ids.js';
+import { idsOf, readPlanIds } from './plan-ids.js';
 import { readContext } from './read-context.js';
 import { readFrontMatter } from './read-front-matter.js';
 import { badRepositories } from './repositories.js';
@@ -44,7 +44,7 @@ export async function loadFrontMatter(
   }
   const read = files.map((file) => readPlan(file, options.headings));
   const plans = valuesOf(read);
-  const addresses = plans.flatMap(({ ids }) => addressesOf(ids, options.base));
+  const addresses = plans.flatMap(({ ids }) => idsOf(ids).map((id) => `${options.base}${id}`));
   const known = plans.length === files.length ? new Set(addresses) : undefined;
   const loaded: Result<LoadedPlan, readonly FrontMatterError[]>[] = [];
   for (const plan of read) {
@@ -59,16 +59,18 @@ export async function loadFrontMatter(
 }
 
 function readPlan(
-  { repository, path, text }: PlanText,
+  { repository, path, text, idBefore, isRecord = false }: PlanText,
   headings: readonly string[],
 ): Result<ReadPlan, readonly FrontMatterError[]> {
   const origin = { repository, path };
-  const parts = readFrontMatter(text, headings);
+  const parts = readFrontMatter(text, isRecord ? undefined : headings);
   if (!parts.ok) {
     return inFile(origin, parts);
   }
   const ids = readPlanIds(parts.value.frontMatter);
-  return ids.ok ? ok({ ...parts.value, origin, ids: ids.value }) : inFile(origin, ids);
+  return ids.ok
+    ? ok({ ...parts.value, origin, ids: ids.value, idBefore, isRecord })
+    : inFile(origin, ids);
 }
 
 /** Name the file beside each of its faults. */

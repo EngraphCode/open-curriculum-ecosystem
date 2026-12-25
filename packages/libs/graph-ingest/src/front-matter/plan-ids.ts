@@ -6,24 +6,22 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import { leavesOf } from './leaves.js';
 import type { FrontMatterMap, FrontMatterNode, PlanFault } from './types.js';
 
 export interface PlanIds {
   readonly plan: string;
-  /** Each as it is typed, `#` and a name. */
+  /** The id of each map inside the front matter, however deep it stands. */
   readonly parts: readonly string[];
 }
 
 const ID = 'id';
-/** In lower case alone, because an address in upper case is another address. */
-const PLAN_ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u;
-const PART_ID = /^#[0-9A-Za-z-]+$/u;
+/** Version 7, in lower case alone, because an address in upper case is another address. */
+const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
+const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu;
 
-/** Whether a text is the id of a plan, in either case, and perhaps of a part of it. */
+/** Whether a text is meant for the id of a plan or of a part, whatever its version or its case. */
 export function isPlanLink(text: string): boolean {
-  const [plan = ''] = text.split('#', 1);
-  return PLAN_ID.test(plan.toLowerCase());
+  return UUID.test(text);
 }
 
 /** Read the ids of a file, or every fault in them. */
@@ -31,9 +29,9 @@ export function readPlanIds(frontMatter: FrontMatterMap): Result<PlanIds, readon
   const own = frontMatter.fields.find((field) => field.key === ID);
   const plan = textOf(own?.value);
   const { parts, faults } = readPartIds(withoutPlanId(frontMatter));
-  if (plan === undefined || !PLAN_ID.test(plan)) {
+  if (plan === undefined || !UUID_V7.test(plan)) {
     const at = own === undefined ? '' : `Line ${own.line}: `;
-    return err([badId(`${at}A plan needs an id, a random UUID in lower case.`), ...faults]);
+    return err([badId(`${at}A plan needs an id, a UUIDv7 in lower case.`), ...faults]);
   }
   return faults.length === 0 ? ok({ plan, parts }) : err(faults);
 }
@@ -49,24 +47,44 @@ function readPartIds(fields: FrontMatterMap): {
 } {
   const parts: string[] = [];
   const faults: PlanFault[] = [];
-  for (const { line, value } of leavesOf(fields).filter(({ key }) => key === ID)) {
-    const id = textOf(value);
-    if (id === undefined || !PART_ID.test(id)) {
-      const form = 'The id of a part is "#" and letters, digits or hyphens, in quotes';
-      faults.push(badId(`Line ${line}: ${form}.`));
-    } else if (parts.includes(id)) {
-      const message = `Line ${line}: The id ${id} is taken already in this file.`;
-      faults.push({ name: 'duplicate-id', key: id, message });
-    } else {
+  for (const { key, line, id } of partsIn(fields)) {
+    if (id !== undefined && UUID_V7.test(id)) {
       parts.push(id);
+    } else {
+      faults.push(badId(`Line ${line}: Each entry of ${key} needs an id, a UUIDv7 in lower case.`));
     }
   }
   return { parts, faults };
 }
 
-/** The address of a plan and of each of its parts. */
-export function addressesOf({ plan, parts }: PlanIds, base: string): readonly string[] {
-  return [`${base}${plan}`, ...parts.map((part) => `${base}${plan}${part}`)];
+interface Part {
+  /** The field that the part stands under. */
+  readonly key: string;
+  readonly line: number;
+  readonly id: string | undefined;
+}
+
+/** Every map inside a map. An empty one is left to the check on groups of fields. */
+function partsIn({ fields }: FrontMatterMap): readonly Part[] {
+  return fields.flatMap(({ key, line, value }) =>
+    mapsIn(value).flatMap((map) => {
+      const own = map.fields.find((field) => field.key === ID);
+      const at = own?.line ?? map.fields[0]?.line ?? line;
+      return [{ key, line: at, id: textOf(own?.value) }, ...partsIn(map)];
+    }),
+  );
+}
+
+function mapsIn(node: FrontMatterNode): readonly FrontMatterMap[] {
+  if (node.kind === 'list') {
+    return node.items.flatMap(mapsIn);
+  }
+  return node.kind === 'map' && node.fields.length > 0 ? [node] : [];
+}
+
+/** Every id that a file gives, its own first. */
+export function idsOf({ plan, parts }: PlanIds): readonly string[] {
+  return [plan, ...parts];
 }
 
 function badId(message: string): PlanFault {

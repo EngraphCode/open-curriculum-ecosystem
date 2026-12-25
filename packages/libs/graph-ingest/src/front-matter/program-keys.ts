@@ -1,11 +1,12 @@
 /**
- * What the program itself adds to a plan's fields: where the file is held, and
- * the facts of its page. No author may type one of its keys.
+ * What the program itself adds to a plan's fields: where the file is, a mark of
+ * its text, and the facts of its page. No author may type one of its keys.
  *
  * @packageDocumentation
  */
 
 import type { PageFacts } from './page-facts.js';
+import type { PlanOrigin } from './types.js';
 
 const KEYS = [
   'page',
@@ -13,11 +14,24 @@ const KEYS = [
   'characters',
   'page_heading',
   'page_summary',
-  'held_in',
-  'empty',
-  'digest',
+  'content_mark',
+  'front_matter_characters',
+  'id_before',
+  'read_from',
+  'file_path',
 ] as const;
-const [PAGE, LINES, CHARACTERS, PAGE_HEADING, PAGE_SUMMARY, HELD_IN, EMPTY, DIGEST] = KEYS;
+const [
+  PAGE,
+  LINES,
+  CHARACTERS,
+  PAGE_HEADING,
+  PAGE_SUMMARY,
+  CONTENT_MARK,
+  FRONT_MATTER_CHARACTERS,
+  ID_BEFORE,
+  READ_FROM,
+  FILE_PATH,
+] = KEYS;
 
 const PROGRAM_KEYS: ReadonlySet<string> = new Set(KEYS);
 
@@ -25,26 +39,47 @@ export function isProgramKey(key: string): boolean {
   return PROGRAM_KEYS.has(key);
 }
 
-type AddedValue = string | number | boolean | { [key: string]: AddedValue };
+type AddedValue = string | number | { [key: string]: AddedValue };
+
+/** What the program found out about one file. */
+export interface FileFacts {
+  readonly origin: PlanOrigin;
+  readonly page: PageFacts;
+  /** What changes when the text does. */
+  readonly mark: string;
+  readonly frontMatterCharacters: number;
+  /** The id that the file had before, where the caller knows of one. */
+  readonly idBefore?: string;
+  /** True for a file whose page may have any headings, and of which only the title is told. */
+  readonly isRecord: boolean;
+}
 
 /** Give what is added, all of it under the one key `page`. */
-export function addedByProgram(
-  repository: string,
-  { lines, characters, heading, summary, sections }: PageFacts,
-): Record<string, AddedValue> {
-  const headings = Object.fromEntries(
-    sections.map((section) => [
-      section.heading,
-      { [EMPTY]: section.empty, [DIGEST]: section.digest },
-    ]),
-  );
+export function addedByProgram(facts: FileFacts): Record<string, AddedValue> {
+  const { repository, path } = facts.origin;
+  const { heading } = facts.page;
   const page = {
-    ...headings,
-    [LINES]: lines,
-    [CHARACTERS]: characters,
+    ...(facts.isRecord ? {} : aboutPlan(facts)),
     ...(heading === undefined ? {} : { [PAGE_HEADING]: heading }),
-    [PAGE_SUMMARY]: summary,
-    [HELD_IN]: repository,
+    [READ_FROM]: repository,
+    [FILE_PATH]: path,
   };
   return { [PAGE]: page };
+}
+
+function aboutPlan({
+  page,
+  mark,
+  frontMatterCharacters,
+  idBefore,
+}: FileFacts): Record<string, AddedValue> {
+  return {
+    ...Object.fromEntries(page.sections.map((section) => [section.heading, section.text])),
+    [LINES]: page.lines,
+    [CHARACTERS]: page.characters,
+    [PAGE_SUMMARY]: page.summary,
+    [CONTENT_MARK]: mark,
+    [FRONT_MATTER_CHARACTERS]: frontMatterCharacters,
+    ...(idBefore === undefined ? {} : { [ID_BEFORE]: idBefore }),
+  };
 }

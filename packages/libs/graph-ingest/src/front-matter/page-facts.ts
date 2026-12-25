@@ -1,14 +1,12 @@
 /**
- * What the graph is told about a plan's page: its size, how it opens, and for
- * each level-two heading whether its section is empty and a digest of its text.
+ * What the graph is told about a plan's page: its size, how it opens, and the
+ * text under each level-two heading.
  *
  * One form of heading counts, a line that starts with `#` or `##`, outside a
  * fenced block and a comment.
  *
  * @packageDocumentation
  */
-
-import { createHash } from 'node:crypto';
 
 import { err, ok, type Result } from '@oaknational/result';
 
@@ -17,10 +15,8 @@ import type { PlanFault } from './types.js';
 
 interface SectionFacts {
   readonly heading: string;
-  /** True when it holds only blank lines, lower headings and comments. */
-  readonly empty: boolean;
-  /** SHA-256 of its text, with each run of white space made one space. */
-  readonly digest: string;
+  /** Without its comments. Empty where it holds only blank lines, lower headings and comments. */
+  readonly text: string;
 }
 
 export interface PageFacts {
@@ -29,8 +25,8 @@ export interface PageFacts {
   readonly characters: number;
   /** The words of the level-one heading that is the first text of the page, comments passed over. */
   readonly heading: string | undefined;
-  /** True when text stands above the first section, other than headings and comments. */
-  readonly summary: boolean;
+  /** The text above the first section, without the title and the comments. */
+  readonly summary: string;
   readonly sections: readonly SectionFacts[];
 }
 
@@ -45,12 +41,12 @@ const LOWER_HEADING = /^ {0,3}#{3,6}(?=[ \t]|$)/u;
  * Read the facts of a page, or every fault in its headings and blocks.
  *
  * @param page - the text after the front matter, each line ended by one newline
- * @param headings - every level-two heading that any plan may have
+ * @param headings - every level-two heading that any plan may have, or nothing where a page may have any
  * @param firstLine - the line of the file on which the page starts
  */
 export function readPageFacts(
   page: string,
-  headings: readonly string[],
+  headings: readonly string[] | undefined,
   firstLine = 1,
 ): Result<PageFacts, readonly PlanFault[]> {
   const read = readPageLines(page, firstLine);
@@ -58,7 +54,8 @@ export function readPageFacts(
   const names = sections.map(({ heading }) => heading);
   const opening = openingOf(read.lines);
   const mayBeTitle = isEmpty(opening) ? names[0] : undefined;
-  const faults = [...nameFaults(names, new Set(headings), mayBeTitle), ...read.faults];
+  const misnamed = headings === undefined ? [] : nameFaults(names, new Set(headings), mayBeTitle);
+  const faults = [...misnamed, ...read.faults];
   if (faults.length > 0) {
     return err(faults);
   }
@@ -68,8 +65,7 @@ export function readPageFacts(
     ...readOpening(opening),
     sections: sections.map(({ heading, lines }) => ({
       heading,
-      empty: isEmpty(lines),
-      digest: digestOf(lines),
+      text: saidIn(lines),
     })),
   });
 }
@@ -83,7 +79,7 @@ function openingOf(lines: readonly PageLine[]): readonly PageLine[] {
 function readOpening(opening: readonly PageLine[]): Pick<PageFacts, 'heading' | 'summary'> {
   return {
     heading: titleOf(opening),
-    summary: !isEmpty(opening.filter((line) => !isHeading(line, TITLE_HEADING))),
+    summary: saidIn(opening.filter((line) => !isHeading(line, TITLE_HEADING))),
   };
 }
 
@@ -165,7 +161,7 @@ function withoutComments(text: string): string {
   return [before, ...after].join('');
 }
 
-function digestOf(lines: readonly PageLine[]): string {
-  const text = textOf(lines).replaceAll(/\s+/gu, ' ').trim();
-  return createHash('sha256').update(text, 'utf8').digest('hex');
+/** What a reader is told by some lines, or nothing. */
+function saidIn(lines: readonly PageLine[]): string {
+  return isEmpty(lines) ? '' : withoutComments(textOf(lines)).trim();
 }

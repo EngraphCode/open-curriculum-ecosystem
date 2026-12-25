@@ -18,14 +18,13 @@ export type Judge = (plan: ExpandedPlan) => Pick<PlanFault, 'name' | 'message'> 
 
 /** Try each value alone and give the faults, each message once. */
 export async function findFaults(
-  id: string,
   frontMatter: FrontMatterMap,
   context: PlanContext,
   judge: Judge,
 ): Promise<readonly PlanFault[]> {
   const faults = new Map<string, PlanFault>();
   for (const leaf of leavesOf(frontMatter)) {
-    const fault = await faultOf(leaf, id, context, judge);
+    const fault = await faultOf(leaf, context, judge);
     if (fault !== undefined) {
       faults.set(fault.message, fault);
     }
@@ -35,13 +34,12 @@ export async function findFaults(
 
 async function faultOf(
   leaf: FrontMatterLeaf,
-  id: string,
   context: PlanContext,
   judge: Judge,
 ): Promise<PlanFault | undefined> {
   const { key, line, single } = leaf;
   const said = single.kind === 'scalar' ? `${key} ${JSON.stringify(single.value)}` : key;
-  const alone = await expandPlan(id, leaf.alone, context);
+  const alone = await expandPlan(leaf.alone, context);
   if (alone.ok) {
     const fault = judge(alone.value);
     return fault && { ...fault, key, message: `Line ${line}: ${said} ${fault.message}.` };

@@ -29,11 +29,18 @@ export async function readContext(
     lines: 0,
     characters: 0,
     heading: 'none',
-    summary: false,
-    sections: options.headings.map((heading) => ({ heading, empty: true, digest: 'none' })),
+    summary: '',
+    sections: options.headings.map((heading) => ({ heading, text: 'none' })),
   };
-  const added = addedByProgram('none', page);
-  const tried = await expandPlan('none', { kind: 'map', fields: [] }, planContext, added);
+  const added = addedByProgram({
+    origin: { repository: 'none', path: 'none' },
+    page,
+    mark: 'none',
+    frontMatterCharacters: 0,
+    idBefore: 'none',
+    isRecord: false,
+  });
+  const tried = await expandPlan({ kind: 'map', fields: [] }, planContext, added);
   if (!tried.ok) {
     const { message, unknownKey, cause } = tried.error;
     const reason = unknownKey === undefined ? message : `It has no term for "${unknownKey}".`;
