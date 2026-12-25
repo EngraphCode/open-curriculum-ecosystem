@@ -5,11 +5,12 @@ import { isJsonObject } from '../core/json.js';
 import type { PolicyRouteContext } from './dispatcher.js';
 import type { PolicyDecision } from './evaluate.js';
 import { commandsOfLine } from './command-place.js';
+import type { Search } from './file-search.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
 import type { ActAt } from './protected-files.js';
 import { editsOf, searchesFeedingEdits } from './protected-edit.js';
 import { removalsOf } from './protected-removal.js';
-import { entryReached, type Search } from './search-reach.js';
+import { reachedBy } from './search-reach.js';
 import type { ContentChange, ProtectedFiles } from './types.js';
 
 /**
@@ -69,7 +70,7 @@ function refusalOfSearch(
     return undefined;
   }
   for (const search of searches) {
-    const name = entryReached(search, files.paths, context.findProtected);
+    const name = reachedBy(search, files.paths, context.findProtected);
     if (name !== undefined) {
       return { kind: 'deny-protected-file', finding: { kind: 'found', name }, files };
     }

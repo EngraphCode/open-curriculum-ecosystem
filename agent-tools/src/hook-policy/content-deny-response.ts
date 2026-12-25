@@ -90,7 +90,7 @@ function buildSearchReason(name: string, { paths, message, citation }: Protected
     `the search reaches \`${name}\`, which no subagent changes. Leave the listed places out and run it ` +
     `again, from the top of the checkout: \`git grep -l 'TEXT' -- . ${leftOut}\`. With another ` +
     'search, leave out the same places, start it in a folder that holds none of them, or keep it ' +
-    `to the type of file you mean, such as \`*.ts\`. About a listed file that needs the change: ${message} ` +
+    `to the type of file you mean, such as \`*.ts\`. What holds for a listed file: ${message} ` +
     `Citation: ${citation}.`
   );
 }

@@ -1,10 +1,9 @@
-import { isRunByFind } from './argv-options.js';
 import { readingsOf, type PlacedCommand } from './command-place.js';
 import { commandOf } from './command-reading.js';
 import { GIVES_PATTERN, IN_PLACE_EDITORS } from './env-file-print.js';
 import type { ActAt } from './protected-files.js';
+import { searchOf, type Search } from './file-search.js';
 import { receivedWords } from './received-words.js';
-import { searchOf, type Search } from './search-reach.js';
 
 /**
  * The files that the in-place edits of a command line change (`sed -i`,
@@ -17,7 +16,7 @@ import { searchOf, type Search } from './search-reach.js';
 const EDITS_IN_PLACE = /^(?:-[Enprslw0-9]*i|--in-place)/u;
 /** An option whose next word is the script. */
 const SCRIPT_IS_NEXT = /^(?:-[a-hj-zA-Z0-9]*[ef]|--(?:expression|file))$/u;
-/** The parts of an operand that the shell or `xargs` fills in. */
+/** The parts of an operand that the shell, `xargs` or `find` fills in. */
 const FILLED_IN = /\$\{[^}]*\}|\$[\w@*]+|\{\}|\$\(\)|``/gu;
 
 /** The files that an in-place edit is given, the script left out; `undefined` for any other command. */
@@ -49,7 +48,6 @@ function editsWhatIsFound(command: PlacedCommand): boolean {
   return (
     files !== undefined &&
     (commandOf(command.words).appendsArgs ||
-      isRunByFind(command.words) ||
       files.some((file) => /^[./]*$/u.test(file.replaceAll(FILLED_IN, ''))))
   );
 }
