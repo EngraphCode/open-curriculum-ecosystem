@@ -83,16 +83,13 @@ shapes:
 The discipline:
 
 - **A behavioural cure for a shared-state failure mode is incomplete by
-  default.** The third or subsequent instance of the failure mode
-  triggers a graduation pass to symmetric structural enforcement.
+  default.** It graduates to symmetric structural enforcement when the
+  decision lenses give a clear answer, and waits for no count of
+  instances.
 - **An asymmetric structural cure must record its asymmetry.** The
   documentation for the cure (rule body, ADR, governance doc) names
   explicitly that the cure is applier-only and that the failure mode
   remains reachable from non-compliant peers.
-- **The third instance of the same shared-state failure mode is the
-  symmetric-cure trigger.** Two instances may be coincidence; three
-  proves the structural surface is incomplete and a symmetric cure is
-  the natural next step.
 
 ## Scope
 
@@ -123,16 +120,12 @@ The asymmetric-cure failure mode is:
   it; the cure's incompleteness only surfaces when reviewing the failure
   modes from the *other* side.
 
-The third-instance trigger is the empirical threshold: at one instance
-the cause may be operator error; at two it may be coincidence; at three
-the structural surface is the cause and the cure must be symmetric.
-
 A symmetric cure has its own costs: friction (extra steps), false
 positives (the symmetric tripwire fires on legitimate work), operational
 complexity (more enforcement to maintain). These are real but they are
 trades against a structural failure mode that compounds with N. The
 trades belong in a host ADR; the *requirement* to install a symmetric
-cure once the third instance has fired is portable Practice governance.
+cure is portable Practice governance.
 
 ## Consequences
 
@@ -140,18 +133,13 @@ cure once the third instance has fired is portable Practice governance.
 
 - Cure documentation in shared-state contexts records the symmetry
   classification (symmetric / asymmetric / behavioural-only).
-- The third instance of a shared-state failure mode is treated as the
-  symmetric-cure trigger; consolidation passes that surface a third
-  instance route to a host ADR proposing the symmetric implementation.
 - Asymmetric structural cures carry a "applier-only protection" warning
   in their documentation so subsequent agents do not mistake them for
   symmetric cures.
 
 **Forbidden**:
 
-- Treating a behavioural cure as complete after the third instance of
-  the failure mode has fired. The third instance is the trigger for
-  graduation, not for re-asserting the cure.
+- Treating a behavioural cure as complete.
 - Authoring a behavioural cure for a shared-state failure mode without
   a sequenced graduation pointer to its symmetric form.
 - Marking an asymmetric structural cure as "structural" without the

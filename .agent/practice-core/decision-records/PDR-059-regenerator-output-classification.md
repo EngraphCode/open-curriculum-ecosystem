@@ -190,14 +190,12 @@ identity is the right framing because:
   manifest as a permission list with default-deny semantics, not a
   catalogue of all possible legitimate output.
 
-The third-instance-trigger principle from PDR-054 applies: at one
-post-hook absorption the cause may be a misconfigured hook; at two
-it may be coincidence; at three the post-hook surface is the cause
-and classification is the symmetric closure. The 2026-05-10 Quiet
-Lurking Mask observation captured the second instance with a
-diagnosis pointing at structural absence rather than behavioural
-slip; the pre-emptive landing of this PDR (before the third
-instance) is justified by the structural reading and by the fact
+PDR-054 applies: a cure graduates to symmetric structural enforcement
+when the reasons are clear, and waits for no count of instances. The
+2026-05-10 Quiet Lurking Mask observation captured the second
+post-hook absorption with a diagnosis pointing at structural absence
+rather than behavioural slip. This PDR is justified by that
+structural reading and by the fact
 that the post-hook surface is *contiguous* with the pre-hook surface
 the PDR-054 cure already closes — leaving the contiguous surface
 half-closed is itself the asymmetry shape PDR-054 forbids.
