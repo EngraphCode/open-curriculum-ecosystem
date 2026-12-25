@@ -51,8 +51,9 @@ frame it differently.
 ## Whether they are away, and what you leave for them
 
 - **Their own word decides, then what `pnpm --silent agent-tools:presence` prints: `here` or `away`.**
-  If it prints `unknown` or cannot run, take them as away if they have typed nothing for fifteen
-  minutes, write from another device, or have not answered you for ten.
+  If it prints `unknown` or cannot run, they are away when they have typed nothing for fifteen minutes
+  or write from another device. Whatever it prints, they are away once you have tried to get their
+  attention and had no answer for ten minutes.
 - **Write beside the question** its facts, the answer that you propose, and what may run out
   meanwhile, such as a claim or the date of a branch. In a public place, say only that a question is
   open.

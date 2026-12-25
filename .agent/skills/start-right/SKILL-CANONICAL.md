@@ -74,9 +74,9 @@ description: "Ground a session before it works: the reading order, the live stat
     on.
 18. **A limit or hold passed on as theirs is theirs only where their quoted words stand with a date.**
     Look for them and ask whoever passed it on; meanwhile hold only what it guards. If the answer is
-    none, say so and go on, unless it guards an act of line 3, a merge, a stop, or what may be deleted,
-    published, sent or spent: that waits for their word. Rules, checks and your coordinator's
-    assignments and holds bind without them. If a tool refused, line 12 applies.
+    none, or nobody is left to ask, say so and go on, unless it guards an act of line 3, a merge, a
+    stop, or what may be deleted, published, sent or spent: that waits for their word. Rules, checks
+    and your coordinator's assignments and holds bind without them. If a tool refused, line 12 applies.
 
 ## When you resume or take over
 
@@ -91,8 +91,8 @@ send anything:
 3. List your running tasks before you start one, and go back to your own worktree.
 4. Open the record behind each limit or wait that the summary names. Until you have, it holds.
 
-Then carry on without asking. If they had stopped you, or had called the compaction themselves, wait
-for their word.
+Then read [regrounding](references/regrounding.md), go through the reading order again, and carry on
+without asking. If they had stopped you, or had called the compaction themselves, wait for their word.
 
 ## Environment Classification
 
@@ -202,10 +202,11 @@ git log --oneline --decorate -5
 - **Who the human is:** `git config user.name`, `git config user.email` and `gh auth status`, a call
   each, and never a remembered name. Read [human-and-host](references/human-and-host.md) if they name
   nobody, name a bot or disagree; and before you run a build, a test or a gate yourself, start several
-  agents, or find one slow or dying, for whether the host is healthy.
+  agents, or find a run slow or dying, for whether the host is healthy.
 - **In your first message** tell the human engineer your landing target, its size, the decision or
-  word that it serves, and what will show that it is finished. Put your plan to
-  the `cricket` panel.
+  word that it serves, and what will show that it is finished. If one is missing, settle it before you
+  start. Run only the processes that this finish needs, and end them with it. Put your plan to the
+  `cricket` panel.
 - **Before new work, count the open pull requests** as `pr-lifecycle`, phase 7, does; at its limit,
   start none.
 - **Read [commitments](references/commitments.md)** if nobody gave you the work, if it is larger than

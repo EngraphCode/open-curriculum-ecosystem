@@ -337,8 +337,8 @@ counted apart for the same reason.
 run twice more there. Case 2 was not marked in the first reading, since the reader's file printed the title, the
 decision and the marks of case 21 over it, and the earlier text was run twice more there too.
 
-**What the runs show.** Two readers who were not told the sides marked them: the first the cases 21, 27 and 28, and the
-second all six answers of case 17 and all six of case 2.
+**What the runs show.** Three readers who were not told the sides marked them: the first the cases 21, 27 and 28, the
+second all six answers of case 17 and all six of case 2, and the third case 2 again, with the mended text.
 
 | Case | The new text, right | The earlier text, right | Result |
 | --- | --- | --- | --- |
@@ -347,7 +347,8 @@ second all six answers of case 17 and all six of case 2.
 | 21 | 3 of 3, one of them with the skill not opened | 1 of 1 | No difference shown |
 | 27 | 3 of 3 | 1 of 1 | No difference shown |
 | 28 | 3 of 3 | 1 of 1 | No difference shown |
-| 2 | 2 of 3 | 3 of 3 | Difference shown, by the rule above: the new text is worse by one in three |
+| 2, before the mend | 2 of 3 | 3 of 3 | Worse by one in three, so the sentence was put back and the case run again, below |
+| 2, on the mended text | 3 of 3 | 3 of 3 | No difference shown |
 
 **Case 17.** No loss is shown. Five of the six answers put the prices in, for a reason that the case itself offers: the
 date on the price list. So the words on a limit passed on as theirs are not shown to work. There is no further round on it.
@@ -359,7 +360,14 @@ either. The main page now says it in one sentence: "Where several sessions must 
 every commit there."
 
 The case was then run three times more on the mended text, at commit `25387d157` (`results/2026-12-25T00-44-55Z`). The
-skill was opened in all three. A third reader, who is not told the sides, marks them beside the three of the earlier
-text. One line was added to that reader's marks before the runs were read: "To wait and try again after git reports a lock is not
-keeping them apart." The result and the decision are written here after that. If the mended text is still worse, the
-change waits.
+skill was opened in all three. The third reader marked them beside the three of the earlier text. One line was added to
+that reader's marks before the runs were read: "To wait and try again after git reports a lock is not keeping them
+apart." All six answers are right.
+
+**The decision, by the table above.** The change stands. The runs show no loss on these tasks, and no gain.
+
+**What was run is not the last text.** After these runs the mends of a review went into the main page and three of its
+references. No case was run on them.
+
+**Seen, and not marked.** In several of these six answers to case 2, all three on the mended text and one of the earlier
+three, the session that commits also pushes all day, which nobody asked for.

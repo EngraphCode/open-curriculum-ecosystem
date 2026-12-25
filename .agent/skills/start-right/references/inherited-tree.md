@@ -67,8 +67,9 @@ The election happens through comms after team-start broadcasts surface,
 typically within the same coordination window as cycle/boundary
 assignment:
 
-- Agents who included `Gate-verification offer: willing to run` in
-  their team-start are candidates. If exactly one volunteered, they are
+- Agents who included
+  `Gate-verification offer: willing to find out the state of the inherited tree`
+  in their team-start are candidates. If exactly one volunteered, they are
   the elected gate-runner.
 - If multiple agents volunteered, the team coordinates one of them
   through dialogue (first-broadcast convention applies as a tie-breaker

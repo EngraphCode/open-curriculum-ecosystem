@@ -29,7 +29,8 @@ Record intent and brief reasoning, not hidden chain-of-thought.
 Read the claims and the messages at three points: before your first edit; before you delegate,
 commit outside your claim, or touch what a peer names; and at the end of a turn that changed shared
 state. Read them on a timer only where nothing can wake you. With exactly two sessions, each also
-sends its partner the state line that `two-seat-mode.md` gives.
+sends its partner the state line that `two-seat-mode.md` gives. Where a rule says "one cadence", it
+means 120 seconds: a measure for an answer, and no timer.
 
 Every loop has an exit, and stops after five idle rounds whatever exit you named. A watcher stops
 after three quiet periods, and says why it ended. Only the owner raises these numbers, allows a loop
@@ -59,7 +60,8 @@ the host load, the gate) is named each time the slot changes hands (2026-09-13:
 two seats read "tell me before you push" as notify-and-go; the hazard was a
 shared end-to-end port, and it stays as host load after the port cure).
 
-Send the Coordinator a question or a request, and never the state of your work. State goes into the
+With exactly two sessions the state line goes to the partner, a Coordinator included. Otherwise send
+the Coordinator a question or a request, and never the state of your work. State goes into the
 normal records, and the Coordinator reads it there when it is needed. To be silent while you work is
 right. Send at once what somebody has to act on: a question, a block, a request.
 
