@@ -102,7 +102,7 @@ function loadLedgerRows(
  *
  * @param flags - The two flag paths, relative ones read against the repository root.
  * @param ports - The repository root and the file operations.
- * @returns The line that says what was written, or the reason nothing was.
+ * @returns The line that says what was written, or the error that stopped the command.
  */
 export async function renderLedger(
   flags: LedgerPaths,
