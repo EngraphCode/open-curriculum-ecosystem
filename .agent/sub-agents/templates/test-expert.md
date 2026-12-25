@@ -193,8 +193,9 @@ Ask of each test that passes the screen: does it **describe** an interface, or *
 - **It describes** when it could have been written before the code existed, names a behaviour in the
   terms of the user or the interface, would hold for any reasonable alternative implementation, and
   constrains *what* the system does.
-- **It audits** when it could be derived mechanically from the code, names methods, fields, branches or
-  internal collaborators, breaks under a refactor that preserves behaviour, or constrains *how*.
+- **It audits** when it repeats the code's own steps or names, so that it fails when the code is
+  rewritten and never because the behaviour is wrong; when it names methods, fields, branches or internal
+  collaborators; when it breaks under a refactor that preserves behaviour; or when it constrains *how*.
 
 Two cues: its name mirrors the function's (`calls fetchUsers`, where `returns the active users in the
 current organisation` describes), or it asserts on intermediate state or private fields.

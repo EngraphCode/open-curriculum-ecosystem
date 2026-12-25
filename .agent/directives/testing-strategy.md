@@ -591,8 +591,8 @@ atomic-landing invariant). The pre-existing binary estate does not yet
 satisfy it: that gap is RECORDED DEBT — enumerable mechanically at any
 moment as the difference between the built binary entries a workspace
 emits and the truth-set smokes reachable from its CI-run tasks — and
-it is a bounded obligation, to be met by a step of a plan, and its
-contract is stated here: every existing built
+it is a bounded retrofit obligation, to be met by a step of a plan (no
+plan carries it yet), and its contract is stated here: every existing built
 binary gains its truth-set smoke, and an existing smoke that proves form
 without behaviour gains its behaviour step; the smoke-suffix convention is
 unified estate-wide; and pre-doctrine "smoke" suites that are
@@ -660,9 +660,9 @@ Constraints:
 TDD applies to unit tests, integration tests and E2E checks. An E2E
 check is an out-of-process test (§Out-of-process checks) and the cycle
 discipline applies to it unchanged. Each level describes its own
-scope of behaviour. Everything has a unit test, and where a user's
-result rests on how parts are joined, one proof above the unit level is
-added ([`tdd-as-design.md` §Why Scales Are Complementary](tdd-as-design.md#why-scales-are-complementary)):
+scope of behaviour. All product code that has behaviour must have a unit
+test, and where a user's result rests on how parts are joined, one proof
+above the unit level is added ([`tdd-as-design.md` §Why Scales Are Complementary](tdd-as-design.md#why-scales-are-complementary)):
 
 | Test Level      | What It Describes               | Scope of Behaviour              |
 | --------------- | ------------------------------- | ------------------------------- |
@@ -747,18 +747,21 @@ FIRST, before changing implementation — within the same landing.
 
 - A protected endpoint should return a new status for a
   system-level condition
-- In one commit: update the E2E check specifying the new status,
-  add the product code that makes it pass, and refactor
-  internals as needed. The commit ends with all tests green.
+- In one commit: write the unit test for the function that decides
+  the status, update the E2E check specifying the new status, add
+  the product code that makes both pass, and refactor internals as
+  needed. The commit ends with all tests green.
 
 **Example** (multi-landing for broader behaviour):
 
 - An E2E check requires a new SDK function, a new request
   middleware, and a new response shape
 - Commit 1: unit test for the SDK function + the function itself
-- Commit 2: integration test for the middleware + the middleware
-- Commit 3: E2E check specifying the new behaviour + the response
-  shape change that wires it together; the E2E check goes green
+- Commit 2: unit test for the middleware's own logic, integration
+  test for how it is joined + the middleware
+- Commit 3: unit test for the response shape, E2E check specifying
+  the new behaviour + the response shape change that wires it
+  together; the E2E check goes green
 - At every commit, all tests pass. No commit ends with a failing
   or skipped test.
 
@@ -776,8 +779,7 @@ class the defect generalises to — parametrise or add sibling cases —
 not only the reported instance.
 
 When the issue is not product behaviour, the check is the appropriate
-kind instead, or an observation, made once and recorded; say why there is
-no check. The spectrum lives in principles.md §Code Quality.
+kind instead; the spectrum lives in principles.md §Code Quality.
 
 ## Refactoring TDD
 
