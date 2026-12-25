@@ -95,8 +95,8 @@ The pieces, each with the route by which it lands:
    added there after this pass's window, other than ones this pass carries; the first slice of
    the pass merges before the rotation, so the base is the merged state, not the pass's first
    base. Open.
-6. **Directive edits**, if the pieces above produce any. They are made only below 30 % of
-   context (`directive-file-context-budget`); otherwise they are queued here for the next
+6. **Directive edits**, if the pieces above produce any. They are made only below the context
+   limit of `directive-file-context-budget`; otherwise they are queued here for the next
    context.
    Queued for the first act of the next context, from the field notes of 2026-11-30:
    - a rule: a sentence that cites the owner keeps his words, and a seat's reconciling
@@ -883,10 +883,10 @@ register's remaining lines are live entries and stay. Dynamo turns Temper closed
 (their handover absorbed, comms event `63305b31`); the napkin carries their observations,
 committed with this branch, and this seat's passes block.
 
-Rulings that hold: directive edits below 30 % context; the 24-hour branch lifetime (the live
-branch is the one the resume point above names and falls due at 00:00Z the day after its stamp;
-it carries records, never doctrine); the commit is the gate; archiving happens only after full
-processing.
+Rulings that hold: directive edits below the context limit of PDR-052; the 24-hour branch
+lifetime (the live branch is the one the resume point above names and falls due at 00:00Z the day
+after its stamp; it carries records, never doctrine); the commit is the gate; archiving happens
+only after full processing.
 
 ## Standing decisions this thread carries forward
 
@@ -901,7 +901,7 @@ processing.
   "critically assess subagent results" on 2026-07-03 while the entry sat in
   the buffer; recurrence treatment, not silent duplicate-retire.
 - **PDR-052 guard**: graduations editing `.agent/directives/*` defer to a
-  fresh-context moment with the <30% check.
+  moment when the context is below PDR-052's limit.
 
 ## Promotion watchlist (Stratum C forward notes)
 

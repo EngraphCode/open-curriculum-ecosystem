@@ -147,7 +147,7 @@ does not depend on agent recall.
   names.
 - [`directive-file-context-budget`](directive-file-context-budget.md) —
   the sibling context-economy rule (directive-file *editing* below
-  30% context, per PDR-052). Cross-platform per-user sweeps are
+  the context limit of PDR-052). Cross-platform per-user sweeps are
   session-open-budget work deferred to consolidation per PDR-124.
 - [`executive-memory-drift-capture`](executive-memory-drift-capture.md) —
   when executive-memory drift surfaces, the corrective capture

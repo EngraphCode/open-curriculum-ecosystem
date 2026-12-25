@@ -5,7 +5,8 @@ pdr_kind: governance
 # PDR-052: Directive-File Context Budget
 
 **Status**: Accepted (amended 2026-09-25 — a deferral waits for the
-next compaction and never stops the seat)
+next compaction and never stops the seat; amended 2026-12-25 — the limit
+is 70%, no longer 30%)
 **Date**: 2026-05-10
 **Related**:
 PDR-014 (`PDR-014-pattern-routing-discipline.md`) (consolidation flow —
@@ -46,11 +47,11 @@ always true"* — across sessions, not a session-scoped suggestion.
 
 ## Decision
 
-**Directive-file work runs only when context usage is below 30% of
+**Directive-file work runs only when context usage is below 70% of
 the active session's working budget.** The threshold is a structural
-constraint, not a guideline. At or above 30%, directive-file work is
+constraint, not a guideline. At or above 70%, directive-file work is
 deferred until after the next compaction, when the same session
-resumes below 30%. The deferral never stops the seat: it records the
+resumes below 70%. The deferral never stops the seat: it records the
 queued directive work and carries on with other work (PDR-063
 §Context readings never stop a seat).
 
@@ -66,7 +67,7 @@ The rule has three operational corollaries:
 
 2. **Threshold check at the boundary**. Immediately before directive-
    file work begins, the agent performs an explicit context-usage
-   check. If at or above 30%, the agent finishes the current step,
+   check. If at or above 70%, the agent finishes the current step,
    records the queued directive work in its continuity record, and
    carries on with other work. The directive-file step runs after the
    next compaction, in the same session, with this check repeated
@@ -79,7 +80,7 @@ The rule has three operational corollaries:
    next compaction).
 
 3. **Self-applying clause**. This PDR is itself directive-shape doctrine.
-   When this PDR is edited, the same 30%-context-budget rule applies
+   When this PDR is edited, the same context-budget rule applies
    to the edit itself.
 
 ## Scope
@@ -109,7 +110,7 @@ a host-repo product concern.
 
 ## Rationale
 
-The 30% threshold is not arithmetic; it is a structural margin. It
+The threshold is not arithmetic; it is a structural margin. It
 preserves headroom for:
 
 - **Full-depth file reading**. Directive files commonly run 200–500
@@ -124,10 +125,13 @@ preserves headroom for:
   context. A long sequence of small edits (typical of directive-file
   refinement) accumulates context cost.
 
-A higher threshold (50% / 60%) loses the structural margin under any
-plausible session shape. A lower threshold (10% / 20%) makes directive
-work effectively impossible in any session that has done other useful
-work first. 30% threads the needle.
+The figure was 30% until 2026-12-25, when the owner replaced it: "The
+30% rule is old and no longer applicable, agent behaviour has changed
+for the better since then, and our instruction load has increased, under
+70% is probably a better fit these days". The figure is the owner's
+judgement, not a measurement. A threshold too near the load that a
+session opens with makes directive work effectively impossible in any
+session that has done other useful work first.
 
 The sequencing corollary (directive-file work LAST) compounds the
 margin: by the time directive editing is reached, the agent has
@@ -177,9 +181,6 @@ Future hardening MAY add a context-usage probe to the consolidation
 workflow tooling so the threshold becomes machine-checkable, but the
 substance of the rule is the discipline itself, not its automation.
 
-User-memory `feedback_30_percent_context_for_directives.md` references
-this PDR as the canonical statement of the rule.
-
 ## Source
 
 This PDR graduates the substance of the
@@ -188,4 +189,5 @@ processing is a standing rule, not a session-scoped suggestion"*
 (captured 2026-05-05 from owner direction during Opalescent Threading
 Nebula's promotion pass; graduation deferred under fabricated-gate
 vocabulary across multiple sessions until owner reframe in the
-`knowledge graduation` session 2026-05-10).
+`knowledge graduation` session 2026-05-10). The limit of 70% is the
+owner's ruling of 2026-12-25, quoted in the Rationale.

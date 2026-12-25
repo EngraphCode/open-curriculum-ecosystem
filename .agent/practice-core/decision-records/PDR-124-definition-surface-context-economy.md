@@ -50,7 +50,7 @@ measured against the ceiling first, and resolves one of three ways:
 shrink something already in the tier, move the addition on-demand with
 a falsifiable trigger, or surface a ceiling revision to the owner. The
 corpus never accretes past the ceiling silently. (Complementary to the
-30% processing-window budget in `directive-file-context-budget`, which
+processing-window budget in `directive-file-context-budget`, which
 governs the live working window, not the static session-open surface.)
 
 Measured in this repo's Claude Code host (2026-07-03): ~71K tokens of

@@ -20,7 +20,7 @@ barrier:
 
 ## Principle
 
-The standing 30%-context rule for directive-file work
+The standing context limit for directive-file work
 (`directive-file-context-budget`) sequences directive edits to
 the start of a fresh session by default. The default exists
 because directive files are deep, dense, structurally
@@ -60,7 +60,7 @@ that proposes it, check all three conditions:
 
 If all three hold, in-session authoring is viable. If any one
 is missing, the contract is sequenced to a fresh session per
-the standing 30%-context budget rule.
+the standing context-budget rule.
 
 ## Worked Instance
 
@@ -114,7 +114,7 @@ three questions in order:
    not extractive; defer.)
 
 Three yes answers — author in-session. Any one no — defer per
-the standing 30%-context budget rule.
+the standing context-budget rule.
 
 ## When to Apply
 
