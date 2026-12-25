@@ -999,7 +999,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   clone's remote-tracking refs, which keep a deleted branch until a `git fetch --prune`: ten
   branches the bot had deleted at their merges were listed as live four days later
   (2026-11-24). Whether a branch's commits are pushed is read as
-  `.agent/skills/checkpoint/references/session-handoff.md` says (the branch's id on
+  `.agent/skills/checkpoint/SKILL-CANONICAL.md` step 2 says (the branch's id on
   the remote beside the local one).
 - **`gh api repos/<owner>/<repo>/activity` names the actor of each push, branch creation and
   deletion.** It is the read that shows whose sign-in a write used (2026-11-22; 2026-11-24).

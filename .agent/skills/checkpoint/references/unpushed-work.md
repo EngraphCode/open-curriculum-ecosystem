@@ -1,0 +1,12 @@
+# Work that may not be pushed
+
+Read this when step 2 of [`checkpoint`](../SKILL-CANONICAL.md) shows a risk. Cure a command that fails: it is no answer. Do not use `@{u}` or `origin/main..HEAD`: both mislead.
+
+First run `git fetch origin` and `git remote set-head origin --auto`.
+
+- **The ids differ:** `git log --oneline <remote id>..<branch>` lists what is at risk. What `<branch>..<remote id>` lists, another seat pushed: merge it in first.
+- **No remote id:** all its commits are at risk.
+- **It is safe after all** if `git merge-base --is-ancestor <branch> origin/HEAD` exits 0; or if its pull request was merged or closed out, and after `git fetch origin refs/pull/<number>/head` the same test exits 0 against its `headRefOid`.
+- **A detached head:** run `git switch -c <branch>` there, unless `HEAD` passes the first test, or `git ls-remote origin` lists its id or a branch that `git branch -r --contains HEAD` names.
+
+Push your own work at once, with a draft pull request, by `pr-lifecycle`, phase 1. Report another seat's branch to that seat; never push it. Alarm the owner only after the remote confirms it.
