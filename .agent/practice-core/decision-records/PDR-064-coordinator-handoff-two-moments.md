@@ -26,7 +26,9 @@ Coordinators now work side by side, one for each lane (the owner
 approved on 2026-12-23 that no Director role is defined; the wording
 is agents'), and a Coordinator may close its own lane, with the Lead
 Coordinator's sign-off where there is one (owner-directed, 2026-12-24);
-and the slice-scoped transfer is no longer in use)
+and the slice-scoped transfer is no longer in use;
+amended 2026-12-25 — the paragraph on when a session may close says which
+words are the owner's and which are ours, with no duty changed)
 **Related**:
 `.agent/sub-agents/roles.md`
 (the roles; the coordinator handed over here is the Coordinator defined there);

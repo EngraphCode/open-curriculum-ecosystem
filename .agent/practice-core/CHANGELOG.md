@@ -11,7 +11,8 @@ Practice Core package.
   the text on closing a session says which words are the owner's and which are ours. PDR-082 and the
   rule `collaboration-is-value-contingent` no longer name a timed sweep of messages. PDR-087: an
   audit-shaped test is rewritten, and deleted only where no behaviour loses its only proof.
-- **Why.** Each record contradicted a rule or a practice that already stands. PDR-087 keeps no
+- **Why.** In PDR-064 a method of ours stood as if it were the owner's ruling; no duty changes there.
+  Each of the others contradicted a rule or a practice that already stands. PDR-087 keeps no
   amendment log, so this entry is the record of its change.
 - **What a receiving repo does.** Adopt the texts. The state line that each of two agents sends
   during a long turn stays.
