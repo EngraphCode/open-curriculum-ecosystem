@@ -101,7 +101,7 @@ reviews:
     # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
     # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
     pull_request:
-# The owner's agreement to this plan. Work whose links upwards reach an agreed plan serves something the owner has ratified.
+# The owner's agreement to this plan. Work starts only under an agreed strategic plan or delivery plan. For upkeep that `restores` a criterion, an agreed initiative is enough, and upkeep of a thing in use needs no agreement. New work that serves a repair is not upkeep.
 # A delivery plan has at most one `agreed`, with its `at` and its `where`. Keep one.
 agreed:
   # The time at which the owner agreed, read from the record of the words.
@@ -161,7 +161,7 @@ pull_requests:
     # Each of the `pull_requests` has `work_plans`: the `id` of one work plan or more, and of nothing else.
     work_plans:
       -
-# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An edge that every work plan has is stated on the delivery plan, and on none of them. An empty list says that this plan states none, which is not the same as saying nothing.
+# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An empty list says that this plan states none, which is not the same as saying nothing.
 # A delivery plan that is more than named has `edges`: a list of what it waits for or shares with another plan. Write `edges: []` where it states none.
 edges:
   # Which of the relations the edge states.

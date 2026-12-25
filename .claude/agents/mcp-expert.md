@@ -1,6 +1,6 @@
 ---
 name: mcp-expert
-description: 'MCP protocol specification and implementation expert for both read-only review and active-workflow planning. Invoke for MCP tool or resource or prompt definitions, transport or session patterns, MCP best-practice questions, MCP Apps migration planning/work, or general protocol questions.'
+description: "MCP protocol specialist, for review of finished work or advice before it, against the live MCP specification at the revision the app implements. Invoke for MCP tool, resource or prompt definitions, transport or session patterns, protocol-level auth, MCP Apps widgets (`_meta.ui`, resource registration, CSP, host bridge), MCP SDK upgrades, or a question about the protocol. Not for Clerk's SDK, exploitability, or the inside of a widget's view, which go to clerk-expert, security-expert and the interface reviewers."
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 disallowedTools: Write, Edit, NotebookEdit
 color: cyan

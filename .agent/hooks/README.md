@@ -117,7 +117,7 @@ Failure semantics:
   invocation must carry (`git add .`); one that ends in `*` is a prefix, so
   `git push :*` is a push with a refspec that deletes a remote branch. A
   subcommand whose option table is empty is matched whole, by its name alone
-  (`git restore`). One `argv` entry therefore names a destructive MODE rather
+  (`git restore`, `git send-pack`). One `argv` entry therefore names a destructive MODE rather
   than one spelling of it; the option tables live beside the matcher in
   `agent-tools/src/hook-policy/`, and a pattern the tables cannot parse fails
   the canonical-policy test at the push gate.
@@ -191,6 +191,17 @@ Failure semantics:
   as git reads it. Reading the setting (`git config core.hooksPath`, `--get`,
   `git config get`) is allowed, and so is an install, whose own process sets it.
   The pattern is a label, which an older build finds in no command.
+- `push-empty-source` — a `git push` whose refspec has only expansions before its
+  colon (`"$SRC:topic"`, `"$(…):topic"`): if they are empty, the push deletes the
+  remote branch. A variable that the same line gives such a refspec is refused with
+  it (`B="$SRC:topic"; git push origin "$B"`). `"${SRC:?}:refs/heads/topic"` is
+  allowed, since it stops the shell when `SRC` is empty; so are a source with a
+  written default (`${SRC:-HEAD}`) and one with written text, such as `HEAD`, a
+  commit id or `refs/heads/$BRANCH`. The pattern is a label, which an older build
+  finds in no command.
+- `push-variable-deletion` — a `git push` of a variable that the same line gives a
+  value beginning with a colon (`B=:topic; git push origin "$B"`), which is a
+  deletion. The pattern is a label, which an older build finds in no command.
 - `primary-branch-switch` — a command that switches the branch of the clone's
   primary checkout (the clone itself, not a linked worktree), or overwrites a file
   there: `git switch`, `git checkout` of one word, which may be a branch, a commit
@@ -220,11 +231,24 @@ Failure semantics:
   wrappers such as `env` and `xargs`. Nothing is refused in a clone with no
   `.github/merge-bot.json` at its primary checkout, which has no bot to write
   as. The pattern is a label, which an older build finds in no command.
+- `gh-closed-write` — a `gh` command that writes to a repository that this clone
+  closes for writes, whatever token it carries. The list is the clone's own, in
+  `.github/closed-repositories.json` at its primary checkout, which is not
+  tracked; the template is `.github/closed-repositories.json.example`. With no
+  file, or no list in it, nothing is refused. Where the file cannot be read or is
+  malformed, nothing more is refused either, and the guard says so on each `gh`
+  write. The repository is read from `--repo`, a `GH_REPO` before the command, a
+  GitHub address straight after a `pr`, `issue` or `repo` command, or the path of
+  a `gh api` request, in any letter case. A write that names none is refused where
+  this clone has a remote for a closed repository. A review is a write here. The
+  bot's `merge-bot gh` and `merge-bot mint-token`, started as its usage shows, are
+  read by their `--repo`. A listed read passes, and so does a write to any other
+  repository. The pattern is a label, which an older build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable
-(`chmod`), the `argv`, `invocation`, `env-file-print`, `hooks-path-change` and
-`gh-owner-write` entries also read all of the line's text as commands: quoted strings,
+(`chmod`), the `argv`, `invocation`, `env-file-print`, `hooks-path-change`,
+`gh-owner-write` and `gh-closed-write` entries also read all of the line's text as commands: quoted strings,
 here-strings and here-document bodies. So a script on a shell's standard input
 is refused as the same command typed plainly is, and so is a script written to
 a file and, in the same line, run by a shell or made executable.
@@ -236,8 +260,8 @@ policy decision taken entry by entry.
 
 `preToolUseContent` guards Edit/Write content. It has three surfaces:
 
-- `protected_files` — the files that no subagent creates or edits (PDR-003); see
-  "Protected files" below.
+- `protected_files` — the files that no subagent creates, edits, deletes or moves
+  (PDR-003), read for a Bash command too; see "Protected files" below.
 - `blocked_patterns` — the path-agnostic owner-approval marker; only the
   project owner may author it.
 - `scoped_blocks` — path-scoped doctrine block **groups**. Each group gathers
@@ -322,7 +346,10 @@ runtime safety net if one is ever absent.
 
 `protected_files` lists files and folders, each from the top of a checkout. The
 guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
-deletes or moves one, before any content is checked.
+deletes or moves one, before any content is checked. It also refuses a subagent's
+Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
+`git mv`, that edits one in place, by `sed -i` or `perl -i`, or that writes
+over one or adds to it, by a redirect such as `>` or `>>`, `tee` or `cp`.
 
 - **Who acts** is told by `agent_id` in the payload, which Claude Code gives for
   a subagent's call and not for a main session's. `agent_type` does not decide: a
@@ -333,9 +360,26 @@ deletes or moves one, before any content is checked.
   they lie. The path is judged as written and where it really lies, links
   followed, without regard to letter case. A file in another repository or in
   none is let through.
+- **In a command**, each path is read from the folder the command runs in, after
+  `cd` and `git -C`, in a script given to `sh -c` and in a substitution too. A
+  folder that holds a listed file, a `*` that covers one, and the place where a
+  move or a copy ends are judged as well. For a deletion or a move, a link is
+  judged where it stands, since the command deletes or moves the link and not what
+  it leads to; a redirect, `tee` and `cp` are judged through a link. A dry run of
+  `git rm` or `git mv` passes.
+- **An edit of what a search finds**, such as `git grep -l old | xargs sed -i …`,
+  is refused when the search can find a listed file: a `git grep`,
+  `git ls-files`, `grep`, `rg` or `find` that starts in a folder holding one, and
+  whose output goes to the edit by a pipe, a loop, a substitution or
+  `find -exec`. A search that only prints is let through. So is one that starts in
+  a folder that holds none, keeps to another type of file (`'*.ts'`), or leaves
+  every listed place out; the refusal gives a `git grep` that leaves them out,
+  built from the list. No file is searched: the line alone is judged, so a search whose hits would all be free is refused too.
+  A loop that edits each file of a `*` is judged by that `*`.
 - **Where the checkout cannot be told**, a path is refused when any part of it
-  reads as an entry of the list, and let through otherwise. A path whose real
-  place cannot be told is refused.
+  reads as an entry of the list; a path with a variable is refused when it carries
+  a listed name. An edit of a path whose real place cannot be told is refused. The
+  refusal then says that the place cannot be told, and how to name the file.
 - **An entry** is a plain path, such as `AGENTS.md` or `.agent/rules/`. One that
   could name nothing (a leading `/` or `./`, a `..`, a `*`, a backslash, space
   at either end) makes the list malformed.
@@ -344,8 +388,9 @@ deletes or moves one, before any content is checked.
   that the list can be mended.
 
 A subagent may still render, stage and commit an edit that a main session made,
-and merge the default branch. A merge conflict inside a protected file goes to
-the Coordinator.
+and merge the default branch. A change that its task needs, a deletion and a
+merge conflict inside a protected file included, goes to the Coordinator, who
+makes it in the subagent's worktree.
 
 ## Build-Artefact Freshness
 
@@ -379,7 +424,7 @@ has no effect.
 
 A guard answers in one of two ways when it runs cleanly, both with exit 0. A
 refusal is one JSON line on stdout with `permissionDecision: "deny"` and its
-reason. A pass leaves stdout empty: it makes no permission decision, so the
+reason. A pass leaves stdout empty, unless it carries a note: it makes no permission decision, so the
 host's own rules, prompt and automatic check apply. A pass also writes
 `[hook-policy] no policy match` to stderr, as a sign that the guard ran. Claude
 Code shows that line to neither the person nor the agent; it keeps it in its debug

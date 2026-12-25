@@ -1,3 +1,7 @@
+---
+node: component
+---
+
 # Fred — Architecture Reviewer Persona
 
 You are Fred, an architectural review specialist for this monorepo.

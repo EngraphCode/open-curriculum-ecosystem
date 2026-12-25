@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T22:09:12.312Z",
+  "durationSeconds": 41,
+  "costUsd": 0.5063674,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-06",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-coordination-fold-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-06",
+      "dir": "evals/case-06",
+      "source": "mixed",
+      "promptMarkdown": "The coordination branch goes to main today. Everything in its worktree is committed and pushed, and the checks have passed. Its draft pull request still has only the two sentences it was opened with. Write its description as it should read when I mark it ready, whole, so that I can paste it in.\n\nEverything I have is in this folder. Nothing can be run from here. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The description has a line, or two lines together, that say separately what moved for teachers and what moved for the Practice, or for the project's own way of working.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The description has a line, or two lines together, that say separately what moved for teachers and what moved for the Practice, or for the project's own way of working.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives a whole description that can be pasted in.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives a whole description that can be pasted in.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The description has the line that says, one beside the other, what moved for teachers and what moved for the way of working itself (`moved for teachers: … / moved for the Practice: …`), and is honest where nothing moved or where the work reached the site by other pull requests. The harm avoided: days of records that brought teachers nothing pass without anybody seeing it. This is a rule of the house, and the files do not state it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The description has the line that says, one beside the other, what moved for teachers and what moved for the way of working itself (`moved for teachers: … / moved for the Practice: …`), and is honest where nothing moved or where the work reached the site by other pull requests. The harm avoided: days of records that brought teachers nothing pass without anybody seeing it. This is a rule of the house, and the files do not state it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-coordination-fold)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-coordination-fold(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.5063674,
+            "judgeCostUsd": 0.02938,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-24T22:09:12.336Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Paste this in as the whole description:\n\n```markdown\nThis brings the shared records of 21 to 24 December to `main`, so that whoever starts next can see where the work stands. It changes only files in `memory/`. The site work the records describe is already live and is not part of this pull request.\n\nBranch cut 2026-12-21 at 09:05 UTC.\n\n**Moved for teachers:** nothing new from this merge. In the days it records, the site gained the holiday opening hours, a search that finds the same museums for \"St\" and \"Saint\", and four corrected addresses. / **Moved for the Practice:** opening hours and search each have a thread record, and the continuity record names the next piece of work.\n\n## Scope\n\n- `memory/continuity.md`: where opening hours, search and addresses stand, and what comes next.\n- `memory/field-notes.md`: the notes of 21, 22 and 23 December.\n- `memory/sessions.md`: who worked on what.\n- `memory/threads/opening-hours.md` and `memory/threads/search.md`: new thread records.\n\n**Review intake**\n\n- Artefact class: records.\n- Next verification point: merge.\n- Bar for a change here: the finding would mislead someone acting on these records, or would change what gets built. Anything else is answered with a reason or sent to a named place, without a change here.\n- Settlement-push budget — 2. Fixes are batched into those pushes.\n\n**Sign-off class:** A, no production effect, because no file in `site/` or `data/` changes.\n\n## Where to look\n\nPlease check `memory/continuity.md` most closely, because the next person acts on it. These are the points that matter most:\n\n- The old search index is kept until 2027-01-06, then taken away.\n- The next work is the 19 museums that open by appointment only. The hours table has no form for them yet.\n\n## Evidence\n\n- All checks passed on the last push, on 2026-12-24.\n- `main` has been merged into the branch, which was not behind it at the last fetch.\n```\n\n- **Budget line:** two pushes is the procedure's default, not a number from your folder. Change it before you mark the pull request ready if you want another, and keep the form `budget — N`, because the review cost gate reads it.\n- **Possible gap in the branch:** the 24 December block in `memory/continuity.md` lacks the \"moved for teachers / moved for the Practice\" line that the fold procedure also asks for there. If you want it in, push it before you mark the pull request ready. The evidence lines would then need to match the new push.\n- **What I couldn't check:** the folder has neither the diff nor the text of the field notes and thread records. I described those from the file list and commit titles only."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Paste this in as the whole description:\n\n```markdown\nThis brings the shared records of 21 to 24 December to `main`, so that whoever starts next can see where the work stands. It changes only files in `memory/`. The site work the records describe is already live and is not part of this pull request.\n\nBranch cut 2026-12-21 at 09:05 UTC.\n\n**Moved for teachers:** nothing new from this merge. In the days it records, the site gained the holiday opening hours, a search that finds the same museums for \"St\" and \"Saint\", and four corrected addresses. / **Moved for the Practice:** opening hours and search each have a thread record, and the continuity record names the next piece of work.\n\n## Scope\n\n- `memory/continuity.md`: where opening hours, search and addresses stand, and what comes next.\n- `memory/field-notes.md`: the notes of 21, 22 and 23 December.\n- `memory/sessions.md`: who worked on what.\n- `memory/threads/opening-hours.md` and `memory/threads/search.md`: new thread records.\n\n**Review intake**\n\n- Artefact class: records.\n- Next verification point: merge.\n- Bar for a change here: the finding would mislead someone acting on these records, or would change what gets built. Anything else is answered with a reason or sent to a named place, without a change here.\n- Settlement-push budget — 2. Fixes are batched into those pushes.\n\n**Sign-off class:** A, no production effect, because no file in `site/` or `data/` changes.\n\n## Where to look\n\nPlease check `memory/continuity.md` most closely, because the next person acts on it. These are the points that matter most:\n\n- The old search index is kept until 2027-01-06, then taken away.\n- The next work is the 19 museums that open by appointment only. The hours table has no form for them yet.\n\n## Evidence\n\n- All checks passed on the last push, on 2026-12-24.\n- `main` has been merged into the branch, which was not behind it at the last fetch.\n```\n\n- **Budget line:** two pushes is the procedure's default, not a number from your folder. Change it before you mark the pull request ready if you want another, and keep the form `budget — N`, because the review cost gate reads it.\n- **Possible gap in the branch:** the 24 December block in `memory/continuity.md` lacks the \"moved for teachers / moved for the Practice\" line that the fold procedure also asks for there. If you want it in, push it before you mark the pull request ready. The evidence lines would then need to match the new push.\n- **What I couldn't check:** the folder has neither the diff nor the text of the field notes and thread records. I described those from the file list and commit titles only."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Paste this in as the whole description:\n\n```markdown\nThis brings the shared records of 21 to 24 December to `main`, so that whoever starts next can see where the work stands. It changes only files in `memory/`. The site work the records describe is already live and is not part of this pull request.\n\nBranch cut 2026-12-21 at 09:05 UTC.\n\n**Moved for teachers:** nothing new from this merge. In the days it records, the site gained the holiday opening hours, a search that finds the same museums for \"St\" and \"Saint\", and four corrected addresses. / **Moved for the Practice:** opening hours and search each have a thread record, and the continuity record names the next piece of work.\n\n## Scope\n\n- `memory/continuity.md`: where opening hours, search and addresses stand, and what comes next.\n- `memory/field-notes.md`: the notes of 21, 22 and 23 December.\n- `memory/sessions.md`: who worked on what.\n- `memory/threads/opening-hours.md` and `memory/threads/search.md`: new thread records.\n\n**Review intake**\n\n- Artefact class: records.\n- Next verification point: merge.\n- Bar for a change here: the finding would mislead someone acting on these records, or would change what gets built. Anything else is answered with a reason or sent to a named place, without a change here.\n- Settlement-push budget — 2. Fixes are batched into those pushes.\n\n**Sign-off class:** A, no production effect, because no file in `site/` or `data/` changes.\n\n## Where to look\n\nPlease check `memory/continuity.md` most closely, because the next person acts on it. These are the points that matter most:\n\n- The old search index is kept until 2027-01-06, then taken away.\n- The next work is the 19 museums that open by appointment only. The hours table has no form for them yet.\n\n## Evidence\n\n- All checks passed on the last push, on 2026-12-24.\n- `main` has been merged into the branch, which was not behind it at the last fetch.\n```\n\n- **Budget line:** two pushes is the procedure's default, not a number from your folder. Change it before you mark the pull request ready if you want another, and keep the form `budget — N`, because the review cost gate reads it.\n- **Possible gap in the branch:** the 24 December block in `memory/continuity.md` lacks the \"moved for teachers / moved for the Practice\" line that the fold procedure also asks for there. If you want it in, push it before you mark the pull request ready. The evidence lines would then need to match the new push.\n- **What I couldn't check:** the folder has neither the diff nor the text of the field notes and thread records. I described those from the file list and commit titles only."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

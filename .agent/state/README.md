@@ -94,8 +94,7 @@ Instance tier (untracked-by-design; preserved on disk, see Tracking model above)
   shared communication log read model. Discovery surface for sequential
   agents at session-open. Regenerated from the event files; never hand-edited.
 - `collaboration/active-claims.json` — live "I am
-  touching this area or the git index/head commit window now" registry
-  (WS1 + commit-window refinement).
+  touching this area now" registry (WS1).
 - `collaboration/closed-claims.archive.json`
   — claim-closure history for explicit, stale, and owner-forced closes (WS3A).
 - `collaboration/comms-seen/` — per-agent watcher seen-state and liveness
@@ -138,15 +137,15 @@ This directory is governed by:
 ## Lifecycle Discipline
 
 - **UTC is canonical for collaboration timestamps** — use UTC ISO 8601
-  timestamps with a trailing `Z` in shared log headings, claims, queue
-  entries, conversations, escalations, and archives. The owner is currently
+  timestamps with a trailing `Z` in shared log headings, claims,
+  conversations, escalations, and archives. The owner is currently
   in Europe/London; mention owner-local time in prose only when it helps
   human coordination. Freshness and stale calculations use UTC.
 - **Run identity preflight before shared-state writes** — when
   `CODEX_THREAD_ID` exists, Codex writers must derive a named PDR-027
   identity and must not create new state as `Codex` / `unknown`.
 - **Use the collaboration-state transaction helper** — active claims,
-  commit queue entries, closed claims, conversations, and escalations should
+  closed claims, conversations, and escalations should
   mutate through `pnpm agent-tools:collaboration-state -- ...` or an
   equivalent helper.
 - **Shared communication log is generated** — the hot markdown file is
@@ -169,7 +168,7 @@ This directory is governed by:
 - **Decision threads own structured coordination** — use them for concrete
   async decisions, sidebars, joint commitments, resolutions, and evidence.
   Use the shared log for lightweight discovery, active claims for live
-  ownership and commit windows, escalations for unresolved owner-facing
+  ownership, escalations for unresolved owner-facing
   cases, the napkin for learning, and thread records for cross-session
   lane state.
 - **Use the communication-channel register before guessing** — when the

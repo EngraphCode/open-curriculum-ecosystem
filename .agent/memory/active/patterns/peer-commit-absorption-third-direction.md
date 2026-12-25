@@ -55,16 +55,18 @@ happened to contain.
 
 The unified cure is **mechanical pathspec enforcement at the
 commit boundary**, regardless of which agent invokes commit and
-regardless of which direction the absorption would flow. The
-commit-queue's `verify-staged` already supports the check —
-compare the post-hook staged set against the queued-intent file
-list, abort on divergence — but the husky `pre-commit` hook
-does not call it. Until the hook calls verify-staged with hard
-refusal on divergence, all three directions remain open.
+regardless of which direction the absorption would flow. Where
+each lane commits by path in its own worktree, with an index of
+its own, no peer's stage can reach its files, and the first and
+third directions are closed. A worktree does not close the second:
+the hooks run there too, and can add files to your commit.
 
-## Mitigations available today
+In a checkout that agents share, such as the coordination worktree,
+one seat at a time runs git. Any other seat writes its file, runs no
+git, and names the paths to that seat
+(`.agent/rules/coordination-branch-rotation.md`, Action 5).
 
-Until the structural cure lands:
+## Mitigations in every checkout
 
 - **Explicit pathspec staging always.** `git add <file>...` not
   `git add .`. Pathspec at commit time too:
@@ -72,19 +74,17 @@ Until the structural cure lands:
   yours or the file is a shared record. The discipline is documented and
   visible in the commit-skill canonical and rule
   `stage-by-explicit-pathspec.md`.
-- **Commit-queue lifecycle every commit.** Enqueue intent first;
-  verify-staged before commit; complete the entry on success.
-  Today this is operator discipline; tomorrow (Wave 3 of the
-  collaboration-protocol-hardening tail plan) it will be
-  mechanical at the husky boundary.
-- **Inter-agent sidebars between known peers** (the companion
-  pattern). Two known agents can coordinate via sidebar; this
-  pattern's failure mode happens when a *third* agent enters
-  shared-state mid-session without sidebar awareness.
 - **Eyeball the post-hook staged set** before commit — PDR-059
   Class C check by hand. Five seconds of `git diff --cached
   --name-only` rules out the failure mode for the commit being
   authored.
+
+## Mitigation in a shared checkout
+
+- **Inter-agent sidebars between known peers** (the companion
+  pattern). Two known agents can coordinate via sidebar; this
+  pattern's failure mode happens when a *third* agent enters
+  shared-state mid-session without sidebar awareness.
 
 ## Cost when it fires
 
@@ -92,9 +92,7 @@ Work is **preserved** (the absorbed files land in the peer's
 commit) but **attribution drifts**: the originating author's
 authorship is now in the peer's commit message and SHA. The
 session-lifecycle audit trail is fragmented across commits with
-different subjects. The queue intent of the affected session
-becomes stale (files no longer in working tree) and must be
-abandoned; the session-lifecycle claim must close with an
+different subjects, and the session-lifecycle claim must close with an
 absorption summary instead of a clean closure.
 
 ## Routing
@@ -103,10 +101,8 @@ This pattern is candidate evidence for an amendment to PDR-054
 or PDR-059 naming the third direction, OR a new PDR naming the
 unified three-direction model. The pending-graduations register
 carries the candidate at `2026-05-11 — Peer-commit absorption
-(third-direction failure mode)`. The Wave 3 commit-queue UX +
-R4-new pre-commit hook in the collaboration-protocol-hardening
-tail plan implements the cure; this pattern's withdrawal
-trigger is "Wave 3 landed and Wilma four-probe matrix passes."
+(third-direction failure mode)`. This pattern's withdrawal
+trigger is that no checkout in which agents commit is shared.
 
 ## See also
 
@@ -118,5 +114,4 @@ trigger is "Wave 3 landed and Wilma four-probe matrix passes."
 - `.agent/practice-core/decision-records/PDR-059-regenerator-output-classification.md`
   — post-hook husky-chain direction.
 - `docs/architecture/architectural-decisions/177-asymmetric-cure-enforcement-in-staging.md`
-  — host-repo cure implementation, deferred; Wave 3 of the
-  collaboration-protocol-hardening tail plan completes it.
+  — this host's check for a shared index, withdrawn on 2026-12-24.

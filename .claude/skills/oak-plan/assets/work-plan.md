@@ -82,7 +82,7 @@ reviews:
     # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
     # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
     pull_request:
-# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An edge that every work plan has is stated on the delivery plan, and on none of them. An empty list says that this plan states none, which is not the same as saying nothing.
+# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An empty list says that this plan states none, which is not the same as saying nothing.
 # A work plan has no `edges`. List what it waits for or shares with other work, or write `edges: []` where there is nothing.
 edges:
   # Which of the relations the edge states.
@@ -140,6 +140,12 @@ closed:
   # `done`: Ended with every one of its criteria met.
   # `stopped`: Ended by a decision before every one of its criteria was met.
   as:
+  # Needed at each closing from 28 December 2026: who judged that the work plan may end, an agent other than the one that took it, by the identifier by which it can be found and asked, or `the owner`.
+  # `closed` has at most one `judged_by`, in words, written when the work plan ends: who judged that it may end, or `the owner`. Put one that is all digits in quotes.
+  judged_by:
+  # Needed at each closing from 28 December 2026: what the judge found, in one sentence, with the address of the judge's own words.
+  # `closed` has at most one `judgement`, in words, written when the work plan ends: what the judge found, in one sentence, with the address of their own words, from `https://` on.
+  judgement:
   # Why the work was stopped, and which of its criteria are not met.
   # `closed` with `as: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. With `as: done` it has none. Add it, mend it or take it out.
   why:

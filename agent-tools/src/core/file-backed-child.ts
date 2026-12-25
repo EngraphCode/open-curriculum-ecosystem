@@ -98,15 +98,15 @@ function isAbortKill(error: Error): boolean {
  * without a verdict while diagnosis lines written to stderr were
  * themselves eaten — the identical hook chain run outside the wrapper
  * passed green. That instance moved this runner here to `core/` as its
- * shared home; the commit workflow, the commit-advisories checker, and
- * the merge-bot push executor all run their children through it.
+ * shared home; the commit-advisories checker and the merge-bot push
+ * executor run their children through it.
  *
  * The replay ceiling is the capture buffer (`readFileSync` materialises
  * each stream), orders of magnitude above any gate chain's output —
  * spawnSync's 1 MiB default was the ceiling this replaced.
  *
  * The child launches through `cross-spawn`, so a command named without a
- * path (the commit workflow's `pnpm`) launches on Windows even where it is a
+ * path (such as `pnpm`) launches on Windows even where it is a
  * `.cmd` shim, which a shell-less Node spawn cannot run. Elsewhere, and for
  * an `.exe` or an absolute path, it is Node's own spawn.
  */

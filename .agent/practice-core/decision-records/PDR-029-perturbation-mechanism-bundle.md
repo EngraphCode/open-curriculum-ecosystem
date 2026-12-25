@@ -581,6 +581,11 @@ its install is required for compliance with this PDR.
 
 #### Class A.3 — Shared git transaction / authorial-bundle discipline
 
+> **Note, 2026-12-24.** The commit queue and the commit window in this record are for a host whose agents share one git index. Where each
+> agent commits in a worktree of its own, there is nothing for them to put in order, and they are not used. Where a worktree is
+> shared, one seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by
+> the human engineer's word.
+
 Fires when an agent is about to stage or commit on a shared
 branch. Protects the shared index / HEAD surface from turning
 another agent's work into misleading durable history.

@@ -59,7 +59,8 @@ the user-facing apps: see
 tool merges by the ordinary path; a dependency on an authentication, privacy
 or request-path boundary needs a specialist review and then the owner's
 go-ahead; a major on a production
-path is raised on a ticket and not done in a sweep.
+path is raised on a ticket (on the Engraph fork, in a plan) and not done in a
+sweep.
 
 npm dependencies are updated by **agent-run sweeps**, not by Dependabot.
 `.github/dependabot.yml` covers github-actions only: Dependabot regenerates the

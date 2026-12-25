@@ -1,6 +1,6 @@
 # ADR-198: Naming-Schema Versioning with a Digest-Pinned Registry
 
-**Status**: Accepted
+**Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes.
 **Date**: 2026-06-11 (design ratified with owner in session `aba87a`)
 **Related**: PDR-027 (threads, sessions, and agent identity — the doctrine the
 display name serves); PDR-076a (deterministic UUID v5 identity ids and the
@@ -46,8 +46,7 @@ with first-word clashes in roughly a third of ten-agent working windows.
    gains an optional `naming_schema_version` field (a registered era id or
    `override` for operator-specified names). The two derivation factories —
    the only sites where provenance is known — always stamp it; address relays
-   (recipient blocks built from `--to-*` flags, commit-queue intents relaying
-   caller identity) legitimately omit it because another agent's provenance is
+   (recipient blocks built from `--to-*` flags) legitimately omit it because another agent's provenance is
    unknowable to the writer. Absence reads as the v1 era via
    `namingSchemaVersionOf` (rows written before the field existed are v1 by
    definition; no backfill). The field is optional rather than defaulted so a

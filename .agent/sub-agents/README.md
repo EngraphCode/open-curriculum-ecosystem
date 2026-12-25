@@ -6,6 +6,9 @@ in a three-layer structure that keeps prompts simple, DRY, and maintainable.
 
 ## Layers
 
+The kinds of agent file, how they relate and where each is found are defined in
+[`agent-files.ttl`](../ontologies/agent-files/agent-files.ttl). The layers:
+
 1. `components/` - small, reusable prompt building blocks.
 2. `templates/` - assembled workflows composed from components.
 3. Consumer prompt files (for example `.claude/agents/*.md`) - thin adapters that load templates, generated for the platforms the host renders (Claude Code and Codex, as each template's declaration admits; §Declarations below). An inline-prompt template (PDR-009; its template has a `## System prompt` section) has a Claude adapter that carries that block verbatim instead; the generator copies it.
@@ -15,6 +18,8 @@ Practice Core package kept here beside them. [`roles-and-agents.md`](roles-and-a
 where the one answer to how a role relates to an agent definition is, and the steps for changing either.
 
 ### Components Structure
+
+Every component opens with front matter that holds `node: component` alone, or `node: perspective` in `components/perspectives/`, and an empty line after it; `pnpm subagents:check` refuses one without it, and no copy carries it. A `README.md` has none.
 
 - `components/principles/` - shared principles and guardrails.
 - `components/architecture/` - shared architecture-team guidance: the four lenses and the host's roster (`reviewer-team.md`).
@@ -30,7 +35,7 @@ A sub-agent is one authored file: the template, opening with a frontmatter decla
 refuses a hand edit ("drifted from the template's declaration") or a missing declaration.
 
 Every template carries a frontmatter declaration: the one source for its adapters on every
-platform. A template declares its `description` and, per platform (`claude`, `codex`), only what
+platform. A template declares its `node`, its `role` and its `description` and, per platform (`claude`, `codex`), only what
 deviates from the standard adapter body: a Claude `tools` list off the
 default (`inherit` when the adapter carries none), `disallowedTools`, `permissionMode`, `color`,
 `model`, `effort`, `maxTurns`; a Codex `model` or `effort`; a Codex
@@ -38,7 +43,7 @@ default (`inherit` when the adapter carries none), `disallowedTools`, `permissio
 also heads the template's registry block); a `note` where the closing prose is not the platform's
 standard one; a `pointerTail` where the pointer paragraph continues past the template path
 (verbatim, as `cricket-procedure-xhigh` carries ", then execute its procedure exactly."). A
-standard template declares its `description`, its `platforms` and, per platform, only what
+standard template declares its `node`, its `role`, its `description`, its `platforms` and, per platform, only what
 deviates. `platforms` is the set of surfaces the adapters render on: an omitted `platforms`
 renders on both surfaces, a standard template names `claude` and `codex`, and a variant names its
 own set. A fan-out (the cricket templates, and `architecture-expert`, whose four lenses are
@@ -50,6 +55,8 @@ renders what it declares. `code-expert`'s declaration is the whole standard shap
 
 ```yaml
 ---
+node: template
+role: reviewer
 description: Gateway code review specialist for quality, correctness, and maintainability. Invoke immediately after any code is written or modified — features, bug fixes, refactors, and performance changes. Also responsible for identifying which specialist reviewers (security-expert, type-expert, test-expert, architecture reviewers) are needed.
 claude:
   color: orange
@@ -91,6 +98,11 @@ the template a pointer names. Its Codex adapter keeps the pointer, and declares
 its own `description` where the template's names the Claude envelope.
 A fan-out variant is never zero-tool: its body is the pointer to its shared template. The
 schema refuses each broken combination by name.
+
+Every declaration, one with variants too, also says two things of its own file, at its top level
+and never in a variant: `node`, the kind of file, which for a template is `template`, and `role`, the
+role that the register below gives it, in small letters, such as `reviewer`. No adapter carries them.
+`pnpm subagents:check` refuses a missing or a wrong word and names the right one.
 
 The shape is `agent-tools/src/subagent-declarations/subagent-declaration.ts`. The
 declaration is written by hand at the head of the template; the adapters under
@@ -210,7 +222,7 @@ Before finalising changes to templates or their declarations:
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs.
-- [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list grants Edit and Write, which its prompt limits to Practice Core files and its own checkpoint records because the platform cannot, and names in Bash patterns the lookups its prompt allows (searches, read-only git and GitHub commands, the agent-tools CLI and the clock), which do not confine Bash either, and no delegate role can start a workflow (`Workflow` disallowed) or any agent but a job-card runner or a Cricket suite, a limit its prompt states because the platform cannot narrow `Agent` inside a subagent.
+- [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list grants Edit and Write, which its prompt limits to Practice Core files and its own checkpoint records because the platform cannot, and names in Bash patterns the lookups its prompt allows (searches, read-only git and GitHub commands, the agent-tools CLI and the clock), which do not confine Bash either, and no delegate role can start a workflow (`Workflow` disallowed) or any agent but a job-card runner or a Cricket suite, a limit its prompt states because the platform cannot narrow `Agent` inside a subagent (a list of agent types in the main session's `Agent` entry binds what its delegates start too, so the coordinator's names none).
 - [ ] A template whose Claude adapter must not read it declares `claude.body: system-prompt`; every other adapter loads the template first (both rendered by the generator).
 - [ ] Each text is within its limit in characters: a definition 16,000, a perspective 4,000, another component 1,000. Front matter is not counted; marker lines and copied texts are.
 - [ ] Each perspective under `components/perspectives/` states its Question, Standpoint, Given and Aimed at, and its README lists every one.

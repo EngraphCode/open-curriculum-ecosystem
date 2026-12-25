@@ -21,4 +21,10 @@ describe('a command that would print an env file', () => {
   ])('is not found in %s, which names a template or a file to leave out', (command) => {
     expect(findBlockedPattern(command, [PRINTS_ENV_FILE])).toBeNull();
   });
+
+  it('is not found in an edit in place, which prints nothing', () => {
+    const command = "perl -0777pi -e 's/a/b/' .env";
+
+    expect(findBlockedPattern(command, [PRINTS_ENV_FILE])).toBeNull();
+  });
 });

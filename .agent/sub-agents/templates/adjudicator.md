@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Only when started with a brief by the coordinator or a session with no coordinator on its computer. The adjudicator of a check before reliance, on the frontier tier, for one check at the end of a piece of work, judging claim-and-passage pairs from a batch file. Read-only; it returns its verdicts in its hand-back, one line a pair. Never for reading a whole work, which goes to reviewer.
 platforms:
   - claude

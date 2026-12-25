@@ -1,4 +1,6 @@
 ---
+node: template
+role: implementer
 description: Only when started with a brief by the coordinator or a session with no coordinator on its computer. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It starts no workflow, and no agent but job-card runners and Cricket suites. Not for planning, exploratory building, a check before reliance or a review, which go to planner, builder, adjudicator and reviewer.
 platforms:
   - claude

@@ -42,8 +42,10 @@ const DELETIONS_ONLY_NOTICE =
 const MIXED_REFUSAL =
   'push shape: REFUSED. This push deletes a ref and sends commits to another ' +
   '(rule: deletions-never-ride-a-push).\n' +
-  '  Cure: make it two pushes. Push the commits on their own, so the gates check them; ' +
-  'then delete the refs in a push that sends nothing else.\n';
+  '  Push the commits on their own, so the gates check them. A person may then delete ' +
+  'the refs in a second push.\n' +
+  '  An agent never deletes by push: `pnpm agent-tools merge-bot retire --branch <name>` ' +
+  'deletes a merged branch, and the rule gives the route for an abandoned one.\n';
 
 /** Where the command writes: the verdict word, and the lines for a person. */
 export interface PushShapeOutput {

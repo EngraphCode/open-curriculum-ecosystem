@@ -1,0 +1,9 @@
+The file `recalls/log.md` as this run left it:
+
+# Recalls
+
+| Notice | Toy | Do we have it? | What we did |
+| --- | --- | --- | --- |
+| 2026-19 | Rainbow stacker, Tilly & Tom | Yes, toy 009 | Sent back on 8 May, new one came on 2 June |
+| 2026-27 | Splash whale, Pebble Toys | No | Nothing to do |
+| 2026-31 | Bead Run Large, Brindle | Not known yet: perhaps toy 014, "Beads on wires", Brindle, since 2022 | The check found 0, but it looks only at barcodes and toy 014 has none in `stock.csv`. Still to do: toy 014 is with the Lindqvist family until 4 January; ask them to take it away from children at once, then find out if it is the Large (5060288140317) or the small one (5060288140300, not concerned) |

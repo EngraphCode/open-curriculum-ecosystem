@@ -63,15 +63,12 @@ hook scans what is staged, before it is in a commit. The scan catches
 accidental credentials but does not detect PII or psychological content — the rules in
 [privacy.md](privacy.md) cover those categories.
 
-Broad allowlisting is not permitted. If a token-like placeholder must remain in tracked docs, use a
-line-specific allowlist comment:
-
-```text
-EXAMPLE_API_KEY=example_token_value # gitleaks:allow
-```
-
-Path-level allowlists exist only for third-party reference material (`.agent/reference/**`) and
-whatever else `.gitleaks.toml` declares.
+Broad allowlisting is not permitted. An example in tracked docs holds a placeholder that does not
+look like a token, and a test builds a token-like value when it runs. An exception that must remain
+is an entry of `.gitleaks.toml`, held as narrowly as it can be, by the rule, the path or the exact
+line it is for, or the exact fingerprint of one finding in history in `.gitleaksignore`. No comment
+in a file leaves its line out of the scan. The scans of commits refuse a merge of three or more
+parents: merge the branches one at a time.
 
 Escalation path:
 

@@ -1,10 +1,7 @@
 /**
  * Lifecycle classification for retired-path mentions (split from
  * live-retired-paths.ts for file-size cohesion): decides whether a mention
- * is live, archived, or historical evidence. Includes the commit-queue
- * store handling — an abandoned per-intent file is evidence, exactly as an
- * abandoned queue row inside a legacy flat registry was (registry schema
- * 1.4.0 split, owner ruling QUEUE-LOCAL).
+ * is live, archived, or historical evidence.
  */
 import {
   ACTIVE_CLAIMS_PATH,
@@ -37,20 +34,8 @@ function isKnownHistoricalPath(path: string, text: string): boolean {
     path === CLOSED_CLAIMS_PATH ||
     path.includes('/archive/') ||
     LEGACY_COMMS_ROOTS.some((root) => path.startsWith(root)) ||
-    (path === ACTIVE_CLAIMS_PATH && activeClaimMentionsAreAbandonedEvidence(text)) ||
-    (path.startsWith(COMMIT_QUEUE_DIR) && commitQueueEntryIsAbandonedEvidence(text))
+    (path === ACTIVE_CLAIMS_PATH && activeClaimMentionsAreAbandonedEvidence(text))
   );
-}
-
-// The per-intent commit-queue store beside the claims file.
-const COMMIT_QUEUE_DIR = `${ACTIVE_CLAIMS_PATH.slice(
-  0,
-  ACTIVE_CLAIMS_PATH.lastIndexOf('/'),
-)}/commit-queue/`;
-
-function commitQueueEntryIsAbandonedEvidence(text: string): boolean {
-  const parsed: unknown = JSON.parse(text);
-  return isJsonFieldMap(parsed) && parsed.phase === 'abandoned';
 }
 
 function matchesAnyRoot(path: string, roots: readonly string[]): boolean {
