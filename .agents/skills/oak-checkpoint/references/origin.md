@@ -28,6 +28,7 @@ Part of [the `checkpoint` skill](../SKILL.md). Read this before you change the s
 | 2026-09-15 | "the whole point of coordination branches is to have a common home for things like wraps" | Step 2 |
 | 2026-10-03 | "As a standing rule, if I invoke a start right skill and do not explicitly say that the freeze remains then the freeze/pause is lifted" | Compaction |
 | 2026-12-13 | "records can be recorded in any OCE branch" | Step 2 |
+| 2026-12-24 | "we agreed to not create new rules, only skills" | Handoff 6a.1 |
 
 ## The harms
 

@@ -45,7 +45,7 @@ Only add. Append the waypoint and commit ids to the thread record. Tell any live
 6. **For each pull request you touched,** run `pnpm agent-tools review-cost survey --since <YYYY-MM-DD>` and add a row to `.agent/memory/operational/review-cost-ledger.md`: its numbers, the round where the loop should have stopped, and whether the gate agreed. With no gate, report that round.
 
    6a. **Record skill use:** `pnpm --silent agent-tools skill-use harvest`, then `pnpm --silent agent-tools skill-use report --session "$CLAUDE_CODE_SESSION_ID"` (no id: say so). Report each `text not read`, and a missing `checkpoint` row: the harvest is broken. Judge the uses, and name any skill you lacked, by [`skill-use-evidence.md`](../../../.agent/skills/references/skill-use-evidence.md) §Judging effect.
-7. **Scan the scan** (metaloss), and write what you find in the field notes.
+7. **Scan the scan,** and write what you find in the field notes.
    - **Promises,** in chat or comms: each is kept, superseded or passed to a named owner.
    - **Private wording:** search every tracked line you and your peers wrote, notes too, for words the owner keeps off the repository. Before it lands, write "the owner's local-only wording".
    - **Compressed reasoning:** is it still enough to decide on? Record that.

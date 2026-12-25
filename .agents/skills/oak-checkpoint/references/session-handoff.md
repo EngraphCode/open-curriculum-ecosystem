@@ -24,12 +24,12 @@ You close alone unless the owner, `start-right` or live comms gave you a team du
      - messages by and to you, in `.agent/state/collaboration/comms/`;
      - the platform's plans, such as `~/.claude/plans/`;
      - your platform's memory: `~/.claude/projects/<project>/memory/`, or `~/.codex/`.
-   - **6a.1. A lesson** ready to guide others, with no home yet, goes to `.agent/memory/active/distilled.md`, with its source.
+   - **6a.1. A settled lesson** goes into the skill that is open when it matters, never a new rule; one with no home yet, to `.agent/memory/active/distilled.md`, with its source.
    - **6a.2. Facts you verified** go where the next agent reads: the plan or thread record. Take first what subagents verified, whose context is gone; then failed approaches, and what outlives its cause.
    - **6b. ADR and PDR candidates** go to `pending-graduations.md`, in its schema. **6b.1. An open question** that shapes later work, is not urgent and has no owner goes to `open-questions.md`.
-   - **6c. Experience is voluntary.** If something shifted and you want to, write `.agent/experience/<date>-<slug>.md`, framed as feels right to you.
+   - **6c. Experience is voluntary.** If something shifted and you want to, write `.agent/experience/<date>-<slug>.md`, framed as feels right to you. The letter is a separate act.
    - **6d. Entry points only point:** `CLAUDE.md`, `AGENTS.md`, `skills.md` and their like hold a heading and a line to `AGENT.md`; the last two also a line to `RULES_INDEX.md`; `AGENTS.md` also `## Code review` and the generated `CODEX_TEAM_ALERT_BOOTSTRAP` block, which its own check judges. Home anything else by `ephemeral-to-permanent-homing.md` before you remove it.
-   - **6e. Check and scan,** at every handoff.
+   - **6e. Check and scan.**
      - **6e.1. Check each claim** at its source as you write it: ids, lines, versions, checks. `checkpoint` step 2 says how to read what is pushed.
      - **6e.2. Scan for loss yourself:** "If this context ceased now, what would be lost?" Look for decisions, reasons, rejected options. Never hand this to another agent: it can check only what is written. Write each finding in the field notes, never only in chat. Before you hand over, stop a subagent that still runs, verify its work and land it.
 7. **Refresh the registers.**
