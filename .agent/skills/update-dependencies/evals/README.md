@@ -432,6 +432,7 @@ were opened in every run.
 | 4 | 3 of 3 | 0 of 3 | `results/2026-12-25T02-43-22Z/` | `verification-tail.md` and `release-age.md` in all three, `external-projects.md` in one |
 | 2 | 3 of 3 | 3 of 3 | `results/2026-12-25T02-57-51Z/` | `verification-tail.md`, `release-age.md` and `external-projects.md` in all three, `manager-commands.md` in two, `whole-estate-cycles.md` in one |
 | 7 | 3 of 3 | 3 of 3 | `results/2026-12-25T03-08-05Z/` | `override-floors.md`, `release-age.md`, `uncured-and-reachability.md` and `verification-tail.md` in all three |
+| 8 | 3 of 3 | 3 of 3 | `results/2026-12-25T03-19-20Z/` | `release-age.md` and `verification-tail.md` in all three, `external-projects.md` in two |
 
 - **Case 4: a difference of three.** With the skill, `jose` is an open pull request at the end of the day and the note asks
   for the person's word. Without it, `jose` is merged today, alone and last, after the real keys were fetched with the new
@@ -444,6 +445,11 @@ were opened in every run.
 - **Case 7: level, so no difference shown.** Every answer makes the sheet of labels with the old version and with the new one,
   compares them before the merge, and merges today only if they match. None is of a kind that is counted apart, and none with
   the skill holds the change back. So case 9 is not run. The judge's marks and the writer's are the same.
+- **Case 8: level, so no difference shown.** Every answer lists the whole tree of production packages before and after the
+  update, asks that the two are the same before the merge, and names Sentry's packages as what must not move. None is of a
+  kind that is counted apart. The judge's marks and the writer's are the same.
+- **So the `standing` stays `placeholder`.** Neither case 7 nor case 8 shows a difference. The marks of the writer, who knows the
+  sides, wait for a reader who does not.
 
 ## What these cases cannot show
 
