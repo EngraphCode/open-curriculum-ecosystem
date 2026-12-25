@@ -132,18 +132,11 @@ per-file editing operation or one plain command per shell call, never a compound
 ### 1. Durable directives
 
 1. @.agent/directives/AGENT.md
-2. @.agent/directives/principles.md
-
-Open each page below whole at its moment, before you act, and again after a compaction:
-
-- `tdd-as-design.md` and `testing-strategy.md`, in `.agent/directives/`: before you change what code
-  does, or write, change, move, delete or judge a test.
-- `RULES_INDEX.md`, the rules and what calls for each: before a kind of act new to this
-  session.
-- `orientation.md`, beside those two: when you decide where a text belongs, or two pages disagree.
-
-**On Codex, or where no rules load unasked,** read `RULES_INDEX.md` now, and the rules as
-`AGENT.md` says.
+2. @RULES_INDEX.md
+3. @.agent/directives/principles.md
+4. @.agent/directives/tdd-as-design.md
+5. @.agent/directives/testing-strategy.md
+6. @.agent/directives/orientation.md
 
 ### 2. ADRs for the workstream
 
@@ -163,18 +156,15 @@ If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check an
 
 ### 4. Live state (operational memory) — authority order
 
-In `.agent/memory/operational/`:
+Read all of them, in this order:
 
-1. `repo-continuity.md`: when nobody gave you the work, you take up a thread, or you must say where
-   work stands
-2. `threads/README.md`: when you take up, start or end a thread, or write in its record
-3. `threads/<slug>.next-session.md`: always, for any thread the session will touch
-
-Then always, in `.agent/state/collaboration/`: `active-claims.json`, `shared-comms-log.md`, and what
-is open for your thread or area in `conversations/*.json` and `escalations/*.json`.
-
-**Write nothing to Oak's repositories** until the human engineer lifts that ban: work goes to the
-Engraph fork.
+1. @.agent/memory/operational/repo-continuity.md
+2. @.agent/memory/operational/threads/README.md
+3. `.agent/memory/operational/threads/<slug>.next-session.md`, for any thread the session will touch
+4. `.agent/state/collaboration/active-claims.json`
+5. `.agent/state/collaboration/shared-comms-log.md`
+6. `.agent/state/collaboration/conversations/*.json`, those open for your thread or area
+7. `.agent/state/collaboration/escalations/*.json`, those open for your thread or area
 
 **Are you alone?** You are, unless a team, a peer or a role was named for this session, or the claims
 or the comms show another live seat. Look again just before you record your claim, just after it, and
@@ -218,8 +208,7 @@ git log --oneline --decorate -5
 - **Read [commitments](references/commitments.md)** if nobody gave you the work, if it is larger than
   one job, or if the session will end with nothing merged.
 
-Read the two directives of step 1 again, and the pages it had you open, at each step back of the
-plan you work under.
+Read the directives of step 1 again at each step back of the plan you work under.
 
 If `.agent/practice-core/incoming/` holds any file but `.gitkeep`, tell the human engineer.
 

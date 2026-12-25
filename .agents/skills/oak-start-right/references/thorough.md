@@ -11,7 +11,7 @@ Enforce this file's directives in the current session before substantial work. I
 ## Workflow
 
 1. Read this file end to end.
-2. Follow the workflow's referenced reading order, which includes the core read end to end, its "Working with the human engineer" section and the solo test of `choosing-the-mode.md` included. Thorough grounding extends the core's grounding; it does not replace live thread,
+2. Follow the workflow's referenced reading order, which includes the core read end to end, its "Working with the human engineer" section and the solo test of `choosing-the-mode.md` included. Thorough grounding extends the core's grounding; it does not replace live repo-continuity, thread,
    active-claim, shared-comms, active-plan, and git-state checks with a
    smaller directive-only subset.
 3. Resolve referenced directories through their indexes instead of copying
@@ -41,11 +41,16 @@ available. Detector error is a stop, not a fall-through.
 Read and internalise these documents:
 
 1. @.agent/directives/AGENT.md — Entry point and documentation index
-2. @.agent/directives/principles.md — authoritative engineering principles
-3. Each page that the core's steps 1 and 4 name with a moment, if any part of the planned work will
-   reach that moment. Judge by the whole of the work and not by its first act, and read the page now:
-   a plan that will change code needs the two testing pages before it is written.
-4. Open any ADR whose slug matches your current work area from the
+2. @RULES_INDEX.md — canonical list of the `.agent/rules/*.md`
+   files
+3. @.agent/directives/principles.md — authoritative engineering principles
+4. @.agent/directives/tdd-as-design.md — foundational TDD definition: a test
+   describes a system state, product code is the path that guides the system
+   into it
+5. @.agent/directives/testing-strategy.md — test-type taxonomy and shape rules
+6. @.agent/directives/orientation.md — layering contract and authority order
+7. @.agent/memory/operational/threads/README.md — thread convention + identity discipline (PDR-027)
+8. Open any ADR whose slug matches your current work area from the
    the host's ADR index (the decision-record directory under `docs/architecture/`).
 
 A compaction keeps none of these documents: a thorough start invoked after one reads them again, and a
@@ -56,7 +61,7 @@ rules, read every canonical `.agent/rules/*.md` file listed in
 `RULES_INDEX.md` before substantive work. Treat `RULES_INDEX.md` as the live
 inventory rather than copying the rule list here.
 
-Thorough grounding extends the core's grounding. Also apply the core's §Live state (operational memory) and §Live branch state, and `human-and-host.md` §Collaborating human (resolve, don't assume) so the touched thread record,
+Thorough grounding extends the core's grounding. Also apply the core's §Live state (operational memory) and §Live branch state, and `human-and-host.md` §Collaborating human (resolve, don't assume) so repo-continuity, the touched thread record,
 active claims, shared comms, decision/escalation state, active plans,
 git status/log, and the resolved human collaborator are part of the same
 grounding pass.

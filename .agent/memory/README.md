@@ -45,7 +45,7 @@ start reads).
 - [`operational/open-questions.md`](operational/open-questions.md) — non-urgent unresolved decision-shapes for consolidation-time drain.
 - [`operational/threads/<slug>.next-session.md`](operational/threads/) — per-thread identity + next-session landing + lane state (PDR-027).
 
-**Read trigger**: as step 4 of Ground First in `start-right` says, each page at its moment.
+**Read trigger**: session resume (Ground First step 4 of start-right).
 
 ### [`executive/`](executive/) — Organisational / contract memory
 
