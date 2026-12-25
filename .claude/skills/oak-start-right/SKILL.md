@@ -101,8 +101,7 @@ coordination, and read [work-host](../../../.agent/skills/start-right/references
 
 ## Where the rest is
 
-The table names the file for each case; the steps below name their own. Read the one for the point
-you are at, in full, before you act.
+Read the one for the point you are at, in full, before you act.
 
 | Read | When |
 | --- | --- |
@@ -121,8 +120,8 @@ you are at, in full, before you act.
 
 ## Ground First (reading order)
 
-Read in the order below; each step leads to the surfaces the next step assumes. Where commands
-run and there is an `origin`, first run `git fetch origin`. If the checkout is behind the default
+Read in the order below. Where commands run and there is an `origin`, first run
+`git fetch origin`. If the checkout is behind the default
 branch (`git rev-list --count HEAD..origin/<default branch>`), read each tracked page that your
 own branch has not changed from there with `git show`, and the rest from disk.
 
