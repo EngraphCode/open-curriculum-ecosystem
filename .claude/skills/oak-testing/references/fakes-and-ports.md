@@ -32,7 +32,17 @@
 - **A store that does both** is judged for each operation: what it receives is output, and what it is asked is not.
 - **The order across ports** is never the claim.
 
-**To prove that something is not reached,** such as a slow service when the answer is already stored, or a token service after a refusal: give that port a fake that fails, and assert the result. If the product reaches it, the result is wrong and the test sees it. A count of calls is no proof.
+**To prove that something is not reached,** give that port a fake that would spoil the result, and assert the result. A count of calls is no proof. Choose the fake by the faulty version that somebody could really write:
+
+- **One that fails** suits a refusal, such as a token service after a refused sign-in. It is not enough where the code may swallow the failure.
+- **One that gives another answer** suits a kept value, such as a price that a slow service gave before. Code that asks again, and falls back on the kept value only when that fails, now gives the wrong value.
+- **One that never answers** suits a promise not to wait. Code that waits for it gives no result.
+
+**To prove that the right thing is kept,** let the fake answer by item, from a table, so that asking for the wrong item gives the wrong value. Ask for a second item in between, and then for the first again: code that keeps only the last item fails.
+
+The test itself changes what the fake answers, between its own two calls. That is no answer in sequence, which moves with the number of calls.
+
+**What no fake can see** is code that asks, does not wait and throws the answer away. The structure holds that: one place that asks, reached only when nothing is kept.
 
 **To prove that nothing was sent,** read the record of the output port: after a refused booking the mailer holds no message, and that empty record is the proof.
 
@@ -40,12 +50,10 @@
 // Wrong: counts what the product asked.
 expect(slowService).toHaveBeenCalledTimes(1);
 
-// Right: the answer is stored, and reaching the service would spoil the result.
+// Right: the price is stored, and the service would now give another one.
 const price = await priceOf('A4', {
   store: { get: () => 12 },
-  service: {
-    fetch: () => Promise.reject(new Error('the stored price was not used')),
-  },
+  service: { fetch: () => Promise.resolve(99) },
 });
 expect(price).toBe(12);
 ```

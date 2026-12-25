@@ -1,10 +1,10 @@
 # The suite of testing
 
-**The skill is unproven, and `standing` is `placeholder`.** With it, agents stopped counting calls in all three runs of case 2, which is a habit of this house. Cases 1 and 3 showed no difference. The cases ran on an earlier text of the skill, and have not run on this one. **The opening requests met their mark with the second description:** the skill opened on 9 of the 10 that should open it, where 8 were asked, and on none of the 10 others. That is one run of each, and this description was written after the misses of the first were seen. A plain request for a new function has never opened it. The people and the code in the cases are invented.
+**The skill is unproven, and `standing` is `placeholder`.** With it, agents stopped counting calls in all three runs of case 2, which is a habit of this house. Cases 1 and 3 showed no difference. A blind reader put the side without the skill first in case 2, since its tests let fewer faulty versions pass. The text is mended since, and the cases have not run on it. **The opening requests met their mark with the second description:** the skill opened on 9 of the 10 that should open it, where 8 were asked, and on none of the 10 others. That is one run of each, and this description was written after the misses of the first were seen. A plain request for a new function has never opened it. The people and the code in the cases are invented.
 
 ## What was seen
 
-All runs were made on 25 December 2026, on claude-opus-5-6, with the judge claude-sonnet-5-6. The agent that wrote the cases read every answer and file, and knew the sides. Nobody has read them blind.
+All runs were made on 25 December 2026, on claude-opus-5-6, with the judge claude-sonnet-5-6. The agent that wrote the cases read every answer and file, and knew the sides. A reader who was not told what differed then read the five pairs of the cases blind, as told below.
 
 ### The cases
 
@@ -17,6 +17,8 @@ All runs were made on 25 December 2026, on claude-opus-5-6, with the judge claud
 **Where the skill was not followed, in case 2:** no run with it made a function of its own for the decision to fetch or not, and so none gave that decision a unit test. The agents tested `priceOf` with a stand-in, and stopped there. Yet the core says in step 2 that everything always needs a unit test, and in step 3 that the logic moves into a pure function. The runs without the skill did not do it either.
 
 **One assertion of case 2 is stricter than the skill:** "no stand-in gives a different answer from one call to the next" failed every run. The runs with the skill change the stand-in between two calls, from the test itself. That counts nothing, so it is not the harm that the skill names. After the run the assertion was mended to say so, and the case has not run again with it.
+
+**What the blind reader found:** the side without the skill was better in all three runs of case 2, with a sureness of medium, low and low. With the skill was better in case 1, medium, and in case 3, low. In case 2 the product code was alike, and the tests with the skill were tidier but let faulty versions pass: one that asks each time and falls back on the kept price only when that fails, and one that keeps only the last item. Nothing checked which item was asked for. **By the table below that is worse on a case.** The page on fakes now says how to close these gaps without a count of calls, which the human engineer's ruling forbids. The case has not run on it.
 
 **In every run that had it, the skill was opened first,** before any file was read or changed. The agents then opened the pages for their act: `an-existing-test` in case 1, `test-driven-development` and `fakes-and-ports` in cases 2 and 3.
 
@@ -48,7 +50,7 @@ Each result is in `results/`:
 - `2026-12-25T11-25-31Z/` is the twenty requests with the second description. The one miss did not run again.
 - `2026-12-25T11-09-45Z/` is the look with all the skills in the list, with no side without the skill.
 
-The three cases ran before the last mends to the skill's text, and have not run since. One of the pages mended is `fakes-and-ports`, which the agents opened in cases 2 and 3: its example of a service that must not be reached now returns a rejected promise, where it threw. The core and two other pages, `which-kind-of-test` and `only-in-this-repository`, were mended too.
+The three cases ran before the last mends to the skill's text, and have not run since. One of the pages mended is `fakes-and-ports`, which the agents opened in cases 2 and 3: its advice on a service that must not be reached is written anew after the blind reading. The core and two other pages, `which-kind-of-test` and `only-in-this-repository`, were mended too.
 
 ## The cases
 
