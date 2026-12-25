@@ -36,12 +36,12 @@ Before substantive work:
      half for records dense with ids and numbers), and set the sum against the headroom. What does not fit gets a
      context of its own at the outset, and is never started and abandoned. After a compaction, price again before you
      repeat a plan to the owner.
-   - **Edits to `.agent/directives/` come last, in a context below 30 %** (`directive-file-context-budget`). If a due
+   - **Edits to `.agent/directives/` come last, in a context below 70 %** (`directive-file-context-budget`). If a due
      entry in `pending-graduations.md` targets a directive, tell the owner at the start which context will make those
      edits, and reserve their price: the directives read in full, plus the edits. Read the figure again after a fold's
      last push and before the first directive edit. When the headroom reaches the reservation with an earlier stage
      unfinished, do not stop: go on, queue the directive edits in the continuity record, and make them after the next
-     compaction. The 30 % binds directive edits only.
+     compaction. The 70 % binds directive edits only.
    - **A standing rule with a deadline that would spend the reservation** goes to the owner once, at its first
      occurrence, as a question about which gives way. An answer in the launch prompt holds for that session alone.
    - **Split a surface larger than a few thousand tokens; never read it whole into your context.** The owner
