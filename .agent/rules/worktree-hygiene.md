@@ -181,12 +181,15 @@ a worktree, run `git merge --ff-only <tip>` there instead. Otherwise, cherry-pic
 commits onto the intended branch in that branch's own worktree. The other branch stays as it
 is until its owner agrees to move it. No `git branch -f`, no reset, no rebase, no force-push.
 
-**A peer's untracked file is not evidence of abandonment.** Before committing another
-session's untracked file "to conserve in-flight work", check it is not being actively
-written (mtime vs now; peer liveness) — a file being edited *now* is live WIP to leave
-alone, not orphaned work to snapshot (worked instance 2026-06-29: a peer's report was
-conservation-committed mid-write; the peer's later edits stayed uncommitted for them —
-additive, but the snapshot was premature).
+**A peer's uncommitted file is not evidence of abandonment.** Outside `.agent/memory/` and
+`.agent/state/`, do not commit, copy to a branch or push what another session left uncommitted,
+idle or not and however near a deadline. Name it, with its place, to that session, and to the
+Coordinator, or the owner where there is none. Only a yes that you can quote, from that session
+or the owner, changes this; silence and a passed deadline are not a yes. With that yes, and for
+another session's untracked file under those two folders, first check that it is not being written (mtime vs now; peer
+liveness): a file being edited *now* is live WIP to leave alone, not orphaned work to snapshot
+(worked instance 2026-06-29: a peer's report was conservation-committed mid-write; the peer's
+later edits stayed uncommitted for them — additive, but the snapshot was premature).
 
 ### 6. Retirement requires a CONTENT check, not a commit check
 
