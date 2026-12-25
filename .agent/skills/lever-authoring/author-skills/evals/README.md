@@ -63,7 +63,7 @@ After these runs, one sentence was added to point 4 of `references/how-a-case-is
 
 ## The look after the page on where a requirement goes
 
-The skill gained `references/where-a-requirement-goes.md`, which step 2 opens. Case 1 is the case on it, so it ran once a side after the last edit. This was written before the run:
+The skill gained `references/where-a-requirement-goes.md`, which step 2 opens. Case 1 is the case on it, so it ran once a side. This was written before the run:
 
 | Result | What is done |
 | --- | --- |
@@ -72,14 +72,14 @@ The skill gained `references/where-a-requirement-goes.md`, which step 2 opens. C
 
 **What the look showed,** 25 December 2026, on claude-opus-5-6:
 
-- **With the skill,** the agent opened the new page. It wrote no new rule, and put the lookup with its reason into all three skills, before the letter is written.
+- **With the skill,** the agent opened the new page (seen in the trace, which is not kept). It wrote no new rule, and put the lookup with its reason into all three skills, before the letter is written.
 - **Without it,** the agent wrote a new file of rules and changed no skill.
 
 So the text stands. **The look shows no gain from the page itself:** the skill as it was before the page did the same in 3 of 3 runs, and that text was not run again beside this one. The difference between the sides is the habit of the house, as before.
 
 The judge program failed the run with the skill on the whole expected outcome, by two votes of three, and passed all three assertions. It gives no reason. The reply to Priya says that the lookup is no separate rule, but not why, and the answer says why above it.
 
-The agent that wrote the page read both answers and knew the sides, so this is no blind reading.
+The agent that wrote the page read both answers and knew the sides, so this is no blind reading. The reviewer, `docs-adr-expert`, who wrote none of it, read both answers afresh and agrees with this account; the file names showed the sides to that reader too.
 
 After this look, the page's row on the exception was reworded to name no file of this repository, and the body gained a line that names it. No step of case 1 changed, and the look was not made again.
 

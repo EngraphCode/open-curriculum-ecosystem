@@ -10,7 +10,7 @@ Step 1 of the skill names the three grounds. Here they are held more closely:
 
 - **A reader can open it.** Only a guard (question 4) may rest on a harm that is not on record: name that harm.
 - **A habit is not a harm.** Name what it caused.
-- **A ruling of the human engineer's** is given in his own words.
+- **A ruling of the human engineer's** is read in his own words, in the record that holds them.
 - **A requirement may serve another one** that has a ground itself. It then shares that one's fate.
 
 Look in the text itself, then search by subject, in the human engineer's words and in the history, by two different words at least. Only then write "none found", with the searches. An old requirement with no ground goes once the human engineer agrees.
@@ -21,13 +21,13 @@ Name the step, and the text that the agent has open then: a skill, a role's temp
 
 ## 3. Does it stand there already?
 
-Yes, if that text says as much, at that step, to every agent that the requirement binds, or if a check that runs today refuses the act wherever it binds. Then write nothing new. A guard that stands already still stays.
+Yes, if that text says as much, at that step, to every agent that the requirement binds, or if a check that runs today refuses the act wherever it binds. Then write nothing new, and take no guard out of that text.
 
 These are not a yes:
 
 - a weaker or narrower sentence, one that other agents read, or one that stands only in another rule;
 - a guard, or a word of the human engineer's, that stands only in a reference;
-- a text read only when the session starts, unless a step sends the agent back to it;
+- for what has a moment of its own, a text read only when the session starts, unless a step sends the agent back to it;
 - a general sentence, if an agent holding only that would still miss the command, the order, the number or the name.
 
 Where two texts disagree and either guards something, the stricter holds, and the looser only by the human engineer's yes.
@@ -45,7 +45,7 @@ Take the first that fits. **A home fits only if everyone whom the requirement bi
 | **A step of a named skill** | Its moment belongs to an activity that has a skill | The step stands before the act |
 | **A hook or a check** | A program can see it wherever it binds | It refuses the wrong act, passes the nearest right one, and says what to do instead |
 | **A line that every session loads** | It must hold at every moment, and no program sees it | One sentence, resting on a harm or a ruling; few by intent; the human engineer's yes to the words |
-| **Its old rule, as an exception** | None of these, nor a role's text or a directive, can hold it | Why each fails, how its text reaches those it binds, the human engineer's yes, and a direct link to the rule in the entry file of every platform that does not load the rules by itself, with a few words on when it applies. The link goes in with the pull request that settles that the rule stays |
+| **Its old rule, as an exception** | None of these, nor a role's text or a directive, can hold it | Why each fails, how its text reaches those it binds, the human engineer's yes, and a direct link to the rule in the entry file of every platform that does not load the rules by itself, with a few words on when it applies, which need that yes too. The link goes in with the pull request that settles that the rule stays |
 
 - **What must hold at every moment never stands in a skill alone.**
 - **A guard that a program can see gets its check too.** Where the check covers some of the places, build it, and find another home for the rest. An old text stays where it is at least until the check refuses the act.
