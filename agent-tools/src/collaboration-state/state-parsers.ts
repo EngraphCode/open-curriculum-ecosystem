@@ -39,7 +39,7 @@ export function parseCollaborationRegistry(text: string): Result<CollaborationRe
 function parseRegistryValue(parsed: unknown): Result<CollaborationRegistry, Error> {
   // The exact-version pin (latest-only support): any other version — the
   // legacy 1.3.0 flat-queue shape included — is refused here; the IO
-  // readers route a legacy file through the one-time queue-split migration
+  // readers route a legacy file through the one-time migration
   // BEFORE this parser sees it (active-claims-legacy-migration.ts).
   if (
     !isJsonObject(parsed) ||
@@ -59,9 +59,8 @@ function parseRegistryValue(parsed: unknown): Result<CollaborationRegistry, Erro
   if (Object.hasOwn(parsed, 'commit_queue')) {
     return err(
       new Error(
-        'active claims registry must not carry a commit_queue property: the queue is ' +
-          'machine-local ephemera in .agent/state/collaboration/commit-queue/ ' +
-          '(one JSON file per intent)',
+        'active claims registry must not carry a commit_queue property: the commit queue is ' +
+          'withdrawn, so remove the property and keep the claims',
       ),
     );
   }
@@ -130,8 +129,7 @@ function parseRawJson(text: string): Result<unknown, Error> {
 }
 
 // Claims SPREAD the raw record (preservation contract: legacy content owned
-// by other writers survives write-back) while intents reconstruct — the
-// deliberate asymmetry is documented at `registry-entry-parser.ts`.
+// by other writers survives write-back); never rebuild them field by field.
 function parseClaim(value: unknown): Result<CollaborationClaim, Error> {
   if (!isJsonObject(value)) {
     return err(new Error('claim entries must be objects'));

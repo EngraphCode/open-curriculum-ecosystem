@@ -138,6 +138,5 @@ function snapshotAt(generatedAt: string, body: string): CollaborationTuiSnapshot
     ],
     directed: [],
     agents: [],
-    queue: [],
   };
 }

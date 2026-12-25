@@ -1,5 +1,5 @@
 import { type CollaborationTuiSnapshot } from './snapshot.js';
-import { type TuiAgentEntry, type TuiMainEntry, type TuiQueueEntry } from './entry-types.js';
+import { type TuiAgentEntry, type TuiMainEntry } from './entry-types.js';
 
 const MAX_BODY_LENGTH = 120;
 const MAX_SECTION_ENTRIES = 10;
@@ -29,8 +29,6 @@ export function formatCollaborationTuiText(snapshot: CollaborationTuiSnapshot): 
     '',
     section('Active agents', snapshot.agents, formatAgentEntry),
     '',
-    section('Commit queue', snapshot.queue, formatQueueEntry),
-    '',
   ].join('\n');
 }
 
@@ -38,7 +36,6 @@ function formatOperatorValue(value: OperatorValue): string {
   return [
     'Operator value',
     `  Ownership active=${value.ownership.active} stale=${value.ownership.stale} inactive=${value.ownership.inactive} uncertain=${value.ownership.uncertain} collisions=${value.ownership.collisions}`,
-    `  Queue pressure ${value.queue_pressure.status} active=${value.queue_pressure.active} expired=${value.queue_pressure.expired} total=${value.queue_pressure.total}`,
     `  Directed pressure needs_attention=${value.directed_thread_pressure.needs_attention} total=${value.directed_thread_pressure.total}`,
     formatRecentChanges(value),
     formatNeedsAttention(value),
@@ -92,18 +89,10 @@ function formatMainEntry(entry: TuiMainEntry): string {
 }
 
 function formatAgentEntry(entry: TuiAgentEntry): string {
-  const counts = `claims=${entry.claim_count} queue=${entry.queue_count} closed=${entry.closed_claim_count}`;
+  const counts = `claims=${entry.claim_count} closed=${entry.closed_claim_count}`;
   const latestIntent =
     entry.latest_intent === undefined ? '' : `\n  ${oneLine(entry.latest_intent)}`;
   return `${entry.routing_key} [${entry.visibility_status}/${entry.collision_status}] ${counts}${latestIntent}`;
-}
-
-function formatQueueEntry(entry: TuiQueueEntry): string {
-  return [
-    `${entry.intent_id} [${entry.status}/${entry.phase}] ${entry.commit_subject}`,
-    `  ${entry.agent}`,
-    `  expires ${entry.expires_at}`,
-  ].join('\n');
 }
 
 function indent(text: string): string {

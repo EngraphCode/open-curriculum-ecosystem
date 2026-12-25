@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T04:32:45.584Z",
+  "repo_head": "ade6e34b57627807bf120e78562f3b3893de0fc3",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-under-the-hood",
+  "canonical_dir": ".agent/skills/orientation/under-the-hood",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "5bcbcb0ba64249064c03a1e33f3980f03aac9b3f"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "17628fef64ffcda4456e5002ecc331928d75a7c5"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "f3e54be30062e2fcb088b8442c6e2ee8a699873f"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "49ed1c04a6fcada98e2429d8d2d55580c11bfe6a"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "1e2cf13b29add53cd890d9ca06195f89aaa9ea7c"
+    },
+    {
+      "path": "references/document-map.md",
+      "blob": "05b1dc4bf5aaeacc11ad3109c972732c93917185"
+    },
+    {
+      "path": "references/overview-and-tour.md",
+      "blob": "08cd46e350cf141c6f56dba0a36ee5639f2845a7"
+    },
+    {
+      "path": "references/primer-edge.md",
+      "blob": "b3c12283332f703beae5e0f03a014eddc6362328"
+    },
+    {
+      "path": "references/setup-probes.md",
+      "blob": "39fd7aaf4ab855007e17825abaa55ad2088c7c0c"
+    },
+    {
+      "path": "references/walkthrough-state.md",
+      "blob": "fcf600064fe52e33bba38e84cb02de5e6e6c79a1"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "2e826c1b36d1e7e6e97dd905017b4699deaf021f"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "7509e274122d011d076e4a76e2d64eb7e4880017"
+    },
+    {
+      "path": "references/document-map.md",
+      "blob": "5e6304e3e7d52de9dd979ff3873de0595ce78439"
+    },
+    {
+      "path": "references/overview-and-tour.md",
+      "blob": "f18df4260b8e0f0baaa8e485f76617bb5311a474"
+    },
+    {
+      "path": "references/primer-edge.md",
+      "blob": "8d6660348676f8b39c7858eaadab4f0ae49100a4"
+    },
+    {
+      "path": "references/setup-probes.md",
+      "blob": "926a306e03baccd33f973f51718415917f78fd6f"
+    },
+    {
+      "path": "references/walkthrough-state.md",
+      "blob": "68b6d34fa0f8e1ab3672ffa0d3ca90bbce9ef5d1"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-06"
+      ],
+      "ran": [
+        "case-06"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-06",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.5197693999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

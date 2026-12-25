@@ -18,7 +18,9 @@
  * `agent-identity` CLI, called in this process: a start of that program costs
  * more than all the rest of a redraw. Git facts come from {@link gatherGitFacts}
  * against the working directory in the payload; the session-shape glyphs from two
- * cheap reads of the primary checkout's coordination state.
+ * cheap reads of the primary checkout's coordination state. The marks `Lead` and `finished:`
+ * come from `lead.txt`, in the primary checkout of the folder the session was
+ * started in (see `statusline-session-marks-io.ts`).
  *
  * Failure handling is split by segment. The **location facts** (working branch,
  * coordination branch) fail LOUD — an unexpected git error renders a visible
@@ -57,6 +59,7 @@ import { redrawCount } from './statusline-logo-cycle.js';
 import { needsYouLine } from './statusline-needs-you.js';
 import { renderStatusline } from './statusline-render.js';
 import { gatherOwnerJobs } from './statusline-owner-jobs-io.js';
+import { gatherSessionMarks } from './statusline-session-marks-io.js';
 import {
   resolveSessionShape,
   type ExperimentsEntry,
@@ -88,13 +91,15 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
   const cwd = inputs.cwd ?? process.cwd();
   const identity = deriveIdentity(inputs.seed);
   const git = gatherGitFacts(cwd);
+  const identityPrefix = inputs.seed === undefined ? undefined : sessionIdPrefix(inputs.seed);
   return renderStatusline(
     {
       identity,
       // The PDR-027 cross-repo join key, derived by the one canonical helper.
       // Not folded into `identity`: the raw name below also feeds session-shape
       // registry matching, which matches on the bare agent_name.
-      identityPrefix: inputs.seed === undefined ? undefined : sessionIdPrefix(inputs.seed),
+      identityPrefix,
+      sessionMarks: gatherSessionMarks(process.env.CLAUDE_PROJECT_DIR, identityPrefix),
       dir: basename(cwd),
       branch: git.branch,
       dirty: git.dirty,
@@ -113,13 +118,8 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       effortLevel: inputs.effortLevel,
     },
     {
-      needsYou: needsYouLine({
-        folder: createSessionFolder(resolveSessionsDir(process.env, homedir())),
-        processes: createProcessTable(),
-        ownSessionId: inputs.sessionId,
-        now: Date.now(),
-        columns: process.env.COLUMNS,
-      }),
+      columns: process.env.COLUMNS,
+      needsYou: gatherNeedsYouLine(inputs.sessionId),
       logo,
       logoFrame: redrawCount(
         logo?.frames.length ?? 0,
@@ -129,6 +129,17 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       ),
     },
   );
+}
+
+/** The line naming the sessions that wait for the human engineer, from this computer's readings. */
+function gatherNeedsYouLine(ownSessionId: string | undefined): string | undefined {
+  return needsYouLine({
+    folder: createSessionFolder(resolveSessionsDir(process.env, homedir())),
+    processes: createProcessTable(),
+    ownSessionId,
+    now: Date.now(),
+    columns: process.env.COLUMNS,
+  });
 }
 
 /**

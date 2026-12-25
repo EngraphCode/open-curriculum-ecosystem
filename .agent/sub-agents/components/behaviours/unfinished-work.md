@@ -1,3 +1,7 @@
+---
+node: component
+---
+
 Where another agent will take up unfinished work, first read
 `.agent/skills/start-right/references/writing-a-handoff-what-every-handoff-says.md`
 and, for your kind of work, `writing-a-handoff-what-more-it-says-for-one-kind-of-work.md` beside

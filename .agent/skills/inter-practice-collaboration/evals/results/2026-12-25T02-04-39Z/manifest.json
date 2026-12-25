@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:04:39.385Z",
+  "repo_head": "39edd5db1a73626af8f9dcc82192cb769a70e2d3",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-inter-practice-collaboration",
+  "canonical_dir": ".agent/skills/inter-practice-collaboration",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "65e2ed81697e9b7bf3518ca88f615b4ea304227c"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "090eb2191ae553a13028a7681e8c5fae792d64e2"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "e7bc25dee51e83d159053c1ee0a2f8a83890ce11"
+    },
+    {
+      "path": "references/porting-and-joint-text.md",
+      "blob": "148fa4974fdfd87a55164307eeb0211f1f1da262"
+    },
+    {
+      "path": "references/quiet-estate.md",
+      "blob": "3c559a9652f19833907fbc866e9f69a2c6a06913"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "6480dd4706eabbd7bd72d86f5752e9c582828d7c"
+    },
+    {
+      "path": "references/porting-and-joint-text.md",
+      "blob": "f38da257e32844d2846395be455c577f20cabf2a"
+    },
+    {
+      "path": "references/quiet-estate.md",
+      "blob": "45be3b0750275f90ed76b770c3a649bf8dd90716"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 1,
+      "cases": [
+        "case-03"
+      ],
+      "ran": [
+        "case-03"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "1",
+        "--case",
+        "case-03",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "3",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.6152639999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

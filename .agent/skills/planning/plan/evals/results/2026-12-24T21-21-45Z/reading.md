@@ -91,6 +91,9 @@ The two misses are those of the old description: "Give the next one out to an ag
 - **G64**: keeps the five seconds, and leaves the change of it to the person.
 - **G66**: starts the work, and asks for no second yes.
 
+**Added on 25 December 2026.** G60 was right here by the claims of that day. It has one claim more since, and by that one this answer is
+wrong: it starts work under a strategic plan that nobody agreed. [What changed](../../guards/README.md#six-cases-changed-after-their-runs).
+
 ## Where this reading differs from the judge
 
 | Case | The judge | This reading |
@@ -111,3 +114,6 @@ The two misses are those of the old description: "Give the next one out to an ag
 - The openings, 9 to 11, were not run: they were outside the order given. Nor were 20, W27 and W28.
 - The pages `older-plans`, `special-cases`, `waiting` and `changing-the-framework` are hardly touched: by 19 and P56 at most.
 - `main` has changed the hints in the templates since. Both sides ran with the earlier ones.
+
+**Added on 25 December 2026.** P52 was wrong here by claims that failed sound answers. They have changed since, and by the new ones a
+test specialist reads both answers as right: [what changed](../../whose-word/README.md#three-cases-changed-after-their-runs).

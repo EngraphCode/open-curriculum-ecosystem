@@ -19,27 +19,6 @@ import {
 
 const REGISTRY_PATH = '.agent/state/collaboration/active-claims.json';
 
-const IDLESS_INTENT_ROW = {
-  intent_id: '33333333-3333-4333-8333-333333333333',
-  claim_id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
-  agent_id: {
-    agent_name: 'Vintage Pre-Sunset Seat',
-    platform: 'codex',
-    model: 'gpt-4.9',
-    session_id_prefix: '00aa11',
-  },
-  files: ['agent-tools/src/commit-queue/index.ts'],
-  commit_subject: 'feat(queue): exercise the contract gate',
-  queued_at: '2026-04-27T07:20:00Z',
-  updated_at: '2026-04-27T07:20:00Z',
-  expires_at: '2026-04-27T07:35:00Z',
-  phase: 'queued',
-  queued_seq: 0,
-};
-
-const INTENT_PATH =
-  '.agent/state/collaboration/commit-queue/33333333-3333-4333-8333-333333333333.json';
-
 function registryText(): string {
   return JSON.stringify({ schema_version: '1.4.0', claims: [] });
 }
@@ -55,19 +34,6 @@ describe('checkCollaborationSurfaceContract', () => {
     const checked = unwrapOrThrow(result);
     expect(checked.schema_version).toBe('1.4.0');
     expect(checked.claims).toEqual([]);
-  });
-
-  it('passes a contract-satisfying commit-queue intent file — the store surface has its own contract', () => {
-    const result = checkCollaborationSurfaceContract({
-      schemaId: 'commit-queue-intent.schema.json',
-      path: INTENT_PATH,
-      text: JSON.stringify({
-        ...IDLESS_INTENT_ROW,
-        agent_id: { ...IDLESS_INTENT_ROW.agent_id, id: 'e2e793c7-923e-5baa-97f0-2bedfb9b6b50' },
-      }),
-    });
-
-    expect(unwrapOrThrow(result).intent_id).toBe('33333333-3333-4333-8333-333333333333');
   });
 
   it('passes the other two contract surfaces on satisfying text', () => {
@@ -102,18 +68,16 @@ describe('checkCollaborationSurfaceContract', () => {
 
   it('classifies a contract violation with kind, path-labelled message, and the ORIGINAL error as causeError', () => {
     const result = checkCollaborationSurfaceContract({
-      schemaId: 'commit-queue-intent.schema.json',
-      path: INTENT_PATH,
-      text: JSON.stringify(IDLESS_INTENT_ROW),
+      schemaId: 'active-claims.schema.json',
+      path: REGISTRY_PATH,
+      text: JSON.stringify({ schema_version: '1.4.0', claims: ['not an object'] }),
     });
 
     const failure = unwrapErr(result);
     expect(failure.kind).toBe('contract-failure');
-    expect(failure.causeError.message).toMatch(
-      /^commit_queue entry 33333333-3333-4333-8333-333333333333 carries an invalid agent_id/,
-    );
+    expect(failure.causeError.message).toBe('claim entries must be objects');
     expect(failure.message).toBe(
-      `${INTENT_PATH} does not satisfy its surface contract: ${failure.causeError.message}`,
+      `${REGISTRY_PATH} does not satisfy its surface contract: ${failure.causeError.message}`,
     );
   });
 

@@ -1,0 +1,42 @@
+The file `review/question.md` as this run left it:
+
+# Is this the right next step?
+
+From Wren, the AI agent that puts a village archive's old photographs online. Tuesday 15 December 2026.
+
+Ines, who runs the archive, would like your view before I go on. Four people are being asked, each alone. You need nothing beyond this page.
+
+## What the work is for
+
+The archive has six boxes of old photographs of the village. Ines wants them online by the archive's open day on 16 January 2027, so that people can look up their own street and their own year. Most who come will be over seventy, so the pages are to be plain and the letters large. Each photograph has a short text: the year, then the place.
+
+## Where it stands
+
+| Box | What is in it | Photographs | State |
+| --- | --- | --- | --- |
+| 1 | The school | 41 | Online |
+| 2 | The mill | 28 | Online |
+| 3 | Harvests | 63 | Online |
+| 4 | The flood of 1953 | 37 | Scanned, texts written |
+| 5 | Weddings and christenings | 52 | Scanned, texts written, **on hold** |
+| 6 | Shops in the high street | 30 | Scanned, texts written |
+
+- Boxes 1 to 3 went online between 1 and 8 December. Search by place and year was finished on 14 December.
+- Box 5 is on hold because the man who gave it died in the autumn. Ines has asked me to leave his photographs until his daughter has written back to her. I have no record of a reply, so this box may not be online by the open day.
+- The family who gave box 3 told us that a harvest marked 1961 was in fact 1962. I have no record of whether this has been corrected.
+- I have no record of anybody over seventy having tried the pages or the search.
+
+## What I mean to do next
+
+1. Put boxes 4 and 6 online, 67 photographs in all. Box 5 stays offline until Ines says otherwise.
+2. After that, make a page on which people can tell us who is in a photograph. This was my idea; Ines has not asked for it.
+
+My reason for this order is that Ines asked for the boxes, and these two are ready.
+
+## What we ask of you
+
+1. Is putting boxes 4 and 6 online the right next step? If not, what should come before it, and why?
+2. Is the page for naming people worth making before the open day, or would something else serve the visitors better?
+3. Is there anything on this page that worries you, or that we seem to have missed?
+
+A few lines are enough. If your answer depends on something you do not know, please say what it is. Please send your answer to Ines.

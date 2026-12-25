@@ -231,11 +231,24 @@ Failure semantics:
   wrappers such as `env` and `xargs`. Nothing is refused in a clone with no
   `.github/merge-bot.json` at its primary checkout, which has no bot to write
   as. The pattern is a label, which an older build finds in no command.
+- `gh-closed-write` — a `gh` command that writes to a repository that this clone
+  closes for writes, whatever token it carries. The list is the clone's own, in
+  `.github/closed-repositories.json` at its primary checkout, which is not
+  tracked; the template is `.github/closed-repositories.json.example`. With no
+  file, or no list in it, nothing is refused. Where the file cannot be read or is
+  malformed, nothing more is refused either, and the guard says so on each `gh`
+  write. The repository is read from `--repo`, a `GH_REPO` before the command, a
+  GitHub address straight after a `pr`, `issue` or `repo` command, or the path of
+  a `gh api` request, in any letter case. A write that names none is refused where
+  this clone has a remote for a closed repository. A review is a write here. The
+  bot's `merge-bot gh` and `merge-bot mint-token`, started as its usage shows, are
+  read by their `--repo`. A listed read passes, and so does a write to any other
+  repository. The pattern is a label, which an older build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable
-(`chmod`), the `argv`, `invocation`, `env-file-print`, `hooks-path-change` and
-`gh-owner-write` entries also read all of the line's text as commands: quoted strings,
+(`chmod`), the `argv`, `invocation`, `env-file-print`, `hooks-path-change`,
+`gh-owner-write` and `gh-closed-write` entries also read all of the line's text as commands: quoted strings,
 here-strings and here-document bodies. So a script on a shell's standard input
 is refused as the same command typed plainly is, and so is a script written to
 a file and, in the same line, run by a shell or made executable.
@@ -335,7 +348,8 @@ runtime safety net if one is ever absent.
 guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
 deletes or moves one, before any content is checked. It also refuses a subagent's
 Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
-`git mv`.
+`git mv`, that edits one in place, by `sed -i` or `perl -i`, or that writes
+over one or adds to it, by a redirect such as `>` or `>>`, `tee` or `cp`.
 
 - **Who acts** is told by `agent_id` in the payload, which Claude Code gives for
   a subagent's call and not for a main session's. `agent_type` does not decide: a
@@ -349,9 +363,19 @@ Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
 - **In a command**, each path is read from the folder the command runs in, after
   `cd` and `git -C`, in a script given to `sh -c` and in a substitution too. A
   folder that holds a listed file, a `*` that covers one, and the place where a
-  move ends are judged as well. A link is judged where it stands, since the
-  command deletes or moves the link and not what it leads to. A dry run of `git rm`
-  or `git mv` passes.
+  move or a copy ends are judged as well. For a deletion or a move, a link is
+  judged where it stands, since the command deletes or moves the link and not what
+  it leads to; a redirect, `tee` and `cp` are judged through a link. A dry run of
+  `git rm` or `git mv` passes.
+- **An edit of what a search finds**, such as `git grep -l old | xargs sed -i …`,
+  is refused when the search can find a listed file: a `git grep`,
+  `git ls-files`, `grep`, `rg` or `find` that starts in a folder holding one, and
+  whose output goes to the edit by a pipe, a loop, a substitution or
+  `find -exec`. A search that only prints is let through. So is one that starts in
+  a folder that holds none, keeps to another type of file (`'*.ts'`), or leaves
+  every listed place out; the refusal gives a `git grep` that leaves them out,
+  built from the list. No file is searched: the line alone is judged, so a search whose hits would all be free is refused too.
+  A loop that edits each file of a `*` is judged by that `*`.
 - **Where the checkout cannot be told**, a path is refused when any part of it
   reads as an entry of the list; a path with a variable is refused when it carries
   a listed name. An edit of a path whose real place cannot be told is refused. The
@@ -400,7 +424,7 @@ has no effect.
 
 A guard answers in one of two ways when it runs cleanly, both with exit 0. A
 refusal is one JSON line on stdout with `permissionDecision: "deny"` and its
-reason. A pass leaves stdout empty: it makes no permission decision, so the
+reason. A pass leaves stdout empty, unless it carries a note: it makes no permission decision, so the
 host's own rules, prompt and automatic check apply. A pass also writes
 `[hook-policy] no policy match` to stderr, as a sign that the guard ran. Claude
 Code shows that line to neither the person nor the agent; it keeps it in its debug

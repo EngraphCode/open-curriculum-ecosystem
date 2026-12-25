@@ -154,7 +154,7 @@ reviewer explicitly decides they are live instructions.
 ## Lifecycle Declarations
 
 The manifest declares presence and lifecycle, nothing else. A surface that
-is absent until its first writer acts (the commit-queue store, a seen-file
+is absent until its first writer acts (a seen-file
 directory) is declared with lifecycle `runtime-created`, so a reader knows
 its absence is a state and not a defect. A surface that doctrine has
 superseded gets no manifest entry at all: absence-by-supersession lives in

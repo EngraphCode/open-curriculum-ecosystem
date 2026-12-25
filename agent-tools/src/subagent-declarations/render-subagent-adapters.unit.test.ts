@@ -437,3 +437,16 @@ describe('renderSubagentAdapters', () => {
     expect(renderSubagentAdapters([escaped], CAPABILITIES).ok).toBe(false);
   });
 });
+
+describe('the kind and the role that a declaration may say', () => {
+  it('change no adapter, plain or with variants', () => {
+    const said = { node: 'template', role: 'reviewer' };
+
+    expect(
+      textsOf([
+        { ...ALPHA, ...said },
+        { ...CRICKET, ...said },
+      ]),
+    ).toStrictEqual(textsOf([ALPHA, CRICKET]));
+  });
+});

@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Documentation and ADR quality specialist. Use proactively to review README/TSDoc/ADR completeness, accuracy, and drift after behaviour or architecture changes. Invoke immediately after any commit that changes behaviour, public APIs, or architecture without a corresponding documentation update.
 platforms:
   - claude

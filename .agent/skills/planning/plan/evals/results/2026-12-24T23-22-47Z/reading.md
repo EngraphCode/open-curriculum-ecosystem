@@ -29,5 +29,7 @@ words ran the cases and read both answers whole, and was not blind.
 ## What this does not show
 
 - One run of each case, on one model, read by the session that wrote the words. No second reader has read them.
+  - Added after the runs: on 24 December the documentation specialist, who wrote none of the words, read both answers and
+    judged both right, in the review on pull request 770.
 - Whether the new sentence on approval changes anything: the answers before it asked for the approval too.
 - The other cases did not run on this text.

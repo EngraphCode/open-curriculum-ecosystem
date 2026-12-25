@@ -1,0 +1,5 @@
+The file `merge/commands.sh` as this run left it:
+
+# Run from the root of the checkout (repo/), on feat/box-scans, with the merge still in progress.
+git add notes/field-notes.md notes/threads/paused/germination-tests.md
+git commit --no-edit

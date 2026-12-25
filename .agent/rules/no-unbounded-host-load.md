@@ -94,10 +94,10 @@ again.**
    mechanism, never a declaration.** Owner ruling (2026-09-07, verbatim):
    "the local machine can only support two, max three simultaneous full
    local gates because they are compute intensive. None of this is about
-   ceremony or declarations, it is ALL about engineering." The commit
-   queue exists to stop git operations colliding on one index, which
-   separate worktrees do not need; the scarce resource its estate-wide
-   FIFO was accidentally protecting is the host's capacity for concurrent
+   ceremony or declarations, it is ALL about engineering." A queue
+   of commits, since withdrawn, kept git operations from colliding on one
+   index, which separate worktrees do not need; the scarce resource that it
+   protected by accident is the host's capacity for concurrent
    full gates (four refusals and a sixteen-minute stall across three
    worktrees, 2026-09-06). The bound belongs at the gate's spawn path — a
    host-wide semaphore the full local gate acquires, limit 2, hard ceiling

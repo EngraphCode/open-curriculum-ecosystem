@@ -1,0 +1,27 @@
+The file `repo/CHANGELOG.md` as this run left it:
+
+# What changed
+
+The newest is at the top.
+
+## 2026-12-14: Films of a screening in the order they are shown
+
+`GET /screenings/:id/films` gives the films of one evening in the order in which they are shown, and no
+longer by title. It matters for the evenings of short films.
+
+## 2026-12-10: The printed programme gets its own route
+
+`GET /programme/print` gives the whole programme in one answer, for the printer's file. The first pages,
+the cover and the maps, are drawn from it.
+
+## 2026-11-03: Today's screenings on one route
+
+`GET /screenings/today` is what the screens in the foyer show.
+
+## 2026-07-14: A guest has one page
+
+The page of a guest shows every film and every talk that the guest is part of. The two old pages lead to it.
+
+## 2026-06-30: Prices are in one table
+
+The box office and the web page read the same prices.

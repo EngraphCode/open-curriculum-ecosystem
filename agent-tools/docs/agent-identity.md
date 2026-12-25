@@ -112,8 +112,7 @@ platform session hooks after they derive a name for the current session.
 ## Visual-Disambiguator Token
 
 Token-adopting collaboration-state renderers (comms watch and inbox lines,
-directed headings, operator CLI query and peer-liveness lines, commit-queue
-entries and guard messages, active-agent routing summaries — views where
+directed headings, operator CLI query and peer-liveness lines, active-agent routing summaries — views where
 identities can be confused) display the prefix through the
 **visual-disambiguator token**: `<session_id_prefix>-<last 3 of the id>`,
 derived at render time from two fields every derived identity block already
@@ -223,13 +222,16 @@ see step 3). The wiring is:
    role, team shape (solo / peer / directed), and ArcAngel liveness — from two
    cheap reads of the primary checkout (the active-claims registry's optional
    `role` field and the experiments-directory listing; never the comms corpus).
+   It also reads `lead.txt`, from the primary checkout of `CLAUDE_PROJECT_DIR`,
+   for the marks of the Lead and of a finished job.
    It also reads Claude Code's own session files, for the sessions that wait for
    the human engineer. What is in those files is undocumented; the documented
    way to the same facts is `claude agents --json`.
 4. `renderStatusline` composes the multi-row glance surface — the
    `needs you:` line when a session waits for the human engineer, the identity
    row (with a Director demark when the session's fresh claim carries
-   `role: director` and the team-shape / ArcAngel indicators), the model and
+   `role: director`, the `Lead` and `finished:` marks, and the team-shape /
+   ArcAngel indicators), the model and
    usage-gauge row, the git location rows, the owner-jobs segment, and the
    logo column — which Claude Code renders in the statusline. Each segment
    and each row drop cleanly when absent; the full current-behaviour

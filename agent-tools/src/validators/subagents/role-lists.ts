@@ -48,7 +48,7 @@ export interface GetRoleListIssuesArgs {
 }
 
 /** The roles of one list, in small letters, and what a refusal calls that list. */
-interface RoleList {
+export interface RoleList {
   readonly label: string;
   readonly roles: ReadonlySet<string>;
 }
@@ -70,8 +70,11 @@ const readForPeople = ({ path, text }: TextFile): Result<RoleList, string> => {
     : ok({ label: path, roles: new Set(headings.map((role) => role.trim().toLowerCase())) });
 };
 
-/** A role with no label goes by its address, so that it is refused and not passed over. */
-const readForPrograms = (file: TextFile): Result<RoleList, string> => {
+/**
+ * The roles of the list for programs. One with no label goes by its address, so that it is refused
+ * and not passed over.
+ */
+export const readForPrograms = (file: TextFile): Result<RoleList, string> => {
   const read = readTurtle([file]);
   if (!read.ok) {
     return err(read.error.message);
@@ -103,6 +106,23 @@ const registerItems = (section: string): readonly RegisterItem[] =>
       ? []
       : [{ role: role.trim().toLowerCase(), names: backtickedNames(block) }];
   });
+
+/** What a refusal calls the register. */
+const registerLabel = ({ path }: TextFile): string => `${path} §${REGISTER_SECTION} (the register)`;
+
+/** The body of the register; empty where its file has no such section. */
+const registerSection = ({ text }: TextFile): string =>
+  markdownSection(text, REGISTER_SECTION) ?? '';
+
+/** The roles that the register gives an agent definition by its own name, and what it is called. */
+export const rolesInRegister = (register: TextFile, definition: string): RoleList => ({
+  label: registerLabel(register),
+  roles: new Set(
+    registerItems(registerSection(register))
+      .filter(({ names }) => names.has(definition))
+      .map(({ role }) => role),
+  ),
+});
 
 const rolesNotIn = (other: RoleList, from: RoleList): readonly string[] =>
   [...from.roles].filter((role) => !other.roles.has(role));
@@ -162,9 +182,9 @@ export const getRoleListIssues = ({
 }: GetRoleListIssuesArgs): string[] => {
   const people = readForPeople(forPeople);
   const programs = readForPrograms(forPrograms);
-  const section = markdownSection(register.text, REGISTER_SECTION) ?? '';
+  const section = registerSection(register);
   const registered: RoleList = {
-    label: `${register.path} §${REGISTER_SECTION} (the register)`,
+    label: registerLabel(register),
     roles: new Set(registerItems(section).map(({ role }) => role)),
   };
   const withoutOwner = (list: RoleList): RoleList => ({
