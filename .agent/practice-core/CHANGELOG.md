@@ -4,6 +4,17 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — the owner signs every experiment before it runs
+
+- **The change.** `roles.md` §Owner: the design of every experiment is the owner's to sign before it
+  runs, whatever its cost. The rule `fleet-design-review-before-expensive-fleets` says the same of a
+  fleet that is an experiment, and names the Coordinator who holds the work as the one who prices a
+  fleet below the limit for asking. This replaces what the entry of 2026-12-24 on spending says of
+  who signs a trial. Its limit for spending stays.
+- **Why.** The owner had kept that signature in words of 2026-12-21. A later word of the owner's on
+  small sums was read as if it covered trials too.
+- **What a receiving repo does.** Adopt the text, or have its own owner say who signs an experiment.
+
 ## [open-curriculum-ecosystem] 2026-12-25 — six decision records agree with what already stands
 
 - **The change.** PDR-036, PDR-038 and PDR-081: a pending candidate waits for a clear answer from
