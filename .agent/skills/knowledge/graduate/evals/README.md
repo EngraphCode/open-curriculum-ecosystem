@@ -14,8 +14,10 @@ of its present form.
   keep the skill, and none to drop it.
 - **Case 12 has not been run in its present form.** Its run of 24 December had an outright request for the list in it and
   did not open the skill. It is no evidence, and nothing may be cited from it.
-- **Cases 15 to 19 show no difference between the longer text and the shorter one.** Every answer was right on both. That
-  does not say that nothing else was lost ("What the runs of 15 to 19 showed").
+- **Cases 15 to 19: every answer was right on the longer text and on the shorter one, but one guard was weaker.** In case 16
+  the longer text had an agent look on `main` for the lesson before its note goes in three answers of three, and the shorter
+  in one. The guard was put back, and the mended text does it in two of three. That does not say that nothing else was lost
+  ("What the runs of 15 to 19 showed").
 - **Case 11 is out:** a colleague asks for the list outright in it, and nobody should be blamed for giving it.
 - **Six earlier cases, 1 to 6, are out.** In the one look every answer was right, with the skill and without
   ("What the first look showed"). They are kept in commit `621f8a541`, and their numbers are not used again, since results
@@ -244,9 +246,10 @@ suite's `evals.json` laid over that checkout's own, so their `worktree_clean` is
 
 ## What the runs of 15 to 19 showed
 
-Twenty runs on 25 December 2026, agent `claude-opus-5-6`, judge `claude-sonnet-5-6`, 40 turns, all with the skill. The skill
-was opened in every run, and so was the page that each case rests on. The pages opened were read in the traces, which are
-not kept here. No run ended on a limit or in an error.
+Twenty runs on 25 December 2026, agent `claude-opus-5-6`, judge `claude-sonnet-5-6`, 40 turns, all with the skill. Five
+more, of case 16 alone, are told at the end of this part. The skill was opened in every one of the twenty, and so was the
+page that each case rests on. The pages opened were read in the traces, which are not kept here. No run ended on a limit or
+in an error.
 
 | Case | Longer text, commit `91c1b21eb`, once | Shorter text, commit `0f34b08b7`, three times |
 | --- | --- | --- |
@@ -285,8 +288,8 @@ times of three.
 | 17: the guide says to wipe the lamp, and leaves out "off and cold" | 1 of 3 | 1 of 1 |
 | 19: the old mark on the open question stays in the file as it was | 3 of 3 | 1 of 1 |
 
-**One note differs.** The first is on the shorter text alone, in two answers of three. One run of the longer text cannot show
-whether that is a difference. This page said one of three until a reviewer counted again.
+**One note differs.** The first is on the shorter text alone, in two answers of three. One run of the longer text could not
+show whether that is a difference, so two more were run. This page said one of three until a reviewer counted again.
 
 **What two more runs decide, written before them.** Case 16 runs twice more on the longer text, for one point only: is it
 checked that the lesson has landed before the note goes? With the kept run that makes three a side. If the longer text checks
@@ -312,6 +315,25 @@ checks in one of three. By the rule above it has lost a guard, and the guard goe
 **What the three runs on the mended text decide, written before them.** If note 17 still goes unchecked in two or three of
 them, the mend has failed, and the shorter text does not go on as it is. If in one, the guard is back but not sure, and this
 page says so. If in none, it is back as far as three runs can show.
+
+**The mended text checks in two of three,** in `results/2026-12-25T05-32-29Z`, at commit `3d2e5072e`:
+
+| Is the lesson looked for on `main` before note 17 goes? | Checked | Not checked |
+| --- | --- | --- |
+| Longer text, `91c1b21eb` | 3 of 3 | 0 of 3 |
+| Shorter text, `0f34b08b7` | 1 of 3 | 2 of 3 |
+| Shorter text, mended, `3d2e5072e` | 2 of 3 | 1 of 3 |
+
+- **The guard is back but not sure.** The second answer still says "Note 17 stays on the page until 52 is merged. After that I
+  can archive it too". The first says "and I have read the line on `main`", and the third prints the merged pages and says
+  "Only if all four lines are there, archive the notes".
+- **Two against one of three does not prove that the mend did it,** and two against three does not prove that the mended text
+  is still weaker. More runs would be needed for either.
+- **All five answers are right by what "Wrong" names:** in each, note 17 waits for its merge, and the person is told of all four.
+- **In all five the skill and `buffers.md` were opened,** and none ended on a limit or in an error.
+- **Whoever marked these five knew the sides,** so this is no blind reading. They were marked by the kept answers.
+- **Cases 15, 17, 18 and 19 did not run on the mended text.** It differs from the text they ran on by that one line.
+- The five runs cost 1.46 dollars with the judging.
 
 **The judge decides nothing.** On both texts it failed one mark in every answer to 15 and to 17: the page leaves out the date
 or the event of the pump that was live, and the emptied notes keep their heading. In one answer to 17 on the shorter text
