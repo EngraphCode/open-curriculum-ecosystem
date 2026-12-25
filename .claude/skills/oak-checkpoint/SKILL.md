@@ -37,7 +37,7 @@ Only add. Append the waypoint and commit ids to the thread record. Tell any live
 2. **Prove that the work is safe:** committed AND pushed AND on a pull request.
    - **Private wording,** before each commit: search every tracked line you and your peers wrote, notes too, for words the owner keeps off the repository; write "the owner's local-only wording".
    - Take the branches, and each worktree's status, from `git worktree list`, never from memory. Commit your own changes, by path.
-   - For each touched branch, show `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`, and its pull request; never only "all pushed". If the ids differ, one is empty, there is no pull request, a command fails, a head is detached or a peer has uncommitted files, follow [`unpushed-work.md`](../../../.agent/skills/checkpoint/references/unpushed-work.md) now.
+   - For each touched branch, show `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`, and its pull request; never only "all pushed". If the ids differ, one is empty, there is no pull request, a command fails, a head is detached or any worktree holds uncommitted files that you did not make, follow [`unpushed-work.md`](../../../.agent/skills/checkpoint/references/unpushed-work.md) now.
    - Put records, by path, on the branch of their work, or else on the coordination branch, in its worktree. Make no branch or pull request only for records.
    - Report git's state; never record it: it is soon false. Record only why the work sits there, and by whose word.
 3. **Run the [session handoff](../../../.agent/skills/checkpoint/references/session-handoff.md),** read in full.

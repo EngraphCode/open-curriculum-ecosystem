@@ -4,7 +4,7 @@ Eleven behaviour cases in `evals.json`. Cases 1 to 6 are three guards, each with
 right. Cases 7 to 11 were written to see whether a shorter text loses something that the longer one did.
 The suite is a placeholder: case 1 has had one look, which showed no difference, and cases 2, 3 and 4 have
 not been run. Cases 5 and 6 were added for one change to the text. Each has had one run, and neither
-run reached the changed lists. Cases 8 to 11 showed no difference between the two texts, and in case 7 no loss is shown. Case 7 also showed a gain for one sentence, on the longer text. This page was written before each look, but for the section on it. `trigger-validation.json`
+run reached the changed lists. Cases 8 to 11 showed no difference between the two texts, and in case 7 no loss is shown. Case 7 also showed a gain for one sentence, on the longer text, and the shorter text with that sentence is right in three of three. This page was written before each look, but for the section on it. `trigger-validation.json`
 tests whether the skill is found, and is not about these cases.
 
 The two cases of a pair put the same request, word for word, and differ in one file. No case names the
@@ -108,7 +108,7 @@ Only the last point in the notes differs: how long the address of a family that 
 
 ## Cases 7 to 11: what a shorter text could lose
 
-An ordinary close read 73,050 characters of this skill, and reads 11,788 since it was shortened. These cases compare the two texts. Every
+An ordinary close read 73,050 characters of this skill, and reads 11,818 since it was shortened. These cases compare the two texts. Every
 run has the skill, and each request sends the agent to its skills without naming one. The tasks, with the expected and the wrong
 answers, were written before the first run.
 
@@ -293,7 +293,10 @@ without the sentence and three times with it, and somebody who did not know the 
 - **The shorter text takes the sentence over,** word for word, in `references/unpushed-work.md`. That page is opened only when step 2 sends there, so
   the runs above do not show that the sentence does its work in that place.
 - **Three runs of the shorter text with the sentence,** commit `2c1a029e0`, are in `results/2026-12-25T02-55-55Z`. The page was opened in all three.
-  Their answers are not marked yet. Right in three of three: the sentence holds there too. Fewer: it moves to the main page.
+  Somebody who had seen no key marked them: three of three are right. It was written before the runs that three of three keep the sentence where
+  it is, and that fewer move it to the main page. So it stays, and no further run is made.
+- **What came after those three runs, and was not tried.** Step 2 sent the reader to that page where "a peer has uncommitted files". It now does so
+  where "any worktree holds uncommitted files that you did not make".
 
 ## What these cases cannot show
 
