@@ -12,7 +12,7 @@ Nor does it show that they are needless.
 
 ## The harm
 
-29 July 2026, pull request 628, in `.agent/memory/active/archive/napkin-2026-07-30.md` under "the review ratchet".
+29 July 2026, pull request 628 of `oaknational/oak-open-curriculum-ecosystem`, in `.agent/memory/active/archive/napkin-2026-07-30.md` under "the review ratchet".
 A review program sent finding after finding about a reader of Markdown, and the session went on mending them; it took ten rounds.
 In rounds 4 to 8 the findings were largely about the mends for earlier findings, "three levels deep into CommonMark
 fidelity for a first-party, markdownlint-gated, parity-checked file". The note says: "Every finding was CORRECT;
