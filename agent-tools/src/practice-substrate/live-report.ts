@@ -26,10 +26,10 @@ import {
 import { type SubstrateFinding } from './types.js';
 
 // Subtraction guard, not a moving mirror: this pin forces a provenance-carrying
-// edit here whenever a manifest surface is added or retired. 23 since 2026-12-25,
-// when the collaboration-commit-queue surface was retired with its store; update
+// edit here whenever a manifest surface is added or retired. 22 since 2026-12-25,
+// when the memory-active-distilled surface was retired with its page; update
 // this constant in the same PR as any future surface addition or retirement.
-const EXPECTED_MANIFEST_SURFACES = 23;
+const EXPECTED_MANIFEST_SURFACES = 22;
 
 /**
  * The surfaces whose absence the readers classify, taken from the readers
