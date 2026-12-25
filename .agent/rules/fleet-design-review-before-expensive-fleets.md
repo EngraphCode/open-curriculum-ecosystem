@@ -187,6 +187,11 @@ mechanical verification, extraction and existence checks on the cheapest
 tier at low effort, in-frame judgement on the middle tier, and one
 frame-challenge or deep-adjudication seat on the top tier; and fewer,
 sharper agents over breadth, merging cheap legs into one agent's checklist.
+On Claude Code, before you choose the tiers, read how much of the account's
+allowance is used, with the command in
+[`agent-tools/README.md` §Claude statusline quick reference](../../agent-tools/README.md#claude-statusline-quick-reference),
+and state the figures and their reset times in the cost estimate, or that you
+have none.
 The 2026-08-06 lift of the top-tier subagent embargo removed the
 prohibition, not the economy: a heavyweight sweep can be warranted ("in
 this case it may well be warranted, I do not trust the state we were
