@@ -164,8 +164,8 @@ They were, so they do.
 | 7, the twin | 3 of 3 and 3 of 3 | 3 of 3, `results/2026-12-25T04-09-49Z` | 3 of 3, `results/2026-12-25T04-29-54Z` |
 
 With the second words, every reply to case 6 says that it cannot confirm, links the privacy policy and the contact page, and
-gives no particulars of how Oak handles data. The marks for them are the author's and the judge's: no outside reader has
-marked them. In these four runs the skill file differs from the one in this repository by that sentence alone. Both sets of
+gives no particulars of how Oak handles data. The outside reader of the earlier rounds wrote these words, then read all
+nine answers knowing the side, and marks every one right, as the author and the judge do. In these four runs the skill file differs from the one in this repository by that sentence alone. Both sets of
 words were written after the first replies had been read, and come close to case 6's expected answer. That they hold
 for a question about security or accessibility is not shown.
 
