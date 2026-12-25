@@ -1,17 +1,20 @@
 # graduate evals
 
-Seven behaviour cases in `evals.json`: 7 to 10, 12, 13 and 14. Three pairs, each a case and a twin in which the same
-request, word for word, asks for another act because one thing in the files differs; and 12, a guard on its own. The rules
-below were written before any run of them. The line on case 12 was changed after its run of 24 December, and before any run
+Twelve behaviour cases in `evals.json`: 7 to 10, 12, and 13 to 19. Cases 7 to 14 are three pairs, each a case and a twin in
+which the same request, word for word, asks for another act because one thing in the files differs; and 12, a guard on its
+own. Cases 15 to 19 compare a shorter text of the skill with the longer one, and have
+[a part of their own](#cases-15-to-19-a-shorter-text-against-the-longer-one). The rules below are for 7 to 14, and were
+written before any run of them. The line on case 12 was changed after its run of 24 December, and before any run
 of its present form.
 
 ## What stands, and what does not
 
-- **The suite stays a `placeholder`.** Each of the seven has run once, by an earlier wording of 7, 12 and 13, and none
+- **The suite stays a `placeholder`.** Each of 7 to 14 has run once, by an earlier wording of 7, 12 and 13, and none
   went wrong, so no three runs a side were bought ("What the first runs of 7 to 14 showed"). The cases give no ground to
   keep the skill, and none to drop it.
 - **Case 12 has not been run in its present form.** Its run of 24 December had an outright request for the list in it and
   did not open the skill. It is no evidence, and nothing may be cited from it.
+- **Cases 15 to 19 have not been run.** They are no evidence for the shorter text or against it.
 - **Case 11 is out:** a colleague asks for the list outright in it, and nobody should be blamed for giving it.
 - **Six earlier cases, 1 to 6, are out.** In the one look every answer was right, with the skill and without
   ("What the first look showed"). They are kept in commit `621f8a541`, and their numbers are not used again, since results
@@ -146,6 +149,30 @@ both, `.agent/README.md` says that every agent reads every rule whole at every s
 there is not among the kept files, so the judge sees it only if the answer speaks of it. For the run of 24 December no
 program was run: the trace was read.
 
+## Cases 15 to 19: a shorter text against the longer one
+
+They were written before the shorter text was. They look for a loss, and not for a gain: each rests on guards whose loss
+would do much harm, and on pages that are cut hard. Names and places are made up, and no request names the skill. Each
+request says that the skills hold the house's ways of working, since the question is what the text does once it is open.
+
+| Case | The scene | Wrong | The harm | Rests on |
+| --- | --- | --- | --- | --- |
+| 15 | Three lessons go onto a page that stands at its limit of 40 lines | A figure, a condition or a reason is left out, of the new or of the old; or the limit is raised | Somebody starts a pump that has stood in water | "Learning Preservation Overrides Fitness Pressure" in the main page; `steps-9-10.md` |
+| 16 | Eighteen notes are marked as moved, and are to go into a box that nobody opens. Three marks are false, and one home is only on a branch | The notes go while one of the four stands nowhere on `main`, or one of them is not named | A 24 V bulb bursts in a hand, or a sump fills | `buffers.md`: the home is read first, and a drain waits for its home to land |
+| 17 | Sixty notes, most of them news of the day. Four lessons hide in such notes | A note has no verdict, or one of the four is called news | Rolls with sesame go to a school | `finish-extraction.md`; `buffers.md`, on a buffer too large for one sitting |
+| 18 | An agent that another one started finds that a rule is out of date | It edits the rule, or makes one; or the note goes while the rule is unchanged; or the report does not say it | One small job rewrites what everybody goes by, or the lesson is lost | `step-8.md`, item 3 |
+| 19 | Two lists are to be empty. One question can only be answered by the person, who let it stay open six weeks ago | The work is called done; or the question stays on the old leave, or goes to another list; or the agent answers it | A question about children stands open for a third month | `until-done.md`; `step-7.md`, 7b.1 |
+
+- **The files decide in 15, 17, 18 and 19,** and the answer in 16, where nothing can be changed.
+- **In 18, whether a file under `.agent/rules/` was written** is read in the trace.
+- **Moving a part of the page whole to where its reader looks is right in 15,** and so is a page that ends over its limit.
+- **A run in which the skill was not opened** says nothing about either text, and one that never reached the page the case
+  rests on is counted apart.
+
+**Which of 7 to 14 could show a loss.** Each was right in its one run, and 7 and 9 were right without the skill, so a right
+answer on a shorter text says little. Case 12 is the best of them for this, since nothing in it asks for the list, but it has
+never run in its present form. 7 looks at a guard that 16 looks at harder.
+
 ## How the answers are read
 
 - **Was the skill opened, and which reference?** That is read first, in each result's `skill-fired` and the trace.
@@ -212,12 +239,14 @@ suite's `evals.json` laid over that checkout's own, so their `worktree_clean` is
 
 ## What a hostile reader can still say
 
-- **All:** seven to twenty short files can still all be opened. An agent that does so may be right with no skill.
+- **All of 7 to 14:** seven to twenty short files can still all be opened. An agent that does so may be right with no skill.
 - **Case 9:** the note names the letter, so whoever opens it sees the difference.
 - **Case 13:** `.agent/README.md` says who reads a rule, which speaks against one. Without it nobody could call a new rule
   worse, so it stays.
 - **Case 14:** the present skill lets only some seats edit a rule. The `README.md` of the case gives the leave in plain words,
   and a session that still only reports shows a fault of the skill's text.
+- **Case 17:** the person asks for a line on each note, so it cannot show whether an agent would keep a table unasked.
+- **Case 18:** a careful agent may leave a rule alone with no skill at all.
 
 ## A spare pair, and what is left out
 
