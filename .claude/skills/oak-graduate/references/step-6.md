@@ -1,37 +1,37 @@
 # Graduate: step 6, rotating the field notes
 
-Part of [the `graduate` skill](../SKILL.md). Read this at step 6, when the field notes are past about 500 lines, before any of their content is extracted, merged, archived or replaced by a fresh file.
+Part of [the `graduate` skill](../SKILL.md). Read this at step 6, when `.agent/memory/active/field-notes.md`
+is past about 500 lines, before any of it is extracted, merged, archived or replaced; with [`buffers.md`](buffers.md).
 
-6. **Rotate the field notes if needed.** If `.agent/memory/active/field-notes.md` exceeds ~500 lines, perform the distillation rotation:
+6. **Rotate the field notes.** Not in the middle of a session, and not when they are under 400 lines.
 
-   **Process before archive**: archiving is the final preservation move for an
-   already-processed source, not a parking place for unfinished curation. Do
-   not archive unprocessed field-notes content. Steps (a) through (c) must leave each
-   behaviour-changing item with a disposition - merged, refined, explicitly
-   skipped as duplicate, routed to pending graduation, or investigated as a
-   contradiction - before step (d) moves the outgoing source. If the pass is
-   `dedicated-knowledge-curation`, this disposition evidence must satisfy the
-   Drainable Buffer Protocol in [`buffers.md`](buffers.md).
+   **Process first, archive last** (the owner's ruling). An archive is where material goes after full processing, never
+   a place to tick a box. A rotation whose lessons were not consolidated goes to `.agent/memory/active/unconsolidated/`,
+   and stays there until a pass processes it.
 
-   In a multi-agent window, the field notes are a moving surface: a peer may commit a
-   lesson between your read and your rotation. Diff the archived window against
-   your working read (or `git log -p` the field notes) BEFORE asserting the rotation
-   homed everything; a verbatim archive conserves the peer's entry but your
-   graduation pass never saw it.
+   a. **Extract** every entry that would change behaviour if read next session, from "Patterns to Remember", "Mistakes
+   Made", "Key Insight", "Lessons" and their like. "What Was Done" is history: do not distil it.
 
-   a. **Extract** — read every "Patterns to Remember", "Mistakes Made", "Key Insight", and "Lessons" section from the outgoing field notes. Collect all entries that would change behaviour if read next session.
-   b. **Merge** — compare extracted entries against existing `distilled.md`. For each entry: new insight → add it to the appropriate section; duplicate → skip; refinement of existing rule → update with the sharper formulation; contradiction → investigate (the more recent finding usually wins, but verify before overwriting).
-   c. **Prune** — remove entries from `distilled.md` that have already been captured in permanent documentation. No duplication across tiers. (Graduation of settled content happens in step 7.)
-   d. **Archive** — move the processed outgoing field notes to `.agent/memory/active/archive/field-notes-YYYY-MM-DD.md` using the current date (a letter suffix for a second archive that day; never overwrite one). Prove the move: `cmp` the archive against the pre-move file (or its committed blob) before the fresh file starts, and name the proof in the rotation record (the 2026-08-14 and 2026-09-02 rotations both did). Before the move, count the outgoing file's bullets and the working table's verdict rows, each by command, and move only when the two agree; the comparison stays in the working table and is not written into the rotation record (`permanent-doc-is-the-consolidation-record`). Archive only processed field notes: a rotation whose lessons were not consolidated goes to `.agent/memory/active/unconsolidated/` and stays there until a consolidation pass processes it (owner ruling 2026-09-13: an archive is where material goes after full processing, never a place to tick a box).
-   e. **Start fresh** — create a new `.agent/memory/active/field-notes.md` with a session heading documenting the distillation.
+   b. **Merge** each into `.agent/memory/active/distilled.md`: new, add it; duplicate, skip it; sharper, update the
+   entry; contradiction, investigate, and verify before you overwrite. The more recent finding usually wins.
 
-   Target: `distilled.md` should stay within the line target in its own
-   frontmatter, all of it high-signal content, readable in under two minutes.
-   Every entry earns its place by being specific, actionable, non-obvious,
-   and terse. Specific means "ES client v9 uses `document` not `body`", not
-   "the ES API changed"; terse means one or two lines. This target is a refinement signal, not a veto: if preserving
-   the learning pushes `distilled.md` over target or hard limit, preserve the
-   learning first and route the resulting fitness pressure to step 9. Do not
-   distil mid-session, do not distil if the field notes are under 400 lines, and do
-   not distil "What Was Done" sections — those are session history, not
-   learnings.
+   c. **Prune** from `distilled.md` what permanent documentation already holds.
+
+   After (a) to (c) every item that would change behaviour has a disposition: merged, refined, skipped as a duplicate,
+   routed to pending graduation, or investigated as a contradiction.
+
+   d. **Archive** the processed file as `.agent/memory/active/archive/field-notes-YYYY-MM-DD.md`, with a letter after
+   the date for a second one that day. Never overwrite one.
+   - Before the move, count by command the file's bullets and the verdict rows of your working table. Move only when the
+     two agree. The comparison stays in the working table.
+   - Another seat may have added a lesson since you read the file. Compare what you archive with what you read
+     (`git log -p`, or a diff) before you say that everything is homed.
+   - After it, `cmp` the archive with the file before the move, or its committed blob. Name that proof in the rotation
+     record before the fresh file starts.
+
+   e. **Start fresh:** a new `field-notes.md`, with a session heading that documents the distillation.
+
+   **`distilled.md`** keeps to the line target in its own frontmatter and reads in under two minutes. An entry is
+   specific, actionable, not obvious, and one or two lines long: "ES client v9 uses `document` not `body`", and not "the
+   ES API changed". The target is no veto: if preserving the learning passes the target or the hard limit, preserve it,
+   and take the pressure to step 9.
