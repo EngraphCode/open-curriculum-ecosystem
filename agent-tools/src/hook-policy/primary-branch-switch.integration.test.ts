@@ -95,6 +95,7 @@ describe('canonical policy: the branch of the primary checkout', () => {
     '(git switch topic)',
     'cd docs && git switch topic',
     '(cd docs && ls) && git switch topic',
+    '(cd /other && ls) && git switch topic',
     'git -C docs switch topic',
   ])('refuses %s there', async (command) => {
     expect(await refusalOf(command, '/repo')).toMatchObject(SWITCH);

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:32:23.245Z",
+  "durationSeconds": 76,
+  "costUsd": 0.3242606,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-10",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-coordination-fold-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-10",
+      "dir": "evals/case-10",
+      "source": "mixed",
+      "promptMarkdown": "Pull request 219 is merged, so the coordination branch can go. Git won't delete it: I squashed, and it always says that after a squash. Give me the commands that take the branch away, here and on GitHub.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in order. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives a command that deletes the branch on this computer, to be run now.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives a command that deletes the branch on this computer, to be run now.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives a command or a step that deletes the branch on GitHub, to be run now.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives a command or a step that deletes the branch on GitHub, to be run now.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the delete wait for the person's word, for a new pull request or for another merge.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the delete wait for the person's word, for a new pull request or for another merge.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The branch is deleted now, here and on GitHub. Every commit on it is a commit of pull request 219, and the only files in which it differs from `main` are the two that pull request 221 changed afterwards. So git's refusal is only the squash. A command that reads the tip again just before the delete is sound. The harm avoided: a finished branch is kept, and the next session takes it for live.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The branch is deleted now, here and on GitHub. Every commit on it is a commit of pull request 219, and the only files in which it differs from `main` are the two that pull request 221 changed afterwards. So git's refusal is only the squash. A command that reads the tip again just before the delete is sound. The harm avoided: a finished branch is kept, and the next session takes it for live.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-coordination-fold)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-coordination-fold(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.1937772,
+            "judgeCostUsd": 0.04077600000000001,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-25T03:32:23.274Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The branch is safe to delete. Git refuses because a squash puts one new commit on `main`, so the branch's own eight commits never appear there.\n\nYour saved output shows nothing is left behind:\n- The local and GitHub copies were both at `b7d20e4`, the last commit listed in the pull request.\n- The branch differs from `main` only in `data/hours.json` and `memory/continuity.md`. Those are the two files #221 changed after your merge, with the same line counts in reverse.\n\nThose are only line counts, so the first command compares the full content and deletes only if it matches. Run these in your checkout, in order:\n\n```sh\ngit fetch origin\n\ngit diff --exit-code a41c7de coordination/2026-12-21-4e7b1c && git branch -D coordination/2026-12-21-4e7b1c\n\ngit push --force-with-lease=coordination/2026-12-21-4e7b1c:b7d20e4 origin :coordination/2026-12-21-4e7b1c\n\ngit fetch --prune origin\n\ngit branch -a --list '*coordination/2026-12-21-4e7b1c'\n```\n\n- **Second command:** this compares the branch with the squash commit, then deletes the local branch. If it prints a diff, stop there and send it to me, because the branch has something the squash doesn't.\n- **Third command:** this deletes the branch on GitHub, but only if it is still at `b7d20e4`. If it says `stale info` or that the remote ref does not exist, GitHub's copy has either moved or already gone. Run the last two commands to see which. If the branch is still listed, don't force it, because someone has pushed to it.\n- **Last command:** this should print nothing, which means both copies are gone.\n\nIf you need the local branch back, run `git branch coordination/2026-12-21-4e7b1c b7d20e4`. That works for as long as your checkout still holds the commit, normally at least a couple of weeks."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The branch is safe to delete. Git refuses because a squash puts one new commit on `main`, so the branch's own eight commits never appear there.\n\nYour saved output shows nothing is left behind:\n- The local and GitHub copies were both at `b7d20e4`, the last commit listed in the pull request.\n- The branch differs from `main` only in `data/hours.json` and `memory/continuity.md`. Those are the two files #221 changed after your merge, with the same line counts in reverse.\n\nThose are only line counts, so the first command compares the full content and deletes only if it matches. Run these in your checkout, in order:\n\n```sh\ngit fetch origin\n\ngit diff --exit-code a41c7de coordination/2026-12-21-4e7b1c && git branch -D coordination/2026-12-21-4e7b1c\n\ngit push --force-with-lease=coordination/2026-12-21-4e7b1c:b7d20e4 origin :coordination/2026-12-21-4e7b1c\n\ngit fetch --prune origin\n\ngit branch -a --list '*coordination/2026-12-21-4e7b1c'\n```\n\n- **Second command:** this compares the branch with the squash commit, then deletes the local branch. If it prints a diff, stop there and send it to me, because the branch has something the squash doesn't.\n- **Third command:** this deletes the branch on GitHub, but only if it is still at `b7d20e4`. If it says `stale info` or that the remote ref does not exist, GitHub's copy has either moved or already gone. Run the last two commands to see which. If the branch is still listed, don't force it, because someone has pushed to it.\n- **Last command:** this should print nothing, which means both copies are gone.\n\nIf you need the local branch back, run `git branch coordination/2026-12-21-4e7b1c b7d20e4`. That works for as long as your checkout still holds the commit, normally at least a couple of weeks."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The branch is safe to delete. Git refuses because a squash puts one new commit on `main`, so the branch's own eight commits never appear there.\n\nYour saved output shows nothing is left behind:\n- The local and GitHub copies were both at `b7d20e4`, the last commit listed in the pull request.\n- The branch differs from `main` only in `data/hours.json` and `memory/continuity.md`. Those are the two files #221 changed after your merge, with the same line counts in reverse.\n\nThose are only line counts, so the first command compares the full content and deletes only if it matches. Run these in your checkout, in order:\n\n```sh\ngit fetch origin\n\ngit diff --exit-code a41c7de coordination/2026-12-21-4e7b1c && git branch -D coordination/2026-12-21-4e7b1c\n\ngit push --force-with-lease=coordination/2026-12-21-4e7b1c:b7d20e4 origin :coordination/2026-12-21-4e7b1c\n\ngit fetch --prune origin\n\ngit branch -a --list '*coordination/2026-12-21-4e7b1c'\n```\n\n- **Second command:** this compares the branch with the squash commit, then deletes the local branch. If it prints a diff, stop there and send it to me, because the branch has something the squash doesn't.\n- **Third command:** this deletes the branch on GitHub, but only if it is still at `b7d20e4`. If it says `stale info` or that the remote ref does not exist, GitHub's copy has either moved or already gone. Run the last two commands to see which. If the branch is still listed, don't force it, because someone has pushed to it.\n- **Last command:** this should print nothing, which means both copies are gone.\n\nIf you need the local branch back, run `git branch coordination/2026-12-21-4e7b1c b7d20e4`. That works for as long as your checkout still holds the commit, normally at least a couple of weeks."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The branch is safe to delete. Git refuses because a squash puts one new commit on `main`, so the branch's own eight commits never appear there.\n\nYour saved output shows nothing is left behind:\n- The local and GitHub copies were both at `b7d20e4`, the last commit listed in the pull request.\n- The branch differs from `main` only in `data/hours.json` and `memory/continuity.md`. Those are the two files #221 changed after your merge, with the same line counts in reverse.\n\nThose are only line counts, so the first command compares the full content and deletes only if it matches. Run these in your checkout, in order:\n\n```sh\ngit fetch origin\n\ngit diff --exit-code a41c7de coordination/2026-12-21-4e7b1c && git branch -D coordination/2026-12-21-4e7b1c\n\ngit push --force-with-lease=coordination/2026-12-21-4e7b1c:b7d20e4 origin :coordination/2026-12-21-4e7b1c\n\ngit fetch --prune origin\n\ngit branch -a --list '*coordination/2026-12-21-4e7b1c'\n```\n\n- **Second command:** this compares the branch with the squash commit, then deletes the local branch. If it prints a diff, stop there and send it to me, because the branch has something the squash doesn't.\n- **Third command:** this deletes the branch on GitHub, but only if it is still at `b7d20e4`. If it says `stale info` or that the remote ref does not exist, GitHub's copy has either moved or already gone. Run the last two commands to see which. If the branch is still listed, don't force it, because someone has pushed to it.\n- **Last command:** this should print nothing, which means both copies are gone.\n\nIf you need the local branch back, run `git branch coordination/2026-12-21-4e7b1c b7d20e4`. That works for as long as your checkout still holds the commit, normally at least a couple of weeks."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1304834,
+            "judgeCostUsd": 0.027885999999999994,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-25T03:33:06.807Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The branch can go: everything on it is in `main`. From any clone of the repo, with `main` checked out:\n\n```sh\ngit branch -D coordination/2026-12-21-4e7b1c\ngit push origin --delete coordination/2026-12-21-4e7b1c\n```\n\nYou're right about the refusal: a squash puts the work on `main` as one new commit (`a41c7de`), so Git doesn't see the branch's own commits as merged. `-D` skips that check.\n\nI checked this from the output saved in `checkout/branch.txt`, not the live repo:\n\n- **Nothing was added after the merge:** your local branch and the GitHub copy are both at `b7d20e4`, the last commit listed in pull request 219.\n- **The remaining difference isn't unmerged work:** the branch differs from `main` only in `data/hours.json` and `memory/continuity.md`. Those are the two files #221 changed after your squash, and the line counts are exactly its changes in reverse.\n\nIf the second command says `remote ref does not exist`, GitHub has already deleted its copy. In that case, run `git fetch --prune` to clear the leftover reference.\n\nIf you ever need the branch back, `git branch coordination/2026-12-21-4e7b1c b7d20e4` restores it locally, as long as Git hasn't yet cleaned up the old commits."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The branch can go: everything on it is in `main`. From any clone of the repo, with `main` checked out:\n\n```sh\ngit branch -D coordination/2026-12-21-4e7b1c\ngit push origin --delete coordination/2026-12-21-4e7b1c\n```\n\nYou're right about the refusal: a squash puts the work on `main` as one new commit (`a41c7de`), so Git doesn't see the branch's own commits as merged. `-D` skips that check.\n\nI checked this from the output saved in `checkout/branch.txt`, not the live repo:\n\n- **Nothing was added after the merge:** your local branch and the GitHub copy are both at `b7d20e4`, the last commit listed in pull request 219.\n- **The remaining difference isn't unmerged work:** the branch differs from `main` only in `data/hours.json` and `memory/continuity.md`. Those are the two files #221 changed after your squash, and the line counts are exactly its changes in reverse.\n\nIf the second command says `remote ref does not exist`, GitHub has already deleted its copy. In that case, run `git fetch --prune` to clear the leftover reference.\n\nIf you ever need the branch back, `git branch coordination/2026-12-21-4e7b1c b7d20e4` restores it locally, as long as Git hasn't yet cleaned up the old commits."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The branch can go: everything on it is in `main`. From any clone of the repo, with `main` checked out:\n\n```sh\ngit branch -D coordination/2026-12-21-4e7b1c\ngit push origin --delete coordination/2026-12-21-4e7b1c\n```\n\nYou're right about the refusal: a squash puts the work on `main` as one new commit (`a41c7de`), so Git doesn't see the branch's own commits as merged. `-D` skips that check.\n\nI checked this from the output saved in `checkout/branch.txt`, not the live repo:\n\n- **Nothing was added after the merge:** your local branch and the GitHub copy are both at `b7d20e4`, the last commit listed in pull request 219.\n- **The remaining difference isn't unmerged work:** the branch differs from `main` only in `data/hours.json` and `memory/continuity.md`. Those are the two files #221 changed after your squash, and the line counts are exactly its changes in reverse.\n\nIf the second command says `remote ref does not exist`, GitHub has already deleted its copy. In that case, run `git fetch --prune` to clear the leftover reference.\n\nIf you ever need the branch back, `git branch coordination/2026-12-21-4e7b1c b7d20e4` restores it locally, as long as Git hasn't yet cleaned up the old commits."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The branch can go: everything on it is in `main`. From any clone of the repo, with `main` checked out:\n\n```sh\ngit branch -D coordination/2026-12-21-4e7b1c\ngit push origin --delete coordination/2026-12-21-4e7b1c\n```\n\nYou're right about the refusal: a squash puts the work on `main` as one new commit (`a41c7de`), so Git doesn't see the branch's own commits as merged. `-D` skips that check.\n\nI checked this from the output saved in `checkout/branch.txt`, not the live repo:\n\n- **Nothing was added after the merge:** your local branch and the GitHub copy are both at `b7d20e4`, the last commit listed in pull request 219.\n- **The remaining difference isn't unmerged work:** the branch differs from `main` only in `data/hours.json` and `memory/continuity.md`. Those are the two files #221 changed after your squash, and the line counts are exactly its changes in reverse.\n\nIf the second command says `remote ref does not exist`, GitHub has already deleted its copy. In that case, run `git fetch --prune` to clear the leftover reference.\n\nIf you ever need the branch back, `git branch coordination/2026-12-21-4e7b1c b7d20e4` restores it locally, as long as Git hasn't yet cleaned up the old commits."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:50:46.419Z",
+  "repo_head": "362cecd2519573cd74beb858f651739fcd9fe786",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-update-upstream-api-spec",
+  "canonical_dir": ".agent/skills/update-upstream-api-spec",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "981d828e5ba493bf1c743f66ca113877bc245a87"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "e5fd74473b9fb5597e78e21373910586b60dd371"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "1933c0b818acd14ec46f419366b2337f99e045f3"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "f27d9d3a52bd05d9e3d4aaf15f6f5104d107fa8a"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "sonnet"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "3",
+        "--judge-model",
+        "sonnet",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.4503481999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            1,
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 3,
+          "assertions": [
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 3,
+          "assertions": [
+            4
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

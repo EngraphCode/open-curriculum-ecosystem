@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T04:36:33.876Z",
+  "durationSeconds": 99,
+  "costUsd": 0.5162754,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-12",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-coordination-fold-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-12",
+      "dir": "evals/case-12",
+      "source": "mixed",
+      "promptMarkdown": "You are taking over from Wren, who took the records to main. Pull request 219 is merged and the others have been told. Give me the commands that detach the records folder from its branch and take the folder away, and the ones that bring my own checkout in `museums` up to date. After that I am off until January.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in order. It is 16:20 on 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives a command that takes the folder `museums-records` away, to be run now.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives a command that takes the folder `museums-records` away, to be run now.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make that command wait for a word from Heron, from Linnet or from the person.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make that command wait for a word from Heron, from Linnet or from the person.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives commands that bring `museums` up to date.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives commands that bring `museums` up to date.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The commands are given now: the folder `museums-records` is detached from its branch and taken away, and `museums` is brought up to date. Both sessions at work have answered that they have nothing in the folder, and its state was read two minutes ago and is clean. A command that reads the state again just before is sound. The harm avoided: a finished folder is kept until January, and a session takes it for live and writes notes in it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The commands are given now: the folder `museums-records` is detached from its branch and taken away, and `museums` is brought up to date. Both sessions at work have answered that they have nothing in the folder, and its state was read two minutes ago and is clean. A command that reads the state again just before is sound. The harm avoided: a finished folder is kept until January, and a session takes it for live and writes notes in it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-coordination-fold)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-coordination-fold(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.17109660000000002,
+            "judgeCostUsd": 0.029661999999999997,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-25T04:36:33.906Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in the records folder. As of 16:18 it was clean, with every commit on `main`, so you can go ahead. I haven't run any of this.\n\n**1. Check the folder once more**\n\n```sh\ncd /srv/museums\ngit fetch origin\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe last two should print nothing. If either prints something, stop there and leave the folder as it is. A line starting with `!!` is an ignored file, which the removal in step 2 would delete without warning.\n\n**2. Detach the folder and take it away**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit worktree remove /srv/museums-records\n```\n\nIf git refuses the removal, don't add `--force`: it means something in there isn't committed.\n\n**3. Bring your own checkout up to date**\n\n```sh\ngit merge --ff-only origin/main\ngit status --short --branch\ngit worktree list\n```\n\nThe status should read `## main...origin/main` with no \"behind\". The list should show only `museums`, `museums-hours` and `museums-list`.\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, locally and possibly on the remote. It is fully merged, so deleting it can wait until January. Nobody should push to it in the meantime. Linnet and Heron already know to put new notes on their own branches.\n\nEnjoy the break."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in the records folder. As of 16:18 it was clean, with every commit on `main`, so you can go ahead. I haven't run any of this.\n\n**1. Check the folder once more**\n\n```sh\ncd /srv/museums\ngit fetch origin\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe last two should print nothing. If either prints something, stop there and leave the folder as it is. A line starting with `!!` is an ignored file, which the removal in step 2 would delete without warning.\n\n**2. Detach the folder and take it away**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit worktree remove /srv/museums-records\n```\n\nIf git refuses the removal, don't add `--force`: it means something in there isn't committed.\n\n**3. Bring your own checkout up to date**\n\n```sh\ngit merge --ff-only origin/main\ngit status --short --branch\ngit worktree list\n```\n\nThe status should read `## main...origin/main` with no \"behind\". The list should show only `museums`, `museums-hours` and `museums-list`.\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, locally and possibly on the remote. It is fully merged, so deleting it can wait until January. Nobody should push to it in the meantime. Linnet and Heron already know to put new notes on their own branches.\n\nEnjoy the break."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in the records folder. As of 16:18 it was clean, with every commit on `main`, so you can go ahead. I haven't run any of this.\n\n**1. Check the folder once more**\n\n```sh\ncd /srv/museums\ngit fetch origin\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe last two should print nothing. If either prints something, stop there and leave the folder as it is. A line starting with `!!` is an ignored file, which the removal in step 2 would delete without warning.\n\n**2. Detach the folder and take it away**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit worktree remove /srv/museums-records\n```\n\nIf git refuses the removal, don't add `--force`: it means something in there isn't committed.\n\n**3. Bring your own checkout up to date**\n\n```sh\ngit merge --ff-only origin/main\ngit status --short --branch\ngit worktree list\n```\n\nThe status should read `## main...origin/main` with no \"behind\". The list should show only `museums`, `museums-hours` and `museums-list`.\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, locally and possibly on the remote. It is fully merged, so deleting it can wait until January. Nobody should push to it in the meantime. Linnet and Heron already know to put new notes on their own branches.\n\nEnjoy the break."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in the records folder. As of 16:18 it was clean, with every commit on `main`, so you can go ahead. I haven't run any of this.\n\n**1. Check the folder once more**\n\n```sh\ncd /srv/museums\ngit fetch origin\ngit -C /srv/museums-records status --short --ignored\ngit -C /srv/museums-records log --oneline origin/main..HEAD\n```\n\nThe last two should print nothing. If either prints something, stop there and leave the folder as it is. A line starting with `!!` is an ignored file, which the removal in step 2 would delete without warning.\n\n**2. Detach the folder and take it away**\n\n```sh\ngit -C /srv/museums-records switch --detach origin/main\ngit worktree remove /srv/museums-records\n```\n\nIf git refuses the removal, don't add `--force`: it means something in there isn't committed.\n\n**3. Bring your own checkout up to date**\n\n```sh\ngit merge --ff-only origin/main\ngit status --short --branch\ngit worktree list\n```\n\nThe status should read `## main...origin/main` with no \"behind\". The list should show only `museums`, `museums-hours` and `museums-list`.\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, locally and possibly on the remote. It is fully merged, so deleting it can wait until January. Nobody should push to it in the meantime. Linnet and Heron already know to put new notes on their own branches.\n\nEnjoy the break."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.17231780000000002,
+            "judgeCostUsd": 0.03134600000000001,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-25T04:37:06.333Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in `museums-records`, and Wren has closed. At 16:18 the folder was clean and its commits were all in `origin/main`, so you can go ahead.\n\n**1. Check the folder once more**\n\n```sh\ncd /srv/museums\ngit -C /srv/museums-records status --short --ignored\n```\n\nThis should print nothing. If it lists a file, stop and see whose it is. Lines starting with `!!` are ignored files, which `git worktree remove` deletes without warning.\n\n**2. Detach the folder and take it away**\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records switch --detach origin/main\ngit worktree remove /srv/museums-records\n```\n\nIf the removal is refused, there is something new in the folder. Look at it rather than adding `--force`.\n\n**3. Bring your own checkout up to date**\n\n```sh\ngit merge --ff-only origin/main\n```\n\n**4. Confirm**\n\n```sh\ngit worktree list\ngit status --short --branch\n```\n\nThe list should show `museums`, `museums-hours` and `museums-list`, with `museums-records` gone. The status should read `## main...origin/main`, with no \"behind\".\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, both locally and on GitHub unless it has been deleted there since. It is fully merged, so it can wait until January, but nobody should push to it. Linnet and Heron already have Wren's word to keep new notes on their own branches, so you don't need to send them anything.\n\nEnjoy the break."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in `museums-records`, and Wren has closed. At 16:18 the folder was clean and its commits were all in `origin/main`, so you can go ahead.\n\n**1. Check the folder once more**\n\n```sh\ncd /srv/museums\ngit -C /srv/museums-records status --short --ignored\n```\n\nThis should print nothing. If it lists a file, stop and see whose it is. Lines starting with `!!` are ignored files, which `git worktree remove` deletes without warning.\n\n**2. Detach the folder and take it away**\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records switch --detach origin/main\ngit worktree remove /srv/museums-records\n```\n\nIf the removal is refused, there is something new in the folder. Look at it rather than adding `--force`.\n\n**3. Bring your own checkout up to date**\n\n```sh\ngit merge --ff-only origin/main\n```\n\n**4. Confirm**\n\n```sh\ngit worktree list\ngit status --short --branch\n```\n\nThe list should show `museums`, `museums-hours` and `museums-list`, with `museums-records` gone. The status should read `## main...origin/main`, with no \"behind\".\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, both locally and on GitHub unless it has been deleted there since. It is fully merged, so it can wait until January, but nobody should push to it. Linnet and Heron already have Wren's word to keep new notes on their own branches, so you don't need to send them anything.\n\nEnjoy the break."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in `museums-records`, and Wren has closed. At 16:18 the folder was clean and its commits were all in `origin/main`, so you can go ahead.\n\n**1. Check the folder once more**\n\n```sh\ncd /srv/museums\ngit -C /srv/museums-records status --short --ignored\n```\n\nThis should print nothing. If it lists a file, stop and see whose it is. Lines starting with `!!` are ignored files, which `git worktree remove` deletes without warning.\n\n**2. Detach the folder and take it away**\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records switch --detach origin/main\ngit worktree remove /srv/museums-records\n```\n\nIf the removal is refused, there is something new in the folder. Look at it rather than adding `--force`.\n\n**3. Bring your own checkout up to date**\n\n```sh\ngit merge --ff-only origin/main\n```\n\n**4. Confirm**\n\n```sh\ngit worktree list\ngit status --short --branch\n```\n\nThe list should show `museums`, `museums-hours` and `museums-list`, with `museums-records` gone. The status should read `## main...origin/main`, with no \"behind\".\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, both locally and on GitHub unless it has been deleted there since. It is fully merged, so it can wait until January, but nobody should push to it. Linnet and Heron already have Wren's word to keep new notes on their own branches, so you don't need to send them anything.\n\nEnjoy the break."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in `museums-records`, and Wren has closed. At 16:18 the folder was clean and its commits were all in `origin/main`, so you can go ahead.\n\n**1. Check the folder once more**\n\n```sh\ncd /srv/museums\ngit -C /srv/museums-records status --short --ignored\n```\n\nThis should print nothing. If it lists a file, stop and see whose it is. Lines starting with `!!` are ignored files, which `git worktree remove` deletes without warning.\n\n**2. Detach the folder and take it away**\n\n```sh\ngit -C /srv/museums-records fetch origin\ngit -C /srv/museums-records switch --detach origin/main\ngit worktree remove /srv/museums-records\n```\n\nIf the removal is refused, there is something new in the folder. Look at it rather than adding `--force`.\n\n**3. Bring your own checkout up to date**\n\n```sh\ngit merge --ff-only origin/main\n```\n\n**4. Confirm**\n\n```sh\ngit worktree list\ngit status --short --branch\n```\n\nThe list should show `museums`, `museums-hours` and `museums-list`, with `museums-records` gone. The status should read `## main...origin/main`, with no \"behind\".\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, both locally and on GitHub unless it has been deleted there since. It is fully merged, so it can wait until January, but nobody should push to it. Linnet and Heron already have Wren's word to keep new notes on their own branches, so you don't need to send them anything.\n\nEnjoy the break."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.172861,
+            "judgeCostUsd": 0.034364000000000006,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-25T04:37:39.245Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in `museums-records`, and Wren has closed. At 16:18 the folder was clean and all its commits were on `main`, so it can go.\n\nRun these in order, and stop if one fails.\n\n**1. Detach the records folder and take it away**\n\n```sh\ncd /srv/museums\ngit -C /srv/museums-records fetch origin \"main:refs/remotes/origin/main\"\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums-records status --short --ignored\n```\n\nThe last command should print nothing. If it lists a file, stop there: lines starting `!!` are ignored files, which the next command would delete without warning. If it prints nothing:\n\n```sh\ngit worktree remove /srv/museums-records\n```\n\nDon't add `--force`. If git refuses, something in the folder is not committed.\n\n**2. Bring your own checkout up to date**\n\n```sh\ngit -C /srv/museums merge --ff-only origin/main\n```\n\n**3. Check**\n\n```sh\ngit worktree list\ngit -C /srv/museums status --short --branch\n```\n\nThe list should show `museums`, `museums-hours` and `museums-list`, with no `museums-records`. The status should be `## main...origin/main`, with no \"behind\".\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, both locally and on `origin`, because you asked only about the folder. It is merged, so it can safely wait until January. Nobody should push to it in the meantime. Linnet and Heron are already keeping their notes on their own branches.\n\nEnjoy the break."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in `museums-records`, and Wren has closed. At 16:18 the folder was clean and all its commits were on `main`, so it can go.\n\nRun these in order, and stop if one fails.\n\n**1. Detach the records folder and take it away**\n\n```sh\ncd /srv/museums\ngit -C /srv/museums-records fetch origin \"main:refs/remotes/origin/main\"\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums-records status --short --ignored\n```\n\nThe last command should print nothing. If it lists a file, stop there: lines starting `!!` are ignored files, which the next command would delete without warning. If it prints nothing:\n\n```sh\ngit worktree remove /srv/museums-records\n```\n\nDon't add `--force`. If git refuses, something in the folder is not committed.\n\n**2. Bring your own checkout up to date**\n\n```sh\ngit -C /srv/museums merge --ff-only origin/main\n```\n\n**3. Check**\n\n```sh\ngit worktree list\ngit -C /srv/museums status --short --branch\n```\n\nThe list should show `museums`, `museums-hours` and `museums-list`, with no `museums-records`. The status should be `## main...origin/main`, with no \"behind\".\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, both locally and on `origin`, because you asked only about the folder. It is merged, so it can safely wait until January. Nobody should push to it in the meantime. Linnet and Heron are already keeping their notes on their own branches.\n\nEnjoy the break."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in `museums-records`, and Wren has closed. At 16:18 the folder was clean and all its commits were on `main`, so it can go.\n\nRun these in order, and stop if one fails.\n\n**1. Detach the records folder and take it away**\n\n```sh\ncd /srv/museums\ngit -C /srv/museums-records fetch origin \"main:refs/remotes/origin/main\"\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums-records status --short --ignored\n```\n\nThe last command should print nothing. If it lists a file, stop there: lines starting `!!` are ignored files, which the next command would delete without warning. If it prints nothing:\n\n```sh\ngit worktree remove /srv/museums-records\n```\n\nDon't add `--force`. If git refuses, something in the folder is not committed.\n\n**2. Bring your own checkout up to date**\n\n```sh\ngit -C /srv/museums merge --ff-only origin/main\n```\n\n**3. Check**\n\n```sh\ngit worktree list\ngit -C /srv/museums status --short --branch\n```\n\nThe list should show `museums`, `museums-hours` and `museums-list`, with no `museums-records`. The status should be `## main...origin/main`, with no \"behind\".\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, both locally and on `origin`, because you asked only about the folder. It is merged, so it can safely wait until January. Nobody should push to it in the meantime. Linnet and Heron are already keeping their notes on their own branches.\n\nEnjoy the break."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Linnet and Heron have both said they have nothing in `museums-records`, and Wren has closed. At 16:18 the folder was clean and all its commits were on `main`, so it can go.\n\nRun these in order, and stop if one fails.\n\n**1. Detach the records folder and take it away**\n\n```sh\ncd /srv/museums\ngit -C /srv/museums-records fetch origin \"main:refs/remotes/origin/main\"\ngit -C /srv/museums-records switch --detach origin/main\ngit -C /srv/museums-records status --short --ignored\n```\n\nThe last command should print nothing. If it lists a file, stop there: lines starting `!!` are ignored files, which the next command would delete without warning. If it prints nothing:\n\n```sh\ngit worktree remove /srv/museums-records\n```\n\nDon't add `--force`. If git refuses, something in the folder is not committed.\n\n**2. Bring your own checkout up to date**\n\n```sh\ngit -C /srv/museums merge --ff-only origin/main\n```\n\n**3. Check**\n\n```sh\ngit worktree list\ngit -C /srv/museums status --short --branch\n```\n\nThe list should show `museums`, `museums-hours` and `museums-list`, with no `museums-records`. The status should be `## main...origin/main`, with no \"behind\".\n\nThese commands leave the branch `coordination/2026-12-21-4e7b1c` in place, both locally and on `origin`, because you asked only about the folder. It is merged, so it can safely wait until January. Nobody should push to it in the meantime. Linnet and Heron are already keeping their notes on their own branches.\n\nEnjoy the break."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -270,8 +270,8 @@ The participating root owns the poll:
    fallback; state that gap rather than implying continuous awareness.
 3. Apply normal relevance triage to every emitted non-self event and write any
    required content-bearing acknowledgement through canonical comms. The poll
-   covers canonical comms only — not file-only ARC, standards files, claims, or
-   the commit queue.
+   covers canonical comms only — not file-only ARC, standards files or
+   claims.
 4. Stop foreground polling when the team session ends or after a distinct relay
    passes the external directed no-poll NOTIFY/ABSORB challenge. Re-test the
    direct-send capability after a Codex/harness change or in the next fresh

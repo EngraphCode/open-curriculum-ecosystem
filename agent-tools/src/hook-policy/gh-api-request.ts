@@ -140,10 +140,27 @@ function methodsOf(options: readonly GivenOption[]): readonly string[] {
 /** Whether a REST request reads, or submits a review. */
 function restPasses({ options, operands }: Request, reading: LineReading): boolean {
   const methods = methodsOf(options);
-  // Read as text, a variable's blanked `$` has parted the endpoint into words.
-  const endpoint = reading === 'text' ? operands.join('') : (operands[0] ?? '');
-  const submits = methods.every((method) => method === 'POST') && isReviewsEndpoint(endpoint);
-  return submits || methods.every((method) => method === 'GET' || method === 'HEAD');
+  const submits =
+    methods.every((method) => method === 'POST') &&
+    isReviewsEndpoint(endpointOf(operands, reading));
+  return submits || onlyRead(methods);
+}
+
+/** The endpoint among the operands: read as text, a variable's blanked `$` has parted it into words. */
+function endpointOf(operands: readonly string[], reading: LineReading): string {
+  return reading === 'text' ? operands.join('') : (operands[0] ?? '');
+}
+
+function onlyRead(methods: readonly string[]): boolean {
+  return methods.every((method) => method === 'GET' || method === 'HEAD');
+}
+
+/** The endpoint that the words after `gh api` write to, a review's included; empty where they only read, or it cannot be told. */
+export function writtenEndpoint(words: readonly ShellWord[], reading: LineReading): string {
+  const request = readRequest(words);
+  return request === null || onlyRead(methodsOf(request.options))
+    ? ''
+    : endpointOf(request.operands, reading);
 }
 
 /**

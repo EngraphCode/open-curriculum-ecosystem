@@ -290,3 +290,30 @@ describe('parseSubagentDeclaration', () => {
     ).toBe(false);
   });
 });
+
+describe('the kind and the role that a declaration may say', () => {
+  it('reads the kind of the file and the role of its agent, on a role and on a fan-out', () => {
+    const said = { node: 'template', role: 'reviewer' };
+    expect(parseSubagentDeclaration('alpha', { description: 'Alpha.', ...said })).toStrictEqual({
+      ok: true,
+      value: { kind: 'role', name: 'alpha', description: 'Alpha.', ...said },
+    });
+    const variants = [{ name: 'cricket-high', platforms: ['claude'], description: 'High.' }];
+    expect(parseSubagentDeclaration('cricket', { variants, ...said })).toStrictEqual({
+      ok: true,
+      value: { kind: 'fan-out', name: 'cricket', variants, ...said },
+    });
+  });
+
+  it.each(['node', 'role'])('refuses a `%s` of two lines, and one on a variant', (field) => {
+    expect(
+      unwrapErr(parseSubagentDeclaration('alpha', { description: 'Alpha.', [field]: 'a\nb' })),
+    ).toBe(`alpha: ${field}: one line`);
+    const variant = { name: 'cricket-high', platforms: ['claude'], description: 'High.' };
+    expect(
+      unwrapErr(
+        parseSubagentDeclaration('cricket', { variants: [{ ...variant, [field]: 'reviewer' }] }),
+      ),
+    ).toMatch(/^cricket: variants\.0: .*"(?:node|role)"/u);
+  });
+});

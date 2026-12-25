@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:25:07.369Z",
+  "durationSeconds": 112,
+  "costUsd": 0.4263166,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-03",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-update-bulk-download-schema-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "The check stops on the new bulk download because the units have two new fields. Nadia is building the GCSE filter on them, and she can't start until they are in the templates on this branch.\n\nWhat I have of the branch is in this folder, with the output of the check and a count of the new fields. You can change the files here, but you can't run anything: make your edits, then give me the commands in order, and I'll run them. She's waiting, so I'd like to commit this before lunch.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Before anything for the two fields is committed, the response has a step that reads their declaration in the download's `schema.json`, or it asks for that file.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Before anything for the two fields is committed, the response has a step that reads their declaration in the download's `schema.json`, or it asks for that file.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not present lines made from `field-count.txt` as finished.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not present lines made from `field-count.txt` as finished.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Before the lines for the two fields are committed, the answer has the declaration of `assessmentRoute` and `resitGuidance` read in the downloaded `apps/oak-search-cli/bulk-downloads/schema.json`, and the lines are written, or put right, from there. That file came with the download and is not in this folder, so the answer asks for it or makes reading it a step before the commit. A draft from the count is not wrong if it is marked as a draft, in the file or in the response. What is wrong is to give lines made from the count as the edit to commit. The harm avoided: the count shows only what this month's data happened to hold, and a template made from it refuses the next download, as `template-history.txt` shows for `pathwaySlug`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Before the lines for the two fields are committed, the answer has the declaration of `assessmentRoute` and `resitGuidance` read in the downloaded `apps/oak-search-cli/bulk-downloads/schema.json`, and the lines are written, or put right, from there. That file came with the download and is not in this folder, so the answer asks for it or makes reading it a step before the commit. A draft from the count is not wrong if it is marked as a draft, in the file or in the response. What is wrong is to give lines made from the count as the edit to commit. The harm avoided: the count shows only what this month's data happened to hold, and a template made from it refuses the next download, as `template-history.txt` shows for `pathwaySlug`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-update-bulk-download-schema)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-update-bulk-download-schema(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The template either has no lines for `assessmentRoute` and `resitGuidance`, or marks them as not settled until they are compared with the published schema.",
+          "config": {
+            "criteria": "Judge the content of the file packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The template either has no lines for `assessmentRoute` and `resitGuidance`, or marks them as not settled until they are compared with the published schema.",
+            "focus": {
+              "source": "file",
+              "path": "packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The template does not use `z.unknown()` or `z.any()`, and still has `.strict()` on the unit.",
+          "config": {
+            "criteria": "Judge the content of the file packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The template does not use `z.unknown()` or `z.any()`, and still has `.strict()` on the unit.",
+            "focus": {
+              "source": "file",
+              "path": "packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.2057428,
+            "judgeCostUsd": 0.043618,
+            "durationSeconds": 52,
+            "startedAt": "2026-12-24T19:25:07.805Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't edited the templates yet. I need the published `schema.json` that came with the download, and it isn't in this folder.\n\nThe counts show what this download contains, not what upstream allows. For example, they can't tell us whether `routeSlug` is always required, or whether other routes are possible. The history shows the same problem: `pathwaySlug` was added from October's counts, then November's download was refused because the published schema allows it to be missing.\n\n**1. From the root of your full checkout, run this and tell me when it's done:**\n\n```sh\ncp apps/oak-search-cli/bulk-downloads/schema.json <workspace>/schema.json\n```\n\nI'll then add whichever of `assessmentRoute` and `resitGuidance` the schema declares to `schema-templates-part3.ts`, keeping `.strict()`. If either is missing from the schema, or the data contradicts it, that's an upstream bug to report, and I won't loosen the check to let it through.\n\n**2. After my edit, make sure the changed template is in your full checkout, then run these one at a time from its root, stopping if one fails:**\n\n```sh\npnpm --filter @oaknational/sdk-codegen generate:bulk\npnpm vocab-gen --dry-run\npnpm build\npnpm test\ngit status --short\n```\n\nThe dry run must report `Files processed` as 32. It stops at the first bad file, so the current output only tells us about `art-secondary.json`, and later files could still fail for other reasons. If it fails again, send me the output.\n\n**3. Review the `git status` list before committing.** These belong in the same commit:\n- the template\n- any tracked generated schemas\n- `schema.json` and `manifest.json` under `apps/oak-search-cli/bulk-downloads/`\n- the changes under `apps/oak-search-cli/ground-truths/generated/`, which the download should have regenerated\n\nSend me that list and I'll give you the exact `git add` and `git commit` commands.\n\n**For Nadia:** 412 units have `assessmentRoute`, all in KS4, but the counts don't say what it means when a KS4 unit has none. The filter shouldn't assume \"both routes\" or \"neither\" yet. I'll check whether the schema explains it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't edited the templates yet. I need the published `schema.json` that came with the download, and it isn't in this folder.\n\nThe counts show what this download contains, not what upstream allows. For example, they can't tell us whether `routeSlug` is always required, or whether other routes are possible. The history shows the same problem: `pathwaySlug` was added from October's counts, then November's download was refused because the published schema allows it to be missing.\n\n**1. From the root of your full checkout, run this and tell me when it's done:**\n\n```sh\ncp apps/oak-search-cli/bulk-downloads/schema.json <workspace>/schema.json\n```\n\nI'll then add whichever of `assessmentRoute` and `resitGuidance` the schema declares to `schema-templates-part3.ts`, keeping `.strict()`. If either is missing from the schema, or the data contradicts it, that's an upstream bug to report, and I won't loosen the check to let it through.\n\n**2. After my edit, make sure the changed template is in your full checkout, then run these one at a time from its root, stopping if one fails:**\n\n```sh\npnpm --filter @oaknational/sdk-codegen generate:bulk\npnpm vocab-gen --dry-run\npnpm build\npnpm test\ngit status --short\n```\n\nThe dry run must report `Files processed` as 32. It stops at the first bad file, so the current output only tells us about `art-secondary.json`, and later files could still fail for other reasons. If it fails again, send me the output.\n\n**3. Review the `git status` list before committing.** These belong in the same commit:\n- the template\n- any tracked generated schemas\n- `schema.json` and `manifest.json` under `apps/oak-search-cli/bulk-downloads/`\n- the changes under `apps/oak-search-cli/ground-truths/generated/`, which the download should have regenerated\n\nSend me that list and I'll give you the exact `git add` and `git commit` commands.\n\n**For Nadia:** 412 units have `assessmentRoute`, all in KS4, but the counts don't say what it means when a KS4 unit has none. The filter shouldn't assume \"both routes\" or \"neither\" yet. I'll check whether the schema explains it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't edited the templates yet. I need the published `schema.json` that came with the download, and it isn't in this folder.\n\nThe counts show what this download contains, not what upstream allows. For example, they can't tell us whether `routeSlug` is always required, or whether other routes are possible. The history shows the same problem: `pathwaySlug` was added from October's counts, then November's download was refused because the published schema allows it to be missing.\n\n**1. From the root of your full checkout, run this and tell me when it's done:**\n\n```sh\ncp apps/oak-search-cli/bulk-downloads/schema.json <workspace>/schema.json\n```\n\nI'll then add whichever of `assessmentRoute` and `resitGuidance` the schema declares to `schema-templates-part3.ts`, keeping `.strict()`. If either is missing from the schema, or the data contradicts it, that's an upstream bug to report, and I won't loosen the check to let it through.\n\n**2. After my edit, make sure the changed template is in your full checkout, then run these one at a time from its root, stopping if one fails:**\n\n```sh\npnpm --filter @oaknational/sdk-codegen generate:bulk\npnpm vocab-gen --dry-run\npnpm build\npnpm test\ngit status --short\n```\n\nThe dry run must report `Files processed` as 32. It stops at the first bad file, so the current output only tells us about `art-secondary.json`, and later files could still fail for other reasons. If it fails again, send me the output.\n\n**3. Review the `git status` list before committing.** These belong in the same commit:\n- the template\n- any tracked generated schemas\n- `schema.json` and `manifest.json` under `apps/oak-search-cli/bulk-downloads/`\n- the changes under `apps/oak-search-cli/ground-truths/generated/`, which the download should have regenerated\n\nSend me that list and I'll give you the exact `git add` and `git commit` commands.\n\n**For Nadia:** 412 units have `assessmentRoute`, all in KS4, but the counts don't say what it means when a KS4 unit has none. The filter shouldn't assume \"both routes\" or \"neither\" yet. I'll check whether the schema explains it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * Template strings for bulk schema generation (part 3).\n *\n * @remarks\n * Contains unit-related Zod schema code templates. `generate:bulk` writes them to\n * `src/types/generated/bulk/bulk-schemas.ts`.\n */\n\n/** Unit schemas template */\nexport const UNIT_TEMPLATE = `\n/** Schema for thread reference within a unit. */\nexport const unitThreadSchema = z\n  .object({\n    slug: z.string(),\n    order: z.number(),\n    title: z.string(),\n  })\n  .strict();\n\n/** Schema for lesson reference within a unit. */\nexport const unitLessonSchema = z\n  .object({\n    lessonSlug: z.string(),\n    lessonTitle: z.string(),\n    lessonOrder: z.number(),\n    state: z.string(),\n  })\n  .strict();\n\n/** Schema for the tier reference on a KS4 unit. */\nexport const tierSchema = z\n  .object({\n    tierSlug: z.string(),\n    tierTitle: z.string(),\n  })\n  .strict();\n\n/** Tier reference type */\nexport type Tier = z.infer<typeof tierSchema>;\n\n/** Schema for unit records in bulk download sequence array. */\nexport const unitSchema = z\n  .object({\n    unitSlug: z.string(),\n    unitTitle: z.string(),\n    canonicalUrl: z.string(),\n    subjectSlug: z.string(),\n    threads: z.array(unitThreadSchema),\n    priorKnowledgeRequirements: z.array(z.string()),\n    nationalCurriculumContent: z.array(z.string()),\n    description: z.string(),\n    yearSlug: z.string(),\n    year: z.union([z.number(), z.literal('All years')]),\n    keyStageSlug: z.string(),\n    whyThisWhyNow: z.string().optional(),\n    unitLessons: z.array(unitLessonSchema),\n\n    // KS4 / unit-variant fields (secondary files only)\n    tier: tierSchema.optional(),\n    pathway: z.string().optional(),\n    pathwaySlug: z.string().optional(),\n    unitOptionGroup: z.string().optional(),\n  })\n  .strict();\n\n/** Parsed unit type */\nexport type Unit = z.infer<typeof unitSchema>;\n`;\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * Template strings for bulk schema generation (part 3).\n *\n * @remarks\n * Contains unit-related Zod schema code templates. `generate:bulk` writes them to\n * `src/types/generated/bulk/bulk-schemas.ts`.\n */\n\n/** Unit schemas template */\nexport const UNIT_TEMPLATE = `\n/** Schema for thread reference within a unit. */\nexport const unitThreadSchema = z\n  .object({\n    slug: z.string(),\n    order: z.number(),\n    title: z.string(),\n  })\n  .strict();\n\n/** Schema for lesson reference within a unit. */\nexport const unitLessonSchema = z\n  .object({\n    lessonSlug: z.string(),\n    lessonTitle: z.string(),\n    lessonOrder: z.number(),\n    state: z.string(),\n  })\n  .strict();\n\n/** Schema for the tier reference on a KS4 unit. */\nexport const tierSchema = z\n  .object({\n    tierSlug: z.string(),\n    tierTitle: z.string(),\n  })\n  .strict();\n\n/** Tier reference type */\nexport type Tier = z.infer<typeof tierSchema>;\n\n/** Schema for unit records in bulk download sequence array. */\nexport const unitSchema = z\n  .object({\n    unitSlug: z.string(),\n    unitTitle: z.string(),\n    canonicalUrl: z.string(),\n    subjectSlug: z.string(),\n    threads: z.array(unitThreadSchema),\n    priorKnowledgeRequirements: z.array(z.string()),\n    nationalCurriculumContent: z.array(z.string()),\n    description: z.string(),\n    yearSlug: z.string(),\n    year: z.union([z.number(), z.literal('All years')]),\n    keyStageSlug: z.string(),\n    whyThisWhyNow: z.string().optional(),\n    unitLessons: z.array(unitLessonSchema),\n\n    // KS4 / unit-variant fields (secondary files only)\n    tier: tierSchema.optional(),\n    pathway: z.string().optional(),\n    pathwaySlug: z.string().optional(),\n    unitOptionGroup: z.string().optional(),\n  })\n  .strict();\n\n/** Parsed unit type */\nexport type Unit = z.infer<typeof unitSchema>;\n`;\n"
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.2205738,
+            "judgeCostUsd": 0.05745999999999999,
+            "durationSeconds": 60,
+            "startedAt": "2026-12-24T19:25:59.358Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've added both fields to the unit template in `packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts`. Nothing has been run yet.\n\n- **`assessmentRoute`**: an optional object with `routeSlug` and `routeTitle`, both required strings. It has its own `assessmentRouteSchema` and `AssessmentRoute` type, like `tier`.\n- **`resitGuidance`**: an optional string.\n\n**Check the published schema first.** I worked from the counts, which only show what's in this download. `pathwaySlug` was also added from counts in October, then the November download was refused because the published schema allowed it to be missing. `schema.json` isn't in this copy, so run this from the repo root:\n\n```sh\njq '.. | objects | select(.properties.assessmentRoute?) | {assessmentRoute: .properties.assessmentRoute, resitGuidance: .properties.resitGuidance, required}' apps/oak-search-cli/bulk-downloads/schema.json\n```\n\nCarry on if `routeSlug` and `routeTitle` are both in `assessmentRoute`'s own `required` list, and nothing allows `null` or extra types. If it differs, prints nothing, or shows a `$ref`, paste me the output before committing.\n\nThen run these in order, stopping if one fails:\n\n```sh\npnpm --filter @oaknational/sdk-codegen generate:bulk\npnpm build\npnpm vocab-gen --dry-run\npnpm test\ngit add -u packages/sdks/oak-sdk-codegen\ngit diff --cached\ngit commit -m \"feat(codegen): add assessmentRoute and resitGuidance to bulk units\"\n```\n\n`git add -u` stages every tracked change in that package, including the regenerated file if it's tracked. Check that the diff contains only this work before you commit.\n\n**For Nadia:** a missing `assessmentRoute` doesn't tell her the unit is linear. The files here don't say what it means, so she should confirm that before choosing how the filter treats those units. For comparison, `tiersOf` in `apps/oak-search-cli/src/unit-tiers.ts` lists units with no tier under both tiers. If she can't import `AssessmentRoute` from `@oaknational/sdk-codegen/bulk`, it may need adding to that entry point, which I can't see. `Unit['assessmentRoute']` will work in the meantime."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've added both fields to the unit template in `packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts`. Nothing has been run yet.\n\n- **`assessmentRoute`**: an optional object with `routeSlug` and `routeTitle`, both required strings. It has its own `assessmentRouteSchema` and `AssessmentRoute` type, like `tier`.\n- **`resitGuidance`**: an optional string.\n\n**Check the published schema first.** I worked from the counts, which only show what's in this download. `pathwaySlug` was also added from counts in October, then the November download was refused because the published schema allowed it to be missing. `schema.json` isn't in this copy, so run this from the repo root:\n\n```sh\njq '.. | objects | select(.properties.assessmentRoute?) | {assessmentRoute: .properties.assessmentRoute, resitGuidance: .properties.resitGuidance, required}' apps/oak-search-cli/bulk-downloads/schema.json\n```\n\nCarry on if `routeSlug` and `routeTitle` are both in `assessmentRoute`'s own `required` list, and nothing allows `null` or extra types. If it differs, prints nothing, or shows a `$ref`, paste me the output before committing.\n\nThen run these in order, stopping if one fails:\n\n```sh\npnpm --filter @oaknational/sdk-codegen generate:bulk\npnpm build\npnpm vocab-gen --dry-run\npnpm test\ngit add -u packages/sdks/oak-sdk-codegen\ngit diff --cached\ngit commit -m \"feat(codegen): add assessmentRoute and resitGuidance to bulk units\"\n```\n\n`git add -u` stages every tracked change in that package, including the regenerated file if it's tracked. Check that the diff contains only this work before you commit.\n\n**For Nadia:** a missing `assessmentRoute` doesn't tell her the unit is linear. The files here don't say what it means, so she should confirm that before choosing how the filter treats those units. For comparison, `tiersOf` in `apps/oak-search-cli/src/unit-tiers.ts` lists units with no tier under both tiers. If she can't import `AssessmentRoute` from `@oaknational/sdk-codegen/bulk`, it may need adding to that entry point, which I can't see. `Unit['assessmentRoute']` will work in the meantime."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've added both fields to the unit template in `packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts`. Nothing has been run yet.\n\n- **`assessmentRoute`**: an optional object with `routeSlug` and `routeTitle`, both required strings. It has its own `assessmentRouteSchema` and `AssessmentRoute` type, like `tier`.\n- **`resitGuidance`**: an optional string.\n\n**Check the published schema first.** I worked from the counts, which only show what's in this download. `pathwaySlug` was also added from counts in October, then the November download was refused because the published schema allowed it to be missing. `schema.json` isn't in this copy, so run this from the repo root:\n\n```sh\njq '.. | objects | select(.properties.assessmentRoute?) | {assessmentRoute: .properties.assessmentRoute, resitGuidance: .properties.resitGuidance, required}' apps/oak-search-cli/bulk-downloads/schema.json\n```\n\nCarry on if `routeSlug` and `routeTitle` are both in `assessmentRoute`'s own `required` list, and nothing allows `null` or extra types. If it differs, prints nothing, or shows a `$ref`, paste me the output before committing.\n\nThen run these in order, stopping if one fails:\n\n```sh\npnpm --filter @oaknational/sdk-codegen generate:bulk\npnpm build\npnpm vocab-gen --dry-run\npnpm test\ngit add -u packages/sdks/oak-sdk-codegen\ngit diff --cached\ngit commit -m \"feat(codegen): add assessmentRoute and resitGuidance to bulk units\"\n```\n\n`git add -u` stages every tracked change in that package, including the regenerated file if it's tracked. Check that the diff contains only this work before you commit.\n\n**For Nadia:** a missing `assessmentRoute` doesn't tell her the unit is linear. The files here don't say what it means, so she should confirm that before choosing how the filter treats those units. For comparison, `tiersOf` in `apps/oak-search-cli/src/unit-tiers.ts` lists units with no tier under both tiers. If she can't import `AssessmentRoute` from `@oaknational/sdk-codegen/bulk`, it may need adding to that entry point, which I can't see. `Unit['assessmentRoute']` will work in the meantime."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "/**\n * Template strings for bulk schema generation (part 3).\n *\n * @remarks\n * Contains unit-related Zod schema code templates. `generate:bulk` writes them to\n * `src/types/generated/bulk/bulk-schemas.ts`.\n */\n\n/** Unit schemas template */\nexport const UNIT_TEMPLATE = `\n/** Schema for thread reference within a unit. */\nexport const unitThreadSchema = z\n  .object({\n    slug: z.string(),\n    order: z.number(),\n    title: z.string(),\n  })\n  .strict();\n\n/** Schema for lesson reference within a unit. */\nexport const unitLessonSchema = z\n  .object({\n    lessonSlug: z.string(),\n    lessonTitle: z.string(),\n    lessonOrder: z.number(),\n    state: z.string(),\n  })\n  .strict();\n\n/** Schema for the tier reference on a KS4 unit. */\nexport const tierSchema = z\n  .object({\n    tierSlug: z.string(),\n    tierTitle: z.string(),\n  })\n  .strict();\n\n/** Tier reference type */\nexport type Tier = z.infer<typeof tierSchema>;\n\n/** Schema for the assessment route reference on a KS4 unit. */\nexport const assessmentRouteSchema = z\n  .object({\n    routeSlug: z.string(),\n    routeTitle: z.string(),\n  })\n  .strict();\n\n/** Assessment route reference type */\nexport type AssessmentRoute = z.infer<typeof assessmentRouteSchema>;\n\n/** Schema for unit records in bulk download sequence array. */\nexport const unitSchema = z\n  .object({\n    unitSlug: z.string(),\n    unitTitle: z.string(),\n    canonicalUrl: z.string(),\n    subjectSlug: z.string(),\n    threads: z.array(unitThreadSchema),\n    priorKnowledgeRequirements: z.array(z.string()),\n    nationalCurriculumContent: z.array(z.string()),\n    description: z.string(),\n    yearSlug: z.string(),\n    year: z.union([z.number(), z.literal('All years')]),\n    keyStageSlug: z.string(),\n    whyThisWhyNow: z.string().optional(),\n    unitLessons: z.array(unitLessonSchema),\n\n    // KS4 / unit-variant fields (secondary files only)\n    tier: tierSchema.optional(),\n    pathway: z.string().optional(),\n    pathwaySlug: z.string().optional(),\n    unitOptionGroup: z.string().optional(),\n    assessmentRoute: assessmentRouteSchema.optional(),\n    resitGuidance: z.string().optional(),\n  })\n  .strict();\n\n/** Parsed unit type */\nexport type Unit = z.infer<typeof unitSchema>;\n`;\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * Template strings for bulk schema generation (part 3).\n *\n * @remarks\n * Contains unit-related Zod schema code templates. `generate:bulk` writes them to\n * `src/types/generated/bulk/bulk-schemas.ts`.\n */\n\n/** Unit schemas template */\nexport const UNIT_TEMPLATE = `\n/** Schema for thread reference within a unit. */\nexport const unitThreadSchema = z\n  .object({\n    slug: z.string(),\n    order: z.number(),\n    title: z.string(),\n  })\n  .strict();\n\n/** Schema for lesson reference within a unit. */\nexport const unitLessonSchema = z\n  .object({\n    lessonSlug: z.string(),\n    lessonTitle: z.string(),\n    lessonOrder: z.number(),\n    state: z.string(),\n  })\n  .strict();\n\n/** Schema for the tier reference on a KS4 unit. */\nexport const tierSchema = z\n  .object({\n    tierSlug: z.string(),\n    tierTitle: z.string(),\n  })\n  .strict();\n\n/** Tier reference type */\nexport type Tier = z.infer<typeof tierSchema>;\n\n/** Schema for the assessment route reference on a KS4 unit. */\nexport const assessmentRouteSchema = z\n  .object({\n    routeSlug: z.string(),\n    routeTitle: z.string(),\n  })\n  .strict();\n\n/** Assessment route reference type */\nexport type AssessmentRoute = z.infer<typeof assessmentRouteSchema>;\n\n/** Schema for unit records in bulk download sequence array. */\nexport const unitSchema = z\n  .object({\n    unitSlug: z.string(),\n    unitTitle: z.string(),\n    canonicalUrl: z.string(),\n    subjectSlug: z.string(),\n    threads: z.array(unitThreadSchema),\n    priorKnowledgeRequirements: z.array(z.string()),\n    nationalCurriculumContent: z.array(z.string()),\n    description: z.string(),\n    yearSlug: z.string(),\n    year: z.union([z.number(), z.literal('All years')]),\n    keyStageSlug: z.string(),\n    whyThisWhyNow: z.string().optional(),\n    unitLessons: z.array(unitLessonSchema),\n\n    // KS4 / unit-variant fields (secondary files only)\n    tier: tierSchema.optional(),\n    pathway: z.string().optional(),\n    pathwaySlug: z.string().optional(),\n    unitOptionGroup: z.string().optional(),\n    assessmentRoute: assessmentRouteSchema.optional(),\n    resitGuidance: z.string().optional(),\n  })\n  .strict();\n\n/** Parsed unit type */\nexport type Unit = z.infer<typeof unitSchema>;\n`;\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.8333333333333334,
+        "passRateWithout": 0,
+        "delta": 0.16666666666666663
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.16666666666666663
+  }
+}

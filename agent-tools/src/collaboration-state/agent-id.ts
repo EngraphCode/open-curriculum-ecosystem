@@ -1,4 +1,3 @@
-import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
 import { NAMING_SCHEMA_VERSION_VALUES } from '../core/agent-identity/schema-registry.js';
@@ -35,7 +34,7 @@ const namingSchemaVersionSchema = z.enum(NAMING_SCHEMA_VERSION_VALUES);
 /**
  * Name-provenance value carried by the identity tuple.
  */
-export type NamingSchemaVersion = z.infer<typeof namingSchemaVersionSchema>;
+type NamingSchemaVersion = z.infer<typeof namingSchemaVersionSchema>;
 
 /**
  * Canonical read-side Zod schema for an agent identity tuple
@@ -57,9 +56,7 @@ export type NamingSchemaVersion = z.infer<typeof namingSchemaVersionSchema>;
  * (`state-schemas.ts` binds this schema for author/from/to; legacy events
  * on disk lack ids, and replying to one through the id-keyed write path
  * correctly throws — see `replyToDirectedCommsMessage`). Do NOT require
- * `id` on this generic read schema. The one strict exception is
- * commit-queue INTENT rows, which require `id` AT PARSE in both registry
- * read paths (see {@link parseIntentAgentId}); the write-side schema
+ * `id` on this generic read schema; the write-side schema
  * `collaborationAgentIdWriteSchema` requires `id` so write factories
  * cannot accidentally emit legacy shape.
  *
@@ -77,9 +74,8 @@ export const collaborationAgentIdSchema = z
     /**
      * Optional everywhere: rows written before the field existed are the v1
      * era by definition, and address-relay writes (a recipient block built
-     * from `--to-*` flags, a commit-queue intent relaying caller identity)
-     * cannot know another agent's name provenance and must not fabricate
-     * it. The identity derivation factories — the only sites where
+     * from `--to-*` flags) cannot know another agent's name provenance and
+     * must not fabricate it. The identity derivation factories — the only sites where
      * provenance is known — always populate it (test-enforced). A
      * materialised default would also inject the field into immutable
      * historical events on any parse-and-rewrite cycle. Resolve through
@@ -120,41 +116,4 @@ export type CollaborationAgentIdWrite = Readonly<z.infer<typeof collaborationAge
 export interface DerivedCollaborationIdentity {
   readonly agentId: CollaborationAgentIdWrite;
   readonly seed_source: string;
-}
-
-/**
- * Boundary validation for a commit_queue INTENT row's identity: the
- * canonical PDR-076a write schema (UUID v5 `id` required), returned as a
- * `Result` (ADR-088). Every live writer emits `id` (intent factories parse
- * through this same schema), so an `Err` here means registry corruption —
- * the error names the offending intent so a blocked agent can surface it
- * precisely. Recovery is an owner-run removal of the named row; do not
- * work around it.
- *
- * Shared by BOTH registry read paths (`commit-queue/registry.ts` and
- * `collaboration-state/registry-entry-parser.ts`) per
- * consolidate-at-second-consumer — do not fork a third copy. Both paths
- * propagate this Err as itself (early return / `map` fold), so consumers
- * that unwrap at the CLI edge rethrow this Err's own `Error` object and
- * the loud-message contract stays byte-identical.
- */
-export function parseIntentAgentId(
-  value: unknown,
-  intentId: string,
-): Result<CollaborationAgentIdWrite, Error> {
-  const parsed = collaborationAgentIdWriteSchema.safeParse(value);
-  if (!parsed.success) {
-    const issues = parsed.error.issues
-      .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
-      .join('; ');
-    return err(
-      new Error(
-        `commit_queue entry ${intentId} carries an invalid agent_id ` +
-          `(PDR-076a requires the UUID v5 id on intents): ${issues}. ` +
-          `Every live writer emits id, so this indicates registry corruption — ` +
-          `surface to the owner; recovery is removing intent ${intentId} (owner-run).`,
-      ),
-    );
-  }
-  return ok(parsed.data);
 }

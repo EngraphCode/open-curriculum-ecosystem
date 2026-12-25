@@ -599,7 +599,9 @@ describe('runSkillEvals with files the agent is to write', () => {
     };
     const summary = unwrapOrThrow(runSkillEvals({ ...options, suite: 'cases' }, seams));
     const kept = 'files/case-02.with.1/write-02.txt';
-    expect(h.files.get(`${OUT}/${kept}`)).toBe('Merged from <plugin>/a.md\n');
+    expect(h.files.get(`${OUT}/${kept}`)).toBe(
+      'The file `logs/merged.md` as this run left it:\n\nMerged from <plugin>/a.md\n',
+    );
     const place = { caseName: 'case-02', arm: 'with', run: 1 };
     const written = [
       { ...place, path: 'record.md', kept: null },

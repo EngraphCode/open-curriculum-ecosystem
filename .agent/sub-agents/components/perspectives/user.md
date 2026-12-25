@@ -1,3 +1,7 @@
+---
+node: perspective
+---
+
 # Perspective: User
 
 - **Question**: What does the one who has to act on this output need from it that it does not give,

@@ -98,7 +98,7 @@ consolidation, and transplantation close.
   platform adapters per PDR-009.
 - **Collaboration-state consultation**: host-local operational state
   exists for Practice-owned coordination concepts: shared log entries,
-  active claims, advisory commit queue, closed claim history, decision
+  active claims, closed claim history, decision
   threads, sidebars, joint decisions, and escalations; start-flow skills
   tell agents when to read it and UTC is canonical for collaboration
   timestamps.

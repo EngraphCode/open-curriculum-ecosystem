@@ -18,7 +18,9 @@ and the renderers; the validator leg and its drift check live in `validators/por
   alone, checked before any rule path is built, and names compare in code-unit order so the
   rendered index is the same bytes on every machine.
 - [`frontmatter-lines.ts`](frontmatter-lines.ts) — the fence line a frontmatter block opens
-  and closes with, shared with the sub-agent declaration reader.
+  and closes with, shared with the sub-agent declaration reader; and `withoutFrontmatter`, a
+  file's text without that block and the empty line after it, which the copier of shared texts
+  and the check of their sizes use.
 
 The running estate never reads the projections back: a rule's frontmatter is written by hand
 and every projection is an output.

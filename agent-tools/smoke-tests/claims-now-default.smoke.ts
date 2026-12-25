@@ -13,7 +13,7 @@ import {
   readClosedClaimsFile,
 } from '../src/collaboration-state/state-file-readers';
 import { EMPTY_CLOSED_CLAIMS_ARCHIVE_JSON } from '../src/collaboration-state/state-file-seeds';
-import { LEGACY_CLAIM, claimsFileText } from './commit-queue-registry-fixture';
+import { LEGACY_CLAIM, claimsFileText } from './claims-file-fixture';
 
 /**
  * Smoke for `claims heartbeat` and `claims close` with no `--now`: the built
@@ -59,7 +59,10 @@ async function proveHeartbeatWithoutNow(): Promise<void> {
     await claims('heartbeat', '--active', active, '--claim-id', LEGACY_CLAIM.claim_id);
 
     const registry = unwrapOrThrow(await readActiveClaimsFile(active));
-    assertReadFromTheClock(registry.claims[0].heartbeat_at);
+    const heartbeatAt = registry.claims[0].heartbeat_at;
+    assertReadFromTheClock(heartbeatAt);
+    // The write keeps the rest of a row that has no `id`, whole.
+    assert.deepEqual(registry.claims, [{ ...LEGACY_CLAIM, heartbeat_at: heartbeatAt }]);
   });
 }
 

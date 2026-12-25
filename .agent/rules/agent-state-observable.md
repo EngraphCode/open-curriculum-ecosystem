@@ -19,18 +19,11 @@ The structural property: if state-X-of-agent-A determines action-Y-of-agent-B, t
 
 ## Common applications
 
-### Queue-wait dependency
+### Waiting for the seat that runs git
 
-When agent A is blocked behind agent B's commit-queue intent, A emits a directed comms-event:
+When agent A waits for agent B, the seat that runs git in the coordination worktree, A sends B a directed comms event that names the paths and what A waits for.
 
-- `kind: directed`
-- `to: <agent B's identity tuple>`
-- `subject`: `Waiting on intent <intent-id>`
-- `body`: A's own intent ID, A's claimed files, A's expected wait condition (e.g. "until cf39fd43 phase: completed OR expires at <iso>").
-
-The event carries `tags: ['queue-wait']` for first-class classification.
-
-Without this signal, A's wait is invisible — if A crashes (compaction, network), B never knows A was waiting; if a third agent C arrives, C cannot see A is queued.
+Without this signal, A's wait is invisible — if A crashes (compaction, network), B never knows A was waiting; if a third agent C arrives, C cannot see that A is waiting.
 
 ### Long-running sub-agent dispatch
 
@@ -59,7 +52,7 @@ Per the check-singleton-per-window invariant: when agent A is running `pnpm chec
 
 ## Forbidden shapes
 
-- **Silent polling**: A polls B's queue / claim / file state every N seconds with no observable signal that A is waiting. Forbidden because A's wait is invisible to peers and owner.
+- **Silent polling**: A polls B's claim / file state every N seconds with no observable signal that A is waiting. Forbidden because A's wait is invisible to peers and owner.
 - **Reasoning-only state**: A's session reasons "I'm waiting on B" but never emits an event. Forbidden because reasoning evaporates at compaction or crash.
 - **Polling without surface**: even when polling is the right tactic, the wait state itself must be observable.
 

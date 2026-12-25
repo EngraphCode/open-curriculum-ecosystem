@@ -6,13 +6,13 @@ trial-validated live the same day; ADR authoring owner-approved 2026-06-11;
 coordination-home defaulting revision 2026-07-29; default-branch amendment 2026-12-23)
 **Related**:
 [ADR-176](176-commit-skill-advisory-orchestrator-naming.md) — commit-skill advisory orchestrator
-naming; the commit ceremony whose registry writes this ADR re-homes (its advisory/blocking
+naming; the commit ceremony whose registry writes, as they were in June 2026, this ADR re-homed (its advisory/blocking
 polarity is unchanged here);
 [ADR-177](177-asymmetric-cure-enforcement-in-staging.md) — asymmetric-cure enforcement for
 staging; the per-commit bundle-boundary discipline that this ADR extends to the branch level
 (a feature branch, like a staged bundle, carries exactly its authored content);
-the [commit-skill canonical](../../../.agent/skills/change-custody/commit/SKILL-CANONICAL.md) — its four
-operational moves write the shared registries on every commit, and the "collaboration-state
+the [commit-skill canonical](../../../.agent/skills/change-custody/commit/SKILL-CANONICAL.md) — in June 2026 its four
+operational moves wrote the shared registries on every commit, and the "collaboration-state
 commit residue exception" it formerly carried is the single-checkout precursor of this decision;
 [PDR-064](../../../.agent/practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md)
 — coordinator handoff two-moments shape; the Director role that owns the coordination home
@@ -88,7 +88,7 @@ the registry wins, never the branch's.**
 ### Pure-diff implementer PRs by construction
 
 Implementer feature branches are cut from current `origin/main` in the seat's own worktree and
-landed as one small PR per deliverable. Because every commit ceremony's registry writes land in
+landed as one small PR per deliverable. Because registry writes land in
 the coordination home — a different checkout — no collaboration-registry file can
 ride a feature branch. The PR diff is exactly the authored change and its own records. This is structural,
 not disciplinary: the implementer's worktree contains no registry write to accidentally stage.
@@ -149,6 +149,10 @@ records on the branch of its work, never on the default branch.
 
 ## Change log
 
+- 2026-12-24 — The commit queue is withdrawn (PDR-026, note of 2026-12-24), and no commit opens a
+  `git:index/head` claim or writes a registry: each lane commits by path in its own worktree. Context
+  keeps the account of its day. Related and §Pure-diff implementer PRs are corrected to match. The
+  decision is unchanged: the claims file, the closed-claims archive and the messages have one home.
 - 2026-12-23 — The coordination home stays the Director's primary checkout, because the untracked
   registry state lives there, and the branch it is on becomes the default branch. The owner,
   2026-12-11: "The primary checkout stays on main and is kept up to date, the coordination branch

@@ -1,13 +1,10 @@
 import { isJsonObject } from '../core/json.js';
 
 import { invocationTest } from './argument-matcher.js';
-import { someCommand, type SegmentTest } from './argv-nested.js';
+import { someCommand } from './argv-nested.js';
 import { matchesTokenSubsequence, readCommand, type CommandReading } from './command-reading.js';
-import { printsEnvFile } from './env-file-print.js';
-import { printsEnvironment } from './environment-print.js';
-import { writesAsOwner } from './gh-owner-write.js';
-import { changesHooksPath } from './hooks-path-change.js';
-import { switchesPrimaryBranch, type CommandPlace } from './primary-branch-switch.js';
+import { LINE_TESTS } from './line-tests.js';
+import type { CommandPlace } from './primary-branch-switch.js';
 import {
   PRE_TOOL_USE_EVENT_NAME,
   type BlockedPatternEntry,
@@ -64,9 +61,12 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * entries with `match: 'argv'`, or by whether the command would print an env
  * file (`match: 'env-file-print'`), print the whole environment
  * (`match: 'environment-print'`), change where git finds its hooks
- * (`match: 'hooks-path-change'`), make a `gh` write that carries no token
- * (`match: 'gh-owner-write'`) or switch the branch of the clone's primary
- * checkout (`match: 'primary-branch-switch'`), judged by the command's `place`.
+ * (`match: 'hooks-path-change'`), push a source that may be empty
+ * (`match: 'push-empty-source'`) or a variable that holds a deletion
+ * (`match: 'push-variable-deletion'`), make a `gh` write that carries no token
+ * (`match: 'gh-owner-write'`), write to a repository that the clone closes
+ * (`match: 'gh-closed-write'`) or switch the branch of the clone's primary
+ * checkout (`match: 'primary-branch-switch'`), the last two judged by the command's `place`.
  *
  * Token subsequence catches reordered Git arguments such as
  * `git push origin HEAD --force` for the policy pattern `git push --force`;
@@ -109,32 +109,19 @@ function entryMatchesCommand(
   reading: CommandReading,
   place: CommandPlace | undefined,
 ): boolean {
-  switch (entry.match) {
-    // Argv mode reads the invocation the way the command's own parser does
-    // and matches on the resolved options, so one entry names a destructive
-    // MODE rather than one spelling of it (PR #100's rounds: `--h`, `-Rf`,
-    // `-r --force`, the flag after the operand).
-    // `invocation` is the same matcher under the kind name an older build does
-    // not know, so that build reads the entry in the default mode (`types.ts`).
-    case 'argv':
-    case 'invocation':
-      return matchesInvocation(entry, reading);
-    case 'env-file-print':
-      return carriesCommand(reading, printsEnvFile);
-    case 'hooks-path-change':
-      return carriesCommand(reading, changesHooksPath);
-    case 'environment-print':
-      // Not the line's text as commands: there a word such as `set` in prose is one.
-      return reading
-        .commands()
-        .some((read) => read.reading === 'line' && printsEnvironment(read.segments));
-    case 'primary-branch-switch':
-      return switchesPrimaryBranch(reading, place);
-    case 'gh-owner-write':
-      return writesAsOwner(reading.commands());
-    default:
-      return matchesText(entry, reading);
+  const lineTest = LINE_TESTS.get(entry.match);
+  if (lineTest !== undefined) {
+    return lineTest(reading, place);
   }
+  // Argv mode reads the invocation the way the command's own parser does
+  // and matches on the resolved options, so one entry names a destructive
+  // MODE rather than one spelling of it (PR #100's rounds: `--h`, `-Rf`,
+  // `-r --force`, the flag after the operand).
+  // `invocation` is the same matcher under the kind name an older build does
+  // not know, so that build reads the entry in the default mode (`types.ts`).
+  return entry.match === 'argv' || entry.match === 'invocation'
+    ? matchesInvocation(entry, reading)
+    : matchesText(entry, reading);
 }
 
 /**
@@ -164,10 +151,6 @@ function matchesText(entry: BlockedPatternEntry, reading: CommandReading): boole
     : matchesTokenSubsequence(entry.pattern, reading.tokens);
 }
 
-function carriesCommand(reading: CommandReading, test: SegmentTest): boolean {
-  return reading.commands().some(({ segments }) => someCommand(segments, test));
-}
-
 /**
  * The default reappraisal direction surfaced when a concept-bearing entry has no
  * `reappraisal` of its own. The load-time schema leaves `reappraisal` optional
@@ -192,7 +175,10 @@ const UNREAD_INVOCATION_NOTE =
 /** The kinds whose cure is the other route the reappraisal names, so that a warning off sibling commands would mislead. */
 const CURED_BY_ANOTHER_ROUTE: ReadonlySet<BlockedPatternEntry['match']> = new Set([
   'gh-owner-write',
+  'gh-closed-write',
   'primary-branch-switch',
+  'push-empty-source',
+  'push-variable-deletion',
 ]);
 
 /**

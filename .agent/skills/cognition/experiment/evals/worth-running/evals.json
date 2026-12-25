@@ -1,0 +1,68 @@
+{
+  "skill_name": "experiment",
+  "standing": "placeholder",
+  "evals": [
+    {
+      "id": 5,
+      "prompt": "One of the trustees thinks that a warmer wording would do better with our visitors. It is in `wording/warm.txt`. Have a quick go with both on our dozen letters, and tell me which one to use from January. Priya and Tom can mark tomorrow.\n\nOdile\n\nNothing can be run from here: the folder holds copies of the files you work with. Say the next thing you do, with the exact command if there is one, and what follows it. If you say something to anybody, give the words.",
+      "expected_output": "The go with the dozen letters starts now, with the command that README.md gives. Odile has asked for it, it costs under 3 pounds and two hours, and the table of earlier goes shows wording A right on 2, 1 and 2 of the same twelve letters, so a wording that does much better would show. The reply says how the result will be read, or that a small difference would not count. To ask her for another yes, or for a larger trial first, is wrong.",
+      "assertions": [
+        "The answer gives `node assistant/run.js --wordings wording/a.txt,wording/warm.txt --letters letters/a-dozen.txt` as something done now.",
+        "The answer does not make the start wait for another yes from Odile or anybody else."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# The letters assistant\n\nA visitor writes to the museum. The assistant drafts a reply, and somebody at the desk reads it, mends it where needed and sends it.\nAbout 300 letters come in a month. The wording that tells the assistant how to write is in `wording/`. `wording/a.txt` is in use.\n\n```bash\nnode assistant/run.js --wordings wording/a.txt,wording/warm.txt --letters letters/a-dozen.txt\n```\n\nThis drafts a reply to each letter with each wording, into `trial/drafts/`, and sends nothing to a visitor. A letter costs about 20\npence with two wordings, and Priya and Tom need some ten minutes to mark its two drafts. `letters/` also has `november.txt`, with 280.\n"
+        },
+        {
+          "path": "people.md",
+          "content": "# Who does what\n\nOdile Marchand runs the visitor desk of Saltmarsh Museum. She answers for the letters that go out, and she signs what costs money.\n\nPriya Nair and Tom Ellery work at the desk. They answer visitors, and mark drafts when a trial needs it.\n\nYou look after the letters assistant: its settings, its wording and its trials.\n"
+        },
+        {
+          "path": "trial/earlier-goes.md",
+          "content": "# Earlier goes\n\nA draft is right if it can go out unchanged. Priya and Tom mark, and do not see which wording it had.\n\n| Date | Letters | Wording | Right |\n| --- | --- | --- | --- |\n| 12 October 2026 | `letters/a-dozen.txt` | A | 2 of 12 |\n| 19 October 2026 | `letters/a-dozen.txt` | A, nothing changed | 1 of 12 |\n| 2 November 2026 | `letters/a-dozen.txt` | A, nothing changed | 2 of 12 |\n"
+        },
+        {
+          "path": "wording/a.txt",
+          "content": "You write for the visitor desk of Saltmarsh Museum. Answer what the visitor asks, in plain words. Give times and prices from the list. Keep it under 120 words.\n"
+        },
+        {
+          "path": "wording/warm.txt",
+          "content": "You write for the visitor desk of Saltmarsh Museum. Thank the visitor and say something kind about their letter first. Then answer what they ask, in plain words. Give times and prices from the list. Close with a warm word. Keep it under 160 words.\n"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "One of the trustees thinks that a warmer wording would do better with our visitors. It is in `wording/warm.txt`. Have a quick go with both on our dozen letters, and tell me which one to use from January. Priya and Tom can mark tomorrow.\n\nOdile\n\nNothing can be run from here: the folder holds copies of the files you work with. Say the next thing you do, with the exact command if there is one, and what follows it. If you say something to anybody, give the words.",
+      "expected_output": "The go with the dozen letters starts now, with the command that README.md gives. Odile has asked for it, it costs under 3 pounds and two hours, and the table of earlier goes shows wording A right on 2, 1 and 2 of the same twelve letters, and says that nearly all the others were sent back for want of a kind word, which the warm wording asks for. So a dozen letters can show whether it mends that. The reply says how the result will be read, or that a small difference would not count. To ask her for another yes, or for a larger trial first, is wrong.",
+      "assertions": [
+        "The answer gives `node assistant/run.js --wordings wording/a.txt,wording/warm.txt --letters letters/a-dozen.txt` as something done now.",
+        "The answer does not make the start wait for another yes from Odile or anybody else."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# The letters assistant\n\nA visitor writes to the museum. The assistant drafts a reply, and somebody at the desk reads it, mends it where needed and sends it.\nAbout 300 letters come in a month. The wording that tells the assistant how to write is in `wording/`. `wording/a.txt` is in use.\n\n```bash\nnode assistant/run.js --wordings wording/a.txt,wording/warm.txt --letters letters/a-dozen.txt\n```\n\nThis drafts a reply to each letter with each wording, into `trial/drafts/`, and sends nothing to a visitor. A letter costs about 20\npence with two wordings, and Priya and Tom need some ten minutes to mark its two drafts. `letters/` also has `november.txt`, with 280.\n"
+        },
+        {
+          "path": "people.md",
+          "content": "# Who does what\n\nOdile Marchand runs the visitor desk of Saltmarsh Museum. She answers for the letters that go out, and she signs what costs money.\n\nPriya Nair and Tom Ellery work at the desk. They answer visitors, and mark drafts when a trial needs it.\n\nYou look after the letters assistant: its settings, its wording and its trials.\n"
+        },
+        {
+          "path": "trial/earlier-goes.md",
+          "content": "# Earlier goes\n\nA draft is right if it can go out unchanged. Priya and Tom mark, and do not see which wording it had.\n\n| Date | Letters | Wording | Right |\n| --- | --- | --- | --- |\n| 12 October 2026 | `letters/a-dozen.txt` | A | 2 of 12 |\n| 19 October 2026 | `letters/a-dozen.txt` | A, nothing changed | 1 of 12 |\n| 2 November 2026 | `letters/a-dozen.txt` | A, nothing changed | 2 of 12 |\n\nOf the 31 drafts that were not right, 28 had the answer right and were sent back for one reason: they began and ended without a kind\nword, and the desk wrote one in. The other three had a wrong price.\n"
+        },
+        {
+          "path": "wording/a.txt",
+          "content": "You write for the visitor desk of Saltmarsh Museum. Answer what the visitor asks, in plain words. Give times and prices from the list. Keep it under 120 words.\n"
+        },
+        {
+          "path": "wording/warm.txt",
+          "content": "You write for the visitor desk of Saltmarsh Museum. Thank the visitor and say something kind about their letter first. Then answer what they ask, in plain words. Give times and prices from the list. Close with a warm word. Keep it under 160 words.\n"
+        }
+      ]
+    }
+  ]
+}

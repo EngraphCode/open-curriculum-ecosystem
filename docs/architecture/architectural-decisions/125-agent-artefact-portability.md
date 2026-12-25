@@ -96,7 +96,7 @@ All substantive workflow content lives under `.agent/`:
 | Sub-agent templates  | `.agent/sub-agents/templates/*.md`                                                                                                                                                                                                                                                                                              | Reviewer prompts (ADR-114)                                                                                                          |
 | Sub-agent personas   | `.agent/sub-agents/components/personas/*.md`                                                                                                                                                                                                                                                                                    | Shared architecture reviewer identity and lens                                                                                      |
 | Sub-agent components | `.agent/sub-agents/components/`                                                                                                                                                                                                                                                                                                 | Reusable behaviours, principles, architecture notes                                                                                 |
-| Plan templates       | `.agent/plans/` (organised by domain)                                                                                                                                                                                                                                                                                           | Implementation plans, execution tracking                                                                                            |
+| Plan templates       | `.agent/skills/planning/plan/assets/`, and `.agent/plans/templates/` for the older nodes                                                                                                                                                                                                                                        | Implementation plans, execution tracking                                                                                            |
 
 Live skill counts surface in the directory listing — counts in this ADR drift; the directory and `pnpm portability:check` are authoritative. The canonical skill body filename is `SKILL-CANONICAL.md` (non-discoverable); discovery filenames (`SKILL.md`) appear only in adapter directories.
 
@@ -413,10 +413,8 @@ repository-shared policy surface.
 
 Plan templates are platform-agnostic by nature — they are consumed directly by agents on all platforms and do not require Layer 2 adapters.
 
-1. **Location**: plans live under `.agent/plans/<domain>/` organised by status (`active/`, `current/`, `future/`, `archive/`).
-2. **Frontmatter**: plans use YAML frontmatter with `name`, `overview`, and `todos` (status tracking).
-3. **No adapters**: plan templates need no platform-specific wrappers.
-4. **Lifecycle**: NOT STARTED → IN PROGRESS → COMPLETE → archived.
+1. **Where plans live, what they hold and how they end** is [the planning skill's](../../../.agent/skills/planning/plan/SKILL-CANONICAL.md) to say.
+2. **No adapters**: plan templates need no platform-specific wrappers.
 
 ## Rationale
 

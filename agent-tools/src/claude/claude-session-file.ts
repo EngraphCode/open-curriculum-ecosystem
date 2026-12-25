@@ -32,11 +32,12 @@ export interface Waiting {
 
 /**
  * What a session is doing. A session that is `starting` has written its file and
- * not yet a status.
+ * not yet a status. One in `shell` has ended its turn while a shell command that it
+ * started in the background still runs, and waits for nobody.
  */
 export type SessionActivity =
   | { readonly status: 'starting' }
-  | { readonly status: 'busy' | 'idle'; readonly since: number }
+  | { readonly status: 'busy' | 'idle' | 'shell'; readonly since: number }
   | Waiting;
 
 /** The facts of one session file that this repository uses. */
@@ -149,7 +150,7 @@ function parseStatus(fields: SessionFields): SessionActivity | undefined {
   if (!isInstant(since)) {
     return undefined;
   }
-  if (status === 'busy' || status === 'idle') {
+  if (status === 'busy' || status === 'idle' || status === 'shell') {
     return { status, since };
   }
   return status === 'waiting' && isWaitReason(waitingFor)

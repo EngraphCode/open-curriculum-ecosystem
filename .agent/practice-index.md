@@ -277,7 +277,7 @@ from the root:
 | Command                           | Purpose                                                 |
 | --------------------------------- | ------------------------------------------------------- |
 | `pnpm portability:check` / `:fix` | Canonical ↔ adapter parity; `:fix` regenerates adapters |
-| `pnpm subagents:check`            | Expert adapter coverage across platforms                |
+| `pnpm subagents:check`            | Sub-agent templates and adapters; component size limits |
 | `pnpm practice:fitness`           | Four-field fitness frontmatter on governed files        |
 | `pnpm practice:vocabulary`        | Canonical fitness frontmatter keys                      |
 | `pnpm skills:check`               | Skill adapter drift                                     |
@@ -434,5 +434,5 @@ Representative execution surfaces:
 | [`.claude/`](../.claude/)                                                                     | Claude Code platform adapters (thin wrappers)                               |
 | [`.agents/`](../.agents/)                                                                     | Portable skill and rule adapters (thin wrappers)                            |
 | [`.codex/`](../.codex/)                                                                       | Codex project-agent configuration (reviewer sub-agents)                     |
-| [`agent-tools/`](../agent-tools/)                                                             | The Practice tooling: validators, collaboration state, comms, commit queue  |
+| [`agent-tools/`](../agent-tools/)                                                             | The Practice tooling: validators, collaboration state, comms                |
 | [`docs/architecture/architectural-decisions/`](../docs/architecture/architectural-decisions/) | Permanent architectural decision records                                    |

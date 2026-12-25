@@ -37,7 +37,8 @@ import {
 } from './component-markers.js';
 
 const COMPONENTS_DIR = '.agent/sub-agents/components';
-const BINDINGS = 'agent-tools/src/validators/portability/component-bindings.ts';
+/** Where the rules are written, as a fault names it. */
+export const BINDINGS = 'agent-tools/src/validators/portability/component-bindings.ts';
 
 /** A copy that is not its component's text. */
 interface DifferingCopy {
@@ -107,7 +108,7 @@ function ruleFaults(
 }
 
 /** Whether a binding puts its component in the definition of this name. */
-function binds(binding: ComponentBinding, name: string): boolean {
+export function binds(binding: ComponentBinding, name: string): boolean {
   return binding.definitions.includes(name) === (binding.carriedBy === 'only');
 }
 

@@ -68,12 +68,16 @@ Run each command at the repository root, in a built worktree.
      says the fork's records go, and tell the coordinator. Whether it is
      sent upstream is the owner's word
      ([`downstream-checkout-never-writes-upstream-surfaces`](../../../.agent/rules/downstream-checkout-never-writes-upstream-surfaces.md)).
-3. **Keep the gate strict.** `.strict()` stays; no `z.unknown()`
-   escapes; local validation may remain a deliberately stricter
-   consumer profile than the published schema
-   (`strict-validation-at-boundary`). The one sanctioned
-   explicitly-undeclared shape is a documented upstream defect carried
-   with a reference to its report.
+3. **Keep the gate strict, even for data wanted today.**
+   `.strict()` stays; no `z.unknown()` escapes; local validation may
+   remain a deliberately stricter consumer profile than the published
+   schema (`strict-validation-at-boundary`). Never let in a value that
+   breaks the published schema, not even marked as a defect or for one
+   download: once it passes, each reader takes it as true and nobody
+   upstream mends it. The file stays out, and you say what will be
+   missing. The one exception is a field that the bulk schema leaves out
+   and upstream's API schema declares: type it from there, with a
+   reference to the report.
 4. **Regenerate the companions in the same landing**: the schemas, with
    `pnpm --filter @oaknational/sdk-codegen generate:bulk` after every
    template edit and before the gate is run again; and the ground-truth
