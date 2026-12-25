@@ -1,14 +1,24 @@
-# Compares the last fifteen digits of the version of the ontology with the digest of its files.
+# Counts the versions of the ontology, and compares the last fifteen digits of the version with the digest of its files.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject owl:versionIRI ?version ;
-    plan:contentMark ?mark .
-  BIND(STRAFTER(STR(?version), "/planning/version/") AS ?uuid)
-  FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) != CONCAT("8", ?mark))
+  {
+    SELECT ?subject (COUNT(DISTINCT ?version) AS ?versions)
+    WHERE {
+      VALUES ?subject { <https://example.org/oce/planning> }
+      OPTIONAL { ?subject owl:versionIRI ?version }
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?versions != 1 || NOT EXISTS {
+    ?subject owl:versionIRI ?own ;
+      plan:contentMark ?mark .
+    BIND(STRAFTER(STR(?own), "/planning/version/") AS ?uuid)
+    FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) = CONCAT("8", ?mark))
+  })
   BIND(sh:Violation AS ?severity)
-  BIND("The files of the ontology have changed and its `owl:versionIRI` has not. Run `pnpm agent-tools:plans --stamp-ontology`. The ontology is at fault, and no plan." AS ?message)
+  BIND("The ontology needs one `owl:versionIRI`, in `version.ttl`, which is the version of its files as they stand. If `version.ttl` has none, or more than one, put back the one line that git has. Then run `pnpm agent-tools:plans --stamp-ontology`. The ontology is at fault, and no plan." AS ?message)
 }

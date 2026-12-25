@@ -33,5 +33,5 @@ rule:ontology-rules a plan:Rule ;
 
 rule:ontology-version a plan:Rule ;
   dcterms:identifier "01a2aea3-130b-7b73-a7bc-c9f7ee866796" ;
-  rdfs:comment "Compares the last fifteen digits of the version of the ontology with the digest of its files." ;
+  rdfs:comment "Counts the versions of the ontology, and compares the last fifteen digits of the version with the digest of its files." ;
   sh:severity sh:Violation .

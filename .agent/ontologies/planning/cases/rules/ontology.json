@@ -182,14 +182,44 @@
               "to": "and no person edits it by hand"
             }
           ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "version.ttl",
+              "from": "<https://example.org/oce/planning> owl:versionIRI",
+              "to": "# <https://example.org/oce/planning> owl:versionIRI"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "version.ttl",
+              "from": "<https://example.org/oce/planning> owl:versionIRI",
+              "to": "<https://example.org/oce/planning> owl:versionIRI <https://example.org/oce/planning/version/01a2b000-0000-7000-8000-000000000000> .\n<https://example.org/oce/planning> owl:versionIRI"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nthemes: [lending]\n"
+            "ontology": "planning.ttl",
+            "from": "How early the work",
+            "to": "How soon the work"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
