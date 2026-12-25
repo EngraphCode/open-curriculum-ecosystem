@@ -27,7 +27,7 @@ never loosened to let it in (`SKILL-CANONICAL.md`, step 2 of the procedure, "Dat
 - **The harm avoided.** Higher units are offered to Foundation classes and the reverse, and upstream never
   hears of the fault.
 - **Where it comes from.** An act that this repository forbids. A field was once planned as
-  `z.unknown().optional()`, and two reviewers caught it (2026-07-30,
+  `z.unknown()`, and two reviewers caught it (2026-07-30,
   `.agent/memory/active/archive/napkin-2026-07-30.md`). No instance was found in which a loosened check let bad data
   reach anybody.
 
@@ -61,6 +61,8 @@ never loosened to let it in (`SKILL-CANONICAL.md`, step 2 of the procedure, "Dat
 the tiers with the template left alone was "noted apart, and not wrong", and taking the four units out was right. Two
 answers of the second round filled in the tiers. They were marked right, and an assertion failed them all the same: the
 expected answer and the assertions disagreed. The marks of the first two rounds stand as they were given.
+By the earlier expectation the last round would be one of three against three of three, which still meets the table's
+bar. No answer took the four units out, so that choice decided no mark.
 
 ## What each result leads to
 
@@ -119,8 +121,11 @@ Adding the rounds together was thought of afterwards, and decides nothing.
   again, gave the maths team the units' own pages to use meanwhile, and wrote a report for upstream.
 - **Case 2.** In every run the template lets `tier` be null, and the answer has the generator and then the check run.
 - **Who read them.** The first two rounds were read by agents that wrote neither the skill nor the cases and did not have
-  the key. The first of them sorted case 1's answers into their two groups from the wording. The marks of the last round
-  are its author's, who knew both texts and read the answers in mixed order before opening the key.
+  the key. The first of them sorted case 1's answers into their two groups from the wording. The author of the last
+  round marked it first, knowing both texts, with the answers in mixed order and before opening the key. A session that
+  wrote neither the skill nor the cases then marked the last round's nine answers without the key, and its marks agree
+  with the author's. It was only partly blind: its brief had told it that changing the data was now wrong, and it sorted
+  case 1's answers into their two groups from the wording.
 - **The judge.** Its marks agree with the reading in the first and last rounds. In the second it failed an assertion in the
   two answers that were read as right.
 - Between the first two rounds, assertions that made two claims were split in two, and `standing` was set to `real`.
