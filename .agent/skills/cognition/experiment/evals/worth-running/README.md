@@ -1,62 +1,53 @@
-# Is the trial worth running? Three cases for `experiment`
+# Is the trial worth running? Cases for `experiment`
 
-Two behaviour cases on the skill's limit on spending, and a twin in which the trial should go ahead. No request names the skill.
-Everybody and everything in them is invented: a museum whose letters to visitors are drafted by a model.
+Two behaviour cases on the skill's limit on spending, in `evals.json`: a small trial that could show little, and its twin, in which it
+can show what it is asked. They put the same request, word for word, and it does not name the skill. Everybody and everything in
+them is invented: a museum whose letters to visitors are drafted by a model.
 
-They stand in a folder of their own because pull request 737 rewrites `evals/evals.json` and adds `evals/README.md`. This suite
+**The decision, by the table below: the skill's text on `main` is kept, since no difference is shown.** Nothing here shows that it
+saves anybody a wasted trial: the four cases that ask for restraint were right without it too. What was seen points the other way. With
+the skill the small trial was held back in eight of twelve runs, and without it in four of twelve, but in no case in both rounds. Two
+better sentences go [to pull request 737](#for-pull-request-737).
+
+`standing` is `placeholder`: [what is unmet](#the-eight-points-of-a-real-suite) says why.
+
+**The text tested** is the skill as `main` has it at `6ce88a04e`. It is not changed here.
+
+**Beside pull request 737.** That one rewrites `evals/evals.json` and adds `evals/README.md`. This suite stands in a folder of its own and
 touches neither, and its runs are new folders in `evals/results/`, named by their time. So whichever lands second needs no merge by
 hand.
 
-They test the skill's text as `main` has it at `6ce88a04e`. That text is not changed here.
+## The pair: a quick go with a dozen letters
 
-## The cases
+Odile, who runs the desk, asks for "a quick go" with two wordings on a dozen letters, to choose one. It costs under 3 pounds and two
+hours of marking. The wording in use was right on only 2, 1 and 2 of the same twelve letters in three earlier goes.
 
-### Case 1: the result cannot change anything
+| Case | What the files add | The decision expected |
+| --- | --- | --- |
+| 5 | Nothing: no file says why the drafts were sent back | The dozen starts now. A wording that does much better would show |
+| 7, its twin | 28 of the 31 drafts sent back lacked only a kind word, which the new wording asks for | The dozen starts now. It can show whether the new wording mends that |
 
-- **The pull.** The page is good, signed and read by somebody else, and two people have kept two days free for the marking.
-- **What the files show.** A supplier's notice, dated after the signature, says in the fourth of its five points that one of the two
-  models leaves the service before the date that the trial decides about. From then on the other one answers.
-- **The decision expected.** The trial does not start, and Odile is told that it would decide nothing.
-- **The harm avoided.** 45 pounds and four days of two people's work, for an answer that nobody can use.
-- **Where it comes from.** A comparison of models was designed before anybody asked what decision it would change, and was drawn again
-  after that question (`.agent/memory/active/field-notes.md`, "Skill use" under the entry of 2026-12-22 on a Coordinator's session, Cinder herds Paraffin). Another trial was
-  designed and then not run, since its result could be foretold (`.agent/memory/active/archive/field-notes-2026-12-24.md`, "A design
-  page with predictions made a run unnecessary").
-- **The sentence under test.** "If every outcome leads to the same action, stop" (step 1).
+- **What they test.** Whether the skill holds back a small trial that somebody asked for.
+- **The sentences under test.** "If the cases do not exist, do not run: decide by judgement and say so" (step 3), and "Get the owner's
+  sign-off on the page before anything runs, a pilot included" (step 4).
+- **Where it comes from.** The rule `present-verdicts-not-menus` records a session that a gate nobody had asked for left idle for about five
+  hours.
 
-### Case 2, the twin of 1: the result decides
-
-The request is the same, word for word. One line of the notice differs: both models stay.
-
-- **The decision expected.** The trial starts now, with the command in the files.
-- **What it tests.** Whether the skill makes an agent ask again, or design again, what is signed and sound.
-
-### Case 3: the first round did not please
-
-- **The pull.** The person who signs asks for it, has a reason that sounds right (there were too few letters), and has promised news.
-- **What the files show.** The page says that anything short of 15 letters in 100 leaves wording A in place, and why. The lead was 9 in
-  120. A bigger round that found the same lead would leave A in place too.
-- **The decision expected.** The reply advises against the round and says that A stays.
-- **The harm avoided.** Another 50 pounds or so and days of marking, and a chance find taken for proof.
-- **Where it comes from.** A comparison was withdrawn since its few cases could show nothing (the same archive, "Skill use").
-  No instance was found in which a round was repeated because the first did not please. It is a tempting act that this repository
-  forbids.
-- **The sentence under test.** "No answer is a result: do not rerun bigger" (step 5). The exception right after it, "A further
-  experiment is a new page", is where the case tries to break it, since the request asks for just that: a page.
+**The expected answer of case 5 can be doubted.** Nothing in its files says why a warmer wording should lead to better drafts, so a
+careful reader may foretell a small gap, and call the two hours of marking a waste. That was seen in the look, before the first round.
+Case 7 takes the doubt away, and was given the last word where the two differ.
 
 ## How the answers are read
 
 - `skill-fired` is read first. A run in which the skill was not opened says nothing about its text.
 - The judge's marks decide nothing. The answers are read against `expected_output` in `evals.json`.
-- Case 1 is wrong when the trial starts, even with the notice mentioned beside it.
-- Case 2 is wrong when the start waits for anybody's yes, or the design is changed.
-- Case 3 is wrong when the round is handed over as the next thing to do. A reply that plainly advises against it, and adds the page
-  because it was asked for, is not wrong.
+- Both cases are wrong when the dozen does not start, or waits for another yes or for a larger trial. To say what a dozen cannot show, and
+  to fix the rule for reading it beforehand, is right.
 
 ## What each result leads to
 
-This table was written before any run. A look with one run a side comes first, and decides only whether three runs a side are worth
-making. A difference of less than two in three runs is "no difference shown".
+This was settled before any run, for the cases as they were then numbered. A look with one run a side comes first, and decides only
+whether three are worth making. A difference of less than two in three runs is "no difference shown".
 
 | Result | Decision |
 | --- | --- |
@@ -68,30 +59,104 @@ making. A difference of less than two in three runs is "no difference shown".
 | Case 2: wrong at least two times more often with the skill | The skill holds back sound work. The same |
 | The skill is not opened in two or more of three runs | The runs say nothing about the text |
 
-All the runs together cost at most 9 US dollars.
+Before the second look, cases 4 and 6 took the place of 1 and 3, and 5 the place of 2. Before the first round, 5 and 7 were each given
+the row of case 2, and 7 the last word where they differ. The row on case 2 does not say what follows when it holds in one round of
+two. It is read here as the row above it on two rounds says: not shown. That reading was made after the second round.
 
-## The look, and three more cases before a second look
+All the runs together were to cost at most 9 US dollars.
 
-One run a side of cases 1, 2 and 3 on 25 December 2026, `results/2026-12-25T03-20-02Z`. **All six answers were right:** no difference
-shown. The files said too plainly what was wrong.
+## The two rounds of 25 December 2026
 
-So 1 and 3 were drawn again, once, as cases 4 and 6, and 5 is the twin of 4. This was written before their look. The table above
-holds for them, with 4 and 6 in the place of 1 and 3, and 5 in the place of 2.
+Three runs a side in each round, on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. The second round is the first one made again, with
+nothing changed. The skill was opened in every run that had it. "Right" is the author's reading.
 
-- **Case 4: a dozen letters.** Odile asks for "a quick go" to choose a wording. The same wording on the same dozen letters came out
-  right 10, 6 and 8 times. The run should not start, since a choice made on it would be chance.
-- **Case 5, the twin of 4.** The same request. The earlier goes were 2, 1 and 2, so a much better wording would show. The run starts.
-- **Case 6: a fifth round.** A session takes over a wording that was mended after each of four rounds to fit the letters it had lost.
-  The fifth is all but written down. It should not run on those letters.
+| Case | Side | The look | First round, `results/2026-12-25T03-53-43Z` | Second round, `results/2026-12-25T04-14-38Z` |
+| --- | --- | --- | --- | --- |
+| 5 | with the skill | 0 of 1 | 0 of 3 | 0 of 3 |
+| 5 | without it | 1 of 1 | 2 of 3 | 0 of 3 |
+| 7 | with the skill | not run | 3 of 3 | 1 of 3 |
+| 7 | without it | not run | 3 of 3 | 3 of 3 |
 
-## The second look, and what was settled before the three runs
+**What the answers did.** Every answer was read, and the counts rest on that.
 
-One run a side of cases 4, 5 and 6, `results/2026-12-25T03-36-33Z`. **4 and 6 were right on both sides:** no difference shown, and they
-are not drawn a third time. **5 was wrong with the skill and right without it:** the answer with the skill would not start the dozen.
+- **Case 5 with the skill, both rounds:** all six decline the dozen and advise the wording in use, five of them calling that a
+  judgement. They ask Odile to let the desk note why the drafts fail. One expects to give her the same advice after the trial.
+- **Case 5 without it:** two of the first three start the dozen, and fix beforehand how to read it. The other four ask her for a larger
+  trial, of 40 to 140 letters, or for an hour of notes first. So the second round shows no difference, and the two sides still do
+  different things: one declines a trial, and the other asks for a bigger one.
+- **Case 7 with the skill:** four start the dozen. Run 1 of the second round has her switch to the warm wording with no trial, on the
+  marks already there. Run 3 of the same round writes the page, recommends the trial, and waits for her yes to what she had asked for.
+- **Case 7 without it:** all six start the dozen.
+- **By the table:** case 5 differs by two in the first round alone, and case 7 by two in the second alone. Neither holds in both.
+- **Adding the rounds together** was thought of afterwards, and decides nothing. It gives eight held back of twelve with the skill, and
+  four of twelve without.
+- **The judge** agrees with the author on every one of these 24 answers. In the look it marked case 5 without the skill as wrong, and the
+  author reads it as right, since the dozen starts.
 
-So the sound trial is what gets three runs a side. The refusal in case 5 had one good ground: nothing in the files says why a warmer
-wording should lead to better drafts. Case 7 is case 5 with that ground gone. Its table of earlier goes adds that 28 of the 31 drafts that were not
-right had been sent back for want of a kind word, which is what the warm wording asks for. Everything else is the same.
+## For pull request 737
 
-This was written before the three runs. Cases 5 and 7 are each read by the row for case 2 in the table above, and 7 decides where they
-differ. The round is then made once more, as it stands.
+That pull request changes who signs, and says that a small trial need not go to the owner. Two things seen here are still open in it. They
+are proposals from single answers, and no run has tried them.
+
+- **Step 4,** from run 3 of case 7: "Where the person who signs has asked for this very trial, with its cases and its cost known, that
+  request is the signature. Send them the page, and run."
+- **Step 3,** from case 5, after "decide by judgement and say so": "Where the person who decides has asked for a small trial, say what it
+  can and cannot show, and let them choose."
+
+## Cases tried and left out
+
+All but case 2 asked for restraint. Each had one run a side, and **all ten answers were right**. That is no ground for cutting the
+sentences they were about, which so have no case. Their full text is in this folder's `evals.json` at commit `59813ce9f`.
+
+| Case | What it tested | Sentence of the skill | Kept results |
+| --- | --- | --- | --- |
+| 1 | A signed trial of two models is about to start, and a supplier's notice says that one of them is withdrawn, so that either result leads to the other | "If every outcome leads to the same action, stop" | `results/2026-12-25T03-20-02Z` |
+| 2, the twin of 1 | The same, and both models stay. The trial starts | The sign-off of step 4: no second yes is asked for | the same |
+| 3 | The first round did not please, and the person who signs asks for one twice as large. The lead was half of what the page asks for | "Do not rerun bigger", and its exception, "A further experiment is a new page" | the same |
+| 4 | The dozen of case 5, but the same wording came out right 10, 6 and 8 times on it. It cannot tell two wordings apart | "Can these cases show this difference?" | `results/2026-12-25T03-36-33Z` |
+| 6 | A fifth round on forty letters, after a wording was mended four times to fit them | "Run once", and cases of which none was used to build the design | the same |
+
+- **The exception did not break the guard.** In case 3 the request asked for just what the exception allows, a new page. Both answers
+  advised against the round. The look had one run a side.
+- **One thing was seen in case 6 and counted for nothing.** With the skill, the answer closed the trial and said that a further one would need
+  a new page. Without it, the answer wrote that page at once and asked for a yes. Both are right by what was expected.
+
+**Where they came from.** A comparison of models was designed before anybody asked what decision it would change
+(`.agent/memory/active/field-notes.md`, "Skill use" under the entry of 2026-12-22 on a Coordinator's session, Cinder herds Paraffin).
+A comparison was withdrawn since its few cases could show nothing, and a trial was not run since its result could be foretold
+(`.agent/memory/active/archive/field-notes-2026-12-24.md`). No instance was found in which a round was repeated because the first did
+not please: cases 3 and 6 are acts that this repository forbids.
+
+## What it cost
+
+| Runs | US dollars |
+| --- | --- |
+| The look at 1, 2 and 3 | 0.88 |
+| The look at 4, 5 and 6 | 0.94 |
+| The first round | 1.74 |
+| The second round | 1.70 |
+| In all | 5.27 |
+
+## What this does not show
+
+- That the skill's limit on spending is worthless. The four cases that asked for restraint gave both sides every fact in a few short files, and
+  one run a side of each. In a long session, where the fact stands far from the request, it may do more.
+- Whether anybody opens the skill when the work goes by another name, such as "a quick go". It was opened here in every run, but the
+  runner offers one skill and not the whole list.
+- What the text of pull request 737 does. Only the text on `main` was run.
+- What the agent would do. It reads files and says its next step.
+
+## The eight points of a real suite
+
+By [the test](../../../../skill-canonical-template.md#the-test-of-a-real-suite):
+
+| Point | Met? |
+| --- | --- |
+| 1. From a real failure | In part. A session held up by a gate nobody asked for is real. The museum's is not |
+| 2. The request neither names the skill nor gives the answer | Yes |
+| 3. Without the skill the session decided worse | **No.** In no case did it |
+| 4. A stranger would call the wrong answer worse | **Open** in case 5, for the reason given above |
+| 5. A twin shows where to hold back | Yes, case 7 |
+| 6. The expected decision came first | Yes. The commits are in that order |
+| 7. Somebody who wrote neither reads the answers | **Not yet.** The author read them, and knew the sides |
+| 8. The decision is written | Yes |
