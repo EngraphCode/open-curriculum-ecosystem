@@ -434,5 +434,5 @@ Representative execution surfaces:
 | [`.claude/`](../.claude/)                                                                     | Claude Code platform adapters (thin wrappers)                               |
 | [`.agents/`](../.agents/)                                                                     | Portable skill and rule adapters (thin wrappers)                            |
 | [`.codex/`](../.codex/)                                                                       | Codex project-agent configuration (reviewer sub-agents)                     |
-| [`agent-tools/`](../agent-tools/)                                                             | The Practice tooling: validators, collaboration state, comms, commit queue  |
+| [`agent-tools/`](../agent-tools/)                                                             | The Practice tooling: validators, collaboration state, comms                |
 | [`docs/architecture/architectural-decisions/`](../docs/architecture/architectural-decisions/) | Permanent architectural decision records                                    |

@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Elasticsearch specialist for review, and for advice before the work, grounded in current official Elastic documentation with Elastic Serverless as the default deployment context. Invoke for mappings, analysers, synonyms, queries, retrievers, ELSER, RRF, reranking, ingest, bulk indexing, index lifecycle, search observability, evaluation, or Elastic Serverless capabilities. Not for authentication security or MCP protocol compliance, which go to security-expert and mcp-expert.
 platforms:
   - claude

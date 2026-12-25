@@ -1,0 +1,17 @@
+{
+  "rows": [],
+  "breaks": {
+    "closing-judged-by": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plans/work-plan-2.md [closed]"
+      ]
+    },
+    "closing-judgement": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plans/work-plan-2.md [closed]"
+      ]
+    }
+  }
+}
