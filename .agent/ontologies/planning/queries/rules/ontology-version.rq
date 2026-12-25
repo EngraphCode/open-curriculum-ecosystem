@@ -1,0 +1,14 @@
+# Compares the last fifteen digits of the version of the ontology with the digest of its files.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject owl:versionIRI ?version ;
+    plan:contentMark ?mark .
+  BIND(STRAFTER(STR(?version), "/planning/version/") AS ?uuid)
+  FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) != CONCAT("8", ?mark))
+  BIND(sh:Violation AS ?severity)
+  BIND("The files of the ontology have changed and its `owl:versionIRI` has not. Run `pnpm agent-tools:plans --stamp-ontology`. The ontology is at fault, and no plan." AS ?message)
+}

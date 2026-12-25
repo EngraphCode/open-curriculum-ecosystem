@@ -11,6 +11,7 @@ import { check, type Finding, type GraphError } from '@oaknational/graph-validat
 import { err, ok, type Result } from '@oaknational/result';
 
 import { buildGraph, ruleName, type PlanningGraph, type PlanningOntology } from './build-graph.js';
+import type { PlaceFinder } from './find-places.js';
 import { fileOf, placesOf, wordFor, type Place } from './places.js';
 import type { PlanSet } from './read-roots.js';
 import { XSD_DATE_TIME } from './vocabulary.js';
@@ -19,7 +20,6 @@ import { XSD_DATE_TIME } from './vocabulary.js';
 export interface PlanFault extends Place {
   /** The rule's name, or the name of the loader's error. */
   readonly rule: string;
-  readonly severity: 'error' | 'warning';
   readonly message: string;
   /** The field that the rule or the loader names, where it names one. */
   readonly field?: string;
@@ -44,7 +44,7 @@ export interface RulesError {
 }
 
 /** The faults of files that could not be read, or the one that belongs to no file. */
-export function toLoaderFaults(
+function toLoaderFaults(
   errors: readonly FrontMatterError[],
 ): Result<readonly PlanFault[], RulesError> {
   const faults: PlanFault[] = [];
@@ -56,7 +56,6 @@ export function toLoaderFaults(
     const fault = {
       place: fileOf(error),
       rule: name,
-      severity: 'error',
       message,
     } as const;
     faults.push(key === undefined ? fault : { ...fault, field: key });
@@ -65,12 +64,11 @@ export function toLoaderFaults(
 }
 
 function toRuleFaults(finding: Finding, graph: PlanningGraph): readonly PlanFault[] {
-  const { severity, message, path, notFilled } = finding;
+  const { message, path, notFilled } = finding;
   const rule = ruleName(finding.rule);
   const field = path === undefined ? {} : { field: wordFor(path, graph) };
   return placesOf(finding.subject, graph).map((place) => ({
     rule,
-    severity,
     message,
     ...field,
     ...(notFilled && { notFilled }),
@@ -81,18 +79,22 @@ function toRuleFaults(finding: Finding, graph: PlanningGraph): readonly PlanFaul
 /**
  * Check plans against every rule of the ontology.
  *
+ * Whatever a rule finds is an error, and there are no warnings.
+ *
  * A file that cannot be read stops the rules from running, since a rule that
  * looks at several plans would then judge a part of them.
  *
+ * @param places - Where the places that the plans name are looked for.
  * @param now - The time that a rule may ask for, as an `xsd:dateTime`. A rule
  *   that asks and is given none is refused.
  */
 export async function checkPlans(
   planSet: PlanSet,
   ontology: PlanningOntology,
+  places: PlaceFinder,
   now?: string,
 ): Promise<Result<PlanCheck, RulesError>> {
-  const graph = await buildGraph(planSet, ontology);
+  const graph = await buildGraph(planSet, ontology, places);
   if (!graph.ok) {
     const faults = toLoaderFaults(graph.error);
     return faults.ok ? ok({ rulesRan: false, faults: faults.value }) : faults;

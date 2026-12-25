@@ -1,0 +1,15 @@
+# Each strategic plan that is active and that no live delivery plan serves.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT DISTINCT ?plan ?title
+WHERE {
+  ?plan a plan:StrategicPlan ;
+    plan:state plan:active ;
+    plan:title ?title .
+  FILTER NOT EXISTS {
+    ?live a plan:DeliveryPlan ;
+      plan:state plan:live ;
+      plan:serves/plan:toPlan ?plan .
+  }
+}
+ORDER BY ?plan

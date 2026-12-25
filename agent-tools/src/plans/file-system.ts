@@ -7,7 +7,7 @@
  * @packageDocumentation
  */
 
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
@@ -32,8 +32,13 @@ export interface PlanFileSystem {
   readonly readFile: (file: string) => Promise<string>;
 }
 
+/** The same, for a command that writes too. */
+export interface PlanWriter extends PlanFileSystem {
+  readonly writeFile: (file: string, text: string) => Promise<void>;
+}
+
 /** The computer's own file system. */
-export const nodeFileSystem: PlanFileSystem = {
+export const nodeFileSystem: PlanWriter = {
   readdir: async (folder) => {
     const entries = await readdir(folder, { withFileTypes: true });
     return entries.map((entry) => ({
@@ -44,6 +49,7 @@ export const nodeFileSystem: PlanFileSystem = {
     }));
   },
   readFile: async (file) => readFile(file, 'utf8'),
+  writeFile: async (file, text) => writeFile(file, text, 'utf8'),
 };
 
 /** A file by its path, with a `/` between its parts, from the folder it was read from. */
@@ -62,8 +68,8 @@ export interface TextFile {
  * - `unreadable`: a file or a folder is there and could not be read, or a file
  *   is in the place of a folder.
  * - `link`: a folder that is read holds a symbolic link. None is followed.
- * - `stray-file`: a case holds something that is no part of a case, a root
- *   holds something that is no plan, or a folder of rules something that is no rule.
+ * - `stray-file`: a root holds something that is no plan, or a folder of rules or of queries
+ *   something that is no rule or no query.
  */
 export interface ReadError {
   readonly name:

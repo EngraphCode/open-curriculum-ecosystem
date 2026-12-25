@@ -1,7 +1,0 @@
-Not ready (3)
-- Labels that carry the light (alpha/work-plans/work-plan-4.md)
-  - waits for The search itself (alpha/work-plans/work-plan-2.md): the three steps as the search uses them
-- Find the cold evenings (beta/work-plans/work-plan-10.md)
-  - waits for Search by soil and light (alpha/delivery-plans/delivery-plan-1.md): a search that works
-- Send one message (beta/work-plans/work-plan-11.md)
-  - waits for Find the cold evenings (beta/work-plans/work-plan-10.md): the evenings that are cold

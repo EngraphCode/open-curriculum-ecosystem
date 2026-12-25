@@ -20,6 +20,7 @@ import {
   type CouldNotRunError,
 } from '../command-result.js';
 import type { PlanFileSystem } from '../file-system.js';
+import type { PlaceFinder } from '../find-places.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from '../read-ontology.js';
 import { renderTemplate } from './render-template.js';
 import { templateEntries, type TierEntries } from './template-entries.js';
@@ -71,14 +72,21 @@ function endedComments({ name, headings }: TierEntries): readonly CouldNotRunErr
     }));
 }
 
-/** What the loader finds in a template beside the values that are left empty. */
+const NO_FILES: PlaceFinder = { repositories: [], isThere: async () => false };
+
+/** What the loader finds in a template beside the ids that are not yet written and the values left empty. */
 async function otherFaults(
   { file, text }: Template,
   ontology: PlanningOntology,
 ): Promise<readonly CouldNotRunError[]> {
   const plans = [{ repository: 'templates', path: file, text }];
-  const graph = await buildGraph({ plans, repositories: ['templates'] }, ontology);
+  const graph = await buildGraph(
+    { plans, records: [], repositories: ['templates'] },
+    ontology,
+    NO_FILES,
+  );
   return (graph.ok ? [] : graph.error)
+    .filter(({ name }) => name !== 'bad-id')
     .filter(({ name, message }) => name !== 'bad-value' || !message.includes('is left empty'))
     .map(({ message }) => ({ name: 'unsound-template', message: `\`${file}\`: ${message}` }));
 }

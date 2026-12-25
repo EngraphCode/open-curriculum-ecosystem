@@ -1,0 +1,88 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What a strategic plan holds.
+
+rule:strategic-plan-serves a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa56-779e-994a-b154e93e41ef" ;
+  rdfs:comment "Counts what the plan serves, and reads the level of it." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:node [ sh:property
+    [ sh:path plan:serves ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path ( plan:serves plan:toPlan ) ; sh:class plan:Initiative ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "`serves` has one entry, whose `plan` is the `id` of one initiative." .
+
+rule:strategic-plan-state a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa56-764a-abbe-031f5b1eabfa" ;
+  rdfs:comment "Compares the state of the plan with the closed list of its level." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path plan:state ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:StrategicPlanState ;
+  sh:severity sh:Violation ;
+  sh:message "The `state` is one of: `sketch`, `active`, `done`, `stopped`." .
+
+rule:strategic-plan-place a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa56-77da-aae6-51d0c87a1e7c" ;
+  rdfs:comment "Compares the number in `place` with its limits." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path plan:place ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ;
+  sh:severity sh:Violation ;
+  sh:message "`place` is one whole number from 1, without quotes." .
+
+rule:strategic-plan-appetite a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa57-7710-a3cb-f879a0c72a1b" ;
+  rdfs:comment "Compares the number in `appetite` with its limits." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path plan:appetite ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 4 ;
+  sh:severity sh:Violation ;
+  sh:message "`appetite` is one whole number from 1 to 4, without quotes." .
+
+rule:strategic-plan-criteria a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa57-7274-9121-8ae4060ffac6" ;
+  rdfs:comment "Counts the criteria of the plan." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path plan:hasCriterion ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
+
+rule:strategic-plan-section-outcome a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa57-7fa0-a2af-c14e6020c771" ;
+  rdfs:comment "Reads the text under `## Outcome`." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path plan:outcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## Outcome`, with one outcome under it." .
+
+rule:strategic-plan-section-not-done a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa57-7f06-9558-6a75e85f81d1" ;
+  rdfs:comment "Reads the text under `## Not done`." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path plan:notDone ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## Not done`, with what is left out under it." .
+
+rule:strategic-plan-section-who-gains a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa57-7c48-a8be-4315dc0d3e44" ;
+  rdfs:comment "Reads the text under `## Who gains`." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:path plan:whoGains ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## Who gains`, with each user and what they can then do under it." .
+
+rule:strategic-plan-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa57-7ec2-9748-a789bc5ecb9a" ;
+  rdfs:comment "Compares each field and heading of the strategic plan with the ones that it may have." ;
+  sh:targetClass plan:StrategicPlan ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:title plan:hasVersion
+    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:place plan:appetite plan:serves plan:hasCriterion plan:hasStoppingCriterion plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
+    plan:outcome plan:notDone plan:whoGains
+    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount plan:contentMark plan:substanceMark plan:idBefore plan:readFrom plan:filePath
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This strategic plan has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to." .

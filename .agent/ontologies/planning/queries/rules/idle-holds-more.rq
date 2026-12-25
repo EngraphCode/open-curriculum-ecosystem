@@ -1,0 +1,14 @@
+# Compares the state of each strategic plan with the state of the initiative that it serves.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:StrategicPlan ;
+    plan:state plan:active ;
+    plan:serves/plan:toPlan ?initiative .
+  ?initiative plan:state ?state .
+  FILTER(?state != plan:active)
+  BIND(sh:Violation AS ?severity)
+  BIND("An initiative that is not `active` holds no active strategic plan. Make this one a `sketch` or end it, or make the initiative `active`." AS ?message)
+}

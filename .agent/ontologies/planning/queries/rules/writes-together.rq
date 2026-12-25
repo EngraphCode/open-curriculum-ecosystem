@@ -1,0 +1,25 @@
+# Compares the places that every two open work plans change, where both can run now, with the relationships that they state.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:WorkPlan ; plan:state plan:open ; plan:writes ?place .
+  ?other a plan:WorkPlan ; plan:state plan:open ; plan:writes ?where .
+  FILTER(STR(?subject) < STR(?other))
+  FILTER(?place = ?where || (STRENDS(?place, "/") && STRSTARTS(?where, ?place)) || (STRENDS(?where, "/") && STRSTARTS(?place, ?where)))
+  OPTIONAL { ?subject plan:serves/plan:toPlan ?above }
+  OPTIONAL { ?other plan:serves/plan:toPlan ?beside }
+  FILTER(
+    COALESCE(?above = ?beside, false)
+    || ((!BOUND(?above) || EXISTS { ?above plan:state plan:live }) && (!BOUND(?beside) || EXISTS { ?beside plan:state plan:live }))
+  )
+  FILTER NOT EXISTS { ?subject (plan:waitsFor|plan:conflictsWith)/plan:toPlan ?other }
+  FILTER NOT EXISTS { ?other (plan:waitsFor|plan:conflictsWith)/plan:toPlan ?subject }
+  FILTER NOT EXISTS { ?subject (plan:waitsFor/plan:toPlan)+ ?other }
+  FILTER NOT EXISTS { ?other (plan:waitsFor/plan:toPlan)+ ?subject }
+  FILTER NOT EXISTS { ?above (plan:waitsFor|plan:conflictsWith)/plan:toPlan ?beside }
+  FILTER NOT EXISTS { ?beside (plan:waitsFor|plan:conflictsWith)/plan:toPlan ?above }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("Another open work plan, ", STR(?other), ", changes `", ?where, "` too, and neither says how they relate. State `waits_for` or `conflicts_with` in one of them.") AS ?message)
+}

@@ -3,50 +3,101 @@
 # Then take out these comments and those of the page.
 # Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
-# A random UUID in lower case, written once, such as `uuidgen` gives.
-id:
+# Leave each `id: new` as it is. `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`.
+id: new
 type: Initiative
-# The name by which people know the plan. To a reader who knows nothing else of the plan, it says what the plan does or, on a vision, what the repository is for. It is also the heading at the top of the page, letter for letter.
-# An initiative has exactly one `title`, in words. Put one that is all digits in quotes.
+# The name by which people know the plan, the decision record or the thing in use. It is also the heading at the top of the page, letter for letter.
+# A plan has exactly one `title`, in words.
 title:
-# The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out.
-# Each of the `themes` is a word from the list of themes of this repository. Mend the one that is not, or take it out.
+# The version of the text of this file. `pnpm agent-tools:plans --stamp` writes it after each change.
+# A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots.
+version:
+# An area of concern that does not end, by its name on the list of themes of the plan's repository.
+# Such as `- practice-and-estate`.
 themes:
   -
-# Where the plan is in its life now.
-# An initiative has exactly one `state`: active, inactive, met or retired.
-# `active`: Chosen to be pursued now.
+# What is now intended of the plan.
+# The `state` is one of: `active`, `inactive`, `met`, `retired`.
+# `active`: Pursued now.
 # `inactive`: Kept, and not pursued now.
-# `met`: Ended, because the owner judged that the impact had come about.
-# `retired`: Ended by the owner without a judgement that the impact had come about.
+# `met`: Ended with the impact come about.
+# `retired`: Ended without the impact come about.
 state:
-# How early an initiative's work is chosen when there is a choice between initiatives. The initiative numbered 1 is chosen first.
-# An initiative has exactly one `priority`, a whole number from 1 up: its place in the order of initiatives.
+# Why the plan was dropped.
+# A plan with `state: stopped` or `state: retired` has exactly one `why`, and any other plan has none.
+# Such as `The service that it was for has closed.`.
+why:
+# What would change the decision to drop the plan, as something that a reader could see has happened.
+# A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none.
+# Such as `The service opens again.`.
+reconsider_when:
+# How early the work of the initiative is chosen among initiatives. 1 is first.
+# `priority` is one whole number from 1, without quotes.
 priority:
-# A review of this plan or of its work. A review that every work plan of a delivery plan has is stated by `work_plan_reviews` and nowhere else. A review of a single work plan is stated by that work plan, which states all of its reviews when it restores something.
-# An initiative has no `reviews`. Give it at least one, with its `perspective`, `reviewer` and `moment`.
-reviews:
-  # The question that the review asks, or the standpoint it takes.
-  # A review has exactly one `perspective`, in words: the question that it asks.
-  - perspective:
-    # The role that makes the review and, where it matters, how capable an agent holds it.
-    # A review has exactly one `reviewer`, in words: the role that makes it.
-    reviewer:
-    # The point in the work at which the review is made.
-    # A review has exactly one `moment`, in words: the point in the work at which it is made.
-    moment:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
-    # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
-    pull_request:
-# The owner's agreement to this plan. Work starts only under an agreed strategic plan or delivery plan. For upkeep that `restores` a criterion, an agreed initiative is enough, and upkeep of a thing in use needs no agreement. New work that serves a repair is not upkeep.
-# An initiative has at most one `agreed`. Keep the one that holds now.
+# The plan one level up, for the sake of which this plan exists.
+# `serves` has one entry, whose `plan` is the `id` of the vision of its repository.
+serves:
+  id: new
+  # The `id` of the plan that the link leads to.
+  # A link has one `plan`: the `id` of the plan that it leads to.
+  plan:
+# What is true once the plan is complete.
+# It has at least one of `criteria`, with its `id`, its `text` and its `proofs`.
+criteria:
+  - id: new
+    # The words of the criterion.
+    # A criterion has one `text`: what is true once the plan is complete.
+    text:
+    # What shows that the criterion is met. It is put in place before the work.
+    # A criterion has at least one of `proofs`, with its `id`, its `kind` and what it `shows`.
+    proofs:
+      - id: new
+        # The means of the proof.
+        # The `kind` of a proof is one of: `test`, `lint`, `tool`, `observation`, `human judgement`.
+        # `test`: A test of behaviour passes.
+        # `lint`: A linter, a type checker or a formatter passes.
+        # `tool`: Another program gives the answer.
+        # `observation`: An agent looks, and judges what it sees by the criterion.
+        # `human judgement`: Only the human engineer can decide it.
+        kind:
+        # What will be seen if the criterion is met, said before the work begins.
+        # A proof has one `shows`: what will be seen if the criterion is met.
+        shows:
+        # The file that makes the proof when it is run, as its repository and its path from there: the test, the configuration of the linter, or the program.
+        # A proof has one `runs` at most: the repository, `/` and the path of the file from there.
+        # Such as `open-curriculum-ecosystem/agent-tools/src/plans/command.unit.test.ts`.
+        runs:
+# What ends the work before its criteria are met.
+# Such as `- text: ...`.
+stopping_criteria:
+  - id: new
+    # The words of the criterion.
+    # A stopping criterion has one `text`: what ends the work early.
+    text:
+# The human engineer's agreement to this plan. Work goes on only under an agreed strategic plan or delivery plan. A work plan has it only where it restores a thing in use by itself.
+# A plan has one `agreed` at most: the time of the agreement, and the version of what was agreed.
 agreed:
-  # The time at which the owner agreed, read from the record of the words.
-  # `agreed` has exactly one `at`: the time of the agreement with its zone, such as 2026-12-20T13:21:47Z. Without it, leave out `agreed`.
+  id: new
+  # The time at which he agreed, read from the record of his words.
+  # `agreed` has one `at`, a time with its zone, such as 2026-12-23T13:06:05Z.
   at:
-  # The place in which the owner's words of agreement are kept, so that they can be read.
-  # `agreed` has exactly one `where`, in words: the place where the words of the agreement are kept. Without it, leave out `agreed`.
-  where:
+  # The version of what he agreed to: the plan as it stood, without its `state`. Write `new` when he has agreed, and `pnpm agent-tools:plans --stamp` writes the version.
+  # `agreed` has one `version`: that of what he agreed to.
+  version:
+# A decision record that the plan relies on.
+# Such as `- record: ...`.
+decision_records:
+  - id: new
+    # The `id` of the decision record that the link leads to.
+    # A link has one `record`: the `id` of the decision record that it leads to.
+    record:
+# Another document that the plan relies on.
+# Such as `- path: open-curriculum-ecosystem/docs/guide.md`.
+documents:
+  - id: new
+    # A file or a folder, as its repository and its path from there. A folder ends in `/`.
+    # A link has one `path`: the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`.
+    path:
 ---
 
 #
@@ -54,26 +105,25 @@ agreed:
 <!--
 The title, the same as `title` above, letter for letter.
 Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.
-On a plan that is only named, say of how it will be done only what is known so far.
 -->
 
 ## The change wanted
 
 <!--
-What would be different in the world, in the detail that the summary leaves out.
-The heading `## The change wanted` is missing, or nothing stands under it. Write there what is to be different.
+The change wanted in the world.
+The page has the heading `## The change wanted`, with the change under it.
 -->
 
 ## For whom
 
 <!--
-The named people for whom the change is wanted.
-The heading `## For whom` is missing, or nothing stands under it. Write there the people whom the change is for.
+The people for whom it is wanted.
+The page has the heading `## For whom`, with the people under it.
 -->
 
 ## How it would be seen
 
 <!--
-What could be observed if the change had happened.
-The heading `## How it would be seen` is missing, or nothing stands under it. Write there what would show that the change has come about.
+What would be seen if it came about.
+The page has the heading `## How it would be seen`, with what would be seen under it.
 -->

@@ -1,0 +1,516 @@
+{
+  "cases": [
+    {
+      "rule": "no-front-matter",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "---\nid: {list}",
+              "to": "id: {list}"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "---\nid: {list}",
+            "to": "---   \nid: {list}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "bad-front-matter",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ntitle: List them\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List: the tools\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: \"List: the tools\"\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "# List the tools\n",
+            "to": "# List: the tools\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "second-front-matter",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "---\n\n# List the tools",
+              "to": "---\n\n---\nplace: 1\n---\n\n# List the tools"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "---\n\n## Who gains"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "bad-id",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n",
+              "to": "  - id: d1\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n",
+              "to": "  - id: 10d08b81-8299-43fe-b03a-3dbfab1374af\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n    question",
+              "to": "  - question"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: {list-d}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "duplicate-id",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n",
+              "to": "  - id: {list-f}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - id: {list-d}\n",
+              "to": "  - id: {sign-d}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - id: {list-d}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "unknown-key",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nowner: A neighbour\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ntaken_by: A neighbour\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    reason: It is known.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "program-key",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nlines: 4\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    question: In which order do the tools stand?\n",
+              "to": "    question: In which order do the tools stand?\n    type: Decision\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "heading-as-field",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nJob: Write it.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "bad-value",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title:\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "kind: new work\n",
+              "to": "kind: a new job\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n",
+              "to": "    at: 2026-02-30T09:00:00Z\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n",
+              "to": "    at: 2026-01-06T09:00:00\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy: \"\"\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "    at: 2026-01-06T09:00:00Z\n",
+            "to": "    at: 2026-01-30T09:00:00+01:00\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "links-nowhere",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "    plan: {list}\n",
+              "to": "    plan: {new1}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {new2}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "  - id: {sign-w}\n",
+            "to": "  - id: {new1}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "unknown-heading",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Job",
+              "to": "## Notes\n\nSome.\n\n## Job"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Job\n",
+              "to": "## The job\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "### By hand\n\nWith a pen.\n\n## Who gains"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "repeated-heading",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "## Job\n\nAgain.\n\n## Who gains"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "### Job\n\nAgain.\n\n## Who gains"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "unclosed-block",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "```text\nA list.\n\n## Who gains"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "## Who gains",
+              "to": "<!-- A list.\n\n## Who gains"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "## Who gains",
+            "to": "```text\nA list.\n```\n\n## Who gains"
+          }
+        ]
+      ]
+    }
+  ]
+}

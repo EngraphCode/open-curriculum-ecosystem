@@ -1,0 +1,12 @@
+# Compares the name of the repository of a vision with the one that its file was read from.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:visionOf/plan:repositoryName ?name ;
+    plan:readFrom ?repository .
+  FILTER(?name != ?repository)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("The `name` in `repository` is the one that holds this file: `", ?repository, "`.") AS ?message)
+}

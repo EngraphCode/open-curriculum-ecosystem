@@ -1,0 +1,37 @@
+# Reads the identifier of each class, property, listed value, rule, theme and list of themes, and compares it with all the others.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    VALUES ?class { owl:Ontology owl:Class owl:ObjectProperty owl:DatatypeProperty plan:Rule skos:Concept skos:ConceptScheme }
+    ?subject a ?class .
+  } UNION {
+    ?subject rdf:type/rdfs:subClassOf+ plan:ListedValue .
+  }
+  FILTER(isIRI(?subject))
+  {
+    SELECT ?subject (COUNT(DISTINCT ?id) AS ?ids)
+    WHERE {
+      ?subject a ?any .
+      OPTIONAL {
+        ?subject dcterms:identifier ?id .
+        FILTER(REGEX(STR(?id), "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
+      }
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?ids != 1 || EXISTS {
+    ?subject dcterms:identifier ?own .
+    ?other dcterms:identifier ?own .
+    FILTER(?other != ?subject)
+  })
+  BIND(sh:Violation AS ?severity)
+  BIND("This part of the ontology needs one `dcterms:identifier`, a UUIDv7 in lower case that nothing else has. The ontology is at fault, and no plan." AS ?message)
+}

@@ -1,0 +1,15 @@
+# Looks in every section of the page for a box that is ticked.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:readFrom ?repository ;
+    ?says ?text .
+  VALUES ?wide { plan:section plan:summary }
+  ?says rdfs:subPropertyOf? ?wide .
+  FILTER(REGEX(?text, "(^|\\n)\\s*[-*+] \\[[xX]\\]"))
+  BIND(sh:Violation AS ?severity)
+  BIND("A plan says what is intended, and holds no progress. Leave each box as `- [ ]`." AS ?message)
+}

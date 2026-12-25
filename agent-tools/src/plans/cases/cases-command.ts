@@ -1,0 +1,186 @@
+/**
+ * The check of the planning ontology itself: every rule against its cases, and the list of themes
+ * against its page.
+ *
+ * @packageDocumentation
+ */
+
+import path from 'node:path';
+
+import { mapErr, ok, type Result } from '@oaknational/result';
+import type { z } from 'zod';
+
+import { parseFlags } from '../../core/parse-flags.js';
+import { readAnswerQueries } from '../answer-queries.js';
+import {
+  couldNotRun,
+  wronglyCalled,
+  type CommandInput,
+  type CommandResult,
+  type CouldNotRunError,
+} from '../command-result.js';
+import { readOne, readTree, type PlanFileSystem, type TextFile } from '../file-system.js';
+import { onOneLine } from '../print.js';
+import { readJson } from '../read-json.js';
+import { ONTOLOGY_FOLDER, readOntologyFiles } from '../read-ontology.js';
+import { checkThemes } from '../themes.js';
+import { caseFile, groundFile, printFile, type GroundFacts, type RuleCases } from './case-form.js';
+import type { Ground } from './lay-case.js';
+import { runCases, type AllCases } from './run-cases.js';
+
+/** Where the cases are, from the repository's root. */
+export const CASES_FOLDER = `${ONTOLOGY_FOLDER}/cases`;
+/** The themes of the repository that the base set is of, in place of this repository's own. */
+const BASE_THEMES = `${CASES_FOLDER}/themes.ttl`;
+
+const USAGE = `Usage: pnpm --filter @oaknational/agent-tools validate-planning-ontology [--rule <name>]...
+
+Runs every case in ${CASES_FOLDER}: for each rule, sets of plans that it has to
+refuse, and near twins of them that no rule may refuse. It fails too where a rule has no case. What the
+plans command prints of some of the sets is compared, word for word. Then it compares the list of themes with its page.
+
+Options:
+  --rule <name>  Run the cases of this rule alone. May be given more than once.
+  --help         Print this.
+
+Exit codes: 0 with every case as it says, 1 with one that is not, 2 when the check could not be made.`;
+
+const toMap = (files: readonly TextFile[]): ReadonlyMap<string, string> =>
+  new Map(files.map((file) => [file.path, file.text]));
+
+const isPage = (name: string): boolean => name.endsWith('.md');
+
+async function readFacts(
+  fileSystem: PlanFileSystem,
+  folder: string,
+): Promise<Result<GroundFacts, CouldNotRunError>> {
+  const file = await readOne(fileSystem, folder, 'ground.json');
+  return file.ok ? readForm(file.value, groundFile) : file;
+}
+
+/** Read a file of JSON of this form. */
+function readForm<TSchema extends z.ZodType>(
+  { path: label, text }: TextFile,
+  schema: TSchema,
+): Result<z.output<TSchema>, CouldNotRunError> {
+  return mapErr(readJson(label, text, schema), ({ message, cause }) => ({
+    name: 'bad-case',
+    message,
+    ...(cause instanceof Error && { cause }),
+  }));
+}
+
+async function readGround(
+  cwd: string,
+  fileSystem: PlanFileSystem,
+): Promise<Result<Ground, CouldNotRunError>> {
+  const folder = path.join(cwd, CASES_FOLDER);
+  const facts = await readFacts(fileSystem, folder);
+  if (!facts.ok) {
+    return facts;
+  }
+  const ontology = await readOntologyFiles(cwd, fileSystem, BASE_THEMES);
+  if (!ontology.ok) {
+    return ontology;
+  }
+  const plans = await readTree(fileSystem, path.join(folder, 'plans'), isPage);
+  if (!plans.ok) {
+    return plans;
+  }
+  const records = await readTree(fileSystem, path.join(folder, 'records'), isPage);
+  return records.ok
+    ? ok({
+        plans: toMap(plans.value),
+        records: toMap(records.value),
+        ontology: ontology.value,
+        facts: facts.value,
+      })
+    : records;
+}
+
+async function readRules(
+  cwd: string,
+  fileSystem: PlanFileSystem,
+): Promise<Result<readonly RuleCases[], CouldNotRunError>> {
+  const folder = path.join(cwd, CASES_FOLDER, 'rules');
+  const files = await readTree(fileSystem, folder, (name) => name.endsWith('.json'));
+  if (!files.ok) {
+    return files;
+  }
+  const cases: RuleCases[] = [];
+  for (const file of files.value) {
+    const read = readForm(file, caseFile);
+    if (!read.ok) {
+      return read;
+    }
+    cases.push(...read.value.cases);
+  }
+  return ok(cases);
+}
+
+/** Read the cases of the rules, those of the print, and the queries that the print is made from. */
+async function readCases(
+  cwd: string,
+  fileSystem: PlanFileSystem,
+): Promise<Result<AllCases, CouldNotRunError>> {
+  const rules = await readRules(cwd, fileSystem);
+  if (!rules.ok) {
+    return rules;
+  }
+  const file = await readOne(fileSystem, path.join(cwd, CASES_FOLDER), 'prints.json');
+  const print = file.ok ? readForm(file.value, printFile) : file;
+  if (!print.ok) {
+    return print;
+  }
+  const queries = await readAnswerQueries(cwd, fileSystem);
+  return queries.ok
+    ? ok({ rules: rules.value, prints: print.value.prints, queries: queries.value })
+    : queries;
+}
+
+async function checkCases(
+  { cwd, fileSystem }: CommandInput,
+  only: readonly string[],
+): Promise<CommandResult> {
+  const ground = await readGround(cwd, fileSystem);
+  if (!ground.ok) {
+    return couldNotRun(ground.error);
+  }
+  const cases = await readCases(cwd, fileSystem);
+  const run = cases.ok ? await runCases(cases.value, ground.value, only) : cases;
+  if (!run.ok) {
+    return couldNotRun(run.error);
+  }
+  const { sets, rules, wrong } = run.value;
+  return wrong.length === 0
+    ? {
+        exitCode: 0,
+        output: [`cases: OK (${String(rules)} rules, ${String(sets)} sets of plans).`],
+        errors: [],
+      }
+    : { exitCode: 1, output: [], errors: wrong.map(onOneLine) };
+}
+
+/** Run the check. */
+export async function runCasesCommand(input: CommandInput): Promise<CommandResult> {
+  const flags = parseFlags({
+    args: [...input.argv],
+    options: { rule: { type: 'string', multiple: true }, help: { type: 'boolean' } },
+  });
+  if (!flags.ok) {
+    return wronglyCalled(flags.error.message, USAGE);
+  }
+  if (flags.value.help === true) {
+    return { exitCode: 0, output: [USAGE], errors: [] };
+  }
+  const cases = await checkCases(input, flags.value.rule ?? []);
+  if (cases.exitCode === 2) {
+    return cases;
+  }
+  const themes = await checkThemes(input);
+  return {
+    exitCode: themes.exitCode === 0 ? cases.exitCode : themes.exitCode,
+    output: [...cases.output, ...themes.output],
+    errors: [...cases.errors, ...themes.errors],
+  };
+}

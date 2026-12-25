@@ -28,6 +28,7 @@ function ontologyOf(terms: string, shapes: string, words: object): PlanningOntol
       terms: [{ path: 'terms.ttl', text: `${PREFIXES}${terms}` }],
       shapes: [{ path: 'shapes.ttl', text: `${PREFIXES}${shapes}` }],
       ruleQueries: [],
+      versioned: [],
     }),
   );
 }
@@ -35,38 +36,37 @@ function ontologyOf(terms: string, shapes: string, words: object): PlanningOntol
 const GARDEN_TERMS = `
 plan:GardenPlan rdfs:subClassOf plan:Plan ; skos:scopeNote "Keep it to one garden."@en .
 plan:waterBy skos:definition "Who waters it."@en ; rdfs:range plan:Person .
-plan:hasBed skos:definition "A bed of the garden."@en ; rdfs:range plan:Bed .
+plan:hasBed skos:definition "A bed of the garden."@en ;
+  rdfs:subPropertyOf plan:holds ; rdfs:range plan:Bed .
 plan:bedPlace skos:definition "Where the bed is."@en .
 plan:soil skos:definition "What the bed is filled with."@en .
 plan:place skos:definition "The turn of the plan."@en .
-plan:jobs skos:definition "What is done, in order."@en ; rdfs:range rdf:List .
+plan:jobs skos:definition "What is done."@en ;
+  rdfs:subPropertyOf plan:holds ; rdfs:range plan:Job .
 plan:action skos:definition "What is done in one job."@en .
 plan:helps skos:definition "The plans that it helps."@en ; skos:example "- <the id of a plan>" .
 plan:after skos:definition "The plan that it follows."@en ; skos:example "<the id of a plan>" .
-plan:whyGrow skos:definition "What the garden is for."@en ; rdfs:range plan:Section .
+plan:whyGrow skos:definition "What the garden is for."@en ; rdfs:subPropertyOf plan:section .
 `;
 
 const GARDEN_SHAPES = `
 rule:garden-plan-no-other sh:targetClass plan:GardenPlan ; sh:closed true ;
-  sh:ignoredProperties ( rdf:type plan:heldIn plan:lineCount plan:characterCount
-    plan:pageHeading plan:pageHasSummary
+  sh:ignoredProperties ( rdf:type plan:readFrom plan:lineCount plan:characterCount
+    plan:pageHeading plan:summary
     plan:waterBy plan:hasBed plan:whyGrow plan:place plan:jobs plan:helps plan:after ) .
 rule:garden-plan-water-by sh:message "One name." ;
   sh:or ( [ sh:path plan:helps ] [ sh:node [ sh:property [ sh:path plan:waterBy ; sh:maxCount 1 ] ] ] ) .
 rule:garden-plan-beds sh:path plan:hasBed ; sh:minCount 1 ; sh:message "At least one bed." .
 rule:garden-plan-place sh:path plan:place ; sh:maxCount 1 ; sh:message "One number." .
-rule:garden-plan-jobs sh:path plan:jobs ; sh:maxCount 1 ; sh:message "One list." .
+rule:garden-plan-jobs sh:path plan:jobs ; sh:message "One job at least." .
 rule:garden-plan-section-why-grow-it sh:path plan:whyGrow ; sh:message "Say why." .
 
-rule:bed-no-other sh:targetObjectsOf plan:hasBed ; sh:closed true ;
+rule:bed-no-other sh:targetClass plan:Bed ; sh:closed true ;
   sh:ignoredProperties ( plan:soil plan:bedPlace ) .
-rule:bed-id sh:targetObjectsOf plan:hasBed ; sh:message "Give the bed an id." .
 rule:bed-place sh:path plan:bedPlace ; sh:maxCount 1 ; sh:message "One place." .
 rule:bed-soil sh:path plan:soil ; sh:message "Each soil in it." .
 
-rule:job sh:targetSubjectsOf plan:jobs ; sh:path ( plan:jobs rdf:first ) ;
-  sh:property rule:job-action , rule:job-no-other .
-rule:job-no-other sh:closed true ; sh:ignoredProperties ( plan:action ) .
+rule:job-no-other sh:targetClass plan:Job ; sh:closed true ; sh:ignoredProperties ( plan:action ) .
 rule:job-action sh:path plan:action ; sh:maxCount 1 ; sh:message "One action." .
 `;
 
@@ -222,12 +222,6 @@ const BLANK = [
   },
 ];
 
-/** The field `beds` with the fields inside it, by their words. */
-const bedsWith = (...words: readonly string[]): unknown => ({
-  word: 'beds',
-  part: { fields: words.map((word) => ({ word })) },
-});
-
 describe('the entries of a template', () => {
   it('are the fields and the headings of a tier in the order of its closed list', () => {
     const garden = ontologyOf(GARDEN_TERMS, GARDEN_SHAPES, GARDEN_WORDS);
@@ -254,7 +248,6 @@ describe('the entries of a template', () => {
               message: 'At least one bed.',
               many: true,
               part: {
-                idMessage: 'Give the bed an id.',
                 fields: [
                   {
                     ...none,
@@ -283,11 +276,10 @@ describe('the entries of a template', () => {
             {
               ...none,
               word: 'jobs',
-              definition: 'What is done, in order.',
-              message: 'One list.',
+              definition: 'What is done.',
+              message: 'One job at least.',
               many: true,
               part: {
-                idMessage: undefined,
                 fields: [
                   {
                     ...none,
@@ -327,33 +319,6 @@ describe('the entries of a template', () => {
     );
   });
 
-  it('leave out of a part what a rule refuses there in a plan of the tier', () => {
-    const twoTiers = ontologyOf(
-      `${GARDEN_TERMS} plan:ParkPlan rdfs:subClassOf plan:Plan .`,
-      `${GARDEN_SHAPES}
-        rule:park-plan-no-other sh:targetClass plan:ParkPlan ; sh:closed true ;
-          sh:ignoredProperties ( plan:hasBed ) .
-        rule:park-plan-beds sh:path plan:hasBed ; sh:message "At least one bed." .
-        rule:bed-soil sh:or (
-          [ sh:property
-              [ sh:path ( [ sh:inversePath plan:hasBed ] rdf:type ) ; sh:hasValue plan:GardenPlan ] ,
-              [ sh:path plan:soil ; sh:minCount 1 ] ]
-          [ sh:not
-              [ sh:path ( [ sh:inversePath plan:hasBed ] rdf:type ) ; sh:hasValue plan:GardenPlan ] ;
-            sh:property [ sh:path plan:soil ; sh:maxCount 0 ] ] ) .`,
-      { ...GARDEN_WORDS, ParkPlan: `${PLAN}ParkPlan` },
-    );
-    expect(templateEntries(twoTiers)).toMatchObject({
-      value: [
-        {
-          type: 'GardenPlan',
-          fields: [{ word: 'water_by' }, bedsWith('soil', 'place'), {}, {}, {}, {}],
-        },
-        { type: 'ParkPlan', fields: [bedsWith('place')] },
-      ],
-    });
-  });
-
   it('have the values of a closed list, in the order of their words in the context', () => {
     const pleased = 'plan:pleased a plan:Mood ; skos:definition "It pleases."@en .';
 
@@ -385,7 +350,7 @@ describe('the entries of a template', () => {
   it('are refused with every gap, also one inside a field', () => {
     const garden = ontologyOf(
       GARDEN_TERMS.replace('skos:definition "What the bed is filled with."@en', 'a rdf:Property'),
-      GARDEN_SHAPES.replace('; sh:message "One list."', ''),
+      GARDEN_SHAPES.replace('; sh:message "One job at least."', ''),
       GARDEN_WORDS,
     );
 
@@ -395,15 +360,6 @@ describe('the entries of a template', () => {
         { within: 'bed', term: 'plan:soil', lacks: 'a definition' },
         { within: 'garden-plan', term: 'plan:jobs', lacks: 'a message in its rule' },
       ],
-    });
-  });
-
-  it('are refused where the rule that asks for an id has no message', () => {
-    const shapes = GARDEN_SHAPES.replace('; sh:message "Give the bed an id."', '');
-
-    expect(templateEntries(ontologyOf(GARDEN_TERMS, shapes, GARDEN_WORDS))).toMatchObject({
-      ok: false,
-      error: [{ within: 'bed', term: 'id', lacks: 'a message in its rule' }],
     });
   });
 

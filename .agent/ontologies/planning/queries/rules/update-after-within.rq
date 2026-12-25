@@ -1,0 +1,14 @@
+# Compares the places that a work plan updates after the work with those that it changes.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:updatesAfter/plan:path ?where .
+  FILTER NOT EXISTS {
+    ?subject plan:writes ?place .
+    FILTER(?place = ?where || (STRENDS(?place, "/") && STRSTARTS(?where, ?place)))
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?where, "` is in `update_after` and not in `writes`. Name it there too, since the work changes it.") AS ?message)
+}

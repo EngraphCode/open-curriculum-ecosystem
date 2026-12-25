@@ -1,0 +1,20 @@
+# Counts the relationships that every two plans of a level state between them.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  VALUES (?one ?two) {
+    (plan:waitsFor plan:sharesInterfaceWith)
+    (plan:waitsFor plan:conflictsWith)
+    (plan:sharesInterfaceWith plan:conflictsWith)
+  }
+  ?subject ?one ?link .
+  ?link plan:toPlan ?other .
+  FILTER(
+    EXISTS { ?subject ?two ?second . ?second plan:toPlan ?other }
+    || EXISTS { ?other ?two ?second . ?second plan:toPlan ?subject }
+  )
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This plan and ", STR(?other), " state two relationships between them, and each rules the other out. Keep one of `waits_for`, `shares_interface_with` and `conflicts_with`.") AS ?message)
+}

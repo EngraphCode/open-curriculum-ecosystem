@@ -25,33 +25,9 @@ const caseOf = (name: string, says: object, change: object) => ({
 
 const breaks = (rule: string) => ({ breaks: [rule] });
 
-const PLANNING_FOLDER = '/repo/.agent/ontologies/planning';
-
-/** The terms of planning, in which the kinds of fact are declared, and the homes that they state. */
-const planningTerms = (homes = ''): string => `
-@prefix plan: <https://example.org/oce/planning#> .
-plan:useOfSession a plan:KindOfFact . ${homes}`;
-
-const HOMES = `
-@prefix plan: <https://example.org/oce/planning#> .
-@prefix rule: <https://example.org/oce/planning-shapes#> .
-@prefix sh: <http://www.w3.org/ns/shacl#> .
-rule:kind-two-homes a sh:PropertyShape ; sh:targetClass plan:KindOfFact ;
-  sh:path [ sh:inversePath plan:isHomeOf ] ; sh:maxCount 1 ; sh:message "One home alone." .
-`;
-
-/** The terms of the usage events, in which their type is the home of a kind of fact. */
-const homeOf = (kind: string): string => `${ONTOLOGY_FILES[inOntology('usage-events.ttl')] ?? ''}
-usage:UsageEvent <https://example.org/oce/planning#isHomeOf> <https://example.org/oce/planning#${kind}> .`;
-
 /** One case that passes, and one for each rule. */
 const FILES: Readonly<Record<string, string>> = {
   ...ONTOLOGY_FILES,
-  [inOntology('usage-events.ttl')]: homeOf('useOfSession'),
-  [`${PLANNING_FOLDER}/context.jsonld`]: '{ "@context": {} }',
-  [`${PLANNING_FOLDER}/planning.ttl`]: planningTerms(),
-  [`${PLANNING_FOLDER}/themes.ttl`]: '',
-  [`${PLANNING_FOLDER}/shapes/homes.ttl`]: HOMES,
   [inOntology('queries/form/not-itself.rq')]: queryText(
     '?subject usage:serves usage:none',
     '"serves"',
@@ -149,32 +125,6 @@ describe('a fault', () => {
       },
       '- https://example.org/oce/usage-events#reviewer is "reviewer" in the context, and has another label or none',
     ],
-    [
-      'a kind of fact that planning gives a second home',
-      {
-        [`${PLANNING_FOLDER}/planning.ttl`]: planningTerms(
-          'plan:Vision plan:isHomeOf plan:useOfSession .',
-        ),
-      },
-      '- https://example.org/oce/planning#useOfSession: One home alone.',
-    ],
-    [
-      'a home of a kind of fact that planning does not declare',
-      { [inOntology('usage-events.ttl')]: homeOf('useOfSesion') },
-      '- https://example.org/oce/planning#useOfSesion has a home, and is declared as no kind of fact',
-    ],
-    [
-      'an ontology that is the home of nothing',
-      {
-        [inOntology('usage-events.ttl')]: ONTOLOGY_FILES[inOntology('usage-events.ttl')] ?? '',
-      },
-      '- https://example.org/oce/planning#useOfSession is declared as a kind of fact, and has no home. Say with plan:isHomeOf which type of document is its home.',
-    ],
-    [
-      'a kind of fact that neither ontology gives a home',
-      { [`${PLANNING_FOLDER}/planning.ttl`]: planningTerms('plan:betMade a plan:KindOfFact .') },
-      '- https://example.org/oce/planning#betMade is declared as a kind of fact, and has no home. Say with plan:isHomeOf which type of document is its home.',
-    ],
   ])('is %s', async (_, change, line) => {
     const result = await validate(change);
 
@@ -217,11 +167,6 @@ describe('what could not be checked', () => {
       'a query that cannot be read, said before any event is',
       { [inOntology('queries/form/not-itself.rq')]: 'SELECT' },
       'not-itself',
-    ],
-    [
-      'a file of homes that holds no rule',
-      { [`${PLANNING_FOLDER}/shapes/homes.ttl`]: '' },
-      'no-rule: There is no rule in .agent/ontologies/planning/shapes/homes.ttl',
     ],
     [
       'a file that is no rule',

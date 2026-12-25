@@ -48,6 +48,7 @@ const CONTEXT = {
   page_heading: `${TERM}pageHeading`,
   page_summary: `${TERM}summary`,
   content_mark: `${TERM}contentMark`,
+  substance_mark: `${TERM}substanceMark`,
   front_matter_characters: `${TERM}frontMatterCharacters`,
   id_before: `${TERM}idBefore`,
   read_from: `${TERM}readFrom`,
@@ -239,12 +240,11 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a heading typed as a field', 'Job: Build it', 'heading-as-field', 'Job'],
     ['a word with a space that is on no list', 'kind: old work', 'bad-value', 'kind'],
     [
-      'a type that can be no address',
-      `criteria: [{ id: ${FIRST}, type: Some thing }]`,
-      'bad-value',
+      'a type in a part, which the program works out',
+      `criteria: [{ id: ${FIRST}, type: Plan }]`,
+      'program-key',
       'type',
     ],
-    ['a type that is a number', `criteria: [{ id: ${FIRST}, type: 3 }]`, 'bad-value', 'type'],
     ['an address with a character it cannot hold', 'serves: "http://x><b"', 'bad-value', 'serves'],
     ['a file name with a square bracket', 'serves: plan[1].md', 'bad-value', 'serves'],
     ['a percent sign that begins no code', 'state: 50%', 'bad-value', 'state'],
@@ -315,11 +315,6 @@ describe('loadFrontMatter, on files with a fault', () => {
 
   it.each([
     ['a word that the processor drops', 'state: "@foo"', 'state "@foo" is on no list'],
-    [
-      'a type that is on no list',
-      `criteria: [{ id: ${FIRST}, type: Work Plan }]`,
-      'type "Work Plan" is on no list',
-    ],
     ['a day that no month has', 'taken_on: 2026-02-30', 'taken_on "2026-02-30" is not a real'],
     ['a time without a zone', 'taken_at: 2026-12-20T13:21:47', 'write the zone, such as Z'],
     [
@@ -455,6 +450,12 @@ describe('loadFrontMatter, on files with a fault', () => {
     const [first, second] = result.ok ? [] : result.error.map(({ message }) => message);
     expect(first).toContain('beta/b.md');
     expect(second).toContain('alpha/a.md');
+  });
+
+  it.each(['Work Plan', '3'])('refuses the type %s of a file', async (type) => {
+    const result = await loadFrontMatter([file('1.md', `id: ${ONE}`, `type: ${type}`)], OPTIONS);
+
+    expect(result).toMatchObject({ ok: false, error: [{ name: 'bad-value', key: 'type' }] });
   });
 
   it('refuses an id that a plan and a part of another plan both have', async () => {

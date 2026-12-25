@@ -1,0 +1,130 @@
+/** Proves what each kind of change does to the set of plans of a case. */
+
+import { mapErr, unwrapOrThrow } from '@oaknational/result';
+import { describe, expect, it } from 'vitest';
+
+import { ontologyFiles } from '../test-helpers/samples.js';
+import type { Change } from './case-form.js';
+import { layCase, type LaidCase } from './lay-case.js';
+
+const A = 'alpha/a.md';
+const plan = `---
+id: 01900000-0000-7000-8000-00000000000a
+version: none
+type: Note
+title: One
+agreed:
+  id: 01900000-0000-7000-8000-00000000000b
+  version: none
+---
+
+# One
+`;
+const ground = {
+  plans: new Map([[A, plan]]),
+  records: new Map([['alpha/r.md', 'A record']]),
+  ontology: ontologyFiles,
+  facts: { now: '2026-01-02T09:00:00Z', places: ['alpha/src/'], ids: { a: 'the-id' } },
+};
+
+const lay = (...changes: readonly Change[]): LaidCase =>
+  unwrapOrThrow(mapErr(layCase(ground, changes), (why) => new Error(why)));
+const textOf = ({ plans }: LaidCase, path = 'a.md'): string =>
+  plans.find((one) => one.path === path)?.text ?? '';
+const TITLE: Change = { in: A, from: 'title: One', to: 'title: {a}' };
+const VERSION = /^version: [0-9a-f-]{36}$/mu;
+const AGREED = /^ {2}version: [0-9a-f-]{36}$/mu;
+
+describe('a case', () => {
+  it('leaves what it does not change, letter for letter', () => {
+    expect(textOf(lay())).toBe(plan);
+  });
+
+  it('stamps what it changes, with the agreement made to the text as it now is', () => {
+    const text = textOf(lay(TITLE));
+
+    expect(text).toContain('title: the-id');
+    expect(text).toMatch(VERSION);
+    expect(text).toMatch(AGREED);
+  });
+
+  it('keeps the version or the agreement where it is told to', () => {
+    const version = textOf(lay(TITLE, { keep: 'version', of: A }));
+    const agreement = textOf(lay(TITLE, { keep: 'agreement', of: A }));
+
+    expect(version).toMatch(/^version: none$/mu);
+    expect(version).toMatch(AGREED);
+    expect(agreement).toMatch(VERSION);
+    expect(agreement).toMatch(/^ {2}version: none$/mu);
+  });
+
+  it('keeps an agreement that was made between two changes', () => {
+    const before = textOf(lay({ agree: A }));
+    const after = textOf(lay({ agree: A }, TITLE));
+
+    expect(AGREED.exec(after)?.[0]).toBe(AGREED.exec(before)?.[0]);
+    expect(VERSION.exec(after)?.[0]).not.toBe(VERSION.exec(before)?.[0]);
+  });
+
+  it('copies a plan with other ids and its own title', () => {
+    const copy = textOf(lay({ copy: A, to: 'alpha/b.md', title: 'Two' }), 'b.md');
+
+    expect(copy).toMatch(/^title: Two$/mu);
+    expect(copy).toMatch(/^# Two$/mu);
+    expect(copy).not.toContain('01900000');
+  });
+
+  it('moves, removes and writes a file', () => {
+    const { plans, records } = lay(
+      { move: A, to: 'beta/b.md' },
+      { remove: 'alpha/r.md' },
+      { write: 'alpha/c.md', text: '{a}' },
+    );
+
+    expect(plans.map(({ repository, path }) => `${repository}/${path}`)).toStrictEqual([
+      'beta/b.md',
+      'alpha/c.md',
+    ]);
+    expect(plans[1]?.text).toBe('the-id');
+    expect(records).toStrictEqual([]);
+  });
+
+  it('says what is there, what is read, and which id a file had', async () => {
+    const { plans, places, repositories } = lay(
+      { place: 'alpha/new.ts' },
+      { noPlace: 'alpha/src/' },
+      { repository: 'beta' },
+      { unread: 'alpha' },
+      { before: A, id: '{a}' },
+    );
+
+    expect(await Promise.all(['alpha/new.ts', 'alpha/src/'].map(places.isThere))).toStrictEqual([
+      true,
+      false,
+    ]);
+    expect(repositories).toStrictEqual(['alpha', 'beta']);
+    expect(places.repositories).toStrictEqual(['beta']);
+    expect(plans[0]?.idBefore).toBe('the-id');
+  });
+
+  it('changes a file of the ontology, and not that of the next case', () => {
+    const change: Change = { ontology: 'planning.ttl', from: '"Intent"', to: '"Aim"' };
+
+    expect(lay(change).ontology.terms[0]?.text).toContain('"Aim"');
+    expect(lay().ontology).toBe(ontologyFiles);
+  });
+
+  it.each<[string, Change]>([
+    ['is no file of the set', { in: 'alpha/z.md', from: 'a', to: 'b' }],
+    ['is no plan of the set', { copy: 'alpha/z.md', to: 'alpha/b.md' }],
+    ['is no plan of the set', { move: 'alpha/z.md', to: 'alpha/b.md' }],
+    ['is no file of the set', { remove: 'alpha/z.md' }],
+    ['0 times', { in: A, from: 'nowhere', to: 'b' }],
+    ['2 times', { ontology: 'planning.ttl', from: 'rdfs:subPropertyOf', to: 'b' }],
+    ['is no file of it', { ontology: 'odd.ttl', from: 'a', to: 'b' }],
+  ])('cannot be laid where what it changes %s', (said, change) => {
+    const laid = layCase(ground, [change]);
+
+    expect(!laid.ok && laid.error).toContain(said);
+  });
+});

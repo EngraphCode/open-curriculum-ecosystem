@@ -1,0 +1,300 @@
+{
+  "cases": [
+    {
+      "rule": "job-card-serves",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "serves:\n  - id: {card-serves}\n    plan: {list}\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "path-to-vision at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    plan: {list}\n",
+              "to": "    plan: {shelf}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    plan: {list}\n",
+              "to": "    plan: {list}\n  - id: {new1}\n    plan: {sign}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    plan: {list}\n",
+            "to": "    plan: {sign}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-estimate-minutes",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "estimate_minutes: 3\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\n",
+            "to": "estimate_minutes: 1\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-writes",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\nwrites:\n  - \"example/shelf/*.md\"\n"
+            }
+          ],
+          "also": [
+            "card-writes-within at example/job-cards/which-names.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "title: Find which tools have two names\n",
+            "to": "title: Find which tools have two names\nwrites:\n  - example/shelf/list.md\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-steps",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "steps:\n  - id: {card-1}\n    place: 1\n    precondition: The list of tools is there.\n    action: Run the program that prints the names in pairs.\n    script: example/scripts/pairs.ts\n    expected: Each pair stands on a line.\n    evidence: The number of lines.\n  - id: {card-2}\n    place: 2\n    precondition: The pairs are printed.\n    action: Mark each pair that names one tool.\n    recognises: Two names for one tool.\n    expected: Each pair has a mark or none.\n    evidence: The marked pairs.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    recognises: Two names for one tool.\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    recognises: Two names for one tool.\n",
+            "to": "    recognises: Two words for one tool.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-criteria",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "criteria:\n  - id: {card-c}\n    text: Each pair is judged.\n    proofs:\n      - id: {card-p}\n        kind: tool\n        shows: The number of judged pairs is the number of pairs.\n        runs: example/scripts/pairs.ts\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "    text: Each pair is judged.\n",
+            "to": "    text: Every pair is judged.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-section-who-gains",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Who gains\n\n- The one who writes the list holds each tool once.\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Who gains\n\n- The one who writes the list holds each tool once.\n",
+              "to": "## Who gains\n\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Who gains\n\n- The one who writes the list holds each tool once.\n",
+              "to": "## Who gains\n\n<!-- to be written -->\n\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "- The one who writes",
+            "to": "- Whoever writes"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "job-card-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\nstate: open\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\nkind: new work\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "title: Find which tools have two names\n",
+              "to": "title: Find which tools have two names\nshares_interface_with:\n  - id: {new1}\n    plan: {label}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "## Who gains",
+              "to": "## Job\n\nLook.\n\n## Who gains"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "title: Find which tools have two names\n",
+            "to": "title: Find which tools have two names\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

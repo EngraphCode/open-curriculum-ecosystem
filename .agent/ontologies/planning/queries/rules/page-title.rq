@@ -1,34 +1,12 @@
-# The page of a plan does not open with the plan's title as its level-one heading, letter for letter. A page
-# with no such heading breaks this too. A plan that has not exactly one `title`, in words, is not judged here:
-# that breaks the `title` rule of its tier. Where the page has a heading, the message shows both texts.
-# Only a plan that is still open is judged, as in over-size.
-#
-# This is a query because it compares two fields of one plan. The heading is the loader's.
+# Compares the heading at the top of the page with the title.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
-  ?subject plan:heldIn ?repository ;
+  ?subject plan:readFrom ?repository ;
     plan:title ?title .
-  FILTER NOT EXISTS { ?subject plan:closing ?closing }
-  FILTER NOT EXISTS {
-    ?subject plan:state ?state .
-    FILTER(?state NOT IN (plan:active, plan:inactive, plan:sketch, plan:named, plan:written, plan:live))
-  }
-  FILTER(DATATYPE(?title) = xsd:string)
-  FILTER NOT EXISTS {
-    ?subject plan:title ?other .
-    FILTER(!sameTerm(?other, ?title))
-  }
   FILTER NOT EXISTS { ?subject plan:pageHeading ?title }
   BIND(sh:Violation AS ?severity)
-  OPTIONAL { ?subject plan:pageHeading ?heading }
-  BIND(CONCAT(
-    "After the front matter, write `# ` and the `title`, letter for letter, as the first text.",
-    IF(BOUND(?heading),
-      CONCAT(" The heading is now \"", ?heading, "\", and the `title` is \"", ?title, "\"."),
-      "")
-  ) AS ?message)
+  BIND("The page opens with `# ` and the `title`, letter for letter." AS ?message)
 }

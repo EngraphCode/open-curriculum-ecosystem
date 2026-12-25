@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { readOntology } from './build-graph.js';
 import { checkPlans } from './check-plans.js';
-import { NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';
+import { NO_PLACES, NOW, ontologyFiles, plansOf } from './test-helpers/samples.js';
 
 const ontology = unwrapOrThrow(readOntology(ontologyFiles));
 
@@ -13,7 +13,12 @@ describe('a check of plans', () => {
   it('cannot be made under a repository name that the loader refuses, and names it', async () => {
     const plans = plansOf().map((plan) => ({ ...plan, repository: 'al pha' }));
 
-    const result = await checkPlans({ repositories: ['al pha'], plans }, ontology, NOW);
+    const result = await checkPlans(
+      { repositories: ['al pha'], plans, records: [] },
+      ontology,
+      NO_PLACES,
+      NOW,
+    );
 
     expect(result).toMatchObject({ ok: false, error: { name: 'bad-repository' } });
     expect(!result.ok && result.error.message).toContain('"al pha"');

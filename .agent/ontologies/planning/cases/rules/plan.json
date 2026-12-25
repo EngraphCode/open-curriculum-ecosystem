@@ -1,0 +1,1253 @@
+{
+  "cases": [
+    {
+      "rule": "plan-title",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List all tools\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "# List the tools\n",
+            "to": "# List all tools\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-version",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+              "to": ""
+            },
+            {
+              "keep": "version",
+              "of": "example/work-plans/list.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-agreed",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    at: 2026-01-07T09:00:00Z\n",
+              "to": "    at: 2026-01-07T09:00:00Z\n    version: {new9}\n  - id: {new1}\n    at: 2026-01-08T09:00:00Z\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    at: 2026-01-07T09:00:00Z\n",
+            "to": "    at: 2026-01-08T09:00:00Z\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-summary",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "The shelf is no use unread. A clear page saves a question. It is made from the list of tools.\n\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "The shelf is no use unread.",
+            "to": "The shelf is of no use unread."
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-why",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: open\nwhy: Nobody asked for a sign.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: stopped\nwhy: Nobody asked for a sign.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "plan-reconsider-when",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy: Nobody asked for a sign.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "state: open\n",
+              "to": "state: done\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "known-level",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "type: JobCard\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "type: JobCard\n",
+              "to": "type: Plan\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "type: JobCard\n",
+              "to": "type: Task\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "type: Initiative\n",
+              "to": "type: [Initiative, Plan]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/other.md",
+            "title": "Label the drawer"
+          },
+          {
+            "remove": "example/work-plans/other.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "page-title",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "# List the tools\n",
+              "to": "# List some tools\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "# List the tools\n\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List each tool\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "# List the tools\n",
+            "to": "# List each tool\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ticked-box",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools:\n\n- [x] by name\n- [ ] by size"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "It is made from the list of tools.",
+              "to": "It is made from the list of tools.\n\n* [X] The list is there."
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write the page from the list of tools:\n\n- [ ] by name\n- [ ] by size"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "over-size",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. "
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    question: In which order do the tools stand?\n",
+              "to": "    question: In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? \n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n\nWrite it.\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. Write it now. "
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    question: In which order do the tools stand?\n",
+            "to": "    question: In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? In which order do they stand? \n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "wrong-place",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/list.md"
+          ],
+          "changes": [
+            {
+              "move": "example/work-plans/list.md",
+              "to": "example/strategic-plans/list.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/shelf/list.md"
+          ],
+          "changes": [
+            {
+              "move": "example/work-plans/list.md",
+              "to": "example/work-plans/shelf/list.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "move": "example/work-plans/list.md",
+            "to": "example/work-plans/tools.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "uuid-form",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+              "to": "version: draft\n"
+            },
+            {
+              "keep": "version",
+              "of": "example/work-plans/list.md"
+            }
+          ],
+          "also": [
+            "version-matches at example/work-plans/list.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    version: 01a2aec2-81ba-7838-842d-f74fde539ff2\n",
+              "to": "    version: 7\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "keep": "version",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ],
+          "also": [
+            "agreed-text at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+            "to": "version: draft\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "version-matches",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "saves a question",
+              "to": "saves two questions"
+            },
+            {
+              "keep": "version",
+              "of": "example/work-plans/list.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "saves a question",
+            "to": "saves two questions"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "saves a question. It",
+            "to": "saves a question.\nIt"
+          },
+          {
+            "keep": "version",
+            "of": "example/work-plans/list.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "version-taken-twice",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+              "to": "version: 01a2aec2-81ba-7296-86d0-c814313552ff\n"
+            },
+            {
+              "keep": "version",
+              "of": "example/work-plans/list.md"
+            }
+          ],
+          "also": [
+            "version-matches at example/work-plans/list.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+            "to": "version: 01a2aec2-81ba-7296-86d0-c814313552ff\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "agreed-text",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "Power tools are left out.",
+              "to": "Power tools and ladders are left out."
+            },
+            {
+              "keep": "agreement",
+              "of": "example/strategic-plans/first-loans.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+            },
+            {
+              "agree": "example/delivery-plans/book.md"
+            },
+            {
+              "copy": "example/work-plans/label.md",
+              "to": "example/work-plans/more.md",
+              "title": "One more job"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "plan: {shelf}",
+              "to": "plan: {book}"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/more.md"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "b0000009-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-000000000035\n    path: example/shelf/more.md"
+            },
+            {
+              "in": "example/work-plans/more.md",
+              "from": "state: done",
+              "to": "state: open"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "state: named\n",
+              "to": "state: written\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "agreed:\n",
+              "to": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\nagreed:\n"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "    text: Nobody has used it after two open mornings.\n",
+              "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+            },
+            {
+              "agree": "example/delivery-plans/book.md"
+            },
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "One thing that",
+              "to": "Something that"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: live\n",
+              "to": "state: written\n"
+            },
+            {
+              "agree": "example/delivery-plans/shelf.md"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "state: written",
+              "to": "state: live"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {k3}\n    when: midpoint\n",
+              "to": "  - id: {new1}\n    when: midpoint\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "          - id: {pr1w2}\n            plan: {list}\n",
+              "to": "          - id: {new1}\n            plan: {list}\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "One thing that a household can use by itself.",
+              "to": "One really thing that a household can use by itself."
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+          },
+          {
+            "agree": "example/delivery-plans/book.md"
+          },
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/more.md",
+            "title": "One more job"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "plan: {shelf}",
+            "to": "plan: {book}"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "  - example/shelf/labels.md\n  - example/docs/guide.md",
+            "to": "  - example/shelf/more.md"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "b0000009-0000-7000-8000-000000000035\n    path: example/docs/guide.md",
+            "to": "b0000009-0000-7000-8000-000000000035\n    path: example/shelf/more.md"
+          },
+          {
+            "in": "example/work-plans/more.md",
+            "from": "state: done",
+            "to": "state: open"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: written\n"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "agreed:\n",
+            "to": "checkpoints:\n  - id: {new1}\n    when: after first work plan\n    after:\n      id: {new2}\n      plan: b0000009-0000-7000-8000-000000000018\n  - id: {new3}\n    when: tripwire\n    limit:\n      id: {new4}\n      stopping_criterion: {book-s}\n  - id: {new5}\n    when: before pull request\n    before:\n      id: {new6}\n      pull_request: {new7}\nstages:\n  - id: {new8}\n    place: 1\n    pull_requests:\n      - id: {new7}\n        place: 1\n        work_plans:\n          - id: 01a2b000-0000-7000-8000-00000000fff1\n            plan: b0000009-0000-7000-8000-000000000018\nagreed:\n"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: written\n"
+          },
+          {
+            "agree": "example/delivery-plans/shelf.md"
+          },
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: written",
+            "to": "state: live"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "state: live\n",
+            "to": "state: written\n"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/delivery-plans/shelf.md"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "Power tools are left out.",
+            "to": "Power tools and ladders are left out."
+          },
+          {
+            "agree": "example/strategic-plans/first-loans.md"
+          }
+        ],
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "Trust grows from loans that come back. A",
+            "to": "Trust grows from loans that come back.\nA"
+          },
+          {
+            "keep": "agreement",
+            "of": "example/strategic-plans/first-loans.md"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "    text: Nobody has used it after two open mornings.\n",
+            "to": "    text: Nobody has used it after two open mornings.\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new\n"
+          },
+          {
+            "agree": "example/delivery-plans/book.md"
+          },
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "state: named\n",
+            "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Somebody asks.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "agreed-ahead",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "    at: 2026-01-06T09:00:00Z\n",
+              "to": "    at: 2026-02-01T09:00:01Z\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/strategic-plans/first-loans.md",
+            "from": "    at: 2026-01-06T09:00:00Z\n",
+            "to": "    at: 2026-02-01T10:00:00+01:00\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "id-changed",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "before": "example/work-plans/list.md",
+              "id": "{new1}"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "before": "example/work-plans/list.md",
+            "id": "{list}"
+          }
+        ],
+        [
+          {
+            "before": "example/work-plans/list.md",
+            "id": "10d08b81-8299-43fe-b03a-3dbfab1374af"
+          }
+        ],
+        [
+          {
+            "before": "example/job-cards/which-names.md",
+            "id": "{new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "theme-not-listed",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nthemes: [growing]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "path-to-vision",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "    plan: {vision}\n",
+              "to": "    plan: {strat}\n"
+            }
+          ],
+          "also": [
+            "initiative-serves at example/initiatives/borrowing.md",
+            "path-to-vision at example/strategic-plans/first-loans.md",
+            "path-to-vision at example/delivery-plans/shelf.md",
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/work-plans/label.md",
+            "path-to-vision at example/work-plans/list.md",
+            "path-to-vision at example/work-plans/sign.md",
+            "path-to-vision at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "in": "example/vision.md",
+              "from": "  name: example\n",
+              "to": "  name: another\n"
+            }
+          ],
+          "also": [
+            "vision-of-another at example/vision.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "title: Neighbours borrow before they buy\n",
+            "to": "title: Neighbours borrow before they buy\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "repository-not-read",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md",
+            "example/job-cards/which-names.md",
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "unread": "example"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "  - example/shelf/list.md\n",
+              "to": "  - another/shelf/list.md\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - example/shelf/list.md\n",
+            "to": "  - another/shelf/list.md\n"
+          },
+          {
+            "repository": "another"
+          },
+          {
+            "write": "another/vision.md",
+            "text": "---\nid: {new1}\nversion: 01a2aeb0-8239-7bcd-849c-6291930e6bf7\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2aec2-81ba-7319-849c-6291930e6bf7\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+          }
+        ],
+        [
+          {
+            "unread": "example"
+          },
+          {
+            "remove": "example/opening-hours.md"
+          },
+          {
+            "remove": "example/job-cards/which-names.md"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "place-not-found",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-f}\n    path: example/docs/guide.md",
+              "to": "{list-f}\n    path: example/docs/old.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "noPlace": "example/tests/page.test.ts"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "    script: example/scripts/pairs.ts\n",
+              "to": "    script: example/scripts/none.ts\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "in": "example/opening-hours.md",
+              "from": "path: example/docs/guide.md",
+              "to": "path: example/docs/gone.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndocuments:\n  - id: {new1}\n    path: example/docs/\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-f}\n    path: example/docs/guide.md",
+            "to": "{sign-f}\n    path: example/shelf/list.md"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-f}\n    path: example/docs/guide.md",
+            "to": "{list-f}\n    path: example/shelf/list.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "field-datatype",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    question: In which order do the tools stand?\n",
+              "to": "    question: 7\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "place: 1\n",
+              "to": "place: \"1\"\n"
+            }
+          ],
+          "also": [
+            "strategic-plan-place at example/strategic-plans/first-loans.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: true\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    question: In which order do the tools stand?\n",
+            "to": "    question: \"7\"\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "relationship-range",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    proof: {list-p}\n",
+              "to": "    proof: {list-c}\n"
+            }
+          ],
+          "also": [
+            "proof-first-own at example/work-plans/list.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {shelf}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: {strat-p}\n"
+            }
+          ],
+          "also": [
+            "advances-parent at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {record}\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

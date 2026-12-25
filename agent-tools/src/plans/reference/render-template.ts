@@ -16,6 +16,7 @@ const HEAD = [
   'Then take out these comments and those of the page.',
   'Put a value that holds a colon and a space in quotes.',
   'Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.',
+  'Leave each `id: new` as it is. `pnpm agent-tools:plans --stamp` writes an id in its place, and the `version`.',
 ];
 /** The title and the summary. The heading is left empty, so a template that nobody filled in is refused. */
 const OPENING = [
@@ -25,11 +26,8 @@ const OPENING = [
   '<!--',
   'The title, the same as `title` above, letter for letter.',
   'Under it, one paragraph with no labels, about 80 words: the change, then why it matters, then how it will be done, about a sentence each. Write it for somebody who has nothing else open. No section below repeats it.',
-  'On a plan that is only named, say of how it will be done only what is known so far.',
   '-->',
 ];
-/** `id` is RDF's own, so the ontology has no words for it. */
-const ID_WORDS = 'A random UUID in lower case, written once, such as `uuidgen` gives.';
 
 const INDENT = '  ';
 const ITEM = '- ';
@@ -64,15 +62,12 @@ function asItem(lines: readonly string[]): readonly string[] {
   });
 }
 
-/** The first `id` of a part is the one that its message shows, in quotes. With none, it is left empty. */
-function idLine(message: string): string {
-  const [shown] = /"#[^"]+"/u.exec(message) ?? [];
-  return shown === undefined ? 'id:' : `id: ${shown}`;
-}
+const ID_LINE = 'id: new';
 
-function partLines({ idMessage, fields }: PartEntry): readonly string[] {
-  return [...(idMessage === undefined ? [] : [idLine(idMessage)]), ...fields.flatMap(fieldLines)];
-}
+const partLines = ({ fields }: PartEntry): readonly string[] => [
+  ID_LINE,
+  ...fields.flatMap(fieldLines),
+];
 
 /** What stands under the key of a field: its part, the mark of an empty entry, or nothing. */
 function valueLines({ many, part }: FieldEntry): readonly string[] {
@@ -93,11 +88,11 @@ function headingLines(heading: TemplateEntry): readonly string[] {
 
 /** Write the template of a tier: its front matter, with the words of each field above it, its opening, and its headings. */
 export function renderTemplate({ type, note, fields, headings }: TierEntries): string {
-  const head = [...HEAD, ...(note === undefined ? [] : [note]), ID_WORDS];
+  const head = [...HEAD, ...(note === undefined ? [] : [note])];
   const lines = [
     '---',
     ...head.map(comment),
-    'id:',
+    ID_LINE,
     `type: ${type}`,
     ...fields.flatMap(fieldLines),
     '---',

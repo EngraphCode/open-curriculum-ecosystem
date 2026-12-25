@@ -1,0 +1,18 @@
+# Compares the mark in the version that was agreed with the marks of the plan as it stands and of its outline, for each plan that has not ended.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:hasAgreement/plan:agreesTo ?agreed .
+  BIND(STRAFTER(STR(?agreed), "/planning/version/") AS ?uuid)
+  FILTER NOT EXISTS {
+    ?subject plan:substanceMark ?mark .
+    FILTER(CONCAT(SUBSTR(?uuid, 20, 4), SUBSTR(?uuid, 25)) = CONCAT("8", ?mark))
+  }
+  FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+  BIND(sh:Violation AS ?severity)
+  BIND("The plan has changed since it was agreed. Ask him to agree to it as it stands, or put back what he agreed." AS ?message)
+}

@@ -4,12 +4,9 @@
  * @packageDocumentation
  */
 
-import type { Row } from '@oaknational/graph-validate';
-
 import type { PlanCheck, PlanFault } from './check-plans.js';
 import { inOrder } from './in-order.js';
 import { placeName } from './places.js';
-import { XSD_STRING } from './vocabulary.js';
 
 /** What breaks a line, moves the cursor, or turns the text after it round. */
 const NOT_PRINTED = /[\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/gu;
@@ -36,10 +33,11 @@ export function onOneLine(text: string): string {
 
 /** One fault on one line. */
 function faultLine(fault: PlanFault): string {
-  const { place, part = '', title, heldBy, rule, message, field } = fault;
+  const { place, part, title, heldBy, rule, message, field } = fault;
   const titled = title === undefined ? '' : ` (${title})`;
+  const inFile = part === undefined ? '' : ` at ${part}`;
   const plan = placeName({
-    place: `${place}${part}${titled}`,
+    place: `${place}${titled}${inFile}`,
     ...(heldBy !== undefined && { heldBy }),
   });
   const at = field === undefined ? '' : ` [${field}]`;
@@ -63,37 +61,8 @@ function faultLines(faults: readonly PlanFault[]): readonly string[] {
 
 const NO_RULE_RUN = 'No rule was run, and which work is ready is not known.';
 
-/** The errors and the tripwires of a check, each under its heading with its count. */
+/** The errors of a check, under a heading with their count. */
 export function printCheck({ rulesRan, faults }: PlanCheck): readonly string[] {
-  const errors = faults.filter(({ severity }) => severity === 'error');
-  const warnings = faults.filter(({ severity }) => severity === 'warning');
-  return [
-    ...section('Errors', faultLines(errors)),
-    '',
-    ...(rulesRan ? section('Tripwires', faultLines(warnings)) : [NO_RULE_RUN]),
-  ];
-}
-
-type RowValue = NonNullable<ReturnType<Row['get']>>;
-
-/** A value of a row: an address in angle brackets, a text in quotes, and any other value bare. */
-function valueText(value: RowValue): string {
-  if (value.termType === 'NamedNode') {
-    return `<${value.value}>`;
-  }
-  if (value.termType === 'BlankNode') {
-    return '(a part with no name)';
-  }
-  const isText = value.datatype.value === XSD_STRING || value.language !== '';
-  return isText ? `"${value.value}"` : value.value;
-}
-
-function rowLine(row: Row): string {
-  const values = [...row].map(([column, value]) => `?${column} ${valueText(value)}`);
-  return onOneLine(`- ${values.length === 0 ? '(no column has a value)' : values.join(' ')}`);
-}
-
-/** The rows of a query with their count, each on one line, in the order of the query. */
-export function printRows(rows: readonly Row[]): readonly string[] {
-  return [`Rows (${String(rows.length)})`, ...(rows.length === 0 ? ['none'] : rows.map(rowLine))];
+  const errors = section('Errors', faultLines(faults));
+  return rulesRan ? errors : [...errors, '', NO_RULE_RUN];
 }

@@ -1,0 +1,15 @@
+# Compares the state of each plan that has ended with the states of the plans that serve it.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState .
+  ?below plan:serves/plan:toPlan ?subject ;
+    plan:state ?state .
+  FILTER NOT EXISTS { ?state rdf:type/rdfs:subClassOf* plan:EndedState }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("This plan has ended, and ", STR(?below), " under it has not. End that one, or take it out.") AS ?message)
+}

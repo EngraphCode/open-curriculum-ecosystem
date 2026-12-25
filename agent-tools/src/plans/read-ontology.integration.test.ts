@@ -9,6 +9,7 @@ const FOLDER = `/repo/${ONTOLOGY_FOLDER}`;
 const files = {
   [`${FOLDER}/context.jsonld`]: '{}',
   [`${FOLDER}/planning.ttl`]: '',
+  [`${FOLDER}/rules.ttl`]: '',
   [`${FOLDER}/themes.ttl`]: '',
   [`${FOLDER}/shapes/shared.ttl`]: 'shared',
   [`${FOLDER}/shapes/parts/proofs.ttl`]: 'proofs',

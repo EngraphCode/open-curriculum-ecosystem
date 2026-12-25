@@ -1,0 +1,16 @@
+# Compares the repository of each place that a plan names with the repositories whose files were read.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:readFrom ?from ;
+    (((plan:hasDocument|plan:findsFirst|plan:updatesAfter)/plan:path)|(plan:hasCriterion/plan:hasProof/plan:runs)|(plan:hasStep/plan:script)|plan:writes|plan:path) ?where .
+  FILTER NOT EXISTS { ?subject plan:state/rdf:type/rdfs:subClassOf* plan:EndedState }
+  BIND(STRBEFORE(?where, "/") AS ?repository)
+  FILTER NOT EXISTS { ?run plan:readsFilesOf ?repository }
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("`", ?where, "` is in the repository `", ?repository, "`, whose files were not read. Mend the name, or run the command with `--files ", ?repository, "=<its checkout>`.") AS ?message)
+}

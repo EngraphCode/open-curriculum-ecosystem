@@ -1,0 +1,11 @@
+# Compares the proofs that a work plan puts in place first with its own.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:putsInPlaceFirst/plan:toProof ?proof .
+  FILTER NOT EXISTS { ?subject plan:hasCriterion/plan:hasProof ?proof }
+  BIND(sh:Violation AS ?severity)
+  BIND("Each `proof` in `proof_first` is one of the proofs of this same plan." AS ?message)
+}

@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 
+import type { FileMarks } from './content-mark.js';
 import type { PageFacts } from './page-facts.js';
 import type { PlanOrigin } from './types.js';
 
@@ -15,6 +16,7 @@ const KEYS = [
   'page_heading',
   'page_summary',
   'content_mark',
+  'substance_mark',
   'front_matter_characters',
   'id_before',
   'read_from',
@@ -27,6 +29,7 @@ const [
   PAGE_HEADING,
   PAGE_SUMMARY,
   CONTENT_MARK,
+  SUBSTANCE_MARK,
   FRONT_MATTER_CHARACTERS,
   ID_BEFORE,
   READ_FROM,
@@ -39,14 +42,14 @@ export function isProgramKey(key: string): boolean {
   return PROGRAM_KEYS.has(key);
 }
 
-type AddedValue = string | number | { [key: string]: AddedValue };
+type AddedValue = string | number | string[] | { [key: string]: AddedValue };
 
 /** What the program found out about one file. */
 export interface FileFacts {
   readonly origin: PlanOrigin;
   readonly page: PageFacts;
-  /** What changes when the text does. */
-  readonly mark: string;
+  /** What changes when the text does, and when what it asks for does. */
+  readonly marks: FileMarks;
   readonly frontMatterCharacters: number;
   /** The id that the file had before, where the caller knows of one. */
   readonly idBefore?: string;
@@ -69,7 +72,7 @@ export function addedByProgram(facts: FileFacts): Record<string, AddedValue> {
 
 function aboutPlan({
   page,
-  mark,
+  marks,
   frontMatterCharacters,
   idBefore,
 }: FileFacts): Record<string, AddedValue> {
@@ -78,7 +81,8 @@ function aboutPlan({
     [LINES]: page.lines,
     [CHARACTERS]: page.characters,
     [PAGE_SUMMARY]: page.summary,
-    [CONTENT_MARK]: mark,
+    [CONTENT_MARK]: marks.content,
+    [SUBSTANCE_MARK]: [...marks.substance],
     [FRONT_MATTER_CHARACTERS]: frontMatterCharacters,
     ...(idBefore === undefined ? {} : { [ID_BEFORE]: idBefore }),
   };

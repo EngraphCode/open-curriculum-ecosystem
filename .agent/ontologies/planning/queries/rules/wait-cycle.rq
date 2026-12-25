@@ -1,0 +1,15 @@
+# Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:waitsFor/plan:toPlan ?first .
+  ?first (
+    (plan:waitsFor/plan:toPlan)
+    |(plan:serves/plan:toPlan/plan:waitsFor/plan:toPlan)
+    |(^plan:toPlan/^plan:serves)
+  )* ?subject .
+  BIND(sh:Violation AS ?severity)
+  BIND("This plan waits, in the end, for itself, so it can never start. Take out one of the `waits_for` on the way round." AS ?message)
+}

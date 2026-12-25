@@ -1,0 +1,17 @@
+# Compares the kind of each proof with whether it names the file that is run.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:hasCriterion/plan:hasProof ?proof .
+  ?proof plan:proofKind ?kind .
+  BIND(?kind IN (plan:test, plan:lint, plan:tool) AS ?run)
+  BIND(EXISTS { ?proof plan:runs ?file } AS ?given)
+  FILTER((?given && !?run) || (?run && !?given && EXISTS {
+    VALUES ?level { plan:WorkPlan plan:JobCard }
+    ?subject a ?level
+  }))
+  BIND(sh:Violation AS ?severity)
+  BIND("In a work plan and a job card, a proof of kind `test`, `lint` or `tool` names in `runs` the file that is run. An `observation` and a `human judgement` run none, at any level." AS ?message)
+}

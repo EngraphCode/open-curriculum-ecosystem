@@ -4,8 +4,6 @@
  * @packageDocumentation
  */
 
-import path from 'node:path';
-
 import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
@@ -24,10 +22,11 @@ export interface Root {
   readonly folder: string;
 }
 
-/** Plans, and the name of every repository read, one that holds no plan among them. */
+/** Plans and decision records, and the name of every repository read, one that holds no plan among them. */
 export interface PlanSet {
   readonly repositories: readonly string[];
   readonly plans: readonly PlanText[];
+  readonly records: readonly PlanText[];
 }
 
 /** Letters, digits, hyphens, dots and underscores, starting with a letter or a digit. */
@@ -38,7 +37,7 @@ function badName(message: string): Result<never, ReadError> {
 }
 
 /** Refuse names that cannot end a repository's address, and a name given twice. */
-export function judgeNames(repositories: readonly string[]): Result<undefined, ReadError> {
+function judgeNames(repositories: readonly string[]): Result<undefined, ReadError> {
   const seen = new Set<string>();
   for (const name of repositories) {
     if (!REPOSITORY_NAME.test(name)) {
@@ -102,7 +101,7 @@ async function readRoot(
 export async function readRoots(
   roots: readonly Root[],
   fileSystem: PlanFileSystem,
-): Promise<Result<PlanSet, ReadError>> {
+): Promise<Result<Pick<PlanSet, 'plans' | 'repositories'>, ReadError>> {
   const repositories = roots.map(({ repository }) => repository);
   const names = judgeNames(repositories);
   if (!names.ok) {
@@ -117,19 +116,4 @@ export async function readRoots(
     plans.push(...read.value);
   }
   return ok({ repositories, plans });
-}
-
-/** Read each folder in a folder as the root of a repository of that name. */
-export async function readRepositories(
-  folder: string,
-  fileSystem: PlanFileSystem,
-): Promise<Result<PlanSet, ReadError>> {
-  const entries = await readFolder(fileSystem, folder);
-  if (!entries.ok) {
-    return entries;
-  }
-  const roots = entries.value
-    .filter(({ isDirectory }) => isDirectory)
-    .map(({ name }) => ({ repository: name, folder: path.join(folder, name) }));
-  return readRoots(roots, fileSystem);
 }

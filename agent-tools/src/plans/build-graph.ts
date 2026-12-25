@@ -6,7 +6,6 @@
 
 import { posix } from 'node:path';
 
-import { namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import {
   loadFrontMatter,
@@ -17,18 +16,17 @@ import { parseTurtle } from '@oaknational/graph-ingest/turtle';
 import type { RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { fileFacts } from './file-facts.js';
 import type { TextFile } from './file-system.js';
+import type { PlaceFinder } from './find-places.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
+import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
+import { classesOfParts, partFacts, runFacts } from './run-facts.js';
 import {
   PLAN,
   PLAN_BASE,
-  PLAN_REPOSITORY,
-  RDF_TYPE,
   RDFS_LABEL,
-  RDFS_RANGE,
-  REPOSITORY_BASE,
+  RDFS_SUB_PROPERTY_OF,
   RULE_BASE,
   SHACL,
 } from './vocabulary.js';
@@ -38,8 +36,11 @@ import { wordsOf } from './words.js';
 export interface PlanningOntology {
   /** The text of the JSON-LD context. */
   readonly context: string;
+  /** The terms, the themes, and what is said of each rule. */
   readonly terms: readonly Quad[];
-  /** Every level-two heading that a page of any tier may have. */
+  /** The class of what stands under each relationship by which a plan holds a part. */
+  readonly classes: ReadonlyMap<string, string>;
+  /** Every level-two heading that a page of any level may have. */
   readonly headings: readonly string[];
   readonly shapes: readonly Quad[];
   readonly ruleQueries: readonly RuleQuery[];
@@ -57,6 +58,8 @@ export interface PlanningGraph {
   readonly quads: readonly Quad[];
   /** The file of every plan and of every part of one, by its value. */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
+  /** The address of each file's own plan or record, and of none of its parts. */
+  readonly wholes: ReadonlySet<string>;
   /** The word that a plan has for a property, by the property's address. */
   readonly words: ReadonlyMap<string, string>;
 }
@@ -79,15 +82,13 @@ export function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], 
   return ok(quads);
 }
 
-/** The labels of the properties whose value is a section of the page. */
+/** The label of each property that is a section of the page. */
 function headingsOf(terms: readonly Quad[]): readonly string[] {
   const sections = new Set(
     terms
       .filter(
         ({ predicate, object }) =>
-          predicate.value === RDFS_RANGE &&
-          object.termType === 'NamedNode' &&
-          object.value === `${PLAN}Section`,
+          predicate.value === RDFS_SUB_PROPERTY_OF && object.value === `${PLAN}section`,
       )
       .map(({ subject }) => subject.value),
   );
@@ -110,15 +111,18 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Ont
     return terms;
   }
   const shapes = readTurtle(files.shapes);
-  return shapes.ok
-    ? ok({
-        context: files.context.text,
-        terms: terms.value,
-        headings: headingsOf(terms.value),
-        shapes: shapes.value,
-        ruleQueries: files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE)),
-      })
-    : shapes;
+  if (!shapes.ok) {
+    return shapes;
+  }
+  const ruleQueries = files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE));
+  return ok({
+    context: files.context.text,
+    terms: [...terms.value, ...ruleFacts(shapes.value, ruleQueries), markFact(files.versioned)],
+    classes: classesOfParts(terms.value),
+    headings: headingsOf(terms.value),
+    shapes: shapes.value,
+    ruleQueries,
+  });
 }
 
 /** Whether there is any rule, without which a check would find nothing wrong. */
@@ -135,40 +139,42 @@ export function ruleName(address: string): string {
 
 /** Every rule by its name: each query, and each shape with an address and a message of its own. */
 export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly string[] {
-  const ofShapes = shapes.flatMap(({ subject, predicate }) =>
-    predicate.value === `${SHACL}message` && subject.termType === 'NamedNode'
-      ? [subject.value]
-      : [],
+  return [...new Set([...ruleQueries.map(({ rule }) => rule), ...rulesInShapes(shapes)])].map(
+    ruleName,
   );
-  return [...new Set([...ruleQueries.map(({ rule }) => rule), ...ofShapes])].map(ruleName);
 }
 
 /**
- * Make one graph of the plans, the file of each, the terms of the ontology, and a
- * statement for each repository read, so that one with no plan is in the graph too.
+ * Make one graph of the plans, the decision records, the terms of the ontology, and what the
+ * program finds out about the run.
  *
  * While any file cannot be read there is no graph: the error is every fault of
  * every file.
  */
 export async function buildGraph(
-  { plans, repositories }: PlanSet,
-  { context, headings, terms }: PlanningOntology,
+  { plans, records, repositories }: PlanSet,
+  { classes, context, headings, terms }: PlanningOntology,
+  places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly FrontMatterError[]>> {
-  const loaded = await loadFrontMatter(plans, { context, headings, base: PLAN_BASE });
+  const files = [...plans, ...records];
+  const loaded = await loadFrontMatter(files, { context, headings, base: PLAN_BASE });
   if (!loaded.ok) {
     return loaded;
   }
   const { quads, origins } = loaded.value;
-  const roots = repositories.map((repository) =>
-    quad(
-      namedNode(`${REPOSITORY_BASE}${repository}`),
-      namedNode(RDF_TYPE),
-      namedNode(PLAN_REPOSITORY),
-    ),
-  );
   return ok({
-    quads: [...terms, ...roots, ...quads, ...fileFacts(quads, origins)],
+    quads: [
+      ...terms,
+      ...(await runFacts(quads, repositories, places)),
+      ...quads,
+      ...partFacts(quads, classes),
+    ],
     origins,
+    wholes: new Set(
+      quads
+        .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)
+        .map(({ subject }) => subject.value),
+    ),
     words: wordsOf(context),
   });
 }

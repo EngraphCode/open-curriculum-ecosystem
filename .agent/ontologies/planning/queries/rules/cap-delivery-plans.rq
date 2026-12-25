@@ -1,0 +1,19 @@
+# Counts the delivery plans that serve each strategic plan, whatever their state.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject (COUNT(DISTINCT ?one) AS ?count)
+    WHERE {
+      ?subject a plan:StrategicPlan .
+      ?one plan:serves/plan:toPlan ?subject ;
+        a plan:DeliveryPlan .
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?count > 4)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("There are ", STR(?count), " delivery plans in this strategic plan, and the most is 4. Split it along its concepts into at least two, each with a result of its own.") AS ?message)
+}

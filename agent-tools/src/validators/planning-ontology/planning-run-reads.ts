@@ -6,9 +6,9 @@
  * tsx does when it runs it: a type-only import is left out, and a workspace
  * package is not followed, since the task builds those first (`^build`). Then the
  * command itself is run over a file system that writes down what is asked of it.
- * No case is judged in that run, which takes a second in place of minutes: it
- * reads everything before it judges the first case, and it is given every
- * `case.json` as empty and no list of parts, so each case ends where it starts.
+ * No case is judged in that run, which takes a second in place of a minute: it
+ * reads everything before it judges the first case, and it is given every file of
+ * cases with no case in it.
  *
  * The second answer is whole only while the run opens files through
  * `src/plans/file-system.ts` alone. So each import that esbuild does not follow
@@ -25,15 +25,17 @@ import { err, map, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries, typeSafeKeys } from '@oaknational/type-helpers';
 import { build } from 'esbuild';
 
+import { CASES_FOLDER, runCasesCommand } from '../../plans/cases/cases-command.js';
 import type { CommandResult } from '../../plans/command-result.js';
 import { nodeFileSystem, type PlanFileSystem } from '../../plans/file-system.js';
-import { EXPECTATION } from '../../plans/read-case.js';
-import { ALL_CASES_FOLDER, CASE_FOLDERS } from '../../plans/read-cases.js';
-import { runValidateCommand } from '../../plans/validate-command.js';
 
 const ENTRY = 'agent-tools/src/validators/planning-ontology/validate-planning-ontology.ts';
 const FILE_SYSTEM = 'agent-tools/src/plans/file-system.ts';
-const PARTS_FOLDER = `${ALL_CASES_FOLDER}/${CASE_FOLDERS.parts}`;
+/** The files of cases, each with nothing in it, by the start of their paths. */
+const EMPTIED: readonly (readonly [string, string])[] = [
+  [`${CASES_FOLDER}/rules/`, '{"cases":[]}'],
+  [`${CASES_FOLDER}/prints.json`, '{"prints":[]}'],
+];
 
 /**
  * What starts the run, before any of its own code: the script and the module type
@@ -127,13 +129,13 @@ function writingDown(
   };
   return {
     readdir: async (folder) => {
-      const isParts = note(folder) === PARTS_FOLDER;
-      const entries = await fileSystem.readdir(folder);
-      return isParts ? [] : entries;
+      note(folder);
+      return fileSystem.readdir(folder);
     },
     readFile: async (file) => {
-      note(file);
-      return path.basename(file) === EXPECTATION ? '' : fileSystem.readFile(file);
+      const place = note(file);
+      const emptied = EMPTIED.find(([start]) => place.startsWith(start));
+      return emptied === undefined ? fileSystem.readFile(file) : emptied[1];
     },
   };
 }
@@ -143,8 +145,7 @@ export function placesOf(
   { exitCode, errors }: CommandResult,
   asked: ReadonlySet<string>,
 ): Result<readonly string[], string> {
-  // 1 is what an unjudged case gives. With 2 the run stopped before it had read everything, and
-  // the last error says why: those before it are of the unjudged cases.
+  // 1 is what the want of any case gives. With 2 the run stopped before it had read everything.
   if (exitCode === 2) {
     return err(`the planning cases could not be read: ${errors.at(-1) ?? 'no reason given'}`);
   }
@@ -161,7 +162,7 @@ export async function findOpened(
   fileSystem: PlanFileSystem,
 ): Promise<Result<readonly string[], string>> {
   const asked = new Set<string>();
-  const result = await runValidateCommand({
+  const result = await runCasesCommand({
     argv: [],
     cwd: repoRoot,
     fileSystem: writingDown(repoRoot, fileSystem, asked),

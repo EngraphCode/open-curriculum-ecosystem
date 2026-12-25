@@ -1,9 +1,0 @@
-Not ready (4)
-- Labels that carry the light (alpha/work-plans/work-plan-4.md)
-  - waits for The search itself (alpha/work-plans/work-plan-2.md): the three steps as the search uses them
-- Give back the soil of the older packets (alpha/work-plans/work-plan-6.md)
-  - no agreed plan above it lets it start
-- Send one message (beta/work-plans/work-plan-11.md)
-  - no agreed plan above it lets it start
-- Take the exposed reader out of the packets (beta/work-plans/work-plan-14.md)
-  - no agreed plan above it lets it start

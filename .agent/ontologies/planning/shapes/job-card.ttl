@@ -1,0 +1,74 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What a job card holds.
+
+rule:job-card-serves a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5d-73ad-a398-00fc2cb7588e" ;
+  rdfs:comment "Counts what the plan serves, and reads the level of it." ;
+  sh:targetClass plan:JobCard ;
+  sh:node [ sh:property
+    [ sh:path plan:serves ; sh:minCount 1 ; sh:maxCount 1 ] ,
+    [ sh:path ( plan:serves plan:toPlan ) ; sh:class plan:WorkPlan ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "`serves` has one entry, whose `plan` is the `id` of one work plan." .
+
+rule:job-card-estimate-minutes a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5d-7a13-8df1-e12a19cc5e7a" ;
+  rdfs:comment "Compares the number in `estimate_minutes` with its limits." ;
+  sh:targetClass plan:JobCard ;
+  sh:path plan:estimateMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 2 ;
+  sh:severity sh:Violation ;
+  sh:message "`estimate_minutes` is one whole number from 1 to 2, without quotes. A longer job is split into more cards." .
+
+rule:job-card-writes a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5d-7ddf-a120-0608e584c14b" ;
+  rdfs:comment "Reads the form of each place that the card changes." ;
+  sh:targetClass plan:JobCard ;
+  sh:path plan:writes ; sh:pattern "^[A-Za-z0-9][A-Za-z0-9._-]*/(?!/)(?!.*//)(?![.]{1,2}(?:/|$))(?!.*/[.]{1,2}(?:/|$))[^\\s*?]*$" ;
+  sh:severity sh:Violation ;
+  sh:message "`writes` names each file or folder that the card changes, as the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`. A card that changes nothing leaves it out." .
+
+rule:job-card-steps a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5d-78fb-b261-facd030b2842" ;
+  rdfs:comment "Counts the steps, and those in which something is recognised." ;
+  sh:targetClass plan:JobCard ;
+  sh:node [ sh:property
+    [ sh:path plan:hasStep ; sh:minCount 1 ] ,
+    [ sh:path ( plan:hasStep plan:recognises ) ; sh:minCount 1 ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "A job card has `steps`, and at least one of them has `recognises`. A list of steps with nothing to recognise is a script: write the script." .
+
+rule:job-card-criteria a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5d-7795-bac6-60c0e6968222" ;
+  rdfs:comment "Counts the criteria of the plan." ;
+  sh:targetClass plan:JobCard ;
+  sh:path plan:hasCriterion ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
+
+rule:job-card-section-who-gains a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5e-75e3-be15-ad1e72f41f91" ;
+  rdfs:comment "Reads the text under `## Who gains`." ;
+  sh:targetClass plan:JobCard ;
+  sh:path plan:whoGains ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## Who gains`, with each user and what they can then do under it." .
+
+rule:job-card-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5e-7fa0-bbbe-ee8b87cb990c" ;
+  rdfs:comment "Compares each field and heading of the job card with the ones that it may have." ;
+  sh:targetClass plan:JobCard ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:title plan:hasVersion
+    plan:hasTheme plan:serves plan:estimateMinutes plan:writes plan:hasStep plan:hasCriterion plan:hasStoppingCriterion plan:hasDecisionRecord plan:hasDocument
+    plan:whoGains
+    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount plan:contentMark plan:substanceMark plan:idBefore plan:readFrom plan:filePath
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This job card has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to." .

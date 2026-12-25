@@ -6,19 +6,18 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import { contentMark } from './content-mark.js';
+import { contentMark, substanceMarks, type FileMarks } from './content-mark.js';
 import { readPageFacts, type PageFacts } from './page-facts.js';
 import { readFields } from './read-fields.js';
+import { MARK, splitFile, type SplitFile } from './split-file.js';
 import type { FrontMatterMap, PlanFault } from './types.js';
 
 export interface PlanFileParts {
   readonly frontMatter: FrontMatterMap;
   readonly page: PageFacts;
-  readonly mark: string;
+  readonly marks: FileMarks;
   readonly frontMatterCharacters: number;
 }
-
-const MARK = '---';
 
 /**
  * Read a file that opens with front matter. Line endings are made one kind
@@ -32,34 +31,31 @@ export function readFrontMatter(
   text: string,
   headings: readonly string[] | undefined,
 ): Result<PlanFileParts, readonly PlanFault[]> {
-  const lines = text.replaceAll(/\r\n?/gu, '\n').split('\n');
-  if (lines[0]?.trimEnd() !== MARK) {
+  const file = splitFile(text);
+  if (!file.isOpened) {
     const message = `The first line must be ${MARK}, with nothing before it, not even a byte order mark.`;
     return err([{ name: 'no-front-matter', message }]);
   }
-  const end = lines.findIndex((line, index) => index > 0 && line.trimEnd() === MARK);
-  if (end === -1) {
+  if (file.end === -1) {
     const message = `The front matter has no closing ${MARK} line.`;
     return err([{ name: 'bad-front-matter', message }]);
   }
-  return readBetween(lines, end, headings);
+  return readParts(file, headings);
 }
 
-/** Read the fields that stand before the closing mark, and the page after it. */
-function readBetween(
-  lines: readonly string[],
-  end: number,
+function readParts(
+  file: SplitFile,
   headings: readonly string[] | undefined,
 ): Result<PlanFileParts, readonly PlanFault[]> {
-  const typed = lines.slice(1, end);
+  const { lines, end, typed } = file;
   const fields = readFields(typed.join('\n'), headings ?? []);
   const page = readPage(lines, end + 1, headings);
   if (!fields.ok || !page.ok) {
     return err([...(fields.ok ? [] : fields.error), ...(page.ok ? [] : page.error)]);
   }
-  const mark = contentMark(typed, lines.slice(end + 1));
+  const marks = { content: contentMark(file), substance: substanceMarks(file) };
   const frontMatterCharacters = Array.from(typed.join('\n')).length;
-  return ok({ frontMatter: fields.value, page: page.value, mark, frontMatterCharacters });
+  return ok({ frontMatter: fields.value, page: page.value, marks, frontMatterCharacters });
 }
 
 /** Read the page, which starts on the line after the closing mark. */

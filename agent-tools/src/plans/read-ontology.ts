@@ -1,12 +1,12 @@
 /**
- * The files of the ontology: its context, its terms, its themes, and its rules.
+ * The files of the ontology: its context, its terms, its rules, and the themes.
  *
  * @packageDocumentation
  */
 
 import path from 'node:path';
 
-import { err, ok, type Result } from '@oaknational/result';
+import { ok, type Result } from '@oaknational/result';
 
 import {
   LEFT_BY_MACOS,
@@ -29,8 +29,10 @@ interface RuleFiles {
 /** The files of the ontology, as text. */
 export interface OntologyFiles extends RuleFiles {
   readonly context: TextFile;
-  /** The file of terms, then the lists of themes. Each is read by itself, as Turtle. */
+  /** The file of terms, what is said of the rules, and the themes. Each is read by itself, as Turtle. */
   readonly terms: readonly TextFile[];
+  /** Every file whose text the version of the ontology is of. The themes are each repository's own. */
+  readonly versioned: readonly TextFile[];
 }
 
 /** Where the list of the repository's themes is, from its root. */
@@ -40,9 +42,6 @@ const SHAPES_ENDING = '.ttl';
 
 /** How the name of a file that holds one query ends. */
 export const QUERY_ENDING = '.rq';
-
-const isShapes = (name: string): boolean => name.endsWith(SHAPES_ENDING);
-const isQuery = (name: string): boolean => name.endsWith(QUERY_ENDING);
 
 /**
  * Read the files of one folder of rules, which has to be there: without it, everything would pass.
@@ -93,43 +92,32 @@ async function readByPath(
   return readOne(fileSystem, path.resolve(cwd, path.dirname(file)), path.basename(file));
 }
 
-/** Read the rules of these files alone: `.ttl` for shapes, `.rq` for a rule's query. */
-async function readRules(
-  files: readonly string[],
-  cwd: string,
+/** Read files of one folder by their names, and stop at the first that cannot be read. */
+async function readAll(
+  names: readonly string[],
   fileSystem: PlanFileSystem,
-): Promise<Result<RuleFiles, ReadError>> {
-  const read: TextFile[] = [];
-  for (const file of files) {
-    if (!isShapes(file) && !isQuery(file)) {
-      return err({
-        name: 'unreadable',
-        message: `${file} holds no rules: it is no .ttl and no .rq.`,
-      });
+  folder: string,
+): Promise<Result<readonly TextFile[], ReadError>> {
+  const files: TextFile[] = [];
+  for (const name of names) {
+    const file = await readOne(fileSystem, folder, name);
+    if (!file.ok) {
+      return file;
     }
-    const text = await readByPath(fileSystem, cwd, file);
-    if (!text.ok) {
-      return text;
-    }
-    read.push(text.value);
+    files.push(file.value);
   }
-  return ok({
-    shapes: read.filter((file) => isShapes(file.path)),
-    ruleQueries: read.filter((file) => isQuery(file.path)),
-  });
+  return ok(files);
 }
 
 /**
  * Read the ontology of the repository at `cwd`.
  *
- * @param ruleFiles - The files that hold the rules, in place of all of them.
  * @param themesPath - The file that lists the themes of each repository whose
  *   plans are read, from `cwd` or as a whole path, in place of the ontology's own.
  */
 export async function readOntologyFiles(
   cwd: string,
   fileSystem: PlanFileSystem,
-  ruleFiles?: readonly string[],
   themesPath: string = THEMES_PATH,
 ): Promise<Result<OntologyFiles, ReadError>> {
   const folder = path.join(cwd, ONTOLOGY_FOLDER);
@@ -137,18 +125,21 @@ export async function readOntologyFiles(
   if (!context.ok) {
     return context;
   }
-  const terms = await readOne(fileSystem, folder, 'planning.ttl');
-  if (!terms.ok) {
-    return terms;
+  const own = await readAll(['planning.ttl', 'rules.ttl'], fileSystem, folder);
+  if (!own.ok) {
+    return own;
   }
   const themes = await readByPath(fileSystem, cwd, themesPath);
   if (!themes.ok) {
     return themes;
   }
-  const rules = await (ruleFiles === undefined
-    ? readAllRules(cwd, fileSystem)
-    : readRules(ruleFiles, cwd, fileSystem));
+  const rules = await readAllRules(cwd, fileSystem);
   return rules.ok
-    ? ok({ context: context.value, terms: [terms.value, themes.value], ...rules.value })
+    ? ok({
+        context: context.value,
+        terms: [...own.value, themes.value],
+        versioned: [context.value, ...own.value, ...rules.value.shapes, ...rules.value.ruleQueries],
+        ...rules.value,
+      })
     : rules;
 }

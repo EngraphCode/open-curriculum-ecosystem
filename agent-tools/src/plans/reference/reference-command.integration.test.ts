@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { CommandResult } from '../command-result.js';
+import { LOADER_WORDS } from '../test-helpers/samples.js';
 import { treeOf } from '../test-helpers/tree.js';
 import { PLAN, RULE_BASE } from '../vocabulary.js';
 import { runReferenceCommand } from './reference-command.js';
@@ -26,20 +27,6 @@ const PREFIXES = `
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 `;
-
-/** The words for what the loader itself adds to a plan. */
-const LOADER_WORDS = {
-  id: '@id',
-  type: '@type',
-  page: '@nest',
-  lines: `${PLAN}lineCount`,
-  characters: `${PLAN}characterCount`,
-  page_heading: `${PLAN}pageHeading`,
-  page_summary: `${PLAN}pageHasSummary`,
-  held_in: { '@id': `${PLAN}heldIn`, '@type': '@id' },
-  empty: `${PLAN}empty`,
-  digest: `${PLAN}digest`,
-};
 
 const WORDS = {
   ...LOADER_WORDS,
@@ -62,12 +49,13 @@ const termsWith = ({
 plan:GardenPlan rdfs:subClassOf plan:Plan .
 plan:NotePlan rdfs:subClassOf plan:Plan .
 plan:title skos:definition "Its name." .
-plan:whyGrow rdfs:label "${label}" ; rdfs:range plan:Section ; skos:definition "${definition}" .
+plan:whyGrow rdfs:label "${label}" ; rdfs:subPropertyOf plan:section ; skos:definition "${definition}" .
 `;
 
 const ontology: Tree = {
   [`${ONTOLOGY}/context.jsonld`]: JSON.stringify({ '@context': WORDS }),
   [TERMS]: termsWith(),
+  [`${ONTOLOGY}/rules.ttl`]: '',
   [`${ONTOLOGY}/themes.ttl`]: '',
   [SHAPES]: `${PREFIXES}
 rule:garden-plan-no-other sh:targetClass plan:GardenPlan ; sh:closed true ;
@@ -105,7 +93,7 @@ async function treeWithTemplates(): Promise<Tree> {
   return { ...ontology, ...written };
 }
 
-/** The tree with the template of a note, of nineteen lines, changed. */
+/** The tree with the template of a note, of eighteen lines, changed. */
 async function withNote(change: (text: string) => string): Promise<Tree> {
   const tree = await treeWithTemplates();
   return { ...tree, [`/repo/${NOTE}`]: change(tree[`/repo/${NOTE}`] ?? '') };
@@ -118,11 +106,11 @@ describe('the comparison of the templates with the ontology', () => {
       line: 9,
       change: (text: string) => text.replace('name', 'nane'),
     },
-    { what: 'one line more at the end', line: 21, change: (text: string) => `${text}More.\n` },
-    { what: 'no end to its last line', line: 20, change: (text: string) => text.trimEnd() },
+    { what: 'one line more at the end', line: 20, change: (text: string) => `${text}More.\n` },
+    { what: 'no end to its last line', line: 19, change: (text: string) => text.trimEnd() },
     {
       what: 'its last line gone',
-      line: 20,
+      line: 19,
       change: (text: string) => text.replace(/-->\n$/u, ''),
     },
   ];
@@ -157,7 +145,7 @@ describe('the comparison of the templates with the ontology', () => {
 
     expect(errors).toStrictEqual([
       expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line 1.`),
-      expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 21.`),
+      expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 20.`),
     ]);
   });
 

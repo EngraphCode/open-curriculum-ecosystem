@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "rule": "decision-record-title",
+      "refused": [
+        {
+          "at": [
+            "example/0001-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/0001-by-name.md",
+              "from": "title: Tools stand by name\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/0001-by-name.md",
+            "from": "title: Tools stand by name\n",
+            "to": "title: Tools stand in the order of their names\n"
+          },
+          {
+            "in": "example/0001-by-name.md",
+            "from": "# Tools stand by name\n",
+            "to": "# Tools stand in the order of their names\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "decision-record-no-other",
+      "refused": [
+        {
+          "at": [
+            "example/0001-by-name.md"
+          ],
+          "changes": [
+            {
+              "in": "example/0001-by-name.md",
+              "from": "title: Tools stand by name\n",
+              "to": "title: Tools stand by name\nkind: new work\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/0001-by-name.md",
+            "from": "## Decision",
+            "to": "## Context\n\nMany tools.\n\n## Decision"
+          }
+        ]
+      ]
+    }
+  ]
+}

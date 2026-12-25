@@ -1,0 +1,28 @@
+# What each open work plan cannot run beside. One row for each other plan:
+#
+# - `waits`: it, or its delivery plan, waits for a plan that is not done;
+# - `conflicts`: it, or its delivery plan, conflicts with an open work plan or with that one's delivery plan.
+#   One plan states a conflict, and it is read from both.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT DISTINCT ?plan ?title ?reason ?other ?otherTitle
+WHERE {
+  {
+    ?plan a plan:WorkPlan ;
+      plan:state plan:open ;
+      (plan:serves/plan:toPlan)?/plan:waitsFor/plan:toPlan ?other .
+    FILTER NOT EXISTS { ?other plan:state plan:done }
+    BIND("waits" AS ?reason)
+  } UNION {
+    ?plan a plan:WorkPlan ;
+      plan:state plan:open ;
+      (plan:serves/plan:toPlan)?/((plan:conflictsWith/plan:toPlan)|(^plan:toPlan/^plan:conflictsWith)) ?against .
+    ?other a plan:WorkPlan ;
+      plan:state plan:open ;
+      (plan:serves/plan:toPlan)? ?against .
+    BIND("conflicts" AS ?reason)
+  }
+  ?plan plan:title ?title .
+  ?other plan:title ?otherTitle .
+}
+ORDER BY ?plan ?reason ?other

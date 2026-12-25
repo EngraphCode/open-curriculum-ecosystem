@@ -1,0 +1,12 @@
+# Compares the version of each plan with those of all the others.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:hasVersion ?version .
+  ?other plan:hasVersion ?version .
+  FILTER(?subject != ?other)
+  BIND(sh:Violation AS ?severity)
+  BIND("Another plan has the same `version`. Run `pnpm agent-tools:plans --stamp` with the same roots." AS ?message)
+}

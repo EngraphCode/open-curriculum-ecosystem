@@ -73,7 +73,7 @@ export function readFields(
     return err([{ name: 'bad-front-matter', message }]);
   }
   const walk: Walk = { yaml, lineOf, headings: new Set(headings), keys: [], faults: [] };
-  const fields = readMap(contents, walk);
+  const fields = readMap(contents, walk, false);
   refuseHashTexts(walk);
   return walk.faults.length === 0 ? ok(fields) : err(walk.faults);
 }
@@ -91,7 +91,10 @@ function refuseHashTexts(walk: Walk): void {
   }
 }
 
-function readMap(map: YAMLMap, walk: Walk): FrontMatterMap {
+/** What only a whole file says of itself: the program works out what each part of it is. */
+const OF_THE_FILE = 'type';
+
+function readMap(map: YAMLMap, walk: Walk, isPart: boolean): FrontMatterMap {
   const seen = new Set<string>();
   const fields: FrontMatterField[] = [];
   for (const pair of map.items) {
@@ -101,6 +104,9 @@ function readMap(map: YAMLMap, walk: Walk): FrontMatterMap {
     }
     if (seen.has(holder.key)) {
       refuse(walk, 'bad-front-matter', holder, 'is typed twice');
+    }
+    if (isPart && holder.key === OF_THE_FILE) {
+      refuse(walk, 'program-key', holder, 'belongs to the file alone: leave it out here');
     }
     seen.add(holder.key);
     const value = readNode(pair.value, holder, walk);
@@ -152,7 +158,7 @@ function readNode(node: unknown, field: Holder, walk: Walk): FrontMatterNode | u
     return undefined;
   }
   if (isMap(node)) {
-    return readMap(node, walk);
+    return readMap(node, walk, true);
   }
   if (isSeq(node)) {
     const items = node.items.map((item) => readNode(item, holder, walk));

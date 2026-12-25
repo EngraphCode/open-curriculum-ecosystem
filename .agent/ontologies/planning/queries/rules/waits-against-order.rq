@@ -1,0 +1,22 @@
+# Compares the place of what a plan waits for with its own, in the order of the parent of both.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject plan:waitsFor/plan:toPlan ?other .
+  FILTER(EXISTS {
+    ?subject plan:serves/plan:toPlan ?above ; plan:place ?own .
+    ?other plan:serves/plan:toPlan ?above ; plan:place ?place .
+    FILTER(?place > ?own)
+  } || EXISTS {
+    ?delivery plan:hasStage ?early , ?late .
+    ?early plan:place ?one ; plan:hasPullRequest ?change .
+    ?late plan:place ?two ; plan:hasPullRequest ?later .
+    ?change plan:place ?first ; plan:carries/plan:toPlan ?subject .
+    ?later plan:place ?second ; plan:carries/plan:toPlan ?other .
+    FILTER(?two > ?one || (?two = ?one && ?second > ?first))
+  })
+  BIND(sh:Violation AS ?severity)
+  BIND("This plan waits for one that comes later in the order of their parent. Change the wait, or a `place`." AS ?message)
+}

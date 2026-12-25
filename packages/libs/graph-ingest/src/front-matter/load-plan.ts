@@ -66,7 +66,8 @@ export async function loadPlan(
     return err(early);
   }
   const quads = [...parsed.value.dataset];
-  return ok({ origin, quads, subjects: quads.map(({ subject }) => subject.value) });
+  const parts = plan.ids.parts.map((id) => context.base + id);
+  return ok({ origin, quads, subjects: [...quads.map(({ subject }) => subject.value), ...parts] });
 }
 
 /** Expand a plan with what the program adds. The fault is said only if no one field explains it. */

@@ -1,0 +1,222 @@
+{
+  "cases": [
+    {
+      "rule": "ontology-ids",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n",
+              "to": ""
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)",
+            "in no plan (https://example.org/oce/planning#appetite)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "01a2ae99-3b9c-74d5-9f3c-830acf20f080",
+              "to": "01a2ae99-3b9c-7339-ad5c-27acb400e852"
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "01a2ae99-3b9c-74d5-9f3c-830acf20f080",
+              "to": "10d08b81-8299-43fe-b03a-3dbfab1374af"
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-properties",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The address at which the critical advisory is published.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-0000-0000-0000\" .",
+              "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The address at which the critical advisory is published.\"@en ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-0000-0000-0000\" ."
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#advisory)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The address at which the critical advisory is published.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:range xsd:string ;\n  skos:example \"https://github.com/advisories/GHSA-0000-0000-0000\" .",
+              "to": "plan:advisory a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2ae99-3b9c-74d5-9f3c-830acf20f080\" ;\n  rdfs:label \"advisory\"@en ;\n  skos:definition \"The address at which the critical advisory is published.\"@en ;\n  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;\n  rdfs:comment \"None\" ;\n  skos:example \"https://github.com/advisories/GHSA-0000-0000-0000\" ."
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-version",
+      "refused": [
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "How early the work",
+              "to": "How soon the work"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-levels",
+      "refused": [
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  plan:maxLines 40 ;\n  plan:maxCharacters 2000 ;\n",
+              "to": "  plan:maxCharacters 2000 ;\n"
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "  plan:maxLines 40 ;\n  plan:maxCharacters 2000 ;\n",
+              "to": "  plan:maxLines 40 , 50 ;\n  plan:maxCharacters 2000 ;\n"
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ontology-rules",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules.ttl",
+              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Violation .",
+              "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  sh:severity sh:Violation ."
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#wait-cycle)"
+          ],
+          "changes": [
+            {
+              "ontology": "rules.ttl",
+              "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Violation .",
+              "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Warning ."
+            }
+          ],
+          "also": [
+            "ontology-version at all plans"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

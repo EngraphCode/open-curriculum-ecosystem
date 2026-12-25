@@ -1,0 +1,19 @@
+# Counts the live delivery plans of each strategic plan.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject (COUNT(DISTINCT ?one) AS ?count)
+    WHERE {
+      ?one plan:serves/plan:toPlan ?subject ;
+        a plan:DeliveryPlan ;
+        plan:state plan:live .
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?count > 1)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("There are ", STR(?count), " delivery plans of this strategic plan with `state: live`, and the most is 1. End one before another goes live.") AS ?message)
+}

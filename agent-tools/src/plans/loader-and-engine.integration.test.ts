@@ -4,22 +4,14 @@ import { loadFrontMatter } from '@oaknational/graph-ingest/front-matter';
 import { openGraph } from '@oaknational/graph-validate';
 import { describe, expect, it } from 'vitest';
 
+import { LOADER_WORDS } from './test-helpers/samples.js';
+
 const TERM = 'https://example.test/plans#';
 const CONTEXT = {
   '@version': 1.1,
-  id: '@id',
-  type: '@type',
   serves: { '@id': `${TERM}serves`, '@type': '@id' },
   state: { '@id': `${TERM}state`, '@type': '@vocab' },
-  // What the loader adds to each plan by itself.
-  page: '@nest',
-  lines: `${TERM}lines`,
-  characters: `${TERM}characters`,
-  page_heading: `${TERM}pageHeading`,
-  page_summary: `${TERM}pageHasSummary`,
-  held_in: { '@id': `${TERM}heldIn`, '@type': '@id' },
-  empty: `${TERM}empty`,
-  digest: `${TERM}digest`,
+  ...LOADER_WORDS,
 };
 const OPTIONS = {
   context: JSON.stringify({ '@context': CONTEXT }),
@@ -29,7 +21,7 @@ const OPTIONS = {
 
 /** "refused" by the loader, or what the engine makes of the graph that the loader gives. */
 async function outcomeOf(field: string, value: string): Promise<string> {
-  const text = `---\nid: 11111111-1111-4111-8111-111111111111\n${field}: ${JSON.stringify(value)}\n---\n`;
+  const text = `---\nid: 01900000-0000-7000-8000-000000000001\n${field}: ${JSON.stringify(value)}\n---\n`;
   const loaded = await loadFrontMatter([{ repository: 'alpha', path: 'plan.md', text }], OPTIONS);
   if (!loaded.ok) {
     return 'refused';

@@ -1,0 +1,132 @@
+/** Proves when the run of the cases fails, and what it says, over a tree in memory. */
+
+import { describe, expect, it } from 'vitest';
+
+import type { CommandResult } from '../command-result.js';
+import { BAD_PROOF, caseFiles, CASES, ontologyTree, TWIN } from '../test-helpers/ontology-tree.js';
+import { treeOf } from '../test-helpers/tree.js';
+import { runCasesCommand } from './cases-command.js';
+
+const files = { ...ontologyTree, ...caseFiles };
+const RULES = `/repo/${CASES}/rules/proofs.json`;
+const PRINTS = `/repo/${CASES}/prints.json`;
+
+const run = async (
+  changed: Readonly<Record<string, string>>,
+  ...argv: readonly string[]
+): Promise<CommandResult> =>
+  runCasesCommand({ argv, cwd: '/repo', fileSystem: treeOf({ ...files, ...changed }) });
+
+/** The file of cases with one rule in it. */
+const casesOf = (
+  rule: string,
+  refused: unknown,
+  twins: unknown = TWIN,
+): Readonly<Record<string, string>> => ({
+  [RULES]: JSON.stringify({ cases: [{ rule, refused: [refused], twins: [twins] }] }),
+});
+
+describe('the run of the cases', () => {
+  it('ends with 0 where a rule refuses its case and nothing refuses the twin', async () => {
+    expect(await run(casesOf('proof-kind', BAD_PROOF), '--rule', 'proof-kind')).toStrictEqual({
+      exitCode: 0,
+      output: ['cases: OK (1 rules, 3 sets of plans).', 'themes: OK (1 as on the page).'],
+      errors: [],
+    });
+  });
+
+  it('names each rule, and each fault of the loader, that has no case', async () => {
+    const { exitCode, errors } = await run(casesOf('proof-kind', BAD_PROOF));
+
+    expect(exitCode).toBe(1);
+    expect(errors).toContain('agreed-later has no case');
+    expect(errors).toContain('no-front-matter has no case');
+    expect(errors).not.toContain('proof-kind has no case');
+  });
+
+  it.each<[string, Readonly<Record<string, string>>, string]>([
+    [
+      'a case that its rule lets pass',
+      casesOf('proof-kind', { ...BAD_PROOF, changes: TWIN }),
+      'proof-kind, refused 1, is not refused by proof-kind at alpha/work-plan.md',
+    ],
+    [
+      'a case that cannot be laid',
+      casesOf('proof-kind', {
+        ...BAD_PROOF,
+        changes: [{ in: 'alpha/work-plan.md', from: 'nowhere', to: 'b' }],
+      }),
+      'proof-kind, refused 1, cannot be run: alpha/work-plan.md has "nowhere" 0 times, and not once',
+    ],
+    [
+      'a case that is refused elsewhere',
+      casesOf('proof-kind', { ...BAD_PROOF, at: ['alpha/delivery-plan.md'] }),
+      'proof-kind, refused 1, is not refused by proof-kind at alpha/delivery-plan.md',
+    ],
+    [
+      'a case that another rule refuses too',
+      casesOf('proof-kind', {
+        ...BAD_PROOF,
+        changes: [
+          ...BAD_PROOF.changes,
+          { in: 'alpha/work-plan.md', from: '2026-01-01', to: '2026-02-01' },
+        ],
+      }),
+      'proof-kind, refused 1, is refused by agreed-later at alpha/work-plan.md',
+    ],
+    [
+      'a twin that is refused',
+      casesOf('proof-kind', BAD_PROOF, BAD_PROOF.changes),
+      'proof-kind, twin 1, is refused by proof-kind at alpha/work-plan.md',
+    ],
+    [
+      'cases of a rule that there is not',
+      casesOf('proof-kinds', BAD_PROOF),
+      'proof-kinds is no rule, or has its cases in two places',
+    ],
+    [
+      'a print that is not word for word',
+      {
+        [PRINTS]: JSON.stringify({
+          prints: [{ says: 'all is ready', changes: [], sections: { ready: ['Ready (2)'] } }],
+        }),
+      },
+      String.raw`The print in which all is ready has in ready: Ready (1)\n- Write the terms (alpha/work-plan.md)`,
+    ],
+  ])('ends with 1 for %s', async (_, changed, line) => {
+    const { exitCode, errors } = await run(changed);
+
+    expect(exitCode).toBe(1);
+    expect(errors).toContain(line);
+  });
+
+  it.each<[string, Readonly<Record<string, string>>, string]>([
+    ['a file of cases that is not in the form', { [RULES]: '{"cases":[{}]}' }, 'bad-case: '],
+    ['a file of cases that is no JSON', { [RULES]: '{' }, 'bad-case: '],
+    [
+      'a rule that is no Turtle',
+      { [`/repo/.agent/ontologies/planning/shapes/bad.ttl`]: 'a' },
+      'bad-turtle: ',
+    ],
+  ])('ends with 2 for %s', async (_, changed, said) => {
+    const { exitCode, errors } = await run(changed);
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toContain(said);
+  });
+
+  it('ends with 1 where the themes are not those of the page', async () => {
+    const { exitCode } = await run(
+      { '/repo/.agent/plans/impact-areas.md': '| A | B |\n| --- | --- |\n| `mud` | Wet |\n' },
+      '--rule',
+      'proof-kind',
+    );
+
+    expect(exitCode).toBe(1);
+  });
+
+  it('says how it is used, also for a flag that it does not know', async () => {
+    expect(await run({}, '--help')).toMatchObject({ exitCode: 0 });
+    expect((await run({}, '--bogus')).errors.join('\n')).toMatch(/Usage: /u);
+  });
+});

@@ -4,26 +4,17 @@
  */
 
 const PREFIX = 'PREFIX plan: <https://example.org/oce/planning#>';
-const NOTHING_BLOCKED = `${PREFIX}
-SELECT ?plan ?reason WHERE { ?plan plan:blockedBy ?reason }`;
 
 export const answerQueries: Readonly<Record<string, string>> = {
   'candidates.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:WorkPlan ; plan:title ?title }`,
-  'blocked-missing.rq': NOTHING_BLOCKED,
-  'blocked-ordering.rq': NOTHING_BLOCKED,
-  'blocked-pull-request.rq': NOTHING_BLOCKED,
-  'blocked-conflict.rq': NOTHING_BLOCKED,
+  'blocked.rq': `${PREFIX}
+SELECT ?plan ?title ?reason ?other ?otherTitle WHERE { ?plan plan:blockedBy ?reason }`,
   'live-plans.rq': `${PREFIX}
-SELECT ?plan ?title (1 AS ?open) (0 AS ?taken) (0 AS ?closed) WHERE {
+SELECT ?plan ?title (1 AS ?open) (0 AS ?done) (0 AS ?stopped) WHERE {
   ?plan a plan:DeliveryPlan ; plan:title ?title }`,
-  'taken.rq': `${PREFIX}
-SELECT ?plan ?title (CONCAT("Ash since ", STR(?at)) AS ?detail) (?at < <urn:value:now> AS ?longAgo) ?under
-WHERE { ?plan plan:takenAt ?at ; plan:title ?title ; plan:serves ?under }`,
-  'acting.rq': `${PREFIX}
+  'idle.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:StrategicPlan ; plan:title ?title }`,
-  'serves.rq': `${PREFIX}
-SELECT ?plan ?title ?top ?parent ?order WHERE {
-  ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent }
-  OPTIONAL { ?plan a plan:DeliveryPlan . BIND("restores" AS ?top) } }`,
+  'map.rq': `${PREFIX}
+SELECT ?plan ?title ?parent WHERE { ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent } }`,
 };

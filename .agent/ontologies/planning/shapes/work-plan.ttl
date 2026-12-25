@@ -1,0 +1,181 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What a work plan holds.
+
+rule:work-plan-state a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5a-730b-90ff-93f09e53418b" ;
+  rdfs:comment "Compares the state of the plan with the closed list of its level." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:state ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:WorkPlanState ;
+  sh:severity sh:Violation ;
+  sh:message "The `state` is one of: `open`, `done`, `stopped`." .
+
+rule:work-plan-kind a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5a-7d96-8292-d9d894d73597" ;
+  rdfs:comment "Compares the kind of the work with its closed list." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:workKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:WorkKind ;
+  sh:severity sh:Violation ;
+  sh:message "The `kind` is one of: `new work`, `critical advisory`, `bug fix`, `maintenance`." .
+
+rule:work-plan-parent a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5a-7caf-a315-9e2399bcc54e" ;
+  rdfs:comment "Compares the kind of the work with whether the plan serves or restores, and with whether it is agreed by itself." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:serves ; sh:minCount 1 ] ,
+      [ sh:path plan:hasAgreement ; sh:maxCount 0 ] ,
+      [ sh:path plan:restores ; sh:maxCount 0 ] ]
+    [ sh:property
+      [ sh:path plan:serves ; sh:maxCount 0 ] ,
+      [ sh:path plan:restores ; sh:minCount 1 ] ,
+      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix plan:maintenance ) ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A work plan has either `serves`, the delivery plan that it belongs to, or `restores`, for upkeep that is one work plan by itself, and not both. Only the second kind can have `agreed`." .
+
+rule:work-plan-serves a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5a-72e0-ad02-36eb22529f34" ;
+  rdfs:comment "Counts what the plan serves, and reads the level of it." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:node [ sh:property
+    [ sh:path plan:serves ; sh:maxCount 1 ] ,
+    [ sh:path ( plan:serves plan:toPlan ) ; sh:class plan:DeliveryPlan ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "`serves` has one entry, whose `plan` is the `id` of one delivery plan." .
+
+rule:work-plan-restores a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5b-75ce-a9af-ac07aa5d478d" ;
+  rdfs:comment "Counts what the plan restores, and reads the level of the plan that holds a criterion." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:node [ sh:property
+    [ sh:path plan:restores ; sh:maxCount 1 ] ,
+    [ sh:path ( plan:restores plan:toCriterion [ sh:inversePath plan:hasCriterion ] ) ; sh:class plan:StrategicPlan ] ] ;
+  sh:severity sh:Violation ;
+  sh:message "`restores` has one entry at most: the `criterion` of a strategic plan, or a `thing` in use, by its `id`." .
+
+rule:work-plan-advisory a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5b-7fd9-aa3b-13a4024c5255" ;
+  rdfs:comment "Compares the kind of the work with whether an advisory is given." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:restores ; sh:minCount 1 ] ,
+      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ,
+      [ sh:path plan:advisory ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^https://[^\\s]+$" ] ]
+    [ sh:not [ sh:property [ sh:path plan:restores ; sh:minCount 1 ] , [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory ) ] ] ; sh:property [ sh:path plan:advisory ; sh:maxCount 0 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A plan with `restores` and `kind: critical advisory` has exactly one `advisory`, a web address that starts with https://, and any other plan has none." .
+
+rule:work-plan-criteria a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5b-79f0-b160-af73d86195d3" ;
+  rdfs:comment "Counts the criteria of the plan." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:hasCriterion ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "It has at least one of `criteria`, with its `id`, its `text` and its `proofs`." .
+
+rule:work-plan-proof-first a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5b-7dfb-8428-d721b30530e5" ;
+  rdfs:comment "Counts the proofs that are put in place first." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:putsInPlaceFirst ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A work plan names in `proof_first` at least one of its proofs, the one that is put in place before the rest of the work." .
+
+rule:work-plan-estimate-minutes a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5b-76cc-be82-68d6b0eb50b1" ;
+  rdfs:comment "Compares the number in `estimate_minutes` with its limits." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:estimateMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 10 ;
+  sh:severity sh:Violation ;
+  sh:message "`estimate_minutes` is one whole number from 1 to 10, without quotes. Work that takes longer is split along its concepts into at least two work plans." .
+
+rule:work-plan-writes a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5b-75ad-9988-1d2247027e81" ;
+  rdfs:comment "Counts the places that the work changes, and reads the form of each." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:writes ; sh:minCount 1 ; sh:pattern "^[A-Za-z0-9][A-Za-z0-9._-]*/(?!/)(?!.*//)(?![.]{1,2}(?:/|$))(?!.*/[.]{1,2}(?:/|$))[^\\s*?]*$" ;
+  sh:severity sh:Violation ;
+  sh:message "`writes` names each file or folder that the work changes, as the repository, `/` and the path from there, with no pattern in it. A folder ends in `/`." .
+
+rule:work-plan-waits-for a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5c-7376-b02b-bbfb56c5012f" ;
+  rdfs:comment "Reads the level of each plan that the link leads to." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path ( plan:waitsFor plan:toPlan ) ; sh:class plan:WorkPlan ;
+  sh:severity sh:Violation ;
+  sh:message "The `plan` of each entry of `waits_for` is the `id` of another work plan." .
+
+rule:work-plan-shares-interface-with a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5c-7aaa-8d06-4aa08bd142c0" ;
+  rdfs:comment "Reads the level of each plan that the link leads to." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path ( plan:sharesInterfaceWith plan:toPlan ) ; sh:class plan:WorkPlan ;
+  sh:severity sh:Violation ;
+  sh:message "The `plan` of each entry of `shares_interface_with` is the `id` of another work plan." .
+
+rule:work-plan-conflicts-with a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5c-7cb3-a5e6-a0685a1b0bb4" ;
+  rdfs:comment "Reads the level of each plan that the link leads to." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path ( plan:conflictsWith plan:toPlan ) ; sh:class plan:WorkPlan ;
+  sh:severity sh:Violation ;
+  sh:message "The `plan` of each entry of `conflicts_with` is the `id` of another work plan." .
+
+rule:work-plan-section-job a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5c-7f22-8570-32c66197d889" ;
+  rdfs:comment "Reads the text under `## Job`." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:job ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## Job`, with what is to be done under it." .
+
+rule:work-plan-section-who-gains a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa5c-7dd2-b61f-7cb2facdac97" ;
+  rdfs:comment "Reads the text under `## Who gains`." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:whoGains ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "The page has the heading `## Who gains`, with each user and what they can then do under it." .
+
+rule:work-plan-find-first a sh:PropertyShape ;
+  dcterms:identifier "01a2aea3-12fd-7aee-bc82-4cc29d0cb6a8" ;
+  rdfs:comment "Counts the places that are read before the work." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:path plan:findsFirst ; sh:minCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "`find_first` lists each document that is read before the work starts, with its `id` and its `path`." .
+
+rule:work-plan-update-after a sh:NodeShape ;
+  dcterms:identifier "01a2aea3-12fe-735d-892e-cf62b7944c8e" ;
+  rdfs:comment "Compares the kind of the work with the number of places that are updated after it." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:or (
+    [ sh:property [ sh:path plan:updatesAfter ; sh:minCount 1 ] ]
+    [ sh:property
+      [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:bugFix ) ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "Work that changes how something works lists in `update_after` each file that is brought up to date once it is done. Only a bug fix and a critical advisory may leave it out." .
+
+rule:work-plan-no-other a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa5d-77a3-8d43-1be88285c4fd" ;
+  rdfs:comment "Compares each field and heading of the work plan with the ones that it may have." ;
+  sh:targetClass plan:WorkPlan ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:title plan:hasVersion
+    plan:hasTheme plan:state plan:why plan:reconsiderWhen plan:workKind plan:serves plan:restores plan:advisory plan:estimateMinutes plan:writes plan:hasDecision plan:findsFirst plan:putsInPlaceFirst plan:updatesAfter plan:hasCriterion plan:hasStoppingCriterion plan:waitsFor plan:sharesInterfaceWith plan:conflictsWith plan:hasAgreement plan:hasDecisionRecord plan:hasDocument
+    plan:job plan:whoGains
+    plan:summary plan:pageHeading plan:lineCount plan:characterCount plan:frontMatterCount plan:contentMark plan:substanceMark plan:idBefore plan:readFrom plan:filePath
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "This work plan has a field or a heading that belongs to another level. The template of its level has all that it may hold. Take the rest out, or put it in the plan that it belongs to." .

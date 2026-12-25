@@ -1,38 +1,19 @@
-# More than 3 delivery plans are live, counted once over every repository read. One that restores counts too.
-# This is a query so that its message names the plans: whoever has to end one must know which they are. At
-# two over, cap-live-in-all-by-two is an error beside it.
-#
-# The subject is the class, since no single plan is at fault. The names are sorted, so that the message is
-# the same each time.
+# Counts the live delivery plans over every repository read.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
-SELECT ?subject ?severity ?message
+SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   {
-    SELECT ?subject (COUNT(?plan) AS ?count) (GROUP_CONCAT(?name; separator="; ") AS ?names)
+    SELECT ?subject (COUNT(DISTINCT ?one) AS ?count)
     WHERE {
-      SELECT ?subject ?plan (MIN(?label) AS ?name)
-      WHERE {
-        VALUES ?subject { plan:DeliveryPlan }
-        ?plan a ?subject ;
-          plan:state plan:live .
-        OPTIONAL {
-          ?plan plan:title ?title .
-          FILTER(!isBlank(?title))
-        }
-        BIND(COALESCE(STR(?title), STR(?plan)) AS ?label)
-      }
-      GROUP BY ?subject ?plan
-      ORDER BY ?name ?plan
+      BIND(plan:DeliveryPlan AS ?subject)
+      ?one a ?subject ;
+        plan:state plan:live .
     }
     GROUP BY ?subject
   }
   FILTER(?count > 3)
-  BIND(sh:Warning AS ?severity)
-  BIND(CONCAT(
-    "At most 3 delivery plans have `state: live`, and there are ", STR(?count),
-    " over all the repositories read, counting those that restore: ", ?names,
-    ". Finish one before another goes live."
-  ) AS ?message)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("There are ", STR(?count), " live delivery plans over every repository read, and the most is 3. End one before another goes live.") AS ?message)
 }

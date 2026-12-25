@@ -4,13 +4,11 @@ import { blankNode, literal, namedNode, quad } from '@oaknational/graph-core/dat
 import { describe, expect, it } from 'vitest';
 
 import { placesOf } from './places.js';
-import { PLAN, RDF_FIRST, RDF_REST, RDF_TYPE, REPOSITORY_BASE } from './vocabulary.js';
+import { OWL_CLASS, PLAN, PLANNING, RDF_FIRST, RDF_REST, RDF_TYPE } from './vocabulary.js';
 
 const one = namedNode('https://example.org/oce/planning/one');
 const two = namedNode('https://example.org/oce/planning/two');
-const criterion = namedNode(`${one.value}#c1`);
-const wasRead = namedNode(`${REPOSITORY_BASE}alpha`);
-const onlyNamed = namedNode(`${REPOSITORY_BASE}ALPHA`);
+const criterion = namedNode('https://example.org/oce/planning/c1');
 const theme = namedNode('https://example.org/oce/theme/soil');
 const onlyCarried = namedNode('https://example.org/oce/theme/gone');
 const part = blankNode('part');
@@ -30,9 +28,7 @@ const graph = {
     quad(one, term('hasTheme'), theme),
     quad(two, term('hasTheme'), theme),
     quad(two, term('hasTheme'), onlyCarried),
-    quad(wasRead, namedNode(RDF_TYPE), term('Repository')),
-    quad(one, term('heldIn'), wasRead),
-    quad(one, term('repository'), onlyNamed),
+    quad(term('WorkPlan'), namedNode(RDF_TYPE), namedNode(OWL_CLASS)),
     quad(one, term('hasCriterion'), criterion),
     quad(criterion, term('hasProof'), part),
     quad(part, term('shows'), literal('it loads')),
@@ -42,6 +38,7 @@ const graph = {
     quad(cell, namedNode(RDF_REST), lastCell),
     quad(lastCell, namedNode(RDF_FIRST), literal('the last stage')),
   ],
+  wholes: new Set([one.value, two.value]),
   origins: new Map([
     [one.value, { repository: 'alpha', path: 'one.md' }],
     [criterion.value, { repository: 'alpha', path: 'one.md' }],
@@ -76,14 +73,10 @@ describe('placesOf', () => {
     [
       'a nameless part, by the field and the part with an address that hold it',
       part,
-      [{ place: 'alpha/one.md', part: '#c1', title: 'One', heldBy: 'proofs' }],
+      [{ place: 'alpha/one.md', part: 'c1', title: 'One', heldBy: 'proofs' }],
     ],
-    ['a repository that was read, by its name', wasRead, [{ place: 'alpha' }]],
-    [
-      'a repository that was only named, by the field that names it',
-      onlyNamed,
-      [{ place: 'alpha/one.md', title: 'One', heldBy: 'repository' }],
-    ],
+    ['a class, in all plans', term('WorkPlan'), [{ place: 'all plans' }]],
+    ['the run as a whole, in all plans', namedNode(PLANNING), [{ place: 'all plans' }]],
     [
       'a theme that the ontology describes, in no plan, though two plans carry it',
       theme,
@@ -97,7 +90,7 @@ describe('placesOf', () => {
     [
       'a part with an address, by its file and its id',
       criterion,
-      [{ place: 'alpha/one.md', part: '#c1' }],
+      [{ place: 'alpha/one.md', part: 'c1' }],
     ],
     ['a plan, by its file alone', one, [{ place: 'alpha/one.md' }]],
     [

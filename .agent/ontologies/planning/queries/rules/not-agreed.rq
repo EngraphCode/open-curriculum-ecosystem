@@ -1,0 +1,24 @@
+# Follows the path up from each live delivery plan, and from each open work plan that stands by itself, and looks for an agreement to it or to a delivery plan or strategic plan above it. A critical advisory on a thing in use needs none.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    ?subject a plan:DeliveryPlan ; plan:state plan:live .
+  } UNION {
+    ?subject a plan:WorkPlan ; plan:state plan:open ; plan:restores ?restored .
+  }
+  FILTER NOT EXISTS {
+    VALUES ?level { plan:WorkPlan plan:DeliveryPlan plan:StrategicPlan }
+    ?subject ((plan:serves/plan:toPlan)|(plan:restores/plan:toCriterion/^plan:hasCriterion))* ?above .
+    ?above a ?level ;
+      plan:hasAgreement/plan:agreedAt ?at .
+  }
+  FILTER NOT EXISTS {
+    ?subject plan:workKind plan:criticalAdvisory ;
+      plan:restores/plan:toThing ?thing .
+  }
+  BIND(sh:Violation AS ?severity)
+  BIND("Work goes on only under a delivery plan or a strategic plan that the human engineer has agreed. Upkeep of a thing in use that is no critical advisory needs his agreement to itself. Ask him, and write the time in `agreed` of the plan that he agreed." AS ?message)
+}

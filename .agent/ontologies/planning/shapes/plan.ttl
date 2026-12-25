@@ -1,0 +1,66 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# What holds for a plan at any of the six levels.
+
+rule:plan-title a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa54-76a1-9f44-9f4d7a0bc1c2" ;
+  rdfs:comment "Counts the titles of the plan." ;
+  sh:targetClass plan:Plan ;
+  sh:path plan:title ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "A plan has exactly one `title`, in words." .
+
+rule:plan-version a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa54-7bc7-82cd-7a8f1e16e3cd" ;
+  rdfs:comment "Counts the versions of the plan." ;
+  sh:targetClass plan:Plan ;
+  sh:path plan:hasVersion ; sh:minCount 1 ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A plan has exactly one `version`. Run `pnpm agent-tools:plans --stamp` with the same roots." .
+
+rule:plan-agreed a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa54-7672-a949-f385111813ab" ;
+  rdfs:comment "Counts the agreements to the plan." ;
+  sh:targetClass plan:Plan ;
+  sh:path plan:hasAgreement ; sh:maxCount 1 ;
+  sh:severity sh:Violation ;
+  sh:message "A plan has one `agreed` at most: the time of the agreement, and the version of what was agreed." .
+
+rule:plan-summary a sh:PropertyShape ;
+  dcterms:identifier "01a2ae9d-fa54-79c2-8c7b-2c0bf835b267" ;
+  rdfs:comment "Reads the text between the title and the first section." ;
+  sh:targetClass plan:Plan ;
+  sh:path plan:summary ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ;
+  sh:severity sh:Violation ;
+  sh:message "Under the title, and above the first `##`, stands a paragraph that says what the plan is, to a reader who has nothing else open: the change, why it matters, and how it will be done." .
+
+rule:plan-why a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa54-7cb5-a9a0-9935a5370168" ;
+  rdfs:comment "Compares the state of the plan with whether it has `why`." ;
+  sh:targetClass plan:Plan ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ,
+      [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ]
+    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ; sh:property [ sh:path plan:why ; sh:maxCount 0 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A plan with `state: stopped` or `state: retired` has exactly one `why`, and any other plan has none." .
+
+rule:plan-reconsider-when a sh:NodeShape ;
+  dcterms:identifier "01a2ae9d-fa54-7016-af4f-b1a7ec9b426d" ;
+  rdfs:comment "Compares the state of the plan with whether it has `reconsider_when`." ;
+  sh:targetClass plan:Plan ;
+  sh:or (
+    [ sh:property
+      [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ,
+      [ sh:path plan:reconsiderWhen ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] ]
+    [ sh:not [ sh:path plan:state ; sh:minCount 1 ; sh:class plan:DroppedState ] ; sh:property [ sh:path plan:reconsiderWhen ; sh:maxCount 0 ] ]
+  ) ;
+  sh:severity sh:Violation ;
+  sh:message "A plan with `state: stopped` or `state: retired` has exactly one `reconsider_when`, and any other plan has none." .

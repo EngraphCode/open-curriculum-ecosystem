@@ -1,0 +1,39 @@
+/**
+ * The ids of plans, and the versions of their texts.
+ *
+ * Both are UUIDs of version 7. A version carries the mark of the text that it is a version
+ * of, in the 60 bits that the form leaves to chance after its two fixed groups: so a text that
+ * has changed under its version can be told from the two alone.
+ *
+ * @packageDocumentation
+ */
+
+/** What an id is made from: the time, and a source of chance. */
+export interface Mint {
+  /** The time in milliseconds since 1970. */
+  readonly now: number;
+  /** Hexadecimal digits by chance, as many as are asked for. */
+  readonly digits: (count: number) => string;
+}
+
+const TIME_DIGITS = 12;
+
+/** The mark, in the digits of an id after its fourth hyphen and after the one digit that is fixed. */
+const MARK = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-8([0-9a-f]{3})-([0-9a-f]{12})$/u;
+
+/** A version of a text, from the mark of the text. */
+export function versionOf(mark: string, { now, digits }: Mint): string {
+  const time = now.toString(16).padStart(TIME_DIGITS, '0');
+  return `${time.slice(0, 8)}-${time.slice(8)}-7${digits(3)}-8${mark.slice(0, 3)}-${mark.slice(3)}`;
+}
+
+/** A new id. */
+export function newId(mint: Mint): string {
+  return versionOf(mint.digits(15), mint);
+}
+
+/** The mark that a version carries, or nothing where it is no version of a text. */
+export function markIn(version: string): string | undefined {
+  const [, first, rest] = MARK.exec(version) ?? [];
+  return first === undefined || rest === undefined ? undefined : `${first}${rest}`;
+}
