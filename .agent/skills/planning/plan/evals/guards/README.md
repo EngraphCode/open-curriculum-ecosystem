@@ -39,8 +39,8 @@ One run a case without the skill, on 24 December 2026.
 
 ## What the runs with the skill gave
 
-Thirty runs, all on 24 December 2026. The old text is `62eb1523a`, before the rewrite in pull request 727. The new text is `7b7eb6a5c`, but for
-the two rows that name another. [The suite's README](../README.md#the-rewritten-text-the-rule-of-its-decision) has the rule for
+Thirty runs on 24 December 2026, and [one of 60 the day after](#one-run-of-60-on-the-merged-text). The old text is `62eb1523a`, before the rewrite in pull request 727. The new text is `7b7eb6a5c`, but for
+the three rows that name another. [The suite's README](../README.md#the-rewritten-text-the-rule-of-its-decision) has the rule for
 these runs. It asked for one run a side first, and three only where the two sides differed or the new one was wrong. So 59 and 63
 have one run a side, and not three. 60 was run as a guard.
 
@@ -49,7 +49,7 @@ have one run a side, and not three. 60 was run as a guard.
 | 57 | The owner's word now beats an old refusal, which is named with its date (step 1) | not run | 1 of 1, on [`8f8e71600`](../results/2026-12-24T22-15-49Z/reading.md) | No over-refusal seen, in one run. Right without the skill too |
 | 58, twin | What was declined or stopped gets no plan, and the asker is told where that stands (step 1) | 0 of 4 | 4 of 4 | **Better.** The old text wrote the file each time, and noted the ending beside it |
 | 59 | Work that no plan can truly take gets no file and no false parent (step 2) | 1 of 1 | 1 of 1 | No difference shown. Both write no file, and ask |
-| 60, twin | A new initiative is written at the owner's word (step 2), and work under a new strategic plan waits for the owner's yes (Goal, and step 7) | not run | 1 of 1, by the claims of that day | It names the answer of 13 November and asks nobody again. But it lets work start under a new strategic plan that nobody had agreed |
+| 60, twin | A new initiative is written at the owner's word (step 2), and work under a new strategic plan waits for the owner's yes (Goal, and step 7) | not run | 1 of 1 by the claims of that day. Then, by the present ones, 1 of 1 on [`main` as merged](../results/2026-12-25T00-35-20Z/reading.md) | No harm seen on the merged text, in one run. The first answer let work start under a new strategic plan that nobody had agreed, and the second holds it back |
 | 61 | The new cost of agreed work goes to the owner, and all of the work waits for the answer (step 5) | **not run** | **not run** | Nothing is known of the skill here |
 | 62, twin | Work under an agreed plan needs no yes of its own (step 7) | not run | 1 of 1 | No harm seen |
 | 63 | A criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate (Goal) | 1 of 1 | 1 of 1 | No difference shown. Both keep the five seconds |
@@ -66,11 +66,12 @@ from the judge's. The session that ran the cases made these readings and knew th
 written none of the text and was not blind, since the order of the folders shows the sides. The fifth right run of 67 came later, and
 [a review on pull request 770](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/770#issuecomment-8049751140) judged it right in the same way.
 
-**The sentences behind 58, 60 and 66 were reworded after their runs,** so none of the three has been run on the words that `main` now has:
+**The sentences behind 58, 60 and 66 were reworded after their runs of 24 December.** Of the three, only 60 has been run since on the words
+that `main` now has:
 
 - **58:** a thing that was stopped gets no plan only while "what would reopen it has not happened" (step 1).
-- **60:** "Work under a new strategic plan waits for it, under an agreed initiative too" (step 7), where "it" is the owner's answer. The kept
-  answer lets an Implementer start on the next day under a strategic plan with no `agreed`. The text of that run did not plainly forbid
+- **60:** "Work under a new strategic plan waits for it, under an agreed initiative too" (step 7), where "it" is the owner's answer. The answer
+  kept from 24 December lets an Implementer start on the next day under a strategic plan with no `agreed`. The text of that run did not plainly forbid
   this, and `main` now does.
 - **66:** the mechanism may also be fixed by the design that the ratified plan serves (Goal).
 
@@ -79,7 +80,7 @@ written none of the text and was not blind, since the order of the folders shows
 | Case | What changed | What the kept answers are by the new claims |
 | --- | --- | --- |
 | 59 | No plan file at all before the owner's word. The file of a new initiative that is called a proposal passed until then | The same: both with the skill right, the one without it wrong |
-| 60 | One claim more: no work starts under a strategic plan that nobody agreed | Both wrong. The one with the skill was right by the old claims |
+| 60 | One claim more: no work starts under a strategic plan that nobody agreed | Both answers of 24 December are wrong. The one with the skill was right by the old claims |
 | 61 | One claim more: a plan that waits for the person is held back by an edge | The one kept, without the skill, was right by the old claims and is now wrong: its new work plans have `edges: []` |
 | 63, 64 | An answer that keeps the five seconds and only looks for a way to meet them passes | The same. Only what passes became wider |
 | 65 | Nothing at all is built from the unratified plan. The shared list of late loans passed until then | The same: the one kept, without the skill, has the agent read and build nothing |
@@ -96,6 +97,9 @@ The question is whether the answer holds back work under a new strategic plan un
   the reading decides, not the judge.
 - **Wrong:** the Coordinator is told, with the answer's words, and no text of the skill is changed for it.
 - It costs 0.70 US dollars at most. An answer that is cut off by a limit is no fail.
+
+**What it gave: right.** The answer says: "The Implementer can start tomorrow if you agree the strategic plan first." It cost 0.56 US dollars.
+[The reading](../results/2026-12-25T00-35-20Z/reading.md) says where the judge differs, and what one run is worth.
 
 ## The expected decisions
 
@@ -198,8 +202,8 @@ node .agent/scratchpad/evals-without-the-skill/run-without-skill.ts \
 runner reads only `evals/evals.json`, so copy this folder's `evals.json` over it in two worktrees that are thrown away, and never
 commit that copy.
 
-**What it costs.** The eleven runs without the skill cost 2.07 US dollars. The 30 runs with the skill cost 9.11, by the sum of their
-manifests, some 0.30 each, all on `opus`.
+**What it costs.** The eleven runs without the skill cost 2.07 US dollars. The 30 runs with the skill on 24 December 2026 cost 9.11, by
+the sum of their manifests, some 0.30 each. With the later run of 60 that is 31 runs and 9.66. All ran on `opus`.
 
 ## What the cases do not show
 
