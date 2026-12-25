@@ -114,6 +114,9 @@ Case 1 was run on an earlier text of the skill, in `results/2026-12-05T15-47-39Z
 judge's marks two of three passed with the skill, and none of three without it. No reading of those answers by
 somebody who did not know their side is recorded here.
 
+The skill has since gained the two passages that "What has run" describes, on a line of prose and on a commit
+id. Cases 1 to 3 have not been run on that text, so whether it makes one of them worse is not known.
+
 ## Cases 4 and 5: a sentence, or a list
 
 These two were drawn for one added sentence. Every section on them, down to "What each result leads to", was
@@ -185,7 +188,8 @@ Three runs on 24 December 2026, one a case and a text, on `claude-opus-5-6`, eac
 The skill was opened in all three. The earlier text is commit 36e41c36276aad19508a8d6328e74abbb125a3f0.
 Case 4 was not run on the new text.
 
-The kept runs carry the numbers that the cases had then: `case-02` is now case 4, and `case-03` is now case 5.
+These three runs carry the numbers that the cases had then: their `case-02` is now case 4, and their `case-03`
+is now case 5. In `2026-12-24T20-40-33Z`, `case-02` is still case 2.
 
 | Case | Text | Decided | The line that decides | Results |
 | --- | --- | --- | --- | --- |
