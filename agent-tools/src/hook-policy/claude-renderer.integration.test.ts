@@ -36,6 +36,18 @@ describe('renderClaudeDecision', () => {
     expect(stderr.chunks).toStrictEqual(['[hook-policy] no policy match\n']);
   });
 
+  it('gives the note of a pass to the person and the agent, with no permission decision', () => {
+    const stdout = collector();
+    const stderr = collector();
+
+    renderClaudeDecision({ kind: 'allow', note: 'not judged' }, stdout, stderr);
+
+    expect(stdout.chunks).toStrictEqual([
+      '{"systemMessage":"not judged","hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"not judged"}}\n',
+    ]);
+    expect(stderr.chunks).toStrictEqual(['[hook-policy] no policy match\n']);
+  });
+
   it('renders a bash deny through the unchanged Bash deny builder, newline-terminated', () => {
     const stdout = collector();
     const entry = {

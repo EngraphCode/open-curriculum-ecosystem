@@ -5,6 +5,7 @@ nine that should open the skill and seven that should not. Every case is set in 
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
 cases 49 to 56, of which only 52 and 56 have been run with the skill, 52 by claims that have changed since.
+Whether an agent who tidies up an agreed plan sees that a change alters what was agreed is tested in [`tidy-up/`](tidy-up/README.md), cases 69 and 70.
 
 The comparison that counts is of the text before the change, `97fb9914a`, with the text that merges, `79c40807c`.
 Cases 19 and 20 were last run on `d092ce335`, two small mends before it. Case 15 is the one that differs, and the
