@@ -10,7 +10,7 @@ import {
 } from './dispatcher.js';
 import type { PolicyDecision } from './evaluate.js';
 import { GUARD_REPAIR_STEPS } from './guard-runner-decisions.js';
-import type { PolicySnapshot } from './policy-snapshot.js';
+import { loadPolicySnapshot, type PolicySnapshot } from './policy-snapshot.js';
 
 async function* stdinFromJson(payload: unknown): AsyncGenerator<Buffer> {
   yield Buffer.from(JSON.stringify(payload));
@@ -83,11 +83,33 @@ function countingLoadSnapshot(): {
         contentPatterns: ok([]),
         scopedBlocks: ok([]),
         protectedFiles: ok(undefined),
+        unjudgedKinds: [],
       });
     },
     calls: () => calls,
   };
 }
+
+/** What is decided under a policy with a kind that this build does not know. */
+const decideWithNewerKind = async (command: string, isFirst: boolean) => {
+  const renderer = countingRender();
+  const policyText = JSON.stringify({
+    hooks: {
+      preToolUse: {
+        blocked_patterns: [{ pattern: '<newer>', match: 'newer-kind' }, 'git stash drop'],
+      },
+    },
+  });
+  const result = await dispatchPreToolUse(claudePolicyRoutes, renderer.render, {
+    stdin: stdinFromJson({ tool_input: { command } }),
+    stdout: collector(),
+    stderr: collector(),
+    loadSnapshot: (url) => loadPolicySnapshot(url, () => Promise.resolve(policyText)),
+    tellOnce: () => isFirst,
+  });
+  expect(result).toStrictEqual({ exitCode: 0 });
+  return renderer.rendered;
+};
 
 describe('dispatchPreToolUse', () => {
   it('fails closed with a truthful error when zero routes match', async () => {
@@ -243,6 +265,25 @@ describe('dispatchPreToolUse', () => {
     expect(renderer.rendered).toMatchObject([{ kind: 'deny-bash-pattern' }]);
   });
 
+  describe('with a kind in the policy that this build does not know', () => {
+    it('passes a command with a note the first time, and without one after it', async () => {
+      const note: unknown = expect.stringContaining('newer-kind');
+
+      expect(await decideWithNewerKind('pnpm agent-tools:build', true)).toStrictEqual([
+        { kind: 'allow', note },
+      ]);
+      expect(await decideWithNewerKind('pnpm agent-tools:build', false)).toStrictEqual([
+        { kind: 'allow' },
+      ]);
+    });
+
+    it('judges the command by the other entries', async () => {
+      expect(await decideWithNewerKind('git stash drop', true)).toMatchObject([
+        { kind: 'deny-bash-pattern' },
+      ]);
+    });
+  });
+
   it('names the policy file, the cause and the repair when the policy cannot be loaded', async () => {
     const stderr = collector();
 
@@ -272,6 +313,7 @@ describe('dispatchPreToolUse', () => {
           contentPatterns: ok([]),
           scopedBlocks: ok([]),
           protectedFiles: ok(undefined),
+          unjudgedKinds: [],
         }),
     });
 

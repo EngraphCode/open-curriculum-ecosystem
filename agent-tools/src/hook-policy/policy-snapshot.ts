@@ -10,6 +10,7 @@ import {
   parseProtectedFiles,
   parseScopedContentBlocks,
 } from './policy-loader.js';
+import { unjudgedKindsIn } from './unjudged-kinds.js';
 import type { ProtectedFiles, RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
 
 /**
@@ -32,6 +33,8 @@ export interface PolicySnapshot {
   readonly scopedBlocks: Result<readonly ScopedContentBlockGroup[], Error>;
   /** `hooks.preToolUseContent.protected_files` — the files no subagent changes; `undefined` where the policy has none. */
   readonly protectedFiles: Result<ProtectedFiles | undefined, Error>;
+  /** The kinds of entry in the Bash guard section that this build does not know. */
+  readonly unjudgedKinds: readonly string[];
 }
 
 /**
@@ -87,6 +90,7 @@ export async function loadPolicySnapshot(
     contentPatterns: sectionOutcome(() => parseBlockedContentPolicy(policy)),
     scopedBlocks: sectionOutcome(() => parseScopedContentBlocks(policy)),
     protectedFiles: sectionOutcome(() => parseProtectedFiles(policy)),
+    unjudgedKinds: unjudgedKindsIn(policy),
   };
 }
 

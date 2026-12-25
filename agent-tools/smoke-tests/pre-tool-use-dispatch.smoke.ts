@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +21,8 @@ import { fileURLToPath } from 'node:url';
  *
  * Last, it asks about `gh` writes in a checkout made for it, whose own list closes a made-up
  * repository: refused there, passed anywhere else, and passed with a note once the list is malformed.
+ * With a kind in that checkout's policy that the build does not know, a pass carries one note, once;
+ * where the marker cannot be written, commands pass and are refused as before.
  */
 
 const smokeDir = fileURLToPath(new URL('.', import.meta.url));
@@ -169,7 +171,32 @@ const unread = await ask(inMade(CLOSED_WRITES[0]), made);
 if (!unread.stdout.includes('could not be read') || unread.stdout.includes('permissionDecision')) {
   fail(`pre-tool-use-dispatch smoke expected a pass with a note, got:\n${unread.stdout}`);
 }
-process.stdout.write('pre-tool-use-dispatch smoke OK: nine passes and seven refusals, exit 0\n');
+
+const policyPath = join(made, '.agent/hooks/policy.json');
+const NEWER = '"blocked_patterns": [\n{ "pattern": "<newer>", "match": "newer-kind" },';
+writeFileSync(
+  policyPath,
+  readFileSync(policyPath, 'utf8').replace('"blocked_patterns": [', () => NEWER),
+);
+const BUILD = inMade('pnpm agent-tools:build');
+
+/** Ask about the build that ends the state: a pass with the note on the newer kind. */
+async function expectToldOfNewerKind(): Promise<void> {
+  const { stdout } = await ask(BUILD, made);
+  if (!stdout.includes('newer-kind') || stdout.includes('permissionDecision')) {
+    fail(`pre-tool-use-dispatch smoke expected a pass that names the kind, got:\n${stdout}`);
+  }
+}
+await expectToldOfNewerKind();
+await expectPass('the build, once the newer kind is told', BUILD, made);
+rmSync(join(made, '.claude'), { recursive: true });
+writeFileSync(join(made, '.claude'), 'no folder');
+await expectToldOfNewerKind();
+const judged = await ask(inMade('git stash drop'), made);
+if (!judged.stdout.includes('"permissionDecision":"deny"')) {
+  fail(`pre-tool-use-dispatch smoke expected the other entries to refuse, got:\n${judged.stdout}`);
+}
+process.stdout.write('pre-tool-use-dispatch smoke OK: twelve passes and eight refusals, exit 0\n');
 
 function fail(message: string): never {
   process.stderr.write(`${message}\n`);

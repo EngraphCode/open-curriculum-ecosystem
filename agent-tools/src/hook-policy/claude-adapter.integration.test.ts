@@ -35,6 +35,7 @@ function contextFor(
     findProtected: () => undefined,
     primaryCheckout: { holds: () => false, defaultBranch: () => 'main' },
     closedRepositories: { names: () => new Set(), hasRemote: () => false },
+    tellOnce: () => false,
     ...overrides,
   };
 }
@@ -87,6 +88,7 @@ function snapshotWith(overrides: Partial<PolicySnapshot> = {}): PolicySnapshot {
     contentPatterns: ok([]),
     scopedBlocks: ok([]),
     protectedFiles: ok(undefined),
+    unjudgedKinds: [],
     ...overrides,
   };
 }

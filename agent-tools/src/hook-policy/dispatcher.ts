@@ -11,6 +11,7 @@ import {
 import { primaryCheckoutOf, type PrimaryCheckout } from './primary-checkout.js';
 import { protectedFileTest, type FindProtected } from './protected-files.js';
 import { otherRepositoryTest } from './repository-identity.js';
+import { diskTellOnce, type TellOnce } from './unjudged-kinds.js';
 import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
 
 /**
@@ -55,6 +56,8 @@ export interface PolicyRouteContext {
   readonly primaryCheckout: PrimaryCheckout;
   /** The repositories that the clone closes for writes (disk by default). */
   readonly closedRepositories: ClosedRepositories;
+  /** Whether the kinds that this build does not know are still to be told (a marker on disk by default). */
+  readonly tellOnce: TellOnce;
 }
 
 /**
@@ -106,6 +109,7 @@ export interface RunPreToolUseDispatchOptions {
   readonly findProtected?: FindProtected;
   readonly primaryCheckout?: PrimaryCheckout;
   readonly closedRepositories?: ClosedRepositories;
+  readonly tellOnce?: TellOnce;
   readonly loadSnapshot?: (policyUrl: URL) => Promise<PolicySnapshot>;
 }
 
@@ -118,13 +122,22 @@ function streamDefaults(options: RunPreToolUseDispatchOptions) {
   };
 }
 
+/** Where the policy is read from, and what is told of it. */
+function policyDefaults(options: RunPreToolUseDispatchOptions) {
+  return {
+    policyUrl: options.policyUrl ?? POLICY_URL,
+    loadSnapshot: options.loadSnapshot ?? loadPolicySnapshot,
+    tellOnce: options.tellOnce ?? diskTellOnce(REPO_ROOT),
+  };
+}
+
 /**
  * Apply default seams so the orchestrator stays under the complexity cap.
  */
 function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
   return {
     ...streamDefaults(options),
-    policyUrl: options.policyUrl ?? POLICY_URL,
+    ...policyDefaults(options),
     bashPatterns: options.bashPatterns,
     contentPatterns: options.contentPatterns,
     scopedBlocks: options.scopedBlocks,
@@ -134,7 +147,6 @@ function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
     findProtected: options.findProtected ?? protectedFileTest(REPO_ROOT),
     primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
     closedRepositories: options.closedRepositories ?? closedRepositoriesOf(REPO_ROOT),
-    loadSnapshot: options.loadSnapshot ?? loadPolicySnapshot,
   };
 }
 
@@ -213,6 +225,7 @@ export async function dispatchPreToolUse(
       findProtected: seams.findProtected,
       primaryCheckout: seams.primaryCheckout,
       closedRepositories: seams.closedRepositories,
+      tellOnce: seams.tellOnce,
     });
     render(decision, seams.stdout, seams.stderr);
     return { exitCode: 0 };
