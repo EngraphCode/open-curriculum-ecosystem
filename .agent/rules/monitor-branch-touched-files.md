@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Count the unique files the branch has touched since main — pnpm agent-tools:branch-touched-files — at session start on a feature branch, after merging main, before broadening scope, and before a large commit or PR handoff. Thresholds are a scope-shape signal: soft at 50 confirm one coherent outcome, hard at 100 pause expansion, critical at 150 produce an owner-visible split plan. The failure shape is reading the number and continuing to implement; at hard or critical the next action is split analysis, never more code. Not a mechanical block: owner direction can override."
+description: "Count the unique files the branch has touched since main — pnpm agent-tools:branch-touched-files — at session start on a feature branch, after merging main, before broadening scope, and before a large commit or PR handoff. The sizes are a scope-shape signal: about 5 authored files is normal, 10 is acceptable; above 10 name what can be split off; at 20 or more stop widening the branch and give a split plan to the Coordinator or whoever started you. The failure shape is reading the number and continuing to implement; at 20 or more the next action is split analysis, never more code. Not a mechanical block: owner direction can override."
 trigger: ceremony:commit ∪ session:open
 ---
 
@@ -27,18 +27,18 @@ Check at these moments:
 
 ## Thresholds
 
-- **< 50 files** — no warning. Continue normally.
-- **50-99 files: soft warning** — inspect the touched-file list and confirm
-  the branch still has one coherent outcome.
-- **100-149 files: hard warning** — pause scope expansion until you have
-  refreshed the plan direction and named what remains to land.
-- **150+ files: critical warning** — stop broadening the branch. Produce an
-  owner-visible split plan before adding more scope unless the owner explicitly
-  authorises continuing as one PR.
+About 5 authored files is normal and 10 is acceptable. Above 10, inspect the
+list, name what can be split off, and go on. At 20 or more, stop widening the
+branch, save what is in hand, and give a split plan to the Coordinator or
+whoever started you. The exemptions in
+[`design-work-for-small-prs`](design-work-for-small-prs.md) stand: leave
+generated and archival files out of the count. The program still warns only at
+50, 100 and 150, and prints "ok" below 50: go by the sizes in this rule, not
+by its warnings.
 
 ## Behavioural Guidance
 
-At soft or higher, write down the answers before continuing:
+Above 10, write down the answers before continuing:
 
 - Where are we now?
 - Where do we need to get to?
@@ -49,7 +49,7 @@ At soft or higher, write down the answers before continuing:
 - Which work should be deferred, split, or explicitly declared out of scope so
   the branch stays reviewable?
 
-At hard or critical, the next action should be planning and split analysis, not
+At 20 or more, the next action should be planning and split analysis, not
 more implementation. Prefer working, self-contained PRs over one oversized PR
 that hides multiple decisions, test surfaces, and review concerns behind a
 single diff.

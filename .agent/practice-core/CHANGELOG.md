@@ -4,6 +4,15 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — a pending lesson waits for a clear answer, not for a count
+
+- **The change.** PDR-014, §Routing decision step 7: a pending entry no longer waits for a second or
+  third instance. Each consolidation pass asks whether the decision lenses now give a clear answer.
+- **Why.** The step contradicted the rule `one-instance-is-an-observation`, and held back a cure that
+  was already clear until the fault came again.
+- **What a receiving repo does.** Adopt the text. Claims about how often something happens still need
+  the instances that the rule asks for.
+
 ## [open-curriculum-ecosystem] 2026-12-24 — which spending is the owner's to decide
 
 - **The change.** `roles.md` §Owner: the spending that is the owner's to decide is what reaches the

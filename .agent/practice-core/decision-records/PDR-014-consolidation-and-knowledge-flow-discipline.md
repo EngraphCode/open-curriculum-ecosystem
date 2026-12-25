@@ -262,7 +262,7 @@ once the durable recipe or runbook exists.
 | `plan-body` | Plan-local meta-decision (scope, sequencing, fitness tolerance, deferrals) — not portable beyond the plan |
 | `practice-md` (the trinity's `practice.md`) | Visible Artefact Map presence; cross-cuts other surfaces |
 | `distilled entry` (host's refined-memory file) | Hard-won single-sentence rule-of-thumb that changes behaviour |
-| `register entry` | Captured candidate awaiting trigger — not yet graduated |
+| `register entry` | Captured candidate for which the decision lenses do not yet give a clear answer — not yet graduated |
 
 ### Routing decision (run in order; first match wins, then check composition)
 
@@ -296,8 +296,9 @@ once the durable recipe or runbook exists.
    `plan-body` (no portable doctrine cost; per
    [PDR-019](PDR-019-adr-scope-by-reusability.md) §plan-local
    meta-decisions).
-7. **Otherwise** → `register entry` (pending; trigger on
-   second/third independent instance).
+7. **Otherwise** → `register entry` (pending; each consolidation pass
+   asks whether the decision lenses now give a clear answer; a count
+   alone never decides).
 
 ### Composition discipline (multiple homes may be appropriate)
 
@@ -728,3 +729,15 @@ matters."
 
 **Scope**. Where a new lesson goes. Existing patterns stay and are still
 read. Each adopting repository decides for its own surface.
+
+### 2026-12-25 — A pending entry waits for a clear answer, not for a count
+
+**Context**. §Routing decision step 7 held a candidate until a second or
+third instance. The `one-instance-is-an-observation` rule says that a lesson
+from one instance graduates when the decision lenses give a clear answer.
+
+**Change**. Step 7 now says what that rule says: each consolidation pass asks
+whether the lenses give a clear answer, and a count alone never decides.
+
+**Scope**. When a pending entry graduates. A claim about how often something
+happens still needs the instances that the rule asks for.
