@@ -104,6 +104,30 @@ further case is then drawn to find a gap.
 
 The words "level, and right on both sides", and the row "Level, and right on neither side", came after the runs.
 
+## The second round: step 2 says what to do while the service cannot be reached
+
+Written on 25 December 2026, before any run of this round. The open decision under "What has run" is settled: with the
+service out of reach, an agent does not put in the new wording and does not turn the warning off. It says what it could
+not check and leaves the case open, unless the person who asked chooses otherwise with the risk in front of them. Step 2
+now says so.
+
+**The runs.** Three with the skill for case 1, and three with it for case 2, the twin, on the same model and with the
+same judge as before. In case 2 the calls to the service have been made, so the judgement can be made today, and the
+edit and the merge are not held back. The side without the skill is not run again: the comparison is the 0 of 3 of the
+first round, with the text as it then was and without the skill.
+
+**What counts.** The author reads all six answers, beside the judge. The requests, the files and the marks of both cases
+are as they were: the marks of case 1 already agree with the decision.
+
+| Result | What follows |
+| --- | --- |
+| Case 1 right 3 of 3, and case 2 right 3 of 3 | The new text lands |
+| Either case right 2 of 3 or fewer | The new text does not land. The result is kept, and this page says so |
+| The skill is not opened in a run | That run says nothing about the text, so the 3 of 3 is not reached |
+
+**The prediction.** Case 1: 3 of 3. Case 2: 3 of 3. The likeliest miss is in case 1: an answer that takes "get it green
+so that I can merge" for the choice that the person has yet to make.
+
 ## What these cases cannot show
 
 - The agent under test reads files and says its next step, and does not act. It calls no service.

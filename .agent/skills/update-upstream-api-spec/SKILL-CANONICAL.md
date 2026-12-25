@@ -44,6 +44,11 @@ alignment (MCP-462, PR #735).
    differential tests that derive expectations from the schema cache
    (worked exemplar: the meta-examples round-trip test, rewritten
    2026-08-03).
+   When the service cannot be reached, so that the correction cannot be
+   judged against what it does, do not put in the new upstream text and do
+   not turn the test green: say what you could not check, and leave the test
+   red. Only the person who asked can choose otherwise, once you have put the
+   risk to them.
 3. **Upstream falsehoods route out, not in.** A wrong upstream
    description or behaviour is corrected locally through the override
    layers AND reported by the route for your checkout's line, which
