@@ -114,12 +114,13 @@ agents closest to it; a Director routes the sidebar, it does not mediate it.
 
 **Commit-chain logistics go to the marshal.** When a super-linear coordination
 chain becomes visible — format-drift loops bouncing the pre-commit hook across
-agents, or peer-pause cascades — claim scarcity and gate scheduling go to the
-commit marshal (PDR-077). The trigger is the symptom, not an agent count. With
-no marshal held, any agent observing the chain takes the responsibility by
-posting a shared-comms-log entry naming it and the symptom; its authority is
-bounded to pausing peers with deadlined comms events, two claimants settle it by
-sidebar, and the responsibility ends when the chain clears.
+agents, or peer-pause cascades — claim scarcity, gate scheduling and the running
+of git in a shared worktree go to the commit marshal (PDR-077). The trigger is
+the symptom, not an agent count. With no marshal held, any agent observing the
+chain takes the responsibility by posting a shared-comms-log entry naming it and
+the symptom; its authority is bounded to pausing peers with deadlined comms
+events, two claimants settle it by sidebar, and the responsibility ends when the
+chain clears.
 
 ### Coordination Surface Discipline
 
@@ -222,10 +223,10 @@ rule operationalises the consult-and-register half of the same tripwire.
 
 ### c. Commit in Your Own Worktree
 
-Each lane commits by path in its own worktree, with an index of its own. The
-primary checkout receives no commit. In the coordination worktree one seat at a
-time runs git
-([`coordination-branch-rotation`](../rules/coordination-branch-rotation.md), Action 5).
+Use the [commit skill](../skills/change-custody/commit/SKILL-CANONICAL.md). Each
+lane commits by path in its own worktree, with an index of its own. The primary
+checkout receives no commit. In the coordination worktree one seat at a time runs
+git ([`coordination-branch-rotation`](../rules/coordination-branch-rotation.md), Action 5).
 
 Peer-pair review is not commit authorship: implementers own staging/commit;
 reviewers gate by verdict.
