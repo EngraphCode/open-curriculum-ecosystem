@@ -397,7 +397,8 @@
           ".agent/directives/",
           ".agent/rules/",
           ".agent/sub-agents/roles.md",
-          ".claude/rules/"
+          ".claude/rules/",
+          ".agent/skills/domain-craft/testing/"
         ],
         "message": "It is one of the texts that steer every agent, and only the Coordinator or, where none runs, a solo session with the owner's permission changes them, because a subagent sees one slice of the work. Leave the file as it is. If it is wrong, missing something or out of date, say so in your final report on a line of its own: `PRACTICE-CORE-FINDING: <what is wrong, and the words you propose>`. If your task needs this change, hand it to the Coordinator, who makes it in your worktree, and go on with the rest. Rendering and committing the Coordinator's own edit is allowed.",
         "citation": "PDR-003"
