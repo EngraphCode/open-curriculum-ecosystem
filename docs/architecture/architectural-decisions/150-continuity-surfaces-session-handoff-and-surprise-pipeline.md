@@ -200,7 +200,7 @@ This repository already has strong memory and documentation machinery:
 
 - active plans carry execution authority
 - session prompts carry live operational state
-- the field notes and distilled layers capture recent and stabilised learning
+- the field notes capture recent learning
 - `graduate` graduates stable understanding into permanent surfaces
 
 What it lacked was a clean boundary between ordinary session continuity and
@@ -262,7 +262,7 @@ or reached through the `session-handoff` consolidation gate:
 - plan or milestone closure
 - settled doctrine or design rationale exists only in ephemeral artefacts
 - practice exchange needs processing
-- field notes/distilled/pattern fitness pressure requires action
+- field notes/pattern fitness pressure requires action
 - repeated surprises or corrections suggest a new rule, skill change, ADR, or
   governance change
 - documentation drift or stale cross-references need graduation
@@ -310,7 +310,7 @@ Formalise the learning path for surprise and correction:
 `capture -> distil -> graduate -> enforce`
 
 Initial capture happens in the field notes using a structured surprise format.
-Promotion still follows the existing bar for distilled learnings, patterns,
+Promotion still follows the existing bar for patterns,
 governance updates, or ADRs. No automatic shortcut to permanent doctrine is
 introduced.
 

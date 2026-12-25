@@ -83,7 +83,7 @@ codebase:
   architecture (ADR-114)
 - **Workflows** — skills, quality gates, documentation
   consolidation, and historical commands while command retirement is in progress
-- **Learning mechanisms** — field notes, distilled learnings, experience
+- **Learning mechanisms** — field notes, experience
   records
 - **Agent-to-agent coordination** — shared communication log, active
   claims, closed claim history, decision threads,
@@ -125,7 +125,7 @@ serves as the orienting map for day-to-day use.
 
 The practice is stabilised by interlocking feedback loops.
 Negative loops (quality gates, sub-agent reviews, the
-knowledge loop of field notes → distilled → rules) correct errors, create
+knowledge loop of field notes → rules) correct errors, create
 the conditions for emergent stability, and prevent drift.
 Positive loops (agents improving agents, consolidation
 workflows) compound capability over time. This recursive

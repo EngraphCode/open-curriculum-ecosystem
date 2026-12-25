@@ -130,7 +130,7 @@ contract and adds tag tokens additively.
 The closeout field-notes discipline (active field-notes file
 `.agent/memory/active/field-notes.md`) is updated: agents at session
 close read their own session's failure-mode events from the comms
-substrate and consolidate them into field notes / `distilled.md`
+substrate and consolidate them into field notes
 entries, rather than capturing fresh.
 
 ## Rationale

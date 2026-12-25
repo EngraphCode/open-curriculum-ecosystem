@@ -285,7 +285,6 @@ A Practice-bearing repo typically already has fragmentary machinery:
 - Session prompts carry live operational state.
 - Ephemeral memory ("field notes" or equivalent) captures recent
   learning.
-- Refined memory (distilled learnings) captures stable rules.
 - Consolidation workflows graduate stable understanding into
   permanent surfaces.
 - Experience files record qualitative shifts in understanding.
@@ -373,7 +372,7 @@ be preserved independently:
 |---|---|---|
 | **Operational** | Can the next session recover orientation and act safely? | A live continuity contract on a named surface; plans that are current; commands that work |
 | **Epistemic** | Can the next session recover understanding, uncertainty, and recent corrections truthfully? | Recorded surprises; open-questions list; low-confidence areas named; recent corrections captured |
-| **Institutional** | Can learning outlive the current session, model instance, or operator? | Graduated patterns, distilled learnings, ADRs, PDRs, experience files |
+| **Institutional** | Can learning outlive the current session, model instance, or operator? | Graduated patterns, ADRs, PDRs, experience files |
 
 A system that provides only operational continuity (plan state) but
 loses epistemic continuity (what was uncertain) will appear to resume
@@ -590,7 +589,7 @@ Memory and state are sibling artefact classes:
 
 | Class | Lifecycle | Truth scope | Examples |
 |---|---|---|---|
-| **Memory** | Durable; entries survive across sessions | Truth-across-time (lessons-learned) | Field notes, distilled, patterns, threads, executive cards |
+| **Memory** | Durable; entries survive across sessions | Truth-across-time (lessons-learned) | Field notes, patterns, threads, executive cards |
 | **State** | Ephemeral; entries archive or expire | Truth-of-now (signal-like) | Shared communication log, structured claims (WS1+), conversation files (WS3+) |
 
 The state class is introduced for **cross-agent coordination signal**
@@ -760,7 +759,7 @@ Diagnostic signals that a link in the loop has broken:
 
 - **Ephemeral memory stops capturing surprises** — the capture stage
   has degraded.
-- **Distilled memory cannot extract patterns about its own quality** —
+- **Distillation cannot extract patterns about its own quality** —
   the refinement stage is too narrow.
 - **Consolidation never graduates insights about consolidation** —
   the graduation stage has stalled.

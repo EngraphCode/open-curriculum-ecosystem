@@ -35,7 +35,7 @@ Phenotype skill superseded for one class: `semantic-merge`
 
 PDR-049 named the structural cause precisely: **the unit of coordination
 (thread / session) is not the unit of git history (file).** Agent memory and
-state surfaces — the field notes, `distilled.md`, registers, `repo-continuity.md`,
+state surfaces — the field notes, registers, `repo-continuity.md`,
 thread records — are concept-bearing narratives stored as *lines in shared
 mutable files*. The concept unit is the *entry* (a lesson, a session record, a
 row); git's merge unit is the *line/hunk*. They are orthogonal and finer-than, so
@@ -71,7 +71,7 @@ inbox are projections. The rendered markdown is a view, never a source. The
 **Model append-only-narrative agent memory as a graph of immutable events with
 renderers** — generalising the comms event-log phenotype (the host's comms-event rotation decision and PDR-094) from
 coordination state to memory. An *entry* becomes an immutable event file; the
-*document* (field-notes.md, distilled.md, a register) becomes a deterministic **render**
+*document* (field-notes.md, a register) becomes a deterministic **render**
 (projection) over the live event set. Concurrent sessions append disjoint event
 files; git unions them; **`semantic-merge` is retired for that class.**
 
@@ -135,12 +135,10 @@ from it.
 
 ## Scope — by merge class (honest, the answer differs)
 
-- **`append-only-narrative` (field notes, distilled — the majority, fires
+- **`append-only-narrative` (field notes — the majority, fires
   semantic-merge most): primary, high-confidence.** Field notes are *already*
   immutable timestamped events mis-encoded as headings in a shared file. Strongest
-  fit; pilot here. **Caveat:** `distilled.md` is *curated synthesis*, not raw
-  append — it needs the `supersedes`/`refines` edge pattern, not plain union, so
-  it is a weaker fit than the field notes and follows them.
+  fit; pilot here.
 - **Registers (`mostly-append-register`, `active-register-shard`,
   `curation-ledger`): intermediate.** Mostly-append; the shard class is the
   half-step made whole.
@@ -194,9 +192,7 @@ Three decisions the build must settle, named here (not made):
 1. **Class adoption order** — append-only-narrative first (field-notes pilot), then
    registers; the index-narrative tail deferred to the convergence with the intent idea-graph or kept
    as curated docs.
-2. **Distilled.md treatment** — curated synthesis needs `supersedes`/`refines`
-   edges, not plain union; confirm the edge model carries it before migrating.
-3. **Shared pattern, per-member substrate** (refined 2026-06-27 with Beluga rides
+2. **Shared pattern, per-member substrate** (refined 2026-06-27 with Beluga rides
    Wave). The family shares the renderer/projection PATTERN (derive an authoritative
    read from immutable sources — the comms event log's event→render shape); the SUBSTRATE is a
    per-member choice. `graph-core` (RDF/JSON-LD: jsonld/vocab/term/canon/dataset)

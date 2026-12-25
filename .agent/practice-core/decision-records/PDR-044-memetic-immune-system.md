@@ -157,7 +157,7 @@ A fingerprint exits the registry when:
   rate; refining is preferred to retiring; retiring is the last resort).
 
 Fingerprints are not retired silently; a retirement is itself a
-doctrinal act recorded in the field notes or distilled.
+doctrinal act recorded in the field notes.
 
 ### 2026-05-21 amendment — refusal vs approval
 
@@ -315,8 +315,8 @@ The first innate-immunity layer landed in the originating system
 under this PDR addresses three named pathogens at the
 write-time and commit-time surfaces: hedging vocabulary, SHA-in-
 permanent-doc, and test-disabled-rule activation. Each is paired
-with a doctrinal anchor in the host's principles directive,
-distilled memory, or rules index. Host-local instance files are
+with a doctrinal anchor in the host's principles directive
+or rules index. Host-local instance files are
 bridged via the practice-index Rules and Patterns sections.
 
 ## Amendment Log

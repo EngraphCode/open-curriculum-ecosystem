@@ -49,7 +49,7 @@ own disposition (stale claims close into `closed-claims.archive.json`; the
 rendered log is rebuilt from the event stream, never relocated). The phenotype:
 
 1. **Process first.** An entry is archive-moved only once its durable substance
-   is verified-conserved into a canonical home (field notes → `distilled.md` →
+   is verified-conserved into a canonical home (field notes →
    ADR/PDR/rule/skill/role template/check/code), classified routine, or recorded as having no durable
    substance. This is ADR-199's absorption gate, applied tier-wide.
 2. **Archive-move, never delete.** The archive home is untracked (gitignored

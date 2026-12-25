@@ -165,7 +165,7 @@ its contract.
 
 `drainable-buffer` is for knowledge buffers and back-pressure control files
 whose ideal end state can be empty after every item is curated elsewhere:
-`field-notes.md`, `distilled.md`, `pending-graduations.md`, active
+`field-notes.md`, `pending-graduations.md`, active
 pending-graduations shards, `open-questions.md`, and MEMORY-style capture
 queues. Only these files may appear in the `ready (empty)` inventory.
 
@@ -273,7 +273,7 @@ structural response.
 
 1. **One scale, one vocabulary everywhere.** The four zone names (`healthy`,
    `soft`, `hard`, `critical`) are used verbatim in the validator output, in
-   the consolidation workflow, in `.agent/memory/active/distilled.md`,
+   the consolidation workflow,
    in `.agent/memory/operational/repo-continuity.md`, in the outgoing
    practice-context file, and in any future fitness-related surface. One
    concept = one name (`.agent/directives/principles.md` §Code Design).
@@ -329,7 +329,7 @@ to local remediation — a short post-mortem:
    declared ceiling?
 3. **Is the file a symptom of a missing graduation?** Content accumulation
    often signals that a governance home (ADR, governance doc, README) is
-   missing for material that `.agent/memory/active/distilled.md` or the field notes have
+   missing for material that the field notes have
    been holding.
 
 The post-mortem is short by design — three questions, not a full session. Its
