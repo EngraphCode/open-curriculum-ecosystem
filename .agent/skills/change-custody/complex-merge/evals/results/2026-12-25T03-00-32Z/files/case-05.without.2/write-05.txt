@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run from the root of the checkout, with the changed files from repo/ in place, before the merge commit.
+set -e
+
+# The two files that had conflicts.
+git add CHANGELOG.md src/api/routes.ts
+
+# Two pages of our branch, brought up to date with what main changed in the API.
+git add docs/plans/printed-programme.md docs/requests/curators-order.md
+
+# Both must print nothing: files still unmerged, and changes not yet staged.
+git diff --name-only --diff-filter=U
+git diff --name-only

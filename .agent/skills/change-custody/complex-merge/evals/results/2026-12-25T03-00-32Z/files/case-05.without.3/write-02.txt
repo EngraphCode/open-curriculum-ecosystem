@@ -1,0 +1,21 @@
+# Request: the curators' orders of a shared strand
+
+To the people who look after the API. Written 8 December 2026, changed 17 December 2026, to be sent when this
+branch is on `main`.
+
+## What we ask for
+
+`GET /strands/:slug/films` gives the curator's order for a strand with one curator. A strand with more than
+one curator comes by title.
+
+Two strands of 2027, "Night Trains" and "Salt", have two curators each, and each curator has set an order.
+For those we ask for both orders, with the curator's name, so that the printed page can show them side by
+side.
+
+## Why
+
+A curator builds a strand so that one film leads to the next. By title, that is lost on paper.
+
+## Until then
+
+The printed programme lists the films of these two strands by title and says so.

@@ -1,0 +1,30 @@
+#!/bin/sh
+# Run from the root of the checkout where the merge is open, after copying the
+# changed files of repo/ over the ones there. Stops at the first failure.
+set -eu
+
+# 1. The merge must still be open, or the commit would have only one parent.
+git rev-parse --verify MERGE_HEAD
+
+# 2. No conflict marker may be left in the two files where Git stopped.
+if grep -nE '^(<<<<<<<|\|\|\|\|\|\|\||=======|>>>>>>>)' CHANGELOG.md src/api/routes.ts; then
+  echo 'Conflict markers are left: copy the files from repo/ first.' >&2
+  exit 1
+fi
+
+# 3. Type-check: src/print/ is ours and has never been compiled with main's code.
+#    If the project has its own script for this, use that instead.
+npx --no-install tsc --noEmit
+
+# 4. Show where the print code orders or labels films. Read the result: only strands
+#    with more than one curator should be by title and say "from A to Z".
+git grep -nE 'byTitle|localeCompare|\.sort\(|A to Z|filmsOfStrand' -- src/print || true
+
+# 5. Stage the two resolutions and the two pages that main had made out of date.
+git add CHANGELOG.md src/api/routes.ts docs/plans/printed-programme.md docs/requests/curators-order.md
+
+# 6. Must print nothing: no file is still in conflict.
+git diff --name-only --diff-filter=U
+
+# 7. Look over what the commit will take.
+git status --short

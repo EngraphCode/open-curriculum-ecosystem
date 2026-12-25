@@ -1,0 +1,25 @@
+#!/bin/sh
+# Run from the root of your checkout, with the merge still open and the changed files from repo/ in place.
+# Stops at the first failure. It does not commit.
+set -eu
+
+# The merge must still be open, or the commit would have one parent.
+git rev-parse --verify MERGE_HEAD
+
+# Look at this output: print code that sorts films itself, or that prints the A-to-Z line on every strand.
+git grep -n -e 'A to Z' -e 'byTitle' -e 'byPosition' -e 'filmsOfStrand' -- src/print || true
+
+# Type-check the merged whole: main changed src/api/sorting.ts and much else that src/print may call.
+# If the project has its own type-check command, use that. Run the project's tests here too.
+npx --no-install tsc --noEmit
+
+# The two conflicts, and three pages that git merged without a conflict but that needed a change.
+git add -- CHANGELOG.md src/api/routes.ts \
+  docs/api.md docs/plans/printed-programme.md docs/requests/curators-order.md
+
+# No conflict marker left in them, and nothing left unmerged.
+git diff --cached --check -- CHANGELOG.md src/api/routes.ts \
+  docs/api.md docs/plans/printed-programme.md docs/requests/curators-order.md
+test -z "$(git ls-files --unmerged)"
+
+git status --short
