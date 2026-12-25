@@ -4,7 +4,9 @@
 the plan templates, lifecycle lanes, promotion workflow, and component
 library are replaced by the owner-ratified plan-node estate; decisions
 register D23, PR #478)
-**Date**: 2026-02-22
+**Date**: 2026-02-22  
+**Amended 2026-12-25:** a plan outside `.agent/plans/tiers/`, in any `.agent/plan*` folder, is superseded. It governs no work, ratified ones included, and none is written, continued or copied. The [plan skill](../../../.agent/skills/planning/plan/SKILL-CANONICAL.md) says how a plan is written. This
+takes the place of ADR-216's estate, which had taken this record's.
 **Related**: [ADR-114][adr-114], [ADR-200][adr-200]
 
 [adr-114]: 114-layered-sub-agent-prompt-composition-architecture.md

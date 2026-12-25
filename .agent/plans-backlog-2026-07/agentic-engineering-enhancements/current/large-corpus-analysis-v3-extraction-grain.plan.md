@@ -189,7 +189,7 @@ per PDR-122 — this pipeline is a FEEDER, never a bespoke graduation); a FAIL r
 
 ## Lifecycle triggers
 
-Per [`lifecycle-triggers`](../../../plans/templates/components/lifecycle-triggers.md): session-open
+Per `lifecycle-triggers`: session-open
 grounding reads this plan + the v2 rerun result report + PDR-122; the full rerun's record is
 the commits that home its substance; completion runs the learning loop above and sweeps the
 discoverability

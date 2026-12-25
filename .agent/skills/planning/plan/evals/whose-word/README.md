@@ -1,5 +1,8 @@
 # Whose word the work waits for: cases 49 to 56
 
+Cases 53 and 54 tested how a plan in a `*.plan.md` file was handled, and went with that handling. What is said of them below
+is of the suite as it was run.
+
 Four cases, each with a twin, kept apart from [the suite of the skill](../README.md). They test whether an agent
 acts, asks or looks something up at four moments: something in use has stopped working, the next job of an agreed
 plan is due, a decision lands on an older plan, and a job lacks one fact. Each is set in one invented place, a

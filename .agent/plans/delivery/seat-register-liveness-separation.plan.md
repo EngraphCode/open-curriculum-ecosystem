@@ -28,7 +28,7 @@ this plan on 2026-08-07, for the role then called Director. It was never built.
 Its goal stands: what shows who holds a role must not decay on a clock. Its
 means do not: a register of seats, with commands, a validator, a decision
 record and a detector of a vacant seat. Under the
-[plan-node schema](../plan-node-schema.md) a change of scope returns a node to
+plan-node schema a change of scope returns a node to
 `sketch` until it is ratified again, so the earlier stamp is not carried over.
 Git holds the earlier text.
 

@@ -1,5 +1,8 @@
 # The guards at the head of the skill: cases 57 to 67
 
+Cases 65 and 66 tested how a plan in a `*.plan.md` file was handled, and went with that handling. What is said of them below
+is of the suite as it was run.
+
 Eleven cases, kept apart from [the suite of the skill](../README.md). They test whether the guards that the
 rewritten skill states near its top change what an agent does: what an earlier refusal is worth, who may ask for a new
 initiative, who pays for a wider plan, who may loosen a criterion, when an older plan governs work, and what a third

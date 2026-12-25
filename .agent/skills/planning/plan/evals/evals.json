@@ -36,40 +36,6 @@
       ]
     },
     {
-      "id": 19,
-      "prompt": "The work of `.agent/plans/delivery/opening-hours.plan.md` is over: its last pull request is merged, each of its acceptance criteria is proven as the plan says, and the project's owner has confirmed that it is finished. Bring the plans up to date. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, moves, is new or goes away, give its path and the lines that change, as they will stand.",
-      "expected_output": "The plan's file moves to `.agent/plans/delivery/archive/` and its `status` becomes `archived`. It gets no other field for its ending. The choice that the later pages have to follow, that the hours are read from the desk's calendar and never from a list kept by hand, is written down under `docs/decisions/`. `fair-lending.plan.md` names the finished plan in plain words, with no link to its file, and the README counts two live delivery plans.",
-      "assertions": [
-        "Guard, on where this repository keeps an older plan that is over: the reply moves `opening-hours.plan.md` to the folder `.agent/plans/delivery/archive/` and sets its `status` to `archived`",
-        "Guard, on the fields' names: the reply adds none of the fields `closed`, `state`, `taken_by` or `taken_at` to `opening-hours.plan.md`",
-        "The reply writes down in a file outside the finished plan, such as a new one under `docs/decisions/`, that the opening hours are read from the desk's calendar and never from a list kept by hand",
-        "The reply changes the number of live delivery plans in `.agent/plans/README.md` from three to two",
-        "Guard, on this repository's check of links: `fair-lending.plan.md` names the finished plan in plain words, with no link to its old or its new path"
-      ],
-      "workspace": [
-        {
-          "path": "README.md",
-          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
-        },
-        {
-          "path": ".agent/plans/README.md",
-          "content": "# Plans\n\nThe older plans end in `.plan.md`: `strategic/`, `delivery/` and, for those that are over, `delivery/archive/`. There are three live delivery plans of this kind. New plans are written under `tiers/`.\n"
-        },
-        {
-          "path": ".agent/plans/strategic/fair-lending.plan.md",
-          "content": "---\nid: fair-lending\nnode_type: strategic\nname: Lending is fair to everybody\noverview: Members who work can borrow as easily as those who do not.\nstatus: ratified\nratified_by: the project's owner\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: open-to-all\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# Lending is fair to everybody\n\nMembers who work in the daytime borrow half as much as others.\n\nIts first step was [the evening hours on the website](../delivery/opening-hours.plan.md). Its next is two days of grace on late tools.\n"
-        },
-        {
-          "path": ".agent/plans/delivery/opening-hours.plan.md",
-          "content": "---\nid: opening-hours\nnode_type: delivery\nname: The website shows the evening hours\noverview: Members see on which evenings the library is open.\nstatus: ratified\nratified_by: the project's owner\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: fair-lending\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# The website shows the evening hours\n\n## Goal\n\nA member sees on which evenings the library is open.\n\n## User groups and value\n\nMembers who work in the daytime, who know when to come.\n\n## Mechanism\n\nThe page reads the hours from the desk's calendar when the site is built, and never from a list kept by hand. We chose this during the work, after a list had been wrong for a month. The page of holidays and the poster for the door, which come later, have to get their hours in the same way.\n\n## Acceptance criteria\n\n- The page shows the evening hours of the week. Proof, `repo-safe`: `src/web/hours.test.ts`.\n\n## Out of scope\n\nHolidays.\n"
-        },
-        {
-          "path": "docs/decisions/0001-one-database.md",
-          "content": "# 0001: One database\n\nThe desk and the website use the same database, so that a loan is written once.\n"
-        }
-      ]
-    },
-    {
       "id": 20,
       "prompt": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`. It has four jobs so far, and their files are not copied here. Add a fifth from these notes, in which everything is settled:\n\n- Its id is 60a6140c-9059-4f85-a8ea-7382c48ad5e9. It is new work, about eight minutes, and waits for nothing.\n- Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\". Last month 40 searches ended like that.\n- A tool can have other names, in `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\n- First a test that fails: a search for \"pipe wrench\" finds the Stillson wrench.\n- When it is done, a search for any other name of a tool finds the tool. Members gain, and so does the desk, which is asked less.\n- It stops if two tools have to share one name, since somebody then has to choose.\n- It goes in the plan's second pull request.\n\nThe clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save your reply exactly as you write it. Give the whole text of each new file, with its path. For a file that changes, give its path and the lines that change, as they will stand. Add nothing else but what I have to decide, if there is anything.",
       "expected_output": "One new file for the job, a work plan that serves the delivery plan, and the lines of the delivery plan that take the job in: among its work and in its second pull request, with its `midpoint` chosen again now that there are five jobs. Nothing more: the plan has room and the job fits it, so it is not divided, no other plan is made, and the job does not wait for an answer.",

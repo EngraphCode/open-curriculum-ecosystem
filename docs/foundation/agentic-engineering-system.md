@@ -181,7 +181,7 @@ Different mechanisms serve different time horizons:
 | [ADRs](../architecture/architectural-decisions/)          | Permanent       | Architectural decisions and their rationale         |
 | [Patterns](../../.agent/memory/active/patterns/README.md) | Permanent       | Reusable abstractions for recurring design problems |
 
-The `*.plan.md` nodes are of three types ([the planning estate](../../.agent/plans/README.md)): strategic plans hold an outcome and the bet behind it, delivery plans hold one step of the work and are archived when it is done, and runbooks hold a repeatable procedure. Such a node governs no work until a person has ratified it; work under a plan in `.agent/plans/tiers/` starts only when the line upwards from it reaches something that has `agreed` or, through upkeep, ends at a thing in use. Plans carry value traceability: every non-trivial plan states the outcome sought, the impact it should create, and the mechanism by which that creates value. Plans with acceptance criteria and deterministic validation commands make completion objective rather than subjective.
+A plan is a file under `.agent/plans/tiers/` ([the planning estate](../../.agent/plans/README.md)), and work under it starts only when the line upwards from it reaches something that has `agreed` or, through upkeep, ends at a thing in use. Plans carry value traceability: every non-trivial plan states the outcome sought, the impact it should create, and the mechanism by which that creates value. Plans with acceptance criteria and deterministic validation commands make completion objective rather than subjective.
 
 ## Propagation — How the Practice Travels Between Repos
 

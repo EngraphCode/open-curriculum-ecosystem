@@ -25,7 +25,7 @@ docs, and never from memory.
 | `docs/README.md` | Documentation index and start paths |
 | `docs/domain/curriculum-guide.md` | Curriculum structure in plain language |
 | `.agent/reports/README.md` | Reports index — resolve the newest progress report here; never assume a remembered filename is the latest, and **filter by the `oak-ecosystem-progress-*` family** — the index also carries audits and engineering reports |
-| `.agent/plans/README.md` and `.agent/plans/strategic/` | The planning estate — how plans are structured, and the strategic outcomes the work is aimed at |
+| `.agent/plans/README.md` and `.agent/plans/tiers/` | The planning estate — how plans are structured, and what the work is aimed at |
 | `README.md` §How it's built and `docs/foundation/agentic-engineering-system.md` | The Practice: how agent-first work happens without compromising quality or safety |
 | `.agent/HUMANS.md` | What the `.agent/` estate is, for human readers |
 | `docs/governance/README.md` | Governance orientation — why the guardrail volume exists |

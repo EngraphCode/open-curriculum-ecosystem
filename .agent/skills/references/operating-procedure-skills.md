@@ -117,6 +117,6 @@ Dependency: none at present.
 
 ## What may change
 
-Whether operating procedure should stay in skill form is an open question in
-`.agent/plans/delivery/skills-estate-organisation.plan.md`, which holds the
-options and the evidence for each.
+Whether operating procedure should stay in skill form is an open question.
+`.agent/plans/delivery/skills-estate-organisation.plan.md`, which is superseded
+and governs no work, holds the options and the evidence for each.

@@ -2,6 +2,9 @@
 
 **Status**: Accepted
 **Date**: 2026-03-04
+**Amended 2026-12-25:** a plan outside `.agent/plans/tiers/`, in any `.agent/plan*` folder, is superseded. It governs no work, ratified ones included, and none is written, continued or copied. The [plan skill](../../../.agent/skills/planning/plan/SKILL-CANONICAL.md) says how a plan is written. The plan templates are
+the skill's `assets/` alone.
+
 **Amended**: 2026-12-06 — the Skills Structure Contract's naming clause: modes of one
 skill are reference files under it, not sibling skills. Owner-directed; see the 2026-12-06
 amendment below.
@@ -96,7 +99,7 @@ All substantive workflow content lives under `.agent/`:
 | Sub-agent templates  | `.agent/sub-agents/templates/*.md`                                                                                                                                                                                                                                                                                              | Reviewer prompts (ADR-114)                                                                                                          |
 | Sub-agent personas   | `.agent/sub-agents/components/personas/*.md`                                                                                                                                                                                                                                                                                    | Shared architecture reviewer identity and lens                                                                                      |
 | Sub-agent components | `.agent/sub-agents/components/`                                                                                                                                                                                                                                                                                                 | Reusable behaviours, principles, architecture notes                                                                                 |
-| Plan templates       | `.agent/skills/planning/plan/assets/`, and `.agent/plans/templates/` for the older nodes                                                                                                                                                                                                                                        | Implementation plans, execution tracking                                                                                            |
+| Plan templates       | `.agent/skills/planning/plan/assets/`                                                                                                                                                                                                                                                                                           | Implementation plans, execution tracking                                                                                            |
 
 Live skill counts surface in the directory listing — counts in this ADR drift; the directory and `pnpm portability:check` are authoritative. The canonical skill body filename is `SKILL-CANONICAL.md` (non-discoverable); discovery filenames (`SKILL.md`) appear only in adapter directories.
 

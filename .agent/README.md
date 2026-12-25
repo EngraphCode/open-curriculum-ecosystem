@@ -54,12 +54,8 @@ The plans under `plans/tiers/` are governed by the shapes and rule queries in
 ready; for another repository's plans, give it
 `--root <repository>=<whole path>`. Work under one starts only when the line
 upwards from it reaches something that has `agreed` or, through upkeep,
-ends at a thing in use. The `*.plan.md` nodes under `plans/` — `strategic/`, `delivery/`,
-`runbooks/` — are governed by
-[`plans/plan-node-schema.md`](plans/plan-node-schema.md). Every such node is
-born `status: sketch` and governs no work until it carries an owner
-ratification stamp. The pre-schema plans are conserved as records, each with
-its disposition, where §This host says.
+ends at a thing in use. A plan outside `tiers/`, in any `plan*` folder, is superseded and governs no work
+([`plans/README.md`](plans/README.md)). The older plans are conserved as records, where §This host says.
 
 ### Knowledge: field notes → distilled → pending-graduations → permanent homes
 
@@ -91,7 +87,7 @@ are in §This host.
 
 | Directory  | Purpose                                                                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `plans/`   | Plans under `tiers/`, and plan nodes (`strategic/`, `delivery/`, `runbooks/`, `templates/`, `plan-node-schema.md`, `impact-areas.md`)           |
+| `plans/`   | Plans under `tiers/`, the `impact-areas.md` registry, and superseded plan files and runbooks                                                     |
 | `skills/`  | Canonical skills — the user-and-model-invokable workflow surface. Each skill lives at `skills/<name>/SKILL-CANONICAL.md`; adapters are generated |
 
 ### Knowledge and learning
@@ -177,7 +173,7 @@ The facts above that bind to this repository (OCE).
 | `archive/`                     | Historical prompts and context snapshots                                                  |
 | `milestones/`                  | Per-milestone summaries: audience, value delivered, and progression gates                 |
 | `proposals/`                   | Formal proposals for upstream API changes and architectural enhancements                  |
-| `plans/archive/`               | Completed plan nodes, read-only evidence                                                  |
+| `plans/archive/`               | Completed superseded plans, read-only evidence                                            |
 | `plans-backlog-2026-07/`       | The pre-schema plan collections, with their lifecycle lanes and roadmaps                  |
 | `plans-old-archive/`           | Completed pre-schema plans, read-only evidence                                            |
 | `plans-refounding/`, `plans-v0-sketch-2026-07-21/` | The plan-estate re-founding record and the first plan-node sketches  |

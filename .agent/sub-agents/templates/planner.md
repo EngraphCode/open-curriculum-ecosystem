@@ -43,10 +43,9 @@ to copy, the search to make first and the command that checks the plan.
 Before you choose a plan's tier, read the `plan` skill
 (`.agent/skills/planning/plan/SKILL-CANONICAL.md`) whole and, where the planning framework is new to
 you, the first part of `references/planning-ontology.md` beside it. The framework is agreed as a
-first sketch and is still a draft. A `*.plan.md` node must pass the plan-node schema
-(`.agent/plans/plan-node-schema.md`), and a plan under `.agent/plans/tiers/` the shapes and rule
-queries in `.agent/ontologies/planning/`; where the framework and the schema conflict, say so in
-the plan and in your report, and never rename one thing as another.
+first sketch and is still a draft. A plan under `.agent/plans/tiers/` must pass the shapes
+and rule queries in `.agent/ontologies/planning/`; where the framework and they conflict, say so in the plan and in your
+report, and never rename one thing as another.
 
 ## Limits and Waiting
 

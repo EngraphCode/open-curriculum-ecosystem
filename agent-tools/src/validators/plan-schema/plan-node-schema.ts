@@ -2,7 +2,7 @@
  * Zod transcription of the planning-estate plan-node contract.
  *
  * @remarks
- * Transcribes `.agent/plans/plan-node-schema.md` (the structure
+ * Encodes the contract of the superseded `*.plan.md` files (the structure
  * owner-ratified at planning-sitting part 1, 2026-07-22 — decisions
  * register D23). Authored as a redo of the prior V0 module, not an
  * edit of it (D23: the corpus is replaced by redoing its creation).

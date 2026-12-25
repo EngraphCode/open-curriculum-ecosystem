@@ -209,7 +209,7 @@ pnpm check
 ```
 
 Use the canonical gate component:
-[`quality-gates.md`](../../../plans/templates/components/quality-gates.md).
+`quality-gates.md`.
 
 ## Risk Assessment
 
@@ -231,7 +231,7 @@ Before implementation starts:
 5. run session handoff and consolidation before completion language.
 
 See
-[`lifecycle-triggers.md`](../../../plans/templates/components/lifecycle-triggers.md).
+`lifecycle-triggers.md`.
 
 ## Completion Policy
 

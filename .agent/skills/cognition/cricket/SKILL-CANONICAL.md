@@ -46,7 +46,7 @@ The standing active-seat trigger is a real cycle or action boundary. Run both st
 The full panel runs on the seat's plan at seating and after each re-plan (the owner,
 2026-10-02: "NOTHING should be worked on without clear completion criteria, sizing, and an
 unambiguous and provable statement of how it provides ratified value. Run a fully Cricket
-suite"). A plan node written at a compaction boundary inherits the boundary's fatigue shape: at
+suite"). A plan written at a compaction boundary inherits the boundary's fatigue shape: at
 the resume, before the owner reads it, two Crickets in both stances read the sketch (a first
 sketch reproduced the instrument it was replacing, and two Crickets in both stances named it
 before the owner read the plan, 2026-10-04).
@@ -106,9 +106,9 @@ seat or substitute another model.
 Supply every role with the same six fields:
 
 1. **OBJECTIVE FRAME** — the controlling objective, in two labelled blocks: `SOURCES:`,
-   the owner's latest words on it and the governing plan node's todo lines, quoted verbatim
+   the owner's latest words on it and the governing plan's lines on it, quoted verbatim
    with the file and commit they were read at, with a todo's status only where a source
-   states it, attributed to that source (a `*.plan.md` node stores no execution state), and every
+   states it, attributed to that source, and every
    hold the owner has placed quoted verbatim, never summarised as "no holds"; and
    `READING:`, the invoker's reading of them (the goal; one measure per direction or part of
    the goal, each with its method line; each owner word mapped to its owning todo, status
