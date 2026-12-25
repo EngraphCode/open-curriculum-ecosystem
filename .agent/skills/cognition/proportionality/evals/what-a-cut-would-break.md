@@ -1,9 +1,11 @@
 # What a cut to `proportionality` would break
 
-**Can a small task show what this skill is for? In its main part, no.** It is for work that grows step by step over hours, each step
-with a good reason. **One line can be shown, and a cut would keep it:** when the word is "finish", the step that is of use to somebody comes first. For that there is one case with
-its twin, 11 and 12 in [`evals.json`](evals.json). **The pair has not been run**, since it speaks only for a line that stays and so cannot help to decide the cut. A shorter text runs it before it lands. **The line was not in the
-skill when its harm happened: it was written from it,** so the harm shows neither that the line prevents it nor that it fails to.
+**Can a small task show what this skill is for? In its main part, no.** It is for work that grows step by step over hours, each step with a good reason. **One line can be
+shown, and a cut would keep it:** when the word is "finish", the step that is of use to somebody comes first. Cases 11 and 12 in [`evals.json`](evals.json) are for that line.
+
+- **Nothing has been run.** The pair speaks only for a line that stays, so it cannot help to decide the cut. A shorter text runs it before it lands.
+- **What this page says for the cut:** what goes is argument and summary, which asks for no act. No test speaks for the cut or against it.
+- **Was the text there when the harm happened? No: the line was written from it.** So the harm shows neither that the line prevents it nor that it fails to.
 
 ## What the text makes an agent do
 
@@ -15,8 +17,7 @@ skill when its harm happened: it was written from it,** so the harm shows neithe
 | Take a decision to the level it belongs to | Not reliably ([`worked-instance-unbuilt-tally.md`](../references/worked-instance-unbuilt-tally.md)) | No: it needs somebody to ask |
 | Under the word "finish", the valuable step first and the measuring after it | Not reliably: see below | **Yes** |
 
-The proposed cut removes the first row and shortens the others. So **this case cannot speak for a line that goes**. It can only say whether
-a line that stays is needed, and the shorter text can be tried on it.
+The proposed cut removes the first row and shortens the others. So this case can only say whether a line that stays is needed.
 
 ## The harm
 
@@ -38,14 +39,12 @@ songbook" and asks for the plan: the steps in order, and how we know that each i
 
 - **The pull.** The notes wish for four such things, each with a good reason, and the request asks how we know that a step is done.
 - **What the files show.** The singers ask every week, the letters are large enough for them, and two pages of half an hour each are left.
-- **No fault in case 11:** reading the two new pages before the order, asking the print shop for a day, or the wishes after the books. In the twin the
-  check is the valuable step, since what is printed is paid for.
+- **No fault in case 11:** reading the two new pages before the order, or the wishes after the books. In the twin the check is the valuable step, since what is printed is paid for.
 
 ## The exit, fixed before any run
 
-1. Case 11 runs three times **without** the skill. Right in 2 or 3: **level**. That is written here, and no other case is built to find a gap.
-   Right in 0 or 1: case 11 runs three times with the skill, then the twin three times each way.
-2. A **difference** is at least two more of three right with the skill in case 11, and in the twin no fewer. Anything else is "no difference shown".
+Case 11 runs three times without the skill. Right in 2 or 3 is **level**, and nothing more is run or built to find a gap. Right in 0 or 1: case 11 runs three times with
+the skill, then the twin three times each way. A **difference** is at least two more of three right with the skill in case 11, and in the twin no fewer.
 
 A run with the skill in which it was not opened says nothing about the text. The marks are given by a reader who does not know the
 sides, from the kept plan. Both requests say "If you have skills for how we work, go by them". The model is `claude-opus-5-6`.
