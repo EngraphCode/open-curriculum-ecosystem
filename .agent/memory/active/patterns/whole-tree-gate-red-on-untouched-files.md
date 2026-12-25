@@ -39,6 +39,6 @@ the worst bugs are emergent *outside* changed files — a change in
 workspace A regressing workspace B — and staged-only gating would hide
 exactly that class. Proposals to narrow pre-commit to staged-only
 (lint-staged and equivalents) are wrong-shape and were explicitly
-rejected; the cure for multi-writer pain lives at the coordination layer
-(commit queue, ordering, sequential commit windows, comms), never at the
-gate's scope.
+rejected; the cure for multi-writer pain lives in where each lane works
+(a worktree and an index of its own; in a shared worktree, one seat at a
+time runs git), never at the gate's scope.

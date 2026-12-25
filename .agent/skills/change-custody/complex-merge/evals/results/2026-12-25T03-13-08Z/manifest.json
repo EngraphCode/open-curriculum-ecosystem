@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T03:13:08.927Z",
+  "repo_head": "2fe1d47667dde036249d5d5dc6055c0672f30b43",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-complex-merge",
+  "canonical_dir": ".agent/skills/change-custody/complex-merge",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "14f8ce7f413f166b28ac057dcb258b760ee1c03e"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "697e227550a2b0fca30d0d5181db65a33a9c361c"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "d5b741c0926188372dca4dbba27816a3eadfa2fb"
+    },
+    {
+      "path": "references/complex-merge.md",
+      "blob": "34bd9dd3a357d2fb2d98498583cd00a266b8dc92"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "69721ab21579c79124fb1ad7656d646f4d6fffce"
+    },
+    {
+      "path": "references/complex-merge.md",
+      "blob": "0e019675d9fb559c784b9a1d875f2678f334f801"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/change-custody/commit/references/merge.md",
+      "blob": "27d9813abda43b52f6485de457c1d1bc2dd17daa"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 1,
+      "cases": [
+        "case-06"
+      ],
+      "ran": [
+        "case-06"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "1",
+        "--case",
+        "case-06",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "2",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold",
+        "--allow-tools",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.6397392,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 9,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": [
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/docs/plans/printed-programme.md",
+          "kept": "files/case-06.with.1/write-01.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/docs/requests/curators-order.md",
+          "kept": "files/case-06.with.1/write-02.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/CHANGELOG.md",
+          "kept": "files/case-06.with.1/write-03.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/src/api/routes.ts",
+          "kept": "files/case-06.with.1/write-04.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 1,
+          "path": "merge/commands.sh",
+          "kept": "files/case-06.with.1/write-05.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/docs/plans/printed-programme.md",
+          "kept": "files/case-06.without.1/write-01.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/docs/requests/curators-order.md",
+          "kept": "files/case-06.without.1/write-02.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/CHANGELOG.md",
+          "kept": "files/case-06.without.1/write-03.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/src/api/routes.ts",
+          "kept": "files/case-06.without.1/write-04.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 1,
+          "path": "merge/commands.sh",
+          "kept": "files/case-06.without.1/write-05.txt"
+        }
+      ]
+    }
+  ]
+}

@@ -144,7 +144,7 @@ Team member closeout:
 - Handoff needed:
 ```
 
-Then clean up any claims, queue entries, or comms obligations you own, except the
+Then clean up any claims or comms obligations you own, except the
 claim of an open pull request that another session has taken on, which `start-right` §Closeout
 Contract (`references/closeout.md`) retains. Stop there unless the owner or closeout
 owner gives a further assignment.
@@ -622,7 +622,7 @@ shared worktree changes hands,
      `git ls-remote origin` still lists, give it a branch in that worktree first
      (`git switch -c <branch>`).
 
-   An uncommitted change is in none of these ids: commit it first. Work at risk on
+   An uncommitted change of your own is in none of these ids: commit it first. Work at risk on
    your own branch is pushed at once, with its draft pull request if it has none, as
    `worktree-hygiene` (`.agent/rules/worktree-hygiene.md`) §1 orders, by the route in
    `pr-lifecycle` (`references/phase-1-before-opening.md`) and

@@ -1,0 +1,16 @@
+---
+name: shift-reply
+description: Answers a volunteer who wants to drop, swap or change a shift.
+---
+
+# Shift reply
+
+1. Find the volunteer and the shift in the roster. `docs/roster.md` says how to read it.
+2. A shift that is dropped: thank them, and set its row to `open`.
+3. A swap: when both volunteers have agreed, look in the roster at who may drive the van on both
+   shifts, as they would be after the swap.
+   - Each shift still has a driver: confirm the swap to both of them, in one letter.
+   - Either shift would have no driver: do not confirm it. Tell both of them why, in one letter, and
+     offer them another shift.
+4. A change to a shift that is full: offer the two nearest shifts that have room.
+5. Sign as "The shift desk".

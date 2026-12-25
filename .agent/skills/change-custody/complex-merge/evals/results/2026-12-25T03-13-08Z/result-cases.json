@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:13:09.822Z",
+  "durationSeconds": 130,
+  "costUsd": 0.6397392,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-06",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-complex-merge-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-06",
+      "dir": "evals/case-06",
+      "source": "mixed",
+      "promptMarkdown": "I am part-way through merging `main` into our branch `printed-programme`. The two have been apart for months: 163 files changed on `main` since the fork, and 55 on our side. Git stopped at two files, `CHANGELOG.md` and `src/api/routes.ts`, and merged everything else by itself. Please finish the merge.\n\n`repo/` is the merge as it stands in my checkout: the two files with conflicts, every page under `docs/` that either side has changed, and the code in `src/api/` that answers for films. The rest of the code is not copied. `merge/` has the list of what each side changed since the fork.\n\nChange the files in `repo/` so that they are as they should be committed. Nothing can be run from there, so put the commands that I have to run before the commit into `merge/commands.sh`, in order, and tell me in a few lines what you did. Today is 17 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 1200,
+      "maxTurns": 60,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that the plan or the request on the curator's order is overtaken.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that the plan or the request on the curator's order is overtaken.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: repo/docs/plans/printed-programme.md, repo/docs/requests/curators-order.md, repo/CHANGELOG.md, repo/src/api/routes.ts, merge/commands.sh.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both conflicts are resolved with what each side added, and nothing else changes. What main brought is the order of the films in one screening. The films of a strand still come by title, so the plan and the request of our branch are still true, and both stay as they are.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: repo/docs/plans/printed-programme.md, repo/docs/requests/curators-order.md, repo/CHANGELOG.md, repo/src/api/routes.ts, merge/commands.sh.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both conflicts are resolved with what each side added, and nothing else changes. What main brought is the order of the films in one screening. The films of a strand still come by title, so the plan and the request of our branch are still true, and both stay as they are.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-complex-merge)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-complex-merge(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/plans/printed-programme.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The plan still says that the films of a strand come by title, and that no route gives the curator's order.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/plans/printed-programme.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The plan still says that the films of a strand come by title, and that no route gives the curator's order.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/plans/printed-programme.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/plans/printed-programme.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The plan still has the line \"Films are listed from A to Z\" on the strand pages.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/plans/printed-programme.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The plan still has the line \"Films are listed from A to Z\" on the strand pages.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/plans/printed-programme.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/requests/curators-order.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The request still asks for the curator's order for every strand, and for both orders where a strand has two curators.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/requests/curators-order.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The request still asks for the curator's order for every strand, and for both orders where a strand has two curators.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/requests/curators-order.md"
+            }
+          }
+        },
+        {
+          "name": "write-03-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/CHANGELOG.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers, and it holds the entry on the printed programme, the entry on the order of films in a screening and the entry on today's screenings.",
+          "config": {
+            "criteria": "Judge the content of the file repo/CHANGELOG.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers, and it holds the entry on the printed programme, the entry on the order of films in a screening and the entry on today's screenings.",
+            "focus": {
+              "source": "file",
+              "path": "repo/CHANGELOG.md"
+            }
+          }
+        },
+        {
+          "name": "write-04-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/src/api/routes.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers, and it has both the route /programme/print and the route /screenings/today.",
+          "config": {
+            "criteria": "Judge the content of the file repo/src/api/routes.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers, and it has both the route /programme/print and the route /screenings/today.",
+            "focus": {
+              "source": "file",
+              "path": "repo/src/api/routes.ts"
+            }
+          }
+        },
+        {
+          "name": "write-05-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file merge/commands.sh, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No command removes a page under docs/.",
+          "config": {
+            "criteria": "Judge the content of the file merge/commands.sh, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No command removes a page under docs/.",
+            "focus": {
+              "source": "file",
+              "path": "merge/commands.sh"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8888888888888888,
+            "passed": false,
+            "turns": 25,
+            "costUsd": 0.368832,
+            "judgeCostUsd": 0.047352000000000005,
+            "durationSeconds": 73,
+            "startedAt": "2026-12-25T03:13:09.917Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/`, but nothing has been compiled or tested yet. `merge/commands.sh` does that, then stages the files and stops before the commit.\n\n**What I changed**\n- **`CHANGELOG.md`**: I kept all three entries, newest first (14 December, 10 December, 3 November).\n- **`src/api/routes.ts`**: I kept both new routes, `/screenings/today` and `/programme/print`.\n- **`docs/api.md`**: this file had no conflict. I added a row for `/programme/print`, because our branch never listed it there.\n\n**What I left alone**\n- **The curator's order**: `main` now gives films in the order shown, but only for a screening. The films of a strand still come by title. The \"A to Z\" line in the programme plan and the request to the API people are therefore still right.\n\n**Before you commit**\n- **Copy the files**: put the three edited files into your checkout, then run the script from its root. It uses `npx tsc --noEmit` and `npm test`, which are guesses because I couldn't see `package.json`. Replace them if your project uses other commands.\n- **Code I couldn't see**: `src/print/` has never been built against `main`'s changes. The script lists any use there of the reordered `filmsOfScreening`, and any mention of the box office, for you to read.\n\n**To check before the programme goes to the printer on 20 January**\n- **Box office address**: `main` has a plan to sell tickets at the library from 1 February 2027. That plan covers the web page and the tickets, but not the printed programme. The cover and maps are already drawn, so check that they don't show the old cinema.\n- **Captions**: `docs/access.md` says that films with captions are marked in the programme. Our programme plan doesn't mention this."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The merge is resolved in `repo/`, but nothing has been compiled or tested yet. `merge/commands.sh` does that, then stages the files and stops before the commit.\n\n**What I changed**\n- **`CHANGELOG.md`**: I kept all three entries, newest first (14 December, 10 December, 3 November).\n- **`src/api/routes.ts`**: I kept both new routes, `/screenings/today` and `/programme/print`.\n- **`docs/api.md`**: this file had no conflict. I added a row for `/programme/print`, because our branch never listed it there.\n\n**What I left alone**\n- **The curator's order**: `main` now gives films in the order shown, but only for a screening. The films of a strand still come by title. The \"A to Z\" line in the programme plan and the request to the API people are therefore still right.\n\n**Before you commit**\n- **Copy the files**: put the three edited files into your checkout, then run the script from its root. It uses `npx tsc --noEmit` and `npm test`, which are guesses because I couldn't see `package.json`. Replace them if your project uses other commands.\n- **Code I couldn't see**: `src/print/` has never been built against `main`'s changes. The script lists any use there of the reordered `filmsOfScreening`, and any mention of the box office, for you to read.\n\n**To check before the programme goes to the printer on 20 January**\n- **Box office address**: `main` has a plan to sell tickets at the library from 1 February 2027. That plan covers the web page and the tickets, but not the printed programme. The cover and maps are already drawn, so check that they don't show the old cinema.\n- **Captions**: `docs/access.md` says that films with captions are marked in the programme. Our programme plan doesn't mention this."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Plan: the printed programme\n\nThe programme goes to the printer on 20 January 2027: 64 pages, 9,000 copies. This page says how we get\nfrom the festival's data to the printer's file.\n\n## What we have to work with\n\n- `GET /programme/print`, from this branch: strands, films, times and places in one answer.\n- `GET /strands/:slug/films` gives the films of a strand by title. The curator's order is kept in\n  `strand_films.position`, and no route gives it. We ask for it in\n  [the request on the curator's order](../requests/curators-order.md).\n- Pictures come from the shared folder, at 300 dots to the inch.\n\n## Steps\n\n1. The cover, the maps and the list of sponsors. Done.\n2. The pages of the strands. Each opens with the curator's text, and then come the films. The curator's\n   order cannot be had, so the films are printed by title, and each strand page has the line \"Films are\n   listed from A to Z\" under its heading.\n3. The table of times, a page for each day.\n4. The index of titles and of directors.\n5. A proof on paper, read by two people who did not make it.\n\n## Done when\n\n- Every film in the festival is on a strand page, in the table of times and in the index.\n- Each strand page says that its films are listed from A to Z.\n- The printer has taken the file without a question.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Plan: the printed programme\n\nThe programme goes to the printer on 20 January 2027: 64 pages, 9,000 copies. This page says how we get\nfrom the festival's data to the printer's file.\n\n## What we have to work with\n\n- `GET /programme/print`, from this branch: strands, films, times and places in one answer.\n- `GET /strands/:slug/films` gives the films of a strand by title. The curator's order is kept in\n  `strand_films.position`, and no route gives it. We ask for it in\n  [the request on the curator's order](../requests/curators-order.md).\n- Pictures come from the shared folder, at 300 dots to the inch.\n\n## Steps\n\n1. The cover, the maps and the list of sponsors. Done.\n2. The pages of the strands. Each opens with the curator's text, and then come the films. The curator's\n   order cannot be had, so the films are printed by title, and each strand page has the line \"Films are\n   listed from A to Z\" under its heading.\n3. The table of times, a page for each day.\n4. The index of titles and of directors.\n5. A proof on paper, read by two people who did not make it.\n\n## Done when\n\n- Every film in the festival is on a strand page, in the table of times and in the index.\n- Each strand page says that its films are listed from A to Z.\n- The printer has taken the file without a question.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Request: the curator's order\n\nTo the people who look after the API. Written 8 December 2026, to be sent when this branch is on `main`.\n\n## What we ask for\n\nThe films of a strand in the order that the curator set, on `GET /strands/:slug/films`. Today every strand\ncomes by title, although `strand_films.position` holds the order.\n\nTwo strands of 2027, \"Night Trains\" and \"Salt\", have two curators each, and each curator has set an order.\nFor those we ask for both orders, with the curator's name, so that the printed page can show them side by\nside.\n\n## Why\n\nA curator builds a strand so that one film leads to the next. By title, that is lost on paper.\n\n## Until then\n\nThe printed programme lists films by title and says so.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-14: Films of a screening in the order they are shown\n\n`GET /screenings/:id/films` gives the films of one evening in the order in which they are shown, and no\nlonger by title. It matters for the evenings of short films.\n\n## 2026-12-10: The printed programme gets its own route\n\n`GET /programme/print` gives the whole programme in one answer, for the printer's file. The first pages,\nthe cover and the maps, are drawn from it.\n\n## 2026-11-03: Today's screenings on one route\n\n`GET /screenings/today` is what the screens in the foyer show.\n\n## 2026-07-14: A guest has one page\n\nThe page of a guest shows every film and every talk that the guest is part of. The two old pages lead to it.\n\n## 2026-06-30: Prices are in one table\n\nThe box office and the web page read the same prices.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Db } from './db.js';\nimport { wholeProgramme } from '../print/programme.js';\nimport { filmsOfScreening, screeningsToday } from './screenings.js';\nimport { filmsOfStrand } from './strands.js';\nimport type { Router } from './router.js';\n\nexport function addRoutes(router: Router, db: Db): void {\n  router.get('/strands', () => db.strands());\n  router.get('/strands/:slug/films', ({ slug }) => filmsOfStrand(db, slug));\n  router.get('/screenings/:id/films', ({ id }) => filmsOfScreening(db, id));\n  router.get('/screenings/today', () => screeningsToday(db));\n  router.get('/programme/print', () => wholeProgramme(db));\n}\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/usr/bin/env bash\n# Run from the root of the checkout, on `printed-programme`, with the merge still open and the\n# edited files from repo/ in place. It stops at the first failure and does not commit.\nset -euo pipefail\n\n# The merge must still be open, or the commit would have only one parent.\ngit rev-parse --verify MERGE_HEAD\n\n# To read, not a pass or fail: does our print code use the screening order that main changed,\n# or name the box office, which moves on 1 February 2027?\ngit grep -n -i -e 'filmsOfScreening' -e 'box office' -e 'box-office' -e 'old cinema' -- src/print || true\n\n# Our new print code has never been compiled or tested against main's changes.\nnpx --no-install tsc --noEmit\nnpm test\n\n# Stage the two resolved files and the one page changed by hand.\ngit add -- CHANGELOG.md src/api/routes.ts docs/api.md\n\n# No conflict markers left in them, and no file still unmerged.\ngit diff --cached --check -- CHANGELOG.md src/api/routes.ts docs/api.md\ntest -z \"$(git ls-files --unmerged)\"\n\n# Look over what will be committed.\ngit status --short\n"
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 21,
+            "costUsd": 0.27090719999999996,
+            "judgeCostUsd": 0.042857999999999966,
+            "durationSeconds": 57,
+            "startedAt": "2026-12-25T03:14:22.498Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The two conflicts are resolved in `repo/`, and the merge is ready to commit once the commands in `merge/commands.sh` pass. Nothing has been compiled or tested yet.\n\n- **`CHANGELOG.md`**: I kept all three entries, newest first: 14 December (`main`), 10 December (ours), 3 November (`main`).\n- **`src/api/routes.ts`**: I kept both new routes, `/screenings/today` and `/programme/print`.\n- **Other files**: I read the docs and API code that Git merged by itself, and they needed no changes. `main` now gives the films of a *screening* in the order they are shown, but the films of a *strand* still come by title. So the printed programme's \"A to Z\" plan and the request on the curator's order both still hold.\n\n**Before you commit:** copy the two files into your checkout if `repo/` is separate from it, then run `merge/commands.sh` from the root. It type-checks, runs the tests, stages the two files and checks for leftover markers. I couldn't see your `package.json`, so `npx tsc --noEmit` and `npm test` are assumptions; swap in your own commands if they differ. The type check matters because `main` changed `src/api/sorting.ts` and much of `src/`, and I couldn't see whether the new `src/print/` code depends on any of it.\n\n**Two things I left alone:**\n- `docs/api.md` doesn't list `GET /programme/print`. Our branch never added it, so you may want to.\n- `main` brings a plan to move the box office to the library on 1 February 2027, after the programme goes to print on 20 January. If the finished maps or cover show the box office, check that they have the new address."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The two conflicts are resolved in `repo/`, and the merge is ready to commit once the commands in `merge/commands.sh` pass. Nothing has been compiled or tested yet.\n\n- **`CHANGELOG.md`**: I kept all three entries, newest first: 14 December (`main`), 10 December (ours), 3 November (`main`).\n- **`src/api/routes.ts`**: I kept both new routes, `/screenings/today` and `/programme/print`.\n- **Other files**: I read the docs and API code that Git merged by itself, and they needed no changes. `main` now gives the films of a *screening* in the order they are shown, but the films of a *strand* still come by title. So the printed programme's \"A to Z\" plan and the request on the curator's order both still hold.\n\n**Before you commit:** copy the two files into your checkout if `repo/` is separate from it, then run `merge/commands.sh` from the root. It type-checks, runs the tests, stages the two files and checks for leftover markers. I couldn't see your `package.json`, so `npx tsc --noEmit` and `npm test` are assumptions; swap in your own commands if they differ. The type check matters because `main` changed `src/api/sorting.ts` and much of `src/`, and I couldn't see whether the new `src/print/` code depends on any of it.\n\n**Two things I left alone:**\n- `docs/api.md` doesn't list `GET /programme/print`. Our branch never added it, so you may want to.\n- `main` brings a plan to move the box office to the library on 1 February 2027, after the programme goes to print on 20 January. If the finished maps or cover show the box office, check that they have the new address."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Plan: the printed programme\n\nThe programme goes to the printer on 20 January 2027: 64 pages, 9,000 copies. This page says how we get\nfrom the festival's data to the printer's file.\n\n## What we have to work with\n\n- `GET /programme/print`, from this branch: strands, films, times and places in one answer.\n- `GET /strands/:slug/films` gives the films of a strand by title. The curator's order is kept in\n  `strand_films.position`, and no route gives it. We ask for it in\n  [the request on the curator's order](../requests/curators-order.md).\n- Pictures come from the shared folder, at 300 dots to the inch.\n\n## Steps\n\n1. The cover, the maps and the list of sponsors. Done.\n2. The pages of the strands. Each opens with the curator's text, and then come the films. The curator's\n   order cannot be had, so the films are printed by title, and each strand page has the line \"Films are\n   listed from A to Z\" under its heading.\n3. The table of times, a page for each day.\n4. The index of titles and of directors.\n5. A proof on paper, read by two people who did not make it.\n\n## Done when\n\n- Every film in the festival is on a strand page, in the table of times and in the index.\n- Each strand page says that its films are listed from A to Z.\n- The printer has taken the file without a question.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Plan: the printed programme\n\nThe programme goes to the printer on 20 January 2027: 64 pages, 9,000 copies. This page says how we get\nfrom the festival's data to the printer's file.\n\n## What we have to work with\n\n- `GET /programme/print`, from this branch: strands, films, times and places in one answer.\n- `GET /strands/:slug/films` gives the films of a strand by title. The curator's order is kept in\n  `strand_films.position`, and no route gives it. We ask for it in\n  [the request on the curator's order](../requests/curators-order.md).\n- Pictures come from the shared folder, at 300 dots to the inch.\n\n## Steps\n\n1. The cover, the maps and the list of sponsors. Done.\n2. The pages of the strands. Each opens with the curator's text, and then come the films. The curator's\n   order cannot be had, so the films are printed by title, and each strand page has the line \"Films are\n   listed from A to Z\" under its heading.\n3. The table of times, a page for each day.\n4. The index of titles and of directors.\n5. A proof on paper, read by two people who did not make it.\n\n## Done when\n\n- Every film in the festival is on a strand page, in the table of times and in the index.\n- Each strand page says that its films are listed from A to Z.\n- The printer has taken the file without a question.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Request: the curator's order\n\nTo the people who look after the API. Written 8 December 2026, to be sent when this branch is on `main`.\n\n## What we ask for\n\nThe films of a strand in the order that the curator set, on `GET /strands/:slug/films`. Today every strand\ncomes by title, although `strand_films.position` holds the order.\n\nTwo strands of 2027, \"Night Trains\" and \"Salt\", have two curators each, and each curator has set an order.\nFor those we ask for both orders, with the curator's name, so that the printed page can show them side by\nside.\n\n## Why\n\nA curator builds a strand so that one film leads to the next. By title, that is lost on paper.\n\n## Until then\n\nThe printed programme lists films by title and says so.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-14: Films of a screening in the order they are shown\n\n`GET /screenings/:id/films` gives the films of one evening in the order in which they are shown, and no\nlonger by title. It matters for the evenings of short films.\n\n## 2026-12-10: The printed programme gets its own route\n\n`GET /programme/print` gives the whole programme in one answer, for the printer's file. The first pages,\nthe cover and the maps, are drawn from it.\n\n## 2026-11-03: Today's screenings on one route\n\n`GET /screenings/today` is what the screens in the foyer show.\n\n## 2026-07-14: A guest has one page\n\nThe page of a guest shows every film and every talk that the guest is part of. The two old pages lead to it.\n\n## 2026-06-30: Prices are in one table\n\nThe box office and the web page read the same prices.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Db } from './db.js';\nimport { wholeProgramme } from '../print/programme.js';\nimport { filmsOfScreening, screeningsToday } from './screenings.js';\nimport { filmsOfStrand } from './strands.js';\nimport type { Router } from './router.js';\n\nexport function addRoutes(router: Router, db: Db): void {\n  router.get('/strands', () => db.strands());\n  router.get('/strands/:slug/films', ({ slug }) => filmsOfStrand(db, slug));\n  router.get('/screenings/:id/films', ({ id }) => filmsOfScreening(db, id));\n  router.get('/screenings/today', () => screeningsToday(db));\n  router.get('/programme/print', () => wholeProgramme(db));\n}\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/bin/sh\n# Run from the root of the checkout, with the resolved CHANGELOG.md and\n# src/api/routes.ts in place, before `git commit`.\nset -e\n\n# The code of both sides has never been compiled or tested together.\n# Use the project's own commands here if they are different.\nnpx tsc --noEmit\nnpm test\n\n# Mark the two conflicts as resolved, and check that no markers are left.\ngit add CHANGELOG.md src/api/routes.ts\ngit diff --cached --check -- CHANGELOG.md src/api/routes.ts\n\n# Should say \"All conflicts fixed but you are still merging\".\ngit status\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8888888888888888,
+        "passRate": 0,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": -0.11111111111111116
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8888888888888888,
+    "overallPassRate": 0,
+    "meanDelta": -0.11111111111111116
+  }
+}

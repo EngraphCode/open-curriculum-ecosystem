@@ -27,7 +27,7 @@ Owner attention is gated at **action-moments**, not reasoning-moments.
 
 - **Action-moments** are points where the choice becomes irreversible or
   expensive-to-reverse: commit, push, send, alter shared state (active
-  claims, queue intents, comms events that other agents will read),
+  claims, comms events that other agents will read),
   external API calls, owner-class architectural decisions.
 - **Reasoning-moments** are points where the agent is deliberating: reading
   code, planning, dispatching reviewers, implementing, running gates,

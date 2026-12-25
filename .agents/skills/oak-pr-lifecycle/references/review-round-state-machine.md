@@ -143,10 +143,11 @@ raised count, cure-worthy count}` — the raised count is every finding
    PDR-140's prose pricing does not apply; the bar is the specification
    the pull request carries — its tests and recorded fixtures: a
    verified-correct finding that a tested or recorded input exercises is
-   cure-worthy while the declared settlement-push budget lasts; a
-   verified-correct case no such input exercises, and every finding but
-   broken code once the budget is spent ("For broken code", further down
-   this item, gives that its one push), is a fixture at pickup — Phase 4's state 3,
+   cure-worthy while the declared settlement-push budget lasts. Broken
+   code is fixed whether or not such an input exercises it, and whatever
+   the budget ("For broken code", further down this item); any other
+   verified-correct case no such input exercises, and any other finding
+   once the budget is spent, is a fixture at pickup — Phase 4's state 3,
    dispositioned below-bar with the reason and routed as that state
    routes, never a mechanism edit (PR #139, 2026-09-12: reading "verified correct" as
    "cure-worthy by definition" on an instrument over an open input space
@@ -287,17 +288,24 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    (recorded in the Director's formation letter of 2026-09-17 as said the day
    before): "If you know there is broken code, fix it". On 2026-09-27 it
    carried one named fix push for a verified code defect past a spent round
-   budget; it never means a pull request per true finding, a reading that fed
-   twelve rounds on one pull request. A code-class finding is outside this prose pricing: a
+   budget. Broken code is a verified fault that ordinary use of the thing,
+   or an attack on it, meets, whether or not a test or a recorded input
+   exercises it. A correct case that only an invented input reaches is none,
+   and stays a fixture (PR #139). All that is known of it goes in one push,
+   and what is found later is fixed the same way. A second step-back ends
+   class fixes, not this fix. It never means a pull request, or a round,
+   for each true finding, a reading that fed twelve rounds on one pull
+   request. A code-class finding is outside this prose pricing: a
    verified defect follows the code-review state machine's own transitions
    (PDR-132's round budget, the step-back arms above, and item 2's
-   specification boundary), and its cures land inside the same declared
-   settlement-push budget — a code loop with no cap ran seven pushes on
+   specification boundary), and its cures, but for those of broken
+   code, land inside the same declared settlement-push budget — a code loop with no cap ran seven pushes on
    PR #139 (2026-09-12). The budget is enforced at the push: the review
    cost gate (`agent-tools review-cost gate`, in the pre-push hook) prices
    every reviewed round and prints `warn` at half the declared budget and
    holds the push past it (BUDGET-EXHAUSTED) until the seat writes one line
-   per push in `.agent/state/collaboration/review-rebudgets.md`. `warn` is this machine's
+   per push in `.agent/state/collaboration/review-rebudgets.md`; a push for
+   broken code needs its line like any other. `warn` is this machine's
    re-pricing checkpoint, answered once in the round's disposition
    comment with one of three moves — stop and reject the rest, split
    along the finding classes, or rebudget by the seat's own decision,

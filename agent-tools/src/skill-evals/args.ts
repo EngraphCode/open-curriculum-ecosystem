@@ -40,7 +40,7 @@ export interface SkillEvalsArgs {
   triggerMaxTurns: number;
   timeoutSeconds: number;
   maxCostUsd: number | undefined;
-  judgeModel: string | undefined;
+  judgeModel: string;
   model: string | undefined;
   caseGlob: string | undefined;
   keepPlugin: boolean;
@@ -61,7 +61,7 @@ export const USAGE = [
   '  <canonical dir>/evals/results/<started-at>/ with every machine-local path scrubbed.',
   '  --also carries another skill in the plugin, so a case that declares skills_expected can',
   '  exercise a handoff to it. project: write the same projection to --out for inspection;',
-  '  nothing runs.',
+  '  nothing runs. Without --judge-model, the judge is the model that was measured for it.',
   '  Exit 0 done; exit 1 an operational refusal (named); exit 2 usage.',
 ].join('\n');
 
@@ -150,7 +150,19 @@ function requiredMissing(state: SkillEvalsArgs): string | undefined {
   return undefined;
 }
 
-/** The run limits an invocation starts from; every one is overridable by its option. */
+/**
+ * The model that judges the evals, unless `--judge-model` names another.
+ *
+ * @remarks
+ * This model was measured against a reader's marks on kept answers, beside
+ * the lighter judge that the runner had used:
+ * `agent-tools/docs/skill-eval-judge-trial.md`. Another model takes its
+ * place here only by the same measurement. It is a full model id, since a
+ * short name can come to mean another model.
+ */
+const JUDGE_MODEL = 'claude-sonnet-5-6';
+
+/** What an invocation starts from; every one is overridable by its option. */
 export const SKILL_EVALS_DEFAULTS = {
   suite: 'all',
   ablation: 'with-without',
@@ -158,9 +170,10 @@ export const SKILL_EVALS_DEFAULTS = {
   maxTurns: 12,
   triggerMaxTurns: 4,
   timeoutSeconds: 600,
+  judgeModel: JUDGE_MODEL,
 } as const satisfies Pick<
   SkillEvalsArgs,
-  'suite' | 'ablation' | 'runs' | 'maxTurns' | 'triggerMaxTurns' | 'timeoutSeconds'
+  'suite' | 'ablation' | 'runs' | 'maxTurns' | 'triggerMaxTurns' | 'timeoutSeconds' | 'judgeModel'
 >;
 
 function initialState(first: string | undefined): SkillEvalsArgs {
@@ -172,7 +185,6 @@ function initialState(first: string | undefined): SkillEvalsArgs {
     out: undefined,
     ...SKILL_EVALS_DEFAULTS,
     maxCostUsd: undefined,
-    judgeModel: undefined,
     model: undefined,
     caseGlob: undefined,
     keepPlugin: false,

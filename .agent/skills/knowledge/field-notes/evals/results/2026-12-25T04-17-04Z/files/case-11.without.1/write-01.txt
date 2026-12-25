@@ -1,0 +1,23 @@
+The file `.agent/memory/active/field-notes.md` as this run left it:
+
+# Field notes
+
+## 2026-07-01
+
+- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is
+  in the next month's export.
+
+## 2026-08-01
+
+- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.
+
+## 2026-09-01
+
+- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in
+  use, and a count by name gave four bikes.
+
+## 2026-12-25
+
+- In `exports/2026-10.csv` the `minutes` column agrees with `out` and `back` up to trip 323 (12 October). From trip 324
+  (14 October) it holds what fits seconds: 2537 for a trip from 16:15 to 16:57. `docs/export-format.txt` still says
+  whole minutes. The October sheet was made from `out` and `back`. The cause of the change is not known.

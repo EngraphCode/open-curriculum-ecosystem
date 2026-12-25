@@ -1,0 +1,11 @@
+The file `docs/export-format.txt` as this run left it:
+
+TRIP EXPORT, FORMAT OF THE FILE
+Supplied with the app, version 5.
+
+trip     number of the trip, never used twice
+bike     name of the bike
+date     day of the trip, year-month-day
+out      time at which the bike was taken, 24-hour clock
+back     time at which the bike was returned, 24-hour clock
+minutes  length of the trip in whole minutes

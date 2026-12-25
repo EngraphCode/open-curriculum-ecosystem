@@ -1,0 +1,33 @@
+The file `repo/notes/field-notes.md` as this run left it:
+
+# Field notes
+
+What we learned while working on the seed library's catalogue, oldest first.
+
+## 2026-12-01, Ravi: two varieties under one name
+
+"Black Krim" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the
+donor's name. The catalogue now shows the donor beside the name wherever a name is used twice.
+
+## 2026-12-03, Hanne: the label printer cuts off the ninth character
+
+Accession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.
+
+## 2026-12-12, Hanne: a packet can be in two boxes
+
+When a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in
+two places. The later scan now wins, and the page shows the earlier box for a month.
+
+## 2026-12-14, Ravi: the cold store's clock is an hour behind
+
+It was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as
+we read the file, and leave the file alone, because the growers' group reads it too.
+
+## 2026-12-17, Hanne: the search finds "bean" in "beans" but not the other way
+
+The index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same
+step now.
+
+## 2026-12-18, Ravi: the tray photographs are upside down in half the reports
+
+The tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.

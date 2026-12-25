@@ -1,11 +1,10 @@
 import { type ActiveAgentReport } from '../active-agents.js';
 import { type CommsEvent, type DirectedCommsMessage, type LifecycleCommsEvent } from '../types.js';
-import { type TuiDirectedEntry, type TuiQueueEntry } from './entry-types.js';
+import { type TuiDirectedEntry } from './entry-types.js';
 
 export interface TuiOperatorValueSummary {
   readonly recent_changes: readonly TuiRecentChangeEntry[];
   readonly ownership: TuiOwnershipSummary;
-  readonly queue_pressure: TuiQueuePressureSummary;
   readonly directed_thread_pressure: TuiDirectedThreadPressureSummary;
   readonly needs_attention: readonly TuiNeedsAttentionEntry[];
 }
@@ -25,13 +24,6 @@ interface TuiOwnershipSummary {
   readonly collisions: number;
 }
 
-interface TuiQueuePressureSummary {
-  readonly active: number;
-  readonly expired: number;
-  readonly total: number;
-  readonly status: 'clear' | 'active' | 'attention';
-}
-
 interface TuiDirectedThreadPressureSummary {
   readonly total: number;
   readonly needs_attention: number;
@@ -45,19 +37,16 @@ interface TuiNeedsAttentionEntry {
 export function operatorValue(
   events: readonly CommsEvent[],
   reports: readonly ActiveAgentReport[],
-  queue: readonly TuiQueueEntry[],
   directed: readonly TuiDirectedEntry[],
 ): TuiOperatorValueSummary {
   const ownership = ownershipSummary(reports);
-  const queuePressure = queuePressureSummary(queue);
   const directedThreadPressure = directedThreadPressureSummary(directed);
 
   return {
     recent_changes: recentChanges(events),
     ownership,
-    queue_pressure: queuePressure,
     directed_thread_pressure: directedThreadPressure,
-    needs_attention: needsAttention(ownership, queuePressure, directedThreadPressure),
+    needs_attention: needsAttention(ownership, directedThreadPressure),
   };
 }
 
@@ -108,20 +97,6 @@ function ownershipSummary(reports: readonly ActiveAgentReport[]): TuiOwnershipSu
   };
 }
 
-function queuePressureSummary(queue: readonly TuiQueueEntry[]): TuiQueuePressureSummary {
-  const active = queue.filter((entry) => entry.status === 'active').length;
-  const expired = queue.filter((entry) => entry.status === 'expired').length;
-  const total = active + expired;
-  const nonExpiredStatus: TuiQueuePressureSummary['status'] = active > 0 ? 'active' : 'clear';
-  const status: TuiQueuePressureSummary['status'] = expired > 0 ? 'attention' : nonExpiredStatus;
-  return {
-    active,
-    expired,
-    total,
-    status,
-  };
-}
-
 function directedThreadPressureSummary(
   directed: readonly TuiDirectedEntry[],
 ): TuiDirectedThreadPressureSummary {
@@ -133,7 +108,6 @@ function directedThreadPressureSummary(
 
 function needsAttention(
   ownership: TuiOwnershipSummary,
-  queuePressure: TuiQueuePressureSummary,
   directedThreadPressure: TuiDirectedThreadPressureSummary,
 ): readonly TuiNeedsAttentionEntry[] {
   return [
@@ -144,10 +118,6 @@ function needsAttention(
     ...attentionWhen(directedThreadPressure.needs_attention, 'high', {
       singular: 'directed thread needs acknowledgement or routing',
       plural: 'directed threads need acknowledgement or routing',
-    }),
-    ...attentionWhen(queuePressure.expired, 'medium', {
-      singular: 'commit queue entry is expired',
-      plural: 'commit queue entries are expired',
     }),
     ...attentionWhen(ownership.stale, 'medium', {
       singular: 'agent route is stale',

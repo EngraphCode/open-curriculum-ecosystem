@@ -6,7 +6,6 @@ import {
   type ClosedClaimsArchive,
   type CollaborationAgentId,
   type CollaborationClaim,
-  type CollaborationCommitQueueEntry,
   type CollaborationRegistry,
 } from '../../src/collaboration-state';
 import { deriveOverrideCollaborationIdentity } from '../../src/collaboration-state/identity';
@@ -44,10 +43,10 @@ describe('activeAgentReports', () => {
     // Same id as woodland (id is the routing weight), different model — a
     // genuine routing collision within one group.
     const colliding: CollaborationAgentId = { ...woodland, model: 'GPT-5.1' };
-    const commitQueue = [queueEntry({ agent_id: moonlit })];
     const registry: CollaborationRegistry = {
       schema_version: '1.4.0',
       claims: [
+        claim({ claim_id: 'moonlit-claim', agent_id: moonlit }),
         claim({ claim_id: 'fresh-claim', agent_id: woodland }),
         claim({ claim_id: 'collision-claim', agent_id: colliding }),
         claim({
@@ -61,7 +60,7 @@ describe('activeAgentReports', () => {
 
     // Reports sort by formatRoutingKey ("name / id:..."): Driftwood, Moonlit,
     // Woodland.
-    expect(activeAgentReports(registry, commitQueue, nowIso)).toMatchObject([
+    expect(activeAgentReports(registry, nowIso)).toMatchObject([
       {
         routing_key: { agent_name: 'Driftwood Settling Bank', id: driftwood.id },
         collision_status: 'clear',
@@ -72,7 +71,7 @@ describe('activeAgentReports', () => {
         routing_key: { agent_name: 'Moonlit Transiting Prism', id: moonlit.id },
         collision_status: 'clear',
         visibility_status: 'active',
-        commit_queue: [{ intent_id: 'queued-intent', queue_status: 'active' }],
+        claims: [{ claim_id: 'moonlit-claim', freshness_status: 'fresh' }],
       },
       {
         routing_key: { agent_name: 'Woodland Creeping Petal', id: woodland.id },
@@ -108,7 +107,7 @@ describe('activeAgentReports', () => {
       ],
     };
 
-    expect(activeAgentReports(registry, [], nowIso, closedArchive)).toMatchObject([
+    expect(activeAgentReports(registry, nowIso, closedArchive)).toMatchObject([
       {
         routing_key: { agent_name: 'Woodland Creeping Petal', id: woodland.id },
         collision_status: 'clear',
@@ -144,7 +143,6 @@ describe('activeAgentReports', () => {
     expect(() =>
       assertNoLiveIdentityRoutingCollision({
         registry,
-        commitQueue: [],
         nowIso,
         agentId: woodland,
         surface: 'claims open',
@@ -157,7 +155,6 @@ describe('activeAgentReports', () => {
     expect(() =>
       assertNoLiveIdentityRoutingCollision({
         registry,
-        commitQueue: [],
         nowIso,
         agentId: driftwood,
         surface: 'claims open',
@@ -175,24 +172,6 @@ function claim(overrides: Partial<CollaborationClaim> = {}): CollaborationClaim 
     claimed_at: '2026-04-28T08:00:00Z',
     freshness_seconds: 14400,
     intent: 'Test collaboration-state write safety.',
-    ...overrides,
-  };
-}
-
-function queueEntry(
-  overrides: Partial<CollaborationCommitQueueEntry> = {},
-): CollaborationCommitQueueEntry {
-  return {
-    intent_id: 'queued-intent',
-    claim_id: 'queued-claim',
-    agent_id: woodland,
-    files: ['agent-tools/src/collaboration-state/active-agents.ts'],
-    commit_subject: 'feat(agent-tools): expose active agents',
-    queued_at: '2026-04-28T09:30:00Z',
-    updated_at: '2026-04-28T09:30:00Z',
-    expires_at: '2026-04-28T09:52:00Z',
-    phase: 'queued',
-    queued_seq: 0,
     ...overrides,
   };
 }

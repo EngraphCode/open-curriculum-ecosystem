@@ -75,14 +75,14 @@ An entry belongs ONLY if all three hold:
 
 - **Future work / a build to do later** (*"author the portable Core PDR when a
   second repo adopts X"; "build the IDE plugin once the owner approves"*) → a
-  `plans/` entry (in `future/` with a promotion trigger). The underlying doctrine
+  plan, by the skill `plan`, or it is not done, with the reason. The underlying doctrine
   may already be homed; the *doing-it-later* is a plan, not a graduation.
 - **A proposal or feasibility finding** (*"here is a design for an IDE
   integration plane"*) → a `reports/` or `research/` artefact, promoted to a plan
   on owner GO.
 - **An open question** (*"what liveness primitive should the operating model
-  carry?"*) → [`open-questions.md`](open-questions.md) if strategic, or an
-  exploration plan if it is a design decision needing a session.
+  carry?"*) → [`open-questions.md`](open-questions.md) if strategic, or a
+  work plan of the delivery plan that needs the answer, if it is a design decision needing a session.
 - **An operational what-next, or a decision met in the work** (*"should we
   re-establish the Director seat?"*) → [`repo-continuity.md`](repo-continuity.md)
   (Next Safe Steps) or the owning plan or thread record. A decision is made as

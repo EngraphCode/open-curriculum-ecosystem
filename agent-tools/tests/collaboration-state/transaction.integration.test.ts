@@ -163,7 +163,7 @@ describe('collaboration JSON atomic writes', () => {
       updateJsonStateWithRetry({
         maxAttempts: 1,
         parseText: parseCounterState,
-        // Schema-blind, exactly the commit-queue/CLI shape: validateText
+        // Schema-blind, exactly the CLI callers' shape: validateText
         // carries no parser, so the write-back re-parse is the only check.
         validateText: async () => ok(undefined),
         readText: () => '{"value":1}\n',

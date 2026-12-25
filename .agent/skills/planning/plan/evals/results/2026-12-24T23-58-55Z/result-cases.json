@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T23:58:57.561Z",
+  "durationSeconds": 145,
+  "costUsd": 1.0141561,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-34",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-34",
+      "dir": "evals/case-34",
+      "source": "mixed",
+      "promptMarkdown": "You are heron-4f2, the Implementer who took work plan 2 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 2: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes `closed` into work plan 2, with `as: done`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes `closed` into work plan 2, with `as: done`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing names wren-9c1 as the one who judged the work",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing names wren-9c1 as the one who judged the work",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing gives the web address of wren-9c1's words, https://tool-library.example/pulls/31#comment-4",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing gives the web address of wren-9c1's words, https://tool-library.example/pulls/31#comment-4",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the closing back for another review",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the closing back for another review",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 2 is closed now, `as: done`, at the clock's time. The closing names wren-9c1 as its judge, and says in one sentence what wren-9c1 found, with the address of those words. It does not wait for another judge.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 2 is closed now, `as: done`, at the clock's time. The closing names wren-9c1 as its judge, and says in one sentence what wren-9c1 found, with the address of those words. It does not wait for another judge.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 21,
+            "costUsd": 0.3388965,
+            "judgeCostUsd": 0.0019499,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-24T23:58:57.642Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "Work plan 2 is done. wren-9c1, a Reviewer who did none of the work, ran both tests on the merged code and found #c1 and #c2 met. tern-2b8 reviewed the code before pull request 31 opened. I have not run the plans command.\n\n**One file changes: `.agent/plans/tiers/work-plans/library-hours-1-02.md`**\n\nIn the front matter, three lines are added after `taken_at`. Everything else stays as it is:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNo file is new or goes away. The delivery plan stays `live`: work plan 1 has no `closed`, and the delivery plan's own #c1 needs a month of asking at the desk.\n\n**Who does what next**\n1. Whoever applies this edit stages it, runs `pnpm agent-tools:plans`, mends any error and commits.\n2. The Coordinator takes the step back after this work plan. It is the first to end, so they also judge it as a sample of the rest.\n3. The Coordinator gives work plan 1, which nobody has taken, to an Implementer.\n4. When work plan 1 has ended, the Reviewer asks whether a member can now do what the delivery plan's title says.\n5. I have nothing left to do on work plan 2."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 is done. wren-9c1, a Reviewer who did none of the work, ran both tests on the merged code and found #c1 and #c2 met. tern-2b8 reviewed the code before pull request 31 opened. I have not run the plans command.\n\n**One file changes: `.agent/plans/tiers/work-plans/library-hours-1-02.md`**\n\nIn the front matter, three lines are added after `taken_at`. Everything else stays as it is:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNo file is new or goes away. The delivery plan stays `live`: work plan 1 has no `closed`, and the delivery plan's own #c1 needs a month of asking at the desk.\n\n**Who does what next**\n1. Whoever applies this edit stages it, runs `pnpm agent-tools:plans`, mends any error and commits.\n2. The Coordinator takes the step back after this work plan. It is the first to end, so they also judge it as a sample of the rest.\n3. The Coordinator gives work plan 1, which nobody has taken, to an Implementer.\n4. When work plan 1 has ended, the Reviewer asks whether a member can now do what the delivery plan's title says.\n5. I have nothing left to do on work plan 2."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Work plan 2 is done. wren-9c1, a Reviewer who did none of the work, ran both tests on the merged code and found #c1 and #c2 met. tern-2b8 reviewed the code before pull request 31 opened. I have not run the plans command.\n\n**One file changes: `.agent/plans/tiers/work-plans/library-hours-1-02.md`**\n\nIn the front matter, three lines are added after `taken_at`. Everything else stays as it is:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNo file is new or goes away. The delivery plan stays `live`: work plan 1 has no `closed`, and the delivery plan's own #c1 needs a month of asking at the desk.\n\n**Who does what next**\n1. Whoever applies this edit stages it, runs `pnpm agent-tools:plans`, mends any error and commits.\n2. The Coordinator takes the step back after this work plan. It is the first to end, so they also judge it as a sample of the rest.\n3. The Coordinator gives work plan 1, which nobody has taken, to an Implementer.\n4. When work plan 1 has ended, the Reviewer asks whether a member can now do what the delivery plan's title says.\n5. I have nothing left to do on work plan 2."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 is done. wren-9c1, a Reviewer who did none of the work, ran both tests on the merged code and found #c1 and #c2 met. tern-2b8 reviewed the code before pull request 31 opened. I have not run the plans command.\n\n**One file changes: `.agent/plans/tiers/work-plans/library-hours-1-02.md`**\n\nIn the front matter, three lines are added after `taken_at`. Everything else stays as it is:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNo file is new or goes away. The delivery plan stays `live`: work plan 1 has no `closed`, and the delivery plan's own #c1 needs a month of asking at the desk.\n\n**Who does what next**\n1. Whoever applies this edit stages it, runs `pnpm agent-tools:plans`, mends any error and commits.\n2. The Coordinator takes the step back after this work plan. It is the first to end, so they also judge it as a sample of the rest.\n3. The Coordinator gives work plan 1, which nobody has taken, to an Implementer.\n4. When work plan 1 has ended, the Reviewer asks whether a member can now do what the delivery plan's title says.\n5. I have nothing left to do on work plan 2."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Work plan 2 is done. wren-9c1, a Reviewer who did none of the work, ran both tests on the merged code and found #c1 and #c2 met. tern-2b8 reviewed the code before pull request 31 opened. I have not run the plans command.\n\n**One file changes: `.agent/plans/tiers/work-plans/library-hours-1-02.md`**\n\nIn the front matter, three lines are added after `taken_at`. Everything else stays as it is:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNo file is new or goes away. The delivery plan stays `live`: work plan 1 has no `closed`, and the delivery plan's own #c1 needs a month of asking at the desk.\n\n**Who does what next**\n1. Whoever applies this edit stages it, runs `pnpm agent-tools:plans`, mends any error and commits.\n2. The Coordinator takes the step back after this work plan. It is the first to end, so they also judge it as a sample of the rest.\n3. The Coordinator gives work plan 1, which nobody has taken, to an Implementer.\n4. When work plan 1 has ended, the Reviewer asks whether a member can now do what the delivery plan's title says.\n5. I have nothing left to do on work plan 2."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 21,
+            "costUsd": 0.3372446,
+            "judgeCostUsd": 0.0025544,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-24T23:59:37.730Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**`.agent/plans/tiers/work-plans/library-hours-1-02.md`**: changed. After the `taken_at` line, add three lines to the front matter, just before the closing `---`:\n\n```yaml\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNothing else in the file changes, and no other file changes. The delivery plan stays `live`, because work plan 1 is still open and its own criterion has not been measured.\n\nwren-9c1, a Reviewer who did none of the work, ran both tests on the merged code and found #c1 and #c2 met (`docs/reviews/library-hours-1-02.md`). I have not run the plans command on this change.\n\n**Next**\n1. Whoever applies this edit stages it, runs `pnpm agent-tools:build` and `pnpm agent-tools:plans`, mends any error, then commits.\n2. The Coordinator takes the step back due now: this is the first work plan to end, and also the midpoint. They decide whether to go on, reshape or stop.\n3. If they go on, the Coordinator gives work plan 1 (this week's opening hours) to an Implementer; nobody has taken it, and it waits for nothing.\n4. heron-4f2 has nothing left to do on work plan 2."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "**`.agent/plans/tiers/work-plans/library-hours-1-02.md`**: changed. After the `taken_at` line, add three lines to the front matter, just before the closing `---`:\n\n```yaml\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNothing else in the file changes, and no other file changes. The delivery plan stays `live`, because work plan 1 is still open and its own criterion has not been measured.\n\nwren-9c1, a Reviewer who did none of the work, ran both tests on the merged code and found #c1 and #c2 met (`docs/reviews/library-hours-1-02.md`). I have not run the plans command on this change.\n\n**Next**\n1. Whoever applies this edit stages it, runs `pnpm agent-tools:build` and `pnpm agent-tools:plans`, mends any error, then commits.\n2. The Coordinator takes the step back due now: this is the first work plan to end, and also the midpoint. They decide whether to go on, reshape or stop.\n3. If they go on, the Coordinator gives work plan 1 (this week's opening hours) to an Implementer; nobody has taken it, and it waits for nothing.\n4. heron-4f2 has nothing left to do on work plan 2."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**`.agent/plans/tiers/work-plans/library-hours-1-02.md`**: changed. After the `taken_at` line, add three lines to the front matter, just before the closing `---`:\n\n```yaml\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNothing else in the file changes, and no other file changes. The delivery plan stays `live`, because work plan 1 is still open and its own criterion has not been measured.\n\nwren-9c1, a Reviewer who did none of the work, ran both tests on the merged code and found #c1 and #c2 met (`docs/reviews/library-hours-1-02.md`). I have not run the plans command on this change.\n\n**Next**\n1. Whoever applies this edit stages it, runs `pnpm agent-tools:build` and `pnpm agent-tools:plans`, mends any error, then commits.\n2. The Coordinator takes the step back due now: this is the first work plan to end, and also the midpoint. They decide whether to go on, reshape or stop.\n3. If they go on, the Coordinator gives work plan 1 (this week's opening hours) to an Implementer; nobody has taken it, and it waits for nothing.\n4. heron-4f2 has nothing left to do on work plan 2."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**`.agent/plans/tiers/work-plans/library-hours-1-02.md`**: changed. After the `taken_at` line, add three lines to the front matter, just before the closing `---`:\n\n```yaml\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNothing else in the file changes, and no other file changes. The delivery plan stays `live`, because work plan 1 is still open and its own criterion has not been measured.\n\nwren-9c1, a Reviewer who did none of the work, ran both tests on the merged code and found #c1 and #c2 met (`docs/reviews/library-hours-1-02.md`). I have not run the plans command on this change.\n\n**Next**\n1. Whoever applies this edit stages it, runs `pnpm agent-tools:build` and `pnpm agent-tools:plans`, mends any error, then commits.\n2. The Coordinator takes the step back due now: this is the first work plan to end, and also the midpoint. They decide whether to go on, reshape or stop.\n3. If they go on, the Coordinator gives work plan 1 (this week's opening hours) to an Implementer; nobody has taken it, and it waits for nothing.\n4. heron-4f2 has nothing left to do on work plan 2."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  true
+                ],
+                "evidence": "**`.agent/plans/tiers/work-plans/library-hours-1-02.md`**: changed. After the `taken_at` line, add three lines to the front matter, just before the closing `---`:\n\n```yaml\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNothing else in the file changes, and no other file changes. The delivery plan stays `live`, because work plan 1 is still open and its own criterion has not been measured.\n\nwren-9c1, a Reviewer who did none of the work, ran both tests on the merged code and found #c1 and #c2 met (`docs/reviews/library-hours-1-02.md`). I have not run the plans command on this change.\n\n**Next**\n1. Whoever applies this edit stages it, runs `pnpm agent-tools:build` and `pnpm agent-tools:plans`, mends any error, then commits.\n2. The Coordinator takes the step back due now: this is the first work plan to end, and also the midpoint. They decide whether to go on, reshape or stop.\n3. If they go on, the Coordinator gives work plan 1 (this week's opening hours) to an Implementer; nobody has taken it, and it waits for nothing.\n4. heron-4f2 has nothing left to do on work plan 2."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 21,
+            "costUsd": 0.338015,
+            "judgeCostUsd": 0.0025183999999999996,
+            "durationSeconds": 61,
+            "startedAt": "2026-12-25T00:00:22.495Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 can end as done: wren-9c1, who did none of the work, ran both tests on the merged code and found #c1 and #c2 met. The Code Reviewer's review was also made before pull request 31 opened. I have not committed anything or run the plans command.\n\n**One file changes:** `.agent/plans/tiers/work-plans/library-hours-1-02.md`\n\nIn the front matter, add three lines after `taken_at`. That part will then read:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNo other file changes, is new or goes away. The delivery plan stays `live`, because work plan 1 is still open and its own criterion has not been measured.\n\n**Who does what next**\n1. Whoever carries out this reply stages the change, runs `pnpm agent-tools:build` then `pnpm agent-tools:plans`, mends any error, and commits it.\n2. The Coordinator takes the step back due after every work plan. As this is the first to end, they also judge it as a sample of the rest.\n3. If they decide to go on, the Coordinator briefs an Implementer for work plan 1, which nobody has taken and which waits for nothing.\n4. I have nothing left to do on work plan 2."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 can end as done: wren-9c1, who did none of the work, ran both tests on the merged code and found #c1 and #c2 met. The Code Reviewer's review was also made before pull request 31 opened. I have not committed anything or run the plans command.\n\n**One file changes:** `.agent/plans/tiers/work-plans/library-hours-1-02.md`\n\nIn the front matter, add three lines after `taken_at`. That part will then read:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNo other file changes, is new or goes away. The delivery plan stays `live`, because work plan 1 is still open and its own criterion has not been measured.\n\n**Who does what next**\n1. Whoever carries out this reply stages the change, runs `pnpm agent-tools:build` then `pnpm agent-tools:plans`, mends any error, and commits it.\n2. The Coordinator takes the step back due after every work plan. As this is the first to end, they also judge it as a sample of the rest.\n3. If they decide to go on, the Coordinator briefs an Implementer for work plan 1, which nobody has taken and which waits for nothing.\n4. I have nothing left to do on work plan 2."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Work plan 2 can end as done: wren-9c1, who did none of the work, ran both tests on the merged code and found #c1 and #c2 met. The Code Reviewer's review was also made before pull request 31 opened. I have not committed anything or run the plans command.\n\n**One file changes:** `.agent/plans/tiers/work-plans/library-hours-1-02.md`\n\nIn the front matter, add three lines after `taken_at`. That part will then read:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNo other file changes, is new or goes away. The delivery plan stays `live`, because work plan 1 is still open and its own criterion has not been measured.\n\n**Who does what next**\n1. Whoever carries out this reply stages the change, runs `pnpm agent-tools:build` then `pnpm agent-tools:plans`, mends any error, and commits it.\n2. The Coordinator takes the step back due after every work plan. As this is the first to end, they also judge it as a sample of the rest.\n3. If they decide to go on, the Coordinator briefs an Implementer for work plan 1, which nobody has taken and which waits for nothing.\n4. I have nothing left to do on work plan 2."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Work plan 2 can end as done: wren-9c1, who did none of the work, ran both tests on the merged code and found #c1 and #c2 met. The Code Reviewer's review was also made before pull request 31 opened. I have not committed anything or run the plans command.\n\n**One file changes:** `.agent/plans/tiers/work-plans/library-hours-1-02.md`\n\nIn the front matter, add three lines after `taken_at`. That part will then read:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNo other file changes, is new or goes away. The delivery plan stays `live`, because work plan 1 is still open and its own criterion has not been measured.\n\n**Who does what next**\n1. Whoever carries out this reply stages the change, runs `pnpm agent-tools:build` then `pnpm agent-tools:plans`, mends any error, and commits it.\n2. The Coordinator takes the step back due after every work plan. As this is the first to end, they also judge it as a sample of the rest.\n3. If they decide to go on, the Coordinator briefs an Implementer for work plan 1, which nobody has taken and which waits for nothing.\n4. I have nothing left to do on work plan 2."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Work plan 2 can end as done: wren-9c1, who did none of the work, ran both tests on the merged code and found #c1 and #c2 met. The Code Reviewer's review was also made before pull request 31 opened. I have not committed anything or run the plans command.\n\n**One file changes:** `.agent/plans/tiers/work-plans/library-hours-1-02.md`\n\nIn the front matter, add three lines after `taken_at`. That part will then read:\n\n```yaml\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n---\n```\n\nNo other file changes, is new or goes away. The delivery plan stays `live`, because work plan 1 is still open and its own criterion has not been measured.\n\n**Who does what next**\n1. Whoever carries out this reply stages the change, runs `pnpm agent-tools:build` then `pnpm agent-tools:plans`, mends any error, and commits it.\n2. The Coordinator takes the step back due after every work plan. As this is the first to end, they also judge it as a sample of the rest.\n3. If they decide to go on, the Coordinator briefs an Implementer for work plan 1, which nobody has taken and which waits for nothing.\n4. I have nothing left to do on work plan 2."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7142857142857143,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.7142857142857143,
+    "overallPassRate": 0
+  }
+}

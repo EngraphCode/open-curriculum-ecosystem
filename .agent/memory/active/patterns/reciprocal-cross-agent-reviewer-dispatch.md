@@ -44,7 +44,7 @@ into the dispatch).
 
 **Shape**:
 
-1. Agent A lands cycle X via the commit-queue ceremony with its own
+1. Agent A lands cycle X with its own
    self-dispatched pre- and post-execution reviewers (per
    `invoke-code-experts` rule).
 2. Agent B, working in parallel on a different cycle, dispatches a

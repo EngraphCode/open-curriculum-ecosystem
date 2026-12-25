@@ -37,7 +37,7 @@ export interface EvaluatedVersions {
 export interface ManifestContext {
   readonly agentToolsVersion: string;
   readonly model: string | undefined;
-  readonly judgeModel: string | undefined;
+  readonly judgeModel: string;
   readonly seams: SkillEvalsSeams;
   readonly versions: EvaluatedVersions;
   readonly outDir: string;

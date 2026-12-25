@@ -222,6 +222,12 @@ const BLANK = [
   },
 ];
 
+/** The field `beds` with the fields inside it, by their words. */
+const bedsWith = (...words: readonly string[]): unknown => ({
+  word: 'beds',
+  part: { fields: words.map((word) => ({ word })) },
+});
+
 describe('the entries of a template', () => {
   it('are the fields and the headings of a tier in the order of its closed list', () => {
     const garden = ontologyOf(GARDEN_TERMS, GARDEN_SHAPES, GARDEN_WORDS);
@@ -319,6 +325,33 @@ describe('the entries of a template', () => {
         },
       ]),
     );
+  });
+
+  it('leave out of a part what a rule refuses there in a plan of the tier', () => {
+    const twoTiers = ontologyOf(
+      `${GARDEN_TERMS} plan:ParkPlan rdfs:subClassOf plan:Plan .`,
+      `${GARDEN_SHAPES}
+        rule:park-plan-no-other sh:targetClass plan:ParkPlan ; sh:closed true ;
+          sh:ignoredProperties ( plan:hasBed ) .
+        rule:park-plan-beds sh:path plan:hasBed ; sh:message "At least one bed." .
+        rule:bed-soil sh:or (
+          [ sh:property
+              [ sh:path ( [ sh:inversePath plan:hasBed ] rdf:type ) ; sh:hasValue plan:GardenPlan ] ,
+              [ sh:path plan:soil ; sh:minCount 1 ] ]
+          [ sh:not
+              [ sh:path ( [ sh:inversePath plan:hasBed ] rdf:type ) ; sh:hasValue plan:GardenPlan ] ;
+            sh:property [ sh:path plan:soil ; sh:maxCount 0 ] ] ) .`,
+      { ...GARDEN_WORDS, ParkPlan: `${PLAN}ParkPlan` },
+    );
+    expect(templateEntries(twoTiers)).toMatchObject({
+      value: [
+        {
+          type: 'GardenPlan',
+          fields: [{ word: 'water_by' }, bedsWith('soil', 'place'), {}, {}, {}, {}],
+        },
+        { type: 'ParkPlan', fields: [bedsWith('place')] },
+      ],
+    });
   });
 
   it('have the values of a closed list, in the order of their words in the context', () => {
