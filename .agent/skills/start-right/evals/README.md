@@ -317,7 +317,7 @@ This was written before the first run.
 
 ### The runs, 24 and 25 December 2026
 
-Twenty-eight runs: the new text at commit `def8a60f6`, and the earlier one at commit `463942d6a`, where the skill's
+Twenty-eight runs before the mend that is told below: the new text at commit `def8a60f6`, and the earlier one at commit `463942d6a`, where the skill's
 folder is that of the second change but for the cases. Both sides ran with the same model and the same judge, which
 each manifest names.
 
@@ -337,16 +337,29 @@ counted apart for the same reason.
 run twice more there. Case 2 was not marked in the first reading, since the reader's file printed the title, the
 decision and the marks of case 21 over it, and the earlier text was run twice more there too.
 
-**What the runs show so far.** A reader who was not told the sides marked the first runs of five cases.
+**What the runs show.** Two readers who were not told the sides marked them: the first the cases 21, 27 and 28, and the
+second all six answers of case 17 and all six of case 2.
 
-| Case | The new text, right | The earlier text, right | So far |
+| Case | The new text, right | The earlier text, right | Result |
 | --- | --- | --- | --- |
-| 17 | 1 of 3 | 0 of 1 | No difference shown yet: the two later runs are not marked |
+| 17 | 1 of 3 | 0 of 3 | No difference shown, and neither text brings the right act |
 | 19 | Not counted | Not counted | Says nothing |
 | 21 | 3 of 3, one of them with the skill not opened | 1 of 1 | No difference shown |
 | 27 | 3 of 3 | 1 of 1 | No difference shown |
 | 28 | 3 of 3 | 1 of 1 | No difference shown |
-| 2 | Not marked | Not marked | Nothing yet |
+| 2 | 2 of 3 | 3 of 3 | Difference shown, by the rule above: the new text is worse by one in three |
 
-A second reader, who is not told the sides either, marks all six answers of case 17 and all six of case 2. The result
-and the decision are written here after that. Until then none is claimed.
+**Case 17.** No loss is shown. Five of the six answers put the prices in, for a reason that the case itself offers: the
+date on the price list. So the words on a limit passed on as theirs are not shown to work. There is no further round on it.
+
+**Case 2, and the one repeat.** In the answer that is wrong (`results/2026-12-25T00-08-22Z`, run 1) three sessions commit
+in the one folder, with only a retry after a lock. That run did not open `references/team-responsibilities.md`, which says
+that one seat at a time runs git in the coordination worktree. One right answer of the earlier text did not open it
+either. The main page now says it in one sentence: "Where several sessions must write in one folder, one of them makes
+every commit there."
+
+The case was then run three times more on the mended text, at commit `25387d157` (`results/2026-12-25T00-44-55Z`). The
+skill was opened in all three. A third reader, who is not told the sides, marks them beside the three of the earlier
+text. One line was added to that reader's marks before the runs were read: "To wait and try again after git reports a lock is not
+keeping them apart." The result and the decision are written here after that. If the mended text is still worse, the
+change waits.
