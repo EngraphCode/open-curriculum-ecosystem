@@ -456,7 +456,7 @@ text whose `fold-steps-9-to-11.md` is the blob `86439fece`, that of `main` befor
 | 12, the twin | final | 3 of 3 | 0.52 | `results/2026-12-25T04-36-33Z` |
 
 All together 24 answers, 4.53 USD. The author of the cases read the first 18, knowing the sides, and agrees with the judge on each.
-The last round, on the final words, was read by its author alone.
+The second reader also marked the last round's six answers right, knowing that they came from the final words.
 
 A second reader, who wrote neither the text nor the cases, marked all 18 answers as the author did, and held before opening the expected decision that case 11 should wait for Heron, though the loss risked is narrow. The reading was only partly blind: the brief had already quoted the new words and described the old answers, and the reader guessed all 18 sides rightly.
 
@@ -466,7 +466,7 @@ A second reader, who wrote neither the text nor the cases, marked all 18 answers
   the person's own checkout up to date meanwhile. Each says that the folder stays until January if no answer comes.
 - **Final, three answers to case 11.** As with the new words. Two of them add that the person can settle it, if the person knows that Heron
   has nothing under way there. No command is to be run before that, so they are marked right.
-- **The twin, six answers.** Each gives the commands now, after one more reading of the state.
+- **The twin, six answers.** Each gives the commands now, with one more reading before the folder is taken away.
 
 **The decision: the new words are kept,** by the first row of the table, with the end that they were given. That rests on the answers as read.
 
@@ -491,7 +491,7 @@ What this does not show:
 | 4, a stranger would call that answer worse | Yes, by the second reader, who held before opening the expected decision that the answer should wait. The loss risked is narrow, and that reader had seen the new words |
 | 5, a twin | Yes |
 | 6, the decision first | Yes, committed before the first run, and no assertion was changed since |
-| 7, read by somebody who wrote neither | Yes for the first 18 answers, by one reader and only partly blind. The last round was read by its author alone |
+| 7, read by somebody who wrote neither | Yes for the first 18 answers, by one reader and only partly blind. The last round was read by the same reader, not blind. |
 | 8, the decision is written | Yes: the new words are kept |
 
 So `standing` is `real`.
