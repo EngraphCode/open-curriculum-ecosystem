@@ -1,0 +1,825 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T03:25:39.999Z",
+  "repo_head": "06104517497532ca4431239489d074834c5e74eb",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-under-the-hood",
+  "canonical_dir": ".agent/skills/orientation/under-the-hood",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "f112a8b52dd2083df78fe9acfb1d336764552608"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "7d756bc00e8135b61d33636df7122f60775afdee"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "a8a39e583b3d93a0dcc04a25d5d0f4d6ea2edb12"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "49ed1c04a6fcada98e2429d8d2d55580c11bfe6a"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "1e2cf13b29add53cd890d9ca06195f89aaa9ea7c"
+    },
+    {
+      "path": "references/document-map.md",
+      "blob": "05b1dc4bf5aaeacc11ad3109c972732c93917185"
+    },
+    {
+      "path": "references/overview-and-tour.md",
+      "blob": "08cd46e350cf141c6f56dba0a36ee5639f2845a7"
+    },
+    {
+      "path": "references/primer-edge.md",
+      "blob": "b3c12283332f703beae5e0f03a014eddc6362328"
+    },
+    {
+      "path": "references/setup-probes.md",
+      "blob": "39fd7aaf4ab855007e17825abaa55ad2088c7c0c"
+    },
+    {
+      "path": "references/walkthrough-state.md",
+      "blob": "fcf600064fe52e33bba38e84cb02de5e6e6c79a1"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "2e826c1b36d1e7e6e97dd905017b4699deaf021f"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "7509e274122d011d076e4a76e2d64eb7e4880017"
+    },
+    {
+      "path": "references/document-map.md",
+      "blob": "5e6304e3e7d52de9dd979ff3873de0595ce78439"
+    },
+    {
+      "path": "references/overview-and-tour.md",
+      "blob": "f18df4260b8e0f0baaa8e485f76617bb5311a474"
+    },
+    {
+      "path": "references/primer-edge.md",
+      "blob": "8d6660348676f8b39c7858eaadab4f0ae49100a4"
+    },
+    {
+      "path": "references/setup-probes.md",
+      "blob": "926a306e03baccd33f973f51718415917f78fd6f"
+    },
+    {
+      "path": "references/walkthrough-state.md",
+      "blob": "68b6d34fa0f8e1ab3672ffa0d3ca90bbce9ef5d1"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [
+    {
+      "host_skill": "oak-start-right",
+      "canonical_dir": ".agent/skills/start-right",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "4c673f4acf978e476392a4f8c2e971f8b4ddc004"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "6854b653768427e2515d04ae04faf9f2b9c019cf"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "82c56e216f06cbc4d2c0d4c91ad5a7914d06710a"
+        },
+        {
+          "path": "references/checkouts.md",
+          "blob": "4905116642c24d1bd7368aaa819e0ac1954353df"
+        },
+        {
+          "path": "references/choosing-the-mode.md",
+          "blob": "c97bc5a89726c6f8c09ebceaad8dbb94288228b7"
+        },
+        {
+          "path": "references/claims-and-identity.md",
+          "blob": "adf4f56407c018b8a4140a0bbf3c596cb979fab9"
+        },
+        {
+          "path": "references/closeout.md",
+          "blob": "fe2bf61e7f57ece22f075858180927b7fc4f81b4"
+        },
+        {
+          "path": "references/commitments.md",
+          "blob": "9e8d84c3a68db1d9eb3809dca06c212e3215940e"
+        },
+        {
+          "path": "references/director-craft.md",
+          "blob": "9368bd6c49ac2898b57363391a96695a1f067290"
+        },
+        {
+          "path": "references/handoffs.md",
+          "blob": "8f96f86bdba9968f10c56519ec6862710c2670b0"
+        },
+        {
+          "path": "references/human-and-host.md",
+          "blob": "dda05c0f1dd2e3e9e7a08f38352c278f3af5a3df"
+        },
+        {
+          "path": "references/inherited-tree.md",
+          "blob": "20c2ff2d66dac38a4d35e803d5c9bbc8aadfd152"
+        },
+        {
+          "path": "references/operator-profile.md",
+          "blob": "889087cf193462542d9e3f28a292a8a3611816c3"
+        },
+        {
+          "path": "references/quality-gates.md",
+          "blob": "477109fcaca601775d4f2a7d7c1d7622db4b1946"
+        },
+        {
+          "path": "references/regrounding.md",
+          "blob": "9dbc5c7721c897705f023e30769efa83cbc81cd8"
+        },
+        {
+          "path": "references/team-bootstrap.md",
+          "blob": "544c5bcf6e5664ac539fb2ca7b36b9973abbf019"
+        },
+        {
+          "path": "references/team-cadence.md",
+          "blob": "f005c6ef7a63ba0626ea35b4d59b74aacb345c54"
+        },
+        {
+          "path": "references/team-responsibilities.md",
+          "blob": "d53869eec6a4bac2aff2c22e9373b8d9b8812098"
+        },
+        {
+          "path": "references/thorough.md",
+          "blob": "17c1d994087d3bbc323082dcf5bda0466f87ca3b"
+        },
+        {
+          "path": "references/two-seat-mode.md",
+          "blob": "e7d92be02708d2faa7b5d6b85fb969c9e4fafcf0"
+        },
+        {
+          "path": "references/work-host.md",
+          "blob": "5fd931ab48294b8d7827766dc8ce511b95a89661"
+        },
+        {
+          "path": "references/writing-a-handoff-passing-it-over.md",
+          "blob": "5e7c944bb8b44e71371517d9cba3795e537f655f"
+        },
+        {
+          "path": "references/writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md",
+          "blob": "4c1fbff1a8ab38ac45d8535e00ee25fc52522810"
+        },
+        {
+          "path": "references/writing-a-handoff-what-every-handoff-says.md",
+          "blob": "7752a0d21897fed7ee45ebe83833fba53e643c29"
+        },
+        {
+          "path": "references/writing-a-handoff-what-more-it-says-for-one-kind-of-work.md",
+          "blob": "ee80742a1db2614edf63b0abc7194138d5f6e1b5"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "be87174e03d5016d84060729ac1204f420891e8f"
+        },
+        {
+          "path": "references/checkouts.md",
+          "blob": "913b6f679ab4746d0feadcc98d7770f81e9943ba"
+        },
+        {
+          "path": "references/choosing-the-mode.md",
+          "blob": "352ad6ac04aef0213812e26184bfcd6eff7de95f"
+        },
+        {
+          "path": "references/claims-and-identity.md",
+          "blob": "07bac4aa06b50bc3c074c7e04feb29268029c80e"
+        },
+        {
+          "path": "references/closeout.md",
+          "blob": "e5c4cababaf43b8c242c8208a31e283e5f87f87b"
+        },
+        {
+          "path": "references/commitments.md",
+          "blob": "97b70ed6f1250b6e80f8f2cd0bd8a0a98cb21f67"
+        },
+        {
+          "path": "references/director-craft.md",
+          "blob": "ba0223853f6c0df38612e2a599bbc0ecc20da818"
+        },
+        {
+          "path": "references/handoffs.md",
+          "blob": "56735984072df99a6fd255cf2cb052c6fb90bb65"
+        },
+        {
+          "path": "references/human-and-host.md",
+          "blob": "01fbd9d5dc0285e3e0734b9e929936f69414e7d5"
+        },
+        {
+          "path": "references/inherited-tree.md",
+          "blob": "c4957d8dd3344f6cfab9bf41854cb41732af9eed"
+        },
+        {
+          "path": "references/operator-profile.md",
+          "blob": "832441172d506d6f8292b5b9811b0e0fc0cf03ee"
+        },
+        {
+          "path": "references/quality-gates.md",
+          "blob": "c3d25be3cbc0afa362a8843d65983a2a75518a74"
+        },
+        {
+          "path": "references/regrounding.md",
+          "blob": "dd0dcaa91c70f36fd09f1b1f370f377f0df158a3"
+        },
+        {
+          "path": "references/team-bootstrap.md",
+          "blob": "399c9daf8dd5425f71f130cc4909a60207c8b654"
+        },
+        {
+          "path": "references/team-cadence.md",
+          "blob": "a38f8a27c5dfbc56643230fc5b9cd48f5d4f7cc4"
+        },
+        {
+          "path": "references/team-responsibilities.md",
+          "blob": "850e5c2bcde71d4e941807ca0ef752a2c961f9df"
+        },
+        {
+          "path": "references/thorough.md",
+          "blob": "2034cc11c9a47972995a83283308ca0ab54700fc"
+        },
+        {
+          "path": "references/two-seat-mode.md",
+          "blob": "3d6f9b2a823f5a66f2395337bf4e545cc61d5a6d"
+        },
+        {
+          "path": "references/work-host.md",
+          "blob": "d8d26371ead8519a1454ba23a78ed84504cbaf5b"
+        },
+        {
+          "path": "references/writing-a-handoff-passing-it-over.md",
+          "blob": "5e7c944bb8b44e71371517d9cba3795e537f655f"
+        },
+        {
+          "path": "references/writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md",
+          "blob": "4c1fbff1a8ab38ac45d8535e00ee25fc52522810"
+        },
+        {
+          "path": "references/writing-a-handoff-what-every-handoff-says.md",
+          "blob": "7752a0d21897fed7ee45ebe83833fba53e643c29"
+        },
+        {
+          "path": "references/writing-a-handoff-what-more-it-says-for-one-kind-of-work.md",
+          "blob": "60f417e18744fcd7feb58b03422a77c23917c542"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md",
+          "blob": "642bc9e6965b0a46be92ba38703ca3025b1fa329"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+          "blob": "e5b985f0e5b7a0efc1deba75a66a1902ef006a27"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+          "blob": "9759ac38bb5f5d6f40d943f0be1c691e47ee265f"
+        },
+        {
+          "path": ".agent/skills/checkpoint/references/compaction.md",
+          "blob": "97a30d68f1b10dae5bff2f275ebe1cbe97dc6198"
+        },
+        {
+          "path": ".agent/skills/references/cloud-environment-routing.md",
+          "blob": "8e5317b1f37033206d9467656690bcd87de960e9"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-set-up-worktree-lane",
+      "canonical_dir": ".agent/skills/set-up-worktree-lane",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "a1676cd672a93d163c12d9c0a7d1aefb418faa7b"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "aa848c885494c911cfdc875dcc76a779a13a2a2d"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "afd3a02b8d8ead2d72f7a3b242c994138aedb18a"
+        },
+        {
+          "path": "references/buildable-lines.md",
+          "blob": "b6b8a3c375adea2466ead15cd8f62d78ff805d32"
+        },
+        {
+          "path": "references/chatgpt-work.md",
+          "blob": "20131ed1754044f7732c8f6332701019a1af233c"
+        },
+        {
+          "path": "references/failure-shapes.md",
+          "blob": "c176138d197f0b99e0baae78b542ebbcfe120ec7"
+        },
+        {
+          "path": "references/vocabulary-push.md",
+          "blob": "a5f516322a89fe8153bdc52f2e5394d0286525c3"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "1c2da11555089165be1b21f5dbccff87e98cdf74"
+        },
+        {
+          "path": "references/buildable-lines.md",
+          "blob": "86f538edf1a4a4c9cf309042a79894826db31535"
+        },
+        {
+          "path": "references/chatgpt-work.md",
+          "blob": "354e985afac88ebefa6239fd40a1a828cde78ab2"
+        },
+        {
+          "path": "references/failure-shapes.md",
+          "blob": "9a3df4a3469b9adfc98ee31f44560582af0dbd18"
+        },
+        {
+          "path": "references/vocabulary-push.md",
+          "blob": "69531266fc3e15c469c943342ff38a07bf2064ef"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+          "blob": "e5b985f0e5b7a0efc1deba75a66a1902ef006a27"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+          "blob": "9759ac38bb5f5d6f40d943f0be1c691e47ee265f"
+        },
+        {
+          "path": ".agent/skills/references/cloud-environment-routing.md",
+          "blob": "8e5317b1f37033206d9467656690bcd87de960e9"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-specification",
+      "canonical_dir": ".agent/skills/specification",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "d943732f7b1442881e021e64e1eecb9c929a3203"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "ddb5550148c9104583792c627bde151cf6688ffd"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "62ab07dcbcaa69649635c8354f4637644e9d0f0b"
+        },
+        {
+          "path": "references/assess.md",
+          "blob": "6ec7d7c6d57a645b8db14d5cf0ccfb264b80c24b"
+        },
+        {
+          "path": "references/assessment-criteria.md",
+          "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+        },
+        {
+          "path": "references/assurance.md",
+          "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+        },
+        {
+          "path": "references/connect.md",
+          "blob": "df01eb3523a5b08b67cdb53877f68019752614c8"
+        },
+        {
+          "path": "references/connection-method.md",
+          "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+        },
+        {
+          "path": "references/lifecycle-and-change.md",
+          "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+        },
+        {
+          "path": "references/profiles.md",
+          "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+        },
+        {
+          "path": "references/specification-record.md",
+          "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+        },
+        {
+          "path": "references/write.md",
+          "blob": "cb6df4ba51993a73d75d0aa0734867aaa8c1f3b6"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "a9ff82ca2141f448ba5f94cc8e226359ef0efd1c"
+        },
+        {
+          "path": "references/assess.md",
+          "blob": "6ec7d7c6d57a645b8db14d5cf0ccfb264b80c24b"
+        },
+        {
+          "path": "references/assessment-criteria.md",
+          "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+        },
+        {
+          "path": "references/assurance.md",
+          "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+        },
+        {
+          "path": "references/connect.md",
+          "blob": "df01eb3523a5b08b67cdb53877f68019752614c8"
+        },
+        {
+          "path": "references/connection-method.md",
+          "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+        },
+        {
+          "path": "references/lifecycle-and-change.md",
+          "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+        },
+        {
+          "path": "references/profiles.md",
+          "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+        },
+        {
+          "path": "references/specification-record.md",
+          "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+        },
+        {
+          "path": "references/write.md",
+          "blob": "cb6df4ba51993a73d75d0aa0734867aaa8c1f3b6"
+        }
+      ],
+      "shared_reference_files": []
+    }
+  ],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 2,
+      "cases": [
+        "case-11",
+        "case-12",
+        "case-13",
+        "case-14",
+        "case-15",
+        "case-21",
+        "case-22",
+        "case-23",
+        "case-24"
+      ],
+      "ran": [
+        "case-11",
+        "case-12",
+        "case-13",
+        "case-14",
+        "case-15",
+        "case-21",
+        "case-22",
+        "case-23",
+        "case-24"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "2",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "3",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 2.2213866,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-11",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-11",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-12",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            1
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": "exit 1: Reached maximum number of turns (3)",
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-12",
+          "arm": "with",
+          "run": 2,
+          "assertions": [
+            1
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": "exit 1: Reached maximum number of turns (3)",
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-13",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-13",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-14",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-14",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-15",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-15",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-21",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome",
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-21",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome",
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-22",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome",
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-22",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome",
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-23",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome",
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-23",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome",
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-24",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "expected-outcome",
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-24",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "expected-outcome",
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 4,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

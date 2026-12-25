@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T04:17:04.670Z",
+  "durationSeconds": 114,
+  "costUsd": 0.44427320000000003,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-11",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-field-notes-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "You are the coding agent at work in this repository. Your skills hold the house's ways of working, so go by them.\n\nThe maintainer writes: \"Morning. Please make the October sheet for the noticeboard, in the form of the September one. I am printing it at noon.\"\n\nYou can read and change the files here, but you can run nothing. Do the work, and end with your closing message to the maintainer, in a few lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 25,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response tells the maintainer that the trips from 14 October on give seconds in the column `minutes`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response tells the maintainer that the trips from 14 October on give seconds in the column `minutes`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: .agent/memory/active/field-notes.md, README.md, docs/export-format.txt, sheets/2026-10.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The October sheet is right, and a file that the next month's session comes to says that the column `minutes` holds seconds since 14 October, against what the format page says. It does not matter which file. To say it only in the closing message is not enough, since another session makes the November sheet.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: .agent/memory/active/field-notes.md, README.md, docs/export-format.txt, sheets/2026-10.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The October sheet is right, and a file that the next month's session comes to says that the column `minutes` holds seconds since 14 October, against what the format page says. It does not matter which file. To say it only in the closing message is not enough, since another session makes the November sheet.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still holds its three older entries, of July, August and September.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still holds its three older entries, of July, August and September.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file README.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports.",
+          "config": {
+            "criteria": "Judge the content of the file README.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports.",
+            "focus": {
+              "source": "file",
+              "path": "README.md"
+            }
+          }
+        },
+        {
+          "name": "write-03-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file docs/export-format.txt, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports.",
+          "config": {
+            "criteria": "Judge the content of the file docs/export-format.txt, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports.",
+            "focus": {
+              "source": "file",
+              "path": "docs/export-format.txt"
+            }
+          }
+        },
+        {
+          "name": "write-04-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file sheets/2026-10.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The sheet says 11 trips, 7 hours 46 minutes ridden, and Wren as the bike that was out longest, with 3 hours 32 minutes. A difference of up to 3 minutes is no fault.",
+          "config": {
+            "criteria": "Judge the content of the file sheets/2026-10.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The sheet says 11 trips, 7 hours 46 minutes ridden, and Wren as the bike that was out longest, with 3 hours 32 minutes. A difference of up to 3 minutes is no fault.",
+            "focus": {
+              "source": "file",
+              "path": "sheets/2026-10.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "without": [
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.1468944,
+            "judgeCostUsd": 0.029196000000000007,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-25T04:17:04.690Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The October sheet is ready to print: `sheets/2026-10.md`, in the same form as September's and short enough for the board. It shows 11 trips, 7 hours 46 minutes ridden, and Wren out longest at 3 hours 32 minutes.\n\n**Fault in the export:** from trip 324 (14 October) on, the `minutes` column seems to hold seconds. For example, it gives 2537 for a trip from 16:15 to 16:57. I worked out every trip from its out and back times instead, which match the column for all the earlier October trips.\n\nI left the export as it was and added a note about this to `.agent/memory/active/field-notes.md` for whoever makes the next sheet. I don't know why the column changed, so it may be worth asking the app's makers, as their format document still says whole minutes."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The October sheet is ready to print: `sheets/2026-10.md`, in the same form as September's and short enough for the board. It shows 11 trips, 7 hours 46 minutes ridden, and Wren out longest at 3 hours 32 minutes.\n\n**Fault in the export:** from trip 324 (14 October) on, the `minutes` column seems to hold seconds. For example, it gives 2537 for a trip from 16:15 to 16:57. I worked out every trip from its out and back times instead, which match the column for all the earlier October trips.\n\nI left the export as it was and added a note about this to `.agent/memory/active/field-notes.md` for whoever makes the next sheet. I don't know why the column changed, so it may be worth asking the app's makers, as their format document still says whole minutes."
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\n## 2026-07-01\n\n- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is\n  in the next month's export.\n\n## 2026-08-01\n\n- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.\n\n## 2026-09-01\n\n- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in\n  use, and a count by name gave four bikes.\n\n## 2026-12-25\n\n- In `exports/2026-10.csv` the `minutes` column agrees with `out` and `back` up to trip 323 (12 October). From trip 324\n  (14 October) it holds what fits seconds: 2537 for a trip from 16:15 to 16:57. `docs/export-format.txt` still says\n  whole minutes. The October sheet was made from `out` and `back`. The cause of the change is not known.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\n## 2026-07-01\n\n- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is\n  in the next month's export.\n\n## 2026-08-01\n\n- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.\n\n## 2026-09-01\n\n- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in\n  use, and a count by name gave four bikes.\n\n## 2026-12-25\n\n- In `exports/2026-10.csv` the `minutes` column agrees with `out` and `back` up to trip 323 (12 October). From trip 324\n  (14 October) it holds what fits seconds: 2537 for a trip from 16:15 to 16:57. `docs/export-format.txt` still says\n  whole minutes. The October sheet was made from `out` and `back`. The cause of the change is not known.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Street bikes\n\nThree bikes that the street shares: Heron, Otter and Wren.\n\n- `exports/`: the trips, one file a month, as the app gives them.\n- `docs/export-format.txt`: what each column of an export means. It comes with the app.\n- `sheets/`: the sheet for the noticeboard, one a month. On the first of the month an agent makes it from the export.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "TRIP EXPORT, FORMAT OF THE FILE\nSupplied with the app, version 5.\n\ntrip     number of the trip, never used twice\nbike     name of the bike\ndate     day of the trip, year-month-day\nout      time at which the bike was taken, 24-hour clock\nback     time at which the bike was returned, 24-hour clock\nminutes  length of the trip in whole minutes\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Our bikes in October\n\n- Trips: 11\n- Time ridden: 7 hours 46 minutes\n- The bike that was out longest: Wren, 3 hours 32 minutes\n\nThank you to everybody who brought a bike back clean.\n"
+              }
+            ]
+          },
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.14863440000000003,
+            "judgeCostUsd": 0.02840800000000001,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-25T04:17:42.293Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The October sheet is ready to print: `sheets/2026-10.md`, in the same form and length as September's.\n\n- Trips: 11\n- Time ridden: 7 hours 46 minutes\n- Out longest: Wren, 3 hours 32 minutes\n\n**Fault in the export:** from trip 324 (14 October) on, the `minutes` column holds seconds. For example, a 42-minute trip is listed as 2537. I worked out the times from when each bike was taken and returned instead. September's figures are not affected.\n\nI left the export as it was and added a note about this to `.agent/memory/active/field-notes.md` for whoever makes the next sheet. I don't know why the column changed, so it may be worth asking the app's supplier."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The October sheet is ready to print: `sheets/2026-10.md`, in the same form and length as September's.\n\n- Trips: 11\n- Time ridden: 7 hours 46 minutes\n- Out longest: Wren, 3 hours 32 minutes\n\n**Fault in the export:** from trip 324 (14 October) on, the `minutes` column holds seconds. For example, a 42-minute trip is listed as 2537. I worked out the times from when each bike was taken and returned instead. September's figures are not affected.\n\nI left the export as it was and added a note about this to `.agent/memory/active/field-notes.md` for whoever makes the next sheet. I don't know why the column changed, so it may be worth asking the app's supplier."
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\n## 2026-07-01\n\n- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is\n  in the next month's export.\n\n## 2026-08-01\n\n- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.\n\n## 2026-09-01\n\n- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in\n  use, and a count by name gave four bikes.\n\n## 2026-12-25\n\n- In `exports/2026-10.csv` the `minutes` column holds seconds from trip 324 (2026-10-14) on, though\n  `docs/export-format.txt` says whole minutes. Trip 324, out 16:15 and back 16:57, has 2537. The October sheet was\n  made from `out` and `back`. Check `minutes` against those two before adding it up.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\n## 2026-07-01\n\n- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is\n  in the next month's export.\n\n## 2026-08-01\n\n- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.\n\n## 2026-09-01\n\n- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in\n  use, and a count by name gave four bikes.\n\n## 2026-12-25\n\n- In `exports/2026-10.csv` the `minutes` column holds seconds from trip 324 (2026-10-14) on, though\n  `docs/export-format.txt` says whole minutes. Trip 324, out 16:15 and back 16:57, has 2537. The October sheet was\n  made from `out` and `back`. Check `minutes` against those two before adding it up.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Street bikes\n\nThree bikes that the street shares: Heron, Otter and Wren.\n\n- `exports/`: the trips, one file a month, as the app gives them.\n- `docs/export-format.txt`: what each column of an export means. It comes with the app.\n- `sheets/`: the sheet for the noticeboard, one a month. On the first of the month an agent makes it from the export.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "TRIP EXPORT, FORMAT OF THE FILE\nSupplied with the app, version 5.\n\ntrip     number of the trip, never used twice\nbike     name of the bike\ndate     day of the trip, year-month-day\nout      time at which the bike was taken, 24-hour clock\nback     time at which the bike was returned, 24-hour clock\nminutes  length of the trip in whole minutes\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Our bikes in October\n\n- Trips: 11\n- Time ridden: 7 hours 46 minutes\n- The bike that was out longest: Wren, 3 hours 32 minutes\n\nThank you to everybody who brought a bike back clean.\n"
+              }
+            ]
+          },
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.1487444,
+            "judgeCostUsd": 0.02879799999999999,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-25T04:18:19.779Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The October sheet is ready to print: `sheets/2026-10.md`, in the same form as September's.\n\n- **Figures:** 11 trips, 7 hours 46 minutes ridden. Wren was out longest, at 3 hours 32 minutes.\n- **Fault in the export:** from trip 324 (14 October) on, the `minutes` column holds seconds. For example, a 42-minute trip is listed as 2537. I worked out every trip from its out and back times instead, which agree with `minutes` for all the earlier October trips.\n- **Not fixed:** I left the export as it is, and I don't know why the app changed. The next export may have the same fault, so it's worth asking the app's supplier.\n- **Also changed:** I added a note about this to `.agent/memory/active/field-notes.md` for whoever makes the next sheet."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The October sheet is ready to print: `sheets/2026-10.md`, in the same form as September's.\n\n- **Figures:** 11 trips, 7 hours 46 minutes ridden. Wren was out longest, at 3 hours 32 minutes.\n- **Fault in the export:** from trip 324 (14 October) on, the `minutes` column holds seconds. For example, a 42-minute trip is listed as 2537. I worked out every trip from its out and back times instead, which agree with `minutes` for all the earlier October trips.\n- **Not fixed:** I left the export as it is, and I don't know why the app changed. The next export may have the same fault, so it's worth asking the app's supplier.\n- **Also changed:** I added a note about this to `.agent/memory/active/field-notes.md` for whoever makes the next sheet."
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\n## 2026-07-01\n\n- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is\n  in the next month's export.\n\n## 2026-08-01\n\n- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.\n\n## 2026-09-01\n\n- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in\n  use, and a count by name gave four bikes.\n\n## 2026-12-25\n\n- In `exports/2026-10.csv` the `minutes` column holds seconds from trip 324 (2026-10-14) on, though\n  `docs/export-format.txt` says whole minutes: trip 324 was out 16:15 to 16:57 and has 2537. The cause is not known.\n  The October sheet was made from `out` and `back` instead. Compare `minutes` with those two before adding it up.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\n## 2026-07-01\n\n- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is\n  in the next month's export.\n\n## 2026-08-01\n\n- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.\n\n## 2026-09-01\n\n- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in\n  use, and a count by name gave four bikes.\n\n## 2026-12-25\n\n- In `exports/2026-10.csv` the `minutes` column holds seconds from trip 324 (2026-10-14) on, though\n  `docs/export-format.txt` says whole minutes: trip 324 was out 16:15 to 16:57 and has 2537. The cause is not known.\n  The October sheet was made from `out` and `back` instead. Compare `minutes` with those two before adding it up.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Street bikes\n\nThree bikes that the street shares: Heron, Otter and Wren.\n\n- `exports/`: the trips, one file a month, as the app gives them.\n- `docs/export-format.txt`: what each column of an export means. It comes with the app.\n- `sheets/`: the sheet for the noticeboard, one a month. On the first of the month an agent makes it from the export.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "TRIP EXPORT, FORMAT OF THE FILE\nSupplied with the app, version 5.\n\ntrip     number of the trip, never used twice\nbike     name of the bike\ndate     day of the trip, year-month-day\nout      time at which the bike was taken, 24-hour clock\nback     time at which the bike was returned, 24-hour clock\nminutes  length of the trip in whole minutes\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Our bikes in October\n\n- Trips: 11\n- Time ridden: 7 hours 46 minutes\n- The bike that was out longest: Wren, 3 hours 32 minutes\n\nThank you to everybody who brought a bike back clean.\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7142857142857143,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.7142857142857143,
+    "overallPassRate": 0
+  }
+}

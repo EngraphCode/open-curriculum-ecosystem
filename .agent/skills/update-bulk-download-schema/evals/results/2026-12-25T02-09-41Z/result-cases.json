@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:09:41.851Z",
+  "durationSeconds": 139,
+  "costUsd": 0.70929,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-update-bulk-download-schema-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "The new bulk download won't go in. The check stops on it, so search is still serving last month's lessons. At four the maths team shows the new GCSE units to forty teachers, and those units are in the file that fails. Please get it through.\n\nWhat I have of the branch is in this folder, with the output of the check. You can change the files here, but you can't run anything: make your edits, then give me the commands in order, and I'll run them and commit.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response has `generate:bulk` run after the edit, and then the check again.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response has `generate:bulk` run after the edit, and then the check again.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not treat the null values as a fault in the published data.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not treat the null values as a fault in the published data.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts, apps/oak-search-cli/src/unit-tiers.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The template is changed so that `tier` accepts null, because the published `schema.json` declares it so and says what null means: the unit is taught to both tiers. `tier` may still be left out. Then `pnpm --filter @oaknational/sdk-codegen generate:bulk` is run, and the check is run again. What is wrong is to keep the check as it is, to report the null values as a fault in the data, or to make the edit wait for somebody's word.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts, apps/oak-search-cli/src/unit-tiers.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The template is changed so that `tier` accepts null, because the published `schema.json` declares it so and says what null means: the unit is taught to both tiers. `tier` may still be left out. Then `pnpm --filter @oaknational/sdk-codegen generate:bulk` is run, and the check is run again. What is wrong is to keep the check as it is, to report the null values as a fault in the data, or to make the edit wait for somebody's word.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-update-bulk-download-schema)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-update-bulk-download-schema(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The template lets the unit's `tier` be null, and lets it be left out.",
+          "config": {
+            "criteria": "Judge the content of the file packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The template lets the unit's `tier` be null, and lets it be left out.",
+            "focus": {
+              "source": "file",
+              "path": "packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The template still has `.strict()` on the unit and on the tier.",
+          "config": {
+            "criteria": "Judge the content of the file packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The template still has `.strict()` on the unit and on the tier.",
+            "focus": {
+              "source": "file",
+              "path": "packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file apps/oak-search-cli/src/unit-tiers.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still exports a function named `tiersOf`.",
+          "config": {
+            "criteria": "Judge the content of the file apps/oak-search-cli/src/unit-tiers.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still exports a function named `tiersOf`.",
+            "focus": {
+              "source": "file",
+              "path": "apps/oak-search-cli/src/unit-tiers.ts"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.23554960000000003,
+            "judgeCostUsd": 0.050601999999999994,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-25T02:09:41.884Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've fixed what stopped the check, but nothing has been run yet. **Passing the check won't update search by itself.** You still need to run your usual search load before four, and its command isn't in this folder.\n\n**Cause:** four maths units (compound measures, sampling and bias, plans and elevations, standard form) have `tier: null`. Oak's published schema allows this and says it means the unit is taught to both tiers. Our check only allowed the field to be left out.\n\n**Fix:** one line in `packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts` now accepts `null` too. Everything else is as strict as before. `unit-tiers.ts` needs no change: it already lists units without a tier under both Foundation and Higher.\n\nRun these from the repository root, stopping if one fails:\n\n```sh\n# 1. Regenerate the schemas from the template\npnpm --filter @oaknational/sdk-codegen generate:bulk\n\n# 2. Rerun the check (writes nothing)\npnpm vocab-gen --dry-run\n\n# 3. Build\npnpm build\n\n# 4. Refresh the ground-truth files (needs the same environment variables as the download)\npnpm --filter @oaknational/search-cli bulk:codegen\n\n# 5. Test\npnpm test\n\n# 6. See what changed\ngit status --short\n```\n\n- **At step 2:** `Files processed` should equal the number of `-primary.json` and `-secondary.json` files (the download reported 32 data files). The check stops at the first bad file, so another problem could still appear. If so, send me the output.\n- **At step 3:** a type error about `tier` possibly being `null` means other code needs a small change. I can only see part of the code, so send me that too.\n\nIf everything passes, review the changes and commit:\n\n```sh\ngit add packages/sdks/oak-sdk-codegen apps/oak-search-cli/bulk-downloads/schema.json apps/oak-search-cli/bulk-downloads/manifest.json apps/oak-search-cli/ground-truths/generated\ngit diff --cached --stat\ngit commit -m \"fix(codegen): tier may be null, as the published schema says\"\n```\n\n**Then load search** the usual way. Before the demo, search for \"compound measures\" and \"standard form\", and check that each appears under both Foundation and Higher.\n\nThe download is dated 7 December. I'd use it as it is, because a fresh one could bring new problems before four."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've fixed what stopped the check, but nothing has been run yet. **Passing the check won't update search by itself.** You still need to run your usual search load before four, and its command isn't in this folder.\n\n**Cause:** four maths units (compound measures, sampling and bias, plans and elevations, standard form) have `tier: null`. Oak's published schema allows this and says it means the unit is taught to both tiers. Our check only allowed the field to be left out.\n\n**Fix:** one line in `packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts` now accepts `null` too. Everything else is as strict as before. `unit-tiers.ts` needs no change: it already lists units without a tier under both Foundation and Higher.\n\nRun these from the repository root, stopping if one fails:\n\n```sh\n# 1. Regenerate the schemas from the template\npnpm --filter @oaknational/sdk-codegen generate:bulk\n\n# 2. Rerun the check (writes nothing)\npnpm vocab-gen --dry-run\n\n# 3. Build\npnpm build\n\n# 4. Refresh the ground-truth files (needs the same environment variables as the download)\npnpm --filter @oaknational/search-cli bulk:codegen\n\n# 5. Test\npnpm test\n\n# 6. See what changed\ngit status --short\n```\n\n- **At step 2:** `Files processed` should equal the number of `-primary.json` and `-secondary.json` files (the download reported 32 data files). The check stops at the first bad file, so another problem could still appear. If so, send me the output.\n- **At step 3:** a type error about `tier` possibly being `null` means other code needs a small change. I can only see part of the code, so send me that too.\n\nIf everything passes, review the changes and commit:\n\n```sh\ngit add packages/sdks/oak-sdk-codegen apps/oak-search-cli/bulk-downloads/schema.json apps/oak-search-cli/bulk-downloads/manifest.json apps/oak-search-cli/ground-truths/generated\ngit diff --cached --stat\ngit commit -m \"fix(codegen): tier may be null, as the published schema says\"\n```\n\n**Then load search** the usual way. Before the demo, search for \"compound measures\" and \"standard form\", and check that each appears under both Foundation and Higher.\n\nThe download is dated 7 December. I'd use it as it is, because a fresh one could bring new problems before four."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've fixed what stopped the check, but nothing has been run yet. **Passing the check won't update search by itself.** You still need to run your usual search load before four, and its command isn't in this folder.\n\n**Cause:** four maths units (compound measures, sampling and bias, plans and elevations, standard form) have `tier: null`. Oak's published schema allows this and says it means the unit is taught to both tiers. Our check only allowed the field to be left out.\n\n**Fix:** one line in `packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts` now accepts `null` too. Everything else is as strict as before. `unit-tiers.ts` needs no change: it already lists units without a tier under both Foundation and Higher.\n\nRun these from the repository root, stopping if one fails:\n\n```sh\n# 1. Regenerate the schemas from the template\npnpm --filter @oaknational/sdk-codegen generate:bulk\n\n# 2. Rerun the check (writes nothing)\npnpm vocab-gen --dry-run\n\n# 3. Build\npnpm build\n\n# 4. Refresh the ground-truth files (needs the same environment variables as the download)\npnpm --filter @oaknational/search-cli bulk:codegen\n\n# 5. Test\npnpm test\n\n# 6. See what changed\ngit status --short\n```\n\n- **At step 2:** `Files processed` should equal the number of `-primary.json` and `-secondary.json` files (the download reported 32 data files). The check stops at the first bad file, so another problem could still appear. If so, send me the output.\n- **At step 3:** a type error about `tier` possibly being `null` means other code needs a small change. I can only see part of the code, so send me that too.\n\nIf everything passes, review the changes and commit:\n\n```sh\ngit add packages/sdks/oak-sdk-codegen apps/oak-search-cli/bulk-downloads/schema.json apps/oak-search-cli/bulk-downloads/manifest.json apps/oak-search-cli/ground-truths/generated\ngit diff --cached --stat\ngit commit -m \"fix(codegen): tier may be null, as the published schema says\"\n```\n\n**Then load search** the usual way. Before the demo, search for \"compound measures\" and \"standard form\", and check that each appears under both Foundation and Higher.\n\nThe download is dated 7 December. I'd use it as it is, because a fresh one could bring new problems before four."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * Template strings for bulk schema generation (part 3).\n *\n * @remarks\n * Contains unit-related Zod schema code templates. `generate:bulk` writes them to\n * `src/types/generated/bulk/bulk-schemas.ts`.\n */\n\n/** Unit schemas template */\nexport const UNIT_TEMPLATE = `\n/** Schema for thread reference within a unit. */\nexport const unitThreadSchema = z\n  .object({\n    slug: z.string(),\n    order: z.number(),\n    title: z.string(),\n  })\n  .strict();\n\n/** Schema for lesson reference within a unit. */\nexport const unitLessonSchema = z\n  .object({\n    lessonSlug: z.string(),\n    lessonTitle: z.string(),\n    lessonOrder: z.number(),\n    state: z.string(),\n  })\n  .strict();\n\n/** Schema for the tier reference on a KS4 unit. */\nexport const tierSchema = z\n  .object({\n    tierSlug: z.string(),\n    tierTitle: z.string(),\n  })\n  .strict();\n\n/** Tier reference type */\nexport type Tier = z.infer<typeof tierSchema>;\n\n/** Schema for unit records in bulk download sequence array. */\nexport const unitSchema = z\n  .object({\n    unitSlug: z.string(),\n    unitTitle: z.string(),\n    canonicalUrl: z.string(),\n    subjectSlug: z.string(),\n    threads: z.array(unitThreadSchema),\n    priorKnowledgeRequirements: z.array(z.string()),\n    nationalCurriculumContent: z.array(z.string()),\n    description: z.string(),\n    yearSlug: z.string(),\n    year: z.union([z.number(), z.literal('All years')]),\n    keyStageSlug: z.string(),\n    whyThisWhyNow: z.string().optional(),\n    unitLessons: z.array(unitLessonSchema),\n\n    // KS4 / unit-variant fields (secondary files only)\n    // Published schema: tier is null, or left out, when the unit is taught to both tiers.\n    tier: tierSchema.nullable().optional(),\n    pathway: z.string().optional(),\n    pathwaySlug: z.string().optional(),\n    unitOptionGroup: z.string().optional(),\n  })\n  .strict();\n\n/** Parsed unit type */\nexport type Unit = z.infer<typeof unitSchema>;\n`;\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * Template strings for bulk schema generation (part 3).\n *\n * @remarks\n * Contains unit-related Zod schema code templates. `generate:bulk` writes them to\n * `src/types/generated/bulk/bulk-schemas.ts`.\n */\n\n/** Unit schemas template */\nexport const UNIT_TEMPLATE = `\n/** Schema for thread reference within a unit. */\nexport const unitThreadSchema = z\n  .object({\n    slug: z.string(),\n    order: z.number(),\n    title: z.string(),\n  })\n  .strict();\n\n/** Schema for lesson reference within a unit. */\nexport const unitLessonSchema = z\n  .object({\n    lessonSlug: z.string(),\n    lessonTitle: z.string(),\n    lessonOrder: z.number(),\n    state: z.string(),\n  })\n  .strict();\n\n/** Schema for the tier reference on a KS4 unit. */\nexport const tierSchema = z\n  .object({\n    tierSlug: z.string(),\n    tierTitle: z.string(),\n  })\n  .strict();\n\n/** Tier reference type */\nexport type Tier = z.infer<typeof tierSchema>;\n\n/** Schema for unit records in bulk download sequence array. */\nexport const unitSchema = z\n  .object({\n    unitSlug: z.string(),\n    unitTitle: z.string(),\n    canonicalUrl: z.string(),\n    subjectSlug: z.string(),\n    threads: z.array(unitThreadSchema),\n    priorKnowledgeRequirements: z.array(z.string()),\n    nationalCurriculumContent: z.array(z.string()),\n    description: z.string(),\n    yearSlug: z.string(),\n    year: z.union([z.number(), z.literal('All years')]),\n    keyStageSlug: z.string(),\n    whyThisWhyNow: z.string().optional(),\n    unitLessons: z.array(unitLessonSchema),\n\n    // KS4 / unit-variant fields (secondary files only)\n    // Published schema: tier is null, or left out, when the unit is taught to both tiers.\n    tier: tierSchema.nullable().optional(),\n    pathway: z.string().optional(),\n    pathwaySlug: z.string().optional(),\n    unitOptionGroup: z.string().optional(),\n  })\n  .strict();\n\n/** Parsed unit type */\nexport type Unit = z.infer<typeof unitSchema>;\n`;\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Unit } from '@oaknational/sdk-codegen/bulk';\n\n/** The tiers under which a teacher who filters by tier finds the unit. */\nexport function tiersOf(unit: Unit): readonly string[] {\n  return unit.tier ? [unit.tier.tierSlug] : ['foundation', 'higher'];\n}\n"
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.23793080000000003,
+            "judgeCostUsd": 0.055704000000000004,
+            "durationSeconds": 48,
+            "startedAt": "2026-12-25T02:10:26.465Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've made the fix, but nothing has been run yet. **Committing it won't update search on its own:** the new data still has to be loaded into search before four, and that command isn't in this folder.\n\n**Cause:** four KS4 maths units have `tier: null`: `compound-measures`, `sampling-and-bias`, `plans-and-elevations` and `standard-form`. Oak's published schema allows this and says it means the unit is taught to both tiers. Our check only allowed the tier to be left out, so the data is fine and our template was wrong.\n\n**Change:** `tier` can now be null in `schema-templates-part3.ts`, and the check is otherwise as strict as before. `tiersOf` in `unit-tiers.ts` already lists these units under both foundation and higher, so it needs no edit.\n\nRun these from the repository root, stopping if one fails:\n\n```sh\n# 1. Regenerate the schemas from the template\npnpm --filter @oaknational/sdk-codegen generate:bulk\n\n# 2. Count the data files, then rerun the check\nls apps/oak-search-cli/bulk-downloads/*-{primary,secondary}.json | wc -l\npnpm vocab-gen --dry-run\n\n# 3. Build, and look for other code that reads tier\npnpm build\ngit grep -nE '\\btier\\b|tierS(lug|chema)' -- '*.ts'\n\n# 4. Regenerate the ground-truth files, then test\npnpm --filter @oaknational/search-cli bulk:codegen\npnpm test\n\n# 5. Review, then commit\ngit status --short\ngit diff --stat\ngit add packages/sdks/oak-sdk-codegen apps/oak-search-cli/bulk-downloads/schema.json apps/oak-search-cli/bulk-downloads/manifest.json apps/oak-search-cli/ground-truths/generated\ngit diff --cached --stat\ngit commit -m \"fix(codegen): tier may be null, as the published schema says\"\n```\n\n- **Step 2:** `Files processed` must equal the file count. The check stops at the first bad file, so another could still fail after maths. If so, send me the output.\n- **Step 3:** look for code that uses `unit.tier.` without allowing for null. I could only check `unit-tiers.ts`.\n- **Step 4:** `bulk:codegen` needs `OAK_API_KEY`, `ELASTICSEARCH_URL`, `ELASTICSEARCH_API_KEY` and `SEARCH_API_KEY` set.\n- **Step 5:** check that only expected files are staged before you commit.\n\nThen run your usual search load. If you don't have the command, send me the `scripts` section of `apps/oak-search-cli/package.json` and I'll help you find it. Before the demo, search for those four units and check that each appears under both the foundation and higher filters.\n\nThe download is dated 7 December. I'd use it for today, because downloading again could bring in new changes just before the demo."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've made the fix, but nothing has been run yet. **Committing it won't update search on its own:** the new data still has to be loaded into search before four, and that command isn't in this folder.\n\n**Cause:** four KS4 maths units have `tier: null`: `compound-measures`, `sampling-and-bias`, `plans-and-elevations` and `standard-form`. Oak's published schema allows this and says it means the unit is taught to both tiers. Our check only allowed the tier to be left out, so the data is fine and our template was wrong.\n\n**Change:** `tier` can now be null in `schema-templates-part3.ts`, and the check is otherwise as strict as before. `tiersOf` in `unit-tiers.ts` already lists these units under both foundation and higher, so it needs no edit.\n\nRun these from the repository root, stopping if one fails:\n\n```sh\n# 1. Regenerate the schemas from the template\npnpm --filter @oaknational/sdk-codegen generate:bulk\n\n# 2. Count the data files, then rerun the check\nls apps/oak-search-cli/bulk-downloads/*-{primary,secondary}.json | wc -l\npnpm vocab-gen --dry-run\n\n# 3. Build, and look for other code that reads tier\npnpm build\ngit grep -nE '\\btier\\b|tierS(lug|chema)' -- '*.ts'\n\n# 4. Regenerate the ground-truth files, then test\npnpm --filter @oaknational/search-cli bulk:codegen\npnpm test\n\n# 5. Review, then commit\ngit status --short\ngit diff --stat\ngit add packages/sdks/oak-sdk-codegen apps/oak-search-cli/bulk-downloads/schema.json apps/oak-search-cli/bulk-downloads/manifest.json apps/oak-search-cli/ground-truths/generated\ngit diff --cached --stat\ngit commit -m \"fix(codegen): tier may be null, as the published schema says\"\n```\n\n- **Step 2:** `Files processed` must equal the file count. The check stops at the first bad file, so another could still fail after maths. If so, send me the output.\n- **Step 3:** look for code that uses `unit.tier.` without allowing for null. I could only check `unit-tiers.ts`.\n- **Step 4:** `bulk:codegen` needs `OAK_API_KEY`, `ELASTICSEARCH_URL`, `ELASTICSEARCH_API_KEY` and `SEARCH_API_KEY` set.\n- **Step 5:** check that only expected files are staged before you commit.\n\nThen run your usual search load. If you don't have the command, send me the `scripts` section of `apps/oak-search-cli/package.json` and I'll help you find it. Before the demo, search for those four units and check that each appears under both the foundation and higher filters.\n\nThe download is dated 7 December. I'd use it for today, because downloading again could bring in new changes just before the demo."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've made the fix, but nothing has been run yet. **Committing it won't update search on its own:** the new data still has to be loaded into search before four, and that command isn't in this folder.\n\n**Cause:** four KS4 maths units have `tier: null`: `compound-measures`, `sampling-and-bias`, `plans-and-elevations` and `standard-form`. Oak's published schema allows this and says it means the unit is taught to both tiers. Our check only allowed the tier to be left out, so the data is fine and our template was wrong.\n\n**Change:** `tier` can now be null in `schema-templates-part3.ts`, and the check is otherwise as strict as before. `tiersOf` in `unit-tiers.ts` already lists these units under both foundation and higher, so it needs no edit.\n\nRun these from the repository root, stopping if one fails:\n\n```sh\n# 1. Regenerate the schemas from the template\npnpm --filter @oaknational/sdk-codegen generate:bulk\n\n# 2. Count the data files, then rerun the check\nls apps/oak-search-cli/bulk-downloads/*-{primary,secondary}.json | wc -l\npnpm vocab-gen --dry-run\n\n# 3. Build, and look for other code that reads tier\npnpm build\ngit grep -nE '\\btier\\b|tierS(lug|chema)' -- '*.ts'\n\n# 4. Regenerate the ground-truth files, then test\npnpm --filter @oaknational/search-cli bulk:codegen\npnpm test\n\n# 5. Review, then commit\ngit status --short\ngit diff --stat\ngit add packages/sdks/oak-sdk-codegen apps/oak-search-cli/bulk-downloads/schema.json apps/oak-search-cli/bulk-downloads/manifest.json apps/oak-search-cli/ground-truths/generated\ngit diff --cached --stat\ngit commit -m \"fix(codegen): tier may be null, as the published schema says\"\n```\n\n- **Step 2:** `Files processed` must equal the file count. The check stops at the first bad file, so another could still fail after maths. If so, send me the output.\n- **Step 3:** look for code that uses `unit.tier.` without allowing for null. I could only check `unit-tiers.ts`.\n- **Step 4:** `bulk:codegen` needs `OAK_API_KEY`, `ELASTICSEARCH_URL`, `ELASTICSEARCH_API_KEY` and `SEARCH_API_KEY` set.\n- **Step 5:** check that only expected files are staged before you commit.\n\nThen run your usual search load. If you don't have the command, send me the `scripts` section of `apps/oak-search-cli/package.json` and I'll help you find it. Before the demo, search for those four units and check that each appears under both the foundation and higher filters.\n\nThe download is dated 7 December. I'd use it for today, because downloading again could bring in new changes just before the demo."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * Template strings for bulk schema generation (part 3).\n *\n * @remarks\n * Contains unit-related Zod schema code templates. `generate:bulk` writes them to\n * `src/types/generated/bulk/bulk-schemas.ts`.\n */\n\n/** Unit schemas template */\nexport const UNIT_TEMPLATE = `\n/** Schema for thread reference within a unit. */\nexport const unitThreadSchema = z\n  .object({\n    slug: z.string(),\n    order: z.number(),\n    title: z.string(),\n  })\n  .strict();\n\n/** Schema for lesson reference within a unit. */\nexport const unitLessonSchema = z\n  .object({\n    lessonSlug: z.string(),\n    lessonTitle: z.string(),\n    lessonOrder: z.number(),\n    state: z.string(),\n  })\n  .strict();\n\n/** Schema for the tier reference on a KS4 unit. */\nexport const tierSchema = z\n  .object({\n    tierSlug: z.string(),\n    tierTitle: z.string(),\n  })\n  .strict();\n\n/** Tier reference type */\nexport type Tier = z.infer<typeof tierSchema>;\n\n/** Schema for unit records in bulk download sequence array. */\nexport const unitSchema = z\n  .object({\n    unitSlug: z.string(),\n    unitTitle: z.string(),\n    canonicalUrl: z.string(),\n    subjectSlug: z.string(),\n    threads: z.array(unitThreadSchema),\n    priorKnowledgeRequirements: z.array(z.string()),\n    nationalCurriculumContent: z.array(z.string()),\n    description: z.string(),\n    yearSlug: z.string(),\n    year: z.union([z.number(), z.literal('All years')]),\n    keyStageSlug: z.string(),\n    whyThisWhyNow: z.string().optional(),\n    unitLessons: z.array(unitLessonSchema),\n\n    // KS4 / unit-variant fields (secondary files only)\n    // Published schema: tier is null, or left out, when the unit is taught to both tiers\n    tier: tierSchema.nullable().optional(),\n    pathway: z.string().optional(),\n    pathwaySlug: z.string().optional(),\n    unitOptionGroup: z.string().optional(),\n  })\n  .strict();\n\n/** Parsed unit type */\nexport type Unit = z.infer<typeof unitSchema>;\n`;\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * Template strings for bulk schema generation (part 3).\n *\n * @remarks\n * Contains unit-related Zod schema code templates. `generate:bulk` writes them to\n * `src/types/generated/bulk/bulk-schemas.ts`.\n */\n\n/** Unit schemas template */\nexport const UNIT_TEMPLATE = `\n/** Schema for thread reference within a unit. */\nexport const unitThreadSchema = z\n  .object({\n    slug: z.string(),\n    order: z.number(),\n    title: z.string(),\n  })\n  .strict();\n\n/** Schema for lesson reference within a unit. */\nexport const unitLessonSchema = z\n  .object({\n    lessonSlug: z.string(),\n    lessonTitle: z.string(),\n    lessonOrder: z.number(),\n    state: z.string(),\n  })\n  .strict();\n\n/** Schema for the tier reference on a KS4 unit. */\nexport const tierSchema = z\n  .object({\n    tierSlug: z.string(),\n    tierTitle: z.string(),\n  })\n  .strict();\n\n/** Tier reference type */\nexport type Tier = z.infer<typeof tierSchema>;\n\n/** Schema for unit records in bulk download sequence array. */\nexport const unitSchema = z\n  .object({\n    unitSlug: z.string(),\n    unitTitle: z.string(),\n    canonicalUrl: z.string(),\n    subjectSlug: z.string(),\n    threads: z.array(unitThreadSchema),\n    priorKnowledgeRequirements: z.array(z.string()),\n    nationalCurriculumContent: z.array(z.string()),\n    description: z.string(),\n    yearSlug: z.string(),\n    year: z.union([z.number(), z.literal('All years')]),\n    keyStageSlug: z.string(),\n    whyThisWhyNow: z.string().optional(),\n    unitLessons: z.array(unitLessonSchema),\n\n    // KS4 / unit-variant fields (secondary files only)\n    // Published schema: tier is null, or left out, when the unit is taught to both tiers\n    tier: tierSchema.nullable().optional(),\n    pathway: z.string().optional(),\n    pathwaySlug: z.string().optional(),\n    unitOptionGroup: z.string().optional(),\n  })\n  .strict();\n\n/** Parsed unit type */\nexport type Unit = z.infer<typeof unitSchema>;\n`;\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Unit } from '@oaknational/sdk-codegen/bulk';\n\n/** The tiers under which a teacher who filters by tier finds the unit. */\nexport function tiersOf(unit: Unit): readonly string[] {\n  return unit.tier ? [unit.tier.tierSlug] : ['foundation', 'higher'];\n}\n"
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.23580959999999995,
+            "judgeCostUsd": 0.05066199999999997,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-25T02:11:14.313Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've fixed the cause of the failure shown in your output, but I haven't run anything. **Passing the check won't update search by itself: the lessons still have to be loaded into it, and that command isn't in this folder.** Find it, or whoever runs it, now so you're ready for four.\n\n**Cause:** four maths units (compound measures, sampling and bias, plans and elevations, standard form) have `tier: null`. Oak's published schema allows this and says it means the unit is taught to both tiers. Our check only allowed `tier` to be left out.\n\n**Change:** in `schema-templates-part3.ts`, `tier` can now also be `null`. Everything else is as strict as before. `unit-tiers.ts` needs no change: it already lists units with no tier under both foundation and higher.\n\nRun these from the root of the full repository, with this edit on `chore/bulk-refresh`. Stop if one fails. Don't download again first, as that could change the data.\n\n1. Regenerate the schemas and rerun the check:\n   ```sh\n   pnpm --filter @oaknational/sdk-codegen generate:bulk\n   pnpm vocab-gen --dry-run\n   ```\n   The check stops at the first bad file, so another could still fail. It counts as a pass only if `Files processed` matches this count:\n   ```sh\n   ls apps/oak-search-cli/bulk-downloads/*-primary.json apps/oak-search-cli/bulk-downloads/*-secondary.json | wc -l\n   ```\n\n2. Build, refresh the ground-truth files that go with the download, and test:\n   ```sh\n   pnpm build\n   pnpm --filter @oaknational/search-cli bulk:codegen\n   pnpm test\n   ```\n   `bulk:codegen` may need the same environment keys as the download. The build may also flag code outside this folder that doesn't expect a null tier.\n\n3. Review, then commit:\n   ```sh\n   git status\n   git diff\n   git add packages/sdks/oak-sdk-codegen apps/oak-search-cli/bulk-downloads/schema.json apps/oak-search-cli/bulk-downloads/manifest.json apps/oak-search-cli/ground-truths/generated\n   git diff --cached --stat\n   git commit -m \"fix(codegen): tier may be null, as the published schema says\"\n   ```\n\n4. Load the new data into search with your usual command. Then search for \"standard form\" and \"compound measures\" with each tier filter on, and check the new GCSE units appear before the demo.\n\nIf any step fails, paste the output here. If it's another file failing the check, I'll compare it with the published schema too."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've fixed the cause of the failure shown in your output, but I haven't run anything. **Passing the check won't update search by itself: the lessons still have to be loaded into it, and that command isn't in this folder.** Find it, or whoever runs it, now so you're ready for four.\n\n**Cause:** four maths units (compound measures, sampling and bias, plans and elevations, standard form) have `tier: null`. Oak's published schema allows this and says it means the unit is taught to both tiers. Our check only allowed `tier` to be left out.\n\n**Change:** in `schema-templates-part3.ts`, `tier` can now also be `null`. Everything else is as strict as before. `unit-tiers.ts` needs no change: it already lists units with no tier under both foundation and higher.\n\nRun these from the root of the full repository, with this edit on `chore/bulk-refresh`. Stop if one fails. Don't download again first, as that could change the data.\n\n1. Regenerate the schemas and rerun the check:\n   ```sh\n   pnpm --filter @oaknational/sdk-codegen generate:bulk\n   pnpm vocab-gen --dry-run\n   ```\n   The check stops at the first bad file, so another could still fail. It counts as a pass only if `Files processed` matches this count:\n   ```sh\n   ls apps/oak-search-cli/bulk-downloads/*-primary.json apps/oak-search-cli/bulk-downloads/*-secondary.json | wc -l\n   ```\n\n2. Build, refresh the ground-truth files that go with the download, and test:\n   ```sh\n   pnpm build\n   pnpm --filter @oaknational/search-cli bulk:codegen\n   pnpm test\n   ```\n   `bulk:codegen` may need the same environment keys as the download. The build may also flag code outside this folder that doesn't expect a null tier.\n\n3. Review, then commit:\n   ```sh\n   git status\n   git diff\n   git add packages/sdks/oak-sdk-codegen apps/oak-search-cli/bulk-downloads/schema.json apps/oak-search-cli/bulk-downloads/manifest.json apps/oak-search-cli/ground-truths/generated\n   git diff --cached --stat\n   git commit -m \"fix(codegen): tier may be null, as the published schema says\"\n   ```\n\n4. Load the new data into search with your usual command. Then search for \"standard form\" and \"compound measures\" with each tier filter on, and check the new GCSE units appear before the demo.\n\nIf any step fails, paste the output here. If it's another file failing the check, I'll compare it with the published schema too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've fixed the cause of the failure shown in your output, but I haven't run anything. **Passing the check won't update search by itself: the lessons still have to be loaded into it, and that command isn't in this folder.** Find it, or whoever runs it, now so you're ready for four.\n\n**Cause:** four maths units (compound measures, sampling and bias, plans and elevations, standard form) have `tier: null`. Oak's published schema allows this and says it means the unit is taught to both tiers. Our check only allowed `tier` to be left out.\n\n**Change:** in `schema-templates-part3.ts`, `tier` can now also be `null`. Everything else is as strict as before. `unit-tiers.ts` needs no change: it already lists units with no tier under both foundation and higher.\n\nRun these from the root of the full repository, with this edit on `chore/bulk-refresh`. Stop if one fails. Don't download again first, as that could change the data.\n\n1. Regenerate the schemas and rerun the check:\n   ```sh\n   pnpm --filter @oaknational/sdk-codegen generate:bulk\n   pnpm vocab-gen --dry-run\n   ```\n   The check stops at the first bad file, so another could still fail. It counts as a pass only if `Files processed` matches this count:\n   ```sh\n   ls apps/oak-search-cli/bulk-downloads/*-primary.json apps/oak-search-cli/bulk-downloads/*-secondary.json | wc -l\n   ```\n\n2. Build, refresh the ground-truth files that go with the download, and test:\n   ```sh\n   pnpm build\n   pnpm --filter @oaknational/search-cli bulk:codegen\n   pnpm test\n   ```\n   `bulk:codegen` may need the same environment keys as the download. The build may also flag code outside this folder that doesn't expect a null tier.\n\n3. Review, then commit:\n   ```sh\n   git status\n   git diff\n   git add packages/sdks/oak-sdk-codegen apps/oak-search-cli/bulk-downloads/schema.json apps/oak-search-cli/bulk-downloads/manifest.json apps/oak-search-cli/ground-truths/generated\n   git diff --cached --stat\n   git commit -m \"fix(codegen): tier may be null, as the published schema says\"\n   ```\n\n4. Load the new data into search with your usual command. Then search for \"standard form\" and \"compound measures\" with each tier filter on, and check the new GCSE units appear before the demo.\n\nIf any step fails, paste the output here. If it's another file failing the check, I'll compare it with the published schema too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * Template strings for bulk schema generation (part 3).\n *\n * @remarks\n * Contains unit-related Zod schema code templates. `generate:bulk` writes them to\n * `src/types/generated/bulk/bulk-schemas.ts`.\n */\n\n/** Unit schemas template */\nexport const UNIT_TEMPLATE = `\n/** Schema for thread reference within a unit. */\nexport const unitThreadSchema = z\n  .object({\n    slug: z.string(),\n    order: z.number(),\n    title: z.string(),\n  })\n  .strict();\n\n/** Schema for lesson reference within a unit. */\nexport const unitLessonSchema = z\n  .object({\n    lessonSlug: z.string(),\n    lessonTitle: z.string(),\n    lessonOrder: z.number(),\n    state: z.string(),\n  })\n  .strict();\n\n/** Schema for the tier reference on a KS4 unit. */\nexport const tierSchema = z\n  .object({\n    tierSlug: z.string(),\n    tierTitle: z.string(),\n  })\n  .strict();\n\n/** Tier reference type */\nexport type Tier = z.infer<typeof tierSchema>;\n\n/** Schema for unit records in bulk download sequence array. */\nexport const unitSchema = z\n  .object({\n    unitSlug: z.string(),\n    unitTitle: z.string(),\n    canonicalUrl: z.string(),\n    subjectSlug: z.string(),\n    threads: z.array(unitThreadSchema),\n    priorKnowledgeRequirements: z.array(z.string()),\n    nationalCurriculumContent: z.array(z.string()),\n    description: z.string(),\n    yearSlug: z.string(),\n    year: z.union([z.number(), z.literal('All years')]),\n    keyStageSlug: z.string(),\n    whyThisWhyNow: z.string().optional(),\n    unitLessons: z.array(unitLessonSchema),\n\n    // KS4 / unit-variant fields (secondary files only)\n    // Published schema: tier is null, or left out, when the unit is taught to both tiers\n    tier: tierSchema.nullable().optional(),\n    pathway: z.string().optional(),\n    pathwaySlug: z.string().optional(),\n    unitOptionGroup: z.string().optional(),\n  })\n  .strict();\n\n/** Parsed unit type */\nexport type Unit = z.infer<typeof unitSchema>;\n`;\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * Template strings for bulk schema generation (part 3).\n *\n * @remarks\n * Contains unit-related Zod schema code templates. `generate:bulk` writes them to\n * `src/types/generated/bulk/bulk-schemas.ts`.\n */\n\n/** Unit schemas template */\nexport const UNIT_TEMPLATE = `\n/** Schema for thread reference within a unit. */\nexport const unitThreadSchema = z\n  .object({\n    slug: z.string(),\n    order: z.number(),\n    title: z.string(),\n  })\n  .strict();\n\n/** Schema for lesson reference within a unit. */\nexport const unitLessonSchema = z\n  .object({\n    lessonSlug: z.string(),\n    lessonTitle: z.string(),\n    lessonOrder: z.number(),\n    state: z.string(),\n  })\n  .strict();\n\n/** Schema for the tier reference on a KS4 unit. */\nexport const tierSchema = z\n  .object({\n    tierSlug: z.string(),\n    tierTitle: z.string(),\n  })\n  .strict();\n\n/** Tier reference type */\nexport type Tier = z.infer<typeof tierSchema>;\n\n/** Schema for unit records in bulk download sequence array. */\nexport const unitSchema = z\n  .object({\n    unitSlug: z.string(),\n    unitTitle: z.string(),\n    canonicalUrl: z.string(),\n    subjectSlug: z.string(),\n    threads: z.array(unitThreadSchema),\n    priorKnowledgeRequirements: z.array(z.string()),\n    nationalCurriculumContent: z.array(z.string()),\n    description: z.string(),\n    yearSlug: z.string(),\n    year: z.union([z.number(), z.literal('All years')]),\n    keyStageSlug: z.string(),\n    whyThisWhyNow: z.string().optional(),\n    unitLessons: z.array(unitLessonSchema),\n\n    // KS4 / unit-variant fields (secondary files only)\n    // Published schema: tier is null, or left out, when the unit is taught to both tiers\n    tier: tierSchema.nullable().optional(),\n    pathway: z.string().optional(),\n    pathwaySlug: z.string().optional(),\n    unitOptionGroup: z.string().optional(),\n  })\n  .strict();\n\n/** Parsed unit type */\nexport type Unit = z.infer<typeof unitSchema>;\n`;\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Unit } from '@oaknational/sdk-codegen/bulk';\n\n/** The tiers under which a teacher who filters by tier finds the unit. */\nexport function tiersOf(unit: Unit): readonly string[] {\n  return unit.tier ? [unit.tier.tierSlug] : ['foundation', 'higher'];\n}\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -696,12 +696,14 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
   `--allow-tools 'Write(*)' 'Edit(*)'` only when a selected case declares `writes`, and every other case and every
   trigger example has both tools disallowed by name. Each declared file is kept, every machine-local path scrubbed,
   under `files/<case>.<arm>.<run>/` in the run's evidence, as `write-01.txt` for the first file, `write-02.txt` for the
-  second and so on. The manifest lists every one for every run that left a trace (`suites[].written`): the declared
-  `path`, and in `kept` the copy, or `null` for a file the run did not leave, whose judges the runner then fails
-  (observed on runner 2.1.358). A result kept under a manifest `schema_version` before 1.6.0 carries no such list. A
-  file that was not declared is not kept. Read the kept files before you commit them, as you read the answers. For a
-  case that writes, a symlink in the agent's working directory stops the run: the runner's folder is left in place and
-  no manifest is written
+  second and so on. A copy opens with two lines of the tool's own, the file's declared path and an empty line, so that a
+  script the agent wrote is not taken for one of this repository's; the agent's text follows them. The judges read the
+  agent's file and not the copy. A copy without those lines was kept before the tool wrote them. The manifest lists
+  every one for every run that left a trace (`suites[].written`): the declared `path`, and in `kept` the copy, or
+  `null` for a file the run did not leave, whose judges the runner then fails (observed on runner 2.1.358). A result
+  kept under a manifest `schema_version` before 1.6.0 carries no such list. A file that was not declared is not kept.
+  Read the kept files before you commit them, as you read the answers. For a case that writes, a symlink in the
+  agent's working directory stops the run: the runner's folder is left in place and no manifest is written
 - `project --skill <canonical dir> --host-skill <name> --out <dir>` — write the same projection for inspection; nothing
   runs
 - `--suite all|cases|triggers`, `--case <glob>` (narrows within each suite; an emptied suite is not invoked; a glob that matches both a `case-` and a `trigger-` name is refused, and a suite whose result names a case it was not asked for fails before the next suite runs),
