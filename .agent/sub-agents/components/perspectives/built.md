@@ -1,3 +1,7 @@
+---
+node: perspective
+---
+
 # Perspective: Built
 
 - **Question**: Is the work built well? Is it sound and strict, consistent with what it cites and

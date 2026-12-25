@@ -161,7 +161,7 @@ Practice-Core concept ↔ ADR map):
 | [PDR-023](PDR-023-documentation-structure-discipline.md) | Documentation Structure Discipline — README as Index | Accepted |
 | [PDR-024](PDR-024-vital-integration-surfaces.md) | Vital Integration Surfaces Between Repo and Practice Core | Accepted |
 | [PDR-025](PDR-025-quality-gate-dismissal-discipline.md) | Quality-Gate Dismissal Discipline | Accepted |
-| [PDR-026](PDR-026-per-session-landing-commitment.md) | Per-Session Landing Commitment | Accepted (amended 2026-04-21, 2026-04-22, 2026-04-26) |
+| [PDR-026](PDR-026-per-session-landing-commitment.md) | Per-Session Landing Commitment | Accepted (amended 2026-04-21, 2026-04-22, 2026-04-26, 2026-05-09, 2026-12-24) |
 | [PDR-027](PDR-027-threads-sessions-and-agent-identity.md) | Threads, Sessions, and Agent Identity | Accepted |
 | [PDR-028](PDR-028-executive-memory-feedback-loop.md) | Executive-Memory Feedback Loop | Accepted |
 | [PDR-029](PDR-029-perturbation-mechanism-bundle.md) | Perturbation-Mechanism Bundle | Accepted (amended 2026-04-25, 2026-04-27) |

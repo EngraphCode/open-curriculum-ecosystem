@@ -1,14 +1,14 @@
 /**
  * Proves the source, in process: from the text of `lead.txt` to the statusline
- * that a session sees, with the computer's readings injected. Finding the
- * primary checkout with git, and reading the file, are not proved here.
+ * that a session sees, with the reading of a file injected. That real files
+ * are read is not proved here.
  */
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 import { type Logo } from './logo.js';
-import { gatherSessionMarks, type SessionMarksReadings } from './statusline-session-marks-io.js';
+import { gatherSessionMarks, type ReadText } from './statusline-session-marks-io.js';
 import {
   renderStatusline,
   type StatuslineParts,
@@ -42,34 +42,38 @@ const PARTS: Omit<StatuslineParts, 'identityPrefix' | 'sessionMarks'> = {
 
 const COLOUR = new RegExp(String.raw`${String.fromCodePoint(27)}\[[0-9;]*m`, 'g');
 
-/** A computer whose one `lead.txt` is in the primary checkout that the project's worktree belongs to. */
-const computerWith = (leadFile: string): SessionMarksReadings => ({
-  isFolder: () => false,
-  primaryCheckoutOf: () => '/srv/primary',
-  readText: (path) =>
-    new Map([[join('/srv/primary', '.agent/state/collaboration/lead.txt'), leadFile]]).get(path),
-});
+const PRIMARY = resolve('/srv/primary');
+const LANE = resolve('/srv/lane');
+const LEAD_PATH = join(PRIMARY, '.agent/state/collaboration/lead.txt');
+
+/** A computer with these files and no others. */
+const computerOf = (...files: readonly (readonly [string, string])[]): ReadText => {
+  const texts = new Map(files);
+  return (path) => texts.get(path);
+};
+
+/** A computer whose one `lead.txt` is in the primary checkout that the linked worktree belongs to. */
+const computerWith = (leadFile: string): ReadText =>
+  computerOf(
+    [LEAD_PATH, leadFile],
+    [join(LANE, '.git'), `gitdir: ${join(PRIMARY, '.git/worktrees/lane')}\n`],
+  );
 
 /** The whole statusline that a session sees, without its colours. */
 const statuslineOf = (
   sessionPrefix: string | undefined,
-  readings: SessionMarksReadings,
-  checkouts: readonly string[] = ['/srv/elsewhere'],
+  readText: ReadText,
+  projectDir = LANE,
 ): string =>
   renderStatusline({
     ...PARTS,
     identityPrefix: sessionPrefix,
-    sessionMarks: gatherSessionMarks('/srv/worktree', sessionPrefix, checkouts, readings),
+    sessionMarks: gatherSessionMarks(projectDir, sessionPrefix, readText),
   }).replaceAll(COLOUR, '');
 
 /** The rendered top row of a session in a window of so many columns. */
 const topRow = (file: string, options: StatuslineRenderOptions): string => {
-  const sessionMarks = gatherSessionMarks(
-    '/srv/worktree',
-    'a1b2c3',
-    ['/srv/elsewhere'],
-    computerWith(file),
-  );
+  const sessionMarks = gatherSessionMarks(LANE, 'a1b2c3', computerWith(file));
   const parts = { ...PARTS, identityPrefix: 'a1b2c3', sessionMarks, ownerJobsOpen: 5 };
   const [row = ''] = renderStatusline(parts, options).split('\n');
   return row.replaceAll(COLOUR, '');
@@ -176,46 +180,37 @@ describe('the marks for the Lead and for a finished job', () => {
     );
   });
 
-  it('finds the file from the checkouts already read, where they hold the starting folder', () => {
-    const gitGivesNothing = { ...computerWith(LEAD_FILE), primaryCheckoutOf: () => undefined };
-    const checkouts = ['/srv/primary', '/srv/another', '/srv/worktree'];
-    expect(statuslineOf('a1b2c3', gitGivesNothing, checkouts)).toContain('· Lead');
+  it('finds the file from the primary checkout itself', () => {
+    expect(statuslineOf('a1b2c3', computerWith(LEAD_FILE), PRIMARY)).toContain('· Lead');
   });
 
-  it('finds the file in the starting folder where that is the primary checkout itself', () => {
-    const startedInPrimary: SessionMarksReadings = {
-      ...computerWith(LEAD_FILE),
-      isFolder: (path) => path === join('/srv/primary', '.git'),
-      primaryCheckoutOf: () => undefined,
-    };
-    const sessionMarks = gatherSessionMarks(
-      '/srv/primary',
-      'a1b2c3',
-      ['/srv/elsewhere'],
-      startedInPrimary,
+  it('finds the file from a worktree that git linked by a relative path', () => {
+    const computer = computerOf(
+      [LEAD_PATH, LEAD_FILE],
+      [join(LANE, '.git'), 'gitdir: ../primary/.git/worktrees/lane\n'],
     );
-    expect(
-      renderStatusline({ ...PARTS, identityPrefix: 'a1b2c3', sessionMarks }).replaceAll(COLOUR, ''),
-    ).toContain('· Lead');
+    expect(statuslineOf('a1b2c3', computer)).toContain('· Lead');
   });
 
   it('shows no mark when there is no file', () => {
-    const noFile = { ...computerWith(LEAD_FILE), readText: () => undefined };
-    expect(statuslineOf('a1b2c3', noFile)).toBe(unmarked('a1b2c3'));
+    expect(statuslineOf('a1b2c3', computerOf())).toBe(unmarked('a1b2c3'));
   });
 
-  it('shows no mark when the project folder is in no repository', () => {
-    const noRepository = { ...computerWith(LEAD_FILE), primaryCheckoutOf: () => undefined };
-    expect(statuslineOf('a1b2c3', noRepository)).toBe(unmarked('a1b2c3'));
+  it('shows no mark in a checkout that is no worktree of the primary one, as a submodule', () => {
+    const computer = computerOf(
+      [LEAD_PATH, LEAD_FILE],
+      [join(LANE, '.git'), 'gitdir: ../primary/.git/modules/lane\n'],
+    );
+    expect(statuslineOf('a1b2c3', computer)).toBe(unmarked('a1b2c3'));
   });
 
   it('shows no mark when a session has no project folder, or no id', () => {
     const parts = { ...PARTS, identityPrefix: 'a1b2c3' };
-    const readings = computerWith(LEAD_FILE);
+    const readText = computerWith(LEAD_FILE);
     const plain = renderStatusline({ ...parts, sessionMarks: undefined });
     for (const sessionMarks of [
-      gatherSessionMarks(undefined, 'a1b2c3', [], readings),
-      gatherSessionMarks('/srv/worktree', undefined, [], readings),
+      gatherSessionMarks(undefined, 'a1b2c3', readText),
+      gatherSessionMarks(LANE, undefined, readText),
     ]) {
       expect(renderStatusline({ ...parts, sessionMarks })).toBe(plain);
     }

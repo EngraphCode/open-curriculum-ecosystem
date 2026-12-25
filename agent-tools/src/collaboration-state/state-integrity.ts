@@ -1,12 +1,10 @@
-import { basename, join } from 'node:path';
+import { join } from 'node:path';
 
 import { isLegacyActiveClaimsText } from './active-claims-legacy-migration.js';
-import { checkCommitQueueEntryExpiry } from './commit-queue-expiry.js';
 import {
   createCollaborationJsonSchemaValidator,
   type CollaborationJsonSchemaValidator,
 } from './collaboration-json-validation.js';
-import { parseCommitQueueIntentText } from './registry-entry-parser.js';
 import { jsonSurfaces, readSurfaceText, type JsonSurface } from './state-integrity-surfaces.js';
 import { checkCollaborationSurfaceContract, isContractSchemaId } from './surface-contract.js';
 
@@ -81,11 +79,6 @@ async function validateJsonSurface(
     return contract;
   }
 
-  const correspondence = filenameCorrespondenceFindings(surface, findingPath, text);
-  if (correspondence.length > 0) {
-    return correspondence;
-  }
-
   const validated = validator.validateText(surface.schemaId, text);
   if (validated.ok) {
     return [];
@@ -123,53 +116,6 @@ function contractFindings(
   // Byte-parity with the deleted seam's catch: the original parser
   // error's message, whichever failure kind carried it.
   return [finding(findingPath, checked.error.causeError.message)];
-}
-
-/**
- * Filename↔content correspondence for the commit-queue surface: the store
- * finds an intent BY its filename (`<intent_id>.json`) and deletes by that
- * path, so a file named for one id and carrying another is unreachable
- * through the store's own API — and it makes every read of the whole
- * directory throw. Content-only validation cannot see it: such a file
- * satisfies both its schema and its contract parser exactly. The expiry
- * relation (`expires_at` is exactly `updated_at` plus the TTL) is judged
- * here by the store's own check for the same reason: the schema sees two
- * well-formed timestamps, and only the runtime's read refuses their drift.
- *
- * Home decision: this lives here rather than in `surface-contract.ts`
- * because CONTRACT_PARSERS is a deliberately compile-time-typed seam whose
- * `(text) => Result<Domain, Error>` signature would have to widen to carry
- * a filename for one surface's benefit — losing the property that seam
- * exists for.
- */
-function filenameCorrespondenceFindings(
-  surface: JsonSurface,
-  findingPath: string,
-  text: string,
-): readonly CollaborationStateIntegrityFinding[] {
-  if (surface.schemaId !== 'commit-queue-intent.schema.json') {
-    return [];
-  }
-  const parsed = parseCommitQueueIntentText(text, findingPath);
-  if (!parsed.ok) {
-    // Unreachable in practice: the contract gate above reports and returns
-    // on exactly this failure. Kept total rather than asserted away.
-    return [];
-  }
-  const expected = `${parsed.value.intent_id}.json`;
-  if (expected === basename(surface.path)) {
-    const expiry = checkCommitQueueEntryExpiry(parsed.value, findingPath);
-    return expiry.ok ? [] : [finding(findingPath, expiry.error.message)];
-  }
-
-  return [
-    finding(
-      findingPath,
-      `filename disagrees with its intent_id: this file must be named ${expected}. ` +
-        `Commit-queue files are machine-local ephemera (owner ruling QUEUE-LOCAL) — ` +
-        `delete the mismatched file to clear it.`,
-    ),
-  ];
 }
 
 function finding(path: string, message: string): CollaborationStateIntegrityFinding {

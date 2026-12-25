@@ -6,7 +6,6 @@ import {
 } from '../../src/collaboration-state';
 import {
   type CollaborationClaim,
-  type CollaborationCommitQueueEntry,
   type CollaborationRegistry,
   type DirectedCommsMessage,
 } from '../../src/collaboration-state/types';
@@ -16,13 +15,10 @@ import { createFakeCollaborationRuntime } from './fake-collaboration-runtime';
 // validate), as ruled 2026-08-01: `--to-session-prefix` is OPTIONAL on
 // `comms direct` when `--to-id` resolves to a fresh CLAIM row in the live
 // registry — claim identities are seed-derived at claim open, so they carry
-// canonical provenance. Commit-queue identity fields are operator-typed
-// flags (right type, hand-typed provenance) and are NEVER a derivation
-// source; the claim∪queue union is read only as evidence — the all-agree
-// disagreement test, a membership plausibility net over a supplied value,
-// and the queue-only-vs-unresolvable error choice. The exact-match check
-// binds only where a prefix was DERIVED; where no live row informs the
-// value (queue-only, unresolvable) a supplied prefix is written as-is,
+// canonical provenance. Where fresh claims disagree on the prefix, nothing
+// is derived and a supplied value must match one of them. The exact-match
+// check binds only where a prefix was DERIVED; where no live row informs
+// the value (unresolvable) a supplied prefix is written as-is,
 // exactly the pre-derivation contract. Routing is by id alone — a wrong
 // prefix corrupts the cross-estate identity-join field, never delivery.
 
@@ -71,22 +67,8 @@ const senderEnv = {
 // for a generic UUID check, wrong for the agent-id contract.
 const V4_SHAPED_ID = '2f5a1c88-9d3e-4f6b-8a2c-0d1e2f3a4b5c';
 
-interface RegistryState {
-  readonly activeClaims: CollaborationRegistry;
-  readonly commitQueue: readonly CollaborationCommitQueueEntry[];
-}
-
-function registryWith(input: {
-  readonly claims?: readonly CollaborationClaim[];
-  readonly queue?: readonly CollaborationCommitQueueEntry[];
-}): RegistryState {
-  return {
-    activeClaims: {
-      schema_version: '1.4.0',
-      claims: input.claims ?? [],
-    },
-    commitQueue: input.queue ?? [],
-  };
+function registryWith(claims: readonly CollaborationClaim[]): CollaborationRegistry {
+  return { schema_version: '1.4.0', claims };
 }
 
 function recipientClaim(overrides: Partial<CollaborationClaim> = {}): CollaborationClaim {
@@ -101,27 +83,9 @@ function recipientClaim(overrides: Partial<CollaborationClaim> = {}): Collaborat
   };
 }
 
-function recipientQueueEntry(
-  overrides: Partial<CollaborationCommitQueueEntry> = {},
-): CollaborationCommitQueueEntry {
-  return {
-    intent_id: 'intent-recipient-1',
-    claim_id: 'claim-recipient-1',
-    agent_id: recipientWithId,
-    files: ['agent-tools/README.md'],
-    commit_subject: 'docs: queue fixture',
-    queued_at: '2026-08-01T17:40:00Z',
-    updated_at: '2026-08-01T17:40:00Z',
-    expires_at: '2026-08-01T19:00:00Z',
-    phase: 'queued',
-    queued_seq: 0,
-    ...overrides,
-  };
-}
-
-// Claim row prefix 9d2e1a (canonical) beside a queue row hand-typed zz9999 —
-// the operator-typed-flag scenario the ruling names.
-const disagreeingQueueRow = recipientQueueEntry({
+// A second fresh claim for the same id with another prefix.
+const disagreeingClaim = recipientClaim({
+  claim_id: 'claim-recipient-2',
   agent_id: { ...recipientWithId, session_id_prefix: 'zz9999' },
 });
 
@@ -159,7 +123,7 @@ function directArgv(extra: readonly string[]): readonly string[] {
 }
 
 async function runDirect(input: {
-  readonly registry?: RegistryState;
+  readonly registry?: CollaborationRegistry;
   readonly extra: readonly string[];
 }): Promise<{
   readonly exitCode: number;
@@ -167,8 +131,7 @@ async function runDirect(input: {
   readonly fake: ReturnType<typeof createFakeCollaborationRuntime>;
 }> {
   const fake = createFakeCollaborationRuntime({
-    activeClaims: input.registry?.activeClaims,
-    commitQueue: input.registry?.commitQueue,
+    activeClaims: input.registry,
   });
   const result = await runCollaborationStateCli({
     argv: [...directArgv(input.extra)],
@@ -182,7 +145,7 @@ async function runDirect(input: {
 describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
   it('derives the recipient prefix from a fresh claim row when the flag is omitted, reading the named registry exactly once', async () => {
     const { exitCode, fake } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()] }),
+      registry: registryWith([recipientClaim()]),
       extra: ['--to-id', recipientWithId.id],
     });
 
@@ -217,7 +180,7 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
 
   it('honours a supplied prefix that exactly matches the derived value', async () => {
     const { exitCode, fake } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()] }),
+      registry: registryWith([recipientClaim()]),
       extra: [
         '--to-id',
         recipientWithId.id,
@@ -235,7 +198,7 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
 
   it('rejects a supplied prefix that contradicts the registry-derived value', async () => {
     const { exitCode, stderr, fake } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()] }),
+      registry: registryWith([recipientClaim()]),
       extra: ['--to-id', recipientWithId.id, '--to-session-prefix', 'zz9999'],
     });
 
@@ -249,7 +212,7 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
 
   it('skips derivation and requires the flag when live rows disagree on the prefix', async () => {
     const { exitCode, stderr } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()], queue: [disagreeingQueueRow] }),
+      registry: registryWith([recipientClaim(), disagreeingClaim]),
       extra: ['--to-id', recipientWithId.id],
     });
 
@@ -260,25 +223,9 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
     expect(stderr).toContain('zz9999');
   });
 
-  it('requires the flag when two fresh claim rows disagree on the prefix', async () => {
-    const secondClaim = recipientClaim({
-      claim_id: 'claim-recipient-2',
-      agent_id: { ...recipientWithId, session_id_prefix: 'bb0000' },
-    });
-    const { exitCode, stderr } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim(), secondClaim] }),
-      extra: ['--to-id', recipientWithId.id],
-    });
-
-    expect(exitCode).toBe(2);
-    expect(stderr).toContain('--to-session-prefix is required');
-    expect(stderr).toContain('9d2e1a');
-    expect(stderr).toContain('bb0000');
-  });
-
-  it('honours a supplied prefix matching the claim-side row when live rows disagree', async () => {
+  it('honours a supplied prefix matching the first row when live rows disagree', async () => {
     const { exitCode, fake } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()], queue: [disagreeingQueueRow] }),
+      registry: registryWith([recipientClaim(), disagreeingClaim]),
       extra: [
         '--to-id',
         recipientWithId.id,
@@ -294,9 +241,9 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
     });
   });
 
-  it('honours a supplied prefix matching the queue-side row when live rows disagree (membership, never claim-validation)', async () => {
+  it('honours a supplied prefix matching the second row when live rows disagree', async () => {
     const { exitCode, fake } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()], queue: [disagreeingQueueRow] }),
+      registry: registryWith([recipientClaim(), disagreeingClaim]),
       extra: ['--to-id', recipientWithId.id, '--to-session-prefix', 'zz9999'],
     });
 
@@ -307,7 +254,7 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
 
   it('rejects a supplied prefix that matches no live row when live rows disagree', async () => {
     const { exitCode, stderr, fake } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()], queue: [disagreeingQueueRow] }),
+      registry: registryWith([recipientClaim(), disagreeingClaim]),
       extra: ['--to-id', recipientWithId.id, '--to-session-prefix', 'qq7777'],
     });
 
@@ -318,22 +265,8 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
     expect(fake.readCommsEvents(COMMS_DIR)).toStrictEqual([]);
   });
 
-  it('requires the flag when the id resolves only through commit-queue rows', async () => {
-    const { exitCode, stderr, fake } = await runDirect({
-      registry: registryWith({ queue: [recipientQueueEntry()] }),
-      extra: ['--to-id', recipientWithId.id],
-    });
-
-    expect(exitCode).toBe(2);
-    expect(stderr).toContain('--to-session-prefix is required');
-    expect(stderr).toContain('commit-queue');
-    expect(stderr).toContain('operator-typed');
-    expect(fake.readCommsEvents(COMMS_DIR)).toStrictEqual([]);
-  });
-
-  it('writes a supplied prefix as-is when the id resolves only through commit-queue rows', async () => {
+  it('writes a supplied prefix as-is when the id has no live row', async () => {
     const { exitCode, fake } = await runDirect({
-      registry: registryWith({ queue: [recipientQueueEntry()] }),
       extra: ['--to-id', recipientWithId.id, '--to-session-prefix', 'qq7777'],
     });
 
@@ -355,7 +288,7 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
   it('ignores a stale claim row when deriving (freshness is the liveness bar)', async () => {
     const staleClaim = recipientClaim({ claimed_at: '2026-08-01T10:00:00Z' });
     const { exitCode, stderr } = await runDirect({
-      registry: registryWith({ claims: [staleClaim] }),
+      registry: registryWith([staleClaim]),
       extra: ['--to-id', recipientWithId.id],
     });
 
@@ -374,7 +307,7 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
       },
     });
     const { exitCode, stderr } = await runDirect({
-      registry: registryWith({ claims: [idlessClaim] }),
+      registry: registryWith([idlessClaim]),
       extra: ['--to-id', recipientWithId.id],
     });
 
@@ -385,7 +318,7 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
 
   it('rejects a malformed --to-id before resolution instead of reading it as unresolvable', async () => {
     const { exitCode, stderr, fake } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()] }),
+      registry: registryWith([recipientClaim()]),
       extra: ['--to-id', V4_SHAPED_ID],
     });
 
@@ -397,7 +330,7 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
 
   it('rejects a case-variant --to-id instead of misreading it as unresolvable', async () => {
     const { exitCode, stderr } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()] }),
+      registry: registryWith([recipientClaim()]),
       extra: ['--to-id', recipientWithId.id.toUpperCase()],
     });
 
@@ -408,7 +341,7 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
 
   it('rejects an empty --to-id', async () => {
     const { exitCode, stderr } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()] }),
+      registry: registryWith([recipientClaim()]),
       extra: ['--to-id', '  '],
     });
 
@@ -418,7 +351,7 @@ describe('comms direct recipient-prefix derivation (WS-B decision 2)', () => {
 
   it('rejects a supplied empty prefix instead of writing it', async () => {
     const { exitCode, stderr } = await runDirect({
-      registry: registryWith({ claims: [recipientClaim()] }),
+      registry: registryWith([recipientClaim()]),
       extra: ['--to-id', recipientWithId.id, '--to-session-prefix', '  '],
     });
 

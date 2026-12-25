@@ -77,6 +77,29 @@ export const ScopedContentBlockGroupSchema = z
  */
 export type ScopedContentBlockGroup = z.infer<typeof ScopedContentBlockGroupSchema>;
 
+/** What no plain path from the top of a checkout holds: a wildcard, a backslash, or an empty, `.` or `..` part. */
+const NOT_A_PLAIN_PATH = /[*\\]|^\/|\/\/|(?:^|\/)\.{1,2}(?:\/|$)|^$/u;
+
+/**
+ * Zod schema for the files that no subagent changes. `paths` are files and folders
+ * (a folder covers all it holds), each from the top of a checkout; an entry that
+ * could name nothing is malformed. The refusal names the file, then gives
+ * `message` and the `citation`.
+ */
+export const ProtectedFilesSchema = z
+  .object({
+    paths: z
+      .array(z.string().refine((path) => path === path.trim() && !NOT_A_PLAIN_PATH.test(path)))
+      .min(1)
+      .readonly(),
+    message: z.string().min(1),
+    citation: z.string().min(1),
+  })
+  .readonly();
+
+/** The files that no subagent changes. Derived from {@link ProtectedFilesSchema}. */
+export type ProtectedFiles = z.infer<typeof ProtectedFilesSchema>;
+
 /** Resolved content-change shape extracted from a Claude Edit/Write payload. */
 export interface ContentChange {
   readonly newContent: string;
@@ -137,6 +160,8 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
   // Each pattern of these is a label: a build that predates the kind finds it in no command.
   'environment-print',
   'hooks-path-change',
+  'push-empty-source',
+  'push-variable-deletion',
   'primary-branch-switch',
   'gh-owner-write',
 ] as const;

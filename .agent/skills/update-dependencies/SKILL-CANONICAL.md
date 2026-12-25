@@ -8,19 +8,14 @@ description: "Update npm dependencies by the least mechanism that binds, or run 
 
 ## Applicability
 
-Update npm dependencies deliberately — summon on "dependabot alert", "pnpm audit findings", "raise a security floor", "dep sweep", "bump a dependency", "pnpm override", or any advisory/currency/forced-bump trigger. Core is the mechanism-decision tree (in-range lockfile refresh → package.json bump → override floor, in that order; existing floors are RAISED, never twinned) plus a verification tail proving floors bind and the fix survives a lockfile rebuild. Do NOT use for github-actions version bumps (Dependabot owns those), and never accept a Dependabot npm PR (npm updates land by agent-run sweeps). Failure shapes it prevents: an open floor silently adopting an unreviewed major; loosening or removing a floor to make install pass; crossing a hold that still stands (live list in build-system.md); hand-editing pnpm-lock.yaml; trusting one advisory instrument's count as the whole picture. For a `package.json` project outside this estate, the bundled script reports and applies safe upgrades.
+Update npm dependencies deliberately — summon on "dependabot alert", "pnpm audit findings", "raise a security floor", "dep sweep", "bump a dependency", "pnpm override", or any advisory/currency/forced-bump trigger. Core is the mechanism-decision tree (in-range lockfile refresh → package.json bump → override floor, in that order; existing floors are RAISED, never twinned) plus a verification tail proving floors bind and the fix survives a lockfile rebuild. Do NOT use for github-actions version bumps (Dependabot owns those), and never accept a Dependabot npm PR (npm updates land by agent-run sweeps). Failure shapes it prevents: an open floor silently adopting an unreviewed major; loosening or removing a floor to make install pass; crossing a hold that still stands (live list in build-system.md); hand-editing pnpm-lock.yaml; trusting one advisory instrument's count as the whole picture.
 
 **Governance**: the knowledge home is
 [`docs/engineering/build-system.md` §Dependency updates](../../../docs/engineering/build-system.md)
 — agent-run sweeps not Dependabot-npm, the holds and their
 lift conditions, the `minimumReleaseAge` mechanism. This skill is the
 summonable routing: the decision tree, the verification tail, and the
-failure shapes, applied at the moment a trigger fires. The override
-comment discipline is modelled by `pnpm-workspace.yaml`'s commented
-floors (the shape set by OCE's MCP-549 wave) — reachability, bound rationale, and a lift condition on each;
-the pre-lane floors converge to that shape through the routed
-bounds-and-comments sweep, so read the commented floors as the
-pattern, not every entry as already compliant. Sibling maintenance skills,
+failure shapes, applied at the moment a trigger fires. Sibling maintenance skills,
 where the host carries them (OCE: `update-upstream-api-spec`,
 `update-bulk-download-schema`).
 
@@ -40,45 +35,63 @@ those; the whole-estate pass alone verifies and refreshes the SHA pins);
 the held majors' lift decisions (those are owner/ADR moments — this
 skill STOPS at them and surfaces).
 
-## The whole-estate pass
-
-One advisory, one sweep of the outdated backlog or one forced bump is the
-work of this body and one reference: the census, the mechanism-decision
-tree, and the verification tail in
-[`references/verification-tail.md`](references/verification-tail.md). A pass over the whole estate is a larger
-procedure with its own ground rules: the end of the pass agreed with the
-owner before the first cycle, every bump triaged by risk tier and by
-sign-off class, one type-affecting major per commit with its baseline
-captured before the bump, the holds, the GitHub Actions pins, and the
-close. Read [`references/whole-estate-pass.md`](references/whole-estate-pass.md)
-in full before starting one. Inside the pass, each package still moves by
-the mechanism-decision tree below and is proved by the verification tail.
-
 ## Where the rest is
+
+The sign-off of every pull request follows
+[`production-change-sign-off`](../../rules/production-change-sign-off.md). A
+dependency on an authentication, privacy or request-path boundary is class C
+whatever its size: a specialist reviews it first, and then it waits for the
+owner's go-ahead on its own pull request.
+A major on a production path is class D: raise it on a ticket (on the Engraph
+fork, a plan node, as
+[`ticket-management`](../planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
+says) with the evidence and do not start it.
+
+**Classify by actual call sites, never by reputation.** Before assigning a
+dependency to the low-risk tier, grep its imports and ask: does this touch
+emission, generated output, a data pipeline, or a product runtime? (Worked
+instance: prettier looked like dev tooling but formats emitted code at
+runtime.)
 
 Every pull request this skill produces reads the first file. Read the file for the point you are at, in full, before acting at that point.
 
 | Read | When |
 | --- | --- |
-| [`references/verification-tail.md`](references/verification-tail.md) | Before the pull request opens, once the cure resolves: this is "the verification tail" the core names, required for every pull request. It holds the cure-outcome and floor-binding proof, the audit recount, the lockfile diff, rebuild survivability, the sign-off class the PR body states (a class C cure waits for the owner), and the draft and its labels. Also before adding or raising an override floor (the binding proof needs the resolution read before and after it), when a wave is split into several PRs, when stating reachability, and for this skill's related records |
+| [`references/verification-tail.md`](references/verification-tail.md) | Before the pull request opens, once the cure resolves: this is "the verification tail" the core names, required for every pull request. It holds the cure-outcome proof, the audit recount, the lockfile diff, rebuild survivability, the sign-off class the PR body states (a class C cure waits for the owner), and the draft and its labels. Also when a wave is split into several PRs, and for this skill's related records |
+| [`references/override-floors.md`](references/override-floors.md) | Before you add, raise, cap or retire an override floor: when steps 1 and 2 do not cure the package, and when it already has a floor |
+| [`references/release-age.md`](references/release-age.md) | When the target was published more recently than `minimumReleaseAge` allows, when an install refuses a version for its age or offers to approve it, and before a currency sweep or a whole-estate pass ends |
+| [`references/uncured-and-reachability.md`](references/uncured-and-reachability.md) | When no published version cures the finding, before a finding is left as a residual, and before you write that a package is or is not reachable |
 | [`references/external-projects.md`](references/external-projects.md) | When the project to update is outside this estate, before running any package-manager command in it |
+| [`references/manager-commands.md`](references/manager-commands.md) | In such a project, when you run a manager's command by hand or read the exit code of `scripts/check-package-deps.py` |
+| [`references/whole-estate-pass.md`](references/whole-estate-pass.md) | Before starting a pass over the whole estate: its ground rules, and the end agreed with the owner before the first cycle |
+| [`references/whole-estate-triage.md`](references/whole-estate-triage.md) | In the pass, before its survey: steps 1 to 3, the survey, the holds and the triage |
+| [`references/whole-estate-cycles.md`](references/whole-estate-cycles.md) | In the pass, before the first cycle; in any update, when a bump fails its proof: step 4, and failure handling |
+| [`references/whole-estate-close.md`](references/whole-estate-close.md) | In the pass, once the direct bumps are done: steps 5 to 7, the audit, the GitHub Actions pins and the close |
+
+## The whole-estate pass
+
+Read [`references/whole-estate-pass.md`](references/whole-estate-pass.md)
+in full before starting one. Inside the pass, each package still moves by
+the mechanism-decision tree below and is proved by the verification tail.
 
 ## Step 0 — The census (always, before any edit)
 
 1. `pnpm audit --json` AND `pnpm audit --prod --json` — capture both to
    files on first run. `pnpm -r outdated` (exits 1 whenever anything is
-   outdated — in-band signal, not failure).
+   outdated — in-band signal, not failure). Verify the
+   survey actually covered the workspace ROOT: confirm a root-only dependency
+   appears in the outdated table (pnpm major/config differences can exclude the
+   root from recursive commands — where it is missing, add
+   `--include-workspace-root` or run a second survey from the root manifest).
 2. **Instruments disagree by design**: Dependabot alerts, `pnpm audit`
    full scope, and `--prod` scope each see different sets (worked
    instance, OCE 2026-08-11: Dependabot 8 vs audit 12/11 — audit saw two
    highs Dependabot lagged on). Reconcile counts; done-when is EVERY
    FINDING RECONCILED on every instrument — cured, or documented as an
-   explicitly owner-accepted residual with its lift condition (step 8).
-   For HIGH/CRITICAL findings in production-reachable dependencies,
-   OCE's ADR-174 sets the acceptance bar above that: a TIME-BOUNDED owner
-   disposition with named compensating controls — an event-based lift
-   condition alone is below policy, and the finding stays a release
-   blocker until that disposition exists.
+   explicitly owner-accepted residual with its lift condition; a
+   HIGH/CRITICAL one in a production-reachable dependency needs more, so read
+   [`references/uncured-and-reachability.md`](references/uncured-and-reachability.md)
+   before leaving any.
    One instrument's zero is never done, and forcing an incompatible
    version to make a census read zero is the failure, not the cure.
 3. **Diff the live advisory set against the existing override floors.**
@@ -90,6 +103,14 @@ Every pull request this skill produces reads the first file. Read the file for t
    chains), direct-vs-transitive (`grep` the manifests), the patched
    version's PUBLISH DATE (`pnpm view <pkg> time`), and whether the
    parent's declared range admits the patch.
+5. **Capture the baseline → bump → prove against it.** What the baseline is
+   depends on the surface: for emission/output cycles with committed fixtures,
+   the fixtures already ARE the pre-bump baseline (the suites failing loud on
+   drift is the byte-identical proof — never regenerate-and-accept a fixture
+   without reading the diff); for surfaces with NO committed fixture (CLI
+   `--help` and parse output, generated artefacts outside the fixture tree),
+   run the pre-bump command and save its output to scratch first, then diff
+   the post-bump run against that capture firsthand.
 
 ## The mechanism-decision tree
 
@@ -125,35 +146,12 @@ the selected version, never the floor:
    instance, OCE 2026-08-11: a direct postcss bump left transitive postcss
    nodes still carrying vulnerable nanoid).
 3. **Transitive, no full parent route** → `pnpm-workspace.yaml`
-   override floor. There is NO name-targeted transitive refresh:
-   `pnpm update -r <pkg>` and `--depth Infinity` both exit 0 and no-op
-   on transitive-only packages (pnpm 11.20, verified 2026-08-11), and
-   `pnpm dedupe` consolidates duplicates — it cannot move a
-   single-instance pin. The floor is the sanctioned tree-wide mover;
-   record the demonstrated necessity in its comment.
+   override floor. Read [`references/override-floors.md`](references/override-floors.md)
+   first: a name-targeted `pnpm update` exits 0 here and changes nothing.
 4. **A floor already exists for the package** → RAISE it in place,
-   never add a twin entry — and per the invariant above, the raise
-   rides along even when an earlier step already cured resolution.
-5. **Bound every floor that could coerce** — an override REWRITES
-   dependents' recorded ranges in the lockfile (peer ranges included),
-   so an unbounded floor both adopts the next major unreviewed AND
-   silences the peer conflict that should have blocked it. Bound below
-   the next major when one exists; bound to the consumed line when
-   consumers declare `^` ranges an open floor would drag across an
-   incompatible major (worked near-miss, OCE 2026-08-11: an unbounded
-   nanoid floor would have coerced postcss's `^3.x` onto ESM-only
-   majors). Bound even when the next major does not yet exist
-   (`<N+1`): a dated no-next-major note does not constrain the
-   resolver — an open floor admits the next major the day it
-   publishes, so the bound is what makes review-at-the-major
-   structural rather than aspirational. And
-   inspect EVERY consumed line first (`pnpm why -r`): when consumers
-   sit on multiple major lines, one global floor drags earlier-major
-   consumers up onto the floor's major — use parent-scoped overrides
-   per line instead of a single tree-wide range, and QUALIFY the
-   parent (`parent@1>child` — pnpm's documented dependent-scoped
-   selector): an unqualified `parent>child` binds every consumed
-   version of that parent, so it cannot isolate one line.
+   never add a twin entry, as the same file says.
+5. **Bound every floor that could coerce**, below the next major or to the
+   consumed line, as the same file says.
 6. **The fix crosses a hold** (build-system.md §Dependency updates
    carries the LIVE list, each with its lift condition or raising
    proof; read it, never a remembered copy) → for a held major, STOP
@@ -163,52 +161,32 @@ the selected version, never the floor:
    surface. The record governs, never the sweep.
 7. **The target version is younger than the configured
    `minimumReleaseAge` floor** (read the value from
-   pnpm-workspace.yaml) → two outcomes, both verified first-hand 2026-11-03 on
-   pnpm 12.17.0 (first observed 2026-08-11 on pnpm 11.20). When the
-   requested range admits an older mature
-   version, the resolver SILENTLY excludes the young one and picks
-   the newest version older than the floor — exit 0, no warning.
-   When NOTHING mature satisfies the request (an exact pin to a
-   too-young version), a non-interactive install refuses loudly with
-   ERR_PNPM_NO_MATURE_MATCHING_VERSION, naming each too-young
-   package. An interactive install offers to approve the pick
-   instead and records the approval in `minimumReleaseAgeExclude`:
-   decline it, because an exclusion is its own reviewed decision,
-   never a side effect of a sweep. A frozen-lockfile install now
-   checks every locked version against the floor too, failing with
-   ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION. Consequence of the silent
-   branch: age-floored targets
-   are INVISIBLE to
-   `pnpm outdated` — its "latest" is computed under the floor too, so
-   the row reads current (observed again 2026-11-03). An outdated-zero
-   therefore does not mean fully-current: name age-floored rows from
-   publish-date reads (`pnpm view <pkg> time`), never from outdated's
-   silence. The age-floored SET is discoverable only exhaustively:
-   outdated suppresses the very names you would probe, so at
-   sweep-exit census every EXTERNAL direct dependency (skip
-   `workspace:*` internals — `pnpm view` on a private name queries
-   the public registry and fails or matches an unrelated package) —
-   `pnpm view <pkg> version` (registry latest, floor-blind) against
-   the resolved/wanted version — and classify each gap by publish
-   date:
-   younger than the floor's window = age-floored (arrives next
-   sweep); older = a held or missed row that needs a named cause.
-   Wait the floor out, or make a deliberate
-   `minimumReleaseAgeExclude` entry as its own reviewed decision —
-   never a workaround.
+   pnpm-workspace.yaml) → the resolver may SILENTLY pick an older version,
+   exit 0. Read [`references/release-age.md`](references/release-age.md).
+   Decline an install's offer to approve the young version. Wait the
+   floor out, or make a deliberate `minimumReleaseAgeExclude` entry as its
+   own reviewed decision — never a workaround.
 8. **The advisory's patched version does not exist for the resolved
    line** → verify before promising a cure: `pnpm audit`'s
-   `patched_versions` can be a SYNTHETIC above-range rendering (the
-   GitHub advisory's `first_patched_version` is NULL; worked instance, OCE:
-   ">=3.0.98" printed for a line ending at 3.0.31). Do not force. Try
-   the parent-bump route, else surface the residue honestly with the
-   evidence and route the acceptance decision to the owner.
+   `patched_versions` can name a version that was never published. Do not
+   force. Read
+   [`references/uncured-and-reachability.md`](references/uncured-and-reachability.md).
 
 Traps that ride the mechanisms: `pnpm update` SAVES manifest range
 changes by default — assert the intended file scope with `git status`
 after every update command; any grep-based verification must use POSIX
 classes (`[[:space:]]`), because BSD grep silently mismatches `\s` and
 a zero-match sweep reads as a confirmed negative.
+
+Move packages by name. An update over the whole workspace with exclusions,
+and an update to latest of named packages, both re-resolve transitive
+dependencies beneath packages they were not asked to move; an in-range
+update of named packages, and a major raised in the manifest followed by a
+plain install, leave the other subtrees as they were (measured 2026-12-07:
+an update to latest of seven tools moved a production SDK the pass was
+holding). The check is the dependency closure of each held or excluded
+package in the lockfile, compared before and after; the command's own
+output does not show the move.
 
 ## Failure shapes this skill exists to prevent
 

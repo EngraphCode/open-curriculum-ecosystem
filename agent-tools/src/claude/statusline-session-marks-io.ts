@@ -7,77 +7,64 @@
  * mark must not go out when a session moves to a worktree or to another
  * repository. `statusline-session-marks.ts` says what the file holds.
  *
- * The statusline is drawn often, and asking git for a repository's checkouts
- * is slow where there are many. So the list that the statusline has already
- * read, of the repository that the session works in now, is used where it holds
- * the starting folder. Where it does not, a starting folder that holds the
- * `.git` folder is itself the primary checkout, and git is asked only for a
- * session started in a linked worktree that works in another repository.
+ * The statusline is drawn often, in many windows, so git is not started to find
+ * the primary checkout. In a linked worktree `.git` is a small file that names
+ * its place in the primary checkout's own `.git` folder
+ * (https://git-scm.com/docs/gitrepository-layout), and that file is read.
  *
  * @packageDocumentation
  */
 
-import { readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 
-import { checkoutsFromGit } from '../skill-use/primary-checkout.js';
 import { parseSessionMarks, type SessionMarks } from './statusline-session-marks.js';
 
-/** What is read from the computer; each gives undefined for what is not there. */
-export interface SessionMarksReadings {
-  readonly isFolder: (path: string) => boolean;
-  readonly primaryCheckoutOf: (folder: string) => string | undefined;
-  readonly readText: (path: string) => string | undefined;
-}
+/** Reads the text of a file; undefined where there is none, or it cannot be read. */
+export type ReadText = (path: string) => string | undefined;
 
-const COMPUTER: SessionMarksReadings = {
-  isFolder: (path) => orUndefined(() => statSync(path).isDirectory()) ?? false,
-  primaryCheckoutOf: (folder) => orUndefined(() => checkoutsFromGit(folder)[0]),
-  readText: (path) => orUndefined(() => readFileSync(path, 'utf8')),
-};
+/** What the `.git` file of a linked worktree holds; git writes slashes on every system. */
+const LINKED_WORKTREE = /^gitdir: (.+)[\\/]\.git[\\/]worktrees[\\/][^\\/]+$/;
 
 /**
  * Gather a session's own marks. No file, or one that cannot be read, is no mark.
  *
  * @param projectDir - `CLAUDE_PROJECT_DIR`: the folder the session was started in.
  * @param ownPrefix - The first six characters of the session's own id.
- * @param checkouts - The checkouts of the repository the session works in now, the primary first.
- * @param readings - The computer's readings; injected in tests.
+ * @param readText - Reads a file of the computer; injected in tests.
  */
 export function gatherSessionMarks(
   projectDir: string | undefined,
   ownPrefix: string | undefined,
-  checkouts: readonly string[],
-  readings: SessionMarksReadings = COMPUTER,
+  readText: ReadText = readTextFromDisk,
 ): SessionMarks | undefined {
   if (projectDir === undefined || ownPrefix === undefined) {
     return undefined;
   }
-  const primary = findPrimaryCheckout(projectDir, checkouts, readings);
+  const primary = findPrimaryCheckout(projectDir, readText);
   if (primary === undefined) {
     return undefined;
   }
-  const content = readings.readText(join(primary, '.agent/state/collaboration/lead.txt'));
+  const content = readText(join(primary, '.agent/state/collaboration/lead.txt'));
   return content === undefined ? undefined : parseSessionMarks(content, ownPrefix);
 }
 
-/** The primary checkout of the starting folder's repository, by the cheapest reading that tells. */
-function findPrimaryCheckout(
-  projectDir: string,
-  checkouts: readonly string[],
-  readings: SessionMarksReadings,
-): string | undefined {
-  if (checkouts.includes(projectDir)) {
-    return checkouts[0];
+/**
+ * The primary checkout of the starting folder's repository. Where `.git` is no
+ * file, it is the folder of the primary checkout itself.
+ */
+function findPrimaryCheckout(projectDir: string, readText: ReadText): string | undefined {
+  const gitFile = readText(join(projectDir, '.git'));
+  if (gitFile === undefined) {
+    return projectDir;
   }
-  return readings.isFolder(join(projectDir, '.git'))
-    ? projectDir
-    : readings.primaryCheckoutOf(projectDir);
+  const primary = LINKED_WORKTREE.exec(gitFile.trim())?.[1];
+  return primary === undefined ? undefined : resolve(projectDir, primary);
 }
 
-function orUndefined<T>(read: () => T): T | undefined {
+function readTextFromDisk(path: string): string | undefined {
   try {
-    return read();
+    return readFileSync(path, 'utf8');
   } catch {
     return undefined;
   }

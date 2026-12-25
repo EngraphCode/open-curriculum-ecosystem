@@ -1,6 +1,17 @@
 # Commit: the wrapped footer trap, and amending
 
-Part of [the `commit` skill](../SKILL.md). Read this when a wrapped body line starts with one word and a colon, when `footer-leading-blank` refuses a message, and before any `git commit --amend`.
+Part of [the `commit` skill](../SKILL.md). Read this when a body line starts with one word and a colon or holds `token #ref`, when `footer-leading-blank` refuses a message, and before any `git commit --amend`.
+
+**Why the message file is checked first.** The commit-msg hook runs after the whole pre-commit gate, so a
+refused subject or a body line that opens `word:` (read as a footer under strict
+commitlint) costs another run of that gate (five refusals across two seats, 2026-09-23 to
+2026-09-25); check the message file before the gate, never after.
+
+**First shape, `footer-leading-blank` trap (bisected 2026-06-11):** a BODY line of
+the shape `token #ref` (e.g. `PR #170`) parses as a conventional-commits
+footer missing its leading blank and fires this rule. Write
+`pull request 170` or move the reference to the real footer. Em-dashes
+and bullet shapes are innocent.
 
 **Second shape, created by WRAPPING (bisected 2026-08-05):** a body line
 that BEGINS `<word>:` — one ordinary word plus a colon — also parses as a

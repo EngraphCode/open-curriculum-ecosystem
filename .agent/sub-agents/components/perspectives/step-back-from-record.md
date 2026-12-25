@@ -1,3 +1,7 @@
+---
+node: perspective
+---
+
 # Perspective: Step Back From the Record
 
 - **Question**: What happened, in order, as the record shows it? Where did the work turn, what was

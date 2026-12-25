@@ -1,3 +1,7 @@
+---
+node: perspective
+---
+
 # Perspective: Adversary
 
 - **Question**: How does it break? How could it mislead, be gamed, or fail in use? What does it take

@@ -20,6 +20,8 @@
  * @packageDocumentation
  */
 
+import { basename } from 'node:path';
+
 /** A raw git invocation result, as produced by `spawnSync('git', …)`. */
 export interface GitExit {
   /** Process exit status; `null` when killed by a signal or when git never started. */
@@ -96,6 +98,20 @@ export function classifyGitOutcome(exit: GitExit): GitOutcome {
     kind: 'error',
     detail: detail.length === 0 ? `git exited ${exit.status ?? 'on signal'}` : detail,
   };
+}
+
+/**
+ * The name of the linked worktree a directory is in, from the three answers of
+ * `git rev-parse --git-dir --git-common-dir --show-toplevel`, one on each line. In
+ * the main working tree the first two are equal; in a linked one they differ
+ * (`.../.git/worktrees/<name>` and `.../.git`).
+ *
+ * @param answers - What git printed, trimmed; `undefined` when it gave no answer.
+ * @returns The worktree's folder name, or `undefined` outside a linked worktree.
+ */
+export function linkedWorktreeName(answers: string | undefined): string | undefined {
+  const [gitDir, commonDir, topLevel] = answers?.split(/\r?\n/) ?? [];
+  return topLevel === undefined || gitDir === commonDir ? undefined : basename(topLevel);
 }
 
 /**

@@ -6,7 +6,13 @@ import {
 } from './matchers.js';
 import type { PathScopeOptions } from './path-scope.js';
 import type { CommandPlace } from './primary-branch-switch.js';
-import type { BlockedPatternEntry, RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
+import type { ProtectedFinding } from './protected-list.js';
+import type {
+  BlockedPatternEntry,
+  ProtectedFiles,
+  RawBlockedPattern,
+  ScopedContentBlockGroup,
+} from './types.js';
 
 /**
  * Platform-free canonical policy evaluation.
@@ -22,7 +28,12 @@ export type PolicyDecision =
   | { readonly kind: 'allow' }
   | { readonly kind: 'deny-bash-pattern'; readonly entry: BlockedPatternEntry }
   | { readonly kind: 'deny-content-pattern'; readonly pattern: string }
-  | { readonly kind: 'deny-scoped-block'; readonly match: ScopedBlockMatch };
+  | { readonly kind: 'deny-scoped-block'; readonly match: ScopedBlockMatch }
+  | {
+      readonly kind: 'deny-protected-file';
+      readonly finding: ProtectedFinding;
+      readonly files: ProtectedFiles;
+    };
 
 /**
  * One content change with its prior content, and whether its file is in

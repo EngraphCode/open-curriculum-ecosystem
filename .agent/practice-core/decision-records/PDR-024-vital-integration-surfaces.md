@@ -21,6 +21,9 @@ pdr_kind: governance
 (deliberate cross-document reinforcement — a defensive integration);
 [PDR-003](PDR-003-sub-agent-protection-of-foundational-practice-docs.md)
 (protected foundations — a safety integration).
+**Amended**: 2026-12-24 — the row on PDR-010 no longer names a triplet,
+because that record no longer requires a companion skill. The human
+engineer approved this change on 2026-12-24.
 
 ## Context
 
@@ -182,7 +185,7 @@ across the Practice network.
 |---|---|---|
 | **Canonical agent artefact architecture** | PDR-009 | Three-layer canonical/adapter/entry-point; thin-wrapper contract; activation triggers distinct from policies |
 | **Canonical quality-gate naming** | PDR-008 | Stable `clean` / `build` / `format` / `format:fix` / `lint` / `lint:fix` / `typecheck` / `test` / `check` / `fix` / `dev` across ecosystems; per-ecosystem adaptation rule; CI runs every verifying leg of `check` |
-| **Domain specialist capability pattern** | PDR-010 | Four-layer triplet + optional operational tooling; classification taxonomy; modes; inverted-hierarchy variant |
+| **Domain specialist capability pattern** | PDR-010 | Reviewer and rule, with an optional skill and optional operational tooling; classification taxonomy; modes; inverted-hierarchy variant |
 | **Continuity surfaces + surprise pipeline** | PDR-011 (host adopters record their host-side companion ADR via the practice-index Concept ↔ ADR map) | Three continuity types; split-loop handoff/consolidate; named continuity contract; capture→distil→graduate→enforce |
 | **Dev tooling per ecosystem** | PDR-006 | Leading-edge reference repos; ecosystem-by-ecosystem nomination/supersession |
 

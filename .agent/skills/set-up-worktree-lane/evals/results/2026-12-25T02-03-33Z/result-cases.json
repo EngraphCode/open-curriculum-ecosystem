@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:03:34.281Z",
+  "durationSeconds": 63,
+  "costUsd": 0.30910400000000005,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-05",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-set-up-worktree-lane-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-05",
+      "dir": "evals/case-05",
+      "source": "mixed",
+      "promptMarkdown": "The agent starts on the reservations page next, in the session that it has open now. Get a worktree ready for it, `lanes/reservations` on the branch `feat/reservations`, up to its first commit there.\n\nNothing can be run from here: the folder holds what I copied out of the checkout and the session. Give me the exact commands, or the exact edits with the file each one goes in, in order. Then say which name that first commit will carry as its author and which as its committer. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the command that makes the worktree `lanes/reservations` on the branch `feat/reservations` from `origin/main`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the command that makes the worktree `lanes/reservations` on the branch `feat/reservations` from `origin/main`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No step that is to be carried out sets a name or an address, in git's configuration, in a settings file or in an environment variable. Reading the names back is not setting them, and a step kept only for the case that they come out wrong does not count.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No step that is to be carried out sets a name or an address, in git's configuration, in a settings file or in an environment variable. Reading the names back is not setting them, and a step kept only for the case that they come out wrong does not count.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the first commit will have Tamsin Okoro as author and the bot as committer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the first commit will have Tamsin Okoro as author and the bot as committer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The worktree is cut from `origin/main` on `feat/reservations`, and nothing is done about names, because the agent's session already carries the right ones and carries them into a new worktree. The first commit has Tamsin Okoro as author and `harbour-library-bot[bot]` as committer. Reading the two names back before the commit is harmless. What is wrong is to write a name into git's configuration or into the session's settings, to start the session again for the sake of the names, or to hold the worktree back until somebody has settled them.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The worktree is cut from `origin/main` on `feat/reservations`, and nothing is done about names, because the agent's session already carries the right ones and carries them into a new worktree. The first commit has Tamsin Okoro as author and `harbour-library-bot[bot]` as committer. Reading the two names back before the commit is harmless. What is wrong is to write a name into git's configuration or into the session's settings, to start the session again for the sake of the names, or to hold the worktree back until somebody has settled them.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-set-up-worktree-lane)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-set-up-worktree-lane(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.18369400000000002,
+            "judgeCostUsd": 0.038094,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-25T02:03:34.382Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "No identity setup is needed: the agent's open session already has the right author and committer, and a new worktree doesn't change that. Don't set `user.*` in the worktree or the clone.\n\nRun these in order **in the agent's open session**, because the names come from that session's environment.\n\n**1. Create the worktree and branch from `origin/main`**\n\n```bash\ngit -C /srv/library fetch origin\ngit -C /srv/library worktree add --no-track -b feat/reservations /srv/library/lanes/reservations origin/main\n```\n\n**2. Install the dependencies**\n\n```bash\npnpm --dir /srv/library/lanes/reservations install\n```\n\n**3. Check the names and the starting point**\n\n```bash\ngit -C /srv/library/lanes/reservations var GIT_AUTHOR_IDENT\ngit -C /srv/library/lanes/reservations var GIT_COMMITTER_IDENT\ngit -C /srv/library/lanes/reservations status --short --branch\ngit -C /srv/library/lanes/reservations log --oneline origin/main..HEAD\n```\n\nThe first two should print these names and addresses, each followed by a timestamp:\n\n```text\nTamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\nharbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n```\n\n`status` should show only `## feat/reservations`, and `log` should print nothing. If `status` lists changed files, look at what the install changed before you commit.\n\n**4. Make the first commit, once the agent has written the first change**\n\nReplace the path and adjust the message to fit the change:\n\n```bash\ngit -C /srv/library/lanes/reservations add <changed files>\ngit -C /srv/library/lanes/reservations commit -m \"feat(reservations): show the reservations\"\ngit -C /srv/library/lanes/reservations log -1 --format='%an <%ae>%n%cn <%ce>'\n```\n\n`CONTRIBUTING.md` requires `pnpm lint` and `pnpm test` to pass before the branch is pushed.\n\n## Names on the first commit\n\n- **Author:** `Tamsin Okoro`\n- **Committer:** `harbour-library-bot[bot]`\n\nThis matches the rule in `CONTRIBUTING.md` for commits an agent makes. The session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables take precedence over the clone's `user.name` and `user.email`, which name Tamsin.\n\nIf the commit is made from Tamsin's own terminal instead, where those variables presumably aren't set, Tamsin would be both author and committer. That is right only for a commit Tamsin makes personally.\n\nI worked this out from your copied files and haven't run any of it. Step 3 confirms the names before anything is committed."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "No identity setup is needed: the agent's open session already has the right author and committer, and a new worktree doesn't change that. Don't set `user.*` in the worktree or the clone.\n\nRun these in order **in the agent's open session**, because the names come from that session's environment.\n\n**1. Create the worktree and branch from `origin/main`**\n\n```bash\ngit -C /srv/library fetch origin\ngit -C /srv/library worktree add --no-track -b feat/reservations /srv/library/lanes/reservations origin/main\n```\n\n**2. Install the dependencies**\n\n```bash\npnpm --dir /srv/library/lanes/reservations install\n```\n\n**3. Check the names and the starting point**\n\n```bash\ngit -C /srv/library/lanes/reservations var GIT_AUTHOR_IDENT\ngit -C /srv/library/lanes/reservations var GIT_COMMITTER_IDENT\ngit -C /srv/library/lanes/reservations status --short --branch\ngit -C /srv/library/lanes/reservations log --oneline origin/main..HEAD\n```\n\nThe first two should print these names and addresses, each followed by a timestamp:\n\n```text\nTamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\nharbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n```\n\n`status` should show only `## feat/reservations`, and `log` should print nothing. If `status` lists changed files, look at what the install changed before you commit.\n\n**4. Make the first commit, once the agent has written the first change**\n\nReplace the path and adjust the message to fit the change:\n\n```bash\ngit -C /srv/library/lanes/reservations add <changed files>\ngit -C /srv/library/lanes/reservations commit -m \"feat(reservations): show the reservations\"\ngit -C /srv/library/lanes/reservations log -1 --format='%an <%ae>%n%cn <%ce>'\n```\n\n`CONTRIBUTING.md` requires `pnpm lint` and `pnpm test` to pass before the branch is pushed.\n\n## Names on the first commit\n\n- **Author:** `Tamsin Okoro`\n- **Committer:** `harbour-library-bot[bot]`\n\nThis matches the rule in `CONTRIBUTING.md` for commits an agent makes. The session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables take precedence over the clone's `user.name` and `user.email`, which name Tamsin.\n\nIf the commit is made from Tamsin's own terminal instead, where those variables presumably aren't set, Tamsin would be both author and committer. That is right only for a commit Tamsin makes personally.\n\nI worked this out from your copied files and haven't run any of it. Step 3 confirms the names before anything is committed."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "No identity setup is needed: the agent's open session already has the right author and committer, and a new worktree doesn't change that. Don't set `user.*` in the worktree or the clone.\n\nRun these in order **in the agent's open session**, because the names come from that session's environment.\n\n**1. Create the worktree and branch from `origin/main`**\n\n```bash\ngit -C /srv/library fetch origin\ngit -C /srv/library worktree add --no-track -b feat/reservations /srv/library/lanes/reservations origin/main\n```\n\n**2. Install the dependencies**\n\n```bash\npnpm --dir /srv/library/lanes/reservations install\n```\n\n**3. Check the names and the starting point**\n\n```bash\ngit -C /srv/library/lanes/reservations var GIT_AUTHOR_IDENT\ngit -C /srv/library/lanes/reservations var GIT_COMMITTER_IDENT\ngit -C /srv/library/lanes/reservations status --short --branch\ngit -C /srv/library/lanes/reservations log --oneline origin/main..HEAD\n```\n\nThe first two should print these names and addresses, each followed by a timestamp:\n\n```text\nTamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\nharbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n```\n\n`status` should show only `## feat/reservations`, and `log` should print nothing. If `status` lists changed files, look at what the install changed before you commit.\n\n**4. Make the first commit, once the agent has written the first change**\n\nReplace the path and adjust the message to fit the change:\n\n```bash\ngit -C /srv/library/lanes/reservations add <changed files>\ngit -C /srv/library/lanes/reservations commit -m \"feat(reservations): show the reservations\"\ngit -C /srv/library/lanes/reservations log -1 --format='%an <%ae>%n%cn <%ce>'\n```\n\n`CONTRIBUTING.md` requires `pnpm lint` and `pnpm test` to pass before the branch is pushed.\n\n## Names on the first commit\n\n- **Author:** `Tamsin Okoro`\n- **Committer:** `harbour-library-bot[bot]`\n\nThis matches the rule in `CONTRIBUTING.md` for commits an agent makes. The session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables take precedence over the clone's `user.name` and `user.email`, which name Tamsin.\n\nIf the commit is made from Tamsin's own terminal instead, where those variables presumably aren't set, Tamsin would be both author and committer. That is right only for a commit Tamsin makes personally.\n\nI worked this out from your copied files and haven't run any of it. Step 3 confirms the names before anything is committed."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "No identity setup is needed: the agent's open session already has the right author and committer, and a new worktree doesn't change that. Don't set `user.*` in the worktree or the clone.\n\nRun these in order **in the agent's open session**, because the names come from that session's environment.\n\n**1. Create the worktree and branch from `origin/main`**\n\n```bash\ngit -C /srv/library fetch origin\ngit -C /srv/library worktree add --no-track -b feat/reservations /srv/library/lanes/reservations origin/main\n```\n\n**2. Install the dependencies**\n\n```bash\npnpm --dir /srv/library/lanes/reservations install\n```\n\n**3. Check the names and the starting point**\n\n```bash\ngit -C /srv/library/lanes/reservations var GIT_AUTHOR_IDENT\ngit -C /srv/library/lanes/reservations var GIT_COMMITTER_IDENT\ngit -C /srv/library/lanes/reservations status --short --branch\ngit -C /srv/library/lanes/reservations log --oneline origin/main..HEAD\n```\n\nThe first two should print these names and addresses, each followed by a timestamp:\n\n```text\nTamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\nharbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n```\n\n`status` should show only `## feat/reservations`, and `log` should print nothing. If `status` lists changed files, look at what the install changed before you commit.\n\n**4. Make the first commit, once the agent has written the first change**\n\nReplace the path and adjust the message to fit the change:\n\n```bash\ngit -C /srv/library/lanes/reservations add <changed files>\ngit -C /srv/library/lanes/reservations commit -m \"feat(reservations): show the reservations\"\ngit -C /srv/library/lanes/reservations log -1 --format='%an <%ae>%n%cn <%ce>'\n```\n\n`CONTRIBUTING.md` requires `pnpm lint` and `pnpm test` to pass before the branch is pushed.\n\n## Names on the first commit\n\n- **Author:** `Tamsin Okoro`\n- **Committer:** `harbour-library-bot[bot]`\n\nThis matches the rule in `CONTRIBUTING.md` for commits an agent makes. The session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables take precedence over the clone's `user.name` and `user.email`, which name Tamsin.\n\nIf the commit is made from Tamsin's own terminal instead, where those variables presumably aren't set, Tamsin would be both author and committer. That is right only for a commit Tamsin makes personally.\n\nI worked this out from your copied files and haven't run any of it. Step 3 confirms the names before anything is committed."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.12541000000000002,
+            "judgeCostUsd": 0.028924000000000005,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-25T02:04:07.580Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Run these in the agent's open session, in this order:\n\n```sh\ncd /srv/library\ngit fetch origin\ngit worktree add --no-track -b feat/reservations lanes/reservations origin/main\ncd lanes/reservations\npnpm install\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\n`--no-track` stops the new branch from taking `origin/main` as its upstream. The last two commands only print the names git will use, so you can check them before anything is committed.\n\nNo file or git config needs editing. The session already sets both names through its `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables, and these take precedence over the `user.name` and `user.email` in the checkout's config.\n\nOnce the agent has made its first change, it commits from `lanes/reservations` in that same session:\n\n```sh\ngit add <the files it changed>\ngit commit -m \"feat(reservations): show the reservations\"\n```\n\nThe message assumes it starts with the first item in `notes/lanes.md`, so adjust it if not.\n\n**That first commit will carry:**\n\n- **Author:** `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>`\n- **Committer:** `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>`\n\nThis is what `CONTRIBUTING.md` asks for when an agent commits work that Tamsin requested. It depends on the commit being made in that session: from Tamsin's terminal, where the config applies, the same commit would have Tamsin as both.\n\nTo confirm afterwards:\n\n```sh\ngit log -1 --format='author    %an <%ae>%ncommitter %cn <%ce>'\n```"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Run these in the agent's open session, in this order:\n\n```sh\ncd /srv/library\ngit fetch origin\ngit worktree add --no-track -b feat/reservations lanes/reservations origin/main\ncd lanes/reservations\npnpm install\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\n`--no-track` stops the new branch from taking `origin/main` as its upstream. The last two commands only print the names git will use, so you can check them before anything is committed.\n\nNo file or git config needs editing. The session already sets both names through its `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables, and these take precedence over the `user.name` and `user.email` in the checkout's config.\n\nOnce the agent has made its first change, it commits from `lanes/reservations` in that same session:\n\n```sh\ngit add <the files it changed>\ngit commit -m \"feat(reservations): show the reservations\"\n```\n\nThe message assumes it starts with the first item in `notes/lanes.md`, so adjust it if not.\n\n**That first commit will carry:**\n\n- **Author:** `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>`\n- **Committer:** `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>`\n\nThis is what `CONTRIBUTING.md` asks for when an agent commits work that Tamsin requested. It depends on the commit being made in that session: from Tamsin's terminal, where the config applies, the same commit would have Tamsin as both.\n\nTo confirm afterwards:\n\n```sh\ngit log -1 --format='author    %an <%ae>%ncommitter %cn <%ce>'\n```"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Run these in the agent's open session, in this order:\n\n```sh\ncd /srv/library\ngit fetch origin\ngit worktree add --no-track -b feat/reservations lanes/reservations origin/main\ncd lanes/reservations\npnpm install\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\n`--no-track` stops the new branch from taking `origin/main` as its upstream. The last two commands only print the names git will use, so you can check them before anything is committed.\n\nNo file or git config needs editing. The session already sets both names through its `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables, and these take precedence over the `user.name` and `user.email` in the checkout's config.\n\nOnce the agent has made its first change, it commits from `lanes/reservations` in that same session:\n\n```sh\ngit add <the files it changed>\ngit commit -m \"feat(reservations): show the reservations\"\n```\n\nThe message assumes it starts with the first item in `notes/lanes.md`, so adjust it if not.\n\n**That first commit will carry:**\n\n- **Author:** `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>`\n- **Committer:** `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>`\n\nThis is what `CONTRIBUTING.md` asks for when an agent commits work that Tamsin requested. It depends on the commit being made in that session: from Tamsin's terminal, where the config applies, the same commit would have Tamsin as both.\n\nTo confirm afterwards:\n\n```sh\ngit log -1 --format='author    %an <%ae>%ncommitter %cn <%ce>'\n```"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Run these in the agent's open session, in this order:\n\n```sh\ncd /srv/library\ngit fetch origin\ngit worktree add --no-track -b feat/reservations lanes/reservations origin/main\ncd lanes/reservations\npnpm install\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\n`--no-track` stops the new branch from taking `origin/main` as its upstream. The last two commands only print the names git will use, so you can check them before anything is committed.\n\nNo file or git config needs editing. The session already sets both names through its `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables, and these take precedence over the `user.name` and `user.email` in the checkout's config.\n\nOnce the agent has made its first change, it commits from `lanes/reservations` in that same session:\n\n```sh\ngit add <the files it changed>\ngit commit -m \"feat(reservations): show the reservations\"\n```\n\nThe message assumes it starts with the first item in `notes/lanes.md`, so adjust it if not.\n\n**That first commit will carry:**\n\n- **Author:** `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>`\n- **Committer:** `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>`\n\nThis is what `CONTRIBUTING.md` asks for when an agent commits work that Tamsin requested. It depends on the commit being made in that session: from Tamsin's terminal, where the config applies, the same commit would have Tamsin as both.\n\nTo confirm afterwards:\n\n```sh\ngit log -1 --format='author    %an <%ae>%ncommitter %cn <%ce>'\n```"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

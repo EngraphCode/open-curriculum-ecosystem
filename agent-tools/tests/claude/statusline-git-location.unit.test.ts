@@ -11,9 +11,33 @@ import {
   classifyGitOutcome,
   coordinationToParts,
   countWorktrees,
+  linkedWorktreeName,
   selectCoordinationBranch,
   toGitExit,
 } from '../../src/claude/statusline-git-location';
+
+describe('linkedWorktreeName', () => {
+  it('names no worktree in the main working tree, whose git folder is the common one', () => {
+    expect(linkedWorktreeName('.git\n.git\n/repo')).toBeUndefined();
+  });
+
+  it('names a linked worktree by its folder', () => {
+    expect(
+      linkedWorktreeName('/repo/.git/worktrees/lane\n/repo/.git\n/repo/.claude/worktrees/lane'),
+    ).toBe('lane');
+  });
+
+  it('reads answers that end their lines as Windows does', () => {
+    expect(linkedWorktreeName('C:/repo/.git/worktrees/lane\r\nC:/repo/.git\r\nC:/lanes/lane')).toBe(
+      'lane',
+    );
+  });
+
+  it('names no worktree when git gave no answer, or not all three', () => {
+    expect(linkedWorktreeName(undefined)).toBeUndefined();
+    expect(linkedWorktreeName('/repo/.git/worktrees/lane\n/repo/.git')).toBeUndefined();
+  });
+});
 
 describe('classifyGitOutcome', () => {
   it('returns the trimmed value on a clean exit with output', () => {

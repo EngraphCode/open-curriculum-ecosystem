@@ -1,6 +1,6 @@
 # Start right: the primary checkout and a fresh worktree
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this in a fresh worktree or clone before any gate, and when keeping the primary checkout current or finding an uncommitted change in it. A Director runs none of its commands: it briefs a delegate to.
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this in a fresh worktree or clone before any gate, and when keeping the primary checkout current or finding an uncommitted change in it. The Coordinator runs none of its commands: it briefs a delegate to.
 
 The seat that looks after the repository keeps the primary checkout up to
 date with the remote of the branch it holds: at session open and after each
@@ -9,8 +9,8 @@ merge it fast-forwards the primary checkout, runs `pnpm install` and then
 there (the merge tool among them) otherwise run an old build. The second
 command is needed because an install whose lock file has not moved builds
 nothing; `pnpm run postinstall` rebuilds each stale package that agent-tools
-uses, and then agent-tools. Which branch the primary holds is not decided
-here; a seat never switches it. An uncommitted change to a tracked configuration file in the
+uses, and then agent-tools. The primary holds the default branch (the human
+engineer, 2026-12-11); a seat never switches it. An uncommitted change to a tracked configuration file in the
 primary checkout that reads as the owner's deliberate change (a plugin
 enabled, a setting) is landed like any other change: reproduced with the
 editing tool on a lane cut from the default branch, stated in the pull request as

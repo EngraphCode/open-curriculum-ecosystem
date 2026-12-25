@@ -31,7 +31,7 @@ is already open:
 1. **Audience.** Who must be able to see it? Only the other seat, or also a third seat, the
    owner, or a successor who was not there?
 2. **Lifetime.** Is it spent the moment it is acted on, or must it be found later?
-3. **Consumer.** Does a mechanism consume it (the claims registry, the commit queue, the
+3. **Consumer.** Does a mechanism consume it (the claims registry, the
    liveness detector, the curation pipeline's tagged captures)?
 
 - **Native session messaging** (the harness's session-to-session send) carries **dialogue

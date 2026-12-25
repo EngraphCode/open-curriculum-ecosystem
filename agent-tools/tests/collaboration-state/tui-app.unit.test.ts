@@ -11,10 +11,9 @@ import {
 } from '../../src/collaboration-state/tui/controller';
 
 describe('CollaborationTuiApp', () => {
-  it('cycles focus through the four operator panes', () => {
+  it('cycles focus through the three operator panes', () => {
     expect(nextCollaborationTuiPane('main')).toBe('agents');
-    expect(nextCollaborationTuiPane('agents')).toBe('queue');
-    expect(nextCollaborationTuiPane('queue')).toBe('directed');
+    expect(nextCollaborationTuiPane('agents')).toBe('directed');
     expect(nextCollaborationTuiPane('directed')).toBe('main');
   });
 
@@ -32,7 +31,6 @@ describe('CollaborationTuiApp', () => {
     const initialOffsets: Readonly<Record<CollaborationTuiPane, number>> = {
       main: 0,
       agents: 0,
-      queue: 0,
       directed: 0,
     };
     const boundedAtBottom = Array.from({ length: 20 }).reduce<
@@ -94,6 +92,5 @@ function snapshotWithMainEntries(
     })),
     directed: [],
     agents: [],
-    queue: [],
   };
 }

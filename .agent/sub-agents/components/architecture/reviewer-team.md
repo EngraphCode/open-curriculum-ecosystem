@@ -1,3 +1,7 @@
+---
+node: component
+---
+
 # Architectural Review Team
 
 Architecture review is one shared brief, `.agent/sub-agents/templates/architecture-expert.md`,
