@@ -70,7 +70,7 @@ function readForm<TSchema extends z.ZodType>(
   }));
 }
 
-async function readGround(
+export async function readGround(
   cwd: string,
   fileSystem: PlanFileSystem,
 ): Promise<Result<Ground, CouldNotRunError>> {
@@ -119,7 +119,7 @@ async function readRules(
 }
 
 /** Read the cases of the rules, those of the print, and the queries that the print is made from. */
-async function readCases(
+export async function readCases(
   cwd: string,
   fileSystem: PlanFileSystem,
 ): Promise<Result<AllCases, CouldNotRunError>> {
