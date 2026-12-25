@@ -22,7 +22,7 @@ If one round of writing and one of challenge do not settle a choice, keep both o
 
 ## Repairing or changing one that exists
 
-- **Keep the old version;** mark each old statement kept, split, merged, changed or retired.
+- **Keep the old version and its identifiers;** mark each old statement kept, split, merged, changed or retired.
 - **Say what the change alters:** meaning, behaviour, authority, evidence or what people expect. The same shape or a new number does not show that the meaning held.
 - **Follow it to all who rely on it;** mark evidence that no longer fits; leave the rest alone.
 - **Write the way across:** how long both run and when the old one ends, the way back, the mending of what was given out, and who checks what consumers receive.
