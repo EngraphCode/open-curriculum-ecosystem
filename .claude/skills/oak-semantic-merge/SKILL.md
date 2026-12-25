@@ -163,10 +163,8 @@ side is ever dropped to fit a structure or a limit.**
    result; the witness for that side is the verified home or archive, never
    re-introduction). A set-diff proof only compares the pair the merger CHOSE; if the
    union accidentally adopted an entire stale side for a file, the proof reads green
-   while a whole era is gone (worked loss, PR #324, 2026-07-08: a union dropped the
-   entire Goshawk/Rigel era from two continuity surfaces while its set-diff proofs read
-   green; recovered from the object store at `5faf08205`). The era witness binds the
-   proof to recency, which a set-diff structurally cannot see.
+   while a whole era is gone. The era witness binds the proof to recency, which a
+   set-diff structurally cannot see.
 9. **Recompute LINKS over the unioned sections.** A union re-introduces the stale side's
    links, not just its content — a path correct when written and broken after a later
    move rides back in (worked instance: a `current/` plan link re-introduced after the

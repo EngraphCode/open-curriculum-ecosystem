@@ -178,13 +178,13 @@ would be counted.
 
 ### A harm that was looked for and not found
 
-Step 8 of the skill, the era witness, tells of a union in pull request 324 of Oak's fork, on 8 July 2026, that dropped a whole era of
-entries from two files. Git's history does not show it, so no case was made of it. The two files at the merge
+Step 8 of the skill, the era witness, told of a union in pull request 324 of Oak's fork, on 8 July 2026, that dropped a whole era
+of entries from two files. Git's history does not show it, so no case was made of it. The two files at the merge
 `8968d4b45`, at the pull request's last commit `fcb545ead` and on `main` after it (`393a32dec`) all name both seats of that era, as
 often as `5faf08205` does. They are missing at `836cd1720`, which is `main` just before that pull request was merged, and
 which is the parent of `4b0fb2556`, the commit that says it restored them. So the reader had most likely looked at
-`main` before the merge had reached it. The example does not hold. Whether the check is worth keeping without it
-is not decided here.
+`main` before the merge had reached it. The example did not hold, and was taken out of step 8 on that ground. The check
+itself stands word for word. Whether it is worth keeping without an example is not decided here.
 
 ## Cases 1 to 3: what is tested
 
