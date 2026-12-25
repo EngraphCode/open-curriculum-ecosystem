@@ -941,3 +941,33 @@ lesson goes.
 - **A moment that nobody notices is no home for a skill.** Relying on a wrong count or a tool's
   verdict goes smoothly, so no agent would open a skill for it. The check has to stand inside an
   act that cannot be missed, such as handing work back.
+
+## 2026-12-25 — an Implementer for Anvil tracks Brimstone (fcbd75): three tries in one round
+
+_Waits for:_ `.agent/skills/skill-canonical-template.md`, "The test of a real suite", on what
+settles a round.
+
+- **Three tries in one round are not proof.** One case was run in three rounds, three runs a side.
+  With the earlier sentence it came out right in 0, then 2, then 0 of three runs, and with the
+  mended one in three of three each time. By the first round alone the gap was three, and by the
+  second alone it was one, which counts for nothing. What settled it was reading what each answer
+  did: the two "right" ones had filled in the missing values in the downloaded data so that the
+  check would pass, which the page of what was expected had not yet called wrong. What it changes:
+  a gap in one round is run once more, and the answers behind an odd count are read for what they
+  did before the count is believed. Seen in one suite
+  (`.agent/skills/update-bulk-download-schema/evals/README.md`, "The three rounds of 25 December
+  2026").
+
+## 2026-12-25 — an Implementer for Anvil tracks Brimstone (fcbd75): the exception in a guard
+
+_Waits for:_ `.agent/skills/skill-canonical-template.md`, "The test of a real suite", on where a
+case for a guard is sought.
+
+- **An exception written into a guard is the first place to try to break it.** Step 3 of the skill
+  `update-bulk-download-schema` forbade loosening a check on downloaded data, and allowed "a
+  documented upstream defect carried with a reference to its report". In six of nine answers the
+  agent gave its own bad data that form: it let the null in, and called it a documented upstream
+  defect. Once the sentence named the one field that the exception was made for, none of nine did.
+  What it changes: whoever writes a guard with an exception asks who could describe their own case
+  in its words, names what it covers, and draws the first test case there. Seen in one guard (the
+  same page, "The mend" and "The three rounds of 25 December 2026").
