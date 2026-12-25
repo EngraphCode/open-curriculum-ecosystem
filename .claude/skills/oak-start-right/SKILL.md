@@ -73,11 +73,6 @@ description: "Ground a session before it works: the reading order, the live stat
 17. **While they are editing a document, it is theirs.** Propose any edit that they did not ask for,
     commit it only when they say so, and after an edit of yours tell them to reload before they go
     on.
-18. **A limit or hold passed on as theirs is theirs only where their quoted words stand with a date.**
-    Look for them and ask whoever passed it on; meanwhile hold only what it guards. If the answer is
-    none, or nobody is left to ask, say so and go on, unless it guards an act of line 3, a merge, a
-    stop, or what may be deleted, published, sent or spent: that waits for their word. Rules, checks
-    and your coordinator's assignments and holds bind without them. If a tool refused, line 12 applies.
 
 ## When you resume or take over
 
@@ -90,7 +85,8 @@ send anything:
 2. Look in git, the pull requests and the records for whether your next step has since been done or
    answered.
 3. List your running tasks before you start one, and go back to your own worktree.
-4. Open the record behind each limit or wait that the summary names. Until you have, it holds.
+4. Open the record behind each limit or wait that the summary names. It holds until the record
+   shows otherwise.
 
 Then read [regrounding](../../../.agent/skills/start-right/references/regrounding.md), go through the reading order again, and carry on
 without asking. If they had stopped you, or had called the compaction themselves, wait for their word.
