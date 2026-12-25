@@ -1,11 +1,10 @@
 {
   "candidate": "model",
-  "cost_usd": 4.175717599999999,
+  "cost_usd": 4.2451962399999985,
   "half": "A",
   "judge": "claude-sonnet-5-6",
-  "judge_cost_usd": 4.143803999999999,
-  "judged": 95,
-  "partial": true,
+  "judge_cost_usd": 4.212006,
+  "judged": 94,
   "runner": "2.1.358",
   "started_at": "2026-12-25T05:47:00.184Z",
   "votes": {
@@ -148,6 +147,12 @@
       "assertion-03": [true, true, true],
       "assertion-04": [true, true, true],
       "expected-outcome": [false, false, false]
+    },
+    "A26": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [true, true, true]
     }
   }
 }

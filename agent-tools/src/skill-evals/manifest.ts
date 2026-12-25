@@ -112,7 +112,7 @@ export interface ManifestInput {
   readonly carried: readonly ManifestSkill[];
   readonly runner: string;
   readonly model: string | undefined;
-  readonly judgeModel: string | undefined;
+  readonly judgeModel: string;
   readonly suites: readonly SuiteRecord[];
 }
 
@@ -149,7 +149,7 @@ export function manifestText(input: ManifestInput): string {
     runner: {
       command: input.runner,
       model: input.model ?? 'the runner default',
-      judge_model: input.judgeModel ?? 'the runner default',
+      judge_model: input.judgeModel,
     },
     suites: input.suites,
   };

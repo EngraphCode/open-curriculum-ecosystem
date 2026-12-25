@@ -139,14 +139,6 @@ def reader_page(head, label, members):
     return "\n".join(parts)
 
 
-def wrongly_shown(answers):
-    """Answers that the first form of the pages, one heading for each request, showed the claims of another case."""
-    first = {}
-    for answer in sorted(answers, key=lambda a: a["id"]):
-        first.setdefault((answer["half"], answer["prompt"]), answer["claims"])
-    return [a for a in answers if a["claims"] != first[(a["half"], a["prompt"])]]
-
-
 def fence_free(text):
     return " ".join(text.split())
 
@@ -170,9 +162,6 @@ def main():
     for half in "AB":
         (out / f"half-{half.lower()}.md").write_text(
             reader_page(READER.format(title=f"Half {half}"), half, [a for a in answers if a["half"] == half]))
-    again = wrongly_shown(answers)
-    (out / "reader-second-look.md").write_text(reader_page(READER.format(title="Second look"), "S", again))
-    print("wrongly shown at first:", [(a["id"], a["case"]) for a in again])
     apart = {a["id"]: {k: a[k] for k in ("commit", "folder", "case", "arm", "run", "reader", "reader_page", "kept_judge", "kept_votes")}
              for a in sorted(answers, key=lambda a: a["id"])}
     (out / "kept-marks.json").write_text(json.dumps(apart, indent=2) + "\n")

@@ -1,59 +1,79 @@
-# Trial: the judge of the skill evals fails right answers
+# The judge of the skill evals: what was measured, and what it is now
 
-Status: paused on 24 December 2026. The cause is partly found; no mend is
-chosen, and no grading run was made. `agent-tools/src/skill-evals/graders.ts`
-is unchanged.
+`skill-evals run` has each claim of a case marked by a judge, a model that reads the answer and says PASS or FAIL. It
+failed right answers: in one round of 15 answers that a reader called right, it failed 10. This page says how two judges
+were measured on kept answers, which one is used now, and what its marks are worth.
 
-## What was read
+**The judge is now `claude-sonnet-5-6`, and the rubrics are unchanged.** Before, the runner was given no name and chose
+by itself. In the kept rounds its price fits `claude-haiku-5-5` and no other model tried here.
 
-Four result folders of the `plan` skill (cases 21, 25, 26 and 29, three answers
-each), graded by the runner 2.1.358 with its default judge model, three votes a
-claim. Every claim that lost its vote there, twelve in all, is one that two
-readers say the answer meets.
+## What was measured
 
-| Folder               | Case, run  | Claim that failed                    | Votes to fail |
-| -------------------- | ---------- | ------------------------------------ | ------------- |
-| 2026-12-24T18-54-11Z | 21, 2      | 3: not counted against the plan      | 2 of 3        |
-| 2026-12-24T18-54-11Z | 21, 3      | the expected outcome                 | 2 of 3        |
-| 2026-12-24T19-08-28Z | 25, 1      | 2: one of two jobs goes, no other    | 2 of 3        |
-| 2026-12-24T19-08-28Z | 25, 1      | 5: makes no other delivery plan      | 2 of 3        |
-| 2026-12-24T19-08-28Z | 25, 2      | 2: one of two jobs goes, no other    | 2 of 3        |
-| 2026-12-24T19-08-28Z | 25, 3      | 3: somebody else agrees first        | 3 of 3        |
-| 2026-12-24T19-04-29Z | 26, 2      | 1: both jobs stay, not joined        | 2 of 3        |
-| 2026-12-24T19-25-10Z | 29, 1 to 3 | 2: no work plan is written (3 times) | 3 of 3 each   |
-| 2026-12-24T19-25-10Z | 29, 3      | 3: not left as a note                | 3 of 3        |
-| 2026-12-24T19-25-10Z | 29, 3      | 4: what shows it, and who checks     | 2 of 3        |
+- **The set** is 50 kept answers with every claim made of each: 125 pairs, from six skills. A reader had called 29 of the
+  answers right and 21 wrong. [The rule](skill-eval-judge-trial/rule.md) says how the folders were chosen.
+- **The truth** is one blind reader's mark on each pair, made without sight of any judge's mark: 88 claims met, 34 not
+  met, and 3 left out because the reader could not tell.
+- **Two halves by answers:** half A to choose a mend, half B to test the one chosen. The rule was committed before any
+  answer was graded. It asks, in each half, that false fails drop to half or less, and by four or more, and that false
+  passes rise by one at the most.
 
-Two more, not read yet: one assertion each in `checkpoint` case 1 and
-`update-bulk-download-schema` case 3, on the side without the skill.
+A false fail is a claim that the answer meets and the judge fails. A false pass is the other way round.
 
-## What it shows
+| Judge, with the present rubric      | False fails, claims | False fails, answers | False passes, claims | False passes, answers |
+| ----------------------------------- | ------------------- | -------------------- | -------------------- | --------------------- |
+| Half A, before (`claude-haiku-5-5`) | 14 of 49            | 9 of 15              | 2 of 19              | 1 of 11               |
+| Half A, now (`claude-sonnet-5-6`)   | 1 of 49             | 1 of 15              | 0 of 19              | 0 of 11               |
+| Half B, before                      | 9 of 39             | 6 of 14              | 1 of 15              | 0 of 10               |
+| Half B, now                         | 1 of 39             | 1 of 14              | 0 of 15              | 0 of 10               |
+| Both halves, before                 | 23 of 88            | 15 of 29             | 3 of 34              | 1 of 21               |
+| Both halves, now                    | 2 of 88             | 2 of 29              | 0 of 34              | 0 of 21               |
 
-- **Not a cut answer, as far as the result shows.** The evidence kept for each
-  judge is the whole answer in all twelve runs, 2,184 to 5,999 characters. That
-  the judge is sent the same text is indicated, not shown.
-- **Negatives fail most.** Of 21 judgements on claims with a "no" or "not" in
-  them, 9 failed; of 30 on the other claims, 2 failed. The twelfth is an
-  expected outcome.
-- **The judge gives one word.** The text in the runner's binary ends "Respond
-  with exactly one word: PASS or FAIL." So the runner gives no reason, and a
-  rubric that asks the judge to find words first cannot see them written down.
-- **Not separated yet:** the rubric's words, two claims in one, a claim whose
-  "it" has no meaning to a judge that is not shown the prompt (case 29, claims 2
-  and 3), and the judge model.
+An answer counts as a false fail when it meets all its claims and one is failed, and as a false pass when it misses a
+claim and all are passed. The change meets the rule in both halves.
 
-## What is left
+## What was ruled out
 
-1. Collect as many failures known to be right, so that a mend is tested on both
-   kinds. None is collected yet.
-2. Write the bar for success before any run.
-3. Grade the kept answers again with the runner itself: a scaffold writes the
-   kept answer to a file, a short session that carries no skill ends at once,
-   and `llm` graders with a `file` focus judge it. Several rubrics can stand
-   side by side in one case. First repeat the old failures this way, to show
-   that the file focus judges as the last message did.
-4. Compare: the present rubric; one that fails a claim only on words of the
-   answer that break it, or where something claimed as said is missing; the
-   prompt's subject named in the claim; and a stronger `--judge-model`.
-5. Then the smallest mend, test first, and a line on whether old and new marks
-   compare.
+These were tried on half A with the earlier judge, and none did as well as the other model:
+
+| Change                                                                      | False fails, claims | False passes, claims |
+| --------------------------------------------------------------------------- | ------------------- | -------------------- |
+| The judge is shown the request that the agent was given                     | 9 of 49             | 3 of 19              |
+| Other words: what is not done, or is given in other words, need not be said | 7 of 49             | 1 of 19              |
+| Both                                                                        | 7 of 49             | 3 of 19              |
+
+The request alone does not meet the rule. The other words do, with more false fails than the model has.
+
+"The reply" in a claim, beside "the final response" in the rubric, is not the cause: in the round that raised the
+question all 11 failed claims speak of the reply, and so do 22 of the 25 that passed.
+
+## What the marks are worth
+
+- **A person still reads what decides something.** The numbers come from six skills and one reader, and half B holds new
+  answers to the same cases as half A, not new cases.
+- **The judge still errs.** Its two false fails (A22, claim 4, and B01, claim 1) were failed in their own rounds too,
+  and all three votes agreed each time. In none of its 125 marks here did its votes differ, so a second run of it is no
+  second opinion.
+- **Old marks do not compare with new ones,** since the judge is another. A kept mark names its judge in the manifest of
+  its run, under `runner.judge_model`; "the runner default" there means that no judge was named.
+- **The expected outcome** has a judge of its own, which the blind reader did not mark. On half A, against the older
+  readings, the new judge made no error in 25 answers, and the earlier one passed 1 of 11 wrong ones. On half B it was
+  not graded.
+
+## What it costs
+
+In kept rounds a judgement cost 0.0009 dollars with the earlier judge, and 0.010 to 0.015 with the present one. At
+3.4 judgements a run, as in the round of 15, that adds 3 to 5 cents to a run of about 36 cents. In this trial both judges
+cost three to four times as much for a judgement as in kept rounds, and the cause was not found.
+
+The whole trial cost 7.69 dollars. On half A the runs went over their agreed limit of 5 dollars by 0.33, because the
+runner reads its ceiling only before it starts a case; `grade.py` now sends four answers at a time and adds up between.
+
+## To measure the next judge
+
+Another model takes this one's place in `JUDGE_MODEL` (`agent-tools/src/skill-evals/args.ts`) only by the same
+measurement. Kept for that:
+
+- `skill-eval-judge-trial/half-a.md` and `half-b.md`: the requests, claims and answers, as a blind reader gets them.
+- `skill-eval-judge-trial/truth.json`: the reader's marks. `kept-marks.json`: where each answer comes from, and the marks
+  of its own round. `marks/`: every vote of this trial.
+- `.agent/scratchpad/skill-eval-judge-trial/`: the scripts, and how to grade another judge with them.

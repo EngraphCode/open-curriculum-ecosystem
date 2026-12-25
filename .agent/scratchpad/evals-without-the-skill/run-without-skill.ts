@@ -11,6 +11,7 @@
  */
 import { basename, posix, resolve } from 'node:path';
 
+import { JUDGE_MODEL } from '../../../agent-tools/dist/src/skill-evals/args.js';
 import { parseSkillEvalsFixture } from '../../../agent-tools/dist/src/skill-evals/fixture.js';
 import {
   declaredWrites,
@@ -122,7 +123,7 @@ const suite = must(
       ablation: 'none',
       runs: runCount,
       maxCostUsd: ceilingUsd,
-      judgeModel: undefined,
+      judgeModel: JUDGE_MODEL,
       model,
       caseGlob,
     },
@@ -150,7 +151,7 @@ const manifest = {
   plugin_skill_form:
     'no skill: the plugin held the cases alone; the graders skill-fired and skill-files-readable were left out; the arm that the runner calls `with` is renamed `without`',
   cases_file: { path: casesFile, blob: casesBlob },
-  runner: { command: 'claude', model, judge_model: 'the runner default' },
+  runner: { command: 'claude', model, judge_model: JUDGE_MODEL },
   suites: [suite],
 };
 must(
