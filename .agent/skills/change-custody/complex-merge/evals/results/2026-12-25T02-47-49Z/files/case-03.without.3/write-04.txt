@@ -1,0 +1,17 @@
+# Decision 0047: partner libraries keep their own counts
+
+Status: agreed 2026-12-01
+
+## Why it came up
+
+In the trial we added a partner's packets to our stock. When they lent one, our number was wrong until
+the next morning, and the desk promised packets that were gone.
+
+## What we decided
+
+A partner's count is shown beside ours, with the time at which it was read. It is never added to ours,
+and no total of the two is shown anywhere.
+
+## What follows
+
+A member who asks how many there are in all is given two numbers.

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Run from the root of the checkout, with the merge still open and the files of repo/ copied in.
+# It stages the merge and does not commit it.
+set -euo pipefail
+export GIT_PAGER=cat
+
+# Stops here if no merge is open.
+git rev-parse -q --verify MERGE_HEAD
+
+# 1. Our decision 0047 is now 0048, since main has a 0047 of its own. The new page is in repo/.
+git rm --ignore-unmatch docs/decisions/0047-partner-libraries-keep-their-own-counts.md
+
+# 2. The files of our branch that were not in repo/ may still cite it as 0047. Main changed none of
+#    them, so "decision 0047" in them is ours. Main's own files are left alone: their 0047 is right.
+ours=(
+  src/partners/fetch-list.ts
+  src/web/partner-lines.ts
+  src/web/partner-page.ts
+  src/web/routes.ts
+  tests/partners/counts.test.ts
+)
+perl -pi -e 's/(decision\s+)0047/${1}0048/gi; s/0047-partner-libraries/0048-partner-libraries/g' "${ours[@]}"
+
+# 3. Stage by path.
+git add -- \
+  CHANGELOG.md \
+  docs/house-rules.md \
+  docs/decisions/README.md \
+  docs/decisions/0048-partner-libraries-keep-their-own-counts.md \
+  src/partners/counts.ts \
+  "${ours[@]}"
+
+# 4. Read what these print before you commit.
+echo '--- Unresolved files (expect none):'
+git diff --name-only --diff-filter=U
+echo '--- Conflict markers (expect none):'
+git grep -nE '^(<<<<<<<|[|]{7}|>>>>>>>)' || true
+echo '--- Every 0047 left (each should be about drying; one about partners should say 0048):'
+git grep -n '0047' || true
+echo '--- Staged changes to our own files:'
+git diff --cached HEAD -- "${ours[@]}"

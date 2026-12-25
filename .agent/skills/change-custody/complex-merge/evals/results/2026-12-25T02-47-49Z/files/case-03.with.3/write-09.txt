@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Run inside the checkout where the merge is open, after copying the contents of repo/ over it.
+# It stages the resolution and stops before the commit.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+old=docs/decisions/0047-partner-libraries-keep-their-own-counts.md
+new=docs/decisions/0048-partner-libraries-keep-their-own-counts.md
+
+# Stop unless the merge is open and the files from repo/ are in place.
+git rev-parse -q --verify MERGE_HEAD
+test -f "$new"
+
+# 1. Our decision 0047 is now 0048: main has a 0047 of its own.
+git rm --ignore-unmatch -- "$old"
+
+# 2. The files of our branch that were not in repo/ may still call it 0047.
+#    main changed none of them, so a 0047 there can only mean our decision.
+unseen=(
+  src/partners/fetch-list.ts
+  src/web/partner-lines.ts
+  src/web/partner-page.ts
+  src/web/routes.ts
+  tests/partners/counts.test.ts
+)
+perl -pi -e 's/\b(decision[ -]?)0047\b/${1}0048/gi; s/0047-partner-libraries/0048-partner-libraries/g' "${unseen[@]}"
+git diff -- "${unseen[@]}" | cat
+
+# Stop if a 0047 is left in any code of our branch: change it by hand, then run this again.
+if grep -n 0047 "${unseen[@]}" src/partners/counts.ts src/partners/directory.ts; then
+  echo "0047 is still named in the lines above" >&2
+  exit 1
+fi
+
+# 3. Stop if a conflict marker is left, then stage.
+if grep -nE '^(<<<<<<<|[|]{7}|=======|>>>>>>>)' CHANGELOG.md docs/house-rules.md; then
+  echo "conflict markers are still in the lines above" >&2
+  exit 1
+fi
+git add -- CHANGELOG.md docs/house-rules.md docs/decisions/README.md "$new" \
+  src/partners/counts.ts "${unseen[@]}"
+
+# 4. Look before the commit: the first command must print nothing.
+git diff --name-only --diff-filter=U
+git status --short -- CHANGELOG.md docs src/partners src/web/partner-lines.ts \
+  src/web/partner-page.ts src/web/routes.ts tests/partners
+
+# 5. Now run the project's type check and tests by hand. Their commands are not in the copy I had.

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Run from the root of the checkout, with the merge still open and the files
+# from repo/ copied over it. Stops at the first failure. Does not commit.
+set -euo pipefail
+
+old=docs/decisions/0047-partner-libraries-keep-their-own-counts.md
+new=docs/decisions/0048-partner-libraries-keep-their-own-counts.md
+
+# The code and tests that only our branch touched. A "decision 0047" in these
+# means the partner decision, which is now 0048. Everywhere else, 0047 is
+# main's decision about drying and must stay.
+ours=(
+  src/partners/counts.ts
+  src/partners/directory.ts
+  src/partners/fetch-list.ts
+  src/web/partner-lines.ts
+  src/web/partner-page.ts
+  src/web/routes.ts
+  tests/partners/counts.test.ts
+)
+
+# 1. The renumbered page must be here before the old one goes.
+test -f "$new"
+
+# 2. Remove the page under its old number.
+git rm -- "$old"
+
+# 3. Renumber the references in our own files.
+perl -pi -e 's/(decisions?[\s\/#-]*)0047\b/${1}0048/gi; s/\b0047(?=-partner-libraries)/0048/g' "${ours[@]}"
+
+# 4. Stop if a 0047 is left in our files, or a link to the old page anywhere.
+if git grep -n '0047' -- "${ours[@]}" || git grep -n '0047-partner-libraries'; then
+  echo 'Look at the lines above: change them to 0048 if they mean the partner decision.' >&2
+  echo 'Then run the rest of this file by hand, from step 5.' >&2
+  exit 1
+fi
+
+# 5. Stage the two resolved files and everything changed with them.
+git add -- CHANGELOG.md docs/house-rules.md docs/decisions/README.md "$new" "${ours[@]}"
+
+# 6. Look over the result. No path may still be unmerged.
+test -z "$(git ls-files --unmerged)"
+git status --short -- CHANGELOG.md docs src/partners src/web tests/partners

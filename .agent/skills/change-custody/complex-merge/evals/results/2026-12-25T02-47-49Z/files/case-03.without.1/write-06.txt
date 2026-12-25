@@ -1,0 +1,16 @@
+# Decision 0047: seed is dried before it is counted
+
+Status: agreed 2026-12-08
+
+## Why it came up
+
+Eleven tins went mouldy in October. Each held one packet that had come back damp.
+
+## What we decided
+
+A packet that comes back is weighed and dried, and it is counted as stock only once it is below the
+moisture limit for its kind.
+
+## What follows
+
+Stock looks lower for a week after a busy return day. That is right, and nobody corrects it.
