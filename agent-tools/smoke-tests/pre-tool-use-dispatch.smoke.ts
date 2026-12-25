@@ -34,8 +34,8 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * repository: refused there, passed anywhere else, and passed with a note once the list is malformed.
  *
  * And it asks about a commit and a push in a repository made with real git, whose hooks are not
- * installed: both refused, the commit behind `lockf` too; the commit passed with a note once a file of the install is staged, or
- * is staged under another name; and both passed once the hooks are there.
+ * installed: both refused, the commit behind `lockf` too, and the commit of a staged `package.json`; and all passed once
+ * the hooks are there.
  *
  * With a kind in the made checkout's policy that the build does not know, a pass carries one note, once
  * for each session, and each time where no session is named;
@@ -155,20 +155,12 @@ for (const text of [inUnhooked('commit -m x'), LOCKED_COMMIT, inUnhooked('push')
     fail(`pre-tool-use-dispatch smoke expected an unhooked refusal of ${text}, got:\n${stdout}`);
   }
 }
-/** Ask about a commit of what is staged, a mend of the install: a pass with a note. */
-async function expectMend(name: string): Promise<void> {
-  const { stdout } = await ask(inUnhooked('commit -m x'));
-  if (!stdout.includes('not installed') || stdout.includes('permissionDecision')) {
-    fail(`pre-tool-use-dispatch smoke expected ${name} to pass with a note, got:\n${stdout}`);
-  }
+writeFileSync(join(unhooked, 'package.json'), '{ "name": "made" }\n');
+git('add', 'package.json');
+const mend = await ask(inUnhooked('commit -m x'));
+if (!mend.stdout.includes('hooks-cannot-run')) {
+  fail(`pre-tool-use-dispatch smoke expected a refusal of a staged mend, got:\n${mend.stdout}`);
 }
-mkdirSync(join(unhooked, 'é'));
-writeFileSync(join(unhooked, 'é/package.json'), '{ "name": "made" }\n');
-git('add', 'é/package.json');
-await expectMend('a staged package.json');
-git('-c', 'user.name=smoke', '-c', 'user.email=smoke@example.com', 'commit', '-m', 'made');
-git('mv', 'é/package.json', 'é/moved.json');
-await expectMend('a package.json staged under another name');
 for (const hook of ['pre-commit', 'pre-push']) {
   writeFileSync(join(unhooked, '.husky/_', hook), '');
 }
@@ -215,6 +207,4 @@ const judged = await ask(inMade('git stash drop'), made);
 if (!judged.stdout.includes('"permissionDecision":"deny"')) {
   fail(`pre-tool-use-dispatch smoke expected the other entries to refuse, got:\n${judged.stdout}`);
 }
-process.stdout.write(
-  'pre-tool-use-dispatch smoke OK: twenty-two passes and eleven refusals, exit 0\n',
-);
+process.stdout.write('pre-tool-use-dispatch smoke OK: twenty passes and twelve refusals, exit 0\n');

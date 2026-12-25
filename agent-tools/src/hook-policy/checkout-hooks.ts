@@ -13,8 +13,6 @@ import { join } from 'node:path';
 export interface CheckoutHooks {
   /** The top of the checkout that holds `folder`, where a hook it keeps is not installed. */
   readonly checkoutLacking: (folder: string) => string | undefined;
-  /** The names staged in a checkout, from its top. */
-  readonly stagedNames: (checkout: string) => readonly string[] | undefined;
 }
 
 /** What {@link CheckoutHooks} is read from. */
@@ -49,14 +47,10 @@ export function checkoutHooksOf({ git, exists, husky }: HooksSources): CheckoutH
         exists(join(checkout, '.husky', hook)) && !exists(join(installed, hook));
       return HOOKS.some(isLacking) ? checkout : undefined;
     },
-    stagedNames: (checkout) =>
-      git(checkout, 'diff', '--cached', '--name-only', '--no-renames', '-z')
-        ?.split('\0')
-        .filter(Boolean),
   };
 }
 
-/** The time for one question: a line can ask four, and the guard has five seconds in all. */
+/** The time for one question: a line can ask one for each folder, and the guard has five seconds in all. */
 const GIT_TIMEOUT_MS = 1000;
 const MAX_OUTPUT_BYTES = 64 * 1024 * 1024;
 

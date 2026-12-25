@@ -2,7 +2,6 @@ import type { OptionSpec } from './argv-option-spec.js';
 import { collectInvocationArguments } from './argv-options.js';
 import { gitCommit } from './argv-tables-git-commits.js';
 import { gitPush, gitRevert } from './argv-tables-git.js';
-import type { CheckoutHooks } from './checkout-hooks.js';
 import { commandsOfLine, gitSubcommand, type PlacedCommand } from './command-place.js';
 import { commandOf, type CommandReading } from './command-reading.js';
 import type { CommandPlace } from './primary-branch-switch.js';
@@ -10,9 +9,9 @@ import type { BlockedPatternEntry } from './types.js';
 
 /**
  * Whether a command line commits or pushes with git in a checkout whose hooks
- * are not installed, where git would run none of its checks. A commit of what
- * the install itself is made from may be the mend that the install needs: it
- * passes with a note.
+ * are not installed, where git would run none of its checks. No commit is
+ * excepted: the install reads the files on disk, so a mend of the install is
+ * made there, the hooks are installed, and then it is committed.
  *
  * @packageDocumentation
  */
@@ -58,9 +57,6 @@ const RELIANCES: ReadonlyMap<string, Reliance> = new Map([
   ['push', { options: gitPush, without: [] }],
 ]);
 
-/** What the install or the hooks are made from, as git names it from the top of the checkout. */
-const MADE_FROM = /^(?:pnpm-lock\.yaml|pnpm-workspace\.yaml|\.husky\/.*|(?:.*\/)?package\.json)$/su;
-
 /** Whether `HUSKY=0` stands on a command, or on the one it is nested in. */
 function isSwitchedOff({ words, within }: PlacedCommand): boolean {
   return (
@@ -93,50 +89,28 @@ function reliantSubcommand(command: PlacedCommand): PlacedCommand | undefined {
   return isJudged ? sub : undefined;
 }
 
-/** A checkout whose hooks are not installed, and whether a line only commits a mend of the install there. */
-interface Unhooked {
-  readonly checkout: string;
-  readonly isMend: boolean;
-}
-
-/** The checkout that holds a folder, where its hooks are not installed; none where git does not say what a commit has staged. */
-function unhookedAt(folder: string, isCommit: boolean, hooks: CheckoutHooks): readonly Unhooked[] {
-  const checkout = hooks.checkoutLacking(folder);
-  if (checkout === undefined) {
-    return [];
-  }
-  const staged = isCommit ? hooks.stagedNames(checkout) : [];
-  return staged === undefined
-    ? []
-    : [{ checkout, isMend: staged.some((name) => MADE_FROM.test(name)) }];
-}
-
-/** The folders where a line runs such a command, each with whether all that it runs there is a commit. */
-function reliantFolders(line: string, start: string | undefined): ReadonlyMap<string, boolean> {
-  const isCommitAlone = new Map<string, boolean>();
-  for (const command of commandsOfLine(line, start).flat()) {
-    const sub = reliantSubcommand(command);
-    if (sub?.folder !== undefined) {
-      const before = isCommitAlone.get(sub.folder) ?? true;
-      isCommitAlone.set(sub.folder, before && sub.name === 'commit');
-    }
-  }
-  return isCommitAlone;
+/** The folders where a line runs such a command. */
+function reliantFolders(line: string, start: string | undefined): ReadonlySet<string> {
+  const folders = commandsOfLine(line, start)
+    .flat()
+    .map((command) => reliantSubcommand(command)?.folder)
+    .filter((folder) => folder !== undefined);
+  return new Set(folders);
 }
 
 /** The checkouts of a line whose hooks are not installed; each folder is asked about once. */
-function unhookedCheckouts(line: string, place: CommandPlace | undefined): readonly Unhooked[] {
+function unhookedCheckouts(line: string, place: CommandPlace | undefined): readonly string[] {
   const hooks = place?.hooks;
   return hooks === undefined
     ? []
-    : [...reliantFolders(line, place?.folder)].flatMap(([folder, isCommit]) =>
-        unhookedAt(folder, isCommit, hooks),
-      );
+    : [...reliantFolders(line, place?.folder)]
+        .map((folder) => hooks.checkoutLacking(folder))
+        .filter((checkout) => checkout !== undefined);
 }
 
-/** Whether some command of a line needs hooks that are not installed, and is no mend of the install. */
+/** Whether some command of a line needs hooks that are not installed. */
 export function hooksCannotRun(reading: CommandReading, place?: CommandPlace): boolean {
-  return unhookedCheckouts(reading.command, place).some(({ isMend }) => !isMend);
+  return unhookedCheckouts(reading.command, place).length > 0;
 }
 
 /** How to install the hooks of a checkout; its path is given only where a shell reads it as it stands. */
@@ -153,25 +127,11 @@ export function namingCheckout(
   place: CommandPlace | undefined,
 ): BlockedPatternEntry {
   const refused =
-    entry.match === 'hooks-cannot-run'
-      ? unhookedCheckouts(line, place).find(({ isMend }) => !isMend)
-      : undefined;
+    entry.match === 'hooks-cannot-run' ? unhookedCheckouts(line, place)[0] : undefined;
   return refused === undefined
     ? entry
     : {
         ...entry,
-        reappraisal: entry.reappraisal?.replace('<install>', () => installing(refused.checkout)),
+        reappraisal: entry.reappraisal?.replace('<install>', () => installing(refused)),
       };
-}
-
-/** The note on a commit that passes as the mend of an install; `undefined` for any other line. */
-export function unhookedMendNote(
-  line: string,
-  place: CommandPlace | undefined,
-): string | undefined {
-  const mend = unhookedCheckouts(line, place).find(({ isMend }) => isMend);
-  return mend === undefined
-    ? undefined
-    : '[hook-policy] The hooks of this checkout are not installed, so none runs on this commit of ' +
-        `what the install is made from. After it, ${installing(mend.checkout)}, and let the push run the checks.`;
 }

@@ -23,13 +23,10 @@ const decide = (command: string, told: Told = {}, folder?: string) => {
 const REFUSED = { kind: 'deny-bash-pattern', entry: { match: 'hooks-cannot-run' } };
 const PASSED = { kind: 'allow' };
 
-/** The words that the guard gives with its decision. */
+/** The words that the guard gives with a refusal. */
 function saidOf(command: string, told: Told): string | undefined {
   const decision = decide(command, told);
-  if (decision.kind === 'deny-bash-pattern') {
-    return decision.entry.reappraisal;
-  }
-  return decision.kind === 'allow' ? decision.note : undefined;
+  return decision.kind === 'deny-bash-pattern' ? decision.entry.reappraisal : undefined;
 }
 
 describe('a git command that runs hooks', () => {
@@ -115,48 +112,24 @@ describe('the checkout that the command acts in', () => {
   });
 });
 
-describe('a commit of what the install is made from', () => {
-  it.each([
-    'package.json\0',
-    'docs/a.md\0apps/é/package.json\0',
-    'a\nb/package.json\0',
-    'pnpm-lock.yaml\0',
-    'pnpm-workspace.yaml\0',
-    '.husky/pre-commit\0',
-    'moved.json\0package.json\0',
-  ])('passes with a note where git names %j as staged, and a push does not', (staged) => {
-    expect(saidOf('git commit -m x', { staged })).toContain('pnpm --dir "/lane" prepare');
-    expect(decide('git commit -m x', { staged })).toMatchObject(PASSED);
-    expect(decide('git push', { staged })).toMatchObject(REFUSED);
-    expect(decide('git commit -m x && git push', { staged })).toMatchObject(REFUSED);
-    expect(decide('git push; git commit -m x', { staged })).toMatchObject(REFUSED);
-  });
-
-  it.each(['', 'docs/package.json.md\0', 'docs/pnpm-lock.yaml\0', 'docs/.husky/a\0'])(
-    'refuses where git names %j',
+describe('a commit that holds a mend of the install', () => {
+  it.each(['package.json\0docs/a.md\0', 'package.json\0', '.husky/pre-commit\0', '', null])(
+    'is refused where git names %j as staged, and passes once the hooks are installed',
     (staged) => {
       expect(decide('git commit -m x', { staged })).toMatchObject(REFUSED);
+      expect(decide('git commit -m x', { staged, installed: ['pre-commit'] })).toStrictEqual(
+        PASSED,
+      );
     },
   );
-
-  it('leaves the decision to git where it does not say what is staged', () => {
-    expect(decide('git commit -m x', { staged: null })).toStrictEqual(PASSED);
-  });
 });
 
 describe('the way to install the hooks', () => {
-  const MEND = { staged: 'package.json\0' };
-
-  it.each([
-    ['refusal', 'git push', {}],
-    ['note', 'git commit -m x', MEND],
-  ])('gives the path of the checkout in the %s', (_, command, told) => {
-    expect(saidOf(command, { ...told, checkout: '/a lane' })).toContain(
-      'pnpm --dir "/a lane" prepare',
-    );
+  it.each(['git push', 'git commit -m x'])('gives the path of the checkout for %s', (command) => {
+    expect(saidOf(command, { checkout: '/a lane' })).toContain('pnpm --dir "/a lane" prepare');
   });
 
-  describe.each([
+  it.each([
     '/a"b',
     '/a$b',
     '/a`b',
@@ -166,15 +139,10 @@ describe('the way to install the hooks', () => {
     '/a\u001Bb',
     '/a\u202Eb',
     '/a\u2028b',
-  ])('for the path %j', (checkout) => {
-    it.each([
-      ['refusal', 'git push', {}],
-      ['note', 'git commit -m x', MEND],
-    ])('leaves it out of the %s', (_, command, told) => {
-      const said = saidOf(command, { ...told, checkout });
+  ])('leaves out the path %j', (checkout) => {
+    const said = saidOf('git push', { checkout });
 
-      expect(said).toContain('`pnpm prepare` at the top of that checkout');
-      expect(said).not.toContain(checkout);
-    });
+    expect(said).toContain('`pnpm prepare` at the top of that checkout');
+    expect(said).not.toContain(checkout);
   });
 });
