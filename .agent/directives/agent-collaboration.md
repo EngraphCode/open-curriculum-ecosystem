@@ -21,9 +21,7 @@ silently choosing one.
 
 This directive is grown by the `multi-agent-collaboration-protocol`. It
 installs vocabulary, the shared log, claims, schemas, durable closure history,
-short-lived `git` claims, advisory commit-queue order (a per-intent,
-machine-local store beside the claims file), sidebars, owner
-escalations, joint decisions, and WS5 evidence harvest. Details live in
+sidebars, owner escalations, joint decisions, and WS5 evidence harvest. Details live in
 [`collaboration-state-conventions.md`](../memory/operational/collaboration-state-conventions.md).
 
 ## Knowledge and Communication, Not Mechanical Refusals
@@ -50,8 +48,8 @@ Locks are the wrong tool for reasoning peers.
 
 Hot shared-state docs are not read-only. An active claim is a coordination
 signal, not a write-lock; read the current surface and write the lifecycle
-or handoff updates the work needs. The transaction helper plus commit
-queue make overlap visible and serializable. Recipe detail lives in
+or handoff updates the work needs. The transaction helper makes overlap
+visible and serializable. Recipe detail lives in
 [`collaboration-state-conventions.md`][state-conventions] §Write-Safety
 Contract.
 
@@ -83,7 +81,7 @@ sidebar for a short focused exchange, a joint decision when agents need a
 shared commitment with recorder or actor follow-through, and an owner
 escalation when peer agreement cannot resolve the block.
 
-On a shared primary the claims registry and the commit queue are the coordination; a direct
+Between seats that share a checkout, the claims registry is the coordination; a direct
 message goes only when the peer must act (a hold to release, a push that will block their edits
 for minutes), batched into one (the owner, 2026-10-11: "stop messaging every little to Shrew,
 they are concentrating on a different task").
@@ -116,14 +114,13 @@ agents closest to it; a Director routes the sidebar, it does not mediate it.
 
 **Commit-chain logistics go to the marshal.** When a super-linear coordination
 chain becomes visible — format-drift loops bouncing the pre-commit hook across
-agents, repeated commit-queue collisions, or peer-pause cascades — commit order,
-claim scarcity and gate scheduling go to the seat that holds the index, the
-commit marshal (PDR-077). The trigger is the symptom, not an agent count. With
-no marshal held, any agent observing the chain takes the responsibility by
-posting a shared-comms-log entry naming it and the symptom; its authority is
-bounded to pausing peers with deadlined comms events and queuing commits with
-commit-queue intents, two claimants settle it by sidebar, and the responsibility
-ends when the chain clears.
+agents, or peer-pause cascades — claim scarcity, gate scheduling and the running
+of git in a shared worktree go to the commit marshal (PDR-077). The trigger is
+the symptom, not an agent count. With no marshal held, any agent observing the
+chain takes the responsibility by posting a shared-comms-log entry naming it and
+the symptom; its authority is bounded to pausing peers with deadlined comms
+events, two claimants settle it by sidebar, and the responsibility ends when the
+chain clears.
 
 ### Coordination Surface Discipline
 
@@ -224,14 +221,12 @@ if a claim exists*. The companion
 [`register-active-areas-at-session-open`](../rules/register-active-areas-at-session-open.md)
 rule operationalises the consult-and-register half of the same tripwire.
 
-### c. Treat Commit as a Short-Lived Shared Transaction Surface
+### c. Commit in Your Own Worktree
 
-The git lock prevents repository corruption, but it does not communicate
-intent or queue order before agents race the shared index and `HEAD`. Use the
-commit skill: enqueue the intended bundle, open a short-lived
-`git:index/head` claim, verify the exact staged bundle, then close the claim
-after success, failure, or abort. This is awareness, ordering, and
-auditability, not a mechanical lock.
+Use the [commit skill](../skills/change-custody/commit/SKILL-CANONICAL.md). Each
+lane commits by path in its own worktree, with an index of its own. The primary
+checkout receives no commit. In the coordination worktree one seat at a time runs
+git ([`coordination-branch-rotation`](../rules/coordination-branch-rotation.md), Action 5).
 
 Peer-pair review is not commit authorship: implementers own staging/commit;
 reviewers gate by verdict.
@@ -239,10 +234,10 @@ reviewers gate by verdict.
 The load-bearing coordination rules are explicit pathspec staging and commit,
 whole-tree hook respect, durable `.agent` state when it belongs to the current
 bundle, and a peer-claim re-read after helper-mediated state writes. Operational
-recipes live in [`stage-by-explicit-pathspec`][stage-by-explicit-pathspec],
-[lifecycle][lifecycle] §Commit Queue, and the [channel card][channels-card].
+recipes live in [`stage-by-explicit-pathspec`][stage-by-explicit-pathspec] and
+the [channel card][channels-card].
 When gatekeeper, marshal, and implementer are different agents, each verifies
-the named gate evidence and exact pathspec immediately before the commit window.
+the named gate evidence and exact pathspec immediately before the commit.
 Once the hook runs, that hook output is the authority for the attempt; older
 independent probes are diagnostic context, not an override.
 
@@ -351,9 +346,8 @@ agent liveness is the F-44 "freshness ≠ liveness" SAFETY bug. A claim itself i
 consolidation noise, not blockers.
 
 The claimed **area is a durable, repo-relative, topology-independent identity** —
-which is why claims key on `areas` while file-level mechanical coordination (the
-shared single-checkout index) belongs to the **commit queue**, which keys on
-files. One area-claim therefore serves both permanent topologies — multiple
+which is why claims key on `areas`. One area-claim therefore serves both
+permanent topologies — multiple
 agents in one checkout, and multiple agents in separate worktrees — because the
 shared durable artefact is the same in both. Never regress the identity to
 copies: claiming files by absolute worktree path makes the claim
@@ -382,7 +376,7 @@ parallel-session coordination overhead beyond the single-write seed.
 ## Conversations as Knowledge-Loop Inputs
 
 Shared-communication-log entries, active and closed claim entries,
-commit-queue entries, decision-thread files, sidebar entries, joint-decision
+decision-thread files, sidebar entries, joint-decision
 entries, and escalation case files are durable evidence alongside the field notes.
 Refinements to this directive or to the collaboration-state schemas cite
 entries from those surfaces directly. Lessons graduate via the standard
@@ -425,9 +419,7 @@ parallel agent sessions inside a 48-hour window (Frodo prettier
 motivated this directive. The pattern is captured at
 [`parallel-track-pre-commit-gate-coupling`][founding-pattern]; new
 instances surface in `field-notes.md` and feed
-WS5's seed harvest. Commit-window claims apply the same lesson to the
-narrower git transaction surface: expose intent and queue order before
-staging or commit.
+WS5's seed harvest.
 
 ## Foundation Alignment
 
