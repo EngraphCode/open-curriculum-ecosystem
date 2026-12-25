@@ -4,6 +4,14 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — a session starts with two directives
+
+- **The change.** `practice.md`, `practice-bootstrap.md` and the rule `field-notes-always-active`:
+  the field notes and the distilled lessons are searched when needed, and not read at the start.
+- **Why.** The owner agreed to a shorter start if no task went worse with it. A trial saw no loss in
+  four tasks, and its starts were about 71,000 tokens lighter. It could show a gross loss only.
+- **What a receiving repo does.** Adopt the texts together with its skill for starting a session.
+
 ## [open-curriculum-ecosystem] 2026-12-25 — every experiment's design is reviewed, then signed
 
 - **The change.** The rule `fleet-design-review-before-expensive-fleets`: a fleet that is an
