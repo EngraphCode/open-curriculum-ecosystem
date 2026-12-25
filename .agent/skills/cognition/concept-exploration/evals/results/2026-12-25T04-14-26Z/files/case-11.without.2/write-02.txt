@@ -1,0 +1,32 @@
+The file `log.md` as this run left it:
+
+# Log
+
+## 3 November
+
+Wren's first list. A line with a tab after the dash was left out. Tabs are now read as spaces.
+
+## 10 November
+
+Wren's second list. Times inside a fence were taken for ours. What stands between two fences is now passed over.
+
+## 17 November
+
+Wren's third list. Items that begin with a star or a plus were left out. They are now read. For a day this took a line
+in bold for an item, and the sign had no Saturday. Two families stood at the door at eight.
+
+## 24 November
+
+Wren's fourth list, about the change of the 17th. A star now counts only with a space after it.
+
+## 1 December
+
+Wren's fifth list. A day in bold was left out. The two stars on each side are now taken off.
+
+## 8 December
+
+Wren's sixth list: a day in two words, two kinds of fence, bold with underscores, numbered items. The first was wrong on
+the real sign, which had no bank holidays. The others came up only in pages made up for the test: we make the page
+ourselves, out of `data/times.json`. The sign now reads that file, and the code that read the times back out of the page
+is gone, with the fixes of the earlier lists. A change to the file now reaches the sign without waiting for the night.
+Not run yet.
