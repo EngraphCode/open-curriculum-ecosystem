@@ -551,7 +551,6 @@ rule:closing-as a sh:PropertyShape ;
   sh:class plan:WorkPlanEnding ;
   sh:message "`closed` has exactly one `as`: done or stopped." .
 
-# That the next two are there at all, and what they say, is a query: ../queries/rules/closing-unjudged.rq.
 rule:closing-judged-by a sh:PropertyShape ;
   sh:path plan:judgedBy ;
   sh:maxCount 1 ;

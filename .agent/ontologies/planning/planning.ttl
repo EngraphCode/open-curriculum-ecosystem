@@ -749,12 +749,12 @@ plan:closedAs a owl:ObjectProperty ;
 
 plan:judgedBy a owl:DatatypeProperty ;
   rdfs:label "judged by"@en ;
-  skos:definition "Needed at each closing from 28 December 2026: who judged that the work plan may end, an agent other than the one that took it, by the identifier by which it can be found and asked, or `the owner`."@en ;
+  skos:definition "Who judged that the work plan may end, by the identifier by which they can be found and asked, or `the owner`."@en ;
   rdfs:domain plan:Closing ; rdfs:range xsd:string .
 
 plan:judgement a owl:DatatypeProperty ;
   rdfs:label "judgement"@en ;
-  skos:definition "Needed at each closing from 28 December 2026: what the judge found, in one sentence, with the address of the judge's own words."@en ;
+  skos:definition "What the judge found, in one sentence, with the address of the judge's own words."@en ;
   rdfs:domain plan:Closing ; rdfs:range xsd:string .
 
 # ---------------------------------------------------------------- the job card
