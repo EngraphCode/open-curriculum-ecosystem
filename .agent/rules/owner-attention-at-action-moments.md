@@ -96,8 +96,8 @@ When the agent IS at an action-moment, make it observable:
   awaiting the code-owner, a blocker needing a decision, a long task
   finished), send the notification. The owner counts as here only when
   `pnpm --silent agent-tools:presence` prints `here`: run it at the moment
-  you need the answer, since it goes stale in minutes. The printed word is the
-  answer: `away` and `unknown` also end with an exit code other than 0, which
+  you need the answer, since it goes stale in minutes. Read the printed word, not
+  the exit code: `away` and `unknown` also end with one other than 0, which
   is no failure. Where it prints `unknown`, or cannot run at all, only a
   *recent actual owner message* counts: they are away if they have typed
   nothing for fifteen minutes, or write from another device. Whatever it

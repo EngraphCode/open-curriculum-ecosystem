@@ -49,8 +49,8 @@ description: "Ground a session before it works: the reading order, the live stat
 9. **When they write, answer them before you do anything else**, and put the answer first. A
    question from them is not an instruction or a permission.
 10. **When they say stop, pause or hold, stop at once**: finish, commit, push and post nothing
-    first, and end every watcher, loop and agent that you started. Then tell them, in one message, what is
-    unfinished or stands only on this computer. If they named one thing, stop that and go on with the
+    first, and end every watcher, loop and agent that you started. Then say in one message what is
+    unfinished or only on this computer, unless they asked for a cold pause or for silence. If they named one thing, stop that and go on with the
     rest. Only they lift it: no timer, scheduled prompt or other agent does. Their own start of this skill lifts
     it, unless they say that it remains.
 11. **Their permission covers the one act, pull request or session they named**, unless they say it
