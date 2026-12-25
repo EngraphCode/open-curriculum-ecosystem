@@ -92,6 +92,8 @@ describe('canonical policy: the branch of the primary checkout', () => {
     'GIT_TRACE=1 timeout 60 git switch topic',
     'lockf -k a.lock git switch topic',
     'lockf -k a.lock cd /lane; git switch topic',
+    'lockf a.lock env cd /lane; git switch topic',
+    'lockf a.lock /usr/bin/cd /lane; git switch topic',
     'git fetch origin && git switch topic; git status',
     'if git switch topic; then ls; fi',
     '(git switch topic)',

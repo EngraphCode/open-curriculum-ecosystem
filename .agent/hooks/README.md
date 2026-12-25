@@ -437,11 +437,13 @@ has no effect.
 kind that the build does not know, a command that passes carries a note, for the
 person and the agent: which kinds those are, in which checkout, and the command
 that ends it, `pnpm agent-tools:build` there. In a checkout that others share, tell
-the coordinator, who says who builds. The command is judged by every other entry,
-and is never refused for this reason. The note is given once to each session, for
-each build and set of kinds: `.claude/logs/guard-unjudged-kinds.json` in that checkout
-keeps the sessions told, and starts afresh when the build or the kinds change. Where
-the hook's input names no `session_id`, each such command carries it.
+the coordinator, who says who builds. An entry of such a kind is matched by its
+pattern's words alone, every other entry is judged as usual, and being out of date
+refuses nothing by itself. The note is given once to each session, for each build and
+set of kinds: `.claude/logs/guard-unjudged-kinds.json` in that checkout keeps the
+sessions told, and starts afresh when the build or the kinds change. Two sessions told
+at the same moment may leave one to be told again. Where the hook's input names no
+`session_id`, or something else stands in that file's place, each such command carries it.
 
 A guard answers in one of two ways when it runs cleanly, both with exit 0. A
 refusal is one JSON line on stdout with `permissionDecision: "deny"` and its

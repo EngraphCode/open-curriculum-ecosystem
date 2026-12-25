@@ -1,5 +1,14 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -30,7 +39,7 @@ import { hermeticGitEnv } from './hermetic-git-env';
  *
  * With a kind in the made checkout's policy that the build does not know, a pass carries one note, once
  * for each session, and each time where no session is named;
- * where the marker cannot be written, commands pass and are refused as before.
+ * where the marker is a link, or cannot be written, commands pass and are refused as before.
  */
 
 const BENIGN = JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'echo smoke' } });
@@ -189,6 +198,16 @@ await expectToldOfNewerKind();
 for (const session of ['one', 'two']) {
   await expectPass(`the build, once session ${session} is told`, build(session), made);
 }
+const marker = join(made, '.claude/logs/guard-unjudged-kinds.json');
+const linked = join(made, 'linked.json');
+renameSync(marker, linked);
+symlinkSync(linked, marker);
+const before = readFileSync(linked, 'utf8');
+await expectToldOfNewerKind('one');
+await expectToldOfNewerKind('three');
+if (readFileSync(linked, 'utf8') !== before) {
+  fail('pre-tool-use-dispatch smoke expected what the marker links to unchanged');
+}
 rmSync(join(made, '.claude'), { recursive: true });
 writeFileSync(join(made, '.claude'), 'no folder');
 await expectToldOfNewerKind('one');
@@ -196,4 +215,6 @@ const judged = await ask(inMade('git stash drop'), made);
 if (!judged.stdout.includes('"permissionDecision":"deny"')) {
   fail(`pre-tool-use-dispatch smoke expected the other entries to refuse, got:\n${judged.stdout}`);
 }
-process.stdout.write('pre-tool-use-dispatch smoke OK: twenty passes and eleven refusals, exit 0\n');
+process.stdout.write(
+  'pre-tool-use-dispatch smoke OK: twenty-two passes and eleven refusals, exit 0\n',
+);

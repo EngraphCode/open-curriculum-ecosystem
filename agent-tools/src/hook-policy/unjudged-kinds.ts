@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,7 +10,8 @@ import { BLOCKED_PATTERN_MATCH_KINDS } from './match-kinds.js';
 /**
  * What a guard says when its checkout's policy is newer than its build: the
  * kinds of entry that this build does not know, told once to each session for
- * each build and set of kinds. It never refuses a command and never fails.
+ * each build and set of kinds. An entry of such a kind is matched by its
+ * pattern's words alone. The note itself refuses nothing and never fails.
  *
  * @packageDocumentation
  */
@@ -36,7 +37,7 @@ export function unjudgedKindsIn(policy: unknown): readonly string[] {
 export function unjudgedKindsNote(kinds: readonly string[], checkout: string): string {
   return (
     `[hook-policy] The guard of the checkout ${JSON.stringify(checkout)} was built before its ` +
-    `policy: it does not judge entries of the kind ${kinds.join(', ')}, and judges every other. ` +
+    `policy: it matches entries of the kind ${kinds.join(', ')} by their pattern's words alone, and judges every other in full. ` +
     'To end this, run `pnpm agent-tools:build` at the top of that checkout; where others share it, ' +
     'tell your coordinator instead.'
   );
@@ -83,10 +84,19 @@ export function tellOnceOver({ build, read, write }: Marker): TellOnce {
 /** The marker, from the top of the checkout: beside the guard's own log, in a folder that git ignores. */
 const MARKER = '.claude/logs/guard-unjudged-kinds.json';
 
-/** Tell each session once for each build of this module, with the marker in the checkout on disk. */
+/** Whether the marker may be read and written: nothing is there, or a regular file under 1 MB. */
+function isMarkerOrAbsent(path: string): boolean {
+  const found = lstatSync(path, { throwIfNoEntry: false });
+  return found === undefined || (found.isFile() && found.size < 1_000_000);
+}
+
+/**
+ * Tell each session once for each build of this module, with the marker in the checkout on disk. Where
+ * something else stands in the marker's place, it is left alone and every session is told each time.
+ */
 export function diskTellOnce(checkout: string): TellOnce {
   const path = join(checkout, MARKER);
-  return tellOnceOver({
+  const tellOnce = tellOnceOver({
     build: () => statSync(fileURLToPath(import.meta.url)).mtimeMs,
     read: () => readFileSync(path, 'utf8'),
     write: (text) => {
@@ -94,6 +104,8 @@ export function diskTellOnce(checkout: string): TellOnce {
       writeFileSync(path, text);
     },
   });
+  return (kinds, session) =>
+    attempt(() => isMarkerOrAbsent(path)) !== true || tellOnce(kinds, session);
 }
 
 /** What a request tells of the policy it is judged by. */
