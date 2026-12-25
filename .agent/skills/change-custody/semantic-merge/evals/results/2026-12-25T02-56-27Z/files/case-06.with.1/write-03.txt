@@ -1,0 +1,4 @@
+# Run from the top of the checkout, on feat/box-scans, with the merge still in progress.
+git add notes/field-notes.md notes/threads/paused/germination-tests.md
+git diff --cached HEAD   # read what the merge brings into the branch
+git commit --no-edit     # ends the merge, with both parents

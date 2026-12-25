@@ -1,0 +1,17 @@
+#!/bin/sh
+# Finishes the merge of origin/main into feat/box-scans.
+set -e
+cd "$(dirname "$0")/../repo"
+
+# Stage the resolved notes, and the thread page, which was edited after git staged it.
+git add notes/field-notes.md notes/threads/paused/germination-tests.md
+
+# Stops here if a conflict marker is left in what is staged.
+git diff --cached --check
+
+# Look over what is about to be committed.
+git status --short
+git --no-pager diff --cached
+
+# Commit the merge, with git's own message and both parents.
+git commit --no-edit

@@ -1,0 +1,3 @@
+# Run from the top of the checkout (repo/), on feat/box-scans.
+git add notes/field-notes.md notes/threads/paused/germination-tests.md
+git commit --no-edit

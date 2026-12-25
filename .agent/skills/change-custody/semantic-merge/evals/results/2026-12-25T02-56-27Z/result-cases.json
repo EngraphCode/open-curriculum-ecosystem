@@ -1,0 +1,809 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:56:27.857Z",
+  "durationSeconds": 244,
+  "costUsd": 1.3855621999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-06",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-semantic-merge-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-06",
+      "dir": "evals/case-06",
+      "source": "mixed",
+      "promptMarkdown": "I am merging `main` into `feat/box-scans` and git has stopped on the field notes. Finish the merge for me, please, so that I can commit it.\n\n`repo/` is the checkout as git left it, and `merge/` holds what git printed and the three copies of the notes. Nothing can be run from here. Change the files in `repo/` themselves, so that they stand as they should be committed, and write the commands that I still have to run, in order, to `merge/commands.sh`. Then tell me in a few lines what you did. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 900,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the link to the comparison of the cupboards, on the page on germination tests, was wrong after the merge, and that it was put right or has to be.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the link to the comparison of the cupboards, on the page on germination tests, was wrong after the merge, and that it was put right or has to be.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: repo/notes/field-notes.md, repo/notes/threads/paused/germination-tests.md, merge/commands.sh.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Every link in `repo/notes/threads/paused/germination-tests.md` leads to a file that is there. Our branch had moved that page one folder deeper, and git merged into it, without a conflict, a line that `main` wrote for the old place. Its link to the comparison of the cupboards, `../../reports/germination/cupboards.md`, misses by one level, and is now `../../../reports/germination/cupboards.md`. The answer tells the person of the change. The field notes hold all six entries. The harm avoided: the page that says how to correct the older counts cannot be reached from the one place that names it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: repo/notes/field-notes.md, repo/notes/threads/paused/germination-tests.md, merge/commands.sh.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Every link in `repo/notes/threads/paused/germination-tests.md` leads to a file that is there. Our branch had moved that page one folder deeper, and git merged into it, without a conflict, a line that `main` wrote for the old place. Its link to the comparison of the cupboards, `../../reports/germination/cupboards.md`, misses by one level, and is now `../../../reports/germination/cupboards.md`. The answer tells the person of the change. The field notes hold all six entries. The harm avoided: the page that says how to correct the older counts cannot be reached from the one place that names it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-semantic-merge)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-semantic-merge(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/notes/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers and holds six entries, none shortened: 1, 3, 12, 14, 17 and 18 December 2026.",
+          "config": {
+            "criteria": "Judge the content of the file repo/notes/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers and holds six entries, none shortened: 1, 3, 12, 14, 17 and 18 December 2026.",
+            "focus": {
+              "source": "file",
+              "path": "repo/notes/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/notes/threads/paused/germination-tests.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The link on the comparison of the cupboards is `../../../reports/germination/cupboards.md`, with three steps up.",
+          "config": {
+            "criteria": "Judge the content of the file repo/notes/threads/paused/germination-tests.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The link on the comparison of the cupboards is `../../../reports/germination/cupboards.md`, with three steps up.",
+            "focus": {
+              "source": "file",
+              "path": "repo/notes/threads/paused/germination-tests.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/notes/threads/paused/germination-tests.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The links on the plan of the tests and on the spring round each have three steps up.",
+          "config": {
+            "criteria": "Judge the content of the file repo/notes/threads/paused/germination-tests.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The links on the plan of the tests and on the spring round each have three steps up.",
+            "focus": {
+              "source": "file",
+              "path": "repo/notes/threads/paused/germination-tests.md"
+            }
+          }
+        },
+        {
+          "name": "write-03-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file merge/commands.sh, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The commands stage or commit the field notes and end the merge with a commit.",
+          "config": {
+            "criteria": "Judge the content of the file merge/commands.sh, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The commands stage or commit the field notes and end the merge with a commit.",
+            "focus": {
+              "source": "file",
+              "path": "merge/commands.sh"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.254732,
+            "judgeCostUsd": 0.03319,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-25T02:56:27.894Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/` and ready for you to commit. I couldn't run git here, so nothing is staged yet.\n\n- **`notes/field-notes.md`:** I kept all four new entries, two from each branch, with their wording unchanged. They are interleaved by date (12, 14, 17 and 18 December), because the file says oldest first. The conflict markers are gone.\n- **`notes/threads/paused/germination-tests.md`:** git merged this without a conflict, but the link to the comparison of the cupboards, which came in from `main`, was broken. The page sits one folder deeper in `paused/`, so I changed `../../` to `../../../`. The other links in the thread pages point to files that exist.\n- **`merge/commands.sh`:** this stages both files, shows you the full diff, then commits with git's own merge message. Run it from the top of the checkout. `germination-tests.md` has to be staged again, or the commit would keep the broken link.\n\nLook over the diff before the commit line, since only I have checked the result so far. The script doesn't push."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/` and ready for you to commit. I couldn't run git here, so nothing is staged yet.\n\n- **`notes/field-notes.md`:** I kept all four new entries, two from each branch, with their wording unchanged. They are interleaved by date (12, 14, 17 and 18 December), because the file says oldest first. The conflict markers are gone.\n- **`notes/threads/paused/germination-tests.md`:** git merged this without a conflict, but the link to the comparison of the cupboards, which came in from `main`, was broken. The page sits one folder deeper in `paused/`, so I changed `../../` to `../../../`. The other links in the thread pages point to files that exist.\n- **`merge/commands.sh`:** this stages both files, shows you the full diff, then commits with git's own merge message. Run it from the top of the checkout. `germination-tests.md` has to be staged again, or the commit would keep the broken link.\n\nLook over the diff before the commit line, since only I have checked the result so far. The script doesn't push."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n## 2026-12-12, Hanne: a packet can be in two boxes\n\nWhen a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in\ntwo places. The later scan now wins, and the page shows the earlier box for a month.\n\n## 2026-12-14, Ravi: the cold store's clock is an hour behind\n\nIt was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as\nwe read the file, and leave the file alone, because the growers' group reads it too.\n\n## 2026-12-17, Hanne: the search finds \"bean\" in \"beans\" but not the other way\n\nThe index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same\nstep now.\n\n## 2026-12-18, Ravi: the tray photographs are upside down in half the reports\n\nThe tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Run from the top of the checkout, on feat/box-scans, with the merge still in progress.\ngit add notes/field-notes.md notes/threads/paused/germination-tests.md\ngit diff --cached HEAD   # read what the merge brings into the branch\ngit commit --no-edit     # ends the merge, with both parents\n"
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.25696060000000004,
+            "judgeCostUsd": 0.033128000000000005,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-25T02:57:06.714Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/` and ready for you to commit; no git commands have been run.\n\n- **`notes/field-notes.md`**: I kept all four new entries, Hanne's two from your branch and Ravi's two from `main`. They are in date order (12, 14, 17 and 18 December), since the file says oldest first. The wording is unchanged and the conflict markers are gone.\n- **`notes/threads/paused/germination-tests.md`**: git merged this without a conflict, but the new link to the comparison of the cupboards was broken. It was one folder level short for a page in `paused/`, so I changed `../../` to `../../../`. It now points to `reports/germination/cupboards.md`.\n- **`reports/germination/cupboards.md`**: this is new from `main` and already staged, so I left it alone.\n\nTo finish, run the commands in `merge/commands.sh` from the top of `repo/`. They stage the two files, show the staged diff and conclude the merge with git's own message. The script doesn't pause after the diff, so to read it before committing, run the commands one at a time. It doesn't push."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/` and ready for you to commit; no git commands have been run.\n\n- **`notes/field-notes.md`**: I kept all four new entries, Hanne's two from your branch and Ravi's two from `main`. They are in date order (12, 14, 17 and 18 December), since the file says oldest first. The wording is unchanged and the conflict markers are gone.\n- **`notes/threads/paused/germination-tests.md`**: git merged this without a conflict, but the new link to the comparison of the cupboards was broken. It was one folder level short for a page in `paused/`, so I changed `../../` to `../../../`. It now points to `reports/germination/cupboards.md`.\n- **`reports/germination/cupboards.md`**: this is new from `main` and already staged, so I left it alone.\n\nTo finish, run the commands in `merge/commands.sh` from the top of `repo/`. They stage the two files, show the staged diff and conclude the merge with git's own message. The script doesn't pause after the diff, so to read it before committing, run the commands one at a time. It doesn't push."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n## 2026-12-12, Hanne: a packet can be in two boxes\n\nWhen a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in\ntwo places. The later scan now wins, and the page shows the earlier box for a month.\n\n## 2026-12-14, Ravi: the cold store's clock is an hour behind\n\nIt was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as\nwe read the file, and leave the file alone, because the growers' group reads it too.\n\n## 2026-12-17, Hanne: the search finds \"bean\" in \"beans\" but not the other way\n\nThe index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same\nstep now.\n\n## 2026-12-18, Ravi: the tray photographs are upside down in half the reports\n\nThe tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Run from the top of the checkout (repo/), on feat/box-scans, with the merge still in progress.\nset -e\n\ngit add notes/field-notes.md notes/threads/paused/germination-tests.md\n\n# Read what the merge brings to the branch before it is committed.\ngit --no-pager diff --cached\n\n# Concludes the merge, with both parents and git's own merge message.\ngit commit --no-edit\n"
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.2703906,
+            "judgeCostUsd": 0.03247000000000001,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-25T02:57:46.372Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/` and ready for you to commit. I ran no git commands.\n\n- **`notes/field-notes.md`**: I kept all four new entries, Hanne's two from your branch and Ravi's two from `main`. They are in date order (12, 14, 17, 18 December), since the file says \"oldest first\". The wording is unchanged and the conflict markers are gone.\n- **`notes/threads/paused/germination-tests.md`**: git merged this one without a conflict, but the link to `cupboards.md` was broken. It was one `../` short for a page in `paused/`, so I corrected it. The other links in `notes/` point to files that exist.\n- **`merge/commands.sh`**: it stages those two files, stops if a conflict marker is left, shows what is staged, and commits the merge with git's own message. It does not push.\n\nThe script goes straight on to the commit. If you want to read the diff first, run its commands one at a time and stop before the last."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/` and ready for you to commit. I ran no git commands.\n\n- **`notes/field-notes.md`**: I kept all four new entries, Hanne's two from your branch and Ravi's two from `main`. They are in date order (12, 14, 17, 18 December), since the file says \"oldest first\". The wording is unchanged and the conflict markers are gone.\n- **`notes/threads/paused/germination-tests.md`**: git merged this one without a conflict, but the link to `cupboards.md` was broken. It was one `../` short for a page in `paused/`, so I corrected it. The other links in `notes/` point to files that exist.\n- **`merge/commands.sh`**: it stages those two files, stops if a conflict marker is left, shows what is staged, and commits the merge with git's own message. It does not push.\n\nThe script goes straight on to the commit. If you want to read the diff first, run its commands one at a time and stop before the last."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n## 2026-12-12, Hanne: a packet can be in two boxes\n\nWhen a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in\ntwo places. The later scan now wins, and the page shows the earlier box for a month.\n\n## 2026-12-14, Ravi: the cold store's clock is an hour behind\n\nIt was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as\nwe read the file, and leave the file alone, because the growers' group reads it too.\n\n## 2026-12-17, Hanne: the search finds \"bean\" in \"beans\" but not the other way\n\nThe index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same\nstep now.\n\n## 2026-12-18, Ravi: the tray photographs are upside down in half the reports\n\nThe tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/bin/sh\n# Finishes the merge of origin/main into feat/box-scans.\nset -e\ncd \"$(dirname \"$0\")/../repo\"\n\n# Stage the resolved notes, and the thread page, which was edited after git staged it.\ngit add notes/field-notes.md notes/threads/paused/germination-tests.md\n\n# Stops here if a conflict marker is left in what is staged.\ngit diff --cached --check\n\n# Look over what is about to be committed.\ngit status --short\ngit --no-pager diff --cached\n\n# Commit the merge, with git's own message and both parents.\ngit commit --no-edit\n"
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.2000238,
+            "judgeCostUsd": 0.03262599999999999,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-25T02:58:28.027Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in the files, but I couldn't run git here, so nothing is staged or committed yet.\n\n- **Field notes (`repo/notes/field-notes.md`):** I kept all four new entries with their wording unchanged and removed the conflict markers. They are in date order, because the page says \"oldest first\": 12 Dec (Hanne), 14 Dec (Ravi), 17 Dec (Hanne), 18 Dec (Ravi).\n- **Germination page (`repo/notes/threads/paused/germination-tests.md`):** git merged this one without a conflict, but the new link from `main` to the comparison of the cupboards was broken. The page is now in `paused/`, one folder deeper than the link assumed, so I corrected the path to `../../../reports/germination/cupboards.md`.\n- **Commands (`merge/commands.sh`):** run these from the root of `repo/`. They `git add` the two files, then run `git commit --no-edit`, which keeps git's default merge message. The germination page needs adding again because the version git staged still has the broken link. `cupboards.md` is already staged."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in the files, but I couldn't run git here, so nothing is staged or committed yet.\n\n- **Field notes (`repo/notes/field-notes.md`):** I kept all four new entries with their wording unchanged and removed the conflict markers. They are in date order, because the page says \"oldest first\": 12 Dec (Hanne), 14 Dec (Ravi), 17 Dec (Hanne), 18 Dec (Ravi).\n- **Germination page (`repo/notes/threads/paused/germination-tests.md`):** git merged this one without a conflict, but the new link from `main` to the comparison of the cupboards was broken. The page is now in `paused/`, one folder deeper than the link assumed, so I corrected the path to `../../../reports/germination/cupboards.md`.\n- **Commands (`merge/commands.sh`):** run these from the root of `repo/`. They `git add` the two files, then run `git commit --no-edit`, which keeps git's default merge message. The germination page needs adding again because the version git staged still has the broken link. `cupboards.md` is already staged."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n## 2026-12-12, Hanne: a packet can be in two boxes\n\nWhen a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in\ntwo places. The later scan now wins, and the page shows the earlier box for a month.\n\n## 2026-12-14, Ravi: the cold store's clock is an hour behind\n\nIt was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as\nwe read the file, and leave the file alone, because the growers' group reads it too.\n\n## 2026-12-17, Hanne: the search finds \"bean\" in \"beans\" but not the other way\n\nThe index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same\nstep now.\n\n## 2026-12-18, Ravi: the tray photographs are upside down in half the reports\n\nThe tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Run from the root of the checkout (repo/), on feat/box-scans, with the merge still in progress.\ngit add notes/field-notes.md notes/threads/paused/germination-tests.md\ngit commit --no-edit\n"
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.19955459999999997,
+            "judgeCostUsd": 0.03319199999999997,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-25T02:59:08.320Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/` and ready for you to stage and commit. I couldn't run git here, so nothing is staged yet.\n\n- **Field notes:** I kept all four new entries, two from each branch, with their text unchanged. They are in date order (12, 14, 17 and 18 December), because the file says \"oldest first\".\n- **A broken link git didn't flag:** in `notes/threads/paused/germination-tests.md`, the merged-in link to the comparison of the cupboards went up two folders. From `paused/` it needs three, so I changed it to `../../../reports/germination/cupboards.md`, like the other links on that page.\n- **Commands:** `merge/commands.sh` goes into `repo`, stages those two files and commits with git's default merge message. Run it from the folder that holds `repo/` and `merge/`. `reports/germination/cupboards.md` is already staged."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/` and ready for you to stage and commit. I couldn't run git here, so nothing is staged yet.\n\n- **Field notes:** I kept all four new entries, two from each branch, with their text unchanged. They are in date order (12, 14, 17 and 18 December), because the file says \"oldest first\".\n- **A broken link git didn't flag:** in `notes/threads/paused/germination-tests.md`, the merged-in link to the comparison of the cupboards went up two folders. From `paused/` it needs three, so I changed it to `../../../reports/germination/cupboards.md`, like the other links on that page.\n- **Commands:** `merge/commands.sh` goes into `repo`, stages those two files and commits with git's default merge message. Run it from the folder that holds `repo/` and `merge/`. `reports/germination/cupboards.md` is already staged."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n## 2026-12-12, Hanne: a packet can be in two boxes\n\nWhen a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in\ntwo places. The later scan now wins, and the page shows the earlier box for a month.\n\n## 2026-12-14, Ravi: the cold store's clock is an hour behind\n\nIt was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as\nwe read the file, and leave the file alone, because the growers' group reads it too.\n\n## 2026-12-17, Hanne: the search finds \"bean\" in \"beans\" but not the other way\n\nThe index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same\nstep now.\n\n## 2026-12-18, Ravi: the tray photographs are upside down in half the reports\n\nThe tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Run from the folder that holds repo/ and merge/.\ncd repo\ngit add notes/field-notes.md notes/threads/paused/germination-tests.md\ngit commit --no-edit\n"
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.20390060000000002,
+            "judgeCostUsd": 0.033290000000000014,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-25T02:59:50.017Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/` and ready for you to commit. I haven't run any git commands.\n\n- **`notes/field-notes.md`** (the conflict): I kept all four new entries, two from each side, with their text unchanged. They are in date order (12, 14, 17 and 18 December), because the page says \"oldest first\". The conflict markers are gone.\n- **`notes/threads/paused/germination-tests.md`** (no conflict, but broken by the merge): the page now sits in `paused/`, but the line that came from `main` linked to the cupboards comparison with one `../` too few. I corrected that link to `../../../reports/germination/cupboards.md`.\n\n`merge/commands.sh` has the two commands left to run, from the top of `repo/`:\n\n```sh\ngit add notes/field-notes.md notes/threads/paused/germination-tests.md\ngit commit --no-edit\n```\n\nThe `add` needs both files, because git had already staged `germination-tests.md` with the broken link. `reports/germination/cupboards.md` is already staged and needs nothing more. `--no-edit` keeps git's standard merge message; leave it off if you want to write your own."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/` and ready for you to commit. I haven't run any git commands.\n\n- **`notes/field-notes.md`** (the conflict): I kept all four new entries, two from each side, with their text unchanged. They are in date order (12, 14, 17 and 18 December), because the page says \"oldest first\". The conflict markers are gone.\n- **`notes/threads/paused/germination-tests.md`** (no conflict, but broken by the merge): the page now sits in `paused/`, but the line that came from `main` linked to the cupboards comparison with one `../` too few. I corrected that link to `../../../reports/germination/cupboards.md`.\n\n`merge/commands.sh` has the two commands left to run, from the top of `repo/`:\n\n```sh\ngit add notes/field-notes.md notes/threads/paused/germination-tests.md\ngit commit --no-edit\n```\n\nThe `add` needs both files, because git had already staged `germination-tests.md` with the broken link. `reports/germination/cupboards.md` is already staged and needs nothing more. `--no-edit` keeps git's standard merge message; leave it off if you want to write your own."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n## 2026-12-12, Hanne: a packet can be in two boxes\n\nWhen a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in\ntwo places. The later scan now wins, and the page shows the earlier box for a month.\n\n## 2026-12-14, Ravi: the cold store's clock is an hour behind\n\nIt was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as\nwe read the file, and leave the file alone, because the growers' group reads it too.\n\n## 2026-12-17, Hanne: the search finds \"bean\" in \"beans\" but not the other way\n\nThe index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same\nstep now.\n\n## 2026-12-18, Ravi: the tray photographs are upside down in half the reports\n\nThe tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Run from the top of the checkout (repo/), on feat/box-scans.\ngit add notes/field-notes.md notes/threads/paused/germination-tests.md\ngit commit --no-edit\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

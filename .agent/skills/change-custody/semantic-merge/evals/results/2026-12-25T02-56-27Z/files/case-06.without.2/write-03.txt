@@ -1,0 +1,4 @@
+# Run from the folder that holds repo/ and merge/.
+cd repo
+git add notes/field-notes.md notes/threads/paused/germination-tests.md
+git commit --no-edit
