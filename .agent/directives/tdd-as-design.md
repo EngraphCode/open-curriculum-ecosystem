@@ -41,9 +41,10 @@ and every check the test-expert applies, derives from it.
    what observable behaviour is being instantiated. The atomic landing
    is therefore a TDD *invariant*, not a process step — landing them
    in separate commits treats one act as two outputs.
-3. **A unit test is never enough on its own to show that value is
-   delivered.** Scales (unit / integration / E2E / UI / a11y / visual)
-   are complementary and run in parallel. The higher-scale tests and
+3. **Where a user's result rests on how parts are joined, a unit test is
+   not enough to show that value is delivered.** Scales (unit /
+   integration / E2E / UI / a11y / visual) are complementary
+   (§Why Scales Are Complementary). The higher-scale tests and
    checks describe value flow that lower-scale tests cannot reach.
    Different scales have different greening costs, and that is
    intentional, not a flaw to optimise away. The scales that drive a
@@ -88,8 +89,9 @@ slip):
 **Refactoring TDD**: when refactoring does not change public API
 (runtime behaviour unchanged), the RED phase is compiler errors from
 signature changes, not runtime test failures. Update the test call
-sites first. Existing tests *are* the safety net; no new tests are
-needed for internal restructuring.
+sites first. Existing tests are the safety net. Where the behaviour you
+will move has no passing test, add that test first; add none of inner
+structure.
 
 ## One State, One Describing Surface
 
@@ -103,8 +105,9 @@ it and an in-process test never does. Every cycle's tests and checks in the plan
 describe that surface, even when the cycles' internal mechanics
 differ.
 
-Cycles that produce tests below the describing surface are
-**scaffolding tests**. They exist for the implementer's confidence
+A unit test of a function's own behaviour is never scaffolding. A
+**scaffolding test** is a test, below the describing surface, of how the
+inside is arranged. It exists for the implementer's confidence
 in an internal seam, not for the system's durable description.
 Scaffolding tests are coupled to implementation choices — a refactor
 that changes the internal seam without changing observable state
@@ -113,9 +116,9 @@ breaks the scaffolding without removing user-observable behaviour.
 The cure fires at plan-author time, not at test-review time: state
 the describing surface in one sentence before the cycle decomposition
 is settled, and tag each cycle's test boundary against it. Cycles
-that "need to describe an internal seam" are asking for scaffolding
-unless the seam genuinely produces new observable state; the default
-is scaffolding.
+that "need to describe an internal seam", and not a function's own
+behaviour, are asking for scaffolding unless the seam genuinely produces
+new observable state; the default is scaffolding.
 
 See the `where-system-state-is-observable-at-plan-author-time`
 pattern for the diagnostic question, the worked instance, and how to
@@ -137,13 +140,26 @@ regression scales by checks:
 | Visual regression | Appearance stability | Behaviour |
 
 A unit test proves *that the unit works in isolation*; it never proves
-that *value reaches a user*. You always need at least one higher-scale
-test or check to prove value flow, even when the unit tests are exhaustive.
-Conversely, a high-scale check alone leaves the lower scales unspecified
-and the implementation under-described.
+that *value reaches a user*. Where a user's result rests on how parts are
+joined, you need one higher-scale test or check to prove value flow, even
+when the unit tests are exhaustive. Conversely, a high-scale check alone
+leaves the lower scales unspecified and the implementation under-described.
 
-The doctrine is therefore: **all the scales, all the time, in
-parallel cycles**. The cost difference between scales is intentional —
+**Prove each claim once, at the lowest level that can prove it. Where a
+user's result rests on how parts are joined, add one proof above the unit
+level.** The owner chose these words on 2026-12-25 and added: "everything
+always needs a unit test, and everything must always be unit testable".
+
+Our reading of the owner's words, and not the words themselves:
+
+- A higher proof never stands in for the unit test, and code that cannot
+  be unit tested is redesigned until it can be.
+- "Everything" is product code that has behaviour. Configuration and
+  removed features still get no test.
+- No check that another text requires, such as the smoke check of each
+  built binary or the browser proofs of a UI, is dropped because of "once".
+
+The cost difference between scales is intentional —
 a unit test is fast to green because it specifies narrow behaviour; an
 E2E check is slower to green because it specifies whole-system
 behaviour and requires many lower-level pieces to be in place first.
@@ -166,16 +182,15 @@ A test that describes:
 
 A test that audits:
 
-- Could be derived mechanically from the product code (rename a
-  variable in the code, the test still passes; rename a test
-  assertion, the code is unaffected — the test mirrors the code's
-  shape rather than its behaviour).
+- Repeats the code's own steps or names, so that it fails when the code
+  is rewritten and never because the behaviour is wrong.
 - Names methods, fields, or branches rather than behaviours.
 - Breaks under any reasonable refactor that preserves behaviour.
 - Constrains *how* the system does what it does.
 
 Audit-shaped tests have zero design value and produce friction during
-refactoring. They should be deleted or rewritten as descriptions.
+refactoring. Rewrite them as descriptions. Delete one only when no
+behaviour loses its only proof.
 
 ## Cross-References
 

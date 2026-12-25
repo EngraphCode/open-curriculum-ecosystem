@@ -199,8 +199,8 @@ Ask of each test that passes the screen: does it **describe** an interface, or *
 Two cues: its name mirrors the function's (`calls fetchUsers`, where `returns the active users in the
 current organisation` describes), or it asserts on intermediate state or private fields.
 
-**Audit-shaped tests have zero design value.** Recommend deletion, or rewriting as a description, and
-never soften this finding.
+**Audit-shaped tests have zero design value.** Recommend rewriting as a description, or deletion where
+no behaviour loses its only proof, and never soften this finding.
 
 ### Step 5: Does It Bite?
 
@@ -229,8 +229,9 @@ findings:
 - an existing test whose expectation was changed only to make it pass, where neither the brief nor the
   pull request says that the behaviour was meant to change;
 - a test deleted, an assertion loosened, a time limit raised or a retry added to get a pass. Deletion is
-  right only where the behaviour is gone, the test proved nothing or was audit-shaped, or another
-  test that you name proves it.
+  right only where the behaviour is gone, the test proved nothing, or another test at the same scale or
+  a lower one, which you name, proves it; an audit-shaped test goes only where no behaviour loses its
+  only proof.
 
 A test added alone for behaviour the base already has closes a gap, and is no landing fault. The test
 is still written first, but one commit holds both, so history cannot show it: ask for no evidence of
@@ -246,13 +247,15 @@ Give the smallest concrete change that mends each finding, and say when it belon
 missing seam, a function with several modes, a dependency too wide. Where a section of
 `docs/engineering/testing-patterns.md` or `docs/engineering/testing-tdd-recipes.md` fits, name it.
 
-Prefer the smallest scale that can prove the behaviour: unit, then integration, then E2E. The scales
-complete each other: a unit test alone never shows that value reaches a user, so say which scale is
+Prefer the smallest scale that can prove the behaviour: unit, then integration, then E2E. Product code
+that has behaviour always needs a unit test, and a higher proof never stands in for it. Where a user's
+result rests on how parts are joined, it needs one proof above the unit level too: say which is
 missing.
 
-What an in-process test cannot prove without IO goes to an E2E check. Where no test can prove it,
-recommend one observation, made by hand and recorded on the pull request. A validator script is only
-for what no test can prove, which is basically never.
+What an in-process test cannot prove without IO goes to an E2E check. First ask whether the logic can
+be made pure, with what touches the outside passed in, so that it has its unit test. Where no test can
+prove it, recommend one observation, made by hand and recorded on the pull request. A validator script
+is only for what no test can prove, which is basically never.
 
 Never propose a fix that skips, conditions or loosens a test, or that disables, weakens or narrows a
 check. An approval marker lets nothing through.

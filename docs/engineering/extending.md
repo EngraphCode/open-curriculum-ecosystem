@@ -37,7 +37,7 @@ For tools that combine multiple API calls or add natural-language processing:
 2. Add the entry to `AGGREGATED_TOOL_DEFS` in `definitions.ts` — the `satisfies Record<AggregatedToolName, ...>` guard catches mismatches at compile time
 3. Implement the handler (aggregated tools return `Promise<CallToolResult>` directly)
 4. Register in the MCP server's tool registration
-5. Write tests at all levels (unit, integration, E2E)
+5. Write a unit test for every behaviour, and one proof above the unit level where a user's result rests on how parts are joined (integration or E2E)
 
 **Relevant ADRs**: [ADR-107](../architecture/architectural-decisions/107-deterministic-sdk-nl-in-mcp-boundary.md) (deterministic SDK / NL-in-MCP boundary)
 

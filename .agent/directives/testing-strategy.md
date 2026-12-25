@@ -70,7 +70,7 @@ would falsify the guard, prove the test bites) is in
   install or build) and is counted; a smoke that alters code is misfiled and
   comes out. The IO and process bans bind tests run by the test runner; a
   smoke check is a test of broad user behaviour, bounded as a script by
-  [validation-strategy.md](validation-strategy.md) §Validators. Every CI task runs through Turbo with declared inputs, and each
+  [validation-strategy.md](validation-strategy.md) §Validators. Every CI task must run through Turbo with declared inputs, and each
   gate run records its total and per-task time before a cure is chosen.
 - Prefer pure functions and unit tests
 - Always use TDD at ALL levels (unit and integration tests; an E2E check is
@@ -129,7 +129,9 @@ would falsify the guard, prove the test bites) is in
 - NEVER test external functionality, that is not under our control
 - NEVER add complex logic to tests - it risks testing the test code rather than the code under test
 - Always ask what a test is proving - it should prove something useful about the code under test
-- Each proof should happen ONCE - repeated proofs are fragile and waste resources
+- Each proof should happen ONCE - repeated proofs are fragile and waste resources.
+  This never leaves out the unit test: see
+  [`tdd-as-design.md` §Why Scales Are Complementary](tdd-as-design.md#why-scales-are-complementary)
 - NEVER manipulate global state in tests - no `process.env` reads
   or mutations, no `vi.stubGlobal`, no `vi.mock`, no `vi.doMock`, no
   `vi.useFakeTimers` or `vi.setSystemTime`.
@@ -348,6 +350,7 @@ would falsify the guard, prove the test bites) is in
 
 Any test added to close a proof gap is validated by MUTATING the source to
 the wrong behaviour and confirming exactly that test fails — then reverting.
+Put the code back by writing the original text again, never by a git command.
 A guard that cannot be shown to bite is decoration; the mutation check is
 one minute of work and the only direct evidence the test guards anything
 (recorded 2026-07-2x; composes with the atomic-landing invariant — the
@@ -588,8 +591,8 @@ atomic-landing invariant). The pre-existing binary estate does not yet
 satisfy it: that gap is RECORDED DEBT — enumerable mechanically at any
 moment as the difference between the built binary entries a workspace
 emits and the truth-set smokes reachable from its CI-run tasks — and
-it is tracked in the work-management system as a bounded retrofit
-obligation whose contract is stated here self-contained: every existing built
+it is a bounded obligation, to be met by a step of a plan, and its
+contract is stated here: every existing built
 binary gains its truth-set smoke, and an existing smoke that proves form
 without behaviour gains its behaviour step; the smoke-suffix convention is
 unified estate-wide; and pre-doctrine "smoke" suites that are
@@ -657,8 +660,9 @@ Constraints:
 TDD applies to unit tests, integration tests and E2E checks. An E2E
 check is an out-of-process test (§Out-of-process checks) and the cycle
 discipline applies to it unchanged. Each level describes its own
-scope of behaviour, and we need a description at every level to fully
-describe the working system that delivers value:
+scope of behaviour. Everything has a unit test, and where a user's
+result rests on how parts are joined, one proof above the unit level is
+added ([`tdd-as-design.md` §Why Scales Are Complementary](tdd-as-design.md#why-scales-are-complementary)):
 
 | Test Level      | What It Describes               | Scope of Behaviour              |
 | --------------- | ------------------------------- | ------------------------------- |
@@ -670,7 +674,8 @@ Higher-level tests describe broader swathes of behaviour. They
 take more product code to make pass because the behaviour they
 specify is composed from many smaller pieces. Lower-level tests
 give fast feedback and pinpoint failures; higher-level tests
-prove the system delivers value as a whole. Both are required.
+prove the system delivers value as a whole. Where a user's result rests
+on how parts are joined, both are required.
 
 A test file's opening comment names which surface each of its tests proves (the source, the
 configuration, the rendered adapter), so a reader knows what a green run certifies (2026-10-03).
@@ -679,7 +684,7 @@ configuration, the rendered adapter), so a reader knows what a green run certifi
 that specifies the next slice of behaviour, write the product
 code that makes it pass, refactor while keeping it green — all
 in one landing. Across multiple cycles you build up the system
-with tests describing it at every level. Each commit ends with
+with tests describing it at each level it needs. Each commit ends with
 all tests passing at every level.
 
 **Parallel cycles across levels**: a single delivery often needs
@@ -705,7 +710,6 @@ the slicing was wrong.
   handler below the listener and opens no socket (see §Test Types)
 - Use Playwright for UI E2E checks
 - Protocol E2E checks use the protocol client the host declares (P9)
-- Use the canonical mocking approaches for the testing tools in use for a given test
 - Tests live next to the code they test, not in a `test` directory
   - Unit tests live next to the pure function file containing the
     functions they test. They MUST end in `*.unit.test.ts`
@@ -772,15 +776,17 @@ class the defect generalises to — parametrise or add sibling cases —
 not only the reported instance.
 
 When the issue is not product behaviour, the check is the appropriate
-kind instead; the spectrum lives in principles.md §Code Quality.
+kind instead, or an observation, made once and recorded; say why there is
+no check. The spectrum lives in principles.md §Code Quality.
 
 ## Refactoring TDD
 
 For refactoring that does not change public API (runtime behaviour
 unchanged), the RED phase is compiler errors from signature
 changes, not runtime test failures. Update test call sites first.
-Existing tests ARE the safety net — run them before and after the
-split, no new tests needed for internal restructuring.
+Existing tests are the safety net: run them before and after the split.
+Where the behaviour you will move has no passing test, add that test
+first; add none of inner structure.
 
 For type-derivation fixes, use `satisfies` as a compile-time
 anchor: `{ flat: 'value' } satisfies MyType` fails type-check if
@@ -860,6 +866,8 @@ Tests that agree with code on the wrong contract are worse than no tests.
 Anchor fixtures to schemas or captured API responses, not code assumptions
 (e.g. `keyStageSlugs` instead of API `keyStages`). Use
 `as const satisfies SDKType` to couple test data to SDK type evolution.
+Before a capture is committed, take out every credential and all personal
+or private data.
 
 ## Browser Proof Surfaces
 

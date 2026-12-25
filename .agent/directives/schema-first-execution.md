@@ -15,11 +15,15 @@ split_strategy: "This is a focused directive; if it grows, extract implementatio
 ## Cardinal Intent
 
 Per the cardinal rule (`.agent/directives/principles.md` §Cardinal
-Rule): every byte of runtime behaviour for MCP tool execution
-**must** be driven by generated artefacts that flow directly from
-the Open Curriculum OpenAPI schema. Runtime files act only as very
+Rule): every byte of runtime behaviour for a tool that serves one API
+endpoint **must** be driven by generated artefacts that flow directly
+from the Open Curriculum OpenAPI schema. Runtime files act only as very
 thin façades; they do **not** duplicate logic, infer types, or
 widen unions. The generator is the single source of truth.
+
+A tool that joins several calls or serves other data is written by hand,
+by the steps in [`docs/engineering/extending.md`](../../docs/engineering/extending.md),
+and validates its own input.
 
 ## Required Flow
 
@@ -73,8 +77,8 @@ violation as the input-side practices below.
 - Introducing overrides, registries, or fallbacks that “cope” with
   missing descriptors — missing data is a generator bug, so fail
   fast.
-- Re-validating or re-parsing tool arguments in authored runtime
-  code.
+- Re-validating or re-parsing, in authored runtime code, the arguments
+  of a tool that serves one API endpoint.
 - Hand-authoring a static data map *inside* codegen that mirrors the
   schema by hand — **a hand-authored mirror inside codegen is still a
   mirror.** Durable data shapes are static data *projected through* the

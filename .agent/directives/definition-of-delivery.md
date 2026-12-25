@@ -118,8 +118,9 @@ producer milestone; naming the impostors is half the value of this doctrine:
   PDR-026 governs what a *session* commits to land; this directive governs
   what it means for *value to have been received* by a beneficiary. Its
   §Landing target definition is the LANDED state at the session boundary.
-- **`tdd-as-design.md` Corollary 3** — "a unit test is never enough to show
-  that value is delivered." This directive is the delivery-side mirror of
+- **`tdd-as-design.md` Corollary 3** — where a user's result rests on how
+  parts are joined, a unit test is not enough to show that value is
+  delivered. This directive is the delivery-side mirror of
   that testing-side claim: the observable signal of receipt (criterion 5) is
   the higher-scale test proving value flow.
 - **PDR-085** — the portable Practice-Core mirror of this directive.
