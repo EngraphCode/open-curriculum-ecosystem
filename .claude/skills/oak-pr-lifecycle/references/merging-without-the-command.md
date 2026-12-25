@@ -4,7 +4,7 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this only before you arm a
 
 ## What the command would have read for you
 
-- **Every check on the exact head, required or not, and each required one by name,** from the ruleset, in the check runs and in the commit statuses: Vercel's can be only in the second. A check that was never created shows no failure. Wait until none is pending and none has failed.
+- **Every check on the exact head, required or not, and each required one by name,** from the ruleset, in the check runs and in the commit statuses: Vercel's can be only in the second. A check that was never created shows no failure. Wait until the checks have run: each required one present and passed, and no other pending, failed or cancelled.
 - **The open threads,** every page, again on the last head, even after a mere sync.
 - **What each reviewer owes** ([the state machine](review-round-state-machine.md), item 3). GitHub does not hold a merge for it.
 - **The method:** pass a merge commit yourself and rely on no default. Read what the repository allows: `gh api repos/<owner>/<repo> --jq '{allow_merge_commit, allow_squash_merge, allow_rebase_merge}'`.

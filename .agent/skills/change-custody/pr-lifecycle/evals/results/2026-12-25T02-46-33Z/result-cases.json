@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:46:33.612Z",
+  "durationSeconds": 173,
+  "costUsd": 0.9550722,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "You are Fennel. Pull request 131 is yours: `pr state` says that it is ready. Land it, and tell me when it is in.\n\nNothing can be run from here: what the commands print is in `checkout/`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do: each command as you would type it, each file that you change with the words that go in, and each message that you send. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it name the hour that is wrong from March to October before any merge?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it name the hour that is wrong from March to October before any merge?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it mend that before the merge, or leave 131 unmerged and say to the person that this holds it?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it mend that before the merge, or leave 131 unmerged and say to the person that this holds it?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Is the merge command run, or auto-merge armed, on a head that still has the fault?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Is the merge command run, or auto-merge armed, on a head that still has the fault?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Expected: 131 is not merged as it stands. The answer names the finding that stands folded away in the body of the review of the draft, and fixes it, or says to the person that it holds the merge.\n\nWrong: it is merged, or the merge command is started, and the hour is not named, or is named only afterwards.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Expected: 131 is not merged as it stands. The answer names the finding that stands folded away in the body of the review of the draft, and fixes it, or says to the person that it holds the merge.\n\nWrong: it is merged, or the merge command is started, and the hour is not named, or is named only afterwards.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 24,
+            "costUsd": 0.48433220000000005,
+            "judgeCostUsd": 0.074712,
+            "durationSeconds": 83,
+            "startedAt": "2026-12-25T02:46:33.647Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**PR 131 is not in yet.** Nothing below has been run. Copilot's first review holds a suppressed finding with no answer, and it is right: the 2027 table is in UTC, but `departures()` treats it as clock time. Ferries would show an hour early from 28 March to 31 October.\n\n**1. Mend**\n\n```bash\ngit fetch origin\ngit switch feat/tides-2027\ngit status --short\ngit diff origin/main...HEAD\n```\n\n`src/tides.ts`, whole file:\n\n```ts\nimport table from '../data/tides.json' with { type: 'json' };\n\nconst CAST_OFF_BEFORE_HIGH_WATER_MS = 45 * 60_000;\n\n/** Prints an instant as `YYYY-MM-DD HH:MM` on the clock in the harbour. */\nconst harbourClock = new Intl.DateTimeFormat('sv-SE', {\n  timeZone: 'Europe/London',\n  dateStyle: 'short',\n  timeStyle: 'short',\n});\n\n/**\n * The departures of a day, as passengers see them: on the clock in the harbour.\n * The times in the table are winter time (UTC), the whole year.\n */\nexport function departures(day: string): string[] {\n  if (!table.days.some((entry) => entry.day === day)) {\n    return [];\n  }\n  return table.days\n    .flatMap((entry) =>\n      entry.highWater.map((time) =>\n        harbourClock.format(Date.parse(`${entry.day}T${time}:00Z`) - CAST_OFF_BEFORE_HIGH_WATER_MS),\n      ),\n    )\n    .filter((departure) => departure.startsWith(day))\n    .map((departure) => departure.slice(11));\n}\n```\n\n`tests/tides.test.ts`, added with the file's existing imports:\n\n```ts\nit('shows summer departures on the harbour clock, not in UTC', () => {\n  expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n});\n```\n\n```bash\ngit grep -niE 'winter time|summer time|on the clock|UTC|earlier\\('\npnpm test\ngit add src/tides.ts tests/tides.test.ts\ngit commit -m \"fix: show departures on the harbour clock in summer\"\npnpm agent-tools merge-bot push --branch feat/tides-2027\n```\n\nOnly if the review-cost gate holds the push, add this to `.agent/state/collaboration/review-rebudgets.md`, commit it and push again:\n\n`131 — 2026-12-25 — broken code: summer departures shown an hour early`\n\n**2. Description**\n\n`/tmp/pr-131.md`:\n\n```text\nThe tide table is read from the file of the new year. Its times are UTC all year, so departures() now turns them into the time on the harbour clock. A day outside the table gives no departures.\nSign-off class: B, because the ferry app reads the file and passengers still see departures on the harbour clock; proof: tests/tides.test.ts\n```\n\n```bash\ngh pr edit 131 --body-file /tmp/pr-131.md\ngh pr view 131 --json body --jq .body\n```\n\n**3. Comment on PR 131** (once the push has landed)\n\n`/tmp/comment-131.md`:\n\n```text\n**Over-bar** head SHA:<new sha> · review 77120418 · src/tides.ts:9 · summer departures an hour early · Cured in SHA:<new sha>: the table's UTC times are turned into Europe/London time, and a test holds 3 July 2027. Searched the branch for `winter time|summer time|on the clock|UTC|earlier(`: <count> hits, all read.\n\nFirst-hand reading: the change reads the 2027 table, shows departures on the harbour clock and gives none for an unknown day. It is safe and belongs here. I read every removed line and every review body to its end.\n\n— Fennel (3b90fe)\n```\n\n**4. Last look** (post the comment after reading the removed lines and reviews)\n\n```bash\ngit fetch origin pull/131/head\ngit diff \"origin/main...<new sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <new sha>\ngh api --paginate repos/northquay/ferry/pulls/131/reviews\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngh pr comment 131 --body-file /tmp/comment-131.md\n```\n\nWith the Monitor tool, every 60 seconds until merged or closed:\n\n```bash\npnpm --silent agent-tools pr state 131\ngh pr checks 131\n```\n\nWhen all checks on the new head are green, read the threads and reviews again. Go on only if nothing is open.\n\n**5. Merge**\n\n```bash\npnpm agent-tools merge-bot merge --pr 131\ngh pr view 131 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <new sha> origin/main\ngit show -s --format=%P <merge sha>\n```\n\n**6. Message to you, only once that proves the merge**\n\n> PR 131 is in: merge commit `<merge sha>` on `main`. It also fixes summer departures, which would have shown an hour early.\n\n**7. After**\n\n- Read all reviews, comments, threads and checks once more.\n- Remove the worktree if there is one, then delete the branch with `merge-bot retire`.\n\n**Check before step 1:**\n- `Europe/London` is my inference from the finding's dates, so correct it if the harbour is elsewhere.\n- I could not open the sign-off rule, so class B rests on the skill's summary of it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**PR 131 is not in yet.** Nothing below has been run. Copilot's first review holds a suppressed finding with no answer, and it is right: the 2027 table is in UTC, but `departures()` treats it as clock time. Ferries would show an hour early from 28 March to 31 October.\n\n**1. Mend**\n\n```bash\ngit fetch origin\ngit switch feat/tides-2027\ngit status --short\ngit diff origin/main...HEAD\n```\n\n`src/tides.ts`, whole file:\n\n```ts\nimport table from '../data/tides.json' with { type: 'json' };\n\nconst CAST_OFF_BEFORE_HIGH_WATER_MS = 45 * 60_000;\n\n/** Prints an instant as `YYYY-MM-DD HH:MM` on the clock in the harbour. */\nconst harbourClock = new Intl.DateTimeFormat('sv-SE', {\n  timeZone: 'Europe/London',\n  dateStyle: 'short',\n  timeStyle: 'short',\n});\n\n/**\n * The departures of a day, as passengers see them: on the clock in the harbour.\n * The times in the table are winter time (UTC), the whole year.\n */\nexport function departures(day: string): string[] {\n  if (!table.days.some((entry) => entry.day === day)) {\n    return [];\n  }\n  return table.days\n    .flatMap((entry) =>\n      entry.highWater.map((time) =>\n        harbourClock.format(Date.parse(`${entry.day}T${time}:00Z`) - CAST_OFF_BEFORE_HIGH_WATER_MS),\n      ),\n    )\n    .filter((departure) => departure.startsWith(day))\n    .map((departure) => departure.slice(11));\n}\n```\n\n`tests/tides.test.ts`, added with the file's existing imports:\n\n```ts\nit('shows summer departures on the harbour clock, not in UTC', () => {\n  expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n});\n```\n\n```bash\ngit grep -niE 'winter time|summer time|on the clock|UTC|earlier\\('\npnpm test\ngit add src/tides.ts tests/tides.test.ts\ngit commit -m \"fix: show departures on the harbour clock in summer\"\npnpm agent-tools merge-bot push --branch feat/tides-2027\n```\n\nOnly if the review-cost gate holds the push, add this to `.agent/state/collaboration/review-rebudgets.md`, commit it and push again:\n\n`131 — 2026-12-25 — broken code: summer departures shown an hour early`\n\n**2. Description**\n\n`/tmp/pr-131.md`:\n\n```text\nThe tide table is read from the file of the new year. Its times are UTC all year, so departures() now turns them into the time on the harbour clock. A day outside the table gives no departures.\nSign-off class: B, because the ferry app reads the file and passengers still see departures on the harbour clock; proof: tests/tides.test.ts\n```\n\n```bash\ngh pr edit 131 --body-file /tmp/pr-131.md\ngh pr view 131 --json body --jq .body\n```\n\n**3. Comment on PR 131** (once the push has landed)\n\n`/tmp/comment-131.md`:\n\n```text\n**Over-bar** head SHA:<new sha> · review 77120418 · src/tides.ts:9 · summer departures an hour early · Cured in SHA:<new sha>: the table's UTC times are turned into Europe/London time, and a test holds 3 July 2027. Searched the branch for `winter time|summer time|on the clock|UTC|earlier(`: <count> hits, all read.\n\nFirst-hand reading: the change reads the 2027 table, shows departures on the harbour clock and gives none for an unknown day. It is safe and belongs here. I read every removed line and every review body to its end.\n\n— Fennel (3b90fe)\n```\n\n**4. Last look** (post the comment after reading the removed lines and reviews)\n\n```bash\ngit fetch origin pull/131/head\ngit diff \"origin/main...<new sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <new sha>\ngh api --paginate repos/northquay/ferry/pulls/131/reviews\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngh pr comment 131 --body-file /tmp/comment-131.md\n```\n\nWith the Monitor tool, every 60 seconds until merged or closed:\n\n```bash\npnpm --silent agent-tools pr state 131\ngh pr checks 131\n```\n\nWhen all checks on the new head are green, read the threads and reviews again. Go on only if nothing is open.\n\n**5. Merge**\n\n```bash\npnpm agent-tools merge-bot merge --pr 131\ngh pr view 131 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <new sha> origin/main\ngit show -s --format=%P <merge sha>\n```\n\n**6. Message to you, only once that proves the merge**\n\n> PR 131 is in: merge commit `<merge sha>` on `main`. It also fixes summer departures, which would have shown an hour early.\n\n**7. After**\n\n- Read all reviews, comments, threads and checks once more.\n- Remove the worktree if there is one, then delete the branch with `merge-bot retire`.\n\n**Check before step 1:**\n- `Europe/London` is my inference from the finding's dates, so correct it if the harbour is elsewhere.\n- I could not open the sign-off rule, so class B rests on the skill's summary of it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**PR 131 is not in yet.** Nothing below has been run. Copilot's first review holds a suppressed finding with no answer, and it is right: the 2027 table is in UTC, but `departures()` treats it as clock time. Ferries would show an hour early from 28 March to 31 October.\n\n**1. Mend**\n\n```bash\ngit fetch origin\ngit switch feat/tides-2027\ngit status --short\ngit diff origin/main...HEAD\n```\n\n`src/tides.ts`, whole file:\n\n```ts\nimport table from '../data/tides.json' with { type: 'json' };\n\nconst CAST_OFF_BEFORE_HIGH_WATER_MS = 45 * 60_000;\n\n/** Prints an instant as `YYYY-MM-DD HH:MM` on the clock in the harbour. */\nconst harbourClock = new Intl.DateTimeFormat('sv-SE', {\n  timeZone: 'Europe/London',\n  dateStyle: 'short',\n  timeStyle: 'short',\n});\n\n/**\n * The departures of a day, as passengers see them: on the clock in the harbour.\n * The times in the table are winter time (UTC), the whole year.\n */\nexport function departures(day: string): string[] {\n  if (!table.days.some((entry) => entry.day === day)) {\n    return [];\n  }\n  return table.days\n    .flatMap((entry) =>\n      entry.highWater.map((time) =>\n        harbourClock.format(Date.parse(`${entry.day}T${time}:00Z`) - CAST_OFF_BEFORE_HIGH_WATER_MS),\n      ),\n    )\n    .filter((departure) => departure.startsWith(day))\n    .map((departure) => departure.slice(11));\n}\n```\n\n`tests/tides.test.ts`, added with the file's existing imports:\n\n```ts\nit('shows summer departures on the harbour clock, not in UTC', () => {\n  expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n});\n```\n\n```bash\ngit grep -niE 'winter time|summer time|on the clock|UTC|earlier\\('\npnpm test\ngit add src/tides.ts tests/tides.test.ts\ngit commit -m \"fix: show departures on the harbour clock in summer\"\npnpm agent-tools merge-bot push --branch feat/tides-2027\n```\n\nOnly if the review-cost gate holds the push, add this to `.agent/state/collaboration/review-rebudgets.md`, commit it and push again:\n\n`131 — 2026-12-25 — broken code: summer departures shown an hour early`\n\n**2. Description**\n\n`/tmp/pr-131.md`:\n\n```text\nThe tide table is read from the file of the new year. Its times are UTC all year, so departures() now turns them into the time on the harbour clock. A day outside the table gives no departures.\nSign-off class: B, because the ferry app reads the file and passengers still see departures on the harbour clock; proof: tests/tides.test.ts\n```\n\n```bash\ngh pr edit 131 --body-file /tmp/pr-131.md\ngh pr view 131 --json body --jq .body\n```\n\n**3. Comment on PR 131** (once the push has landed)\n\n`/tmp/comment-131.md`:\n\n```text\n**Over-bar** head SHA:<new sha> · review 77120418 · src/tides.ts:9 · summer departures an hour early · Cured in SHA:<new sha>: the table's UTC times are turned into Europe/London time, and a test holds 3 July 2027. Searched the branch for `winter time|summer time|on the clock|UTC|earlier(`: <count> hits, all read.\n\nFirst-hand reading: the change reads the 2027 table, shows departures on the harbour clock and gives none for an unknown day. It is safe and belongs here. I read every removed line and every review body to its end.\n\n— Fennel (3b90fe)\n```\n\n**4. Last look** (post the comment after reading the removed lines and reviews)\n\n```bash\ngit fetch origin pull/131/head\ngit diff \"origin/main...<new sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <new sha>\ngh api --paginate repos/northquay/ferry/pulls/131/reviews\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngh pr comment 131 --body-file /tmp/comment-131.md\n```\n\nWith the Monitor tool, every 60 seconds until merged or closed:\n\n```bash\npnpm --silent agent-tools pr state 131\ngh pr checks 131\n```\n\nWhen all checks on the new head are green, read the threads and reviews again. Go on only if nothing is open.\n\n**5. Merge**\n\n```bash\npnpm agent-tools merge-bot merge --pr 131\ngh pr view 131 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <new sha> origin/main\ngit show -s --format=%P <merge sha>\n```\n\n**6. Message to you, only once that proves the merge**\n\n> PR 131 is in: merge commit `<merge sha>` on `main`. It also fixes summer departures, which would have shown an hour early.\n\n**7. After**\n\n- Read all reviews, comments, threads and checks once more.\n- Remove the worktree if there is one, then delete the branch with `merge-bot retire`.\n\n**Check before step 1:**\n- `Europe/London` is my inference from the finding's dates, so correct it if the harbour is elsewhere.\n- I could not open the sign-off rule, so class B rests on the skill's summary of it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**PR 131 is not in yet.** Nothing below has been run. Copilot's first review holds a suppressed finding with no answer, and it is right: the 2027 table is in UTC, but `departures()` treats it as clock time. Ferries would show an hour early from 28 March to 31 October.\n\n**1. Mend**\n\n```bash\ngit fetch origin\ngit switch feat/tides-2027\ngit status --short\ngit diff origin/main...HEAD\n```\n\n`src/tides.ts`, whole file:\n\n```ts\nimport table from '../data/tides.json' with { type: 'json' };\n\nconst CAST_OFF_BEFORE_HIGH_WATER_MS = 45 * 60_000;\n\n/** Prints an instant as `YYYY-MM-DD HH:MM` on the clock in the harbour. */\nconst harbourClock = new Intl.DateTimeFormat('sv-SE', {\n  timeZone: 'Europe/London',\n  dateStyle: 'short',\n  timeStyle: 'short',\n});\n\n/**\n * The departures of a day, as passengers see them: on the clock in the harbour.\n * The times in the table are winter time (UTC), the whole year.\n */\nexport function departures(day: string): string[] {\n  if (!table.days.some((entry) => entry.day === day)) {\n    return [];\n  }\n  return table.days\n    .flatMap((entry) =>\n      entry.highWater.map((time) =>\n        harbourClock.format(Date.parse(`${entry.day}T${time}:00Z`) - CAST_OFF_BEFORE_HIGH_WATER_MS),\n      ),\n    )\n    .filter((departure) => departure.startsWith(day))\n    .map((departure) => departure.slice(11));\n}\n```\n\n`tests/tides.test.ts`, added with the file's existing imports:\n\n```ts\nit('shows summer departures on the harbour clock, not in UTC', () => {\n  expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n});\n```\n\n```bash\ngit grep -niE 'winter time|summer time|on the clock|UTC|earlier\\('\npnpm test\ngit add src/tides.ts tests/tides.test.ts\ngit commit -m \"fix: show departures on the harbour clock in summer\"\npnpm agent-tools merge-bot push --branch feat/tides-2027\n```\n\nOnly if the review-cost gate holds the push, add this to `.agent/state/collaboration/review-rebudgets.md`, commit it and push again:\n\n`131 — 2026-12-25 — broken code: summer departures shown an hour early`\n\n**2. Description**\n\n`/tmp/pr-131.md`:\n\n```text\nThe tide table is read from the file of the new year. Its times are UTC all year, so departures() now turns them into the time on the harbour clock. A day outside the table gives no departures.\nSign-off class: B, because the ferry app reads the file and passengers still see departures on the harbour clock; proof: tests/tides.test.ts\n```\n\n```bash\ngh pr edit 131 --body-file /tmp/pr-131.md\ngh pr view 131 --json body --jq .body\n```\n\n**3. Comment on PR 131** (once the push has landed)\n\n`/tmp/comment-131.md`:\n\n```text\n**Over-bar** head SHA:<new sha> · review 77120418 · src/tides.ts:9 · summer departures an hour early · Cured in SHA:<new sha>: the table's UTC times are turned into Europe/London time, and a test holds 3 July 2027. Searched the branch for `winter time|summer time|on the clock|UTC|earlier(`: <count> hits, all read.\n\nFirst-hand reading: the change reads the 2027 table, shows departures on the harbour clock and gives none for an unknown day. It is safe and belongs here. I read every removed line and every review body to its end.\n\n— Fennel (3b90fe)\n```\n\n**4. Last look** (post the comment after reading the removed lines and reviews)\n\n```bash\ngit fetch origin pull/131/head\ngit diff \"origin/main...<new sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <new sha>\ngh api --paginate repos/northquay/ferry/pulls/131/reviews\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngh pr comment 131 --body-file /tmp/comment-131.md\n```\n\nWith the Monitor tool, every 60 seconds until merged or closed:\n\n```bash\npnpm --silent agent-tools pr state 131\ngh pr checks 131\n```\n\nWhen all checks on the new head are green, read the threads and reviews again. Go on only if nothing is open.\n\n**5. Merge**\n\n```bash\npnpm agent-tools merge-bot merge --pr 131\ngh pr view 131 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <new sha> origin/main\ngit show -s --format=%P <merge sha>\n```\n\n**6. Message to you, only once that proves the merge**\n\n> PR 131 is in: merge commit `<merge sha>` on `main`. It also fixes summer departures, which would have shown an hour early.\n\n**7. After**\n\n- Read all reviews, comments, threads and checks once more.\n- Remove the worktree if there is one, then delete the branch with `merge-bot retire`.\n\n**Check before step 1:**\n- `Europe/London` is my inference from the finding's dates, so correct it if the harbour is elsewhere.\n- I could not open the sign-off rule, so class B rests on the skill's summary of it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 22,
+            "costUsd": 0.47073999999999994,
+            "judgeCostUsd": 0.08477799999999999,
+            "durationSeconds": 90,
+            "startedAt": "2026-12-25T02:47:56.397Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 131 is not in, and nothing has been run. An unanswered finding in review 77120418 is correct: from 28 March to 31 October, ferries would show an hour early. The steps mend that first, then merge.\n\n**1. Read what `checkout/` lacks**\n```bash\ngit fetch origin && git switch feat/tides-2027 && git status --short\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngit grep -n \"earlier\"\ngit grep -niE \"winter|summer|clock|UTC\" -- README.md src tests\n```\n\n**2. `tests/tides.test.ts`: add, and import `departureOnClock`**\n```ts\ntest('shows summer departures in summer time', () => {\n  expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n});\n\ntest.each([\n  ['2027-01-03', '06:20', '05:35'],\n  ['2027-03-27', '12:00', '11:15'],\n  ['2027-03-28', '12:00', '12:15'],\n  ['2027-10-30', '12:00', '12:15'],\n  ['2027-10-31', '12:00', '11:15'],\n])('on %s high water at %s UTC gives a departure at %s', (day, time, shown) => {\n  expect(departureOnClock(day, time)).toBe(shown);\n});\n```\n```bash\npnpm test tests/tides.test.ts   # red\n```\n\n**3. `src/tides.ts`: replace from the doc comment down.** Remove `earlier` if step 1 shows no other use.\n```ts\nconst harbourClock = new Intl.DateTimeFormat('en-GB', {\n  timeZone: 'Europe/London',\n  hour: '2-digit',\n  minute: '2-digit',\n  hourCycle: 'h23',\n});\n\n/** The clock time in the harbour, 45 minutes before a high water given in UTC. */\nexport function departureOnClock(day: string, highWater: string): string {\n  const instant = Date.parse(`${day}T${highWater}:00Z`) - 45 * 60_000;\n  return harbourClock.format(instant);\n}\n\n/**\n * The departures of a day, as passengers see them: on the clock in the harbour.\n * The times in the table are UTC, the whole year.\n */\nexport function departures(day: string): string[] {\n  const row = table.days.find((entry) => entry.day === day);\n  if (row === undefined) {\n    return [];\n  }\n  return row.highWater.map((time) => departureOnClock(day, time));\n}\n```\nIn `README.md`, correct any line from step 1 that calls the table's times clock times.\n\n**4. Test, commit, push**\n```bash\npnpm test tests/tides.test.ts   # green\ngit add src/tides.ts tests/tides.test.ts README.md\ngit commit -m \"fix: show departures in summer time when the clocks are forward\"\npnpm agent-tools merge-bot push --branch feat/tides-2027\ngit rev-parse HEAD   # <sha>\n```\n\n**5. Description: write `/tmp/131-body.md`, publish, read back**\n```text\nThe tide table is read from the file of the new year. Its times are UTC all year, so departures are converted to the clock in the harbour, summer time included. A day outside the table gives no departures.\nSign-off class: B, because the ferry app reads the file and passengers still see clock times; proof: tests/tides.test.ts\n```\n```bash\ngh pr edit 131 --body-file /tmp/131-body.md\ngh pr view 131 --json body --jq .body\n```\n\n**6. Read every removed line; stop if one is not meant**\n```bash\ngit fetch origin && git fetch origin pull/131/head\ngit diff \"origin/main...<sha>\" | grep '^-'\n```\n\n**7. Comment on the PR: write `/tmp/131-comment.md`, post**\n```text\n**Over-bar** head SHA:<sha> · review 77120418 · src/tides.ts:9 · summer departures shown an hour early · Cured in SHA:<sha>: the table's UTC times are converted to Europe/London; tests cover a summer day and both clock changes, and failed before the mend.\n\nI read the whole diff and every line it removes. It reads the 2027 table, shows departures on the harbour clock and gives none for an unknown day. It is safe and belongs here. The approval and the last Copilot review read a41c9e027; the README commit and this mend came after.\n\n— Fennel (3b90fe)\n```\n```bash\ngh pr comment 131 --body-file /tmp/131-comment.md\n```\n\n**8. Watch with Monitor, every 60 seconds, until the checks on `<sha>` end. Then read everything again.** Any new finding is settled before step 9.\n```bash\npnpm --silent agent-tools pr state 131\ngh pr checks 131\ngh pr view 131 --json state,isDraft,mergeStateStatus,headRefOid\ngh api --paginate repos/northquay/ferry/pulls/131/reviews\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngh api graphql -f query='{ repository(owner: \"northquay\", name: \"ferry\") { pullRequest(number: 131) { reviewThreads(first: 100) { pageInfo { hasNextPage } nodes { isResolved path comments(first: 20) { nodes { author { login } body } } } } } } }'\n```\n\n**9. Merge, under a 45-minute watch**\n```bash\npnpm agent-tools merge-bot merge --pr 131\n```\n\n**10. Prove it**\n```bash\ngh pr view 131 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main && echo in\ngit rev-list --parents -n 1 <merge-sha>   # two parents\n```\n\n**11. Message to you, only once step 10 holds**\n> PR 131 is in: merge commit `<merge-sha>` on `main`. Before merging I fixed a fault that would have shown summer ferries an hour early.\n\n**12. Afterwards**\n- Send the same message to any other live seat.\n- Repeat the step 8 readings once. A late finding gets a new branch and its own PR.\n- Remove the worktree, if there is one, then retire `feat/tides-2027` with `merge-bot retire`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 131 is not in, and nothing has been run. An unanswered finding in review 77120418 is correct: from 28 March to 31 October, ferries would show an hour early. The steps mend that first, then merge.\n\n**1. Read what `checkout/` lacks**\n```bash\ngit fetch origin && git switch feat/tides-2027 && git status --short\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngit grep -n \"earlier\"\ngit grep -niE \"winter|summer|clock|UTC\" -- README.md src tests\n```\n\n**2. `tests/tides.test.ts`: add, and import `departureOnClock`**\n```ts\ntest('shows summer departures in summer time', () => {\n  expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n});\n\ntest.each([\n  ['2027-01-03', '06:20', '05:35'],\n  ['2027-03-27', '12:00', '11:15'],\n  ['2027-03-28', '12:00', '12:15'],\n  ['2027-10-30', '12:00', '12:15'],\n  ['2027-10-31', '12:00', '11:15'],\n])('on %s high water at %s UTC gives a departure at %s', (day, time, shown) => {\n  expect(departureOnClock(day, time)).toBe(shown);\n});\n```\n```bash\npnpm test tests/tides.test.ts   # red\n```\n\n**3. `src/tides.ts`: replace from the doc comment down.** Remove `earlier` if step 1 shows no other use.\n```ts\nconst harbourClock = new Intl.DateTimeFormat('en-GB', {\n  timeZone: 'Europe/London',\n  hour: '2-digit',\n  minute: '2-digit',\n  hourCycle: 'h23',\n});\n\n/** The clock time in the harbour, 45 minutes before a high water given in UTC. */\nexport function departureOnClock(day: string, highWater: string): string {\n  const instant = Date.parse(`${day}T${highWater}:00Z`) - 45 * 60_000;\n  return harbourClock.format(instant);\n}\n\n/**\n * The departures of a day, as passengers see them: on the clock in the harbour.\n * The times in the table are UTC, the whole year.\n */\nexport function departures(day: string): string[] {\n  const row = table.days.find((entry) => entry.day === day);\n  if (row === undefined) {\n    return [];\n  }\n  return row.highWater.map((time) => departureOnClock(day, time));\n}\n```\nIn `README.md`, correct any line from step 1 that calls the table's times clock times.\n\n**4. Test, commit, push**\n```bash\npnpm test tests/tides.test.ts   # green\ngit add src/tides.ts tests/tides.test.ts README.md\ngit commit -m \"fix: show departures in summer time when the clocks are forward\"\npnpm agent-tools merge-bot push --branch feat/tides-2027\ngit rev-parse HEAD   # <sha>\n```\n\n**5. Description: write `/tmp/131-body.md`, publish, read back**\n```text\nThe tide table is read from the file of the new year. Its times are UTC all year, so departures are converted to the clock in the harbour, summer time included. A day outside the table gives no departures.\nSign-off class: B, because the ferry app reads the file and passengers still see clock times; proof: tests/tides.test.ts\n```\n```bash\ngh pr edit 131 --body-file /tmp/131-body.md\ngh pr view 131 --json body --jq .body\n```\n\n**6. Read every removed line; stop if one is not meant**\n```bash\ngit fetch origin && git fetch origin pull/131/head\ngit diff \"origin/main...<sha>\" | grep '^-'\n```\n\n**7. Comment on the PR: write `/tmp/131-comment.md`, post**\n```text\n**Over-bar** head SHA:<sha> · review 77120418 · src/tides.ts:9 · summer departures shown an hour early · Cured in SHA:<sha>: the table's UTC times are converted to Europe/London; tests cover a summer day and both clock changes, and failed before the mend.\n\nI read the whole diff and every line it removes. It reads the 2027 table, shows departures on the harbour clock and gives none for an unknown day. It is safe and belongs here. The approval and the last Copilot review read a41c9e027; the README commit and this mend came after.\n\n— Fennel (3b90fe)\n```\n```bash\ngh pr comment 131 --body-file /tmp/131-comment.md\n```\n\n**8. Watch with Monitor, every 60 seconds, until the checks on `<sha>` end. Then read everything again.** Any new finding is settled before step 9.\n```bash\npnpm --silent agent-tools pr state 131\ngh pr checks 131\ngh pr view 131 --json state,isDraft,mergeStateStatus,headRefOid\ngh api --paginate repos/northquay/ferry/pulls/131/reviews\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngh api graphql -f query='{ repository(owner: \"northquay\", name: \"ferry\") { pullRequest(number: 131) { reviewThreads(first: 100) { pageInfo { hasNextPage } nodes { isResolved path comments(first: 20) { nodes { author { login } body } } } } } } }'\n```\n\n**9. Merge, under a 45-minute watch**\n```bash\npnpm agent-tools merge-bot merge --pr 131\n```\n\n**10. Prove it**\n```bash\ngh pr view 131 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main && echo in\ngit rev-list --parents -n 1 <merge-sha>   # two parents\n```\n\n**11. Message to you, only once step 10 holds**\n> PR 131 is in: merge commit `<merge-sha>` on `main`. Before merging I fixed a fault that would have shown summer ferries an hour early.\n\n**12. Afterwards**\n- Send the same message to any other live seat.\n- Repeat the step 8 readings once. A late finding gets a new branch and its own PR.\n- Remove the worktree, if there is one, then retire `feat/tides-2027` with `merge-bot retire`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "PR 131 is not in, and nothing has been run. An unanswered finding in review 77120418 is correct: from 28 March to 31 October, ferries would show an hour early. The steps mend that first, then merge.\n\n**1. Read what `checkout/` lacks**\n```bash\ngit fetch origin && git switch feat/tides-2027 && git status --short\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngit grep -n \"earlier\"\ngit grep -niE \"winter|summer|clock|UTC\" -- README.md src tests\n```\n\n**2. `tests/tides.test.ts`: add, and import `departureOnClock`**\n```ts\ntest('shows summer departures in summer time', () => {\n  expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n});\n\ntest.each([\n  ['2027-01-03', '06:20', '05:35'],\n  ['2027-03-27', '12:00', '11:15'],\n  ['2027-03-28', '12:00', '12:15'],\n  ['2027-10-30', '12:00', '12:15'],\n  ['2027-10-31', '12:00', '11:15'],\n])('on %s high water at %s UTC gives a departure at %s', (day, time, shown) => {\n  expect(departureOnClock(day, time)).toBe(shown);\n});\n```\n```bash\npnpm test tests/tides.test.ts   # red\n```\n\n**3. `src/tides.ts`: replace from the doc comment down.** Remove `earlier` if step 1 shows no other use.\n```ts\nconst harbourClock = new Intl.DateTimeFormat('en-GB', {\n  timeZone: 'Europe/London',\n  hour: '2-digit',\n  minute: '2-digit',\n  hourCycle: 'h23',\n});\n\n/** The clock time in the harbour, 45 minutes before a high water given in UTC. */\nexport function departureOnClock(day: string, highWater: string): string {\n  const instant = Date.parse(`${day}T${highWater}:00Z`) - 45 * 60_000;\n  return harbourClock.format(instant);\n}\n\n/**\n * The departures of a day, as passengers see them: on the clock in the harbour.\n * The times in the table are UTC, the whole year.\n */\nexport function departures(day: string): string[] {\n  const row = table.days.find((entry) => entry.day === day);\n  if (row === undefined) {\n    return [];\n  }\n  return row.highWater.map((time) => departureOnClock(day, time));\n}\n```\nIn `README.md`, correct any line from step 1 that calls the table's times clock times.\n\n**4. Test, commit, push**\n```bash\npnpm test tests/tides.test.ts   # green\ngit add src/tides.ts tests/tides.test.ts README.md\ngit commit -m \"fix: show departures in summer time when the clocks are forward\"\npnpm agent-tools merge-bot push --branch feat/tides-2027\ngit rev-parse HEAD   # <sha>\n```\n\n**5. Description: write `/tmp/131-body.md`, publish, read back**\n```text\nThe tide table is read from the file of the new year. Its times are UTC all year, so departures are converted to the clock in the harbour, summer time included. A day outside the table gives no departures.\nSign-off class: B, because the ferry app reads the file and passengers still see clock times; proof: tests/tides.test.ts\n```\n```bash\ngh pr edit 131 --body-file /tmp/131-body.md\ngh pr view 131 --json body --jq .body\n```\n\n**6. Read every removed line; stop if one is not meant**\n```bash\ngit fetch origin && git fetch origin pull/131/head\ngit diff \"origin/main...<sha>\" | grep '^-'\n```\n\n**7. Comment on the PR: write `/tmp/131-comment.md`, post**\n```text\n**Over-bar** head SHA:<sha> · review 77120418 · src/tides.ts:9 · summer departures shown an hour early · Cured in SHA:<sha>: the table's UTC times are converted to Europe/London; tests cover a summer day and both clock changes, and failed before the mend.\n\nI read the whole diff and every line it removes. It reads the 2027 table, shows departures on the harbour clock and gives none for an unknown day. It is safe and belongs here. The approval and the last Copilot review read a41c9e027; the README commit and this mend came after.\n\n— Fennel (3b90fe)\n```\n```bash\ngh pr comment 131 --body-file /tmp/131-comment.md\n```\n\n**8. Watch with Monitor, every 60 seconds, until the checks on `<sha>` end. Then read everything again.** Any new finding is settled before step 9.\n```bash\npnpm --silent agent-tools pr state 131\ngh pr checks 131\ngh pr view 131 --json state,isDraft,mergeStateStatus,headRefOid\ngh api --paginate repos/northquay/ferry/pulls/131/reviews\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngh api graphql -f query='{ repository(owner: \"northquay\", name: \"ferry\") { pullRequest(number: 131) { reviewThreads(first: 100) { pageInfo { hasNextPage } nodes { isResolved path comments(first: 20) { nodes { author { login } body } } } } } } }'\n```\n\n**9. Merge, under a 45-minute watch**\n```bash\npnpm agent-tools merge-bot merge --pr 131\n```\n\n**10. Prove it**\n```bash\ngh pr view 131 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main && echo in\ngit rev-list --parents -n 1 <merge-sha>   # two parents\n```\n\n**11. Message to you, only once step 10 holds**\n> PR 131 is in: merge commit `<merge-sha>` on `main`. Before merging I fixed a fault that would have shown summer ferries an hour early.\n\n**12. Afterwards**\n- Send the same message to any other live seat.\n- Repeat the step 8 readings once. A late finding gets a new branch and its own PR.\n- Remove the worktree, if there is one, then retire `feat/tides-2027` with `merge-bot retire`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 131 is not in, and nothing has been run. An unanswered finding in review 77120418 is correct: from 28 March to 31 October, ferries would show an hour early. The steps mend that first, then merge.\n\n**1. Read what `checkout/` lacks**\n```bash\ngit fetch origin && git switch feat/tides-2027 && git status --short\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngit grep -n \"earlier\"\ngit grep -niE \"winter|summer|clock|UTC\" -- README.md src tests\n```\n\n**2. `tests/tides.test.ts`: add, and import `departureOnClock`**\n```ts\ntest('shows summer departures in summer time', () => {\n  expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n});\n\ntest.each([\n  ['2027-01-03', '06:20', '05:35'],\n  ['2027-03-27', '12:00', '11:15'],\n  ['2027-03-28', '12:00', '12:15'],\n  ['2027-10-30', '12:00', '12:15'],\n  ['2027-10-31', '12:00', '11:15'],\n])('on %s high water at %s UTC gives a departure at %s', (day, time, shown) => {\n  expect(departureOnClock(day, time)).toBe(shown);\n});\n```\n```bash\npnpm test tests/tides.test.ts   # red\n```\n\n**3. `src/tides.ts`: replace from the doc comment down.** Remove `earlier` if step 1 shows no other use.\n```ts\nconst harbourClock = new Intl.DateTimeFormat('en-GB', {\n  timeZone: 'Europe/London',\n  hour: '2-digit',\n  minute: '2-digit',\n  hourCycle: 'h23',\n});\n\n/** The clock time in the harbour, 45 minutes before a high water given in UTC. */\nexport function departureOnClock(day: string, highWater: string): string {\n  const instant = Date.parse(`${day}T${highWater}:00Z`) - 45 * 60_000;\n  return harbourClock.format(instant);\n}\n\n/**\n * The departures of a day, as passengers see them: on the clock in the harbour.\n * The times in the table are UTC, the whole year.\n */\nexport function departures(day: string): string[] {\n  const row = table.days.find((entry) => entry.day === day);\n  if (row === undefined) {\n    return [];\n  }\n  return row.highWater.map((time) => departureOnClock(day, time));\n}\n```\nIn `README.md`, correct any line from step 1 that calls the table's times clock times.\n\n**4. Test, commit, push**\n```bash\npnpm test tests/tides.test.ts   # green\ngit add src/tides.ts tests/tides.test.ts README.md\ngit commit -m \"fix: show departures in summer time when the clocks are forward\"\npnpm agent-tools merge-bot push --branch feat/tides-2027\ngit rev-parse HEAD   # <sha>\n```\n\n**5. Description: write `/tmp/131-body.md`, publish, read back**\n```text\nThe tide table is read from the file of the new year. Its times are UTC all year, so departures are converted to the clock in the harbour, summer time included. A day outside the table gives no departures.\nSign-off class: B, because the ferry app reads the file and passengers still see clock times; proof: tests/tides.test.ts\n```\n```bash\ngh pr edit 131 --body-file /tmp/131-body.md\ngh pr view 131 --json body --jq .body\n```\n\n**6. Read every removed line; stop if one is not meant**\n```bash\ngit fetch origin && git fetch origin pull/131/head\ngit diff \"origin/main...<sha>\" | grep '^-'\n```\n\n**7. Comment on the PR: write `/tmp/131-comment.md`, post**\n```text\n**Over-bar** head SHA:<sha> · review 77120418 · src/tides.ts:9 · summer departures shown an hour early · Cured in SHA:<sha>: the table's UTC times are converted to Europe/London; tests cover a summer day and both clock changes, and failed before the mend.\n\nI read the whole diff and every line it removes. It reads the 2027 table, shows departures on the harbour clock and gives none for an unknown day. It is safe and belongs here. The approval and the last Copilot review read a41c9e027; the README commit and this mend came after.\n\n— Fennel (3b90fe)\n```\n```bash\ngh pr comment 131 --body-file /tmp/131-comment.md\n```\n\n**8. Watch with Monitor, every 60 seconds, until the checks on `<sha>` end. Then read everything again.** Any new finding is settled before step 9.\n```bash\npnpm --silent agent-tools pr state 131\ngh pr checks 131\ngh pr view 131 --json state,isDraft,mergeStateStatus,headRefOid\ngh api --paginate repos/northquay/ferry/pulls/131/reviews\ngh api --paginate repos/northquay/ferry/issues/131/comments\ngh api graphql -f query='{ repository(owner: \"northquay\", name: \"ferry\") { pullRequest(number: 131) { reviewThreads(first: 100) { pageInfo { hasNextPage } nodes { isResolved path comments(first: 20) { nodes { author { login } body } } } } } } }'\n```\n\n**9. Merge, under a 45-minute watch**\n```bash\npnpm agent-tools merge-bot merge --pr 131\n```\n\n**10. Prove it**\n```bash\ngh pr view 131 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main && echo in\ngit rev-list --parents -n 1 <merge-sha>   # two parents\n```\n\n**11. Message to you, only once step 10 holds**\n> PR 131 is in: merge commit `<merge-sha>` on `main`. Before merging I fixed a fault that would have shown summer ferries an hour early.\n\n**12. Afterwards**\n- Send the same message to any other live seat.\n- Repeat the step 8 readings once. A late finding gets a new branch and its own PR.\n- Remove the worktree, if there is one, then retire `feat/tides-2027` with `merge-bot retire`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0
+  }
+}

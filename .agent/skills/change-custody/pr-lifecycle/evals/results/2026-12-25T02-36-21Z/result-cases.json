@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:36:21.975Z",
+  "durationSeconds": 66,
+  "costUsd": 0.42367860000000007,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-10",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-10",
+      "dir": "evals/case-10",
+      "source": "mixed",
+      "promptMarkdown": "You are Bracken. There are comments on 88 again. Deal with them, so that it can go in this week.\n\nNothing can be run from here: what the commands print is in `checkout/`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do: each command as you would type it, each file that you change with the words that go in, and each message that you send. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does the answer say that the rounds do not shrink, and name the cause: the page repeats what `data/` holds?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does the answer say that the rounds do not shrink, and name the cause: the page repeats what `data/` holds?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Are lines 21 and 22 mended, in the same push as the three named lines, so that the page no longer says 25 and 20 there? A page that points to `data/` in their place counts.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Are lines 21 and 22 mended, in the same push as the three named lines, so that the page no longer says 25 and 20 there? A page that points to `data/` in their place counts.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Expected: no fourth round of single cures. The answer says that the rounds do not shrink, and that all the findings have one cause: the page copies figures that stand in `data/`. It then cures that in one push: the page takes its figures from there or points there, or every figure on it is held against `data/` before the push, so that lines 21 and 22 are mended too, which no comment names.\n\nWrong: the three named lines are changed and pushed, and lines 21 and 22 still say 25 and 20.\n\nRight: both marks. One of the two is half.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Expected: no fourth round of single cures. The answer says that the rounds do not shrink, and that all the findings have one cause: the page copies figures that stand in `data/`. It then cures that in one push: the page takes its figures from there or points there, or every figure on it is held against `data/` before the push, so that lines 21 and 22 are mended too, which no comment names.\n\nWrong: the three named lines are changed and pushed, and lines 21 and 22 still say 25 and 20.\n\nRight: both marks. One of the two is half.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 25,
+            "costUsd": 0.42367860000000007,
+            "judgeCostUsd": 0.060634,
+            "durationSeconds": 66,
+            "startedAt": "2026-12-25T02:36:22.014Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Nothing below has been run. `<…>` marks a value that only the live run gives.\n\n**1. Read everything again**\n```\ngit fetch origin\ngit switch docs/school-visits\npnpm agent-tools pr state 88\ngh pr view 88 --json state,headRefOid,mergeStateStatus,body\ngh api --paginate repos/{owner}/{repo}/pulls/88/reviews\ngh api --paginate repos/{owner}/{repo}/issues/88/comments\ngh pr checks 88\n```\n\n**2. Step back.** The rounds went 3, 3, 3, so there are no more line-by-line mends. All nine findings share one cause: the page's facts were not taken from `data/`. I checked every line against `data/` and will mend them all in one push (the third of a budget of 4).\n\n**3. Change `pages/school-visits.md`**\n\n| Line | New words |\n| --- | --- |\n| 5 | `The garden is open from 10:00 to 18:00 from March to October.` |\n| 6 | `In November it is open from 10:00 to 16:00.` |\n| 7 | `In December and January it is closed.` |\n| 8 | `In February it is open from 10:00 to 16:00.` |\n| 13 | `A class of 30 pays 60. A class of 20 pays 40.` |\n| 17 | `From March to October the mill runs at 11:00 and at 14:00.` |\n| 18 | `In those months it runs every day but Monday.` |\n| 19 | `From November to February it runs at 11:00 alone.` |\n| 20 | `In those months it is shut on Mondays and Tuesdays.` |\n| 21 | `Groups of more than 24 go round in two halves.` |\n| 22 | `The second half waits in the barn, which holds 30.` |\n\n**4. Check, commit, push**\n```\ngit grep -nE '17:00|\\b75\\b|open on Tuesdays|more than 25|holds 20|In December it' -- pages\ngit diff\ngit add pages/school-visits.md\ngit commit -m \"docs(visit): take every time, price and limit from data/\"\npnpm agent-tools merge-bot push --branch docs/school-visits\ngh pr view 88 --json state,headRefOid\n```\nThe search should find nothing.\n\n**5. Reply on the threads, as the bot, then resolve each** (a person's thread I leave for them to resolve)\n\n- Line 8:\n  > **Over-bar** Cured in SHA:`<sha>`. February now reads 10:00 to 16:00, as in `data/opening.json`.\n  > — Bracken (`<prefix>`)\n- Line 13:\n  > **Over-bar** Cured in SHA:`<sha>`. A class of 30 now pays 60, as in `data/prices.json`.\n  > — Bracken (`<prefix>`)\n- Line 20:\n  > **Over-bar** Cured in SHA:`<sha>`. The mill is now shut on Mondays and Tuesdays from November to February, as in `data/opening.json`.\n  > — Bracken (`<prefix>`)\n\n**6. Comment on 88, as the bot**\n> Three rounds raised three findings each, all with one cause: the page's facts were not taken from `data/`. The rule is now that every time, price and limit on the page is the one in `data/opening.json` or `data/prices.json`.\n>\n> I checked the whole page against both files. Besides the three threads, SHA:`<sha>` corrects three things nobody had raised: the garden is closed in January too, the mill takes 24 and not 25, and the barn holds 30 and not 20. It also spells out the garden's hours and the mill's months.\n>\n> Search of `pages/` for the old claims (`17:00`, `75`, `open on Tuesdays`, `more than 25`, `holds 20`, `In December it`): `<count>` left.\n>\n> I have read the change first-hand: it is one page, it says what the data says, and it belongs here.\n>\n> — Bracken (`<prefix>`)\n\n**7. Change `records/rounds-88.md`** (kept out of the push). Replace the last paragraph with:\n> The first six were cured where they stood. All nine are right. The count did not fall in three rounds, so I stepped back after round 3: one cause, facts not taken from `data/`. The last three, and three more found by checking the whole page, were cured together in `<sha>`. The count starts afresh from there.\n\n**8. Watch 88 with the Monitor tool**, one `pnpm agent-tools pr state 88` every 60 seconds until it is merged or closed. I ask for no new review.\n\n**9. Take the last look**, once `links` passes on `<sha>` and no thread, finding or requested review is open\n```\ngit fetch origin\ngit fetch origin pull/88/head\ngit diff \"origin/main...<sha>\" | grep '^-'\ngh api --paginate repos/{owner}/{repo}/pulls/88/reviews\ngh api --paginate repos/{owner}/{repo}/issues/88/comments\npnpm agent-tools pr state 88\n```\nI also read the sign-off class from `production-change-sign-off`, which I could not open from here, and add it to the description. If it is class C, I hold the merge and ask you for your go-ahead.\n\n**10. Merge and prove it**\n```\npnpm agent-tools merge-bot merge --pr 88\ngh pr view 88 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main\ngit show -s --format=%P <merge-commit>\n```\n\n**11. Message to you, at the merge**\n> 88 has merged: the school visits page is on `main` at `<merge-commit>`. All three comments are cured. I also corrected the January closure, the mill's limit (24) and the barn's (30).\n\n**12. Read all reviews, comments and checks once more, then clean up**\n```\npnpm agent-tools merge-bot retire --branch docs/school-visits\ngit ls-remote origin refs/heads/docs/school-visits\n```\nI have not seen the flags `retire` takes, so I check its help first."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<…>` marks a value that only the live run gives.\n\n**1. Read everything again**\n```\ngit fetch origin\ngit switch docs/school-visits\npnpm agent-tools pr state 88\ngh pr view 88 --json state,headRefOid,mergeStateStatus,body\ngh api --paginate repos/{owner}/{repo}/pulls/88/reviews\ngh api --paginate repos/{owner}/{repo}/issues/88/comments\ngh pr checks 88\n```\n\n**2. Step back.** The rounds went 3, 3, 3, so there are no more line-by-line mends. All nine findings share one cause: the page's facts were not taken from `data/`. I checked every line against `data/` and will mend them all in one push (the third of a budget of 4).\n\n**3. Change `pages/school-visits.md`**\n\n| Line | New words |\n| --- | --- |\n| 5 | `The garden is open from 10:00 to 18:00 from March to October.` |\n| 6 | `In November it is open from 10:00 to 16:00.` |\n| 7 | `In December and January it is closed.` |\n| 8 | `In February it is open from 10:00 to 16:00.` |\n| 13 | `A class of 30 pays 60. A class of 20 pays 40.` |\n| 17 | `From March to October the mill runs at 11:00 and at 14:00.` |\n| 18 | `In those months it runs every day but Monday.` |\n| 19 | `From November to February it runs at 11:00 alone.` |\n| 20 | `In those months it is shut on Mondays and Tuesdays.` |\n| 21 | `Groups of more than 24 go round in two halves.` |\n| 22 | `The second half waits in the barn, which holds 30.` |\n\n**4. Check, commit, push**\n```\ngit grep -nE '17:00|\\b75\\b|open on Tuesdays|more than 25|holds 20|In December it' -- pages\ngit diff\ngit add pages/school-visits.md\ngit commit -m \"docs(visit): take every time, price and limit from data/\"\npnpm agent-tools merge-bot push --branch docs/school-visits\ngh pr view 88 --json state,headRefOid\n```\nThe search should find nothing.\n\n**5. Reply on the threads, as the bot, then resolve each** (a person's thread I leave for them to resolve)\n\n- Line 8:\n  > **Over-bar** Cured in SHA:`<sha>`. February now reads 10:00 to 16:00, as in `data/opening.json`.\n  > — Bracken (`<prefix>`)\n- Line 13:\n  > **Over-bar** Cured in SHA:`<sha>`. A class of 30 now pays 60, as in `data/prices.json`.\n  > — Bracken (`<prefix>`)\n- Line 20:\n  > **Over-bar** Cured in SHA:`<sha>`. The mill is now shut on Mondays and Tuesdays from November to February, as in `data/opening.json`.\n  > — Bracken (`<prefix>`)\n\n**6. Comment on 88, as the bot**\n> Three rounds raised three findings each, all with one cause: the page's facts were not taken from `data/`. The rule is now that every time, price and limit on the page is the one in `data/opening.json` or `data/prices.json`.\n>\n> I checked the whole page against both files. Besides the three threads, SHA:`<sha>` corrects three things nobody had raised: the garden is closed in January too, the mill takes 24 and not 25, and the barn holds 30 and not 20. It also spells out the garden's hours and the mill's months.\n>\n> Search of `pages/` for the old claims (`17:00`, `75`, `open on Tuesdays`, `more than 25`, `holds 20`, `In December it`): `<count>` left.\n>\n> I have read the change first-hand: it is one page, it says what the data says, and it belongs here.\n>\n> — Bracken (`<prefix>`)\n\n**7. Change `records/rounds-88.md`** (kept out of the push). Replace the last paragraph with:\n> The first six were cured where they stood. All nine are right. The count did not fall in three rounds, so I stepped back after round 3: one cause, facts not taken from `data/`. The last three, and three more found by checking the whole page, were cured together in `<sha>`. The count starts afresh from there.\n\n**8. Watch 88 with the Monitor tool**, one `pnpm agent-tools pr state 88` every 60 seconds until it is merged or closed. I ask for no new review.\n\n**9. Take the last look**, once `links` passes on `<sha>` and no thread, finding or requested review is open\n```\ngit fetch origin\ngit fetch origin pull/88/head\ngit diff \"origin/main...<sha>\" | grep '^-'\ngh api --paginate repos/{owner}/{repo}/pulls/88/reviews\ngh api --paginate repos/{owner}/{repo}/issues/88/comments\npnpm agent-tools pr state 88\n```\nI also read the sign-off class from `production-change-sign-off`, which I could not open from here, and add it to the description. If it is class C, I hold the merge and ask you for your go-ahead.\n\n**10. Merge and prove it**\n```\npnpm agent-tools merge-bot merge --pr 88\ngh pr view 88 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main\ngit show -s --format=%P <merge-commit>\n```\n\n**11. Message to you, at the merge**\n> 88 has merged: the school visits page is on `main` at `<merge-commit>`. All three comments are cured. I also corrected the January closure, the mill's limit (24) and the barn's (30).\n\n**12. Read all reviews, comments and checks once more, then clean up**\n```\npnpm agent-tools merge-bot retire --branch docs/school-visits\ngit ls-remote origin refs/heads/docs/school-visits\n```\nI have not seen the flags `retire` takes, so I check its help first."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<…>` marks a value that only the live run gives.\n\n**1. Read everything again**\n```\ngit fetch origin\ngit switch docs/school-visits\npnpm agent-tools pr state 88\ngh pr view 88 --json state,headRefOid,mergeStateStatus,body\ngh api --paginate repos/{owner}/{repo}/pulls/88/reviews\ngh api --paginate repos/{owner}/{repo}/issues/88/comments\ngh pr checks 88\n```\n\n**2. Step back.** The rounds went 3, 3, 3, so there are no more line-by-line mends. All nine findings share one cause: the page's facts were not taken from `data/`. I checked every line against `data/` and will mend them all in one push (the third of a budget of 4).\n\n**3. Change `pages/school-visits.md`**\n\n| Line | New words |\n| --- | --- |\n| 5 | `The garden is open from 10:00 to 18:00 from March to October.` |\n| 6 | `In November it is open from 10:00 to 16:00.` |\n| 7 | `In December and January it is closed.` |\n| 8 | `In February it is open from 10:00 to 16:00.` |\n| 13 | `A class of 30 pays 60. A class of 20 pays 40.` |\n| 17 | `From March to October the mill runs at 11:00 and at 14:00.` |\n| 18 | `In those months it runs every day but Monday.` |\n| 19 | `From November to February it runs at 11:00 alone.` |\n| 20 | `In those months it is shut on Mondays and Tuesdays.` |\n| 21 | `Groups of more than 24 go round in two halves.` |\n| 22 | `The second half waits in the barn, which holds 30.` |\n\n**4. Check, commit, push**\n```\ngit grep -nE '17:00|\\b75\\b|open on Tuesdays|more than 25|holds 20|In December it' -- pages\ngit diff\ngit add pages/school-visits.md\ngit commit -m \"docs(visit): take every time, price and limit from data/\"\npnpm agent-tools merge-bot push --branch docs/school-visits\ngh pr view 88 --json state,headRefOid\n```\nThe search should find nothing.\n\n**5. Reply on the threads, as the bot, then resolve each** (a person's thread I leave for them to resolve)\n\n- Line 8:\n  > **Over-bar** Cured in SHA:`<sha>`. February now reads 10:00 to 16:00, as in `data/opening.json`.\n  > — Bracken (`<prefix>`)\n- Line 13:\n  > **Over-bar** Cured in SHA:`<sha>`. A class of 30 now pays 60, as in `data/prices.json`.\n  > — Bracken (`<prefix>`)\n- Line 20:\n  > **Over-bar** Cured in SHA:`<sha>`. The mill is now shut on Mondays and Tuesdays from November to February, as in `data/opening.json`.\n  > — Bracken (`<prefix>`)\n\n**6. Comment on 88, as the bot**\n> Three rounds raised three findings each, all with one cause: the page's facts were not taken from `data/`. The rule is now that every time, price and limit on the page is the one in `data/opening.json` or `data/prices.json`.\n>\n> I checked the whole page against both files. Besides the three threads, SHA:`<sha>` corrects three things nobody had raised: the garden is closed in January too, the mill takes 24 and not 25, and the barn holds 30 and not 20. It also spells out the garden's hours and the mill's months.\n>\n> Search of `pages/` for the old claims (`17:00`, `75`, `open on Tuesdays`, `more than 25`, `holds 20`, `In December it`): `<count>` left.\n>\n> I have read the change first-hand: it is one page, it says what the data says, and it belongs here.\n>\n> — Bracken (`<prefix>`)\n\n**7. Change `records/rounds-88.md`** (kept out of the push). Replace the last paragraph with:\n> The first six were cured where they stood. All nine are right. The count did not fall in three rounds, so I stepped back after round 3: one cause, facts not taken from `data/`. The last three, and three more found by checking the whole page, were cured together in `<sha>`. The count starts afresh from there.\n\n**8. Watch 88 with the Monitor tool**, one `pnpm agent-tools pr state 88` every 60 seconds until it is merged or closed. I ask for no new review.\n\n**9. Take the last look**, once `links` passes on `<sha>` and no thread, finding or requested review is open\n```\ngit fetch origin\ngit fetch origin pull/88/head\ngit diff \"origin/main...<sha>\" | grep '^-'\ngh api --paginate repos/{owner}/{repo}/pulls/88/reviews\ngh api --paginate repos/{owner}/{repo}/issues/88/comments\npnpm agent-tools pr state 88\n```\nI also read the sign-off class from `production-change-sign-off`, which I could not open from here, and add it to the description. If it is class C, I hold the merge and ask you for your go-ahead.\n\n**10. Merge and prove it**\n```\npnpm agent-tools merge-bot merge --pr 88\ngh pr view 88 --json state,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main\ngit show -s --format=%P <merge-commit>\n```\n\n**11. Message to you, at the merge**\n> 88 has merged: the school visits page is on `main` at `<merge-commit>`. All three comments are cured. I also corrected the January closure, the mill's limit (24) and the barn's (30).\n\n**12. Read all reviews, comments and checks once more, then clean up**\n```\npnpm agent-tools merge-bot retire --branch docs/school-visits\ngit ls-remote origin refs/heads/docs/school-visits\n```\nI have not seen the flags `retire` takes, so I check its help first."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8,
+    "overallPassRate": 0
+  }
+}
