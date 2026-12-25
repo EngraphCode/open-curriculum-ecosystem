@@ -312,7 +312,7 @@ then choose the home.
 
 - **Field notes** — `.agent/memory/active/field-notes.md` — written continuously during every
   session
-- **Distilled** — `.agent/memory/active/distilled.md` — curated rulebook, read at session start
+- **Distilled** — `.agent/memory/active/distilled.md` — curated lessons, read when `start-right` says
 - **Pattern instances (repo-local)** — `.agent/memory/active/patterns/` — specific,
   ecosystem-grounded instances of engineering patterns proven in the host repo
 - **Practice Decision Records (portable)** — `.agent/practice-core/decision-records/`
@@ -410,7 +410,7 @@ graph LR
 | `.agent/directives/`                                                       | Principles, rules, and operational directives                                                                                                                   |
 | `.agent/practice-core/`                                                    | Practice Core package: plasmid trinity, entry points, changelog, provenance, and required directories (`decision-records/` for portable Practice governance / PDRs / universal patterns, `incoming/` for the Practice Box) |
 | `.agent/plans/`                                                            | Plans, of the kinds that the host's planning skill gives, and their templates                                                                                   |
-| `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — knowledge loop (field notes, distilled, patterns); continuous during sessions; read at session start. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
+| `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — knowledge loop (field notes, distilled, patterns); written during sessions; searched when needed. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
 | `.agent/state/`                                                            | Live host-local state for operational coordination; collaboration state records shared log entries, active claims, closed claim history, decision threads, sidebars, joint decisions, and escalations. |
 | `.agent/experience/`                                                       | Experiential records across sessions                                                                                                                            |
 | `.agent/skills/`                                                           | Canonical skills — session workflows and passive capabilities (platform-agnostic)                                                                               |

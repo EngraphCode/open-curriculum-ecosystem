@@ -130,12 +130,10 @@ Start with [directives/AGENT.md](directives/AGENT.md). The grounding sequence is
 
 1. [AGENT.md](directives/AGENT.md) — operational entry point
 2. [principles.md](directives/principles.md) — authoritative rules
-3. [testing-strategy.md](directives/testing-strategy.md) — TDD at all levels
-4. [`memory/active/distilled.md`](memory/active/distilled.md) and
-   [`memory/active/field-notes.md`](memory/active/field-notes.md) — learned context
-5. [`memory/operational/repo-continuity.md`](memory/operational/repo-continuity.md)
-   — where we are and what is next
-6. The host's own directives for its product work (§This host)
+3. The [`start-right`](skills/start-right/SKILL-CANONICAL.md) skill, which names the moment to open
+   each other page, such as [testing-strategy.md](directives/testing-strategy.md) and
+   [`repo-continuity.md`](memory/operational/repo-continuity.md)
+4. The host's own directives for its product work (§This host)
 
 For the full artefact index, see [practice-index.md](practice-index.md).
 

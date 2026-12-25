@@ -221,9 +221,11 @@ Work that a plan holds is not listed here again.
    thread record — workstream surface retired 2026-04-21).
 4. Any source surfaces the landing target names (field-notes entries,
    pattern files, existing PDRs). Follow the explicit links.
-5. Foundation directives: `principles.md`, `testing-strategy.md`,
-   `schema-first-execution.md`, `orientation.md`; and the
+5. Foundation directives: `principles.md` and
+   `schema-first-execution.md`; and the
    `metacognition` skill, which holds the text that directive held.
+   Open `testing-strategy.md` and `orientation.md` at the moments that
+   `start-right` names in its step 1.
 
 ### With the first records commit
 

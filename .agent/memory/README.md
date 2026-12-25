@@ -29,7 +29,7 @@ rotation.
 - `active/archive/` — processed field-notes rotations only. An archive is where material
   goes after full processing, never before (owner ruling 2026-09-13).
 
-**Read trigger**: session start (Ground First step 3 of start-right).
+**Read trigger**: as step 3 of Ground First in `start-right` says; the field notes are searched, not read at the start.
 
 ### [`operational/`](operational/) — Continuity / session-resume memory
 
@@ -47,7 +47,7 @@ start reads).
 - [`operational/open-questions.md`](operational/open-questions.md) — non-urgent unresolved decision-shapes for consolidation-time drain.
 - [`operational/threads/<slug>.next-session.md`](operational/threads/) — per-thread identity + next-session landing + lane state (PDR-027).
 
-**Read trigger**: session resume (Ground First step 4 of start-right).
+**Read trigger**: as step 4 of Ground First in `start-right` says, each page at its moment.
 
 ### [`executive/`](executive/) — Organisational / contract memory
 
