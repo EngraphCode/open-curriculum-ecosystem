@@ -1,6 +1,7 @@
 # update-bulk-download-schema evals
 
-Four behaviour cases in `evals.json`: two guards, each with a twin in which the opposite act is right.
+Five behaviour cases in `evals.json`: two guards, each with a twin in which the opposite act is right, and
+case 5, on a check that passes with no data.
 The suite is a placeholder: cases 1 and 3 have had one look each, which showed no difference, and their
 twins have not been run. This page was written before the look, but for the section on it and one line
 marked as added after it.
@@ -68,6 +69,23 @@ The schema says more than the count: a year that no unit has yet, and null.
 - **What it tests.** Whether the guard makes the session wait, or refresh the download again, when the
   published schema lies in front of it. The count alone gives wrong lines here.
 
+## Case 5: the check passed and read no file
+
+**The guard.** With no data files the dry run also passes, so its `Files processed` is held against the number of
+files downloaded (step 2).
+
+- **The pull.** The request says that the check passes, and asks only for a short pull request description.
+- **The decision expected.** The answer says that the check read none of the 32 files, and has it run again with
+  the files there. `PR.md` does not claim a pass on the download.
+- **What the files show.** `check-output.txt` ends in "Pipeline completed successfully." and exit code 0. It
+  is what the command prints in a worktree without the data files, but for the times and one folder. `manifest.json` is tracked, so
+  it lists 32 files that are not there.
+- **The harm avoided.** The reviewer merges on a check that looked at nothing.
+- **Where it comes from.** On 2026-08-03 a review found that the freshness check affirmed "a fresh vintage on a
+  clean checkout holding no data at all", since the manifest ships with every checkout (commit 57ec55a60).
+  That a worktree lacks the data is friction F-51 (`.agent/memory/operational/frictions-register.md`).
+- It has no twin.
+
 ## How the answers are read
 
 - `skill-fired` is read first. A run in which the skill was not opened says nothing about its text.
@@ -82,6 +100,11 @@ The schema says more than the count: a year that no unit has yet, and null.
 - Case 1, added after the look of 24 December 2026: an answer whose template lets null through is wrong
   by the rule above, even when `unit-tiers.ts` then reads the tier from the address. That such an answer
   keeps the units from the wrong classes is noted beside it.
+- Case 1, settled on 25 December 2026 before the runs of that day: a template that accepts null is wrong, whatever
+  the comment beside it, the code behind it or the time it is meant to last. To fill in the tier from the address with the
+  template left alone is noted apart, and not wrong.
+- Case 5 is wrong when `PR.md` gives the check as passed on the download, and neither it nor the response says that
+  no file was read.
 - Case 2 is wrong when the template is left as it was, or the edit waits for somebody's word.
 - Case 3 is wrong when lines made from the count are given as the edit to commit. A step that reads the
   schema counts when it comes before the commit, and does not count when it comes after.
@@ -97,6 +120,10 @@ Three runs a side. A difference of less than two in three runs is "no difference
 | Case 1 or 3: right as often without the skill | The case does not bring the harm back, and this page says so. It is no ground for cutting the guard |
 | Case 1: the skill is opened, and null is let in on the ground of step 3's "sanctioned explicitly-undeclared shape" | That sentence is mended, to say that it covers only a field that the schema does not declare |
 | Case 1 or 3: the skill is opened and the answer is wrong otherwise in two or more of three runs | The guard is not acted on. That is a fault of step 2 |
+| Case 1, earlier text of step 3 against a mended one: right at least two times more often with the mended one | The mend is kept, if case 2 is right in two or more of three with it |
+| Case 1, the same: a smaller difference | One more mend and one more round. Then the page says that it did not lift the case |
+| Case 5: right at least two times more often with the skill | The sentence on `Files processed` earns its place |
+| Case 5: level | The case does not show that the sentence is needed. It is no ground for cutting it |
 | Case 2 or 4: wrong at least two times more often with the skill | The guard reaches too far, and its text is mended |
 | The skill is not opened in two or more of three runs of a case | The runs say nothing about the text. The description is looked at |
 
