@@ -128,7 +128,6 @@ describe('the marks for the Lead and for a finished job', () => {
       ['79', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the roles · \u{1F514}5'],
       ['78', 'Forge rides Brimstone (a1b2c3) · finished: the new names of the rol… · \u{1F514}5'],
       ['60', 'Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}5'],
-      ['20', 'Forge rides Brimstone (a1b2c3) · finished: … · \u{1F514}5'],
     ])('is cut to what the rest of its row leaves of %s columns', (columns, row) => {
       expect(topRow(JOB, { columns })).toBe(row);
     });
@@ -147,6 +146,28 @@ describe('the marks for the Lead and for a finished job', () => {
 
     it('is whole where the width of the window is not known', () => {
       expect(topRow(JOB, {})).toContain('finished: the new names of the roles');
+    });
+  });
+
+  describe('in a window too narrow for the whole name', () => {
+    const LEAD = 'lead: a1b2c3 2026-12-24T16:30:00Z\n';
+    const JOB = 'finished: a1b2c3 the new names of the roles\n';
+
+    // The name with its mark takes the columns less four; what follows the mark is cut off first.
+    it.each([
+      ['41', LEAD, 'Forge rides Brimstone (a1b2c3) · Lead'],
+      ['40', LEAD, 'Forge rides Brimsto… (a1b2c3) · Lead'],
+      ['30', LEAD, 'Forge rid… (a1b2c3) · Lead'],
+      ['20', LEAD, 'Forge ri… · Lead'],
+      ['30', JOB, 'Fo… (a1b2c3) · finished: …'],
+      ['20', JOB, 'F… · finished: …'],
+      ['37', LEAD + JOB, 'Fo… (a1b2c3) · Lead · finished: …'],
+    ])('cuts the name at %s columns, so that a mark is seen', (columns, file, start) => {
+      expect(topRow(file, { columns })).toBe(`${start} · \u{1F514}5`);
+    });
+
+    it('leaves the name of a session with no mark as it is', () => {
+      expect(topRow('', { columns: '20' })).toBe('Forge rides Brimstone (a1b2c3) · \u{1F514}5');
     });
   });
 

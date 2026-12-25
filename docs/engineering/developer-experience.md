@@ -167,7 +167,9 @@ finished: d4e5f6 the new names of the roles
 - `finished:` names a session and its job. The line is added after the job is
   signed off, and removed when that session gets a new job.
 
-The name of a long job is cut short to fit the window, and then ends in `…`.
+The name of a long job is cut short to fit the window, and then ends in `…`. In a
+window too narrow even for that, the name of the session is cut as well, and then
+its id goes, so that the mark is still seen.
 
 The marks stay until the file is changed, however old it is. The file shows who
 the Lead is, and never decides it. Apart from spaces at either end, a line of any

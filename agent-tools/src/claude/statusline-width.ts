@@ -33,10 +33,11 @@ export function cutTo(text: string, room: number): string {
   return start.trimEnd() + CUT;
 }
 
-/** The most columns that a text can take. */
+/** The most columns that a text can take; the mark of a cut takes one. */
 export function widthOf(text: string): number {
-  return [...text].reduce(
-    (width, character) => width + ((character.codePointAt(0) ?? 0) < FIRST_WIDE_CODE_POINT ? 1 : 2),
-    0,
-  );
+  return [...text].reduce((width, character) => width + (isNarrow(character) ? 1 : 2), 0);
+}
+
+function isNarrow(character: string): boolean {
+  return character === CUT || (character.codePointAt(0) ?? 0) < FIRST_WIDE_CODE_POINT;
 }

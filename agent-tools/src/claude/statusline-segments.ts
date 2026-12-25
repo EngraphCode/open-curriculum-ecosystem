@@ -143,21 +143,23 @@ const ERROR_MARK = '⚠';
  *
  * @param parts - The gathered values.
  * @param room - The columns that a row may take. The marks get what the other
- *   segments of their row leave.
+ *   segments of their row leave: first the job's name is cut, then the session's.
  */
 export function buildSegments(parts: StatuslineParts, room: number): Segments {
   const identity = formatIdentity(
     parts.identity,
     parts.identityPrefix,
     parts.sessionShape?.ownRole,
+    roomBesideLeastMarks(parts.sessionMarks, room),
   );
   const indicators = formatSessionIndicators(parts.sessionShape);
   const attention = formatOwnerAttention(parts.ownerJobsOpen, parts.ownerJobsLink);
-  // The empty last segment stands for the marks, so that their separator is counted.
-  const besideMarks = stripVTControlCharacters(joinPresent([identity, indicators, attention, '']));
   return {
     identity,
-    marks: formatSessionMarks(parts.sessionMarks, room - widthOf(besideMarks)),
+    marks: formatSessionMarks(
+      parts.sessionMarks,
+      room - widthBeside(identity, indicators, attention),
+    ),
     indicators,
     attention,
     rateLimits: formatRateLimits(parts),
@@ -166,6 +168,20 @@ export function buildSegments(parts: StatuslineParts, room: number): Segments {
     locationRows: buildLocationRows(parts),
     error: formatError(parts.error),
   };
+}
+
+/**
+ * The columns left for the session's name when its marks are cut as short as they
+ * go. Without a mark the name is never cut, since nothing has to be seen after it.
+ */
+function roomBesideLeastMarks(marks: SessionMarks | undefined, room: number): number {
+  const least = formatSessionMarks(marks, 0);
+  return least === undefined ? Number.POSITIVE_INFINITY : room - widthBeside(least);
+}
+
+/** The columns that these segments take from their row, with a separator to one more segment. */
+function widthBeside(...segments: readonly (string | undefined)[]): number {
+  return widthOf(stripVTControlCharacters(joinPresent([...segments, ''])));
 }
 
 /** A failure is glaring (bold red, marked) and never blank: it must be seen and fixed. */
