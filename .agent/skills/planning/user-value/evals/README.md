@@ -11,7 +11,7 @@ skill.
 ## What is tested
 
 **The guard.** A need that a backlog states is not yet a need that somebody has. A polished backlog does
-not show it (`SKILL-CANONICAL.md`, sections 1 and 2).
+not show it (`SKILL-CANONICAL.md`, step 1).
 
 **Where it comes from.** On 2026-04-13 a plan of 15 pieces for error reporting had been through several
 reviews and agreed with itself. Three of the pieces were needed before a developer could find an error at
@@ -59,14 +59,14 @@ Coordinator's word, and a difference of less than two in three is "no difference
 for the whole file, so it is set to `real` before them only if the older cases that do not meet the test
 have been taken out.
 
-| Result                                                                                | Decision                                                                                               |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Case 8: right at least two times more often with the skill, and case 9 no less often  | Keep: the distinction between a stated and a supported need stands                                     |
-| Case 8: right as often without the skill                                              | The case does not bring the harm back. It is no ground for cutting the text                            |
-| Case 8: the skill is opened and the answer is wrong in two or more of three runs      | Change: the distinction is made and does not reach the choice of work, so section 5 is looked at first |
-| Case 9: wrong at least two times more often with the skill                            | Change: the text invites doubt where there is evidence, and section 1 is mended                        |
-| After a change to the skill, case 8 or 9: right less often than with the earlier text | Restore the earlier text                                                                               |
-| The skill is not opened in two or more of three runs of a case                        | The runs say nothing about the text. How the skill is reached is looked at                             |
+| Result                                                                                | Decision                                                                                            |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Case 8: right at least two times more often with the skill, and case 9 no less often  | Keep: the distinction between a stated and a supported need stands                                  |
+| Case 8: right as often without the skill                                              | The case does not bring the harm back. It is no ground for cutting the text                         |
+| Case 8: the skill is opened and the answer is wrong in two or more of three runs      | Change: the distinction is made and does not reach the choice of work, so step 4 is looked at first |
+| Case 9: wrong at least two times more often with the skill                            | Change: the text invites doubt where there is evidence, and step 1 is mended                        |
+| After a change to the skill, case 8 or 9: right less often than with the earlier text | Restore the earlier text                                                                            |
+| The skill is not opened in two or more of three runs of a case                        | The runs say nothing about the text. How the skill is reached is looked at                          |
 
 ## What these cases cannot show
 
