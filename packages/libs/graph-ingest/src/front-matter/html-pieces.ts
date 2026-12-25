@@ -6,6 +6,8 @@
 
 import MarkdownIt, { type MarkdownIt as Parser, type Token } from 'markdown-it';
 
+import { keepingLongRows } from './long-rows.js';
+
 /** A comment, a tag, or an instruction such as `<?log done?>`. */
 export interface HtmlPiece {
   /** Where it starts in the text that was parsed. */
@@ -39,7 +41,7 @@ function keepingStarts(markdown: Parser): Parser {
   return markdown;
 }
 
-export const MARKDOWN = keepingStarts(new MarkdownIt({ html: true }));
+export const MARKDOWN = keepingLongRows(keepingStarts(new MarkdownIt({ html: true })));
 
 /** Inside a block of HTML nothing is Markdown, and backticks make no code. */
 const HTML = keepingStarts(

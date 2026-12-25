@@ -16,6 +16,7 @@ import {
   withoutPieces,
   type HtmlPiece,
 } from './html-pieces.js';
+import { isLongRow } from './long-rows.js';
 import { saysSomething } from './says-something.js';
 
 /** A box that is ticked, as the first text of an item of a list. */
@@ -45,6 +46,8 @@ export interface PageTokens {
   readonly typed: readonly (string | undefined)[];
   /** Each block that is opened and never closed. */
   readonly unclosed: readonly { readonly what: string; readonly line: number }[];
+  /** Each row of a table that has more cells than its header, so that a reader does not see them all. */
+  readonly longRows: readonly number[];
   readonly comments: number;
   readonly tickedBoxes: number;
 }
@@ -61,6 +64,7 @@ interface Found extends PageTokens {
   readonly html: HtmlPlace[];
   readonly typed: (string | undefined)[];
   readonly unclosed: { what: string; line: number }[];
+  readonly longRows: number[];
   comments: number;
   tickedBoxes: number;
   /** How far a line has been read, since the cells of a table share one. */
@@ -75,6 +79,7 @@ export function readPageTokens(page: string): PageTokens {
     html: [],
     typed: page.replace(/\n$/u, '').split('\n'),
     unclosed: [],
+    longRows: [],
     comments: 0,
     tickedBoxes: 0,
     readUpTo: { line: 0, column: 0 },
@@ -145,7 +150,11 @@ function headingOf({ tag, map, markup }: Token, words: string, line: number): Pa
   };
 }
 
-function readBlock({ type, content, map }: Token, line: number, found: Found): void {
+function readBlock(token: Token, line: number, found: Found): void {
+  const { type, content, map } = token;
+  if (isLongRow(token)) {
+    found.longRows.push(line);
+  }
   if (type === 'html_block') {
     readHtmlBlock(content.replace(/\n$/u, ''), line, found);
     return;

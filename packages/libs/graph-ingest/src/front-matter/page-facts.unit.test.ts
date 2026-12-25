@@ -75,6 +75,43 @@ describe('readPageFacts', () => {
   });
 });
 
+describe('readPageFacts, on the rows of a table', () => {
+  it.each([
+    ['one cell over', ['| a | b |', '| - | - |', '| c | d |', '| e | f | log |'], 5],
+    ['a cell over, with no bar at its ends', ['a | b', '--- | ---', 'c | d | log'], 4],
+    ['an empty cell over', ['| a | b |', '| - | - |', '| c | d | |'], 4],
+    ['two cells over, of which one is empty', ['| a |', '| - |', '| c | | log |'], 4],
+    ['a cell over, in a quotation', ['> | a |', '> | - |', '> | c | log |'], 4],
+    ['a cell over, in a list', ['- | a |', '  | - |', '  | c | log |'], 4],
+    ['a bar in code, which parts two cells', ['| a |', '| - |', '| `c|d` |'], 4],
+  ])('refuses a row with %s, and names its line', (_name, lines, line) => {
+    expect(linesRefused(pageText('## Job', ...lines))).toStrictEqual([
+      ['long-row', `Line ${line}`],
+    ]);
+  });
+
+  it.each([
+    ['as many cells as the header', ['| a | b |', '| - | - |', '| c | d |', '| | |']],
+    ['fewer cells than the header', ['| a | b |', '| - | - |', '| c |', '|', 'd']],
+    ['a last cell that is empty', ['a | b', '--- | ---', 'c |', '| d | |']],
+    ['a bar that is text', ['| a |', '| - |', String.raw`| c \| d |`]],
+    ['empty cells alone, in a quotation', ['> | a | b |', '> | - | - |', '> | | |']],
+    ['a row that is code', ['```', '| a |', '| - |', '| c | d |', '```']],
+  ])('takes %s', (_name, lines) => {
+    expect(linesRefused(pageText('## Job', ...lines))).toStrictEqual([]);
+  });
+
+  it('says what to do with the cells that are over', () => {
+    const result = readPageFacts(pageText('| a |', '| - |', '| b | c |'), HEADINGS);
+
+    expect(result.ok ? '' : result.error[0]?.message).toContain('Take them out, or give');
+  });
+
+  it('takes a long row in the page of another file', () => {
+    expect(readPageFacts(pageText('| a |', '| - |', '| b | c |'), undefined).ok).toBe(true);
+  });
+});
+
 describe('readPageFacts, on HTML and lines across the page', () => {
   it.each([
     ['a heading', '<h2>Notes</h2>'],

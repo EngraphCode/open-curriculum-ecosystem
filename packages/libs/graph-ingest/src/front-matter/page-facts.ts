@@ -123,6 +123,7 @@ function planFaults(
   return [
     ...nameFaults(sections, { known, title: mayBeTitle(read), firstLine }),
     ...titleFaults(read, firstLine),
+    ...read.longRows.map((line) => longRow(line + firstLine)),
     ...[...html].map(([line, isAfterComment]) => rawHtml(line + firstLine, isAfterComment)),
   ];
 }
@@ -150,6 +151,13 @@ function underlineCure(heading: PageHeading | undefined, firstLine: number): str
   }
   const line = heading.to - 1 + firstLine;
   return ` Line ${line} makes a heading of the text above it. If that is no heading, leave a blank line between them.`;
+}
+
+function longRow(line: number): PlanFault {
+  const what = `Line ${line}: this row of a table has more cells than the first row, and a reader does not see those that are over.`;
+  const cure =
+    ' Take them out, or give the first row and the line of dashes under it as many. A bar that is text is typed as `\\|`.';
+  return { name: 'long-row', message: `${what}${cure}` };
 }
 
 function rawHtml(line: number, isAfterComment: boolean): PlanFault {

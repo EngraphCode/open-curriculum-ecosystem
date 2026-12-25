@@ -85,6 +85,8 @@ interface Caused {
  *
  * `unclosed-block` is a fenced block or a comment without its end.
  *
+ * `long-row` is a row of a table with more cells than its header, which Markdown leaves out.
+ *
  * `raw-html` is any HTML on a plan's page but a comment.
  */
 export type PlanFileErrorName = (typeof PLAN_FILE_ERROR_NAMES)[number];
@@ -104,6 +106,7 @@ export const PLAN_FILE_ERROR_NAMES = [
   'unknown-heading',
   'repeated-heading',
   'unclosed-block',
+  'long-row',
   'raw-html',
 ] as const;
 
