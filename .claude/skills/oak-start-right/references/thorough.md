@@ -20,7 +20,7 @@ Enforce this file's directives in the current session before substantial work. I
    state.
 4. Convert the workflow content into active commitments for this session:
    - let the hooks run the quality gates, and read and cure a refusal through the `gates` skill;
-   - include explicit re-grounding points in any long-running execution plan;
+   - read the foundation again at each step back of the plan you work under;
    - enforce reviewer invocation discipline per `invoke-code-experts`;
    - check live claims, comms, and git state before edits or a commit.
 5. Post a concise grounding summary to the user that confirms the thorough
@@ -53,8 +53,7 @@ Read and internalise these documents:
 8. Open any ADR whose slug matches your current work area from the
    the host's ADR index (the decision-record directory under `docs/architecture/`).
 
-**Plans must include regularly re-reading and re-committing to these foundation documents.**
-A compaction keeps none of them: a thorough start invoked after one reads them again, and a
+A compaction keeps none of these documents: a thorough start invoked after one reads them again, and a
 summary of a directive is never read in its place.
 
 For Codex or any other platform that does not auto-load canonical
@@ -155,9 +154,8 @@ artefact:
 - bounded non-trivial work records a simple plan in chat or the touched
   thread record, naming goal, scope, validation, and lifecycle touch
   points;
-- multi-session, architectural, Practice, cross-workspace, or high-risk
-  work uses a plan node in the plan estate (`.agent/plans/`, authored with the `plan`
-  skill).
+- anything larger than one job, or that needs a new yes, uses a plan under
+  `.agent/plans/tiers/`, written with the `plan` skill, which says when work may start.
 
 Do not force a repo plan file for every small edit. The requirement is
 that the work shape and validation path are visible before mutation.
@@ -183,7 +181,7 @@ When analysing generated files, always analyse the generator code that produced 
 
 ## Documentation Requirements
 
-All plans must include instructions to create:
+Work leaves behind it, where it applies, and a plan does not repeat it:
 
 - **TSDoc**: General on all logic and state, extensive examples on public interfaces
 - **Markdown**: READMEs for each workspace

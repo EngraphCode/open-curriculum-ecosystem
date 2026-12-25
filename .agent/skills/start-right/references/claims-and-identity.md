@@ -1,6 +1,6 @@
 # Start right: claims and the session's identity
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this at step 4 of the reading order, before registering an identity, opening a claim or writing any collaboration state.
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this in the cases that step 4 of the reading order names, before you write.
 
 If a dirty slice has no matching active claim or recent comms event, do not
 classify it as orphaned until `repo-continuity.md` Next Safe Steps, the touched

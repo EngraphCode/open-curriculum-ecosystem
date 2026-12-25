@@ -7,6 +7,12 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when a team 
 After the core's foundation is complete, establish a session-local operating
 contract. Keep it lightweight and revisable.
 
+The controller gives an agent no implementation work until it has reported the core's reading order
+(its foundation) complete. An agent that still cannot complete it, after reporting any unreadable
+file as the core says, stops, and says through comms what blocks it. If the controller and a team
+member disagree about responsibility boundaries, open a focused sidebar or decision thread rather
+than widening source ownership silently.
+
 ## First Moves (ordered, non-negotiable)
 
 Every participating agent in every team session executes these moves in
@@ -83,8 +89,8 @@ a Codex one.
    and singleton-lane coordination rule).
 5. **Verify the inherited working-tree state with ONE elected
    gate-runner**, never the Coordinator (`inherited-tree.md` — required whenever any agent's team-start reports
-   a non-clean inherited tree). One agent runs the relevant gates against
-   the inherited state and posts a gate-state report to comms; all other
+   a non-clean inherited tree). One agent reads the last result of the gates, as that
+   page says, and posts a gate-state report to comms; all other
    agents wait for that report before opening source claims. No agent
    starts source work until the gate-state report is observable in
    comms. **This step structurally requires coordination and
@@ -170,7 +176,7 @@ Team start report:
 - Useful capability:
 - Constraint or risk:
 - Preferred boundary, if any:
-- Gate-verification offer: willing to run inherited-tree gates if elected / observing only
+- Gate-verification offer: willing to find out the state of the inherited tree if elected / observing only
 ```
 
 `Intended boundary` is a non-binding declaration of _where_ the agent expects

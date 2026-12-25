@@ -1,6 +1,6 @@
 # Start right: the operator profile
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this at step 3 of the reading order, after the knowledge-loop surfaces.
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this at step 3 of the reading order, if this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`.
 
 ## 3a. Operator profile (home directory; absence is normal)
 

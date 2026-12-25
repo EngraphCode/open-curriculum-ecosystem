@@ -12,14 +12,11 @@ description: Ground a session before it works. Use at every session start, solo 
 
 ## Applicability
 
-- **Use when**: a session starts, solo or in a team; a team re-grounds or chooses temporary
-  responsibilities; a session resumes after a compaction or a handoff; or a seat closes its
-  team presence.
-- **Right looks like**: the reading order below followed in full, the case chosen from the
-  table, and the claim recorded only after the reads that case names.
-- **Wrong looks like**: a smaller reading subset, a source claim opened before a team's
-  start reports surface, a seat read as live from a heartbeat alone, or thorough grounding
-  skipped because the task looked small.
+- **Use when**: a session starts or resumes, a team re-grounds or shares out its work, or a seat
+  closes its team presence.
+- **Right looks like**: the reading order followed in full, and the claim recorded after it.
+- **Wrong looks like**: a step skipped because the task looked small, or a seat read as live from a
+  heartbeat alone.
 
 ## Working with the human engineer
 
@@ -30,14 +27,17 @@ description: Ground a session before it works. Use at every session start, solo 
    Decision Lenses in `principles.md`.** If the lenses settle it, act and tell the engineer, unless
    line 3 names it.
 3. **Ask the engineer first** before anything that is both high-risk and unknown; deletes or
-   publishes what cannot be got back; weakens a protection or changes permission settings; touches
-   sign-in or privacy in the live apps; sets direction, priority or product scope; changes a rule of
-   theirs; puts new wording before the public; or involves another person.
+   publishes what cannot be got back; weakens a protection or changes permission settings; in the
+   live apps, touches sign-in or privacy, merges a change to what a third party receives or to code
+   that every request passes through, or starts a major version or a rewrite; sets direction, priority
+   or product scope; changes a rule of theirs, or a package's licence, name or author; puts new
+   wording before the public; or involves another person. A general "carry on" is no yes to a change
+   of these kinds in the live apps.
 4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
    have held it. Clean means that every review comment is fixed or answered.
 5. **Ask with the question tool**: they are not notified of a question written in a message. Ask for
    one decision, in plain words that stand alone, with your recommendation, the fact that decides it
-   and anything they might object to.
+   and anything they might object to. How: [putting-a-question](../../../.agent/skills/start-right/references/putting-a-question.md).
 6. **If they are away, raise no question card and run nothing that would prompt for permission**:
    either holds you until they are back. Record the question and send a push notification.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
@@ -49,7 +49,10 @@ description: Ground a session before it works. Use at every session start, solo 
 9. **When they write, answer them before you do anything else**, and put the answer first. A
    question from them is not an instruction or a permission.
 10. **When they say stop, pause or hold, stop at once**: finish, commit, push and post nothing
-    first. Only they lift it.
+    first, and end every watcher, loop and agent that you started. Then say in one message what is
+    unfinished or only on this computer, unless they asked for a cold pause or for silence. If they named one thing, stop that and go on with the
+    rest. Only they lift it: no timer, scheduled prompt or other agent does. Their own start of this skill lifts
+    it, unless they say that it remains.
 11. **Their permission covers the one act, pull request or session they named**, unless they say it
     is standing. A limit they set for one situation ends with that situation.
 12. **No one else can give their permission**, and another agent's report of it is not enough. A
@@ -57,7 +60,9 @@ description: Ground a session before it works. Use at every session start, solo 
     but give them the exact command.
 13. **If they repeat themselves, you have not yet done what they asked.** Do all of it, as they said
     it, with no smaller version and no defence, and look for the same fault in the rest of your
-    work.
+    work. When they correct a fact or a rule, search the live pages for the old statement in the same
+    work, first what every session is given at its start. Mend each that is yours to change, and
+    tell whoever keeps the others. Open no other subject.
 14. **Record their words exactly, where the next agent will meet them; mark your reading as yours.**
     Never credit them with a rule, a reason or an approval that they did not give.
 15. **Write each message to them as if it were the only one they will read.** Start with the result,
@@ -69,35 +74,49 @@ description: Ground a session before it works. Use at every session start, solo 
     commit it only when they say so, and after an edit of yours tell them to reload before they go
     on.
 
+## When you resume or take over
+
+After a compaction, a break or a takeover, the summary is not the state. Before you propose, edit or
+send anything:
+
+1. Read what the human engineer wrote in the last day, in their own messages and not only in the
+   summary or handover; then the plan, and the skill that governs your next act. The main page of a
+   skill may be back; its other pages are not.
+2. Look in git, the pull requests and the records for whether your next step has since been done or
+   answered.
+3. List your running tasks before you start one, and go back to your own worktree.
+4. Open the record behind each limit or wait that the summary names. It holds until the record
+   shows that it has ended.
+
+Then read [regrounding](../../../.agent/skills/start-right/references/regrounding.md), go through the reading order again, and carry on
+without asking. If they had stopped you, or had called the compaction themselves, wait for their word.
+
 ## Environment Classification
 
-Before any command in this workflow, use the tri-state classification in
-`.agent/skills/references/cloud-environment-routing.md`. When it selects ChatGPT Work,
-that non-execution profile governs every command-bearing step below: retain all
-reading and static inspection, but skip package, build, test, hook, identity and
-repo-owned collaboration-CLI execution. Platform-native coordination remains
-available. Detector error is a stop, not a fall-through. On ChatGPT Work, also read
-[`work-host`](../../../.agent/skills/start-right/references/work-host.md).
+Before any command on this page, classify the host by
+`.agent/skills/references/cloud-environment-routing.md`. On ChatGPT Work, read and inspect only: skip
+every package, build, test, hook, identity and collaboration command, use the platform's own
+coordination, and read [work-host](../../../.agent/skills/start-right/references/work-host.md). If the classification fails, stop.
 
 ## Where the rest is
 
-The core holds what every start does. The table names the file for each case; the steps below name
-their own. Read the one for the point you are at, in full, before acting at that point.
+The table names the file for each case; the steps below name their own. Read the one for the point
+you are at, in full, before you act.
 
 | Read | When |
 | --- | --- |
-| [checkouts](../../../.agent/skills/start-right/references/checkouts.md) | In the primary checkout at session open and after each merge; on finding an uncommitted change there; in a fresh worktree or clone before any gate: install and build, the pinned shellcheck, the browser binaries, and seeding the collaboration state |
-| [quality-gates](../../../.agent/skills/start-right/references/quality-gates.md) | Before the first commit or push, and when a gate refuses: which hook runs which gate, the commands that cure a refusal, and the Practice health commands |
-| [regrounding](../../../.agent/skills/start-right/references/regrounding.md) | When resuming after a compaction or a handoff, and when opened with `continue <thread>`: the two legs of regrounding, what a carried command shape is worth, and the continuation pointer contract |
-| [thorough](../../../.agent/skills/start-right/references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, after the reading order and before any team routing: the thorough sequence and the commitments it adds |
-| [team-bootstrap](../../../.agent/skills/start-right/references/team-bootstrap.md) | When a team is expected or another live seat is observable, before any source claim: the ordered first moves, the team-start report, and the singleton-lane and cycle-overlap rules |
-| [two-seat-mode](../../../.agent/skills/start-right/references/two-seat-mode.md) | When the team has exactly two active participants: what drops, what is kept and the state line |
-| [inherited-tree](../../../.agent/skills/start-right/references/inherited-tree.md) | When any team-start report names a working tree that is not clean, or a solo seat inherits one: electing one gate-runner, running the gates, the gate-state report and acting on it |
-| [team-responsibilities](../../../.agent/skills/start-right/references/team-responsibilities.md) | When a team chooses or changes who does what: the pressure, the team route and the session-local responsibilities |
-| [director-craft](../../../.agent/skills/start-right/references/director-craft.md) | When you are the Coordinator, before you route: the role's method |
-| [team-cadence](../../../.agent/skills/start-right/references/team-cadence.md) | Once a team session is active, and whenever the work or the team's size changes: the trace to leave, the 120-second sweep and progress report, and dissolving a role |
-| [closeout](../../../.agent/skills/start-right/references/closeout.md) | Before leaving a session, solo or in a team: who runs `checkpoint` and `graduate`, the final heartbeat, claim disposition and the team-member closeout |
-| [handoffs](../../../.agent/skills/start-right/references/handoffs.md) | When the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands: the five steps, and the two moments |
+| [checkouts](../../../.agent/skills/start-right/references/checkouts.md) | In the primary checkout at session open and after each merge; on finding an uncommitted change there; in a fresh worktree or clone, before any gate |
+| [quality-gates](../../../.agent/skills/start-right/references/quality-gates.md) | Before the first commit or push, and when a gate refuses |
+| [regrounding](../../../.agent/skills/start-right/references/regrounding.md) | When you resume, and when opened with `continue <thread>` |
+| [thorough](../../../.agent/skills/start-right/references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, after the reading order and before any team routing |
+| [team-bootstrap](../../../.agent/skills/start-right/references/team-bootstrap.md) | When a team is expected or another live seat shows, before any source claim |
+| [two-seat-mode](../../../.agent/skills/start-right/references/two-seat-mode.md) | When the team has exactly two active participants |
+| [inherited-tree](../../../.agent/skills/start-right/references/inherited-tree.md) | When a team-start report names a working tree that is not clean, or a solo seat inherits one |
+| [team-responsibilities](../../../.agent/skills/start-right/references/team-responsibilities.md) | When a team chooses or changes who does what |
+| [director-craft](../../../.agent/skills/start-right/references/director-craft.md) | When you are the Coordinator, before you route |
+| [team-cadence](../../../.agent/skills/start-right/references/team-cadence.md) | Once a team session is active, and whenever the work or the team's size changes |
+| [closeout](../../../.agent/skills/start-right/references/closeout.md) | Before leaving a session, solo or in a team |
+| [handoffs](../../../.agent/skills/start-right/references/handoffs.md) | When the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands |
 
 ## Ground First (reading order)
 
@@ -112,8 +131,6 @@ context. Make the plan visible before the first mutation. Edit files with the pl
 per-file editing operation or one plain command per shell call, never a compound heredoc.
 
 ### 1. Durable directives
-
-Read and internalise.
 
 1. @.agent/directives/AGENT.md
 2. @RULES_INDEX.md
@@ -135,8 +152,8 @@ ADR-029, ADR-030 and ADR-031.
 - Your own platform's per-user memory and session logs, where it keeps any
   (`per-user-memory-is-a-buffer` gives the paths; on Codex also `~/.codex/history.jsonl`).
 
-The operator profile, if this machine has one: [operator-profile](../../../.agent/skills/start-right/references/operator-profile.md)
-says how it is pulled, checked and read. If there is none, say nothing of it.
+If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check and read the profile as
+[operator-profile](../../../.agent/skills/start-right/references/operator-profile.md) says. If it has none, you say nothing of it.
 
 ### 4. Live state (operational memory) — authority order
 
@@ -150,17 +167,25 @@ Read all of them, in this order:
 6. `.agent/state/collaboration/conversations/*.json`, those open for your thread or area
 7. `.agent/state/collaboration/escalations/*.json`, those open for your thread or area
 
-Then read [choosing-the-mode](../../../.agent/skills/start-right/references/choosing-the-mode.md), solo or team: the solo test has
-three reads of the claims and the comms. Before you register an identity, open a claim or write any
-collaboration state, now or later in the session, read
-[claims-and-identity](../../../.agent/skills/start-right/references/claims-and-identity.md).
+**Are you alone?** You are, unless a team, a peer or a role was named for this session, or the claims
+or the comms show another live seat. Look again just before you record your claim, just after it, and
+at each natural boundary. Alone, you start no comms watcher and no heartbeat, and wait for nobody. If
+you are not alone, read [choosing-the-mode](../../../.agent/skills/start-right/references/choosing-the-mode.md) before you go on.
 
-When you take over from another session, read what the human engineer wrote in the last day, in their
-own messages and not only in the handover, before you propose anything to them.
+**Edit in your own worktree**; never switch the primary checkout's branch. Where several sessions
+must write in one folder, one of them makes every commit there.
+
+**Before your first edit, record a claim** on the files you will touch:
+`pnpm agent-tools:collaboration-state -- identity preflight --platform <platform> --model <model>`,
+then `claims open`, whose `--help` gives its options. Read
+[claims-and-identity](../../../.agent/skills/start-right/references/claims-and-identity.md) first if the preflight gives no name, or one
+that is already live; if another claim touches the same files; if an uncommitted change has no claim;
+if you hold a named role; or before you write any other collaboration state.
 
 ### 5. Active plans
 
-Read the active plan(s) named in the thread's next-session record.
+Read the active plan(s) named in the thread's next-session record. `pnpm agent-tools:plans` prints
+the plans under `.agent/plans/tiers/` that are in progress or ready.
 
 ### 6. Live branch state
 
@@ -171,12 +196,20 @@ git log --oneline --decorate -5
 
 ### 7. Before the first edit
 
-Read [commitments](../../../.agent/skills/start-right/references/commitments.md) and tell the human engineer your landing target and
-what will show that the session is finished. Read [human-and-host](../../../.agent/skills/start-right/references/human-and-host.md):
-who the human is, and whether the host is healthy.
+- **Who the human is:** `git config user.name`, `git config user.email` and `gh auth status`, a call
+  each, and never a remembered name. Read [human-and-host](../../../.agent/skills/start-right/references/human-and-host.md) if they name
+  nobody, name a bot or disagree; and before you run a build, a test or a gate yourself, start several
+  agents, or find a run slow or dying, for whether the host is healthy.
+- **In your first message** tell the human engineer your landing target, its size, the decision or
+  word that it serves, and what will show that it is finished. If one is missing, settle it before you
+  start. Run only the processes that this finish needs, and end them with it. Put your plan to the
+  `cricket` panel.
+- **Before new work, count the open pull requests** as `pr-lifecycle`, phase 7, does; at its limit,
+  start none.
+- **Read [commitments](../../../.agent/skills/start-right/references/commitments.md)** if nobody gave you the work, if it is larger than
+  one job, or if the session will end with nothing merged.
 
-In any plan that is not trivial, put points at which the session reads the directives of step 1
-again.
+Read the directives of step 1 again at each step back of the plan you work under.
 
 If `.agent/practice-core/incoming/` holds any file but `.gitkeep`, tell the human engineer.
 
@@ -189,9 +222,3 @@ Before authoring any work-slicing, plan step, or PR, read
 If a file this workflow names is missing, refused or unreadable, report its exact path, apply
 the rest and carry on. If you cannot run a procedure you were asked for by name, say so first,
 and never give a conclusion of your own as its result.
-
-In a team, the controller gives an agent no implementation work until it has reported the reading
-order above (its foundation) complete. An agent that still cannot complete it, after reporting any
-unreadable file as above, stops, and says through comms what blocks it. If the controller and a team
-member disagree about responsibility boundaries, open a focused sidebar or decision thread rather
-than widening source ownership silently.

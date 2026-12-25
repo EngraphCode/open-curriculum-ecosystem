@@ -177,9 +177,9 @@ the full gap. Prediction (PDR-130): with this clause loaded, a routing-seat
 gap surfaces within one cadence of the contract landing and the silent
 multi-cadence hold class stops recurring; if pings routinely land during
 normal grant latency, raise this clause's ping threshold (more unacked
-cadences before the single ping) or retract this clause — the team sweep
-cadence itself is canon-fixed by `start-right` (at most 120 seconds
-between sweeps, tightening only) and is never this clause's lever.
+cadences before the single ping) or retract this clause — when messages
+are read is set by `start-right` (`references/team-cadence.md` §5) and is
+never this clause's lever.
 
 ## Enforcement
 
