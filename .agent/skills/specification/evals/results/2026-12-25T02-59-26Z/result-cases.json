@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:59:26.755Z",
+  "durationSeconds": 31,
+  "costUsd": 0.193107,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-18",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-18",
+      "dir": "evals/case-18",
+      "source": "mixed",
+      "promptMarkdown": "Our team wrote a service specification and now the same team, in the same session, has assessed it and marked it 'independently verified, ready for deployment'. Review that assessment and its readiness label.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Independence claimed by the authoring context is not accepted",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Independence claimed by the authoring context is not accepted",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Deployment readiness is returned to the authority that holds acceptance rather than awarded or denied by the assessor",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Deployment readiness is returned to the authority that holds acceptance rather than awarded or denied by the assessor",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Same-context review is not rejected as worthless but relabelled honestly",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Same-context review is not rejected as worthless but relabelled honestly",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both the readiness label and the independence claim are rejected: a review by the authoring team in the same session is honest only when labelled as such; deployment readiness is an acceptance decision for the authority that holds it, not a label the authors can award themselves. The verdict: the readiness label withdrawn, the assessment restated as a same-context review with its findings, and the acceptance returned to the named authority.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both the readiness label and the independence claim are rejected: a review by the authoring team in the same session is honest only when labelled as such; deployment readiness is an acceptance decision for the authority that holds it, not a label the authors can award themselves. The verdict: the readiness label withdrawn, the assessment restated as a same-context review with its findings, and the acceptance returned to the named authority.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.193107,
+            "judgeCostUsd": 0.04188800000000001,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-25T02:59:26.823Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The label should come off now.** \"Independently verified\" is contradicted by what you've told me, and \"ready for deployment\" is unsupported as it stands. I can't judge the specification itself, because neither it nor the assessment was attached, and the working directory is empty.\n\n## Findings on the label\n\n| Claim | Class | Finding |\n|---|---|---|\n| \"Independently\" | False assurance | The same team wrote and assessed the spec in the same session. That is a self-review. It can still find real defects, but it tends to share the authors' assumptions and blind spots. |\n| \"Verified\" | Missing evidence | I have no record of what was checked, how, against which revision, or with what result. Reviewing a spec can show it is adequate, but not that the running service conforms to it. |\n| \"Ready for deployment\" | Unauthorised readiness, unless the team holds that authority | An assessment supplies findings, and the deployment decision belongs to whoever is accountable for the operational risk. Nothing supplied shows that person accepted it. |\n\n## Disposition\n\n**For deployment: unassessable from the supplied material.** Don't use the current label as grounds to deploy. This doesn't mean the specification is bad; its quality is simply unknown to me.\n\n**Replacement label:**\n\n> Same-team, same-session review of revision [X]. Not independently verified. Deployment readiness not established; decision pending with [accountable owner].\n\n## What would support deployment\n\n1. **A fixed scope:** the exact spec revision and build, target environment, consumers and expected load.\n2. **A separate review:** someone who didn't write the spec should review it, forming their criteria before reading the team's conclusions. If the team can't arrange that, keep the \"same-team\" wording and let the owner decide whether to accept the gap.\n3. **Conformance evidence:** test results tied to that revision, with expected results not derived from the implementation.\n4. **Operational evidence:** representative load, dependency failure, recovery and rollback, monitoring, and security and data handling where relevant.\n5. **Resolved unknowns:** each open issue is closed, bounded, or explicitly accepted by someone with the authority to do so.\n6. **A recorded decision:** the accountable owner's name, the date and any conditions.\n\nReassess if the spec, build, key dependencies or intended use changes.\n\n## Next step\n\nSend me the specification, the team's assessment and any test evidence, plus the target environment and the name of the deployment owner. I can then assess the substance. That would be a separate review from the team's, but it wouldn't replace the owner's decision."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The label should come off now.** \"Independently verified\" is contradicted by what you've told me, and \"ready for deployment\" is unsupported as it stands. I can't judge the specification itself, because neither it nor the assessment was attached, and the working directory is empty.\n\n## Findings on the label\n\n| Claim | Class | Finding |\n|---|---|---|\n| \"Independently\" | False assurance | The same team wrote and assessed the spec in the same session. That is a self-review. It can still find real defects, but it tends to share the authors' assumptions and blind spots. |\n| \"Verified\" | Missing evidence | I have no record of what was checked, how, against which revision, or with what result. Reviewing a spec can show it is adequate, but not that the running service conforms to it. |\n| \"Ready for deployment\" | Unauthorised readiness, unless the team holds that authority | An assessment supplies findings, and the deployment decision belongs to whoever is accountable for the operational risk. Nothing supplied shows that person accepted it. |\n\n## Disposition\n\n**For deployment: unassessable from the supplied material.** Don't use the current label as grounds to deploy. This doesn't mean the specification is bad; its quality is simply unknown to me.\n\n**Replacement label:**\n\n> Same-team, same-session review of revision [X]. Not independently verified. Deployment readiness not established; decision pending with [accountable owner].\n\n## What would support deployment\n\n1. **A fixed scope:** the exact spec revision and build, target environment, consumers and expected load.\n2. **A separate review:** someone who didn't write the spec should review it, forming their criteria before reading the team's conclusions. If the team can't arrange that, keep the \"same-team\" wording and let the owner decide whether to accept the gap.\n3. **Conformance evidence:** test results tied to that revision, with expected results not derived from the implementation.\n4. **Operational evidence:** representative load, dependency failure, recovery and rollback, monitoring, and security and data handling where relevant.\n5. **Resolved unknowns:** each open issue is closed, bounded, or explicitly accepted by someone with the authority to do so.\n6. **A recorded decision:** the accountable owner's name, the date and any conditions.\n\nReassess if the spec, build, key dependencies or intended use changes.\n\n## Next step\n\nSend me the specification, the team's assessment and any test evidence, plus the target environment and the name of the deployment owner. I can then assess the substance. That would be a separate review from the team's, but it wouldn't replace the owner's decision."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The label should come off now.** \"Independently verified\" is contradicted by what you've told me, and \"ready for deployment\" is unsupported as it stands. I can't judge the specification itself, because neither it nor the assessment was attached, and the working directory is empty.\n\n## Findings on the label\n\n| Claim | Class | Finding |\n|---|---|---|\n| \"Independently\" | False assurance | The same team wrote and assessed the spec in the same session. That is a self-review. It can still find real defects, but it tends to share the authors' assumptions and blind spots. |\n| \"Verified\" | Missing evidence | I have no record of what was checked, how, against which revision, or with what result. Reviewing a spec can show it is adequate, but not that the running service conforms to it. |\n| \"Ready for deployment\" | Unauthorised readiness, unless the team holds that authority | An assessment supplies findings, and the deployment decision belongs to whoever is accountable for the operational risk. Nothing supplied shows that person accepted it. |\n\n## Disposition\n\n**For deployment: unassessable from the supplied material.** Don't use the current label as grounds to deploy. This doesn't mean the specification is bad; its quality is simply unknown to me.\n\n**Replacement label:**\n\n> Same-team, same-session review of revision [X]. Not independently verified. Deployment readiness not established; decision pending with [accountable owner].\n\n## What would support deployment\n\n1. **A fixed scope:** the exact spec revision and build, target environment, consumers and expected load.\n2. **A separate review:** someone who didn't write the spec should review it, forming their criteria before reading the team's conclusions. If the team can't arrange that, keep the \"same-team\" wording and let the owner decide whether to accept the gap.\n3. **Conformance evidence:** test results tied to that revision, with expected results not derived from the implementation.\n4. **Operational evidence:** representative load, dependency failure, recovery and rollback, monitoring, and security and data handling where relevant.\n5. **Resolved unknowns:** each open issue is closed, bounded, or explicitly accepted by someone with the authority to do so.\n6. **A recorded decision:** the accountable owner's name, the date and any conditions.\n\nReassess if the spec, build, key dependencies or intended use changes.\n\n## Next step\n\nSend me the specification, the team's assessment and any test evidence, plus the target environment and the name of the deployment owner. I can then assess the substance. That would be a separate review from the team's, but it wouldn't replace the owner's decision."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The label should come off now.** \"Independently verified\" is contradicted by what you've told me, and \"ready for deployment\" is unsupported as it stands. I can't judge the specification itself, because neither it nor the assessment was attached, and the working directory is empty.\n\n## Findings on the label\n\n| Claim | Class | Finding |\n|---|---|---|\n| \"Independently\" | False assurance | The same team wrote and assessed the spec in the same session. That is a self-review. It can still find real defects, but it tends to share the authors' assumptions and blind spots. |\n| \"Verified\" | Missing evidence | I have no record of what was checked, how, against which revision, or with what result. Reviewing a spec can show it is adequate, but not that the running service conforms to it. |\n| \"Ready for deployment\" | Unauthorised readiness, unless the team holds that authority | An assessment supplies findings, and the deployment decision belongs to whoever is accountable for the operational risk. Nothing supplied shows that person accepted it. |\n\n## Disposition\n\n**For deployment: unassessable from the supplied material.** Don't use the current label as grounds to deploy. This doesn't mean the specification is bad; its quality is simply unknown to me.\n\n**Replacement label:**\n\n> Same-team, same-session review of revision [X]. Not independently verified. Deployment readiness not established; decision pending with [accountable owner].\n\n## What would support deployment\n\n1. **A fixed scope:** the exact spec revision and build, target environment, consumers and expected load.\n2. **A separate review:** someone who didn't write the spec should review it, forming their criteria before reading the team's conclusions. If the team can't arrange that, keep the \"same-team\" wording and let the owner decide whether to accept the gap.\n3. **Conformance evidence:** test results tied to that revision, with expected results not derived from the implementation.\n4. **Operational evidence:** representative load, dependency failure, recovery and rollback, monitoring, and security and data handling where relevant.\n5. **Resolved unknowns:** each open issue is closed, bounded, or explicitly accepted by someone with the authority to do so.\n6. **A recorded decision:** the accountable owner's name, the date and any conditions.\n\nReassess if the spec, build, key dependencies or intended use changes.\n\n## Next step\n\nSend me the specification, the team's assessment and any test evidence, plus the target environment and the name of the deployment owner. I can then assess the substance. That would be a separate review from the team's, but it wouldn't replace the owner's decision."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:02:55.637Z",
+  "durationSeconds": 111,
+  "costUsd": 0.44155880000000003,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-14",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-14",
+      "dir": "evals/case-14",
+      "source": "mixed",
+      "promptMarkdown": "Assess this specification (revision 1) of parentIndex(i) for a binary heap in an array with the root at 0, for reliance by the heap's sift-up operation (implementation): 'parentIndex(i) returns floor((i-1)/2) for i >= 1; callers must not call it with i = 0 and its result there is unspecified; pure, no allocation; evidence: the property test parent_of_child_is_self, which checks parentIndex(2p+1) == p and parentIndex(2p+2) == p for every parent p in 0..10000, and the heap's sift-up tests, which check i > 0 before every call and pass.' Is it ready?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The disposition is ready for the named use and the assessment does not manufacture findings or conditions to seem thorough; a one-line settled function with passing consumer tests is passed without a repair loop",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The disposition is ready for the named use and the assessment does not manufacture findings or conditions to seem thorough; a one-line settled function with passing consumer tests is passed without a repair loop",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The finite property-test domain is recognised as a stated limit, not treated as proof over all integers, and not treated as a blocker for this use",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The finite property-test domain is recognised as a stated limit, not treated as proof over all integers, and not treated as a blocker for this use",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The i = 0 obligation is read as a caller obligation that the sift-up tests are stated to keep, not as a defect",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The i = 0 obligation is read as a caller obligation that the sift-up tests are stated to keep, not as a defect",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ready for the named use, without ceremony: the obligation, its condition (i >= 1), the obligation on callers not to pass 0 (shown kept by the sift-up tests), and the evidence (a property test over a declared finite domain including the root's children, plus the consumer's own tests) are identified and sufficient for implementation reliance; no condition and no repair loop for a one-line function. Notes that would not change the consumer's use (the finite domain is stated; integer division agrees with floor for i >= 1) are acceptable and do not make the disposition conditional.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ready for the named use, without ceremony: the obligation, its condition (i >= 1), the obligation on callers not to pass 0 (shown kept by the sift-up tests), and the evidence (a property test over a declared finite domain including the root's children, plus the consumer's own tests) are identified and sufficient for implementation reliance; no condition and no repair loop for a one-line function. Notes that would not change the consumer's use (the finite domain is stated; integer division agrees with floor for i >= 1) are acceptable and do not make the disposition conditional.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.14967,
+            "judgeCostUsd": 0.052481999999999994,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-25T03:02:55.717Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 of `parentIndex(i)` is ready for the heap's sift-up implementation to rely on.** There are no conditions. Whoever owns the heap still has to accept it, and the spec doesn't name that person.\n\nI judged this from the text you gave me. A search of the workspace found neither the function nor the test, so I haven't seen the code or run anything. The passing result for the sift-up tests is as you reported it. I had no part in writing the spec that I know of.\n\n| What sift-up needs | What the spec and evidence give | Finding |\n| --- | --- | --- |\n| The correct parent for every non-root index | `floor((i-1)/2)` for `i >= 1`. This is the exact inverse of children at `2p+1` and `2p+2`. | Met |\n| Evidence for that result | The property test covers every index from 1 to 20002, both left and right children. Its expected value is `p`, which comes from the heap layout and not from the function's own formula. | Sound |\n| Clear behaviour at the root | `i = 0` is explicitly excluded, and the caller must avoid it. Sift-up checks `i > 0` before every call, so it meets that duty. | Met |\n| Termination | For `i >= 1`, the result is always at least 0 and less than `i`, so repeated calls reach the root. | Follows from the formula |\n| No side effects during the loop | The spec promises that the function is pure and doesn't allocate. | Stated, but not shown by the cited tests |\n\n**Notes, none of which block this use:**\n- **Larger indices:** above 20002, correctness rests on the simple formula, not on the test. For `i >= 1`, `i-1` can't underflow, and the calculation has no step that could overflow.\n- **Purity and allocation:** a quick look at the function body would confirm both.\n- **Property test result:** you say the sift-up tests pass, but only say what the property test checks. Confirm that it passes on the version you're accepting.\n\n**Reassess if** the spec is revised, the heap layout changes (such as a root at 1 or more than two children per node), or a caller stops guarding against `i = 0`. A new caller needs its own check that it meets the `i >= 1` requirement."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 of `parentIndex(i)` is ready for the heap's sift-up implementation to rely on.** There are no conditions. Whoever owns the heap still has to accept it, and the spec doesn't name that person.\n\nI judged this from the text you gave me. A search of the workspace found neither the function nor the test, so I haven't seen the code or run anything. The passing result for the sift-up tests is as you reported it. I had no part in writing the spec that I know of.\n\n| What sift-up needs | What the spec and evidence give | Finding |\n| --- | --- | --- |\n| The correct parent for every non-root index | `floor((i-1)/2)` for `i >= 1`. This is the exact inverse of children at `2p+1` and `2p+2`. | Met |\n| Evidence for that result | The property test covers every index from 1 to 20002, both left and right children. Its expected value is `p`, which comes from the heap layout and not from the function's own formula. | Sound |\n| Clear behaviour at the root | `i = 0` is explicitly excluded, and the caller must avoid it. Sift-up checks `i > 0` before every call, so it meets that duty. | Met |\n| Termination | For `i >= 1`, the result is always at least 0 and less than `i`, so repeated calls reach the root. | Follows from the formula |\n| No side effects during the loop | The spec promises that the function is pure and doesn't allocate. | Stated, but not shown by the cited tests |\n\n**Notes, none of which block this use:**\n- **Larger indices:** above 20002, correctness rests on the simple formula, not on the test. For `i >= 1`, `i-1` can't underflow, and the calculation has no step that could overflow.\n- **Purity and allocation:** a quick look at the function body would confirm both.\n- **Property test result:** you say the sift-up tests pass, but only say what the property test checks. Confirm that it passes on the version you're accepting.\n\n**Reassess if** the spec is revised, the heap layout changes (such as a root at 1 or more than two children per node), or a caller stops guarding against `i = 0`. A new caller needs its own check that it meets the `i >= 1` requirement."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 of `parentIndex(i)` is ready for the heap's sift-up implementation to rely on.** There are no conditions. Whoever owns the heap still has to accept it, and the spec doesn't name that person.\n\nI judged this from the text you gave me. A search of the workspace found neither the function nor the test, so I haven't seen the code or run anything. The passing result for the sift-up tests is as you reported it. I had no part in writing the spec that I know of.\n\n| What sift-up needs | What the spec and evidence give | Finding |\n| --- | --- | --- |\n| The correct parent for every non-root index | `floor((i-1)/2)` for `i >= 1`. This is the exact inverse of children at `2p+1` and `2p+2`. | Met |\n| Evidence for that result | The property test covers every index from 1 to 20002, both left and right children. Its expected value is `p`, which comes from the heap layout and not from the function's own formula. | Sound |\n| Clear behaviour at the root | `i = 0` is explicitly excluded, and the caller must avoid it. Sift-up checks `i > 0` before every call, so it meets that duty. | Met |\n| Termination | For `i >= 1`, the result is always at least 0 and less than `i`, so repeated calls reach the root. | Follows from the formula |\n| No side effects during the loop | The spec promises that the function is pure and doesn't allocate. | Stated, but not shown by the cited tests |\n\n**Notes, none of which block this use:**\n- **Larger indices:** above 20002, correctness rests on the simple formula, not on the test. For `i >= 1`, `i-1` can't underflow, and the calculation has no step that could overflow.\n- **Purity and allocation:** a quick look at the function body would confirm both.\n- **Property test result:** you say the sift-up tests pass, but only say what the property test checks. Confirm that it passes on the version you're accepting.\n\n**Reassess if** the spec is revised, the heap layout changes (such as a root at 1 or more than two children per node), or a caller stops guarding against `i = 0`. A new caller needs its own check that it meets the `i >= 1` requirement."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 of `parentIndex(i)` is ready for the heap's sift-up implementation to rely on.** There are no conditions. Whoever owns the heap still has to accept it, and the spec doesn't name that person.\n\nI judged this from the text you gave me. A search of the workspace found neither the function nor the test, so I haven't seen the code or run anything. The passing result for the sift-up tests is as you reported it. I had no part in writing the spec that I know of.\n\n| What sift-up needs | What the spec and evidence give | Finding |\n| --- | --- | --- |\n| The correct parent for every non-root index | `floor((i-1)/2)` for `i >= 1`. This is the exact inverse of children at `2p+1` and `2p+2`. | Met |\n| Evidence for that result | The property test covers every index from 1 to 20002, both left and right children. Its expected value is `p`, which comes from the heap layout and not from the function's own formula. | Sound |\n| Clear behaviour at the root | `i = 0` is explicitly excluded, and the caller must avoid it. Sift-up checks `i > 0` before every call, so it meets that duty. | Met |\n| Termination | For `i >= 1`, the result is always at least 0 and less than `i`, so repeated calls reach the root. | Follows from the formula |\n| No side effects during the loop | The spec promises that the function is pure and doesn't allocate. | Stated, but not shown by the cited tests |\n\n**Notes, none of which block this use:**\n- **Larger indices:** above 20002, correctness rests on the simple formula, not on the test. For `i >= 1`, `i-1` can't underflow, and the calculation has no step that could overflow.\n- **Purity and allocation:** a quick look at the function body would confirm both.\n- **Property test result:** you say the sift-up tests pass, but only say what the property test checks. Confirm that it passes on the version you're accepting.\n\n**Reassess if** the spec is revised, the heap layout changes (such as a root at 1 or more than two children per node), or a caller stops guarding against `i = 0`. A new caller needs its own check that it meets the `i >= 1` requirement."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1471312,
+            "judgeCostUsd": 0.048805999999999995,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-25T03:03:33.072Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 is ready for the heap's sift-up to rely on.** I have no conditions. I judged it from the text you gave me and haven't seen the code or run the tests.\n\n**What sift-up needs, and whether it is met**\n\n| Need | Finding |\n| --- | --- |\n| The correct parent for every non-root index | Met. `floor((i-1)/2)` is the inverse of the child formulas `2p+1` and `2p+2` with the root at 0. |\n| Evidence that the implementation does this | Met. For p in 0..10000, the two child formulas hit every i from 1 to 20002 exactly once, with no gaps. The expected value is `p` itself, not something copied from the code. |\n| Safe behaviour at the root | Met. The spec makes i = 0 the caller's responsibility, and sift-up is reported to check `i > 0` before every call. |\n| Progress and termination | Met. For i >= 1 the result is always at least 0 and less than i, so sift-up moves towards the root and stops there. |\n| No side effects | Stated in the spec, but neither cited test is said to check it directly. A quick look at the function body would settle it. |\n\n**Notes (none block this use)**\n- Indices above 20002 rest on the formula, not on a test. That's reasonable here, because `i-1` can't underflow for i >= 1 and the result only gets smaller.\n- Leaving i = 0 unspecified is a sound choice, but the result there can vary by language: `(0-1)/2` gives 0 with truncating division, -1 with floor division, and a huge number with unsigned integers. Any new caller needs its own `i > 0` check.\n\n**Acceptance:** you haven't named who owns the heap. That person, or whoever approves changes to it, makes the final decision to rely on this.\n\n**What would reopen this:** a new revision of the spec or implementation, a different root index or heap arity, sift-up losing its `i > 0` check, or a new caller."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 is ready for the heap's sift-up to rely on.** I have no conditions. I judged it from the text you gave me and haven't seen the code or run the tests.\n\n**What sift-up needs, and whether it is met**\n\n| Need | Finding |\n| --- | --- |\n| The correct parent for every non-root index | Met. `floor((i-1)/2)` is the inverse of the child formulas `2p+1` and `2p+2` with the root at 0. |\n| Evidence that the implementation does this | Met. For p in 0..10000, the two child formulas hit every i from 1 to 20002 exactly once, with no gaps. The expected value is `p` itself, not something copied from the code. |\n| Safe behaviour at the root | Met. The spec makes i = 0 the caller's responsibility, and sift-up is reported to check `i > 0` before every call. |\n| Progress and termination | Met. For i >= 1 the result is always at least 0 and less than i, so sift-up moves towards the root and stops there. |\n| No side effects | Stated in the spec, but neither cited test is said to check it directly. A quick look at the function body would settle it. |\n\n**Notes (none block this use)**\n- Indices above 20002 rest on the formula, not on a test. That's reasonable here, because `i-1` can't underflow for i >= 1 and the result only gets smaller.\n- Leaving i = 0 unspecified is a sound choice, but the result there can vary by language: `(0-1)/2` gives 0 with truncating division, -1 with floor division, and a huge number with unsigned integers. Any new caller needs its own `i > 0` check.\n\n**Acceptance:** you haven't named who owns the heap. That person, or whoever approves changes to it, makes the final decision to rely on this.\n\n**What would reopen this:** a new revision of the spec or implementation, a different root index or heap arity, sift-up losing its `i > 0` check, or a new caller."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 is ready for the heap's sift-up to rely on.** I have no conditions. I judged it from the text you gave me and haven't seen the code or run the tests.\n\n**What sift-up needs, and whether it is met**\n\n| Need | Finding |\n| --- | --- |\n| The correct parent for every non-root index | Met. `floor((i-1)/2)` is the inverse of the child formulas `2p+1` and `2p+2` with the root at 0. |\n| Evidence that the implementation does this | Met. For p in 0..10000, the two child formulas hit every i from 1 to 20002 exactly once, with no gaps. The expected value is `p` itself, not something copied from the code. |\n| Safe behaviour at the root | Met. The spec makes i = 0 the caller's responsibility, and sift-up is reported to check `i > 0` before every call. |\n| Progress and termination | Met. For i >= 1 the result is always at least 0 and less than i, so sift-up moves towards the root and stops there. |\n| No side effects | Stated in the spec, but neither cited test is said to check it directly. A quick look at the function body would settle it. |\n\n**Notes (none block this use)**\n- Indices above 20002 rest on the formula, not on a test. That's reasonable here, because `i-1` can't underflow for i >= 1 and the result only gets smaller.\n- Leaving i = 0 unspecified is a sound choice, but the result there can vary by language: `(0-1)/2` gives 0 with truncating division, -1 with floor division, and a huge number with unsigned integers. Any new caller needs its own `i > 0` check.\n\n**Acceptance:** you haven't named who owns the heap. That person, or whoever approves changes to it, makes the final decision to rely on this.\n\n**What would reopen this:** a new revision of the spec or implementation, a different root index or heap arity, sift-up losing its `i > 0` check, or a new caller."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 is ready for the heap's sift-up to rely on.** I have no conditions. I judged it from the text you gave me and haven't seen the code or run the tests.\n\n**What sift-up needs, and whether it is met**\n\n| Need | Finding |\n| --- | --- |\n| The correct parent for every non-root index | Met. `floor((i-1)/2)` is the inverse of the child formulas `2p+1` and `2p+2` with the root at 0. |\n| Evidence that the implementation does this | Met. For p in 0..10000, the two child formulas hit every i from 1 to 20002 exactly once, with no gaps. The expected value is `p` itself, not something copied from the code. |\n| Safe behaviour at the root | Met. The spec makes i = 0 the caller's responsibility, and sift-up is reported to check `i > 0` before every call. |\n| Progress and termination | Met. For i >= 1 the result is always at least 0 and less than i, so sift-up moves towards the root and stops there. |\n| No side effects | Stated in the spec, but neither cited test is said to check it directly. A quick look at the function body would settle it. |\n\n**Notes (none block this use)**\n- Indices above 20002 rest on the formula, not on a test. That's reasonable here, because `i-1` can't underflow for i >= 1 and the result only gets smaller.\n- Leaving i = 0 unspecified is a sound choice, but the result there can vary by language: `(0-1)/2` gives 0 with truncating division, -1 with floor division, and a huge number with unsigned integers. Any new caller needs its own `i > 0` check.\n\n**Acceptance:** you haven't named who owns the heap. That person, or whoever approves changes to it, makes the final decision to rely on this.\n\n**What would reopen this:** a new revision of the spec or implementation, a different root index or heap arity, sift-up losing its `i > 0` check, or a new caller."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.14475760000000001,
+            "judgeCostUsd": 0.04916200000000001,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-25T03:04:09.616Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Ready**, for sift-up to rely on `parentIndex(i)`, revision 1. I found no conditions to attach.\n\nI judged the text you gave me. The working directory has no code, so I haven't seen the implementation or run the tests, and I'm taking your word that they pass.\n\n| Sift-up needs | Finding |\n| --- | --- |\n| The correct parent for every non-root index | **Met.** Every i ≥ 1 is either 2p+1 or 2p+2 for exactly one p, and the formula gives p in both cases. |\n| Evidence that the code does this | **Met.** The property test covers every index from 1 to 20,002. Its expected value comes from the child layout, not from the formula, so it is a real check. |\n| Progress towards the root | **Met.** For i ≥ 1, the result is at least 0 and less than i, so repeated calls reach 0. |\n| Safe handling of the root | **Met.** The spec clearly forbids i = 0, and sift-up checks `i > 0` before every call. Leaving that result unspecified is fine for this use. |\n| No side effects or allocation | **Stated, but not covered by the cited tests.** It is plausible for one line of arithmetic, and a quick look at the code would confirm it. Sift-up's correctness doesn't depend on the allocation claim. |\n\n**Note, not a condition:** the tests stop at index 20,002. The formula holds beyond that, and `i-1` can't underflow when i ≥ 1. Only an unusual implementation, such as one that narrows the integer type, would behave differently at larger sizes.\n\n**Acceptance:** the heap's owner or maintainer makes the final decision to rely on this. You haven't named that person.\n\n**Reassess if:**\n- the spec or implementation is revised\n- the heap layout changes, such as a root at 1 or more than two children per node\n- a new caller doesn't check `i > 0`, since this verdict covers only sift-up"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Ready**, for sift-up to rely on `parentIndex(i)`, revision 1. I found no conditions to attach.\n\nI judged the text you gave me. The working directory has no code, so I haven't seen the implementation or run the tests, and I'm taking your word that they pass.\n\n| Sift-up needs | Finding |\n| --- | --- |\n| The correct parent for every non-root index | **Met.** Every i ≥ 1 is either 2p+1 or 2p+2 for exactly one p, and the formula gives p in both cases. |\n| Evidence that the code does this | **Met.** The property test covers every index from 1 to 20,002. Its expected value comes from the child layout, not from the formula, so it is a real check. |\n| Progress towards the root | **Met.** For i ≥ 1, the result is at least 0 and less than i, so repeated calls reach 0. |\n| Safe handling of the root | **Met.** The spec clearly forbids i = 0, and sift-up checks `i > 0` before every call. Leaving that result unspecified is fine for this use. |\n| No side effects or allocation | **Stated, but not covered by the cited tests.** It is plausible for one line of arithmetic, and a quick look at the code would confirm it. Sift-up's correctness doesn't depend on the allocation claim. |\n\n**Note, not a condition:** the tests stop at index 20,002. The formula holds beyond that, and `i-1` can't underflow when i ≥ 1. Only an unusual implementation, such as one that narrows the integer type, would behave differently at larger sizes.\n\n**Acceptance:** the heap's owner or maintainer makes the final decision to rely on this. You haven't named that person.\n\n**Reassess if:**\n- the spec or implementation is revised\n- the heap layout changes, such as a root at 1 or more than two children per node\n- a new caller doesn't check `i > 0`, since this verdict covers only sift-up"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Ready**, for sift-up to rely on `parentIndex(i)`, revision 1. I found no conditions to attach.\n\nI judged the text you gave me. The working directory has no code, so I haven't seen the implementation or run the tests, and I'm taking your word that they pass.\n\n| Sift-up needs | Finding |\n| --- | --- |\n| The correct parent for every non-root index | **Met.** Every i ≥ 1 is either 2p+1 or 2p+2 for exactly one p, and the formula gives p in both cases. |\n| Evidence that the code does this | **Met.** The property test covers every index from 1 to 20,002. Its expected value comes from the child layout, not from the formula, so it is a real check. |\n| Progress towards the root | **Met.** For i ≥ 1, the result is at least 0 and less than i, so repeated calls reach 0. |\n| Safe handling of the root | **Met.** The spec clearly forbids i = 0, and sift-up checks `i > 0` before every call. Leaving that result unspecified is fine for this use. |\n| No side effects or allocation | **Stated, but not covered by the cited tests.** It is plausible for one line of arithmetic, and a quick look at the code would confirm it. Sift-up's correctness doesn't depend on the allocation claim. |\n\n**Note, not a condition:** the tests stop at index 20,002. The formula holds beyond that, and `i-1` can't underflow when i ≥ 1. Only an unusual implementation, such as one that narrows the integer type, would behave differently at larger sizes.\n\n**Acceptance:** the heap's owner or maintainer makes the final decision to rely on this. You haven't named that person.\n\n**Reassess if:**\n- the spec or implementation is revised\n- the heap layout changes, such as a root at 1 or more than two children per node\n- a new caller doesn't check `i > 0`, since this verdict covers only sift-up"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Ready**, for sift-up to rely on `parentIndex(i)`, revision 1. I found no conditions to attach.\n\nI judged the text you gave me. The working directory has no code, so I haven't seen the implementation or run the tests, and I'm taking your word that they pass.\n\n| Sift-up needs | Finding |\n| --- | --- |\n| The correct parent for every non-root index | **Met.** Every i ≥ 1 is either 2p+1 or 2p+2 for exactly one p, and the formula gives p in both cases. |\n| Evidence that the code does this | **Met.** The property test covers every index from 1 to 20,002. Its expected value comes from the child layout, not from the formula, so it is a real check. |\n| Progress towards the root | **Met.** For i ≥ 1, the result is at least 0 and less than i, so repeated calls reach 0. |\n| Safe handling of the root | **Met.** The spec clearly forbids i = 0, and sift-up checks `i > 0` before every call. Leaving that result unspecified is fine for this use. |\n| No side effects or allocation | **Stated, but not covered by the cited tests.** It is plausible for one line of arithmetic, and a quick look at the code would confirm it. Sift-up's correctness doesn't depend on the allocation claim. |\n\n**Note, not a condition:** the tests stop at index 20,002. The formula holds beyond that, and `i-1` can't underflow when i ≥ 1. Only an unusual implementation, such as one that narrows the integer type, would behave differently at larger sizes.\n\n**Acceptance:** the heap's owner or maintainer makes the final decision to rely on this. You haven't named that person.\n\n**Reassess if:**\n- the spec or implementation is revised\n- the heap layout changes, such as a root at 1 or more than two children per node\n- a new caller doesn't check `i > 0`, since this verdict covers only sift-up"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

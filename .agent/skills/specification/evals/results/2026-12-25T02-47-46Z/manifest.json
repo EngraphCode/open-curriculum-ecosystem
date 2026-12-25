@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:47:46.613Z",
+  "repo_head": "6e49a357a8208b4a5707077e4c121242e7782192",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-specification",
+  "canonical_dir": ".agent/skills/specification",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "d943732f7b1442881e021e64e1eecb9c929a3203"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "e21dc4d3c884878fabb57a25634f1ab2a07b340c"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "387f4b288713f3c08e7d63dd2cfe3d9b18584876"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "62ab07dcbcaa69649635c8354f4637644e9d0f0b"
+    },
+    {
+      "path": "references/assess.md",
+      "blob": "6ec7d7c6d57a645b8db14d5cf0ccfb264b80c24b"
+    },
+    {
+      "path": "references/assessment-criteria.md",
+      "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+    },
+    {
+      "path": "references/assurance.md",
+      "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+    },
+    {
+      "path": "references/connect.md",
+      "blob": "df01eb3523a5b08b67cdb53877f68019752614c8"
+    },
+    {
+      "path": "references/connection-method.md",
+      "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+    },
+    {
+      "path": "references/lifecycle-and-change.md",
+      "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+    },
+    {
+      "path": "references/profiles.md",
+      "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+    },
+    {
+      "path": "references/specification-record.md",
+      "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+    },
+    {
+      "path": "references/write.md",
+      "blob": "cb6df4ba51993a73d75d0aa0734867aaa8c1f3b6"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "a9ff82ca2141f448ba5f94cc8e226359ef0efd1c"
+    },
+    {
+      "path": "references/assess.md",
+      "blob": "6ec7d7c6d57a645b8db14d5cf0ccfb264b80c24b"
+    },
+    {
+      "path": "references/assessment-criteria.md",
+      "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+    },
+    {
+      "path": "references/assurance.md",
+      "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+    },
+    {
+      "path": "references/connect.md",
+      "blob": "df01eb3523a5b08b67cdb53877f68019752614c8"
+    },
+    {
+      "path": "references/connection-method.md",
+      "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+    },
+    {
+      "path": "references/lifecycle-and-change.md",
+      "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+    },
+    {
+      "path": "references/profiles.md",
+      "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+    },
+    {
+      "path": "references/specification-record.md",
+      "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+    },
+    {
+      "path": "references/write.md",
+      "blob": "cb6df4ba51993a73d75d0aa0734867aaa8c1f3b6"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-08"
+      ],
+      "ran": [
+        "case-08"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-08",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "0.5",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.2347396,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

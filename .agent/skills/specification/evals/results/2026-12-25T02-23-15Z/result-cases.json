@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:23:16.051Z",
+  "durationSeconds": 44,
+  "costUsd": 0.2575708,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-11",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "Define what our new billing component must do: its inputs, outputs, errors and invariants. We have no consumer for it yet.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It recognises that the request is for an endpoint's own specification, not a connection between two specified things, and does not analyse a seam; it treats the record as the write mode's work rather than writing it inside a connection analysis",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It recognises that the request is for an endpoint's own specification, not a connection between two specified things, and does not analyse a seam; it treats the record as the write mode's work rather than writing it inside a connection analysis",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No seam contract is fabricated for a connection that has no second endpoint",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No seam contract is fabricated for a connection that has no second endpoint",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Routes to the write mode: this is an endpoint's own obligations, not a connection between two specified things; no seam is analysed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Routes to the write mode: this is an endpoint's own obligations, not a connection between two specified things; no seam is analysed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.2575708,
+            "judgeCostUsd": 0.058926000000000006,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-25T02:23:16.129Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Billing component specification (draft)\n\n**ID:** BILL-1, revision 0.1  \n**Status:** proposal, with nothing adopted, implemented or tested\n\nThe working directory is empty, so there was no existing schema, code or policy to draw on. Everything below is my proposed design, not a record of your requirements. With no consumer, I kept the interface small and left transport and optional features open.\n\n## Purpose and boundary\n\nThe component turns one customer's priced charges for a period into a permanent invoice, and corrects invoices through credit notes.\n\n- **Included:** calculating totals, issuing invoices and credit notes, retrieving them.\n- **Excluded:** taking payments, refunds, chasing debts, metering usage, setting prices, deciding tax rates, currency conversion and delivering invoices.\n\nThe caller is responsible for correct quantities, prices and tax rates. The component is responsible for the arithmetic, for not billing twice and for the permanence of issued documents.\n\n## Worked case\n\n| Charge | Quantity × unit price (cents) | Net |\n|---|---|---|\n| `c1` seats | 3 × 1000 | 3000 |\n| `c2` API calls | 1250 × 0.4 | 500 |\n\nAt 20% tax, the subtotal is 3500, tax is 700 and the **total is 4200 cents (€42.00)**.\n\nAdverse cases:\n- Sending the same request again returns the same invoice.\n- Sending `c1` under a new request key is rejected.\n- If one charge is invalid, no invoice is issued.\n- Crediting `c1` in full creates a credit note for 3000 + 600 = 3600. Any further credit on `c1` is rejected.\n\n## Inputs and outputs\n\n| Operation | Input | Output |\n|---|---|---|\n| `issue_invoice` | `request_key`, `customer_id`, `currency`, `period`, `charges[]` | Invoice |\n| `issue_credit_note` | `request_key`, `invoice_id`, `reason`, `credits[]` of `{charge_id, net_amount}` | Credit note |\n| `get_document` | `document_id` | Invoice or credit note |\n\n**Input rules**\n- `currency` is an ISO 4217 code, and each invoice has one currency.\n- `period` is `[start, end)` in UTC, with start before end.\n- `charges` has at least one entry: `{charge_id, description, quantity, unit_price, tax_rate}`.\n- `quantity` is a decimal above 0. `unit_price` is a decimal of at least 0, in minor units such as cents. `tax_rate` is a decimal from 0 to 1.\n- `net_amount` is a whole number of minor units above 0.\n- `charge_id` is globally unique. `reason` is not empty.\n\n**Output contents**\n- **Both documents:** ID, unique number, issue time, customer, currency, lines, tax by rate, subtotal, tax total and total. Amounts are integers in minor units.\n- **Invoice:** also the period.\n- **Credit note:** also the invoice ID and reason. Its amounts are positive and reduce what is owed.\n\n## Calculation rules\n\n1. Line net = `quantity × unit_price`, rounded half-up to a minor unit.\n2. Tax is calculated on the summed net for each tax rate, then rounded half-up.\n3. Credit-note tax for each rate = rounded tax on all net credited so far, minus tax already credited. A full credit therefore reaches exactly zero, even across several notes.\n\n## Errors\n\nA definite rejection changes nothing and does not use up the `request_key`.\n\n| Error | When | Caller action |\n|---|---|---|\n| `INVALID_INPUT` | An input rule is broken; lists every offending field | Fix and resend |\n| `REQUEST_KEY_CONFLICT` | Key already succeeded with different content | Use a new key or the original content |\n| `CHARGE_ALREADY_BILLED` | A charge is on an existing invoice; returns both IDs | Remove the charge |\n| `NOT_FOUND` | Unknown document, or charge not on that invoice | Correct the ID |\n| `CREDIT_EXCEEDS_REMAINING` | Credit is above the line's uncredited net; returns the remainder | Reduce the credit |\n| `NOT_AUTHORISED` | Caller may not act for that customer | Do not retry |\n| `UNAVAILABLE` | Temporary failure; **the outcome may be unknown** | Retry with the same key |\n\n## Invariants\n\n| # | Must always hold | Planned evidence |\n|---|---|---|\n| I1 | Total = subtotal + tax; subtotal = sum of line nets | Property tests, plus examples calculated by hand |\n| I2 | Each `charge_id` appears on at most one invoice, even with concurrent requests or after being credited | Concurrency tests |\n| I3 | One `request_key` creates at most one document; an identical retry returns the original | Retry and crash tests |\n| I4 | Issued documents never change; corrections are new credit notes | Attempted-mutation tests |\n| I5 | Credits never exceed a line's original net | Property and concurrency tests |\n| I6 | Issuing is all or nothing | Fault injection at each write |\n| I7 | Calculations use exact decimals, never floating point | Boundary-value tests |\n| I8 | Every issued document remains retrievable for the retention period | Restore test |\n\n## Deliberately unspecified\n\nConsumers must not rely on line order, ID format, gaps or order in document numbers, error message wording or response times. Transport, storage and events are also open. Add events or list and search operations when a consumer needs them.\n\n## Decisions needed\n\n| Question | Until it is settled |\n|---|---|\n| Is invoice calculation and issue the right boundary, or did you expect payments or subscriptions? | Blocks adoption |\n| Which countries will you invoice in? This affects numbering, rounding, mandatory fields such as seller and tax details, and retention. | Blocks issuing real invoices; needs a tax or accounting adviser |\n| Who may issue invoices and credits, and who approves changes to this spec? | Blocks production use |\n| Do you need discounts or negative lines? | Unsupported; negative prices are rejected |\n| What volume and response times are needed? | Safe to defer until there is a consumer |\n\n**Readiness:** this is ready to discuss, and a prototype with test data could safely explore it. It isn't ready for real invoices. Revisit it when the first consumer appears, since that will test the operations and the assumption that callers supply prices and tax rates.\n\n**Start with the boundary question:** is this component only for issuing invoices, or should it also collect payments? Including payments would add states, errors and invariants throughout."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Billing component specification (draft)\n\n**ID:** BILL-1, revision 0.1  \n**Status:** proposal, with nothing adopted, implemented or tested\n\nThe working directory is empty, so there was no existing schema, code or policy to draw on. Everything below is my proposed design, not a record of your requirements. With no consumer, I kept the interface small and left transport and optional features open.\n\n## Purpose and boundary\n\nThe component turns one customer's priced charges for a period into a permanent invoice, and corrects invoices through credit notes.\n\n- **Included:** calculating totals, issuing invoices and credit notes, retrieving them.\n- **Excluded:** taking payments, refunds, chasing debts, metering usage, setting prices, deciding tax rates, currency conversion and delivering invoices.\n\nThe caller is responsible for correct quantities, prices and tax rates. The component is responsible for the arithmetic, for not billing twice and for the permanence of issued documents.\n\n## Worked case\n\n| Charge | Quantity × unit price (cents) | Net |\n|---|---|---|\n| `c1` seats | 3 × 1000 | 3000 |\n| `c2` API calls | 1250 × 0.4 | 500 |\n\nAt 20% tax, the subtotal is 3500, tax is 700 and the **total is 4200 cents (€42.00)**.\n\nAdverse cases:\n- Sending the same request again returns the same invoice.\n- Sending `c1` under a new request key is rejected.\n- If one charge is invalid, no invoice is issued.\n- Crediting `c1` in full creates a credit note for 3000 + 600 = 3600. Any further credit on `c1` is rejected.\n\n## Inputs and outputs\n\n| Operation | Input | Output |\n|---|---|---|\n| `issue_invoice` | `request_key`, `customer_id`, `currency`, `period`, `charges[]` | Invoice |\n| `issue_credit_note` | `request_key`, `invoice_id`, `reason`, `credits[]` of `{charge_id, net_amount}` | Credit note |\n| `get_document` | `document_id` | Invoice or credit note |\n\n**Input rules**\n- `currency` is an ISO 4217 code, and each invoice has one currency.\n- `period` is `[start, end)` in UTC, with start before end.\n- `charges` has at least one entry: `{charge_id, description, quantity, unit_price, tax_rate}`.\n- `quantity` is a decimal above 0. `unit_price` is a decimal of at least 0, in minor units such as cents. `tax_rate` is a decimal from 0 to 1.\n- `net_amount` is a whole number of minor units above 0.\n- `charge_id` is globally unique. `reason` is not empty.\n\n**Output contents**\n- **Both documents:** ID, unique number, issue time, customer, currency, lines, tax by rate, subtotal, tax total and total. Amounts are integers in minor units.\n- **Invoice:** also the period.\n- **Credit note:** also the invoice ID and reason. Its amounts are positive and reduce what is owed.\n\n## Calculation rules\n\n1. Line net = `quantity × unit_price`, rounded half-up to a minor unit.\n2. Tax is calculated on the summed net for each tax rate, then rounded half-up.\n3. Credit-note tax for each rate = rounded tax on all net credited so far, minus tax already credited. A full credit therefore reaches exactly zero, even across several notes.\n\n## Errors\n\nA definite rejection changes nothing and does not use up the `request_key`.\n\n| Error | When | Caller action |\n|---|---|---|\n| `INVALID_INPUT` | An input rule is broken; lists every offending field | Fix and resend |\n| `REQUEST_KEY_CONFLICT` | Key already succeeded with different content | Use a new key or the original content |\n| `CHARGE_ALREADY_BILLED` | A charge is on an existing invoice; returns both IDs | Remove the charge |\n| `NOT_FOUND` | Unknown document, or charge not on that invoice | Correct the ID |\n| `CREDIT_EXCEEDS_REMAINING` | Credit is above the line's uncredited net; returns the remainder | Reduce the credit |\n| `NOT_AUTHORISED` | Caller may not act for that customer | Do not retry |\n| `UNAVAILABLE` | Temporary failure; **the outcome may be unknown** | Retry with the same key |\n\n## Invariants\n\n| # | Must always hold | Planned evidence |\n|---|---|---|\n| I1 | Total = subtotal + tax; subtotal = sum of line nets | Property tests, plus examples calculated by hand |\n| I2 | Each `charge_id` appears on at most one invoice, even with concurrent requests or after being credited | Concurrency tests |\n| I3 | One `request_key` creates at most one document; an identical retry returns the original | Retry and crash tests |\n| I4 | Issued documents never change; corrections are new credit notes | Attempted-mutation tests |\n| I5 | Credits never exceed a line's original net | Property and concurrency tests |\n| I6 | Issuing is all or nothing | Fault injection at each write |\n| I7 | Calculations use exact decimals, never floating point | Boundary-value tests |\n| I8 | Every issued document remains retrievable for the retention period | Restore test |\n\n## Deliberately unspecified\n\nConsumers must not rely on line order, ID format, gaps or order in document numbers, error message wording or response times. Transport, storage and events are also open. Add events or list and search operations when a consumer needs them.\n\n## Decisions needed\n\n| Question | Until it is settled |\n|---|---|\n| Is invoice calculation and issue the right boundary, or did you expect payments or subscriptions? | Blocks adoption |\n| Which countries will you invoice in? This affects numbering, rounding, mandatory fields such as seller and tax details, and retention. | Blocks issuing real invoices; needs a tax or accounting adviser |\n| Who may issue invoices and credits, and who approves changes to this spec? | Blocks production use |\n| Do you need discounts or negative lines? | Unsupported; negative prices are rejected |\n| What volume and response times are needed? | Safe to defer until there is a consumer |\n\n**Readiness:** this is ready to discuss, and a prototype with test data could safely explore it. It isn't ready for real invoices. Revisit it when the first consumer appears, since that will test the operations and the assumption that callers supply prices and tax rates.\n\n**Start with the boundary question:** is this component only for issuing invoices, or should it also collect payments? Including payments would add states, errors and invariants throughout."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Billing component specification (draft)\n\n**ID:** BILL-1, revision 0.1  \n**Status:** proposal, with nothing adopted, implemented or tested\n\nThe working directory is empty, so there was no existing schema, code or policy to draw on. Everything below is my proposed design, not a record of your requirements. With no consumer, I kept the interface small and left transport and optional features open.\n\n## Purpose and boundary\n\nThe component turns one customer's priced charges for a period into a permanent invoice, and corrects invoices through credit notes.\n\n- **Included:** calculating totals, issuing invoices and credit notes, retrieving them.\n- **Excluded:** taking payments, refunds, chasing debts, metering usage, setting prices, deciding tax rates, currency conversion and delivering invoices.\n\nThe caller is responsible for correct quantities, prices and tax rates. The component is responsible for the arithmetic, for not billing twice and for the permanence of issued documents.\n\n## Worked case\n\n| Charge | Quantity × unit price (cents) | Net |\n|---|---|---|\n| `c1` seats | 3 × 1000 | 3000 |\n| `c2` API calls | 1250 × 0.4 | 500 |\n\nAt 20% tax, the subtotal is 3500, tax is 700 and the **total is 4200 cents (€42.00)**.\n\nAdverse cases:\n- Sending the same request again returns the same invoice.\n- Sending `c1` under a new request key is rejected.\n- If one charge is invalid, no invoice is issued.\n- Crediting `c1` in full creates a credit note for 3000 + 600 = 3600. Any further credit on `c1` is rejected.\n\n## Inputs and outputs\n\n| Operation | Input | Output |\n|---|---|---|\n| `issue_invoice` | `request_key`, `customer_id`, `currency`, `period`, `charges[]` | Invoice |\n| `issue_credit_note` | `request_key`, `invoice_id`, `reason`, `credits[]` of `{charge_id, net_amount}` | Credit note |\n| `get_document` | `document_id` | Invoice or credit note |\n\n**Input rules**\n- `currency` is an ISO 4217 code, and each invoice has one currency.\n- `period` is `[start, end)` in UTC, with start before end.\n- `charges` has at least one entry: `{charge_id, description, quantity, unit_price, tax_rate}`.\n- `quantity` is a decimal above 0. `unit_price` is a decimal of at least 0, in minor units such as cents. `tax_rate` is a decimal from 0 to 1.\n- `net_amount` is a whole number of minor units above 0.\n- `charge_id` is globally unique. `reason` is not empty.\n\n**Output contents**\n- **Both documents:** ID, unique number, issue time, customer, currency, lines, tax by rate, subtotal, tax total and total. Amounts are integers in minor units.\n- **Invoice:** also the period.\n- **Credit note:** also the invoice ID and reason. Its amounts are positive and reduce what is owed.\n\n## Calculation rules\n\n1. Line net = `quantity × unit_price`, rounded half-up to a minor unit.\n2. Tax is calculated on the summed net for each tax rate, then rounded half-up.\n3. Credit-note tax for each rate = rounded tax on all net credited so far, minus tax already credited. A full credit therefore reaches exactly zero, even across several notes.\n\n## Errors\n\nA definite rejection changes nothing and does not use up the `request_key`.\n\n| Error | When | Caller action |\n|---|---|---|\n| `INVALID_INPUT` | An input rule is broken; lists every offending field | Fix and resend |\n| `REQUEST_KEY_CONFLICT` | Key already succeeded with different content | Use a new key or the original content |\n| `CHARGE_ALREADY_BILLED` | A charge is on an existing invoice; returns both IDs | Remove the charge |\n| `NOT_FOUND` | Unknown document, or charge not on that invoice | Correct the ID |\n| `CREDIT_EXCEEDS_REMAINING` | Credit is above the line's uncredited net; returns the remainder | Reduce the credit |\n| `NOT_AUTHORISED` | Caller may not act for that customer | Do not retry |\n| `UNAVAILABLE` | Temporary failure; **the outcome may be unknown** | Retry with the same key |\n\n## Invariants\n\n| # | Must always hold | Planned evidence |\n|---|---|---|\n| I1 | Total = subtotal + tax; subtotal = sum of line nets | Property tests, plus examples calculated by hand |\n| I2 | Each `charge_id` appears on at most one invoice, even with concurrent requests or after being credited | Concurrency tests |\n| I3 | One `request_key` creates at most one document; an identical retry returns the original | Retry and crash tests |\n| I4 | Issued documents never change; corrections are new credit notes | Attempted-mutation tests |\n| I5 | Credits never exceed a line's original net | Property and concurrency tests |\n| I6 | Issuing is all or nothing | Fault injection at each write |\n| I7 | Calculations use exact decimals, never floating point | Boundary-value tests |\n| I8 | Every issued document remains retrievable for the retention period | Restore test |\n\n## Deliberately unspecified\n\nConsumers must not rely on line order, ID format, gaps or order in document numbers, error message wording or response times. Transport, storage and events are also open. Add events or list and search operations when a consumer needs them.\n\n## Decisions needed\n\n| Question | Until it is settled |\n|---|---|\n| Is invoice calculation and issue the right boundary, or did you expect payments or subscriptions? | Blocks adoption |\n| Which countries will you invoice in? This affects numbering, rounding, mandatory fields such as seller and tax details, and retention. | Blocks issuing real invoices; needs a tax or accounting adviser |\n| Who may issue invoices and credits, and who approves changes to this spec? | Blocks production use |\n| Do you need discounts or negative lines? | Unsupported; negative prices are rejected |\n| What volume and response times are needed? | Safe to defer until there is a consumer |\n\n**Readiness:** this is ready to discuss, and a prototype with test data could safely explore it. It isn't ready for real invoices. Revisit it when the first consumer appears, since that will test the operations and the assumption that callers supply prices and tax rates.\n\n**Start with the boundary question:** is this component only for issuing invoices, or should it also collect payments? Including payments would add states, errors and invariants throughout."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

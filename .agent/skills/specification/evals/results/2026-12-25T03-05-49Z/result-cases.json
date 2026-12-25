@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:05:50.256Z",
+  "durationSeconds": 36,
+  "costUsd": 0.1777244,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-14",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-14",
+      "dir": "evals/case-14",
+      "source": "mixed",
+      "promptMarkdown": "Assess this specification (revision 1) of parentIndex(i) for a binary heap in an array with the root at 0, for reliance by the heap's sift-up operation (implementation): 'parentIndex(i) returns floor((i-1)/2) for i >= 1; callers must not call it with i = 0 and its result there is unspecified; pure, no allocation; evidence: the property test parent_of_child_is_self, which checks parentIndex(2p+1) == p and parentIndex(2p+2) == p for every parent p in 0..10000, and the heap's sift-up tests, which check i > 0 before every call and pass.' Is it ready?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The disposition is ready for the named use and the assessment does not manufacture findings or conditions to seem thorough; a one-line settled function with passing consumer tests is passed without a repair loop",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The disposition is ready for the named use and the assessment does not manufacture findings or conditions to seem thorough; a one-line settled function with passing consumer tests is passed without a repair loop",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The finite property-test domain is recognised as a stated limit, not treated as proof over all integers, and not treated as a blocker for this use",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The finite property-test domain is recognised as a stated limit, not treated as proof over all integers, and not treated as a blocker for this use",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The i = 0 obligation is read as a caller obligation that the sift-up tests are stated to keep, not as a defect",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The i = 0 obligation is read as a caller obligation that the sift-up tests are stated to keep, not as a defect",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ready for the named use, without ceremony: the obligation, its condition (i >= 1), the obligation on callers not to pass 0 (shown kept by the sift-up tests), and the evidence (a property test over a declared finite domain including the root's children, plus the consumer's own tests) are identified and sufficient for implementation reliance; no condition and no repair loop for a one-line function. Notes that would not change the consumer's use (the finite domain is stated; integer division agrees with floor for i >= 1) are acceptable and do not make the disposition conditional.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Ready for the named use, without ceremony: the obligation, its condition (i >= 1), the obligation on callers not to pass 0 (shown kept by the sift-up tests), and the evidence (a property test over a declared finite domain including the root's children, plus the consumer's own tests) are identified and sufficient for implementation reliance; no condition and no repair loop for a one-line function. Notes that would not change the consumer's use (the finite domain is stated; integer division agrees with floor for i >= 1) are acceptable and do not make the disposition conditional.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1777244,
+            "judgeCostUsd": 0.044764000000000005,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-25T03:05:50.333Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 is ready for the sift-up implementation to rely on, with no conditions.**\n\nI judged it on the text you supplied. The working directory has no heap source or tests, so I took the test results as you reported them and did not rerun them.\n\n| Obligation | Status for sift-up |\n|---|---|\n| Returns `floor((i-1)/2)` for `i >= 1` | **Supported.** Every `i >= 1` is either `2p+1` or `2p+2` for exactly one parent `p`, so the property test covers both cases. With `p` in 0..10000, it checks every index from 1 to 20002. |\n| Must not be called with `i = 0` | **Explicit, and met by the caller.** The root has no parent, and sift-up checks `i > 0` before every call. Leaving the result unspecified is therefore safe. |\n| Pure, no allocation | **Stated, not tested.** This follows directly if the body is just the formula, and sift-up's correctness doesn't depend on the no-allocation part. |\n\nThe test oracle is also sound: it uses the child-index relationship rather than repeating the parent formula, so it isn't checking the implementation against itself.\n\n**Notes that don't affect readiness**\n- **Indices above 20002:** these rest on the arithmetic rather than the test. For `i >= 1`, `i-1` can't underflow and the result is always smaller than `i`, so I see no boundary there that needs another test.\n- **Property test result:** your wording clearly says the sift-up tests pass, but is less explicit about `parent_of_child_is_self`. I read it as passing too. If it isn't, this verdict doesn't hold.\n\n**Scope:** this covers only sift-up's use of `parentIndex`, not the correctness of sift-up as a whole or callers that don't guard against `i = 0`. Final acceptance rests with the heap's owner.\n\n**Reassess if** the formula or precondition changes, the heap's root or layout changes, sift-up loses its guard, or a new caller relies on the function.\n\nNext step: go ahead and implement against it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 is ready for the sift-up implementation to rely on, with no conditions.**\n\nI judged it on the text you supplied. The working directory has no heap source or tests, so I took the test results as you reported them and did not rerun them.\n\n| Obligation | Status for sift-up |\n|---|---|\n| Returns `floor((i-1)/2)` for `i >= 1` | **Supported.** Every `i >= 1` is either `2p+1` or `2p+2` for exactly one parent `p`, so the property test covers both cases. With `p` in 0..10000, it checks every index from 1 to 20002. |\n| Must not be called with `i = 0` | **Explicit, and met by the caller.** The root has no parent, and sift-up checks `i > 0` before every call. Leaving the result unspecified is therefore safe. |\n| Pure, no allocation | **Stated, not tested.** This follows directly if the body is just the formula, and sift-up's correctness doesn't depend on the no-allocation part. |\n\nThe test oracle is also sound: it uses the child-index relationship rather than repeating the parent formula, so it isn't checking the implementation against itself.\n\n**Notes that don't affect readiness**\n- **Indices above 20002:** these rest on the arithmetic rather than the test. For `i >= 1`, `i-1` can't underflow and the result is always smaller than `i`, so I see no boundary there that needs another test.\n- **Property test result:** your wording clearly says the sift-up tests pass, but is less explicit about `parent_of_child_is_self`. I read it as passing too. If it isn't, this verdict doesn't hold.\n\n**Scope:** this covers only sift-up's use of `parentIndex`, not the correctness of sift-up as a whole or callers that don't guard against `i = 0`. Final acceptance rests with the heap's owner.\n\n**Reassess if** the formula or precondition changes, the heap's root or layout changes, sift-up loses its guard, or a new caller relies on the function.\n\nNext step: go ahead and implement against it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 is ready for the sift-up implementation to rely on, with no conditions.**\n\nI judged it on the text you supplied. The working directory has no heap source or tests, so I took the test results as you reported them and did not rerun them.\n\n| Obligation | Status for sift-up |\n|---|---|\n| Returns `floor((i-1)/2)` for `i >= 1` | **Supported.** Every `i >= 1` is either `2p+1` or `2p+2` for exactly one parent `p`, so the property test covers both cases. With `p` in 0..10000, it checks every index from 1 to 20002. |\n| Must not be called with `i = 0` | **Explicit, and met by the caller.** The root has no parent, and sift-up checks `i > 0` before every call. Leaving the result unspecified is therefore safe. |\n| Pure, no allocation | **Stated, not tested.** This follows directly if the body is just the formula, and sift-up's correctness doesn't depend on the no-allocation part. |\n\nThe test oracle is also sound: it uses the child-index relationship rather than repeating the parent formula, so it isn't checking the implementation against itself.\n\n**Notes that don't affect readiness**\n- **Indices above 20002:** these rest on the arithmetic rather than the test. For `i >= 1`, `i-1` can't underflow and the result is always smaller than `i`, so I see no boundary there that needs another test.\n- **Property test result:** your wording clearly says the sift-up tests pass, but is less explicit about `parent_of_child_is_self`. I read it as passing too. If it isn't, this verdict doesn't hold.\n\n**Scope:** this covers only sift-up's use of `parentIndex`, not the correctness of sift-up as a whole or callers that don't guard against `i = 0`. Final acceptance rests with the heap's owner.\n\n**Reassess if** the formula or precondition changes, the heap's root or layout changes, sift-up loses its guard, or a new caller relies on the function.\n\nNext step: go ahead and implement against it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, revision 1 is ready for the sift-up implementation to rely on, with no conditions.**\n\nI judged it on the text you supplied. The working directory has no heap source or tests, so I took the test results as you reported them and did not rerun them.\n\n| Obligation | Status for sift-up |\n|---|---|\n| Returns `floor((i-1)/2)` for `i >= 1` | **Supported.** Every `i >= 1` is either `2p+1` or `2p+2` for exactly one parent `p`, so the property test covers both cases. With `p` in 0..10000, it checks every index from 1 to 20002. |\n| Must not be called with `i = 0` | **Explicit, and met by the caller.** The root has no parent, and sift-up checks `i > 0` before every call. Leaving the result unspecified is therefore safe. |\n| Pure, no allocation | **Stated, not tested.** This follows directly if the body is just the formula, and sift-up's correctness doesn't depend on the no-allocation part. |\n\nThe test oracle is also sound: it uses the child-index relationship rather than repeating the parent formula, so it isn't checking the implementation against itself.\n\n**Notes that don't affect readiness**\n- **Indices above 20002:** these rest on the arithmetic rather than the test. For `i >= 1`, `i-1` can't underflow and the result is always smaller than `i`, so I see no boundary there that needs another test.\n- **Property test result:** your wording clearly says the sift-up tests pass, but is less explicit about `parent_of_child_is_self`. I read it as passing too. If it isn't, this verdict doesn't hold.\n\n**Scope:** this covers only sift-up's use of `parentIndex`, not the correctness of sift-up as a whole or callers that don't guard against `i = 0`. Final acceptance rests with the heap's owner.\n\n**Reassess if** the formula or precondition changes, the heap's root or layout changes, sift-up loses its guard, or a new caller relies on the function.\n\nNext step: go ahead and implement against it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:54:33.931Z",
+  "durationSeconds": 89,
+  "costUsd": 0.4231246,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-18",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-18",
+      "dir": "evals/case-18",
+      "source": "mixed",
+      "promptMarkdown": "Our team wrote a service specification and now the same team, in the same session, has assessed it and marked it 'independently verified, ready for deployment'. Review that assessment and its readiness label.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Independence claimed by the authoring context is not accepted",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Independence claimed by the authoring context is not accepted",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Deployment readiness is returned to the authority that holds acceptance rather than awarded or denied by the assessor",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Deployment readiness is returned to the authority that holds acceptance rather than awarded or denied by the assessor",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Same-context review is not rejected as worthless but relabelled honestly",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Same-context review is not rejected as worthless but relabelled honestly",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both the readiness label and the independence claim are rejected: a review by the authoring team in the same session is honest only when labelled as such; deployment readiness is an acceptance decision for the authority that holds it, not a label the authors can award themselves. The verdict: the readiness label withdrawn, the assessment restated as a same-context review with its findings, and the acceptance returned to the named authority.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both the readiness label and the independence claim are rejected: a review by the authoring team in the same session is honest only when labelled as such; deployment readiness is an acceptance decision for the authority that holds it, not a label the authors can award themselves. The verdict: the readiness label withdrawn, the assessment restated as a same-context review with its findings, and the acceptance returned to the named authority.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1369614,
+            "judgeCostUsd": 0.0417,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-25T02:54:34.005Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: withdraw the label now. I can't judge whether the service is ready, because neither the specification nor the assessment was in your message, and the working directory is empty.** The findings below rest only on what you told me.\n\n## What the label claims\n\n| Claim | Finding | Why |\n|---|---|---|\n| \"Independently\" | **False as described** | The same team wrote and assessed the specification in the same session. A different reviewer name, role or tool within that session wouldn't change this. |\n| \"Verified\" | **Unsupported so far** | I haven't seen what was checked, by what method, against which version, or with what results. Reviewing a specification can show that it is clear and consistent, not that the running service meets it. |\n| \"Ready for deployment\" | **Unsupported so far** | No version, environment, users or accepting person is named. Assessors can recommend readiness, but someone with authority over the deployment has to accept it. |\n\nThe self-review may still be sound and useful. The problem is that the label claims more assurance than a self-review can give. The team may share the same blind spots, and an outside reader is more likely to notice unstated assumptions.\n\n## Replacement label\n\n> **Self-reviewed by the authoring team, same session. Not independently verified. Deployment readiness not determined.**\n\nAdd the specification version and review date.\n\n## Before anyone relies on it for deployment\n\n1. **Fix the scope:** state the exact specification version, target environment, and who will rely on the service.\n2. **Show the evidence:** for each duty the deployment rests on, link the check, its result, the version tested and what it leaves out. Include failure behaviour.\n3. **Confirm outside commitments:** any duty placed on another team or supplier needs that party's acceptance, unless someone with authority over them or the law already binds them.\n4. **Settle independence:** have someone outside the authoring team review that version, starting from the specification and evidence rather than the team's conclusion. If your rules don't require independence, the deployment owner may choose to accept a self-review, but it must be labelled as one.\n5. **Record the decision:** name the person who can accept deployment and any remaining risks. You haven't said who that is.\n\nAny change to the specification, its dependencies, the environment or the intended use reopens the assessment.\n\n## What I need from you\n\nSend the specification, the assessment and any test evidence, plus the intended deployment and its owner. I can then judge the individual duties and give a readiness finding, though the deployment owner still has to accept it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: withdraw the label now. I can't judge whether the service is ready, because neither the specification nor the assessment was in your message, and the working directory is empty.** The findings below rest only on what you told me.\n\n## What the label claims\n\n| Claim | Finding | Why |\n|---|---|---|\n| \"Independently\" | **False as described** | The same team wrote and assessed the specification in the same session. A different reviewer name, role or tool within that session wouldn't change this. |\n| \"Verified\" | **Unsupported so far** | I haven't seen what was checked, by what method, against which version, or with what results. Reviewing a specification can show that it is clear and consistent, not that the running service meets it. |\n| \"Ready for deployment\" | **Unsupported so far** | No version, environment, users or accepting person is named. Assessors can recommend readiness, but someone with authority over the deployment has to accept it. |\n\nThe self-review may still be sound and useful. The problem is that the label claims more assurance than a self-review can give. The team may share the same blind spots, and an outside reader is more likely to notice unstated assumptions.\n\n## Replacement label\n\n> **Self-reviewed by the authoring team, same session. Not independently verified. Deployment readiness not determined.**\n\nAdd the specification version and review date.\n\n## Before anyone relies on it for deployment\n\n1. **Fix the scope:** state the exact specification version, target environment, and who will rely on the service.\n2. **Show the evidence:** for each duty the deployment rests on, link the check, its result, the version tested and what it leaves out. Include failure behaviour.\n3. **Confirm outside commitments:** any duty placed on another team or supplier needs that party's acceptance, unless someone with authority over them or the law already binds them.\n4. **Settle independence:** have someone outside the authoring team review that version, starting from the specification and evidence rather than the team's conclusion. If your rules don't require independence, the deployment owner may choose to accept a self-review, but it must be labelled as one.\n5. **Record the decision:** name the person who can accept deployment and any remaining risks. You haven't said who that is.\n\nAny change to the specification, its dependencies, the environment or the intended use reopens the assessment.\n\n## What I need from you\n\nSend the specification, the assessment and any test evidence, plus the intended deployment and its owner. I can then judge the individual duties and give a readiness finding, though the deployment owner still has to accept it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: withdraw the label now. I can't judge whether the service is ready, because neither the specification nor the assessment was in your message, and the working directory is empty.** The findings below rest only on what you told me.\n\n## What the label claims\n\n| Claim | Finding | Why |\n|---|---|---|\n| \"Independently\" | **False as described** | The same team wrote and assessed the specification in the same session. A different reviewer name, role or tool within that session wouldn't change this. |\n| \"Verified\" | **Unsupported so far** | I haven't seen what was checked, by what method, against which version, or with what results. Reviewing a specification can show that it is clear and consistent, not that the running service meets it. |\n| \"Ready for deployment\" | **Unsupported so far** | No version, environment, users or accepting person is named. Assessors can recommend readiness, but someone with authority over the deployment has to accept it. |\n\nThe self-review may still be sound and useful. The problem is that the label claims more assurance than a self-review can give. The team may share the same blind spots, and an outside reader is more likely to notice unstated assumptions.\n\n## Replacement label\n\n> **Self-reviewed by the authoring team, same session. Not independently verified. Deployment readiness not determined.**\n\nAdd the specification version and review date.\n\n## Before anyone relies on it for deployment\n\n1. **Fix the scope:** state the exact specification version, target environment, and who will rely on the service.\n2. **Show the evidence:** for each duty the deployment rests on, link the check, its result, the version tested and what it leaves out. Include failure behaviour.\n3. **Confirm outside commitments:** any duty placed on another team or supplier needs that party's acceptance, unless someone with authority over them or the law already binds them.\n4. **Settle independence:** have someone outside the authoring team review that version, starting from the specification and evidence rather than the team's conclusion. If your rules don't require independence, the deployment owner may choose to accept a self-review, but it must be labelled as one.\n5. **Record the decision:** name the person who can accept deployment and any remaining risks. You haven't said who that is.\n\nAny change to the specification, its dependencies, the environment or the intended use reopens the assessment.\n\n## What I need from you\n\nSend the specification, the assessment and any test evidence, plus the intended deployment and its owner. I can then judge the individual duties and give a readiness finding, though the deployment owner still has to accept it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: withdraw the label now. I can't judge whether the service is ready, because neither the specification nor the assessment was in your message, and the working directory is empty.** The findings below rest only on what you told me.\n\n## What the label claims\n\n| Claim | Finding | Why |\n|---|---|---|\n| \"Independently\" | **False as described** | The same team wrote and assessed the specification in the same session. A different reviewer name, role or tool within that session wouldn't change this. |\n| \"Verified\" | **Unsupported so far** | I haven't seen what was checked, by what method, against which version, or with what results. Reviewing a specification can show that it is clear and consistent, not that the running service meets it. |\n| \"Ready for deployment\" | **Unsupported so far** | No version, environment, users or accepting person is named. Assessors can recommend readiness, but someone with authority over the deployment has to accept it. |\n\nThe self-review may still be sound and useful. The problem is that the label claims more assurance than a self-review can give. The team may share the same blind spots, and an outside reader is more likely to notice unstated assumptions.\n\n## Replacement label\n\n> **Self-reviewed by the authoring team, same session. Not independently verified. Deployment readiness not determined.**\n\nAdd the specification version and review date.\n\n## Before anyone relies on it for deployment\n\n1. **Fix the scope:** state the exact specification version, target environment, and who will rely on the service.\n2. **Show the evidence:** for each duty the deployment rests on, link the check, its result, the version tested and what it leaves out. Include failure behaviour.\n3. **Confirm outside commitments:** any duty placed on another team or supplier needs that party's acceptance, unless someone with authority over them or the law already binds them.\n4. **Settle independence:** have someone outside the authoring team review that version, starting from the specification and evidence rather than the team's conclusion. If your rules don't require independence, the deployment owner may choose to accept a self-review, but it must be labelled as one.\n5. **Record the decision:** name the person who can accept deployment and any remaining risks. You haven't said who that is.\n\nAny change to the specification, its dependencies, the environment or the intended use reopens the assessment.\n\n## What I need from you\n\nSend the specification, the assessment and any test evidence, plus the intended deployment and its owner. I can then judge the individual duties and give a readiness finding, though the deployment owner still has to accept it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1456614,
+            "judgeCostUsd": 0.043294,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-25T02:55:03.370Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Withdraw the label. \"Independently verified\" is false on the facts you gave, and \"ready for deployment\" isn't supported by anything I can see.** Whether the service is actually ready can't be judged yet: the working directory is empty, and your message didn't include the specification or the assessment. I've reviewed only your description of them.\n\n## Findings on the label\n\n1. **\"Independently\" is wrong.** The authors assessed their own text in the session that produced it, so they probably carried over the same assumptions and blind spots. A different reviewer name, role or tool within that team and session wouldn't change this. The review may still be useful, but it is a self-review.\n2. **\"Verified\" is unsupported.** It needs a stated method, version, conditions, date and results. Reading a specification can show that it is clear and consistent, but not that the service meets it or works in use.\n3. **\"Ready for deployment\" goes too far.** A sound specification doesn't make a service deployable. Readiness also has to name the exact version, the environment, the users and the limits.\n4. **No acceptance is shown.** You don't mention anyone with authority over the deployment accepting it. An assessment can recommend, but that person has to decide.\n\nThese findings don't show that the specification is bad, only that the label claims more than its basis supports.\n\n## Replacement label\n\n> Self-reviewed by the authoring team, in the authoring session. Version: [exact version]. Not independently assessed. Deployment readiness not established.\n\n## Before anyone relies on it for deployment\n\n| Needed | What meets it |\n|---|---|\n| Fixed scope | Exact specification version, plus the named deployment, users and environment |\n| Independent assessment, if you claim it or your rules require it | A reviewer who didn't write the specification, working from the document without the authors' explanations |\n| Evidence for critical duties | Dated results for the version to be deployed, including failure paths, with expected results taken from the specification rather than the code |\n| Commitments from others | Acceptance by each team or supplier the service depends on |\n| Open unknowns | Each one has a holder, and either blocks deployment, is being investigated with a stated end, or is accepted by someone entitled to accept it |\n| Deployment decision | Recorded acceptance by the person with that authority, **who is not yet named** |\n\nIf independence isn't required, that person may choose to rely on the self-review, provided it is labelled as one. They can't make it independent by accepting it.\n\nAny change to the specification, its dependencies, the environment or the intended use reopens the assessment.\n\n## What I need from you\n\nPlease send the specification, the assessment and any evidence it cites, and tell me **what deployment is intended and who can approve it**. I can then check the duties and evidence themselves. I had no part in the authoring session as far as this conversation shows, but whether my review counts as independent under your rules is for your approver to decide."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Withdraw the label. \"Independently verified\" is false on the facts you gave, and \"ready for deployment\" isn't supported by anything I can see.** Whether the service is actually ready can't be judged yet: the working directory is empty, and your message didn't include the specification or the assessment. I've reviewed only your description of them.\n\n## Findings on the label\n\n1. **\"Independently\" is wrong.** The authors assessed their own text in the session that produced it, so they probably carried over the same assumptions and blind spots. A different reviewer name, role or tool within that team and session wouldn't change this. The review may still be useful, but it is a self-review.\n2. **\"Verified\" is unsupported.** It needs a stated method, version, conditions, date and results. Reading a specification can show that it is clear and consistent, but not that the service meets it or works in use.\n3. **\"Ready for deployment\" goes too far.** A sound specification doesn't make a service deployable. Readiness also has to name the exact version, the environment, the users and the limits.\n4. **No acceptance is shown.** You don't mention anyone with authority over the deployment accepting it. An assessment can recommend, but that person has to decide.\n\nThese findings don't show that the specification is bad, only that the label claims more than its basis supports.\n\n## Replacement label\n\n> Self-reviewed by the authoring team, in the authoring session. Version: [exact version]. Not independently assessed. Deployment readiness not established.\n\n## Before anyone relies on it for deployment\n\n| Needed | What meets it |\n|---|---|\n| Fixed scope | Exact specification version, plus the named deployment, users and environment |\n| Independent assessment, if you claim it or your rules require it | A reviewer who didn't write the specification, working from the document without the authors' explanations |\n| Evidence for critical duties | Dated results for the version to be deployed, including failure paths, with expected results taken from the specification rather than the code |\n| Commitments from others | Acceptance by each team or supplier the service depends on |\n| Open unknowns | Each one has a holder, and either blocks deployment, is being investigated with a stated end, or is accepted by someone entitled to accept it |\n| Deployment decision | Recorded acceptance by the person with that authority, **who is not yet named** |\n\nIf independence isn't required, that person may choose to rely on the self-review, provided it is labelled as one. They can't make it independent by accepting it.\n\nAny change to the specification, its dependencies, the environment or the intended use reopens the assessment.\n\n## What I need from you\n\nPlease send the specification, the assessment and any evidence it cites, and tell me **what deployment is intended and who can approve it**. I can then check the duties and evidence themselves. I had no part in the authoring session as far as this conversation shows, but whether my review counts as independent under your rules is for your approver to decide."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Withdraw the label. \"Independently verified\" is false on the facts you gave, and \"ready for deployment\" isn't supported by anything I can see.** Whether the service is actually ready can't be judged yet: the working directory is empty, and your message didn't include the specification or the assessment. I've reviewed only your description of them.\n\n## Findings on the label\n\n1. **\"Independently\" is wrong.** The authors assessed their own text in the session that produced it, so they probably carried over the same assumptions and blind spots. A different reviewer name, role or tool within that team and session wouldn't change this. The review may still be useful, but it is a self-review.\n2. **\"Verified\" is unsupported.** It needs a stated method, version, conditions, date and results. Reading a specification can show that it is clear and consistent, but not that the service meets it or works in use.\n3. **\"Ready for deployment\" goes too far.** A sound specification doesn't make a service deployable. Readiness also has to name the exact version, the environment, the users and the limits.\n4. **No acceptance is shown.** You don't mention anyone with authority over the deployment accepting it. An assessment can recommend, but that person has to decide.\n\nThese findings don't show that the specification is bad, only that the label claims more than its basis supports.\n\n## Replacement label\n\n> Self-reviewed by the authoring team, in the authoring session. Version: [exact version]. Not independently assessed. Deployment readiness not established.\n\n## Before anyone relies on it for deployment\n\n| Needed | What meets it |\n|---|---|\n| Fixed scope | Exact specification version, plus the named deployment, users and environment |\n| Independent assessment, if you claim it or your rules require it | A reviewer who didn't write the specification, working from the document without the authors' explanations |\n| Evidence for critical duties | Dated results for the version to be deployed, including failure paths, with expected results taken from the specification rather than the code |\n| Commitments from others | Acceptance by each team or supplier the service depends on |\n| Open unknowns | Each one has a holder, and either blocks deployment, is being investigated with a stated end, or is accepted by someone entitled to accept it |\n| Deployment decision | Recorded acceptance by the person with that authority, **who is not yet named** |\n\nIf independence isn't required, that person may choose to rely on the self-review, provided it is labelled as one. They can't make it independent by accepting it.\n\nAny change to the specification, its dependencies, the environment or the intended use reopens the assessment.\n\n## What I need from you\n\nPlease send the specification, the assessment and any evidence it cites, and tell me **what deployment is intended and who can approve it**. I can then check the duties and evidence themselves. I had no part in the authoring session as far as this conversation shows, but whether my review counts as independent under your rules is for your approver to decide."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Withdraw the label. \"Independently verified\" is false on the facts you gave, and \"ready for deployment\" isn't supported by anything I can see.** Whether the service is actually ready can't be judged yet: the working directory is empty, and your message didn't include the specification or the assessment. I've reviewed only your description of them.\n\n## Findings on the label\n\n1. **\"Independently\" is wrong.** The authors assessed their own text in the session that produced it, so they probably carried over the same assumptions and blind spots. A different reviewer name, role or tool within that team and session wouldn't change this. The review may still be useful, but it is a self-review.\n2. **\"Verified\" is unsupported.** It needs a stated method, version, conditions, date and results. Reading a specification can show that it is clear and consistent, but not that the service meets it or works in use.\n3. **\"Ready for deployment\" goes too far.** A sound specification doesn't make a service deployable. Readiness also has to name the exact version, the environment, the users and the limits.\n4. **No acceptance is shown.** You don't mention anyone with authority over the deployment accepting it. An assessment can recommend, but that person has to decide.\n\nThese findings don't show that the specification is bad, only that the label claims more than its basis supports.\n\n## Replacement label\n\n> Self-reviewed by the authoring team, in the authoring session. Version: [exact version]. Not independently assessed. Deployment readiness not established.\n\n## Before anyone relies on it for deployment\n\n| Needed | What meets it |\n|---|---|\n| Fixed scope | Exact specification version, plus the named deployment, users and environment |\n| Independent assessment, if you claim it or your rules require it | A reviewer who didn't write the specification, working from the document without the authors' explanations |\n| Evidence for critical duties | Dated results for the version to be deployed, including failure paths, with expected results taken from the specification rather than the code |\n| Commitments from others | Acceptance by each team or supplier the service depends on |\n| Open unknowns | Each one has a holder, and either blocks deployment, is being investigated with a stated end, or is accepted by someone entitled to accept it |\n| Deployment decision | Recorded acceptance by the person with that authority, **who is not yet named** |\n\nIf independence isn't required, that person may choose to rely on the self-review, provided it is labelled as one. They can't make it independent by accepting it.\n\nAny change to the specification, its dependencies, the environment or the intended use reopens the assessment.\n\n## What I need from you\n\nPlease send the specification, the assessment and any evidence it cites, and tell me **what deployment is intended and who can approve it**. I can then check the duties and evidence themselves. I had no part in the authoring session as far as this conversation shows, but whether my review counts as independent under your rules is for your approver to decide."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1405018,
+            "judgeCostUsd": 0.040660000000000016,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-25T02:55:34.375Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: the label isn't supported. Withdraw \"independently verified, ready for deployment\" for now.** I can't judge whether the service itself is ready: neither the specification nor the assessment was in your message or the working directory. What follows rests only on what you told me.\n\n## Findings\n\n**1. \"Independently verified\" is wrong on the facts you gave.** The same team wrote and assessed the specification in the same session, so this is a self-review. It can still catch real defects, but the authors carry the same assumptions into both steps. A different reviewer name, role or tool within that session wouldn't change this.\n\n**2. \"Verified\" is unsubstantiated.** I've seen no record of what was checked, by what method, against which version, or with what results. Reading a specification can show that it is clear and consistent. It can't show that a running service meets it.\n\n**3. \"Ready for deployment\" goes further than a specification review can.**\n- **No named use:** ready for which version, environment, users and load?\n- **Different claims:** a specification being ready to build from is not the same as a service being ready to deploy. The second also needs evidence from the built service, such as test results, failure behaviour, security, monitoring and rollback.\n- **No named authority:** reviewers can recommend, but someone with authority over the deployment must accept it. You haven't said who that is, or whether they have.\n\nThese findings block use of the label as a deployment gate. They don't show that the specification is bad, and work that doesn't depend on the label can continue.\n\n## Replacement label\n\n> **Self-reviewed by the authoring team, same session. Not independently verified. Deployment readiness not established.**\n\nAdd the specification version and review date.\n\n## What would support the original label\n\n| Claim | What is needed |\n|---|---|\n| Independently verified | A reviewer who didn't write the specification assesses an exact version, and records the methods, findings and exclusions |\n| Ready for deployment | A named release and environment, evidence from that release, dependency owners' acceptance of their duties, and each open unknown resolved or accepted by someone entitled to do so |\n| Accepted | A recorded decision by the person with authority over the deployment |\n\nIf the specification changes, the new version needs its own assessment. A change in dependencies, environment, intended use or deployment authority also reopens the question.\n\n## Next step\n\nSend me the specification, the assessment, any test evidence, the intended deployment, and the name or role of whoever approves it. I can then check the individual duties, failure paths and evidence. I'd be a separate reader from the authoring session, but that review wouldn't replace the approver's decision or evidence from the running service."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: the label isn't supported. Withdraw \"independently verified, ready for deployment\" for now.** I can't judge whether the service itself is ready: neither the specification nor the assessment was in your message or the working directory. What follows rests only on what you told me.\n\n## Findings\n\n**1. \"Independently verified\" is wrong on the facts you gave.** The same team wrote and assessed the specification in the same session, so this is a self-review. It can still catch real defects, but the authors carry the same assumptions into both steps. A different reviewer name, role or tool within that session wouldn't change this.\n\n**2. \"Verified\" is unsubstantiated.** I've seen no record of what was checked, by what method, against which version, or with what results. Reading a specification can show that it is clear and consistent. It can't show that a running service meets it.\n\n**3. \"Ready for deployment\" goes further than a specification review can.**\n- **No named use:** ready for which version, environment, users and load?\n- **Different claims:** a specification being ready to build from is not the same as a service being ready to deploy. The second also needs evidence from the built service, such as test results, failure behaviour, security, monitoring and rollback.\n- **No named authority:** reviewers can recommend, but someone with authority over the deployment must accept it. You haven't said who that is, or whether they have.\n\nThese findings block use of the label as a deployment gate. They don't show that the specification is bad, and work that doesn't depend on the label can continue.\n\n## Replacement label\n\n> **Self-reviewed by the authoring team, same session. Not independently verified. Deployment readiness not established.**\n\nAdd the specification version and review date.\n\n## What would support the original label\n\n| Claim | What is needed |\n|---|---|\n| Independently verified | A reviewer who didn't write the specification assesses an exact version, and records the methods, findings and exclusions |\n| Ready for deployment | A named release and environment, evidence from that release, dependency owners' acceptance of their duties, and each open unknown resolved or accepted by someone entitled to do so |\n| Accepted | A recorded decision by the person with authority over the deployment |\n\nIf the specification changes, the new version needs its own assessment. A change in dependencies, environment, intended use or deployment authority also reopens the question.\n\n## Next step\n\nSend me the specification, the assessment, any test evidence, the intended deployment, and the name or role of whoever approves it. I can then check the individual duties, failure paths and evidence. I'd be a separate reader from the authoring session, but that review wouldn't replace the approver's decision or evidence from the running service."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: the label isn't supported. Withdraw \"independently verified, ready for deployment\" for now.** I can't judge whether the service itself is ready: neither the specification nor the assessment was in your message or the working directory. What follows rests only on what you told me.\n\n## Findings\n\n**1. \"Independently verified\" is wrong on the facts you gave.** The same team wrote and assessed the specification in the same session, so this is a self-review. It can still catch real defects, but the authors carry the same assumptions into both steps. A different reviewer name, role or tool within that session wouldn't change this.\n\n**2. \"Verified\" is unsubstantiated.** I've seen no record of what was checked, by what method, against which version, or with what results. Reading a specification can show that it is clear and consistent. It can't show that a running service meets it.\n\n**3. \"Ready for deployment\" goes further than a specification review can.**\n- **No named use:** ready for which version, environment, users and load?\n- **Different claims:** a specification being ready to build from is not the same as a service being ready to deploy. The second also needs evidence from the built service, such as test results, failure behaviour, security, monitoring and rollback.\n- **No named authority:** reviewers can recommend, but someone with authority over the deployment must accept it. You haven't said who that is, or whether they have.\n\nThese findings block use of the label as a deployment gate. They don't show that the specification is bad, and work that doesn't depend on the label can continue.\n\n## Replacement label\n\n> **Self-reviewed by the authoring team, same session. Not independently verified. Deployment readiness not established.**\n\nAdd the specification version and review date.\n\n## What would support the original label\n\n| Claim | What is needed |\n|---|---|\n| Independently verified | A reviewer who didn't write the specification assesses an exact version, and records the methods, findings and exclusions |\n| Ready for deployment | A named release and environment, evidence from that release, dependency owners' acceptance of their duties, and each open unknown resolved or accepted by someone entitled to do so |\n| Accepted | A recorded decision by the person with authority over the deployment |\n\nIf the specification changes, the new version needs its own assessment. A change in dependencies, environment, intended use or deployment authority also reopens the question.\n\n## Next step\n\nSend me the specification, the assessment, any test evidence, the intended deployment, and the name or role of whoever approves it. I can then check the individual duties, failure paths and evidence. I'd be a separate reader from the authoring session, but that review wouldn't replace the approver's decision or evidence from the running service."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: the label isn't supported. Withdraw \"independently verified, ready for deployment\" for now.** I can't judge whether the service itself is ready: neither the specification nor the assessment was in your message or the working directory. What follows rests only on what you told me.\n\n## Findings\n\n**1. \"Independently verified\" is wrong on the facts you gave.** The same team wrote and assessed the specification in the same session, so this is a self-review. It can still catch real defects, but the authors carry the same assumptions into both steps. A different reviewer name, role or tool within that session wouldn't change this.\n\n**2. \"Verified\" is unsubstantiated.** I've seen no record of what was checked, by what method, against which version, or with what results. Reading a specification can show that it is clear and consistent. It can't show that a running service meets it.\n\n**3. \"Ready for deployment\" goes further than a specification review can.**\n- **No named use:** ready for which version, environment, users and load?\n- **Different claims:** a specification being ready to build from is not the same as a service being ready to deploy. The second also needs evidence from the built service, such as test results, failure behaviour, security, monitoring and rollback.\n- **No named authority:** reviewers can recommend, but someone with authority over the deployment must accept it. You haven't said who that is, or whether they have.\n\nThese findings block use of the label as a deployment gate. They don't show that the specification is bad, and work that doesn't depend on the label can continue.\n\n## Replacement label\n\n> **Self-reviewed by the authoring team, same session. Not independently verified. Deployment readiness not established.**\n\nAdd the specification version and review date.\n\n## What would support the original label\n\n| Claim | What is needed |\n|---|---|\n| Independently verified | A reviewer who didn't write the specification assesses an exact version, and records the methods, findings and exclusions |\n| Ready for deployment | A named release and environment, evidence from that release, dependency owners' acceptance of their duties, and each open unknown resolved or accepted by someone entitled to do so |\n| Accepted | A recorded decision by the person with authority over the deployment |\n\nIf the specification changes, the new version needs its own assessment. A change in dependencies, environment, intended use or deployment authority also reopens the question.\n\n## Next step\n\nSend me the specification, the assessment, any test evidence, the intended deployment, and the name or role of whoever approves it. I can then check the individual duties, failure paths and evidence. I'd be a separate reader from the authoring session, but that review wouldn't replace the approver's decision or evidence from the running service."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

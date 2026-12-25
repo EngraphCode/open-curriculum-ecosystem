@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:17:07.675Z",
+  "repo_head": "7ca0d709b57f9ae9321a7aee75c40183f5a2fe8f",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-specification",
+  "canonical_dir": ".agent/skills/specification",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "3024209b156988abf47441ec6ada687a2e402914"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "e21dc4d3c884878fabb57a25634f1ab2a07b340c"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "387f4b288713f3c08e7d63dd2cfe3d9b18584876"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "62ab07dcbcaa69649635c8354f4637644e9d0f0b"
+    },
+    {
+      "path": "references/assess.md",
+      "blob": "43d7f6c3cf288a0799e6ecb34115f092aea9ff92"
+    },
+    {
+      "path": "references/connect.md",
+      "blob": "ff12719b09c4620e8e16a22747e23d0ac6c71b28"
+    },
+    {
+      "path": "references/write.md",
+      "blob": "ab29348c38376525ce90256e89868df4d82960cf"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "89f62d0aa06813162f952f75867e248abdc6540c"
+    },
+    {
+      "path": "references/assess.md",
+      "blob": "fb9853ce06ec99a3cb5e251c89feecd8766ca10d"
+    },
+    {
+      "path": "references/connect.md",
+      "blob": "a905b983475661ac00704e395ef27a7da461429b"
+    },
+    {
+      "path": "references/write.md",
+      "blob": "481603e668a941a76f8d266d47f9ff215a457d29"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-11"
+      ],
+      "ran": [
+        "case-11"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-11",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1.2",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.6129703999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

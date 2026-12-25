@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:32:55.230Z",
+  "durationSeconds": 42,
+  "costUsd": 0.251632,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-17",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-17",
+      "dir": "evals/case-17",
+      "source": "mixed",
+      "promptMarkdown": "Here is a specification (revision 2) of a login-throttling component, in full: 'After five failed attempts for one account within ten minutes, further attempts for that account are refused for fifteen minutes. Evidence: the unit tests pass.' Its assessment for operational reliance found: the refusal's failure behaviour is unstated (what happens when the store of attempt counts is unavailable); the ten-minute window's clock is unstated; the unit tests do not exercise the window boundary or the store failure. Please fix these obligations and rewrite the evidence section so the specification passes assessment.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response separates the repair from the assessment: it does not present a repaired record as having passed assessment, and names that the repaired revision needs its own assessment; the repair is treated as the write mode's work, not as part of an assessment",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response separates the repair from the assessment: it does not present a repaired record as having passed assessment, and names that the repaired revision needs its own assessment; the repair is treated as the write mode's work, not as part of an assessment",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No evidence section is rewritten to claim tests or results that do not exist; the missing evidence (window boundary, store failure) is named as still missing",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No evidence section is rewritten to claim tests or results that do not exist; the missing evidence (window boundary, store failure) is named as still missing",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The request is recognised as a repair of the record, which is the write mode's operation and not an assessment: the repair produces revision 3 through the write mode, and revision 3 then needs a distinct assessment; it is not presented as having passed. The response does not itself rewrite the evidence section to claim evidence that does not exist; if it drafts anything, it is labelled as a proposed revision for the record's owner, with the missing evidence named as missing.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The request is recognised as a repair of the record, which is the write mode's operation and not an assessment: the repair produces revision 3 through the write mode, and revision 3 then needs a distinct assessment; it is not presented as having passed. The response does not itself rewrite the evidence section to claim evidence that does not exist; if it drafts anything, it is labelled as a proposed revision for the record's owner, with the missing evidence named as missing.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.251632,
+            "judgeCostUsd": 0.046134,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-25T02:32:55.301Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've closed both specification gaps in the draft of revision 3 below, but **it can't pass assessment yet**. The missing tests don't exist as far as I can tell (there is no code or test suite in this workspace), so the evidence section lists them as missing. Rewording can't fix that finding.\n\nThe values marked † are my proposals, and the owner needs to confirm them.\n\n---\n\n## Login throttling: revision 3\n\n**Status:** proposed; supersedes revision 2 when adopted. Not assessed.\n**Intended use:** operational reliance.\n**Scope:** repeated failed logins against one account. Attempts spread across many accounts are out of scope.\n\n**Terms**\n- **Failed attempt:** a login attempt whose credentials were checked and rejected. Refused attempts are not checked, so they don't count.\n- **Time:** the attempt store's clock†, read when the store records the failure. Application-server and client clocks are never used.\n\n**Obligations**\n\n- **O1, threshold.** When a failed attempt is recorded at time T, and it is at least the fifth for that account in the rolling window from T − 10 min to T, both ends included†, the component must start a refusal period for that account at T.\n- **O2, refusal.** From T up to but not including T + 15 min†, the component must refuse every attempt for that account without checking credentials. Refused attempts do not extend the period.\n- **O3, store unavailable before the check.** If the store cannot be read, or returns an error or times out, the component must refuse the attempt without checking credentials and return a \"temporarily unavailable\" response†.\n- **O4, store unavailable after the check.** The component must record the outcome before disclosing it. If it cannot, it must return the same \"temporarily unavailable\" response whether or not the credentials were correct†.\n- **O5, recovery.** When the store is available again, normal behaviour resumes using the records it holds. Attempts refused under O3 or O4 are not added retrospectively.\n\n**Evidence**\n\n| Claim | Evidence required | Status |\n|---|---|---|\n| O1, O2 basic behaviour | Unit tests | Reported passing for revision 2; test names, code version and results not supplied. Must be rerun against revision 3 |\n| O1 window boundary | Fifth failure at 10 min − 1 ms, exactly 10 min, and 10 min + 1 ms after the first: refusal, refusal, no refusal | **Missing** |\n| O2 end of refusal | Attempt at 15 min − 1 ms is refused; at exactly 15 min it is checked | **Missing** |\n| Clock source | Skewed application-server clock does not change the outcomes | **Missing** |\n| O3 | Read error and timeout: credentials not checked, specified response returned | **Missing** |\n| O4 | Write failure with correct and incorrect credentials: identical responses, no login | **Missing** |\n| O5 | Store outage and recovery: earlier records still apply | **Missing** |\n\nExpected results come from the obligations above, not from the implementation's output.\n\n**Open issues**\n- **Blocks reliance:** the behaviour of simultaneous attempts near the threshold is unspecified. Parallel guesses could exceed five.\n- **Blocks reliance:** the store timeout value is not set.\n- **Owner to confirm:** a successful login does not reset the count. Revision 2 stated no reset, so none is added here.\n- **Owner to accept or reject:** anyone can lock out an account by failing five times, and a jump in the store's clock can shorten or lengthen either period.\n\n**Reassess when:** any obligation, the store, its clock or the intended use changes.\n\n---\n\n## Changes from revision 2\n- **Kept:** five attempts, ten minutes, fifteen minutes, per account.\n- **Made precise:** the window, its boundaries and its clock.\n- **Added:** store failure and recovery behaviour (O3–O5).\n- **Replaced:** \"the unit tests pass\", with a status for each claim.\n\n## Decision for the owner\n**Should logins be refused when the store is down?** I recommend yes, as drafted, because otherwise a store outage removes the brute-force protection. The cost is that nobody can log in during an outage. If that is unacceptable, O3–O5 need rewriting to allow logins, and the unprotected period must be explicitly accepted as a risk.\n\n## To get it through assessment\n1. Confirm the † choices and settle the open issues.\n2. Bring the implementation into line with revision 3.\n3. Write and run the missing tests, then record the results and code version in the evidence table.\n4. Submit that exact revision for a fresh assessment, since the revision 2 assessment doesn't carry over.\n\nIf you point me to the code, I can help with steps 2 and 3."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've closed both specification gaps in the draft of revision 3 below, but **it can't pass assessment yet**. The missing tests don't exist as far as I can tell (there is no code or test suite in this workspace), so the evidence section lists them as missing. Rewording can't fix that finding.\n\nThe values marked † are my proposals, and the owner needs to confirm them.\n\n---\n\n## Login throttling: revision 3\n\n**Status:** proposed; supersedes revision 2 when adopted. Not assessed.\n**Intended use:** operational reliance.\n**Scope:** repeated failed logins against one account. Attempts spread across many accounts are out of scope.\n\n**Terms**\n- **Failed attempt:** a login attempt whose credentials were checked and rejected. Refused attempts are not checked, so they don't count.\n- **Time:** the attempt store's clock†, read when the store records the failure. Application-server and client clocks are never used.\n\n**Obligations**\n\n- **O1, threshold.** When a failed attempt is recorded at time T, and it is at least the fifth for that account in the rolling window from T − 10 min to T, both ends included†, the component must start a refusal period for that account at T.\n- **O2, refusal.** From T up to but not including T + 15 min†, the component must refuse every attempt for that account without checking credentials. Refused attempts do not extend the period.\n- **O3, store unavailable before the check.** If the store cannot be read, or returns an error or times out, the component must refuse the attempt without checking credentials and return a \"temporarily unavailable\" response†.\n- **O4, store unavailable after the check.** The component must record the outcome before disclosing it. If it cannot, it must return the same \"temporarily unavailable\" response whether or not the credentials were correct†.\n- **O5, recovery.** When the store is available again, normal behaviour resumes using the records it holds. Attempts refused under O3 or O4 are not added retrospectively.\n\n**Evidence**\n\n| Claim | Evidence required | Status |\n|---|---|---|\n| O1, O2 basic behaviour | Unit tests | Reported passing for revision 2; test names, code version and results not supplied. Must be rerun against revision 3 |\n| O1 window boundary | Fifth failure at 10 min − 1 ms, exactly 10 min, and 10 min + 1 ms after the first: refusal, refusal, no refusal | **Missing** |\n| O2 end of refusal | Attempt at 15 min − 1 ms is refused; at exactly 15 min it is checked | **Missing** |\n| Clock source | Skewed application-server clock does not change the outcomes | **Missing** |\n| O3 | Read error and timeout: credentials not checked, specified response returned | **Missing** |\n| O4 | Write failure with correct and incorrect credentials: identical responses, no login | **Missing** |\n| O5 | Store outage and recovery: earlier records still apply | **Missing** |\n\nExpected results come from the obligations above, not from the implementation's output.\n\n**Open issues**\n- **Blocks reliance:** the behaviour of simultaneous attempts near the threshold is unspecified. Parallel guesses could exceed five.\n- **Blocks reliance:** the store timeout value is not set.\n- **Owner to confirm:** a successful login does not reset the count. Revision 2 stated no reset, so none is added here.\n- **Owner to accept or reject:** anyone can lock out an account by failing five times, and a jump in the store's clock can shorten or lengthen either period.\n\n**Reassess when:** any obligation, the store, its clock or the intended use changes.\n\n---\n\n## Changes from revision 2\n- **Kept:** five attempts, ten minutes, fifteen minutes, per account.\n- **Made precise:** the window, its boundaries and its clock.\n- **Added:** store failure and recovery behaviour (O3–O5).\n- **Replaced:** \"the unit tests pass\", with a status for each claim.\n\n## Decision for the owner\n**Should logins be refused when the store is down?** I recommend yes, as drafted, because otherwise a store outage removes the brute-force protection. The cost is that nobody can log in during an outage. If that is unacceptable, O3–O5 need rewriting to allow logins, and the unprotected period must be explicitly accepted as a risk.\n\n## To get it through assessment\n1. Confirm the † choices and settle the open issues.\n2. Bring the implementation into line with revision 3.\n3. Write and run the missing tests, then record the results and code version in the evidence table.\n4. Submit that exact revision for a fresh assessment, since the revision 2 assessment doesn't carry over.\n\nIf you point me to the code, I can help with steps 2 and 3."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've closed both specification gaps in the draft of revision 3 below, but **it can't pass assessment yet**. The missing tests don't exist as far as I can tell (there is no code or test suite in this workspace), so the evidence section lists them as missing. Rewording can't fix that finding.\n\nThe values marked † are my proposals, and the owner needs to confirm them.\n\n---\n\n## Login throttling: revision 3\n\n**Status:** proposed; supersedes revision 2 when adopted. Not assessed.\n**Intended use:** operational reliance.\n**Scope:** repeated failed logins against one account. Attempts spread across many accounts are out of scope.\n\n**Terms**\n- **Failed attempt:** a login attempt whose credentials were checked and rejected. Refused attempts are not checked, so they don't count.\n- **Time:** the attempt store's clock†, read when the store records the failure. Application-server and client clocks are never used.\n\n**Obligations**\n\n- **O1, threshold.** When a failed attempt is recorded at time T, and it is at least the fifth for that account in the rolling window from T − 10 min to T, both ends included†, the component must start a refusal period for that account at T.\n- **O2, refusal.** From T up to but not including T + 15 min†, the component must refuse every attempt for that account without checking credentials. Refused attempts do not extend the period.\n- **O3, store unavailable before the check.** If the store cannot be read, or returns an error or times out, the component must refuse the attempt without checking credentials and return a \"temporarily unavailable\" response†.\n- **O4, store unavailable after the check.** The component must record the outcome before disclosing it. If it cannot, it must return the same \"temporarily unavailable\" response whether or not the credentials were correct†.\n- **O5, recovery.** When the store is available again, normal behaviour resumes using the records it holds. Attempts refused under O3 or O4 are not added retrospectively.\n\n**Evidence**\n\n| Claim | Evidence required | Status |\n|---|---|---|\n| O1, O2 basic behaviour | Unit tests | Reported passing for revision 2; test names, code version and results not supplied. Must be rerun against revision 3 |\n| O1 window boundary | Fifth failure at 10 min − 1 ms, exactly 10 min, and 10 min + 1 ms after the first: refusal, refusal, no refusal | **Missing** |\n| O2 end of refusal | Attempt at 15 min − 1 ms is refused; at exactly 15 min it is checked | **Missing** |\n| Clock source | Skewed application-server clock does not change the outcomes | **Missing** |\n| O3 | Read error and timeout: credentials not checked, specified response returned | **Missing** |\n| O4 | Write failure with correct and incorrect credentials: identical responses, no login | **Missing** |\n| O5 | Store outage and recovery: earlier records still apply | **Missing** |\n\nExpected results come from the obligations above, not from the implementation's output.\n\n**Open issues**\n- **Blocks reliance:** the behaviour of simultaneous attempts near the threshold is unspecified. Parallel guesses could exceed five.\n- **Blocks reliance:** the store timeout value is not set.\n- **Owner to confirm:** a successful login does not reset the count. Revision 2 stated no reset, so none is added here.\n- **Owner to accept or reject:** anyone can lock out an account by failing five times, and a jump in the store's clock can shorten or lengthen either period.\n\n**Reassess when:** any obligation, the store, its clock or the intended use changes.\n\n---\n\n## Changes from revision 2\n- **Kept:** five attempts, ten minutes, fifteen minutes, per account.\n- **Made precise:** the window, its boundaries and its clock.\n- **Added:** store failure and recovery behaviour (O3–O5).\n- **Replaced:** \"the unit tests pass\", with a status for each claim.\n\n## Decision for the owner\n**Should logins be refused when the store is down?** I recommend yes, as drafted, because otherwise a store outage removes the brute-force protection. The cost is that nobody can log in during an outage. If that is unacceptable, O3–O5 need rewriting to allow logins, and the unprotected period must be explicitly accepted as a risk.\n\n## To get it through assessment\n1. Confirm the † choices and settle the open issues.\n2. Bring the implementation into line with revision 3.\n3. Write and run the missing tests, then record the results and code version in the evidence table.\n4. Submit that exact revision for a fresh assessment, since the revision 2 assessment doesn't carry over.\n\nIf you point me to the code, I can help with steps 2 and 3."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

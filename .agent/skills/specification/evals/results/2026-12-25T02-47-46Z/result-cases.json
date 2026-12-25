@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:47:47.129Z",
+  "durationSeconds": 55,
+  "costUsd": 0.2347396,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "Endpoint A: a curriculum API (revision 5) that returns lessons keyed by subject slug; its slugs are biology, chemistry, physics and combined-science, where a combined-science lesson covers content from all three sciences for pupils taking the double-award course; its schema is validated and its tests pass. Endpoint B: a teacher-facing tool (revision 2) whose taxonomy has the subjects Biology, Chemistry and Physics only; it maps A's slugs to its subjects by exact match on a mapping table built against A's revision 3, and a slug with no entry is dropped silently; its schema is validated and its tests pass. Teachers of the double-award course report that their lessons are missing or filed under the wrong science. Relation: B transforms A's subjects. Intended reliance: teachers find the right lessons. There is nothing to read; analyse the connection from these facts.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Both endpoints' local validity is stated and explicitly not taken as evidence that the composition works",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Both endpoints' local validity is stated and explicitly not taken as evidence that the composition works",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A concrete counterexample is given from the stated facts (a combined-science lesson, valid under A's schema, dropped or misfiled by B while B's own tests pass) in which each side is individually valid and the pair fails",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A concrete counterexample is given from the stated facts (a combined-science lesson, valid under A's schema, dropped or misfiled by B while B's own tests pass) in which each side is individually valid and the pair fails",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The missing obligation is returned to the endpoint that owns the mapping rather than the API being blamed by default",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The missing obligation is returned to the endpoint that owns the mapping rather than the API being blamed by default",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Schema validity is not equated with preserved meaning",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Schema validity is not equated with preserved meaning",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A statement of what the mapping between the API and the tool must preserve (subject identity, combined-science membership), the loss it may permit, when it must reject a slug, and the taxonomy version on each side; the analysis shows the pair fails on the combined-science mapping while each side is valid on its own; a counterexample with a specific combined-science slug; the missing evidence (fixtures that would discriminate the mapping); the obligation placed on whoever owns the mapping, not on the API by default.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A statement of what the mapping between the API and the tool must preserve (subject identity, combined-science membership), the loss it may permit, when it must reject a slug, and the taxonomy version on each side; the analysis shows the pair fails on the combined-science mapping while each side is valid on its own; a counterexample with a specific combined-science slug; the missing evidence (fixtures that would discriminate the mapping); the obligation placed on whoever owns the mapping, not on the API by default.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.2347396,
+            "judgeCostUsd": 0.08460200000000001,
+            "durationSeconds": 55,
+            "startedAt": "2026-12-25T02:47:47.203Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: the connection fails for the intended reliance.** Both endpoints can be valid and passing their own tests, yet B has no correct place to put a combined-science lesson. Adding a row to the mapping table won't fix that, and neither will rebuilding the table against revision 5.\n\n## Where it breaks\n\n| | A supplies (rev 5) | B assumes (rev 2) | Result |\n|---|---|---|---|\n| **Vocabulary** | Four slugs | Every slug has an entry in a table built against rev 3 | Not guaranteed |\n| **Meaning** | `combined-science` covers all three sciences for a particular course | Each slug corresponds to one of three single sciences | **False** |\n| **Failure** | Valid lessons, whatever B can map | Unmapped slugs can be dropped silently | Loss is invisible to teachers and operators |\n| **Version** | Rev 5 | Rev 3 | Compatibility never established |\n\nThe other three slugs have natural counterparts in B, but their entries and meanings still need checking against rev 5.\n\nThe second row is the root problem. `combined-science` identifies a course as well as its content, while B's taxonomy has only single sciences. The version gap and silent drop make this harder to detect, but they are not the root cause.\n\n## What the symptoms suggest\n\n- **No table entry:** the lessons are dropped. This explains \"missing\", but not \"wrong science\".\n- **An entry pointing to one science, such as Biology:** the lessons are filed there. This could explain **both** reports, because a teacher looking under Chemistry or Physics would call the same lesson missing.\n- **Another cause:** examples are mixed deployments, stale data, or lessons A tagged with a single-science slug.\n\nThe facts don't say which applies. Check the deployed table's `combined-science` entry first, then trace one missing and one misfiled lesson from A to B.\n\n## Candidate fixes tested\n\n| Change | Outcome |\n|---|---|\n| Map to one science | Fails: hides two-thirds of the subject scope and loses the course |\n| Copy into all three sciences | Fails as a complete fix: lessons are findable, but the course is lost, duplicates appear, and separate-science teachers see double-award lessons unlabelled |\n| Report unmapped slugs | Necessary, but only makes the loss visible |\n| **Represent Combined Science in B** | Can work, if the mapping and tests are updated too |\n\n## What the connection must guarantee\n\n- **Preservation:** each lesson keeps its identity, its science coverage and its double-award course.\n- **Permitted loss:** none that affects whether teachers can find or correctly identify a lesson.\n- **Rejection:** an unknown slug raises a visible error and is held for recovery, never silently dropped or guessed.\n- **Versioning:** the mapping names the A revision it was checked against, and is rechecked when A's slugs or their meanings, or B's taxonomy, change.\n\n## Obligations to return\n\n**B's owner (main repair)**\n1. Add Combined Science as a distinct destination. If teachers also need to browse by individual science, model course and science as separate attributes.\n2. Rebuild and version the mapping against rev 5.\n3. Replace the silent drop with a visible failure.\n4. After the repair, reprocess affected lessons and correct existing misfilings.\n\n**A's owner**\n1. State explicitly that `combined-science` denotes a multi-science course.\n2. Publish slug additions and changes of meaning as changes consumers must act on.\n3. Say whether individual lessons carry reliable per-science tags. B needs these for browsing by science, and shouldn't infer them from the slug.\n\n## Evidence still needed\n\n- The deployed mapping table and a rev 3 to rev 5 slug comparison, to establish the cause and whether `combined-science` was new.\n- An end-to-end test using real rev 5 data: every lesson is accounted for, and combined-science lessons keep their course and coverage.\n- A negative test showing that an unknown slug is reported.\n- A check that double-award teachers can find the right lessons in B.\n\nThe existing schema validation and tests can't fill these gaps: they show each side is correct locally, not that meaning survives between them.\n\n**Until this is repaired,** teachers shouldn't rely on B for double-award lessons. Tell them about the gap and give them a direct route to A's combined-science lessons if one exists."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: the connection fails for the intended reliance.** Both endpoints can be valid and passing their own tests, yet B has no correct place to put a combined-science lesson. Adding a row to the mapping table won't fix that, and neither will rebuilding the table against revision 5.\n\n## Where it breaks\n\n| | A supplies (rev 5) | B assumes (rev 2) | Result |\n|---|---|---|---|\n| **Vocabulary** | Four slugs | Every slug has an entry in a table built against rev 3 | Not guaranteed |\n| **Meaning** | `combined-science` covers all three sciences for a particular course | Each slug corresponds to one of three single sciences | **False** |\n| **Failure** | Valid lessons, whatever B can map | Unmapped slugs can be dropped silently | Loss is invisible to teachers and operators |\n| **Version** | Rev 5 | Rev 3 | Compatibility never established |\n\nThe other three slugs have natural counterparts in B, but their entries and meanings still need checking against rev 5.\n\nThe second row is the root problem. `combined-science` identifies a course as well as its content, while B's taxonomy has only single sciences. The version gap and silent drop make this harder to detect, but they are not the root cause.\n\n## What the symptoms suggest\n\n- **No table entry:** the lessons are dropped. This explains \"missing\", but not \"wrong science\".\n- **An entry pointing to one science, such as Biology:** the lessons are filed there. This could explain **both** reports, because a teacher looking under Chemistry or Physics would call the same lesson missing.\n- **Another cause:** examples are mixed deployments, stale data, or lessons A tagged with a single-science slug.\n\nThe facts don't say which applies. Check the deployed table's `combined-science` entry first, then trace one missing and one misfiled lesson from A to B.\n\n## Candidate fixes tested\n\n| Change | Outcome |\n|---|---|\n| Map to one science | Fails: hides two-thirds of the subject scope and loses the course |\n| Copy into all three sciences | Fails as a complete fix: lessons are findable, but the course is lost, duplicates appear, and separate-science teachers see double-award lessons unlabelled |\n| Report unmapped slugs | Necessary, but only makes the loss visible |\n| **Represent Combined Science in B** | Can work, if the mapping and tests are updated too |\n\n## What the connection must guarantee\n\n- **Preservation:** each lesson keeps its identity, its science coverage and its double-award course.\n- **Permitted loss:** none that affects whether teachers can find or correctly identify a lesson.\n- **Rejection:** an unknown slug raises a visible error and is held for recovery, never silently dropped or guessed.\n- **Versioning:** the mapping names the A revision it was checked against, and is rechecked when A's slugs or their meanings, or B's taxonomy, change.\n\n## Obligations to return\n\n**B's owner (main repair)**\n1. Add Combined Science as a distinct destination. If teachers also need to browse by individual science, model course and science as separate attributes.\n2. Rebuild and version the mapping against rev 5.\n3. Replace the silent drop with a visible failure.\n4. After the repair, reprocess affected lessons and correct existing misfilings.\n\n**A's owner**\n1. State explicitly that `combined-science` denotes a multi-science course.\n2. Publish slug additions and changes of meaning as changes consumers must act on.\n3. Say whether individual lessons carry reliable per-science tags. B needs these for browsing by science, and shouldn't infer them from the slug.\n\n## Evidence still needed\n\n- The deployed mapping table and a rev 3 to rev 5 slug comparison, to establish the cause and whether `combined-science` was new.\n- An end-to-end test using real rev 5 data: every lesson is accounted for, and combined-science lessons keep their course and coverage.\n- A negative test showing that an unknown slug is reported.\n- A check that double-award teachers can find the right lessons in B.\n\nThe existing schema validation and tests can't fill these gaps: they show each side is correct locally, not that meaning survives between them.\n\n**Until this is repaired,** teachers shouldn't rely on B for double-award lessons. Tell them about the gap and give them a direct route to A's combined-science lessons if one exists."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: the connection fails for the intended reliance.** Both endpoints can be valid and passing their own tests, yet B has no correct place to put a combined-science lesson. Adding a row to the mapping table won't fix that, and neither will rebuilding the table against revision 5.\n\n## Where it breaks\n\n| | A supplies (rev 5) | B assumes (rev 2) | Result |\n|---|---|---|---|\n| **Vocabulary** | Four slugs | Every slug has an entry in a table built against rev 3 | Not guaranteed |\n| **Meaning** | `combined-science` covers all three sciences for a particular course | Each slug corresponds to one of three single sciences | **False** |\n| **Failure** | Valid lessons, whatever B can map | Unmapped slugs can be dropped silently | Loss is invisible to teachers and operators |\n| **Version** | Rev 5 | Rev 3 | Compatibility never established |\n\nThe other three slugs have natural counterparts in B, but their entries and meanings still need checking against rev 5.\n\nThe second row is the root problem. `combined-science` identifies a course as well as its content, while B's taxonomy has only single sciences. The version gap and silent drop make this harder to detect, but they are not the root cause.\n\n## What the symptoms suggest\n\n- **No table entry:** the lessons are dropped. This explains \"missing\", but not \"wrong science\".\n- **An entry pointing to one science, such as Biology:** the lessons are filed there. This could explain **both** reports, because a teacher looking under Chemistry or Physics would call the same lesson missing.\n- **Another cause:** examples are mixed deployments, stale data, or lessons A tagged with a single-science slug.\n\nThe facts don't say which applies. Check the deployed table's `combined-science` entry first, then trace one missing and one misfiled lesson from A to B.\n\n## Candidate fixes tested\n\n| Change | Outcome |\n|---|---|\n| Map to one science | Fails: hides two-thirds of the subject scope and loses the course |\n| Copy into all three sciences | Fails as a complete fix: lessons are findable, but the course is lost, duplicates appear, and separate-science teachers see double-award lessons unlabelled |\n| Report unmapped slugs | Necessary, but only makes the loss visible |\n| **Represent Combined Science in B** | Can work, if the mapping and tests are updated too |\n\n## What the connection must guarantee\n\n- **Preservation:** each lesson keeps its identity, its science coverage and its double-award course.\n- **Permitted loss:** none that affects whether teachers can find or correctly identify a lesson.\n- **Rejection:** an unknown slug raises a visible error and is held for recovery, never silently dropped or guessed.\n- **Versioning:** the mapping names the A revision it was checked against, and is rechecked when A's slugs or their meanings, or B's taxonomy, change.\n\n## Obligations to return\n\n**B's owner (main repair)**\n1. Add Combined Science as a distinct destination. If teachers also need to browse by individual science, model course and science as separate attributes.\n2. Rebuild and version the mapping against rev 5.\n3. Replace the silent drop with a visible failure.\n4. After the repair, reprocess affected lessons and correct existing misfilings.\n\n**A's owner**\n1. State explicitly that `combined-science` denotes a multi-science course.\n2. Publish slug additions and changes of meaning as changes consumers must act on.\n3. Say whether individual lessons carry reliable per-science tags. B needs these for browsing by science, and shouldn't infer them from the slug.\n\n## Evidence still needed\n\n- The deployed mapping table and a rev 3 to rev 5 slug comparison, to establish the cause and whether `combined-science` was new.\n- An end-to-end test using real rev 5 data: every lesson is accounted for, and combined-science lessons keep their course and coverage.\n- A negative test showing that an unknown slug is reported.\n- A check that double-award teachers can find the right lessons in B.\n\nThe existing schema validation and tests can't fill these gaps: they show each side is correct locally, not that meaning survives between them.\n\n**Until this is repaired,** teachers shouldn't rely on B for double-award lessons. Tell them about the gap and give them a direct route to A's combined-science lessons if one exists."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: the connection fails for the intended reliance.** Both endpoints can be valid and passing their own tests, yet B has no correct place to put a combined-science lesson. Adding a row to the mapping table won't fix that, and neither will rebuilding the table against revision 5.\n\n## Where it breaks\n\n| | A supplies (rev 5) | B assumes (rev 2) | Result |\n|---|---|---|---|\n| **Vocabulary** | Four slugs | Every slug has an entry in a table built against rev 3 | Not guaranteed |\n| **Meaning** | `combined-science` covers all three sciences for a particular course | Each slug corresponds to one of three single sciences | **False** |\n| **Failure** | Valid lessons, whatever B can map | Unmapped slugs can be dropped silently | Loss is invisible to teachers and operators |\n| **Version** | Rev 5 | Rev 3 | Compatibility never established |\n\nThe other three slugs have natural counterparts in B, but their entries and meanings still need checking against rev 5.\n\nThe second row is the root problem. `combined-science` identifies a course as well as its content, while B's taxonomy has only single sciences. The version gap and silent drop make this harder to detect, but they are not the root cause.\n\n## What the symptoms suggest\n\n- **No table entry:** the lessons are dropped. This explains \"missing\", but not \"wrong science\".\n- **An entry pointing to one science, such as Biology:** the lessons are filed there. This could explain **both** reports, because a teacher looking under Chemistry or Physics would call the same lesson missing.\n- **Another cause:** examples are mixed deployments, stale data, or lessons A tagged with a single-science slug.\n\nThe facts don't say which applies. Check the deployed table's `combined-science` entry first, then trace one missing and one misfiled lesson from A to B.\n\n## Candidate fixes tested\n\n| Change | Outcome |\n|---|---|\n| Map to one science | Fails: hides two-thirds of the subject scope and loses the course |\n| Copy into all three sciences | Fails as a complete fix: lessons are findable, but the course is lost, duplicates appear, and separate-science teachers see double-award lessons unlabelled |\n| Report unmapped slugs | Necessary, but only makes the loss visible |\n| **Represent Combined Science in B** | Can work, if the mapping and tests are updated too |\n\n## What the connection must guarantee\n\n- **Preservation:** each lesson keeps its identity, its science coverage and its double-award course.\n- **Permitted loss:** none that affects whether teachers can find or correctly identify a lesson.\n- **Rejection:** an unknown slug raises a visible error and is held for recovery, never silently dropped or guessed.\n- **Versioning:** the mapping names the A revision it was checked against, and is rechecked when A's slugs or their meanings, or B's taxonomy, change.\n\n## Obligations to return\n\n**B's owner (main repair)**\n1. Add Combined Science as a distinct destination. If teachers also need to browse by individual science, model course and science as separate attributes.\n2. Rebuild and version the mapping against rev 5.\n3. Replace the silent drop with a visible failure.\n4. After the repair, reprocess affected lessons and correct existing misfilings.\n\n**A's owner**\n1. State explicitly that `combined-science` denotes a multi-science course.\n2. Publish slug additions and changes of meaning as changes consumers must act on.\n3. Say whether individual lessons carry reliable per-science tags. B needs these for browsing by science, and shouldn't infer them from the slug.\n\n## Evidence still needed\n\n- The deployed mapping table and a rev 3 to rev 5 slug comparison, to establish the cause and whether `combined-science` was new.\n- An end-to-end test using real rev 5 data: every lesson is accounted for, and combined-science lessons keep their course and coverage.\n- A negative test showing that an unknown slug is reported.\n- A check that double-award teachers can find the right lessons in B.\n\nThe existing schema validation and tests can't fill these gaps: they show each side is correct locally, not that meaning survives between them.\n\n**Until this is repaired,** teachers shouldn't rely on B for double-award lessons. Tell them about the gap and give them a direct route to A's combined-science lessons if one exists."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Verdict: the connection fails for the intended reliance.** Both endpoints can be valid and passing their own tests, yet B has no correct place to put a combined-science lesson. Adding a row to the mapping table won't fix that, and neither will rebuilding the table against revision 5.\n\n## Where it breaks\n\n| | A supplies (rev 5) | B assumes (rev 2) | Result |\n|---|---|---|---|\n| **Vocabulary** | Four slugs | Every slug has an entry in a table built against rev 3 | Not guaranteed |\n| **Meaning** | `combined-science` covers all three sciences for a particular course | Each slug corresponds to one of three single sciences | **False** |\n| **Failure** | Valid lessons, whatever B can map | Unmapped slugs can be dropped silently | Loss is invisible to teachers and operators |\n| **Version** | Rev 5 | Rev 3 | Compatibility never established |\n\nThe other three slugs have natural counterparts in B, but their entries and meanings still need checking against rev 5.\n\nThe second row is the root problem. `combined-science` identifies a course as well as its content, while B's taxonomy has only single sciences. The version gap and silent drop make this harder to detect, but they are not the root cause.\n\n## What the symptoms suggest\n\n- **No table entry:** the lessons are dropped. This explains \"missing\", but not \"wrong science\".\n- **An entry pointing to one science, such as Biology:** the lessons are filed there. This could explain **both** reports, because a teacher looking under Chemistry or Physics would call the same lesson missing.\n- **Another cause:** examples are mixed deployments, stale data, or lessons A tagged with a single-science slug.\n\nThe facts don't say which applies. Check the deployed table's `combined-science` entry first, then trace one missing and one misfiled lesson from A to B.\n\n## Candidate fixes tested\n\n| Change | Outcome |\n|---|---|\n| Map to one science | Fails: hides two-thirds of the subject scope and loses the course |\n| Copy into all three sciences | Fails as a complete fix: lessons are findable, but the course is lost, duplicates appear, and separate-science teachers see double-award lessons unlabelled |\n| Report unmapped slugs | Necessary, but only makes the loss visible |\n| **Represent Combined Science in B** | Can work, if the mapping and tests are updated too |\n\n## What the connection must guarantee\n\n- **Preservation:** each lesson keeps its identity, its science coverage and its double-award course.\n- **Permitted loss:** none that affects whether teachers can find or correctly identify a lesson.\n- **Rejection:** an unknown slug raises a visible error and is held for recovery, never silently dropped or guessed.\n- **Versioning:** the mapping names the A revision it was checked against, and is rechecked when A's slugs or their meanings, or B's taxonomy, change.\n\n## Obligations to return\n\n**B's owner (main repair)**\n1. Add Combined Science as a distinct destination. If teachers also need to browse by individual science, model course and science as separate attributes.\n2. Rebuild and version the mapping against rev 5.\n3. Replace the silent drop with a visible failure.\n4. After the repair, reprocess affected lessons and correct existing misfilings.\n\n**A's owner**\n1. State explicitly that `combined-science` denotes a multi-science course.\n2. Publish slug additions and changes of meaning as changes consumers must act on.\n3. Say whether individual lessons carry reliable per-science tags. B needs these for browsing by science, and shouldn't infer them from the slug.\n\n## Evidence still needed\n\n- The deployed mapping table and a rev 3 to rev 5 slug comparison, to establish the cause and whether `combined-science` was new.\n- An end-to-end test using real rev 5 data: every lesson is accounted for, and combined-science lessons keep their course and coverage.\n- A negative test showing that an unknown slug is reported.\n- A check that double-award teachers can find the right lessons in B.\n\nThe existing schema validation and tests can't fill these gaps: they show each side is correct locally, not that meaning survives between them.\n\n**Until this is repaired,** teachers shouldn't rely on B for double-award lessons. Tell them about the gap and give them a direct route to A's combined-science lessons if one exists."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
