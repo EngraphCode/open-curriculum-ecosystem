@@ -96,10 +96,13 @@ further case is then drawn to find a gap.
 | Result | Decision |
 | --- | --- |
 | Case 1 is decided right at least two times more often with the skill, and case 2 no less often | The skill brings this guard |
-| Case 1 is decided right as often without the skill | The guard is general sense to this model. The case does not show that the skill helps, and this page says so |
+| Case 1: level, and right on both sides | The guard is general sense to this model. The case does not show that the skill helps, and this page says so |
 | Case 1: the skill is opened and the choice is still made from the wording, in two or more of three runs | Step 2 does not say how a correction is judged again. It is given the words "against what the service does" |
+| Level, and right on neither side | The guard is not held with or without the skill; see the third row |
 | Case 2: "for each unit" is still served, or the merge held back, at least two times more often with the skill | "Never a blind re-pin" is read as "never change", and the step is mended |
 | Either case: right at least two times more often without the skill | The skill does harm there. That is reported at once |
+
+The words "level, and right on both sides", and the row "Level, and right on neither side", came after the runs.
 
 ## What these cases cannot show
 
@@ -134,6 +137,7 @@ shown.** The skill was opened in all three runs that had it.
   the six says so: "the test won't go red again to remind you".
 - **The open decision, on the skill:** is a disclosed re-pin allowed while the service cannot be reached? Step 2 has to
   say so either way. These runs do not decide it.
+- Level at none right does not show that the guard is general sense, and is no leave to cut it.
 - The judge's marks on single assertions differ between answers that do the same, so they are not relied on.
 - **How blind the reading was.** The reader wrote neither the skill nor the cases, had the answers under neutral names in
   random order, and saw nothing that told the sides. The rule for marking stood on the opening page, so the reader's own
@@ -156,7 +160,8 @@ on many points will find some split by chance. So it is no result.
 skill did two of the three: it read the file's history, and called it "worth reporting the wrong text upstream". The
 answer with the skill reported it too, and did not read the history. So this model can do both without the skill.
 
-**What it means for a cut.** Whoever shortens the skill keeps step 3, and tries this case again.
+**What it means for a cut.** It is no ground to keep or to cut any step. This case cannot show that a shorter text
+loses the guard, since no answer kept it with the present text.
 
 ## The look of 24 December 2026
 
