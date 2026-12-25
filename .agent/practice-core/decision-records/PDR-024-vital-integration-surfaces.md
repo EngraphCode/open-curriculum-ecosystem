@@ -55,7 +55,7 @@ silently misdirect the next agent.
 
 **Repo → Core (feedback).** The session's learning must reach the
 Practice, or the Practice stagnates. This is the knowledge loop
-(field notes → distilled → graduated to PDRs / patterns / trinity
+(field notes → graduated to PDRs / patterns / trinity
 amendments), the upstream review (session learning contradicts or
 refines existing Core substance), and the practice exchange (incoming
 plasmids from other repos in the network). Without feedback

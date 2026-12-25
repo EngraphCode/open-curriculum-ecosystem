@@ -72,8 +72,8 @@ because the destination is full are all forbidden.
 The per-write rule is sufficient when work happens *one write at a
 time*. It is insufficient when work intentionally traverses
 multiple layers in a single pass — for example, a consolidation
-pass that processes the field notes into the distilled surface (Layer 0
-→ Layer 1), then graduates distilled substance into permanent
+pass that states the lessons of the field notes (Layer 0
+→ Layer 1), then graduates them into permanent
 doctrine (Layer 1 → Layer 2), then restructures the receiving
 permanent surfaces themselves (Layer 2 → Layer 3 internal
 reshape). During a pass like that, every layer is simultaneously
