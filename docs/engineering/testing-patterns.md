@@ -320,8 +320,8 @@ ambient overrides — see `no-global-state-in-tests`.
   array when creating non-test utilities in test directories.
 - ESLint `projectService: true` uses the nearest `tsconfig.json`, not
   `tsconfig.lint.json`. Files must be included in both for linting to work.
-- Stale vitest include globs are silent because of `passWithNoTests: true` — remove
-  dead globs promptly after file moves.
+- A Vitest run that finds no test file fails, but one stale `include` glob among
+  several is silent: remove dead globs promptly after file moves.
 - After refactoring entry points (removing `dotenv`, changing `loadRuntimeConfig`
   signature), check the E2E and smoke checks that launch the process directly — they
   break when the entry-point contract changes.

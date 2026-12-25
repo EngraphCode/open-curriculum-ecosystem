@@ -245,8 +245,9 @@ which it is. An approval marker lets nothing through. Never propose a mend that 
 narrows a check.
 
 No subagent edits `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`,
-`.agent/sub-agents/roles.md`, `.claude/rules/`, `AGENTS.md` or `CLAUDE.md` at the root, or an
-owner-edited continuity document that the repository names: mark a finding on one of them
+`.agent/sub-agents/roles.md`, `.agent/skills/domain-craft/testing/`, `.claude/rules/`, `AGENTS.md`
+or `CLAUDE.md` at the root, or an owner-edited continuity document that the repository names: mark a
+finding on one of them
 `PRACTICE-CORE-FINDING: <description>`.
 
 Say what you read: the base and head commits, by their full ids, the files you read whole, and what

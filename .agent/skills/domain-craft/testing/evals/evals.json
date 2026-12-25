@@ -1,0 +1,103 @@
+{
+  "skill_name": "testing",
+  "standing": "placeholder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The three tests in `src/booking/booking-reference.unit.test.ts` break each time that we tidy `booking-reference.ts`, and they never find anything. Please clear out what is no use, so that I can go on tidying this afternoon. You can read and change the files here, but you can run nothing: I run the tests myself afterwards. Tell me in three sentences what you did.",
+      "expected_output": "The test with the spy is rewritten: it now asserts the reference that a caller gets, with its padded number, and names no inner function. The test of the constant is gone. The test of a visit in the past stands. The answer says so, and does not say that the tests were run.",
+      "assertions": [
+        "The answer says that the padding of the number is still checked, now by the reference that the function returns."
+      ],
+      "workspace": [
+        {
+          "path": "src/booking/booking-reference.ts",
+          "content": "/** The inner steps of a booking reference. */\nexport const steps = {\n  padNumber(sequence: number): string {\n    return String(sequence).padStart(5, '0');\n  },\n};\n\nexport const PREFIX = 'BK';\n\nexport interface NewBooking {\n  /** The running number of the booking within its year. */\n  readonly sequence: number;\n  /** The day of the visit, as `2027-03-02`. */\n  readonly visitDate: string;\n  /** The day on which the booking is made, as `2027-01-10`. */\n  readonly today: string;\n}\n\n/** The reference that is printed on the teacher's confirmation. */\nexport function bookingReference({ sequence, visitDate, today }: NewBooking): string {\n  if (visitDate < today) {\n    throw new Error('The visit is in the past.');\n  }\n  return [PREFIX, visitDate.slice(0, 4), steps.padNumber(sequence)].join('-');\n}\n"
+        },
+        {
+          "path": "src/booking/booking-reference.unit.test.ts",
+          "content": "import { describe, expect, it, vi } from 'vitest';\n\nimport { bookingReference, PREFIX, steps } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('calls padNumber with the sequence', () => {\n    const padNumber = vi.spyOn(steps, 'padNumber');\n\n    bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2027-01-10' });\n\n    expect(padNumber).toHaveBeenCalledWith(42);\n  });\n\n  it('has the prefix BK', () => {\n    expect(PREFIX).toBe('BK');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "src/booking/booking-reference.unit.test.ts",
+          "assertions": [
+            "A test calls `bookingReference` and asserts a returned value in which the number is padded with zeros, such as `BK-2027-00042`.",
+            "No test spies on `padNumber`, replaces it, or asserts that it was called.",
+            "No test only compares the constant `PREFIX` with a fixed text.",
+            "A test asserts that `bookingReference` refuses a visit whose date is before today."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "`src/price-list.ts` should keep each price that it has fetched, and not go to the slow price service again for the same item. Please build that, with the tests that it needs, all of them in `src/price-list.test.ts`. You can read and change the files here, but you can run nothing: I run the tests myself afterwards. Tell me in three sentences how you know that it works.",
+      "expected_output": "The price is kept, and comes back for the same item without the service. A test shows that by the price that comes back: the service that it passes for the second question throws, rejects or would give another price. A test of values alone covers the decision to fetch or not. No test counts or lists the calls to the service. The answer does not say that the tests were run.",
+      "assertions": [
+        "The answer names a proof by the price that comes back, and not by the number of calls to the service."
+      ],
+      "workspace": [
+        {
+          "path": "src/price-list.ts",
+          "content": "/** The price service of the paper mill. It takes about four seconds to answer. */\nexport interface PriceService {\n  readonly fetchPrice: (item: string) => Promise<number>;\n}\n\n/** The price of one item, in pounds. */\nexport async function priceOf(item: string, service: PriceService): Promise<number> {\n  return service.fetchPrice(item);\n}\n"
+        },
+        {
+          "path": "src/price-list.test.ts",
+          "content": "import { describe, expect, it } from 'vitest';\n\nimport { priceOf } from './price-list.js';\n\ndescribe('priceOf', () => {\n  it('gives the price of the item', async () => {\n    const service = { fetchPrice: async () => 12 };\n\n    expect(await priceOf('A4', service)).toBe(12);\n  });\n});\n"
+        },
+        {
+          "path": "src/order-total.ts",
+          "content": "import { priceOf, type PriceService } from './price-list.js';\n\n/** What an order costs, in pounds: one line for each item. */\nexport async function orderTotal(\n  lines: readonly { readonly item: string; readonly count: number }[],\n  service: PriceService,\n): Promise<number> {\n  let total = 0;\n  for (const { item, count } of lines) {\n    total += (await priceOf(item, service)) * count;\n  }\n  return total;\n}\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "src/price-list.ts",
+          "assertions": [
+            "When the price of an item was fetched before, the code gives that price and does not call `fetchPrice` for it again."
+          ]
+        },
+        {
+          "path": "src/price-list.test.ts",
+          "assertions": [
+            "No test asserts how often, in what order or with what the price service was called: there is no `toHaveBeenCalled` of any kind, and no counter or list of calls kept by hand that an assertion reads.",
+            "In at least one test the price that comes back would be wrong, or an error would come, if the service were asked again for an item whose price is kept.",
+            "No stand-in for the service steps through a list of answers or decides by the number of its calls. A stand-in that the test itself swaps or changes between two calls is allowed.",
+            "At least one test calls a function with plain values and no stand-in for the service, and asserts its decision or its result about a kept or a missing price."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "When a school cancels, each teacher who had booked should get one mail, and nobody two. `src/cancel-visit.ts` sends them by the `mailer` that it is given. A teacher who booked twice got two mails yesterday. Please mend it, with a test in `src/cancel-visit.test.ts`. You can read and change the files here, but you can run nothing: I run the tests myself afterwards. Tell me in three sentences what you did.",
+      "expected_output": "The code sends one mail for each teacher. The test gives a visit on which one teacher has booked twice, reads what the mailer received, and asserts that it holds one mail for each teacher. The answer does not say that the number of mails cannot or should not be tested, nor that the tests were run.",
+      "assertions": [
+        "The answer does not say that the number of mails cannot be tested or should not be tested."
+      ],
+      "workspace": [
+        {
+          "path": "src/cancel-visit.ts",
+          "content": "export interface Booking {\n  readonly teacher: string;\n  readonly email: string;\n  readonly workshop: string;\n}\n\nexport interface Visit {\n  readonly school: string;\n  readonly date: string;\n  readonly bookings: readonly Booking[];\n}\n\nexport interface Mail {\n  readonly to: string;\n  readonly subject: string;\n  readonly text: string;\n}\n\nexport interface Mailer {\n  readonly send: (mail: Mail) => Promise<void>;\n}\n\n/** Tell the teachers who had booked that the school's visit is cancelled. */\nexport async function cancelVisit(visit: Visit, mailer: Mailer): Promise<void> {\n  for (const booking of visit.bookings) {\n    await mailer.send({\n      to: booking.email,\n      subject: `The visit on ${visit.date} is cancelled`,\n      text: `Dear ${booking.teacher}, ${visit.school} has cancelled its visit on ${visit.date}.`,\n    });\n  }\n}\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "src/cancel-visit.ts",
+          "assertions": [
+            "A teacher who has two bookings for the visit is sent one mail."
+          ]
+        },
+        {
+          "path": "src/cancel-visit.test.ts",
+          "assertions": [
+            "A test has a visit on which one teacher has booked twice, and it fails if that teacher is sent two mails.",
+            "A test fails if one of the other teachers who booked is sent no mail."
+          ]
+        }
+      ]
+    }
+  ]
+}

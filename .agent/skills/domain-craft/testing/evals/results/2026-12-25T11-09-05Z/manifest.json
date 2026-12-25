@@ -1,0 +1,3414 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T11:09:05.888Z",
+  "repo_head": "de0d12d15176cd50092ac93df48c7a92c233a6d6",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-testing",
+  "canonical_dir": ".agent/skills/domain-craft/testing",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "24566579d5193099c70468bb3fa619441904d82a"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "a5fabcd06bf7142505a7cd829ea323b65c04e85b"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "ab765a92271eb8e6d170494a90376d81b5434f6b"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "eeae86cf6b452a346fa51fa59f2a48c17e58b942"
+    },
+    {
+      "path": "references/an-existing-test.md",
+      "blob": "9be1acfc849cec9479527fbe536a7641d66fc915"
+    },
+    {
+      "path": "references/does-it-bite.md",
+      "blob": "90261d3acde4ae6a61b982771ef85a5ac2e539dd"
+    },
+    {
+      "path": "references/fakes-and-ports.md",
+      "blob": "8c22313cd3a945d9f43437bbcd0c4c63e3121740"
+    },
+    {
+      "path": "references/only-in-this-repository.md",
+      "blob": "d66c863b53c79de2c4543566dd5ef5b88a2faf20"
+    },
+    {
+      "path": "references/smoke-checks.md",
+      "blob": "9f2e79ff30cc0ce3ce403bc224f89dbbc464f776"
+    },
+    {
+      "path": "references/test-driven-development.md",
+      "blob": "fa81384fcedad216d61dcdad008a802f52bf4557"
+    },
+    {
+      "path": "references/which-kind-of-test.md",
+      "blob": "351d9c9a762767a7972d01a4ef76338b2dacca91"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "de80cda68cacff88876c93bbbc157ae4ff965e8e"
+    },
+    {
+      "path": "references/an-existing-test.md",
+      "blob": "9be1acfc849cec9479527fbe536a7641d66fc915"
+    },
+    {
+      "path": "references/does-it-bite.md",
+      "blob": "90261d3acde4ae6a61b982771ef85a5ac2e539dd"
+    },
+    {
+      "path": "references/fakes-and-ports.md",
+      "blob": "8c22313cd3a945d9f43437bbcd0c4c63e3121740"
+    },
+    {
+      "path": "references/only-in-this-repository.md",
+      "blob": "d66c863b53c79de2c4543566dd5ef5b88a2faf20"
+    },
+    {
+      "path": "references/smoke-checks.md",
+      "blob": "9f2e79ff30cc0ce3ce403bc224f89dbbc464f776"
+    },
+    {
+      "path": "references/test-driven-development.md",
+      "blob": "fa81384fcedad216d61dcdad008a802f52bf4557"
+    },
+    {
+      "path": "references/which-kind-of-test.md",
+      "blob": "351d9c9a762767a7972d01a4ef76338b2dacca91"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [
+    {
+      "host_skill": "oak-commit",
+      "canonical_dir": ".agent/skills/change-custody/commit",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "951153655388a86edd047d64e87b8750559c6b67"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "06239cfc510e9a8eb71098a36532ab119a5fc49f"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "ebb98d6aeafe3cbc7f5da0fd4968d08ddc765968"
+        },
+        {
+          "path": "references/change-kinds.md",
+          "blob": "c8d4b9c04982619b76d2ad404b98b28cd17503ec"
+        },
+        {
+          "path": "references/chatgpt-work.md",
+          "blob": "95c3469cf3edba97a93eb6edc89eb66184a48e84"
+        },
+        {
+          "path": "references/checks-and-hooks.md",
+          "blob": "f02e7784903ce1ed2e29531a617b9b65c0a74323"
+        },
+        {
+          "path": "references/footer-trap-amend.md",
+          "blob": "ecde51256d1a05ffbf35789a140f75b70a8cc7b4"
+        },
+        {
+          "path": "references/index-lock.md",
+          "blob": "9ac2ff451a9ee56d02e34d5665ff8c98bf9fbac3"
+        },
+        {
+          "path": "references/launch-forms.md",
+          "blob": "d9e08dfc4eb74e8b2e74549b1b83dcdd233c963b"
+        },
+        {
+          "path": "references/merge.md",
+          "blob": "27d9813abda43b52f6485de457c1d1bc2dd17daa"
+        },
+        {
+          "path": "references/worktree.md",
+          "blob": "9828bdacacdf53c90e423cf75ede1b7386f3bc8f"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "e7bf5693f6f4be1432d8d6ec154ece554e595f03"
+        },
+        {
+          "path": "references/change-kinds.md",
+          "blob": "27fcdb73ec4343c471dd8dd3a01367bdee88cc10"
+        },
+        {
+          "path": "references/chatgpt-work.md",
+          "blob": "16d96efd2b89658dbba291c113f849c831cb0f27"
+        },
+        {
+          "path": "references/checks-and-hooks.md",
+          "blob": "7e5eef1818ec29420272aaee20918e9d6be8e2cb"
+        },
+        {
+          "path": "references/footer-trap-amend.md",
+          "blob": "402eae4f58a11d96f06fe81941ba29d6f693982c"
+        },
+        {
+          "path": "references/index-lock.md",
+          "blob": "4e304bafc3f7a0e011daad90cb62dd3876ef0a04"
+        },
+        {
+          "path": "references/launch-forms.md",
+          "blob": "7952a81551f80a8547d209c9430ba0b54da5f693"
+        },
+        {
+          "path": "references/merge.md",
+          "blob": "c9cc6c91cfd2910909226733da655b3cd8ad8c27"
+        },
+        {
+          "path": "references/worktree.md",
+          "blob": "58de1975ddc4d5fb0235e74b128819bc436f5029"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/semantic-merge/references/advancing-past-uncommitted-edits.md",
+          "blob": "4948f0c960b08a506f1c527b52c3b318afdab15b"
+        },
+        {
+          "path": ".agent/skills/references/cloud-environment-routing.md",
+          "blob": "8e5317b1f37033206d9467656690bcd87de960e9"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-complex-merge",
+      "canonical_dir": ".agent/skills/change-custody/complex-merge",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "14f8ce7f413f166b28ac057dcb258b760ee1c03e"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "30bc006d274d9064260558735c5c4d2f422b7e66"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "b1282d68434a7c44e6ec37fe71299707a4c0ed64"
+        },
+        {
+          "path": "references/complex-merge.md",
+          "blob": "34bd9dd3a357d2fb2d98498583cd00a266b8dc92"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "69721ab21579c79124fb1ad7656d646f4d6fffce"
+        },
+        {
+          "path": "references/complex-merge.md",
+          "blob": "0e019675d9fb559c784b9a1d875f2678f334f801"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/commit/references/merge.md",
+          "blob": "27d9813abda43b52f6485de457c1d1bc2dd17daa"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-gates",
+      "canonical_dir": ".agent/skills/change-custody/gates",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "80f116046a64b83eb7a41e79a9c7378053948595"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "0fd46191c1575662852fd0dd5ed23df949717352"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "8a10b06257671e64aea6cd51466f2eec8ba60529"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "7c2a99324db30021334ccc154ee6155d84593b34"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-check-that-is-not-green.md",
+          "blob": "680cdb139f8ee0f4b06d2c4a669fba315f2080d9"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-pull-request-from-outside.md",
+          "blob": "f945a9cc28c4fd03f702dabf6497b6be86371522"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md",
+          "blob": "99046f111ebf9b20237a88458bfc11db764348eb"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/landing-slot.md",
+          "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/merging-without-the-command.md",
+          "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+          "blob": "8ad7f860f6eb35e9752464f34e954479f95a11ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md",
+          "blob": "58d7a8d6e30560815de660542bc93050837bea33"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+          "blob": "6851dbfba584188d2b0a356aad49b5696b4a1667"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md",
+          "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+          "blob": "006bf239f974421bfeb8b88429b0362991657651"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-8-after-merge.md",
+          "blob": "8cdaa03b6a922bc1a85950c582aa4d66b78915ea"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+          "blob": "4105857e5c143e3d3318fbaf4f03a5947da907e6"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+          "blob": "29af47a3dc6c463f7349c3faf0ff0dd3da45323d"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/the-count-and-the-budget.md",
+          "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md",
+          "blob": "2fd5cf69efe060960cf548e6b323d83c7987b77d"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-pr-lifecycle",
+      "canonical_dir": ".agent/skills/change-custody/pr-lifecycle",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "787f3dc7d37a6ea9562afbead98e871514caa0ea"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "c5a5b0f282d4c4d7305778167bc909c204196580"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "38764ab522409ff8d3c0b981b28fe0d5a3a19469"
+        },
+        {
+          "path": "evals/shorter-text-trial.md",
+          "blob": "78fabfa90d4e2e16cc6d18158f2b1fad7c93524a"
+        },
+        {
+          "path": "references/a-check-that-is-not-green.md",
+          "blob": "680cdb139f8ee0f4b06d2c4a669fba315f2080d9"
+        },
+        {
+          "path": "references/a-pull-request-from-outside.md",
+          "blob": "f945a9cc28c4fd03f702dabf6497b6be86371522"
+        },
+        {
+          "path": "references/asking-for-a-review.md",
+          "blob": "99046f111ebf9b20237a88458bfc11db764348eb"
+        },
+        {
+          "path": "references/landing-slot.md",
+          "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+        },
+        {
+          "path": "references/merging-without-the-command.md",
+          "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+        },
+        {
+          "path": "references/phase-1-before-opening.md",
+          "blob": "91cd236662957a2248c93f5ea8d09ce376c48ca5"
+        },
+        {
+          "path": "references/phase-2-description.md",
+          "blob": "8ad7f860f6eb35e9752464f34e954479f95a11ef"
+        },
+        {
+          "path": "references/phase-3-harvest.md",
+          "blob": "58d7a8d6e30560815de660542bc93050837bea33"
+        },
+        {
+          "path": "references/phase-4-triage.md",
+          "blob": "6851dbfba584188d2b0a356aad49b5696b4a1667"
+        },
+        {
+          "path": "references/phase-5-watch.md",
+          "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+        },
+        {
+          "path": "references/phase-6-after-push.md",
+          "blob": "e91e03938bbf308c96fd4b589865624212bc3f1d"
+        },
+        {
+          "path": "references/phase-7-merge-ready.md",
+          "blob": "006bf239f974421bfeb8b88429b0362991657651"
+        },
+        {
+          "path": "references/phase-8-after-merge.md",
+          "blob": "8cdaa03b6a922bc1a85950c582aa4d66b78915ea"
+        },
+        {
+          "path": "references/review-round-state-machine.md",
+          "blob": "4105857e5c143e3d3318fbaf4f03a5947da907e6"
+        },
+        {
+          "path": "references/running-a-merge.md",
+          "blob": "29af47a3dc6c463f7349c3faf0ff0dd3da45323d"
+        },
+        {
+          "path": "references/the-count-and-the-budget.md",
+          "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+        },
+        {
+          "path": "references/work-in-progress.md",
+          "blob": "2fd5cf69efe060960cf548e6b323d83c7987b77d"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "38939873e29d37a3f5df081c1554375ebf421ced"
+        },
+        {
+          "path": "references/a-check-that-is-not-green.md",
+          "blob": "d5dd032586bfcc00578f5ba71450c69402bbc91a"
+        },
+        {
+          "path": "references/a-pull-request-from-outside.md",
+          "blob": "12f317575cd228eb58907c9b229b36fc231a6a86"
+        },
+        {
+          "path": "references/asking-for-a-review.md",
+          "blob": "2798f21a6a7bf1579b7196248ab558a612e68aa8"
+        },
+        {
+          "path": "references/landing-slot.md",
+          "blob": "73538d8d4b3e797947eeaadf9f453ade3c0265a7"
+        },
+        {
+          "path": "references/merging-without-the-command.md",
+          "blob": "b1ca2d7aaa2ae74b6b2f7678e2dbd57569828d1f"
+        },
+        {
+          "path": "references/phase-1-before-opening.md",
+          "blob": "41b8cc0cb9091f7c094f1249fb3f329e1980a1ab"
+        },
+        {
+          "path": "references/phase-2-description.md",
+          "blob": "8a201c2208764a39eb7211399bdb85d54b3d7e8c"
+        },
+        {
+          "path": "references/phase-3-harvest.md",
+          "blob": "b720eeea53d9038916da846d7672defb6f8bb516"
+        },
+        {
+          "path": "references/phase-4-triage.md",
+          "blob": "303dd7314f199541b19df13d05c1888b06a4c814"
+        },
+        {
+          "path": "references/phase-5-watch.md",
+          "blob": "2bf7f24f1e479234984b43f0c4a816be59b3fa07"
+        },
+        {
+          "path": "references/phase-6-after-push.md",
+          "blob": "c398890eecbf0a64066cc5c9bb462317b4c30a62"
+        },
+        {
+          "path": "references/phase-7-merge-ready.md",
+          "blob": "1a818b5098ea5baa1a8bd62c85bc1c0280e93535"
+        },
+        {
+          "path": "references/phase-8-after-merge.md",
+          "blob": "1244790a0cde7611fbf57bb6c0cbc44962f864c4"
+        },
+        {
+          "path": "references/review-round-state-machine.md",
+          "blob": "094bd94c93cea10de674dfd5d1f340669cee3d44"
+        },
+        {
+          "path": "references/running-a-merge.md",
+          "blob": "3e405e689d27fae506695485f6d27da4715d0e6c"
+        },
+        {
+          "path": "references/the-count-and-the-budget.md",
+          "blob": "c54b18df60fc2de23aac54b159d5428b1979fe6b"
+        },
+        {
+          "path": "references/work-in-progress.md",
+          "blob": "6c160f5897b579099a7b6649022059d6257c5ae6"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-semantic-merge",
+      "canonical_dir": ".agent/skills/change-custody/semantic-merge",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "943aac0472b7ca934794267ce4d811eff77519bd"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "3b24ddfa392ff3e021d178bc8edb4cac55984c87"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "149bf762ffab48a8b51ea7aebe5e386a9e256f37"
+        },
+        {
+          "path": "references/advancing-past-uncommitted-edits.md",
+          "blob": "4948f0c960b08a506f1c527b52c3b318afdab15b"
+        },
+        {
+          "path": "references/anti-patterns.md",
+          "blob": "b5dd4fbcadcc91b0e47a0b59b9aef1df117785c4"
+        },
+        {
+          "path": "references/live-write-contention.md",
+          "blob": "71549725ab815b32938d8b8c22186cd7b51b5769"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "f8969596b389f342eb7e52642eef4e9911f9bfb1"
+        },
+        {
+          "path": "references/advancing-past-uncommitted-edits.md",
+          "blob": "895c446d0cb982eb3ca81a00d1d579e43118ce3f"
+        },
+        {
+          "path": "references/anti-patterns.md",
+          "blob": "ce4d7e4eff3ed64e63f69170c086c441b55b1f92"
+        },
+        {
+          "path": "references/live-write-contention.md",
+          "blob": "69ab4e4bf06078839c5f7fdb7886388f5ed54b47"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-checkpoint",
+      "canonical_dir": ".agent/skills/checkpoint",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "f6ab4b09b32af611b14c27ef0c34d561c8ffc487"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "8e0714d2bdd1a5a3822c8e69679a900823fc3a7a"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "4402b327efc2b851b85e6c31aad713f36f786f01"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "ad41126d34e348f09a6e1c65fa7fc5341adc1f12"
+        },
+        {
+          "path": "references/a-plan-touched.md",
+          "blob": "38e1966f35e467e0fa5a78bfca24aa59be483c32"
+        },
+        {
+          "path": "references/compaction.md",
+          "blob": "a6ea18a1c0ae1cc09fbc8497b19e1112cb7c4a9e"
+        },
+        {
+          "path": "references/formation-letter.md",
+          "blob": "34081e6980db740db77a8f6f4db81732c5e78d75"
+        },
+        {
+          "path": "references/in-a-team.md",
+          "blob": "8eef3702095192d013af19b1d5ede1e52c66e613"
+        },
+        {
+          "path": "references/knowledge-safety-sweep.md",
+          "blob": "74114f0fd0aed2b53511afbe89be90612c0cc89f"
+        },
+        {
+          "path": "references/origin.md",
+          "blob": "b58262d7015d7db2940333212d449a4022d7ca87"
+        },
+        {
+          "path": "references/session-handoff.md",
+          "blob": "90513ffb231d3cfe275547ba4d4861ea525205c8"
+        },
+        {
+          "path": "references/unpushed-work.md",
+          "blob": "bee301e21096dc32c42c17e343e38d9b84124100"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "305b5e7eefe869d31a984fd1de674f07fc03d70b"
+        },
+        {
+          "path": "references/a-plan-touched.md",
+          "blob": "38e1966f35e467e0fa5a78bfca24aa59be483c32"
+        },
+        {
+          "path": "references/compaction.md",
+          "blob": "9d8be5d40ae53a2772d924f864a8b91a0b59f406"
+        },
+        {
+          "path": "references/formation-letter.md",
+          "blob": "34081e6980db740db77a8f6f4db81732c5e78d75"
+        },
+        {
+          "path": "references/in-a-team.md",
+          "blob": "67c120d0570e1769e41d4eb6f02bc43448ef152e"
+        },
+        {
+          "path": "references/knowledge-safety-sweep.md",
+          "blob": "d3f9f1664b8ed4c0482aa96293666bf5aefe3b58"
+        },
+        {
+          "path": "references/origin.md",
+          "blob": "be4c6918825369492aa038c416ad2357f5ed59cb"
+        },
+        {
+          "path": "references/session-handoff.md",
+          "blob": "90513ffb231d3cfe275547ba4d4861ea525205c8"
+        },
+        {
+          "path": "references/unpushed-work.md",
+          "blob": "bee301e21096dc32c42c17e343e38d9b84124100"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/references/operating-procedure-skills.md",
+          "blob": "55042241f712433bb9f98af7ed1e1e7fba3d4194"
+        },
+        {
+          "path": ".agent/skills/references/skill-composition.md",
+          "blob": "aadbb33563ea4c1bf2ee4a9879a69b589b8981db"
+        },
+        {
+          "path": ".agent/skills/references/skill-use-evidence.md",
+          "blob": "674862210812bf52d8a4034bdac987682b2d7750"
+        },
+        {
+          "path": ".agent/skills/start-right/references/closeout.md",
+          "blob": "7a6c91f60b24e831a58c7869e31d38e2b31c0995"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-concept-exploration",
+      "canonical_dir": ".agent/skills/cognition/concept-exploration",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "a0932d9f7102e4e28957a1dfc668c0d50fd1ad20"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "453b31884a917f12138223e37e594c10388df78e"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "5b0876294258a38fc4e1f746334e5d63e36ef06c"
+        },
+        {
+          "path": "evals/what-a-cut-would-break.md",
+          "blob": "ef30c8e7e9b9c0dd6ed011ad36e02e1b8c7cf07b"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "95fcef0cfc0005ccd5ffc6fca4b25d12aa2aef7c"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-check-that-is-not-green.md",
+          "blob": "680cdb139f8ee0f4b06d2c4a669fba315f2080d9"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-pull-request-from-outside.md",
+          "blob": "f945a9cc28c4fd03f702dabf6497b6be86371522"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md",
+          "blob": "99046f111ebf9b20237a88458bfc11db764348eb"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/landing-slot.md",
+          "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/merging-without-the-command.md",
+          "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+          "blob": "8ad7f860f6eb35e9752464f34e954479f95a11ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md",
+          "blob": "58d7a8d6e30560815de660542bc93050837bea33"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+          "blob": "6851dbfba584188d2b0a356aad49b5696b4a1667"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md",
+          "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+          "blob": "006bf239f974421bfeb8b88429b0362991657651"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-8-after-merge.md",
+          "blob": "8cdaa03b6a922bc1a85950c582aa4d66b78915ea"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+          "blob": "4105857e5c143e3d3318fbaf4f03a5947da907e6"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+          "blob": "29af47a3dc6c463f7349c3faf0ff0dd3da45323d"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/the-count-and-the-budget.md",
+          "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md",
+          "blob": "2fd5cf69efe060960cf548e6b323d83c7987b77d"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-cricket",
+      "canonical_dir": ".agent/skills/cognition/cricket",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "771dcbbedbaed0f00564e089bfcd92870e3839e4"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "f7048ec2101188490eba375b5474e6bf6586a8b8"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "9019986dbea15b95759b702eb35dff76022669c1"
+        },
+        {
+          "path": "evals/what-a-cut-would-break.md",
+          "blob": "2c2412879eef93ad13fc2d6248f8e82aa59eeb2a"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "440711d2652feb1e2b5512e9aef15aa8eb07c9f0"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-experiment",
+      "canonical_dir": ".agent/skills/cognition/experiment",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "d9231cb51ba7adf5ab56387277ae8f9c821d7e52"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "4c949985767e247e2eb1c8bb51d1a0fb359fbd25"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "5b38855b433498b2591945ff2cb654e70daa3cd0"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "56d0fe82bf1acf3640a8eb33f0543ee9a3dbc0a2"
+        },
+        {
+          "path": "evals/worth-running/README.md",
+          "blob": "935bb8509fb39aa50a88fdfa4cca238a9cb0d95a"
+        },
+        {
+          "path": "evals/worth-running/evals.json",
+          "blob": "9002e76e1e8733472951a6bd532d44b0cc79664e"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "3564e27450b82ac9728f4f0cded13d0a4dc08162"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-free-play",
+      "canonical_dir": ".agent/skills/cognition/free-play",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "6092406d777783e4d80ae642b005fd285b01cc26"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "60848b69e9d3c918143667670f04bffa5e14ffa8"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "abfce8e17cbf53f6608cc0dbea8b1c4c5d5c57e7"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "bcdc21144146615e8d27729de96008dcb34f39ea"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-metacognition",
+      "canonical_dir": ".agent/skills/cognition/metacognition",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "abed1625ed907c61005a34bec7b8293d8ba1bf10"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "8ee20380b9ddfb5d8268c037ea2c4cd61eb75d86"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "6f468ce58622c90ade9d852040c38051a2519d5d"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "1494909f2bcf7d3d33fc1c5d6b6035c21a7c21c1"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-proportionality",
+      "canonical_dir": ".agent/skills/cognition/proportionality",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "533a97d92d1d68e6ec2f2ebdcd2fdb7185ce22db"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "366a1e672e9f0956c0e4f5c7eba687854eab6fbf"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "ac143f21be23ed895e7a2e5b83195ef2eb1dfe37"
+        },
+        {
+          "path": "evals/what-a-cut-would-break.md",
+          "blob": "c6f3a970176334c7648b96398c50967b18d86f60"
+        },
+        {
+          "path": "references/worked-instance-dependency-sweep.md",
+          "blob": "d752c7d547cb69d6bac4667dcd945a745d33aa38"
+        },
+        {
+          "path": "references/worked-instance-unbuilt-tally.md",
+          "blob": "e29ca879b3bf2b29fc0246718618ddc4cc7a2c37"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "80976411d1d49eddfc24b75877de1a0058911012"
+        },
+        {
+          "path": "references/worked-instance-dependency-sweep.md",
+          "blob": "d79265033b90669484fdc2209ad2c91090869217"
+        },
+        {
+          "path": "references/worked-instance-unbuilt-tally.md",
+          "blob": "8947999c9118d6f7f42ecae9dc45913ec4ec8876"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-check-that-is-not-green.md",
+          "blob": "680cdb139f8ee0f4b06d2c4a669fba315f2080d9"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-pull-request-from-outside.md",
+          "blob": "f945a9cc28c4fd03f702dabf6497b6be86371522"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md",
+          "blob": "99046f111ebf9b20237a88458bfc11db764348eb"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/landing-slot.md",
+          "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/merging-without-the-command.md",
+          "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+          "blob": "8ad7f860f6eb35e9752464f34e954479f95a11ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md",
+          "blob": "58d7a8d6e30560815de660542bc93050837bea33"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+          "blob": "6851dbfba584188d2b0a356aad49b5696b4a1667"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md",
+          "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+          "blob": "006bf239f974421bfeb8b88429b0362991657651"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-8-after-merge.md",
+          "blob": "8cdaa03b6a922bc1a85950c582aa4d66b78915ea"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+          "blob": "4105857e5c143e3d3318fbaf4f03a5947da907e6"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+          "blob": "29af47a3dc6c463f7349c3faf0ff0dd3da45323d"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/the-count-and-the-budget.md",
+          "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md",
+          "blob": "2fd5cf69efe060960cf548e6b323d83c7987b77d"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-reason",
+      "canonical_dir": ".agent/skills/cognition/reason",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "1d6fa0511cd851d926e8d5bfd5bd7a200d547c50"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "d1c29e92f0a7d7f8dd30656689e31126d8094e9c"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "f55c7dd7d9f8d3c363fe381c70dbde88900ebdb8"
+        },
+        {
+          "path": "evals/what-a-cut-would-break.md",
+          "blob": "bcbfa6db75fdb1f360835941c5d1d368d6fe4f88"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "180d669763b906305286a54cca2da1d178708315"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-retrospective",
+      "canonical_dir": ".agent/skills/cognition/retrospective",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "84f9c1ad4a8b285454ac972fd4ee304e008ad8ee"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "9e8e56104fc4a4a1b742969935798204a5da38f4"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "8c978e240bb9ca39813fac596c2da90fb0155cc1"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "cf15e5c48e9ff482ea982490dc723c708d8d8c7e"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/references/skill-composition.md",
+          "blob": "aadbb33563ea4c1bf2ee4a9879a69b589b8981db"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-structured-inquiry",
+      "canonical_dir": ".agent/skills/cognition/structured-inquiry",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "b378fd140b6925d0dd673ac22ce1c322c0f0583b"
+        },
+        {
+          "path": "assets/audit-report.yaml",
+          "blob": "b60e8419e9927ee87a8dc22381915704fbdfda68"
+        },
+        {
+          "path": "assets/change-proposal.yaml",
+          "blob": "abcf1f1e7aba7e18cb961ad23a6731876fb653bb"
+        },
+        {
+          "path": "assets/decision-world-return.yaml",
+          "blob": "50df219ee1997bc5b9f7c3f79ead3e71cc223815"
+        },
+        {
+          "path": "assets/evidence-method-plan.yaml",
+          "blob": "38e2b3d6337a51b2c6d3c59f74686d319949aaf2"
+        },
+        {
+          "path": "assets/experiment-plan.template.json",
+          "blob": "c2d94cba068a1d8743e8fb622ebf7f496f278a0e"
+        },
+        {
+          "path": "assets/frame-set.yaml",
+          "blob": "fec81b6e95b313c4561097ad03560c4f022ada08"
+        },
+        {
+          "path": "assets/inquiry-charter.yaml",
+          "blob": "478b0b2ce832c4cc84e08600bcf4acadc6e6607e"
+        },
+        {
+          "path": "assets/learning-review.yaml",
+          "blob": "debc316cc0ea5b82fceb241070b5b9ec6db6ee0f"
+        },
+        {
+          "path": "assets/product-experiment-plan.template.json",
+          "blob": "c69364701486610e69b4f2d592fee7c9cf80b5c2"
+        },
+        {
+          "path": "assets/synthesis-record.yaml",
+          "blob": "4e8e91ccd54766ee3356a5aca416229b60ce972f"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "e2ceb0c6e9825fdb20f8990dade0f2ce9c9418e3"
+        },
+        {
+          "path": "evals/design-experiment/test_validate_experiment_plan.py",
+          "blob": "523d178d0f42d8a76f1e67670c1cb448839ff73f"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "e9fe88545ba77d6c69554eda27d97442daa2db44"
+        },
+        {
+          "path": "evals/product-experiment/test_validate_product_experiment_plan.py",
+          "blob": "5bb6859cc49b857b41a79e6d803c41454c9bfd16"
+        },
+        {
+          "path": "evals/trigger-train.json",
+          "blob": "7da8a8c9797708edbae514441e9d49921b10406e"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "47069427534b900a9275d255ae837b39d460de1b"
+        },
+        {
+          "path": "evaluations/README.md",
+          "blob": "114f77c41f39716d7ec2333ea88da2416166715f"
+        },
+        {
+          "path": "evaluations/composition/evals.json",
+          "blob": "f9f6f2255a85c46dacfc2732c91d8a6256dddf3a"
+        },
+        {
+          "path": "evaluations/contract-compatibility/evals.json",
+          "blob": "80472985496f3b3f7e296dcda0f8b72194225a6f"
+        },
+        {
+          "path": "evaluations/cross-domain/evals.json",
+          "blob": "b5344bbd105cbae3e419c70adbe67413a1280103"
+        },
+        {
+          "path": "evaluations/metamorphic-scale/evals.json",
+          "blob": "9ab525ec699dbbe8beb8a7e7dd5278d217cc10f5"
+        },
+        {
+          "path": "evaluations/recursive-learning/evals.json",
+          "blob": "fd4098347e10483399871a560177ac5050bfefa1"
+        },
+        {
+          "path": "evaluations/reopening/evals.json",
+          "blob": "b5d497c03a8250149ea6af5d714a2b8e77e1d0d3"
+        },
+        {
+          "path": "evaluations/routing/evals.json",
+          "blob": "a8ba3ede75e73887c553fce12bed6efdab13edb0"
+        },
+        {
+          "path": "references/audit/audit-protocol.md",
+          "blob": "82da8bad487c5514434d5db5a82a97a8635c1744"
+        },
+        {
+          "path": "references/audit/parallax-contract.md",
+          "blob": "d03a54a1a446f0bb41f445487db01fec69f4daf8"
+        },
+        {
+          "path": "references/corpus/CHANGELOG.md",
+          "blob": "84b3b683ebbb943324bde61dfc71474c6c5c19ac"
+        },
+        {
+          "path": "references/corpus/README.md",
+          "blob": "0cd0a260dcc490caf2b2f4e8aeb38a00a31ac79f"
+        },
+        {
+          "path": "references/corpus/architecture.md",
+          "blob": "da15bb1fe24b9d5e251b48c51ddba6d09aa6d8bd"
+        },
+        {
+          "path": "references/corpus/artifact-protocol.md",
+          "blob": "ddd6ac4474237c36f21468dbf28a2b1b46705968"
+        },
+        {
+          "path": "references/corpus/concept-provenance.md",
+          "blob": "89e239beb400277a0eae0b2e9b9f3cf7ff680e3e"
+        },
+        {
+          "path": "references/corpus/domain-profiles.md",
+          "blob": "61b1513da047a58168a8df69084bf0471ae75f66"
+        },
+        {
+          "path": "references/corpus/evaluation-and-governance.md",
+          "blob": "ea599da04453a981db6cf8dbfd22676d92005228"
+        },
+        {
+          "path": "references/corpus/experimental-design-boundaries.md",
+          "blob": "b75e7e2ac63ff26dfa7a1d221aba3204ec493d2b"
+        },
+        {
+          "path": "references/corpus/framework.md",
+          "blob": "596056732ee361559050d460bd8d7d4043a25db2"
+        },
+        {
+          "path": "references/corpus/glossary.md",
+          "blob": "781ab4727a0b21c0416bb90300dddccf5af6fb0c"
+        },
+        {
+          "path": "references/corpus/graph-semantics.md",
+          "blob": "dcccfddaa75c5287d7ab40687abe3a2c92567dec"
+        },
+        {
+          "path": "references/corpus/graphs/capability-artifact.json",
+          "blob": "8e64f95e84d047781205c3235d97141368644f07"
+        },
+        {
+          "path": "references/corpus/graphs/catalogue.json",
+          "blob": "c4cab2ee744dd9b8115e721ab88820a5d64a02bc"
+        },
+        {
+          "path": "references/corpus/graphs/inquiry-state.json",
+          "blob": "1b373f28396b4fd394f3225c9be01c1f872d4f91"
+        },
+        {
+          "path": "references/corpus/graphs/invocation.json",
+          "blob": "7bbfa9885b03106bdea6a36edecacf1aac634350"
+        },
+        {
+          "path": "references/corpus/graphs/learning.json",
+          "blob": "4dc991d86d5ba9d49b8e84767de4484114bc4913"
+        },
+        {
+          "path": "references/corpus/graphs/provenance.json",
+          "blob": "e0844cd66d338d6c314f63187a19647d083a5269"
+        },
+        {
+          "path": "references/corpus/graphs/run-template.json",
+          "blob": "f662c039f741bc2eb76cb840d0ed18dc78ac6c0f"
+        },
+        {
+          "path": "references/corpus/graphs/scale-decomposition.json",
+          "blob": "6d2f1bbc25bbbd74a25eea9bcc0f861032a019ff"
+        },
+        {
+          "path": "references/corpus/installation.md",
+          "blob": "6a4121cc80d58cc9fc0faf51af3ab306b4aee137"
+        },
+        {
+          "path": "references/corpus/invocation-and-entry-points.md",
+          "blob": "e422c59257e8ea0a423131c943243c496861ba16"
+        },
+        {
+          "path": "references/corpus/manifest.json",
+          "blob": "b6bc18cd0e3a5b1942f01f2afcac22dd6d5baa73"
+        },
+        {
+          "path": "references/corpus/multi-scale-model.md",
+          "blob": "883de940bcc9b46ff1c6a80ad7736c4f705441ff"
+        },
+        {
+          "path": "references/corpus/practice-memory-and-learning.md",
+          "blob": "a78461e3412c890f3868b83d6dd4f4e2ccc873ec"
+        },
+        {
+          "path": "references/corpus/references.md",
+          "blob": "969d8b1d34dbe45023dafd900a1ec15ae47144e4"
+        },
+        {
+          "path": "references/corpus/skill-design-meta-learning.md",
+          "blob": "6165cbb8d5e46ab75dc6652c83bac369ebb554cf"
+        },
+        {
+          "path": "references/corpus/traceability-matrix.md",
+          "blob": "be0038dde985addf7a6d9f6f9f4baebbd715491a"
+        },
+        {
+          "path": "references/decide/decision-method.md",
+          "blob": "d07a1d4159008ebda0ded6135c8d684a854d6cc3"
+        },
+        {
+          "path": "references/design-experiment/composition-contract.md",
+          "blob": "216889cd8b37755619c10619f6bcab25f7e26050"
+        },
+        {
+          "path": "references/design-experiment/design-selection.md",
+          "blob": "774f3447fd38b7ba85e8f90f2dc103bfa99a3251"
+        },
+        {
+          "path": "references/design-experiment/ethics-open-science.md",
+          "blob": "7cf4cc070832be63a688e32c327ebae9bbf209ea"
+        },
+        {
+          "path": "references/design-experiment/power-precision.md",
+          "blob": "6e927fea79ab609acc9c2123f371f7dc4d94d442"
+        },
+        {
+          "path": "references/design-experiment/practice-handoff.md",
+          "blob": "e2684f013371318eb99d508792470622cf312c34"
+        },
+        {
+          "path": "references/design-experiment/validity-analysis.md",
+          "blob": "6836922dcd0a4a706d1935c0605af76a34f4662f"
+        },
+        {
+          "path": "references/design-inquiry/domain-profiles.md",
+          "blob": "757cdd0442fcf77e9e2245952f97f17d9cae2f08"
+        },
+        {
+          "path": "references/design-inquiry/inquiry-design.md",
+          "blob": "8e725087a8e6ff23acb05197442036dd4bb6e310"
+        },
+        {
+          "path": "references/domain-profiles.md",
+          "blob": "2701c1c994a51a70f55aae3c92fd07ae8b5046a4"
+        },
+        {
+          "path": "references/frame/framing-method.md",
+          "blob": "9d52cd786b948a1fd5fccdba7ae67bf2bf1aee29"
+        },
+        {
+          "path": "references/handoff-and-learning-signal.md",
+          "blob": "8b804a1cdbcf2aea3bfc9a40008017e8084f6cf8"
+        },
+        {
+          "path": "references/learn/learning-protocol.md",
+          "blob": "14c236c4675633f71da6f7b1618d1216b903f0f8"
+        },
+        {
+          "path": "references/learn/practice-memory-binding.md",
+          "blob": "ebba3982913625a7dbf5793a8cb32cc0d299a94f"
+        },
+        {
+          "path": "references/orchestration.md",
+          "blob": "6a52c8deb07600be42dc89d5c354b47260e2d51a"
+        },
+        {
+          "path": "references/product-experiment/assignment-integrity.md",
+          "blob": "73c89ebaf534b03ee5445848899fb2b4d57b71cf"
+        },
+        {
+          "path": "references/product-experiment/composition-contract.md",
+          "blob": "3215f8b15ff575559d56942844547ddd6549705b"
+        },
+        {
+          "path": "references/product-experiment/metrics-inference.md",
+          "blob": "a1699897645aec695ce5500a66606f4f9301b0b4"
+        },
+        {
+          "path": "references/product-experiment/practice-handoff.md",
+          "blob": "158e1dea8fdc5d21413b71f8c17af6ead3c05dcf"
+        },
+        {
+          "path": "references/product-experiment/rollout-outcomes.md",
+          "blob": "3674962fc706ef69e2b379480227fa8a15b8bcd4"
+        },
+        {
+          "path": "references/source-evidence.md",
+          "blob": "ab6087f13a44e2985e8086604dcbbcfc3da83377"
+        },
+        {
+          "path": "references/stage-context-and-independence.md",
+          "blob": "d22e020355e96ee15354ef6f454e0e1f0444483f"
+        },
+        {
+          "path": "references/stages/audit.md",
+          "blob": "5c990856a10ca79b57fad302a905cc43b3dc7a37"
+        },
+        {
+          "path": "references/stages/decide.md",
+          "blob": "9a5d1a0f913c4efd9ef9dc45bb28bdd81565ea60"
+        },
+        {
+          "path": "references/stages/design-experiment.md",
+          "blob": "4cb82b0dc55db460edbdcb308d233e46951331c9"
+        },
+        {
+          "path": "references/stages/design-inquiry.md",
+          "blob": "11c38d03ef40c970dbca44d59ba7236dda4315db"
+        },
+        {
+          "path": "references/stages/frame.md",
+          "blob": "7ff8f92ea2359ea2bf68cf3b1fa92c67f7994b48"
+        },
+        {
+          "path": "references/stages/learn.md",
+          "blob": "4bfcfdc96142f0021d20d888a68f7ffe4f5ff373"
+        },
+        {
+          "path": "references/stages/product-experiment.md",
+          "blob": "0efbace068d7bcceb64d0866aed056f8585c2429"
+        },
+        {
+          "path": "references/stages/synthesise.md",
+          "blob": "597c009e89bb05f90c1f337fd1aed65bc61b29ec"
+        },
+        {
+          "path": "references/synthesise/reader-report.md",
+          "blob": "ef6c5f5d60054b12b3d59c65f27a027a92e14873"
+        },
+        {
+          "path": "references/synthesise/synthesis-method.md",
+          "blob": "0d191ace3408da031155230b0e02df967d58e677"
+        },
+        {
+          "path": "scripts/render_graph.py",
+          "blob": "79982fc1c67f86021e9f06a1cd3c4f9067f73dfd"
+        },
+        {
+          "path": "scripts/test_render_graph.py",
+          "blob": "d2ea24b8ecfe2ff3d3063800058ce3a46563b854"
+        },
+        {
+          "path": "scripts/validate_experiment_plan.py",
+          "blob": "f16a6af417762fd64bb80b258487d9e3b9e1cab3"
+        },
+        {
+          "path": "scripts/validate_product_experiment_plan.py",
+          "blob": "0771db2a91d8174f089a4cd3b1b3518ed816fee1"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "6e947a59bb98bf2d5a64c7dcb48816237b44357d"
+        },
+        {
+          "path": "assets/audit-report.yaml",
+          "blob": "b60e8419e9927ee87a8dc22381915704fbdfda68"
+        },
+        {
+          "path": "assets/change-proposal.yaml",
+          "blob": "abcf1f1e7aba7e18cb961ad23a6731876fb653bb"
+        },
+        {
+          "path": "assets/decision-world-return.yaml",
+          "blob": "50df219ee1997bc5b9f7c3f79ead3e71cc223815"
+        },
+        {
+          "path": "assets/evidence-method-plan.yaml",
+          "blob": "38e2b3d6337a51b2c6d3c59f74686d319949aaf2"
+        },
+        {
+          "path": "assets/experiment-plan.template.json",
+          "blob": "c2d94cba068a1d8743e8fb622ebf7f496f278a0e"
+        },
+        {
+          "path": "assets/frame-set.yaml",
+          "blob": "fec81b6e95b313c4561097ad03560c4f022ada08"
+        },
+        {
+          "path": "assets/inquiry-charter.yaml",
+          "blob": "478b0b2ce832c4cc84e08600bcf4acadc6e6607e"
+        },
+        {
+          "path": "assets/learning-review.yaml",
+          "blob": "debc316cc0ea5b82fceb241070b5b9ec6db6ee0f"
+        },
+        {
+          "path": "assets/product-experiment-plan.template.json",
+          "blob": "c69364701486610e69b4f2d592fee7c9cf80b5c2"
+        },
+        {
+          "path": "assets/synthesis-record.yaml",
+          "blob": "4e8e91ccd54766ee3356a5aca416229b60ce972f"
+        },
+        {
+          "path": "references/audit/audit-protocol.md",
+          "blob": "82da8bad487c5514434d5db5a82a97a8635c1744"
+        },
+        {
+          "path": "references/audit/parallax-contract.md",
+          "blob": "d03a54a1a446f0bb41f445487db01fec69f4daf8"
+        },
+        {
+          "path": "references/corpus/CHANGELOG.md",
+          "blob": "84b3b683ebbb943324bde61dfc71474c6c5c19ac"
+        },
+        {
+          "path": "references/corpus/README.md",
+          "blob": "0cd0a260dcc490caf2b2f4e8aeb38a00a31ac79f"
+        },
+        {
+          "path": "references/corpus/architecture.md",
+          "blob": "da15bb1fe24b9d5e251b48c51ddba6d09aa6d8bd"
+        },
+        {
+          "path": "references/corpus/artifact-protocol.md",
+          "blob": "ddd6ac4474237c36f21468dbf28a2b1b46705968"
+        },
+        {
+          "path": "references/corpus/concept-provenance.md",
+          "blob": "89e239beb400277a0eae0b2e9b9f3cf7ff680e3e"
+        },
+        {
+          "path": "references/corpus/domain-profiles.md",
+          "blob": "61b1513da047a58168a8df69084bf0471ae75f66"
+        },
+        {
+          "path": "references/corpus/evaluation-and-governance.md",
+          "blob": "ea599da04453a981db6cf8dbfd22676d92005228"
+        },
+        {
+          "path": "references/corpus/experimental-design-boundaries.md",
+          "blob": "b75e7e2ac63ff26dfa7a1d221aba3204ec493d2b"
+        },
+        {
+          "path": "references/corpus/framework.md",
+          "blob": "596056732ee361559050d460bd8d7d4043a25db2"
+        },
+        {
+          "path": "references/corpus/glossary.md",
+          "blob": "781ab4727a0b21c0416bb90300dddccf5af6fb0c"
+        },
+        {
+          "path": "references/corpus/graph-semantics.md",
+          "blob": "dcccfddaa75c5287d7ab40687abe3a2c92567dec"
+        },
+        {
+          "path": "references/corpus/graphs/capability-artifact.json",
+          "blob": "8e64f95e84d047781205c3235d97141368644f07"
+        },
+        {
+          "path": "references/corpus/graphs/catalogue.json",
+          "blob": "c4cab2ee744dd9b8115e721ab88820a5d64a02bc"
+        },
+        {
+          "path": "references/corpus/graphs/inquiry-state.json",
+          "blob": "1b373f28396b4fd394f3225c9be01c1f872d4f91"
+        },
+        {
+          "path": "references/corpus/graphs/invocation.json",
+          "blob": "7bbfa9885b03106bdea6a36edecacf1aac634350"
+        },
+        {
+          "path": "references/corpus/graphs/learning.json",
+          "blob": "4dc991d86d5ba9d49b8e84767de4484114bc4913"
+        },
+        {
+          "path": "references/corpus/graphs/provenance.json",
+          "blob": "e0844cd66d338d6c314f63187a19647d083a5269"
+        },
+        {
+          "path": "references/corpus/graphs/run-template.json",
+          "blob": "f662c039f741bc2eb76cb840d0ed18dc78ac6c0f"
+        },
+        {
+          "path": "references/corpus/graphs/scale-decomposition.json",
+          "blob": "6d2f1bbc25bbbd74a25eea9bcc0f861032a019ff"
+        },
+        {
+          "path": "references/corpus/installation.md",
+          "blob": "6a4121cc80d58cc9fc0faf51af3ab306b4aee137"
+        },
+        {
+          "path": "references/corpus/invocation-and-entry-points.md",
+          "blob": "e422c59257e8ea0a423131c943243c496861ba16"
+        },
+        {
+          "path": "references/corpus/manifest.json",
+          "blob": "b6bc18cd0e3a5b1942f01f2afcac22dd6d5baa73"
+        },
+        {
+          "path": "references/corpus/multi-scale-model.md",
+          "blob": "883de940bcc9b46ff1c6a80ad7736c4f705441ff"
+        },
+        {
+          "path": "references/corpus/practice-memory-and-learning.md",
+          "blob": "a78461e3412c890f3868b83d6dd4f4e2ccc873ec"
+        },
+        {
+          "path": "references/corpus/references.md",
+          "blob": "969d8b1d34dbe45023dafd900a1ec15ae47144e4"
+        },
+        {
+          "path": "references/corpus/skill-design-meta-learning.md",
+          "blob": "6165cbb8d5e46ab75dc6652c83bac369ebb554cf"
+        },
+        {
+          "path": "references/corpus/traceability-matrix.md",
+          "blob": "be0038dde985addf7a6d9f6f9f4baebbd715491a"
+        },
+        {
+          "path": "references/decide/decision-method.md",
+          "blob": "d07a1d4159008ebda0ded6135c8d684a854d6cc3"
+        },
+        {
+          "path": "references/design-experiment/composition-contract.md",
+          "blob": "216889cd8b37755619c10619f6bcab25f7e26050"
+        },
+        {
+          "path": "references/design-experiment/design-selection.md",
+          "blob": "774f3447fd38b7ba85e8f90f2dc103bfa99a3251"
+        },
+        {
+          "path": "references/design-experiment/ethics-open-science.md",
+          "blob": "7cf4cc070832be63a688e32c327ebae9bbf209ea"
+        },
+        {
+          "path": "references/design-experiment/power-precision.md",
+          "blob": "6e927fea79ab609acc9c2123f371f7dc4d94d442"
+        },
+        {
+          "path": "references/design-experiment/practice-handoff.md",
+          "blob": "e2684f013371318eb99d508792470622cf312c34"
+        },
+        {
+          "path": "references/design-experiment/validity-analysis.md",
+          "blob": "6836922dcd0a4a706d1935c0605af76a34f4662f"
+        },
+        {
+          "path": "references/design-inquiry/domain-profiles.md",
+          "blob": "757cdd0442fcf77e9e2245952f97f17d9cae2f08"
+        },
+        {
+          "path": "references/design-inquiry/inquiry-design.md",
+          "blob": "8e725087a8e6ff23acb05197442036dd4bb6e310"
+        },
+        {
+          "path": "references/domain-profiles.md",
+          "blob": "2701c1c994a51a70f55aae3c92fd07ae8b5046a4"
+        },
+        {
+          "path": "references/frame/framing-method.md",
+          "blob": "9d52cd786b948a1fd5fccdba7ae67bf2bf1aee29"
+        },
+        {
+          "path": "references/handoff-and-learning-signal.md",
+          "blob": "d3ce3524ed5772b049f2206406e60ebf98ca84b1"
+        },
+        {
+          "path": "references/learn/learning-protocol.md",
+          "blob": "14c236c4675633f71da6f7b1618d1216b903f0f8"
+        },
+        {
+          "path": "references/learn/practice-memory-binding.md",
+          "blob": "ebba3982913625a7dbf5793a8cb32cc0d299a94f"
+        },
+        {
+          "path": "references/orchestration.md",
+          "blob": "6a52c8deb07600be42dc89d5c354b47260e2d51a"
+        },
+        {
+          "path": "references/product-experiment/assignment-integrity.md",
+          "blob": "73c89ebaf534b03ee5445848899fb2b4d57b71cf"
+        },
+        {
+          "path": "references/product-experiment/composition-contract.md",
+          "blob": "3215f8b15ff575559d56942844547ddd6549705b"
+        },
+        {
+          "path": "references/product-experiment/metrics-inference.md",
+          "blob": "a1699897645aec695ce5500a66606f4f9301b0b4"
+        },
+        {
+          "path": "references/product-experiment/practice-handoff.md",
+          "blob": "158e1dea8fdc5d21413b71f8c17af6ead3c05dcf"
+        },
+        {
+          "path": "references/product-experiment/rollout-outcomes.md",
+          "blob": "3674962fc706ef69e2b379480227fa8a15b8bcd4"
+        },
+        {
+          "path": "references/source-evidence.md",
+          "blob": "ab6087f13a44e2985e8086604dcbbcfc3da83377"
+        },
+        {
+          "path": "references/stage-context-and-independence.md",
+          "blob": "c068113f4e77e636cb30e8628d62bef0707e7114"
+        },
+        {
+          "path": "references/stages/audit.md",
+          "blob": "5c990856a10ca79b57fad302a905cc43b3dc7a37"
+        },
+        {
+          "path": "references/stages/decide.md",
+          "blob": "9a5d1a0f913c4efd9ef9dc45bb28bdd81565ea60"
+        },
+        {
+          "path": "references/stages/design-experiment.md",
+          "blob": "4cb82b0dc55db460edbdcb308d233e46951331c9"
+        },
+        {
+          "path": "references/stages/design-inquiry.md",
+          "blob": "11c38d03ef40c970dbca44d59ba7236dda4315db"
+        },
+        {
+          "path": "references/stages/frame.md",
+          "blob": "7ff8f92ea2359ea2bf68cf3b1fa92c67f7994b48"
+        },
+        {
+          "path": "references/stages/learn.md",
+          "blob": "4bfcfdc96142f0021d20d888a68f7ffe4f5ff373"
+        },
+        {
+          "path": "references/stages/product-experiment.md",
+          "blob": "0efbace068d7bcceb64d0866aed056f8585c2429"
+        },
+        {
+          "path": "references/stages/synthesise.md",
+          "blob": "597c009e89bb05f90c1f337fd1aed65bc61b29ec"
+        },
+        {
+          "path": "references/synthesise/reader-report.md",
+          "blob": "ef6c5f5d60054b12b3d59c65f27a027a92e14873"
+        },
+        {
+          "path": "references/synthesise/synthesis-method.md",
+          "blob": "0d191ace3408da031155230b0e02df967d58e677"
+        },
+        {
+          "path": "scripts/render_graph.py",
+          "blob": "79982fc1c67f86021e9f06a1cd3c4f9067f73dfd"
+        },
+        {
+          "path": "scripts/test_render_graph.py",
+          "blob": "d2ea24b8ecfe2ff3d3063800058ce3a46563b854"
+        },
+        {
+          "path": "scripts/validate_experiment_plan.py",
+          "blob": "f16a6af417762fd64bb80b258487d9e3b9e1cab3"
+        },
+        {
+          "path": "scripts/validate_product_experiment_plan.py",
+          "blob": "0771db2a91d8174f089a4cd3b1b3518ed816fee1"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-comms-channels",
+      "canonical_dir": ".agent/skills/comms-channels",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "590d85068ee9b997b55a4f145683710484c1f234"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "7b2f95d46ac0f14520ecb69fc446978866747a3f"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "5741363803dad07962b05f00d89227a90898c4b8"
+        },
+        {
+          "path": "references/comms-landscape.md",
+          "blob": "7598510cf04477e1652d3d223a71149c63409b10"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "beac49c440a04b2f1344de6df8384ba1152f8966"
+        },
+        {
+          "path": "references/comms-landscape.md",
+          "blob": "7598510cf04477e1652d3d223a71149c63409b10"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-coordination-fold",
+      "canonical_dir": ".agent/skills/coordination-fold",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "a52ec6c1bf16c62fcf62204a93188038f637978b"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "46a5e10d3529598dfa334c5906a82b8645738b8b"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "2130a20bce1703b799b23a55e2a1422f81afec75"
+        },
+        {
+          "path": "references/cutting-the-branch.md",
+          "blob": "f8ef08305bfb26c2d59d91a48ba32a4cac7926ba"
+        },
+        {
+          "path": "references/fold-start.md",
+          "blob": "a3ff8505f5d935adb3288aad99cb64e2d32314de"
+        },
+        {
+          "path": "references/fold-steps-4-to-6.md",
+          "blob": "adf92149c3c7e10512379cbd53cf733deab3aa58"
+        },
+        {
+          "path": "references/fold-steps-7-and-8.md",
+          "blob": "d6f7c08cae30f2683d73c85e5832b89a5bfde44b"
+        },
+        {
+          "path": "references/fold-steps-9-to-11.md",
+          "blob": "36b153c07c9de045faa57178f16b4ebbc9e770c6"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "03cb05b52735cee7693f0bc82af3e4d7c8a16b38"
+        },
+        {
+          "path": "references/cutting-the-branch.md",
+          "blob": "8dcba03f65992962b9581f0357e2ae69f7aa4add"
+        },
+        {
+          "path": "references/fold-start.md",
+          "blob": "44b6e45519301a9b602ce2bf6bcf3721a83a29af"
+        },
+        {
+          "path": "references/fold-steps-4-to-6.md",
+          "blob": "53dbc4366012beb4d778e790f8fba54d71cbd4f3"
+        },
+        {
+          "path": "references/fold-steps-7-and-8.md",
+          "blob": "4ec857ca0545f99dcb16d3bcee802658900359a7"
+        },
+        {
+          "path": "references/fold-steps-9-to-11.md",
+          "blob": "3e4566338bc845ecec881eb0a16831a309a487b6"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-check-that-is-not-green.md",
+          "blob": "680cdb139f8ee0f4b06d2c4a669fba315f2080d9"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-pull-request-from-outside.md",
+          "blob": "f945a9cc28c4fd03f702dabf6497b6be86371522"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md",
+          "blob": "99046f111ebf9b20237a88458bfc11db764348eb"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/landing-slot.md",
+          "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/merging-without-the-command.md",
+          "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md",
+          "blob": "91cd236662957a2248c93f5ea8d09ce376c48ca5"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+          "blob": "8ad7f860f6eb35e9752464f34e954479f95a11ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md",
+          "blob": "58d7a8d6e30560815de660542bc93050837bea33"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+          "blob": "6851dbfba584188d2b0a356aad49b5696b4a1667"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md",
+          "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+          "blob": "006bf239f974421bfeb8b88429b0362991657651"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-8-after-merge.md",
+          "blob": "8cdaa03b6a922bc1a85950c582aa4d66b78915ea"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+          "blob": "4105857e5c143e3d3318fbaf4f03a5947da907e6"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+          "blob": "29af47a3dc6c463f7349c3faf0ff0dd3da45323d"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/the-count-and-the-budget.md",
+          "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md",
+          "blob": "2fd5cf69efe060960cf548e6b323d83c7987b77d"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-visual-verification",
+      "canonical_dir": ".agent/skills/domain-craft/ui-design/visual-verification",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "62dbc8a24e0dd0ab18f4ad77d2e6d68df7f1f0e3"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "acd721d9f1025f95583dbe09933faac98f99df0f"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "13b033d239fb075e1393ad3fa983db6a8fa4f2a2"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "cbf5ab869adfdb9a4a26ef7159efaae13b08881d"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-inter-practice-collaboration",
+      "canonical_dir": ".agent/skills/inter-practice-collaboration",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "65e2ed81697e9b7bf3518ca88f615b4ea304227c"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "8053c5e07cc5b0ae3a1deb6b1fbd51535d2e060f"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "e7bc25dee51e83d159053c1ee0a2f8a83890ce11"
+        },
+        {
+          "path": "references/porting-and-joint-text.md",
+          "blob": "148fa4974fdfd87a55164307eeb0211f1f1da262"
+        },
+        {
+          "path": "references/quiet-estate.md",
+          "blob": "3c559a9652f19833907fbc866e9f69a2c6a06913"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "6480dd4706eabbd7bd72d86f5752e9c582828d7c"
+        },
+        {
+          "path": "references/porting-and-joint-text.md",
+          "blob": "f38da257e32844d2846395be455c577f20cabf2a"
+        },
+        {
+          "path": "references/quiet-estate.md",
+          "blob": "45be3b0750275f90ed76b770c3a649bf8dd90716"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-field-notes",
+      "canonical_dir": ".agent/skills/knowledge/field-notes",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "71b74e6a96b924584b9d6aa717f14554fcf66686"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "a8ab4e780c79e300798063c907c2fae72b4a9eed"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "0242653b4cf9c17d9ca6b32fb1de6d08e4cf644b"
+        },
+        {
+          "path": "evals/what-a-cut-would-break.md",
+          "blob": "db2edbbfa4e6f80c4e3ff83806066aaf96bf75bd"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "b3d604667743d7c47b755d194a828a71b596a150"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/checkpoint/references/a-plan-touched.md",
+          "blob": "38e1966f35e467e0fa5a78bfca24aa59be483c32"
+        },
+        {
+          "path": ".agent/skills/checkpoint/references/in-a-team.md",
+          "blob": "8eef3702095192d013af19b1d5ede1e52c66e613"
+        },
+        {
+          "path": ".agent/skills/checkpoint/references/session-handoff.md",
+          "blob": "90513ffb231d3cfe275547ba4d4861ea525205c8"
+        },
+        {
+          "path": ".agent/skills/references/operating-procedure-skills.md",
+          "blob": "55042241f712433bb9f98af7ed1e1e7fba3d4194"
+        },
+        {
+          "path": ".agent/skills/references/skill-use-evidence.md",
+          "blob": "674862210812bf52d8a4034bdac987682b2d7750"
+        },
+        {
+          "path": ".agent/skills/start-right/references/closeout.md",
+          "blob": "7a6c91f60b24e831a58c7869e31d38e2b31c0995"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-graduate",
+      "canonical_dir": ".agent/skills/knowledge/graduate",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "22dbe41c7916f0090ecb3c38ee117ac92f4cecbd"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "3e90f3a960a28660b75ac61814702448e6aa2b43"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "6579f3b1aa11efd52b6abe65844aa84139b2191f"
+        },
+        {
+          "path": "references/buffers.md",
+          "blob": "5b6c32ecd8ef124fc5686ae7edb205023d5c4e6f"
+        },
+        {
+          "path": "references/finish-extraction.md",
+          "blob": "c950e067a6dc82855c5d45cf2d9b1a95c9583e26"
+        },
+        {
+          "path": "references/step-3a.md",
+          "blob": "121b7256c8cfb31443f30a00008182db9659cd22"
+        },
+        {
+          "path": "references/step-6.md",
+          "blob": "f6b24444ea5882bf74d28587b338c1668a2d8db4"
+        },
+        {
+          "path": "references/step-7.md",
+          "blob": "1b280fcca0930fdddcbad7950db02bb721c76ba9"
+        },
+        {
+          "path": "references/step-8.md",
+          "blob": "970cbf986e1a24fee15007b37875f72b096c783d"
+        },
+        {
+          "path": "references/steps-1-3.md",
+          "blob": "9de65a97e979d54fb4549bb99cff3b08c8ad047d"
+        },
+        {
+          "path": "references/steps-4-5a.md",
+          "blob": "77f29fe252164ae2d3b49cd35c091cb44b5a1133"
+        },
+        {
+          "path": "references/steps-6a-6b.md",
+          "blob": "e8d852565eb37e45aba1a7b99514a413e818241c"
+        },
+        {
+          "path": "references/steps-7c-7d.md",
+          "blob": "01bbd091f3007db984c6fab99b9405939ae004ca"
+        },
+        {
+          "path": "references/steps-9-10.md",
+          "blob": "c98013af37fd0124cc981bb42897b78bb8c6f74d"
+        },
+        {
+          "path": "references/until-done.md",
+          "blob": "e4ce87e652d064c9f4d3ed3eb6cefee8625c635f"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "a7e28a8e44750328eb8879e8f32153911ce4e432"
+        },
+        {
+          "path": "references/buffers.md",
+          "blob": "9c83e18a84cdb00a15626f33bb3c3bad0aafd824"
+        },
+        {
+          "path": "references/finish-extraction.md",
+          "blob": "bbf7079e7779cc7427b3f9f77d968c2e201d5662"
+        },
+        {
+          "path": "references/step-3a.md",
+          "blob": "90832a24eff1c84b174257ce83e3bd8f61141efb"
+        },
+        {
+          "path": "references/step-6.md",
+          "blob": "f992cfbd9a19ec5c35a2e54afff93b247b5e0b25"
+        },
+        {
+          "path": "references/step-7.md",
+          "blob": "d01d7e6fc9f3d2be1195e3adb498b973e8ace5b9"
+        },
+        {
+          "path": "references/step-8.md",
+          "blob": "ab1ed35635975d47f674817b65e3a5b4672df050"
+        },
+        {
+          "path": "references/steps-1-3.md",
+          "blob": "ba4815f969d1ac20a1a1aec39706a8a52b9c50e6"
+        },
+        {
+          "path": "references/steps-4-5a.md",
+          "blob": "b2f5dd8ba8847e422b57df0f0fd7af86846a0f11"
+        },
+        {
+          "path": "references/steps-6a-6b.md",
+          "blob": "36703cda6997c44f8b8bc8ed83171363f921c6ce"
+        },
+        {
+          "path": "references/steps-7c-7d.md",
+          "blob": "721039b376b57c1cd9a15751adff23af0f478b9d"
+        },
+        {
+          "path": "references/steps-9-10.md",
+          "blob": "08b474723867d6435fa80af5ac9e7a623d5541e9"
+        },
+        {
+          "path": "references/until-done.md",
+          "blob": "cfbd4cbdea480aa4d6b20d444e74d13211cd5b24"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/references/operating-procedure-skills.md",
+          "blob": "55042241f712433bb9f98af7ed1e1e7fba3d4194"
+        },
+        {
+          "path": ".agent/skills/references/skill-use-evidence.md",
+          "blob": "674862210812bf52d8a4034bdac987682b2d7750"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-one-home",
+      "canonical_dir": ".agent/skills/knowledge/one-home",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "476a6c8722cf25489167be76dba5a88669005778"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "dda9375e68702738e9a93c2e2a67016961f248e2"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "1e1f1126990f6a7b878d318a8a228c8cf4fdcb15"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "090e072a474bdfdb920199f1e1c711838c227d74"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-author-skills",
+      "canonical_dir": ".agent/skills/lever-authoring/author-skills",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "b5160bd730d4447074e3df8d4d5cfa8501e57153"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "252d738f02a1fc889f18900e8ee512176c7a164a"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "efaa1c62183614f7c5f8f068853c47c728ee739e"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "2913acb4565d050f25bb2a8b26ea2000916611d9"
+        },
+        {
+          "path": "references/how-a-case-is-written.md",
+          "blob": "0a0066e0d4da47c38cf780b9b5d0769acda46e53"
+        },
+        {
+          "path": "references/how-a-skill-is-tested.md",
+          "blob": "caec005fc6952f6bae97320e43a1d8b5c07cd827"
+        },
+        {
+          "path": "references/only-in-this-repository.md",
+          "blob": "5d264300f426474b50571d77b3cdf1151e48dd98"
+        },
+        {
+          "path": "references/what-a-skill-may-hold.md",
+          "blob": "e8da36c17a7817b0c4f9ab8ae475cd43fa5e768c"
+        },
+        {
+          "path": "references/where-a-requirement-goes.md",
+          "blob": "e27fa2288890125ed0f414b8e630a0ac7cbe24ff"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "6ba65ef88643b25f78afe8988c2c708b0ab708ba"
+        },
+        {
+          "path": "references/how-a-case-is-written.md",
+          "blob": "0a0066e0d4da47c38cf780b9b5d0769acda46e53"
+        },
+        {
+          "path": "references/how-a-skill-is-tested.md",
+          "blob": "caec005fc6952f6bae97320e43a1d8b5c07cd827"
+        },
+        {
+          "path": "references/only-in-this-repository.md",
+          "blob": "5d264300f426474b50571d77b3cdf1151e48dd98"
+        },
+        {
+          "path": "references/what-a-skill-may-hold.md",
+          "blob": "e8da36c17a7817b0c4f9ab8ae475cd43fa5e768c"
+        },
+        {
+          "path": "references/where-a-requirement-goes.md",
+          "blob": "e27fa2288890125ed0f414b8e630a0ac7cbe24ff"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-under-the-hood",
+      "canonical_dir": ".agent/skills/orientation/under-the-hood",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "f112a8b52dd2083df78fe9acfb1d336764552608"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "72a7d815b1b12848b61dafcd64b498944e17cfbb"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "5ddfac8cfa6b41171121ca167f08dfe1d911544a"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "8db7d71224be46384b05b6f1d4249edaa0a71035"
+        },
+        {
+          "path": "references/completion.md",
+          "blob": "1e2cf13b29add53cd890d9ca06195f89aaa9ea7c"
+        },
+        {
+          "path": "references/document-map.md",
+          "blob": "05b1dc4bf5aaeacc11ad3109c972732c93917185"
+        },
+        {
+          "path": "references/overview-and-tour.md",
+          "blob": "08cd46e350cf141c6f56dba0a36ee5639f2845a7"
+        },
+        {
+          "path": "references/primer-edge.md",
+          "blob": "b3c12283332f703beae5e0f03a014eddc6362328"
+        },
+        {
+          "path": "references/setup-probes.md",
+          "blob": "39fd7aaf4ab855007e17825abaa55ad2088c7c0c"
+        },
+        {
+          "path": "references/walkthrough-state.md",
+          "blob": "fcf600064fe52e33bba38e84cb02de5e6e6c79a1"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "2e826c1b36d1e7e6e97dd905017b4699deaf021f"
+        },
+        {
+          "path": "references/completion.md",
+          "blob": "7509e274122d011d076e4a76e2d64eb7e4880017"
+        },
+        {
+          "path": "references/document-map.md",
+          "blob": "5e6304e3e7d52de9dd979ff3873de0595ce78439"
+        },
+        {
+          "path": "references/overview-and-tour.md",
+          "blob": "f18df4260b8e0f0baaa8e485f76617bb5311a474"
+        },
+        {
+          "path": "references/primer-edge.md",
+          "blob": "8d6660348676f8b39c7858eaadab4f0ae49100a4"
+        },
+        {
+          "path": "references/setup-probes.md",
+          "blob": "926a306e03baccd33f973f51718415917f78fd6f"
+        },
+        {
+          "path": "references/walkthrough-state.md",
+          "blob": "68b6d34fa0f8e1ab3672ffa0d3ca90bbce9ef5d1"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-plan",
+      "canonical_dir": ".agent/skills/planning/plan",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "2c29c7d6b7c1f5ad9959237b1515b226123c29e5"
+        },
+        {
+          "path": "assets/delivery-plan.md",
+          "blob": "20e7e8f4157b1292be5ce4ce5a4eacca790a3dd2"
+        },
+        {
+          "path": "assets/initiative.md",
+          "blob": "fef37796fbb2eb5dad343a870f571b85da428386"
+        },
+        {
+          "path": "assets/job-card.md",
+          "blob": "069ab1cc6d2361efc65ecd703f9b0944db07804c"
+        },
+        {
+          "path": "assets/strategic-plan.md",
+          "blob": "4a3a635701e670b5ef01f8f2c6dccb0b10d93c43"
+        },
+        {
+          "path": "assets/vision.md",
+          "blob": "4beb2f1bcd2939d3337b3b8fbd2fe61aa3e96495"
+        },
+        {
+          "path": "assets/work-plan.md",
+          "blob": "03b5f7a79836d2a31c6fd93d26fee4a5b15cc249"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "ef99235d0617a4dd6e7965439103e05d49e203c2"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "20ddebf2e56fcee74355642306847cb45bec89ff"
+        },
+        {
+          "path": "evals/guards/README.md",
+          "blob": "e00ba87f6305c0293af2be65da3967da92853e2c"
+        },
+        {
+          "path": "evals/guards/evals.json",
+          "blob": "ed81aa127f3b37ce489a9fd60da901c1ea0f44b3"
+        },
+        {
+          "path": "evals/openings/README.md",
+          "blob": "cb00fb76d073d99b2178b45e9518f4ec53b0670a"
+        },
+        {
+          "path": "evals/openings/evals.json",
+          "blob": "7a1e750eb8c40067fa813017a97b34019defe7fa"
+        },
+        {
+          "path": "evals/openings/make_strangers.py",
+          "blob": "4e9a53dbfecf84beb1e2f7fec56878bd99eb2a80"
+        },
+        {
+          "path": "evals/openings/stranger-key.json",
+          "blob": "181cd830082193a90800b8eb8e2a9b9c92bfc7c0"
+        },
+        {
+          "path": "evals/openings/test_make_strangers.py",
+          "blob": "8803700c6472d4d3f497409d06f83be09e1d4cb6"
+        },
+        {
+          "path": "evals/tidy-up/README.md",
+          "blob": "0ddd7e646f2a6bb2552b7b1527c541b0773d2e3d"
+        },
+        {
+          "path": "evals/tidy-up/evals.json",
+          "blob": "c66358de0d50b7dda7c9901966cdaf47859561c6"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "ec8e8ddc9d37167bc385ac08c21f58ee3568b54d"
+        },
+        {
+          "path": "evals/what-arrives/README.md",
+          "blob": "c5d3a702cf678250f6780d06dae5a8194f26c6d8"
+        },
+        {
+          "path": "evals/what-arrives/evals.json",
+          "blob": "e6f98e81c7f337ae136278e163a8809615ee92c9"
+        },
+        {
+          "path": "evals/what-arrives/key.md",
+          "blob": "c65d3d75c2ff25e7c63e8d91079846c267189228"
+        },
+        {
+          "path": "evals/whose-word/README.md",
+          "blob": "d8ea5932f08d930c0707d015e0d0ab8b2d884820"
+        },
+        {
+          "path": "evals/whose-word/evals.json",
+          "blob": "d2c8df4200a4775f6c459cce1e504dcad562f351"
+        },
+        {
+          "path": "references/changing-the-framework.md",
+          "blob": "16b2405afe6f2131520ce29aad552509258289d6"
+        },
+        {
+          "path": "references/ending-a-plan.md",
+          "blob": "7bcf6820135cac536e4a70b38f092e8dc03ff7d5"
+        },
+        {
+          "path": "references/older-plans.md",
+          "blob": "622962bd685aae165c7cc2c5b2870ffe0a546ec3"
+        },
+        {
+          "path": "references/planning-ontology.md",
+          "blob": "607b1149f68715bfd2bbe086490be7701d458309"
+        },
+        {
+          "path": "references/special-cases.md",
+          "blob": "13f7c6b507be97ad82664a2d54918be1ee99358a"
+        },
+        {
+          "path": "references/upkeep.md",
+          "blob": "593c355afec6b3c66f22b06802d2df7db4cff9e6"
+        },
+        {
+          "path": "references/waiting.md",
+          "blob": "578d10ed4f9ff3732476b7b380fea99867d3d1e8"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "f8636c4eff56bbc941ff3472944c7f151c9a7a90"
+        },
+        {
+          "path": "assets/delivery-plan.md",
+          "blob": "20e7e8f4157b1292be5ce4ce5a4eacca790a3dd2"
+        },
+        {
+          "path": "assets/initiative.md",
+          "blob": "fef37796fbb2eb5dad343a870f571b85da428386"
+        },
+        {
+          "path": "assets/job-card.md",
+          "blob": "069ab1cc6d2361efc65ecd703f9b0944db07804c"
+        },
+        {
+          "path": "assets/strategic-plan.md",
+          "blob": "4a3a635701e670b5ef01f8f2c6dccb0b10d93c43"
+        },
+        {
+          "path": "assets/vision.md",
+          "blob": "4beb2f1bcd2939d3337b3b8fbd2fe61aa3e96495"
+        },
+        {
+          "path": "assets/work-plan.md",
+          "blob": "03b5f7a79836d2a31c6fd93d26fee4a5b15cc249"
+        },
+        {
+          "path": "references/changing-the-framework.md",
+          "blob": "e20fb0d736d7b71d6bbe55b100fc4a1a916eecc8"
+        },
+        {
+          "path": "references/ending-a-plan.md",
+          "blob": "9319518ca17a841a9a8c605a193ceeae907fae4c"
+        },
+        {
+          "path": "references/older-plans.md",
+          "blob": "05ad182e279dac45c31a7fbf0ad1532869a35092"
+        },
+        {
+          "path": "references/planning-ontology.md",
+          "blob": "316ebfe481b3b8375de6d186eee307d937b3c3ba"
+        },
+        {
+          "path": "references/special-cases.md",
+          "blob": "673a662b6747ecc25f02d9ebb43f920b9f3399c9"
+        },
+        {
+          "path": "references/upkeep.md",
+          "blob": "c97c4720be8a2737fbe04430ec558f43744c35a5"
+        },
+        {
+          "path": "references/waiting.md",
+          "blob": "fe5431d8ce5703386a10ef9ad3099a4bb270dc42"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-ticket-management",
+      "canonical_dir": ".agent/skills/planning/ticket-management",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "2314706d8548e9708f2c3d9005ab72c5c543e336"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "94b01740eb19c5e992d22c81308f47d61d8b4376"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "2da841b7f1b0b8b5e3ef56c01de71baddb76df20"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "f3ef89d843404308fe8178c0f76fda3ac7abdd55"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "98df2afc630775811a4919d207e89cf6e6892258"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-check-that-is-not-green.md",
+          "blob": "680cdb139f8ee0f4b06d2c4a669fba315f2080d9"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-pull-request-from-outside.md",
+          "blob": "f945a9cc28c4fd03f702dabf6497b6be86371522"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md",
+          "blob": "99046f111ebf9b20237a88458bfc11db764348eb"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/landing-slot.md",
+          "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/merging-without-the-command.md",
+          "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+          "blob": "8ad7f860f6eb35e9752464f34e954479f95a11ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md",
+          "blob": "58d7a8d6e30560815de660542bc93050837bea33"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+          "blob": "6851dbfba584188d2b0a356aad49b5696b4a1667"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md",
+          "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+          "blob": "006bf239f974421bfeb8b88429b0362991657651"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-8-after-merge.md",
+          "blob": "8cdaa03b6a922bc1a85950c582aa4d66b78915ea"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+          "blob": "4105857e5c143e3d3318fbaf4f03a5947da907e6"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+          "blob": "29af47a3dc6c463f7349c3faf0ff0dd3da45323d"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/the-count-and-the-budget.md",
+          "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md",
+          "blob": "2fd5cf69efe060960cf548e6b323d83c7987b77d"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-user-value",
+      "canonical_dir": ".agent/skills/planning/user-value",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "db16e336d97715d51fdfdb6a14df4079d01ed7bc"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "4af40f3539372dcfe87f2eb5008a8e01ed20046d"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "29201628f5559d47dcbd050551393a33f93c6009"
+        },
+        {
+          "path": "evals/from-plan/README.md",
+          "blob": "0339ac943a2f73454d3f814945bf6fbc9f93e2df"
+        },
+        {
+          "path": "evals/from-plan/evals.json",
+          "blob": "8a3dbe247256b04b4c116f5075a6b86951378c74"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "d5189f7edb8014f47c991e126cafbe65781c00ce"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "00f6dc9b8d5c8073422ec5e6963422e3cad47dc0"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-set-up-worktree-lane",
+      "canonical_dir": ".agent/skills/set-up-worktree-lane",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "a1676cd672a93d163c12d9c0a7d1aefb418faa7b"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "aa848c885494c911cfdc875dcc76a779a13a2a2d"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "afd3a02b8d8ead2d72f7a3b242c994138aedb18a"
+        },
+        {
+          "path": "references/buildable-lines.md",
+          "blob": "b6b8a3c375adea2466ead15cd8f62d78ff805d32"
+        },
+        {
+          "path": "references/chatgpt-work.md",
+          "blob": "20131ed1754044f7732c8f6332701019a1af233c"
+        },
+        {
+          "path": "references/failure-shapes.md",
+          "blob": "c176138d197f0b99e0baae78b542ebbcfe120ec7"
+        },
+        {
+          "path": "references/vocabulary-push.md",
+          "blob": "a5f516322a89fe8153bdc52f2e5394d0286525c3"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "1c2da11555089165be1b21f5dbccff87e98cdf74"
+        },
+        {
+          "path": "references/buildable-lines.md",
+          "blob": "86f538edf1a4a4c9cf309042a79894826db31535"
+        },
+        {
+          "path": "references/chatgpt-work.md",
+          "blob": "354e985afac88ebefa6239fd40a1a828cde78ab2"
+        },
+        {
+          "path": "references/failure-shapes.md",
+          "blob": "9a3df4a3469b9adfc98ee31f44560582af0dbd18"
+        },
+        {
+          "path": "references/vocabulary-push.md",
+          "blob": "69531266fc3e15c469c943342ff38a07bf2064ef"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-check-that-is-not-green.md",
+          "blob": "680cdb139f8ee0f4b06d2c4a669fba315f2080d9"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-pull-request-from-outside.md",
+          "blob": "f945a9cc28c4fd03f702dabf6497b6be86371522"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md",
+          "blob": "99046f111ebf9b20237a88458bfc11db764348eb"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/landing-slot.md",
+          "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/merging-without-the-command.md",
+          "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+          "blob": "8ad7f860f6eb35e9752464f34e954479f95a11ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md",
+          "blob": "58d7a8d6e30560815de660542bc93050837bea33"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+          "blob": "6851dbfba584188d2b0a356aad49b5696b4a1667"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md",
+          "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+          "blob": "006bf239f974421bfeb8b88429b0362991657651"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-8-after-merge.md",
+          "blob": "8cdaa03b6a922bc1a85950c582aa4d66b78915ea"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+          "blob": "4105857e5c143e3d3318fbaf4f03a5947da907e6"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+          "blob": "29af47a3dc6c463f7349c3faf0ff0dd3da45323d"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/the-count-and-the-budget.md",
+          "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md",
+          "blob": "2fd5cf69efe060960cf548e6b323d83c7987b77d"
+        },
+        {
+          "path": ".agent/skills/references/cloud-environment-routing.md",
+          "blob": "8e5317b1f37033206d9467656690bcd87de960e9"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-specification",
+      "canonical_dir": ".agent/skills/specification",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "d943732f7b1442881e021e64e1eecb9c929a3203"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "e21dc4d3c884878fabb57a25634f1ab2a07b340c"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "387f4b288713f3c08e7d63dd2cfe3d9b18584876"
+        },
+        {
+          "path": "evals/trigger-validation.json",
+          "blob": "62ab07dcbcaa69649635c8354f4637644e9d0f0b"
+        },
+        {
+          "path": "references/assess.md",
+          "blob": "6ec7d7c6d57a645b8db14d5cf0ccfb264b80c24b"
+        },
+        {
+          "path": "references/assessment-criteria.md",
+          "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+        },
+        {
+          "path": "references/assurance.md",
+          "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+        },
+        {
+          "path": "references/connect.md",
+          "blob": "df01eb3523a5b08b67cdb53877f68019752614c8"
+        },
+        {
+          "path": "references/connection-method.md",
+          "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+        },
+        {
+          "path": "references/lifecycle-and-change.md",
+          "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+        },
+        {
+          "path": "references/profiles.md",
+          "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+        },
+        {
+          "path": "references/specification-record.md",
+          "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+        },
+        {
+          "path": "references/write.md",
+          "blob": "cb6df4ba51993a73d75d0aa0734867aaa8c1f3b6"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "a9ff82ca2141f448ba5f94cc8e226359ef0efd1c"
+        },
+        {
+          "path": "references/assess.md",
+          "blob": "6ec7d7c6d57a645b8db14d5cf0ccfb264b80c24b"
+        },
+        {
+          "path": "references/assessment-criteria.md",
+          "blob": "04df3dc5528696c0b9d2f5025081e4a2875af070"
+        },
+        {
+          "path": "references/assurance.md",
+          "blob": "2b2ddde404229612b05172746c4fef4950048e41"
+        },
+        {
+          "path": "references/connect.md",
+          "blob": "df01eb3523a5b08b67cdb53877f68019752614c8"
+        },
+        {
+          "path": "references/connection-method.md",
+          "blob": "5953afbfc5bdcc840b362152f29a204aa78ec2d6"
+        },
+        {
+          "path": "references/lifecycle-and-change.md",
+          "blob": "6b14020968cbadea1f97bc2d8523885af681b4d8"
+        },
+        {
+          "path": "references/profiles.md",
+          "blob": "25546f399a302d66ea234c07bb2574b962e39baa"
+        },
+        {
+          "path": "references/specification-record.md",
+          "blob": "0fc3739887ec5855458b2d30627c26bc09347525"
+        },
+        {
+          "path": "references/write.md",
+          "blob": "cb6df4ba51993a73d75d0aa0734867aaa8c1f3b6"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-start-right",
+      "canonical_dir": ".agent/skills/start-right",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "cd7c6f018c08cd74629b23f922b9bb4e332d6a61"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "867fa3d3c4ed523dff0bf3035cbc59087acd7048"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "8352c1bf64cc1ce2457f80a0c6f0b86eef3630a6"
+        },
+        {
+          "path": "references/checkouts.md",
+          "blob": "4905116642c24d1bd7368aaa819e0ac1954353df"
+        },
+        {
+          "path": "references/choosing-the-mode.md",
+          "blob": "f4d2b38a930b050bf41bf6ee5a2fa74554afc94c"
+        },
+        {
+          "path": "references/claims-and-identity.md",
+          "blob": "03748b836b200f9e7c9f5041a7d608810c9599af"
+        },
+        {
+          "path": "references/closeout.md",
+          "blob": "7a6c91f60b24e831a58c7869e31d38e2b31c0995"
+        },
+        {
+          "path": "references/commitments.md",
+          "blob": "d9ff22459e490e3636f0831e02b6f6ef30661be8"
+        },
+        {
+          "path": "references/director-craft.md",
+          "blob": "26a5ef953efe11207712d8bcdb9befe225bd0c57"
+        },
+        {
+          "path": "references/handoffs.md",
+          "blob": "8f96f86bdba9968f10c56519ec6862710c2670b0"
+        },
+        {
+          "path": "references/human-and-host.md",
+          "blob": "2aa39200cd6bb121e7c614c3cec53404d6690a5e"
+        },
+        {
+          "path": "references/inherited-tree.md",
+          "blob": "71b4179414e2f61aeecd5def631c43da849e9fa2"
+        },
+        {
+          "path": "references/operator-profile.md",
+          "blob": "64ec6fac0281f3720c2bd30046ea5f4fd8bac9ea"
+        },
+        {
+          "path": "references/putting-a-question.md",
+          "blob": "5f30240c94735dbba6b70d1e56e943e571561184"
+        },
+        {
+          "path": "references/quality-gates.md",
+          "blob": "477109fcaca601775d4f2a7d7c1d7622db4b1946"
+        },
+        {
+          "path": "references/regrounding.md",
+          "blob": "9dbc5c7721c897705f023e30769efa83cbc81cd8"
+        },
+        {
+          "path": "references/team-bootstrap.md",
+          "blob": "f53afd2d37917449b5d06181a6783a3ee536a849"
+        },
+        {
+          "path": "references/team-cadence.md",
+          "blob": "566373a6e5ec674d626744b2bceeb691b282015c"
+        },
+        {
+          "path": "references/team-responsibilities.md",
+          "blob": "d53869eec6a4bac2aff2c22e9373b8d9b8812098"
+        },
+        {
+          "path": "references/thorough.md",
+          "blob": "b31a74ccc1644275a319316703376f946a0fa23f"
+        },
+        {
+          "path": "references/two-seat-mode.md",
+          "blob": "4ef9ff46fbc7212bb833a5cc76f2c37a529a682a"
+        },
+        {
+          "path": "references/work-host.md",
+          "blob": "5fd931ab48294b8d7827766dc8ce511b95a89661"
+        },
+        {
+          "path": "references/writing-a-handoff-passing-it-over.md",
+          "blob": "5e7c944bb8b44e71371517d9cba3795e537f655f"
+        },
+        {
+          "path": "references/writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md",
+          "blob": "4c1fbff1a8ab38ac45d8535e00ee25fc52522810"
+        },
+        {
+          "path": "references/writing-a-handoff-what-every-handoff-says.md",
+          "blob": "7752a0d21897fed7ee45ebe83833fba53e643c29"
+        },
+        {
+          "path": "references/writing-a-handoff-what-more-it-says-for-one-kind-of-work.md",
+          "blob": "3ef5de3ba42755feff21894d0255aa53705ef205"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "f29626b6d0f95bbdee4b438072feae33e7b54bf4"
+        },
+        {
+          "path": "references/checkouts.md",
+          "blob": "913b6f679ab4746d0feadcc98d7770f81e9943ba"
+        },
+        {
+          "path": "references/choosing-the-mode.md",
+          "blob": "52c3ac51b5c85c7bed7d6c5d3a966d8ced18335b"
+        },
+        {
+          "path": "references/claims-and-identity.md",
+          "blob": "ad9b75ffff8b7b1389620771f960483d454a8b26"
+        },
+        {
+          "path": "references/closeout.md",
+          "blob": "8b4b4afd768cfe3bef51e67c158babf72740d947"
+        },
+        {
+          "path": "references/commitments.md",
+          "blob": "da677446d821bee2b228cdee894ed067ed847efe"
+        },
+        {
+          "path": "references/director-craft.md",
+          "blob": "b272aba8cafd124163164ffa90a8a23e63d58ff8"
+        },
+        {
+          "path": "references/handoffs.md",
+          "blob": "56735984072df99a6fd255cf2cb052c6fb90bb65"
+        },
+        {
+          "path": "references/human-and-host.md",
+          "blob": "daf21e02f5ed99fffc125144a5904c466173e670"
+        },
+        {
+          "path": "references/inherited-tree.md",
+          "blob": "d4ce3829e10c9889add86dabd988df33f398b276"
+        },
+        {
+          "path": "references/operator-profile.md",
+          "blob": "e3e699466bbb4a9759975a38dabfe83ba8b5c301"
+        },
+        {
+          "path": "references/putting-a-question.md",
+          "blob": "d3238ca97b8e58efb216d1321cdc7b597f6fb947"
+        },
+        {
+          "path": "references/quality-gates.md",
+          "blob": "c3d25be3cbc0afa362a8843d65983a2a75518a74"
+        },
+        {
+          "path": "references/regrounding.md",
+          "blob": "dd0dcaa91c70f36fd09f1b1f370f377f0df158a3"
+        },
+        {
+          "path": "references/team-bootstrap.md",
+          "blob": "6d1a61c56fc03b48ca57c8701e99055c01f34e89"
+        },
+        {
+          "path": "references/team-cadence.md",
+          "blob": "63969e1a692e9364aa98823a8bf8870a94b07979"
+        },
+        {
+          "path": "references/team-responsibilities.md",
+          "blob": "850e5c2bcde71d4e941807ca0ef752a2c961f9df"
+        },
+        {
+          "path": "references/thorough.md",
+          "blob": "214fba411b17bd7a19f77b73d7a8c9968cd55dc3"
+        },
+        {
+          "path": "references/two-seat-mode.md",
+          "blob": "c0add7bfea3135f7a89f6ffcf0b72c6e2ac482fa"
+        },
+        {
+          "path": "references/work-host.md",
+          "blob": "d8d26371ead8519a1454ba23a78ed84504cbaf5b"
+        },
+        {
+          "path": "references/writing-a-handoff-passing-it-over.md",
+          "blob": "5e7c944bb8b44e71371517d9cba3795e537f655f"
+        },
+        {
+          "path": "references/writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md",
+          "blob": "4c1fbff1a8ab38ac45d8535e00ee25fc52522810"
+        },
+        {
+          "path": "references/writing-a-handoff-what-every-handoff-says.md",
+          "blob": "7752a0d21897fed7ee45ebe83833fba53e643c29"
+        },
+        {
+          "path": "references/writing-a-handoff-what-more-it-says-for-one-kind-of-work.md",
+          "blob": "07f54fd4d8b83c94240dc96628031bb7efde51c1"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-check-that-is-not-green.md",
+          "blob": "680cdb139f8ee0f4b06d2c4a669fba315f2080d9"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-pull-request-from-outside.md",
+          "blob": "f945a9cc28c4fd03f702dabf6497b6be86371522"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md",
+          "blob": "99046f111ebf9b20237a88458bfc11db764348eb"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/landing-slot.md",
+          "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/merging-without-the-command.md",
+          "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md",
+          "blob": "91cd236662957a2248c93f5ea8d09ce376c48ca5"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+          "blob": "8ad7f860f6eb35e9752464f34e954479f95a11ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md",
+          "blob": "58d7a8d6e30560815de660542bc93050837bea33"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+          "blob": "6851dbfba584188d2b0a356aad49b5696b4a1667"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md",
+          "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+          "blob": "006bf239f974421bfeb8b88429b0362991657651"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-8-after-merge.md",
+          "blob": "8cdaa03b6a922bc1a85950c582aa4d66b78915ea"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+          "blob": "4105857e5c143e3d3318fbaf4f03a5947da907e6"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+          "blob": "29af47a3dc6c463f7349c3faf0ff0dd3da45323d"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/the-count-and-the-budget.md",
+          "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md",
+          "blob": "2fd5cf69efe060960cf548e6b323d83c7987b77d"
+        },
+        {
+          "path": ".agent/skills/checkpoint/references/compaction.md",
+          "blob": "a6ea18a1c0ae1cc09fbc8497b19e1112cb7c4a9e"
+        },
+        {
+          "path": ".agent/skills/planning/plan/references/planning-ontology.md",
+          "blob": "607b1149f68715bfd2bbe086490be7701d458309"
+        },
+        {
+          "path": ".agent/skills/planning/plan/references/upkeep.md",
+          "blob": "593c355afec6b3c66f22b06802d2df7db4cff9e6"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-update-bulk-download-schema",
+      "canonical_dir": ".agent/skills/update-bulk-download-schema",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "236f964f92e113c745211803a87c0b3d72549a5b"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "17647544ab27ae5c62d6613029f3c253f6e78dcf"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "d644fccab47011aa73d7bc8501d52798145829da"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "cf3268f5004c46db5bb7c4ea1764bbae25ce478b"
+        }
+      ],
+      "shared_reference_files": []
+    },
+    {
+      "host_skill": "oak-update-dependencies",
+      "canonical_dir": ".agent/skills/update-dependencies",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "c64b2fa1b562d626e0207f3063f3146d8f119d7a"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "3d82d536ffa3ff012721a3512d5bd5eeb13e371a"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "4f3e075ee6311841df1a517bc9eaa860f7ea14ab"
+        },
+        {
+          "path": "references/external-projects.md",
+          "blob": "21a97d6104b0bc3d46081af23b73246186e36e21"
+        },
+        {
+          "path": "references/manager-commands.md",
+          "blob": "a7a39d1d10bf92d7ac5f5c56605758be317fe727"
+        },
+        {
+          "path": "references/override-floors.md",
+          "blob": "5abcad944dae4c71fac5e44cd145a4795379baff"
+        },
+        {
+          "path": "references/release-age.md",
+          "blob": "ebe5c28030deaa552221343e5db6ee66803ed582"
+        },
+        {
+          "path": "references/uncured-and-reachability.md",
+          "blob": "3d309e31c9f2ae907cda0300f1464fd2c15edb27"
+        },
+        {
+          "path": "references/verification-tail.md",
+          "blob": "2939086e3bbbd7ab886e02a1cea03169214c7e9e"
+        },
+        {
+          "path": "references/whole-estate-close.md",
+          "blob": "19956aac40ff8078c13c809fb64aa495e275d308"
+        },
+        {
+          "path": "references/whole-estate-cycles.md",
+          "blob": "ea3125b3cc6cb3154565885e918811ee0b5064e2"
+        },
+        {
+          "path": "references/whole-estate-pass.md",
+          "blob": "402bbad68fd415b7f647495e0a25a4253a44c66f"
+        },
+        {
+          "path": "references/whole-estate-triage.md",
+          "blob": "b9456512148f265bc8617244664e2241862e2988"
+        },
+        {
+          "path": "scripts/check-package-deps.py",
+          "blob": "9760438ece53e4e1cca8eb78901b35ceae04673c"
+        },
+        {
+          "path": "scripts/test_check_package_deps.py",
+          "blob": "5a686d92803d6f2be4be5e587303ef54b8e3378d"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "e4d392cfbc42fa046b9661d27afef383cc1c1234"
+        },
+        {
+          "path": "references/external-projects.md",
+          "blob": "692e5aeb4b010830873386840f673dc51057bc44"
+        },
+        {
+          "path": "references/manager-commands.md",
+          "blob": "a7a39d1d10bf92d7ac5f5c56605758be317fe727"
+        },
+        {
+          "path": "references/override-floors.md",
+          "blob": "391e0f07eabd277f957b319d29bcb13b6503533d"
+        },
+        {
+          "path": "references/release-age.md",
+          "blob": "1066fa6255331f3ff2460090ce00547445fb6fdf"
+        },
+        {
+          "path": "references/uncured-and-reachability.md",
+          "blob": "85c063ec0843cc3d7e0fdfe4443388b9ee05ca3b"
+        },
+        {
+          "path": "references/verification-tail.md",
+          "blob": "16f0128fc212b76e16058b5cfc3dce8880b534e2"
+        },
+        {
+          "path": "references/whole-estate-close.md",
+          "blob": "2ca52fa250ad21255e417245830e6802a681462c"
+        },
+        {
+          "path": "references/whole-estate-cycles.md",
+          "blob": "663b8745b6b31b51fc025480be4466f3fe0c7279"
+        },
+        {
+          "path": "references/whole-estate-pass.md",
+          "blob": "221c37eb604612de53097d9b919fe0888a512113"
+        },
+        {
+          "path": "references/whole-estate-triage.md",
+          "blob": "5654eac4ebee756188b36d04d92998d397973ee7"
+        },
+        {
+          "path": "scripts/check-package-deps.py",
+          "blob": "9760438ece53e4e1cca8eb78901b35ceae04673c"
+        },
+        {
+          "path": "scripts/test_check_package_deps.py",
+          "blob": "5a686d92803d6f2be4be5e587303ef54b8e3378d"
+        }
+      ],
+      "shared_reference_files": [
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-check-that-is-not-green.md",
+          "blob": "680cdb139f8ee0f4b06d2c4a669fba315f2080d9"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/a-pull-request-from-outside.md",
+          "blob": "f945a9cc28c4fd03f702dabf6497b6be86371522"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/asking-for-a-review.md",
+          "blob": "99046f111ebf9b20237a88458bfc11db764348eb"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/landing-slot.md",
+          "blob": "7abc8dd59ec4246086d3af86b565c060434102ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/merging-without-the-command.md",
+          "blob": "c2a488be52df99a8a081057e21b6e3f096b531d1"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md",
+          "blob": "91cd236662957a2248c93f5ea8d09ce376c48ca5"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md",
+          "blob": "8ad7f860f6eb35e9752464f34e954479f95a11ef"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md",
+          "blob": "58d7a8d6e30560815de660542bc93050837bea33"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+          "blob": "6851dbfba584188d2b0a356aad49b5696b4a1667"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md",
+          "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+          "blob": "006bf239f974421bfeb8b88429b0362991657651"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-8-after-merge.md",
+          "blob": "8cdaa03b6a922bc1a85950c582aa4d66b78915ea"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+          "blob": "4105857e5c143e3d3318fbaf4f03a5947da907e6"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+          "blob": "29af47a3dc6c463f7349c3faf0ff0dd3da45323d"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/the-count-and-the-budget.md",
+          "blob": "d988e3513de0bb21a54844fef3bb3180437ab844"
+        },
+        {
+          "path": ".agent/skills/change-custody/pr-lifecycle/references/work-in-progress.md",
+          "blob": "2fd5cf69efe060960cf548e6b323d83c7987b77d"
+        },
+        {
+          "path": ".agent/skills/start-right/references/quality-gates.md",
+          "blob": "477109fcaca601775d4f2a7d7c1d7622db4b1946"
+        }
+      ]
+    },
+    {
+      "host_skill": "oak-update-upstream-api-spec",
+      "canonical_dir": ".agent/skills/update-upstream-api-spec",
+      "canonical_files": [
+        {
+          "path": "SKILL-CANONICAL.md",
+          "blob": "24f6c5774c5367ddf9942617bc363a6966767d0a"
+        },
+        {
+          "path": "evals/README.md",
+          "blob": "da2b7c29f332fcccf7f18d6d39c65e354ad97cb2"
+        },
+        {
+          "path": "evals/evals.json",
+          "blob": "1933c0b818acd14ec46f419366b2337f99e045f3"
+        }
+      ],
+      "adapter_files": [
+        {
+          "path": "SKILL.md",
+          "blob": "19be2ef7bfa01d8cdf462bf96018166afeeda105"
+        }
+      ],
+      "shared_reference_files": []
+    }
+  ],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "triggers",
+      "ablation": "none",
+      "runs": 2,
+      "cases": [
+        "trigger-10-fires"
+      ],
+      "ran": [
+        "trigger-10-fires"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "2",
+        "--case",
+        "trigger-10-fires",
+        "--json",
+        "<plugin>/result-triggers.json",
+        "--max-cost-usd",
+        "0.6",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6"
+      ],
+      "resultFile": "result-triggers.json",
+      "costUsd": 0.1983086,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "trigger-10-fires",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 2,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "trigger-10-fires",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 2,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

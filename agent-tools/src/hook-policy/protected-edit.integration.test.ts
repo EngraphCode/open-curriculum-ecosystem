@@ -59,6 +59,7 @@ const FED = [
   `git grep -l old -- . ':!.agent/rules' | ${EDIT}`,
   `git grep -l old -- ':!docs' | ${EDIT}`,
   `git -C .agent grep -l old | ${EDIT}`,
+  `git grep -l old -- .agent/skills | ${EDIT}`,
   `git grep --files-with-matches old | ${EDIT}`,
   `rg --files-with-matches old | ${EDIT}`,
   `git ls-files | ${EDIT}`,
@@ -170,7 +171,8 @@ describe('the guard on commands: in-place edits of the files that no subagent ch
 
     expect(cure).toBe(
       "git grep -l 'TEXT' -- . ':!AGENTS.md' ':!CLAUDE.md' ':!.agent/practice-core' " +
-        "':!.agent/directives' ':!.agent/rules' ':!.agent/sub-agents/roles.md' ':!.claude/rules'",
+        "':!.agent/directives' ':!.agent/rules' ':!.agent/sub-agents/roles.md' ':!.claude/rules' " +
+        "':!.agent/skills/domain-craft/testing'",
     );
     for (const top of CHECKOUTS) {
       const answer = await answerTo({ ...bash(`${cure} | ${EDIT}`, top), ...SUBAGENT });

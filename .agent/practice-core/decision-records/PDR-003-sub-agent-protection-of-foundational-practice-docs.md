@@ -3,7 +3,8 @@
 **Status**: Accepted; amended 2026-12-22 (owner-directed): only the Director or, where none
 runs, a solo session with the owner's permission, edits the foundational documents; amended
 2026-12-24: a Coordinator holds that authority where the Director did, since the owner approved
-defining no Director (2026-12-23, [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md))
+defining no Director (2026-12-23, [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md));
+amended 2026-12-25 (owner-approved): the skill that holds how tests are written is protected too
 **Date**: 2026-04-17
 **Related**: [PDR-002](PDR-002-pedagogical-reinforcement-in-foundational-practice-docs.md)
 (substantive doctrine this PDR operationalises).
@@ -88,7 +89,8 @@ sub-agent prohibition above is unchanged by that policy.
 The foundational document set for this PDR's purpose includes:
 every file of the Practice Core package,
 the agent entry point, the principles document, the
-testing-strategy document, any directive document that
+testing-strategy document and the skill that holds how
+tests are written, where the repository has one, any directive document that
 operates at the same authoritative layer, the canonical rules,
 and the roles file `.agent/sub-agents/roles.md`.
 

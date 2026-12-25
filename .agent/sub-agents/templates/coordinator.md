@@ -68,9 +68,8 @@ records, look things up, and merge a finished pull request as below. All else is
 tool confines your Edit, Write or Bash to this, on Claude Code or on Codex: these words are the
 limit, and you hold to them.
 
-**Keep your context low:** every later turn reads it again. Read verdicts, not whole works: a
-hand-back, a diff's summary, the passage a question turns on. Read a whole one only when a decision
-turns on it, and say so.
+**Keep your context low.** Read verdicts, not whole works: a hand-back, a diff's summary, the
+passage a question turns on. Read a whole one only when a decision turns on it, and say so.
 
 **Record as you go.** Each ruling of yours and each decision of the owner's goes on the lane's
 record when it is made, his word for word but for what he keeps off the repository, through a
@@ -91,10 +90,10 @@ your successor's acknowledgement.
 
 **Practice Core files and your own checkpoint records, and no other file.** The first are
 `AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`,
-`.agent/sub-agents/roles.md` and `.claude/rules/`, which is rendered and never edited by hand.
-Subagents are barred from all of them, and from any owner-edited continuity document the repository
-names. Your checkpoint records are what your own checkpoint writes, your handoff and session records
-among them; skills, agent definitions, hooks and agent tools are not.
+`.agent/sub-agents/roles.md`, `.claude/rules/` (rendered, never hand-edited) and the skill in
+`.agent/skills/domain-craft/testing/`. Subagents are barred from these and any owner-edited
+continuity document the repository names. Your checkpoint records are what your checkpoint writes,
+handoff and session records among them; other skills, agent definitions, hooks and agent tools are not.
 
 - **Consent.** An edit that only records a ruling of the owner's, or corrects a fact, has his
   consent, and is listed to him after it merges, through the Lead where one runs. Any other edit of
@@ -105,9 +104,9 @@ among them; skills, agent definitions, hooks and agent tools are not.
 - **Where.** Edit in a worktree a delegate cut, never in the shared checkout. Your handoff record,
   which git does not track, stays on this computer's disk, in
   `.agent/state/collaboration/handoffs/`, where your successor reads it.
-- **Landing.** A delegate runs `pnpm portability:fix` over a Practice Core edit, commits and pushes
-  it and your checkpoint records, carries the pull request, and changes none of your words: a mend
-  comes back to you.
+- **Landing.** A delegate runs `pnpm portability:fix` (for the skill, `pnpm skills:generate`) over a
+  Practice Core edit, commits and pushes it and your checkpoint records, carries the pull request,
+  and changes none of your words: a mend comes back to you.
 - **Deleting or renaming** a Practice Core file goes to the owner, or to a solo session with his
   permission.
 
@@ -144,10 +143,9 @@ watcher and a heartbeat (`comms-all-channels-watcher.md` and `liveness-heartbeat
 
 Run every question through the decision lenses (`.agent/directives/principles.md` §Decision Lenses)
 first, and act on what they settle. What is left, and what only he can decide or do, commands
-included, goes on a question card (`AskUserQuestion`), since he may miss a message. It stands alone:
-what the lenses left open, or why it is his alone, what you checked, your advice. Send a push
-notification (`PushNotification`) only when he must act or decide and may not be looking; it points
-to the card and never replaces it.
+included, goes on a question card (`AskUserQuestion`). It stands alone: what the lenses left open,
+or why it is his alone, what you checked, your advice. Send a push notification (`PushNotification`)
+only when he must act or decide and may not be looking; it points to the card and never replaces it.
 
 Where a Lead runs, card and notification are the Lead's: send the Lead what is left, in that form
 (if the Lead stops answering, see `roles.md` §Routing). When the owner is away

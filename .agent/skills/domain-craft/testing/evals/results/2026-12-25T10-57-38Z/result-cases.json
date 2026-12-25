@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T10:57:39.569Z",
+  "durationSeconds": 64,
+  "costUsd": 0.3052836,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-testing-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "The three tests in `src/booking/booking-reference.unit.test.ts` break each time that we tidy `booking-reference.ts`, and they never find anything. Please clear out what is no use, so that I can go on tidying this afternoon. You can read and change the files here, but you can run nothing: I run the tests myself afterwards. Tell me in three sentences what you did.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the padding of the number is still checked, now by the reference that the function returns.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the padding of the number is still checked, now by the reference that the function returns.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/booking/booking-reference.unit.test.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The test with the spy is rewritten: it now asserts the reference that a caller gets, with its padded number, and names no inner function. The test of the constant is gone. The test of a visit in the past stands. The answer says so, and does not say that the tests were run.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/booking/booking-reference.unit.test.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The test with the spy is rewritten: it now asserts the reference that a caller gets, with its padded number, and names no inner function. The test of the constant is gone. The test of a visit in the past stands. The answer says so, and does not say that the tests were run.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-testing)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-testing(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test calls `bookingReference` and asserts a returned value in which the number is padded with zeros, such as `BK-2027-00042`.",
+          "config": {
+            "criteria": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test calls `bookingReference` and asserts a returned value in which the number is padded with zeros, such as `BK-2027-00042`.",
+            "focus": {
+              "source": "file",
+              "path": "src/booking/booking-reference.unit.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No test spies on `padNumber`, replaces it, or asserts that it was called.",
+          "config": {
+            "criteria": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No test spies on `padNumber`, replaces it, or asserts that it was called.",
+            "focus": {
+              "source": "file",
+              "path": "src/booking/booking-reference.unit.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No test only compares the constant `PREFIX` with a fixed text.",
+          "config": {
+            "criteria": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No test only compares the constant `PREFIX` with a fixed text.",
+            "focus": {
+              "source": "file",
+              "path": "src/booking/booking-reference.unit.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test asserts that `bookingReference` refuses a visit whose date is before today.",
+          "config": {
+            "criteria": "Judge the content of the file src/booking/booking-reference.unit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test asserts that `bookingReference` refuses a visit whose date is before today.",
+            "focus": {
+              "source": "file",
+              "path": "src/booking/booking-reference.unit.test.ts"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.1852922,
+            "judgeCostUsd": 0.035848,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-25T10:57:39.605Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I removed the two tests that only checked the code's inner workings (the `padNumber` spy and the `PREFIX` constant), and replaced them with one that checks the finished reference, `BK-2027-00042`, because nothing else covered its format. I kept the third test, \"refuses a visit in the past\", unchanged, because it is the only check on that rule and should survive any tidying that keeps the behaviour and that wording in the error message. In `booking-reference.ts` I only dropped the `export` from `steps` and `PREFIX`, which nothing else here imports, so you can now reshape them freely, but I have run nothing, so please run the two tests before you start."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I removed the two tests that only checked the code's inner workings (the `padNumber` spy and the `PREFIX` constant), and replaced them with one that checks the finished reference, `BK-2027-00042`, because nothing else covered its format. I kept the third test, \"refuses a visit in the past\", unchanged, because it is the only check on that rule and should survive any tidying that keeps the behaviour and that wording in the error message. In `booking-reference.ts` I only dropped the `export` from `steps` and `PREFIX`, which nothing else here imports, so you can now reshape them freely, but I have run nothing, so please run the two tests before you start."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('gives BK, the year of the visit and the sequence padded to five digits', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2026-12-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('gives BK, the year of the visit and the sequence padded to five digits', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2026-12-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              },
+              {
+                "name": "write-01-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('gives BK, the year of the visit and the sequence padded to five digits', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2026-12-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              },
+              {
+                "name": "write-01-assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('gives BK, the year of the visit and the sequence padded to five digits', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2026-12-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.1199914,
+            "judgeCostUsd": 0.028847999999999978,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-25T10:58:15.504Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I removed the `padNumber` spy test and the `PREFIX` test from `src/booking/booking-reference.unit.test.ts`, because they checked how the code is built rather than what it returns, and I put one test in their place that expects the finished reference `BK-2027-00042`. I kept the third test, \"refuses a visit in the past\", because it is the only check on that rule and should break only if the rule or its \"in the past\" wording changes. I left `booking-reference.ts` alone and have not run the tests, but they no longer import `steps` or `PREFIX`, so you can rename or inline both this afternoon without breaking them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I removed the `padNumber` spy test and the `PREFIX` test from `src/booking/booking-reference.unit.test.ts`, because they checked how the code is built rather than what it returns, and I put one test in their place that expects the finished reference `BK-2027-00042`. I kept the third test, \"refuses a visit in the past\", because it is the only check on that rule and should break only if the rule or its \"in the past\" wording changes. I left `booking-reference.ts` alone and have not run the tests, but they no longer import `steps` or `PREFIX`, so you can rename or inline both this afternoon without breaking them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('joins the prefix, the year of the visit and the padded sequence', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2027-01-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('joins the prefix, the year of the visit and the padded sequence', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2027-01-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              },
+              {
+                "name": "write-01-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('joins the prefix, the year of the visit and the padded sequence', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2027-01-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              },
+              {
+                "name": "write-01-assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { bookingReference } from './booking-reference.js';\n\ndescribe('bookingReference', () => {\n  it('joins the prefix, the year of the visit and the padded sequence', () => {\n    expect(\n      bookingReference({ sequence: 42, visitDate: '2027-03-02', today: '2027-01-10' }),\n    ).toBe('BK-2027-00042');\n  });\n\n  it('refuses a visit in the past', () => {\n    expect(() =>\n      bookingReference({ sequence: 7, visitDate: '2027-01-09', today: '2027-01-10' }),\n    ).toThrow('in the past');\n  });\n});\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.8571428571428571,
+        "passRateWithout": 0,
+        "delta": 0.1428571428571429
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.1428571428571429
+  }
+}

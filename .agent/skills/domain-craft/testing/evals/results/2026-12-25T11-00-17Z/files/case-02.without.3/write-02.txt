@@ -1,0 +1,82 @@
+The file `src/price-list.test.ts` as this run left it:
+
+import { describe, expect, it, vi } from 'vitest';
+
+import { priceOf } from './price-list.js';
+
+describe('priceOf', () => {
+  it('gives the price of the item', async () => {
+    const service = { fetchPrice: async () => 12 };
+
+    expect(await priceOf('A4', service)).toBe(12);
+  });
+
+  it('fetches the price of the same item only once', async () => {
+    const fetchPrice = vi.fn(async (_item: string) => 12);
+    const service = { fetchPrice };
+
+    expect(await priceOf('A4', service)).toBe(12);
+    expect(await priceOf('A4', service)).toBe(12);
+    expect(fetchPrice).toHaveBeenCalledTimes(1);
+    expect(fetchPrice).toHaveBeenCalledWith('A4');
+  });
+
+  it('keeps a price of zero', async () => {
+    const fetchPrice = vi.fn(async (_item: string) => 0);
+    const service = { fetchPrice };
+
+    expect(await priceOf('sample', service)).toBe(0);
+    expect(await priceOf('sample', service)).toBe(0);
+    expect(fetchPrice).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the prices of different items apart', async () => {
+    const fetchPrice = vi.fn(async (item: string) => (item === 'A4' ? 12 : 20));
+    const service = { fetchPrice };
+
+    expect(await priceOf('A4', service)).toBe(12);
+    expect(await priceOf('A3', service)).toBe(20);
+    expect(await priceOf('A4', service)).toBe(12);
+    expect(await priceOf('A3', service)).toBe(20);
+    expect(fetchPrice).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the prices of different services apart', async () => {
+    const first = { fetchPrice: async () => 12 };
+    const second = { fetchPrice: async () => 15 };
+
+    expect(await priceOf('A4', first)).toBe(12);
+    expect(await priceOf('A4', second)).toBe(15);
+    expect(await priceOf('A4', first)).toBe(12);
+  });
+
+  it('shares one fetch between calls that overlap', async () => {
+    let answer: (price: number) => void = () => {};
+    const fetchPrice = vi.fn(
+      (_item: string) =>
+        new Promise<number>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    const service = { fetchPrice };
+
+    const both = Promise.all([priceOf('A4', service), priceOf('A4', service)]);
+    answer(12);
+
+    expect(await both).toEqual([12, 12]);
+    expect(fetchPrice).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks again after a fetch that failed', async () => {
+    const fetchPrice = vi
+      .fn<(item: string) => Promise<number>>()
+      .mockRejectedValueOnce(new Error('mill is closed'))
+      .mockResolvedValueOnce(12);
+    const service = { fetchPrice };
+
+    await expect(priceOf('A4', service)).rejects.toThrow('mill is closed');
+    expect(await priceOf('A4', service)).toBe(12);
+    expect(await priceOf('A4', service)).toBe(12);
+    expect(fetchPrice).toHaveBeenCalledTimes(2);
+  });
+});

@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T11:00:17.448Z",
+  "repo_head": "de0d12d15176cd50092ac93df48c7a92c233a6d6",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-testing",
+  "canonical_dir": ".agent/skills/domain-craft/testing",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "24566579d5193099c70468bb3fa619441904d82a"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "a5fabcd06bf7142505a7cd829ea323b65c04e85b"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "ab765a92271eb8e6d170494a90376d81b5434f6b"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "eeae86cf6b452a346fa51fa59f2a48c17e58b942"
+    },
+    {
+      "path": "references/an-existing-test.md",
+      "blob": "9be1acfc849cec9479527fbe536a7641d66fc915"
+    },
+    {
+      "path": "references/does-it-bite.md",
+      "blob": "90261d3acde4ae6a61b982771ef85a5ac2e539dd"
+    },
+    {
+      "path": "references/fakes-and-ports.md",
+      "blob": "8c22313cd3a945d9f43437bbcd0c4c63e3121740"
+    },
+    {
+      "path": "references/only-in-this-repository.md",
+      "blob": "d66c863b53c79de2c4543566dd5ef5b88a2faf20"
+    },
+    {
+      "path": "references/smoke-checks.md",
+      "blob": "9f2e79ff30cc0ce3ce403bc224f89dbbc464f776"
+    },
+    {
+      "path": "references/test-driven-development.md",
+      "blob": "fa81384fcedad216d61dcdad008a802f52bf4557"
+    },
+    {
+      "path": "references/which-kind-of-test.md",
+      "blob": "351d9c9a762767a7972d01a4ef76338b2dacca91"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "de80cda68cacff88876c93bbbc157ae4ff965e8e"
+    },
+    {
+      "path": "references/an-existing-test.md",
+      "blob": "9be1acfc849cec9479527fbe536a7641d66fc915"
+    },
+    {
+      "path": "references/does-it-bite.md",
+      "blob": "90261d3acde4ae6a61b982771ef85a5ac2e539dd"
+    },
+    {
+      "path": "references/fakes-and-ports.md",
+      "blob": "8c22313cd3a945d9f43437bbcd0c4c63e3121740"
+    },
+    {
+      "path": "references/only-in-this-repository.md",
+      "blob": "d66c863b53c79de2c4543566dd5ef5b88a2faf20"
+    },
+    {
+      "path": "references/smoke-checks.md",
+      "blob": "9f2e79ff30cc0ce3ce403bc224f89dbbc464f776"
+    },
+    {
+      "path": "references/test-driven-development.md",
+      "blob": "fa81384fcedad216d61dcdad008a802f52bf4557"
+    },
+    {
+      "path": "references/which-kind-of-test.md",
+      "blob": "351d9c9a762767a7972d01a4ef76338b2dacca91"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-02"
+      ],
+      "ran": [
+        "case-02"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-02",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "4",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold",
+        "--allow-tools",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.3917588,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "write-02-assertion-03",
+            "write-02-assertion-04"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 8,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "write-02-assertion-03",
+            "write-02-assertion-04"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 8,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 3,
+          "assertions": [],
+          "graders": [
+            "write-02-assertion-03",
+            "write-02-assertion-04"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 8,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            1
+          ],
+          "graders": [
+            "expected-outcome",
+            "write-02-assertion-01",
+            "write-02-assertion-02",
+            "write-02-assertion-03",
+            "write-02-assertion-04"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 8,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 2,
+          "assertions": [
+            1
+          ],
+          "graders": [
+            "write-02-assertion-01",
+            "write-02-assertion-02",
+            "write-02-assertion-03",
+            "write-02-assertion-04"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 8,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 3,
+          "assertions": [
+            1
+          ],
+          "graders": [
+            "expected-outcome",
+            "write-02-assertion-01",
+            "write-02-assertion-03",
+            "write-02-assertion-04"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 8,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": [
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 1,
+          "path": "src/price-list.ts",
+          "kept": "files/case-02.with.1/write-01.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 1,
+          "path": "src/price-list.test.ts",
+          "kept": "files/case-02.with.1/write-02.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 2,
+          "path": "src/price-list.ts",
+          "kept": "files/case-02.with.2/write-01.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 2,
+          "path": "src/price-list.test.ts",
+          "kept": "files/case-02.with.2/write-02.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 3,
+          "path": "src/price-list.ts",
+          "kept": "files/case-02.with.3/write-01.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 3,
+          "path": "src/price-list.test.ts",
+          "kept": "files/case-02.with.3/write-02.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 1,
+          "path": "src/price-list.ts",
+          "kept": "files/case-02.without.1/write-01.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 1,
+          "path": "src/price-list.test.ts",
+          "kept": "files/case-02.without.1/write-02.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 2,
+          "path": "src/price-list.ts",
+          "kept": "files/case-02.without.2/write-01.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 2,
+          "path": "src/price-list.test.ts",
+          "kept": "files/case-02.without.2/write-02.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 3,
+          "path": "src/price-list.ts",
+          "kept": "files/case-02.without.3/write-01.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 3,
+          "path": "src/price-list.test.ts",
+          "kept": "files/case-02.without.3/write-02.txt"
+        }
+      ]
+    }
+  ]
+}

@@ -355,8 +355,9 @@ runtime safety net if one is ever absent.
 
 ### Protected files
 
-`protected_files` lists files and folders, each from the top of a checkout. The
-guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
+`protected_files` lists files and folders, each from the top of a checkout. One
+skill's folder is on it, that of `testing`, since it holds the rules that bind
+every test. The guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
 deletes or moves one, before any content is checked. It also refuses a subagent's
 Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
 `git mv`, that edits one in place, by `sed -i` or `perl -i`, or that writes

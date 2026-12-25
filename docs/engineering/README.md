@@ -26,6 +26,7 @@ This directory contains engineering workflow and implementation documentation fo
 - [CI Policy](./ci-policy.md) - What runs in CI (sdk-codegen policy, build behavior)
 - [Testing Patterns](./testing-patterns.md) - Reusable test recipes (E2E DI pattern, subprocess tests)
 - [Testing TDD Recipes](./testing-tdd-recipes.md) - Worked Red/Green/Refactor examples and common TDD violations
+- [The Human Engineer's Words on Testing](./testing-rulings.md) - His rulings on testing, dated, each with the part of the skill `testing` that holds it
 - [Release and Publishing](./release-and-publishing.md) - npm publishing, versioning, and release automation
 - [Milestone Release Runbook](./milestone-release-runbook.md) - Gate model, snagging protocol, and go/no-go controls for milestone releases
 - [Runbook Index](../operations/README.md#runbook-index) - All operational runbooks across the repo (the cross-cutting index; PDR-120)

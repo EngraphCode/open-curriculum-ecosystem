@@ -67,6 +67,11 @@ const REFUSED: readonly (readonly [string, HookPayload, string])[] = [
     patch(['*** Update File: .agent/rules/x.md', '*** Move to: docs/x.md'], REPO),
     '.agent/rules/x.md',
   ],
+  [
+    'Write of a new page in a protected folder that lies among free ones',
+    write(`${REPO}/.agent/skills/domain-craft/testing/new.md`),
+    '.agent/skills/domain-craft/testing/new.md',
+  ],
   ['a path that climbs in', edit(`${REPO}/.agent/skills/../rules/x.md`), '.agent/rules/x.md'],
   ['other letter case', edit(`${REPO}/.Agent/RULES/x.md`), '.Agent/RULES/x.md'],
   ['a link that leads in', edit(`${LINK_IN}/x.md`), '.agent/rules/x.md'],
@@ -123,6 +128,9 @@ describe('the guard on edits: the files that no subagent changes', () => {
   it.each([
     ...[
       '.agent/skills/x/SKILL-CANONICAL.md',
+      '.agent/skills/domain-craft/ui-design/x.md',
+      '.agent/skills/domain-craft/testing-notes.md',
+      '.claude/skills/oak-testing/SKILL.md',
       '.agent/sub-agents/templates/x.md',
       '.agent/hooks/policy.json',
       '.agent/memory/active/x.md',

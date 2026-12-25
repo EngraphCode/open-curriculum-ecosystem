@@ -89,6 +89,7 @@ export const PROTECTED = [
   '.agent/rules/x.md',
   '.agent/sub-agents/roles.md',
   '.claude/rules/x.md',
+  '.agent/skills/domain-craft/testing/references/x.md',
 ];
 
 /** What the policy below tells a subagent to do instead. */
@@ -108,6 +109,7 @@ const POLICY = JSON.stringify({
           '.agent/rules/',
           '.agent/sub-agents/roles.md',
           '.claude/rules/',
+          '.agent/skills/domain-craft/testing/',
         ],
         message: ADVICE,
         citation: 'PDR-003',

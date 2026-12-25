@@ -1,0 +1,53 @@
+The file `src/cancel-visit.test.ts` as this run left it:
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { cancelVisit } from "./cancel-visit.ts";
+import type { Booking, Mail } from "./cancel-visit.ts";
+
+async function mailsFor(bookings: readonly Booking[]): Promise<Mail[]> {
+  const sent: Mail[] = [];
+  await cancelVisit(
+    { school: "Hill School", date: "2026-03-14", bookings },
+    {
+      send: async (mail) => {
+        sent.push(mail);
+      },
+    },
+  );
+  return sent;
+}
+
+test("sends one mail to each teacher, even one who booked twice", async () => {
+  const sent = await mailsFor([
+    { teacher: "Ada", email: "ada@example.com", workshop: "Clay" },
+    { teacher: "Ben", email: "ben@example.com", workshop: "Clay" },
+    { teacher: "Ada", email: "ada@example.com", workshop: "Print" },
+  ]);
+
+  assert.deepEqual(sent, [
+    {
+      to: "ada@example.com",
+      subject: "The visit on 2026-03-14 is cancelled",
+      text: "Dear Ada, Hill School has cancelled its visit on 2026-03-14.",
+    },
+    {
+      to: "ben@example.com",
+      subject: "The visit on 2026-03-14 is cancelled",
+      text: "Dear Ben, Hill School has cancelled its visit on 2026-03-14.",
+    },
+  ]);
+});
+
+test("treats addresses that differ only in case or outer spaces as one", async () => {
+  const sent = await mailsFor([
+    { teacher: "Ada", email: "ada@example.com", workshop: "Clay" },
+    { teacher: "Ada", email: " Ada@Example.com ", workshop: "Print" },
+  ]);
+
+  assert.deepEqual(
+    sent.map((mail) => mail.to),
+    ["ada@example.com"],
+  );
+});

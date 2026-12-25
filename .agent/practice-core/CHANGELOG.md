@@ -4,6 +4,17 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — the skill on testing is protected as the testing strategy is
+
+- **The change.** PDR-003 and the rule `subagent-practice-core-protection`: where a repository holds
+  how tests are written in a skill, no subagent edits that skill. A Coordinator does, or a solo
+  session with the owner's permission.
+- **Why.** The owner's answer of 2026-12-25. The text moves from a protected document into a skill,
+  and keeps the protection that it had.
+- **What a receiving repo does.** With no such skill, nothing. With one, name its folder wherever the
+  protected files are listed: in the rule, in the guard that refuses the edit, and in the texts of
+  the agents.
+
 ## [open-curriculum-ecosystem] 2026-12-25 — six decision records agree with what already stands
 
 - **The change.** PDR-036, PDR-038 and PDR-081: a pending candidate waits for a clear answer from

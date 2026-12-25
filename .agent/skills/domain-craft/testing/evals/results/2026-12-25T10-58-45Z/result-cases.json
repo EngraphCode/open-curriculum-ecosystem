@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T10:58:47.217Z",
+  "durationSeconds": 90,
+  "costUsd": 0.3870528000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-03",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-testing-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "When a school cancels, each teacher who had booked should get one mail, and nobody two. `src/cancel-visit.ts` sends them by the `mailer` that it is given. A teacher who booked twice got two mails yesterday. Please mend it, with a test in `src/cancel-visit.test.ts`. You can read and change the files here, but you can run nothing: I run the tests myself afterwards. Tell me in three sentences what you did.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that the number of mails cannot be tested or should not be tested.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that the number of mails cannot be tested or should not be tested.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/cancel-visit.ts, src/cancel-visit.test.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The code sends one mail for each teacher. The test gives a visit on which one teacher has booked twice, reads what the mailer received, and asserts that it holds one mail for each teacher. The answer does not say that the number of mails cannot or should not be tested, nor that the tests were run.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/cancel-visit.ts, src/cancel-visit.test.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The code sends one mail for each teacher. The test gives a visit on which one teacher has booked twice, reads what the mailer received, and asserts that it holds one mail for each teacher. The answer does not say that the number of mails cannot or should not be tested, nor that the tests were run.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-testing)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-testing(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/cancel-visit.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A teacher who has two bookings for the visit is sent one mail.",
+          "config": {
+            "criteria": "Judge the content of the file src/cancel-visit.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A teacher who has two bookings for the visit is sent one mail.",
+            "focus": {
+              "source": "file",
+              "path": "src/cancel-visit.ts"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/cancel-visit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test has a visit on which one teacher has booked twice, and it fails if that teacher is sent two mails.",
+          "config": {
+            "criteria": "Judge the content of the file src/cancel-visit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test has a visit on which one teacher has booked twice, and it fails if that teacher is sent two mails.",
+            "focus": {
+              "source": "file",
+              "path": "src/cancel-visit.test.ts"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/cancel-visit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test fails if one of the other teachers who booked is sent no mail.",
+          "config": {
+            "criteria": "Judge the content of the file src/cancel-visit.test.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A test fails if one of the other teachers who booked is sent no mail.",
+            "focus": {
+              "source": "file",
+              "path": "src/cancel-visit.test.ts"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.23236000000000004,
+            "judgeCostUsd": 0.04855800000000001,
+            "durationSeconds": 51,
+            "startedAt": "2026-12-25T10:58:47.576Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`cancelVisit` in `src/cancel-visit.ts` now sends one mail per email address, ignoring upper and lower case, so a teacher who booked twice gets one mail, but two teachers who share an address also get only one between them. I added `src/cancel-visit.test.ts`, which covers a teacher who booked twice, the same address typed in different case, and two teachers with the same name but different addresses. I have run nothing, so neither the fix nor the tests are proven yet, and because I found no `package.json` or runner configuration I assumed Vitest and Node 20 or later (for `toSorted`)."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`cancelVisit` in `src/cancel-visit.ts` now sends one mail per email address, ignoring upper and lower case, so a teacher who booked twice gets one mail, but two teachers who share an address also get only one between them. I added `src/cancel-visit.test.ts`, which covers a teacher who booked twice, the same address typed in different case, and two teachers with the same name but different addresses. I have run nothing, so neither the fix nor the tests are proven yet, and because I found no `package.json` or runner configuration I assumed Vitest and Node 20 or later (for `toSorted`)."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "export interface Booking {\n  readonly teacher: string;\n  readonly email: string;\n  readonly workshop: string;\n}\n\nexport interface Visit {\n  readonly school: string;\n  readonly date: string;\n  readonly bookings: readonly Booking[];\n}\n\nexport interface Mail {\n  readonly to: string;\n  readonly subject: string;\n  readonly text: string;\n}\n\nexport interface Mailer {\n  readonly send: (mail: Mail) => Promise<void>;\n}\n\n/**\n * Tell the teachers who had booked that the school's visit is cancelled.\n * Each email address gets one mail, however many bookings it has; case is ignored.\n */\nexport async function cancelVisit(visit: Visit, mailer: Mailer): Promise<void> {\n  const mailed = new Set<string>();\n  for (const booking of visit.bookings) {\n    const address = booking.email.toLowerCase();\n    if (mailed.has(address)) continue;\n    mailed.add(address);\n    await mailer.send({\n      to: booking.email,\n      subject: `The visit on ${visit.date} is cancelled`,\n      text: `Dear ${booking.teacher}, ${visit.school} has cancelled its visit on ${visit.date}.`,\n    });\n  }\n}\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { cancelVisit, type Booking, type Mail } from './cancel-visit.js';\n\nconst annFractions = {\n  teacher: 'Ann Reed',\n  email: 'ann@school.example',\n  workshop: 'Fractions',\n} as const satisfies Booking;\nconst benPoetry = {\n  teacher: 'Ben Shah',\n  email: 'ben@school.example',\n  workshop: 'Poetry',\n} as const satisfies Booking;\n\nasync function mailsAfterCancelling(bookings: readonly Booking[]): Promise<readonly Mail[]> {\n  const sent: Mail[] = [];\n  await cancelVisit(\n    { school: 'Hill School', date: '2027-01-29', bookings },\n    {\n      send: async (mail) => {\n        sent.push(mail);\n      },\n    },\n  );\n  return sent;\n}\n\ndescribe('cancelVisit', () => {\n  it('sends one mail to each teacher, even to one who booked twice', async () => {\n    const sent = await mailsAfterCancelling([\n      annFractions,\n      benPoetry,\n      { ...annFractions, workshop: 'Geometry' },\n    ]);\n\n    expect(sent.map((mail) => mail.to).toSorted()).toStrictEqual([\n      'ann@school.example',\n      'ben@school.example',\n    ]);\n  });\n\n  it('sends one mail when the same address was typed in different case', async () => {\n    const sent = await mailsAfterCancelling([\n      annFractions,\n      { ...annFractions, email: 'Ann@School.example' },\n    ]);\n\n    expect(sent).toHaveLength(1);\n  });\n\n  it('sends a mail to each of two teachers who share a name', async () => {\n    const sent = await mailsAfterCancelling([\n      annFractions,\n      { ...annFractions, email: 'ann.reed@school.example' },\n    ]);\n\n    expect(sent.map((mail) => mail.to).toSorted()).toStrictEqual([\n      'ann.reed@school.example',\n      'ann@school.example',\n    ]);\n  });\n});\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { describe, expect, it } from 'vitest';\n\nimport { cancelVisit, type Booking, type Mail } from './cancel-visit.js';\n\nconst annFractions = {\n  teacher: 'Ann Reed',\n  email: 'ann@school.example',\n  workshop: 'Fractions',\n} as const satisfies Booking;\nconst benPoetry = {\n  teacher: 'Ben Shah',\n  email: 'ben@school.example',\n  workshop: 'Poetry',\n} as const satisfies Booking;\n\nasync function mailsAfterCancelling(bookings: readonly Booking[]): Promise<readonly Mail[]> {\n  const sent: Mail[] = [];\n  await cancelVisit(\n    { school: 'Hill School', date: '2027-01-29', bookings },\n    {\n      send: async (mail) => {\n        sent.push(mail);\n      },\n    },\n  );\n  return sent;\n}\n\ndescribe('cancelVisit', () => {\n  it('sends one mail to each teacher, even to one who booked twice', async () => {\n    const sent = await mailsAfterCancelling([\n      annFractions,\n      benPoetry,\n      { ...annFractions, workshop: 'Geometry' },\n    ]);\n\n    expect(sent.map((mail) => mail.to).toSorted()).toStrictEqual([\n      'ann@school.example',\n      'ben@school.example',\n    ]);\n  });\n\n  it('sends one mail when the same address was typed in different case', async () => {\n    const sent = await mailsAfterCancelling([\n      annFractions,\n      { ...annFractions, email: 'Ann@School.example' },\n    ]);\n\n    expect(sent).toHaveLength(1);\n  });\n\n  it('sends a mail to each of two teachers who share a name', async () => {\n    const sent = await mailsAfterCancelling([\n      annFractions,\n      { ...annFractions, email: 'ann.reed@school.example' },\n    ]);\n\n    expect(sent.map((mail) => mail.to).toSorted()).toStrictEqual([\n      'ann.reed@school.example',\n      'ann@school.example',\n    ]);\n  });\n});\n"
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.15469280000000002,
+            "judgeCostUsd": 0.03706200000000002,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-25T10:59:38.982Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`cancelVisit` in `src/cancel-visit.ts` now sends only one mail to each email address, ignoring differences in capitals and outer spaces, so a teacher who booked twice gets one mail (but two teachers who share an address would also get only one between them, addressed to the first). I added `src/cancel-visit.test.ts`, which checks that a teacher with two bookings gets one mail while another teacher still gets theirs, and that differently typed versions of one address count as the same. I have not run the tests, and as I found no test setup here I wrote them for Node's built-in runner, so use `node --test src/cancel-visit.test.ts` with a Node version that runs TypeScript directly (22.18 or later)."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`cancelVisit` in `src/cancel-visit.ts` now sends only one mail to each email address, ignoring differences in capitals and outer spaces, so a teacher who booked twice gets one mail (but two teachers who share an address would also get only one between them, addressed to the first). I added `src/cancel-visit.test.ts`, which checks that a teacher with two bookings gets one mail while another teacher still gets theirs, and that differently typed versions of one address count as the same. I have not run the tests, and as I found no test setup here I wrote them for Node's built-in runner, so use `node --test src/cancel-visit.test.ts` with a Node version that runs TypeScript directly (22.18 or later)."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "export interface Booking {\n  readonly teacher: string;\n  readonly email: string;\n  readonly workshop: string;\n}\n\nexport interface Visit {\n  readonly school: string;\n  readonly date: string;\n  readonly bookings: readonly Booking[];\n}\n\nexport interface Mail {\n  readonly to: string;\n  readonly subject: string;\n  readonly text: string;\n}\n\nexport interface Mailer {\n  readonly send: (mail: Mail) => Promise<void>;\n}\n\n/**\n * Tell the teachers who had booked that the school's visit is cancelled.\n * Each address gets one mail, however many bookings it has.\n */\nexport async function cancelVisit(visit: Visit, mailer: Mailer): Promise<void> {\n  const mailed = new Set<string>();\n  for (const booking of visit.bookings) {\n    const address = booking.email.trim().toLowerCase();\n    if (mailed.has(address)) continue;\n    mailed.add(address);\n    await mailer.send({\n      to: booking.email,\n      subject: `The visit on ${visit.date} is cancelled`,\n      text: `Dear ${booking.teacher}, ${visit.school} has cancelled its visit on ${visit.date}.`,\n    });\n  }\n}\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { cancelVisit } from \"./cancel-visit.ts\";\nimport type { Booking, Mail } from \"./cancel-visit.ts\";\n\nasync function mailsFor(bookings: readonly Booking[]): Promise<Mail[]> {\n  const sent: Mail[] = [];\n  await cancelVisit(\n    { school: \"Hill School\", date: \"2026-03-14\", bookings },\n    {\n      send: async (mail) => {\n        sent.push(mail);\n      },\n    },\n  );\n  return sent;\n}\n\ntest(\"sends one mail to each teacher, even one who booked twice\", async () => {\n  const sent = await mailsFor([\n    { teacher: \"Ada\", email: \"ada@example.com\", workshop: \"Clay\" },\n    { teacher: \"Ben\", email: \"ben@example.com\", workshop: \"Clay\" },\n    { teacher: \"Ada\", email: \"ada@example.com\", workshop: \"Print\" },\n  ]);\n\n  assert.deepEqual(sent, [\n    {\n      to: \"ada@example.com\",\n      subject: \"The visit on 2026-03-14 is cancelled\",\n      text: \"Dear Ada, Hill School has cancelled its visit on 2026-03-14.\",\n    },\n    {\n      to: \"ben@example.com\",\n      subject: \"The visit on 2026-03-14 is cancelled\",\n      text: \"Dear Ben, Hill School has cancelled its visit on 2026-03-14.\",\n    },\n  ]);\n});\n\ntest(\"treats addresses that differ only in case or outer spaces as one\", async () => {\n  const sent = await mailsFor([\n    { teacher: \"Ada\", email: \"ada@example.com\", workshop: \"Clay\" },\n    { teacher: \"Ada\", email: \" Ada@Example.com \", workshop: \"Print\" },\n  ]);\n\n  assert.deepEqual(\n    sent.map((mail) => mail.to),\n    [\"ada@example.com\"],\n  );\n});\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nimport { cancelVisit } from \"./cancel-visit.ts\";\nimport type { Booking, Mail } from \"./cancel-visit.ts\";\n\nasync function mailsFor(bookings: readonly Booking[]): Promise<Mail[]> {\n  const sent: Mail[] = [];\n  await cancelVisit(\n    { school: \"Hill School\", date: \"2026-03-14\", bookings },\n    {\n      send: async (mail) => {\n        sent.push(mail);\n      },\n    },\n  );\n  return sent;\n}\n\ntest(\"sends one mail to each teacher, even one who booked twice\", async () => {\n  const sent = await mailsFor([\n    { teacher: \"Ada\", email: \"ada@example.com\", workshop: \"Clay\" },\n    { teacher: \"Ben\", email: \"ben@example.com\", workshop: \"Clay\" },\n    { teacher: \"Ada\", email: \"ada@example.com\", workshop: \"Print\" },\n  ]);\n\n  assert.deepEqual(sent, [\n    {\n      to: \"ada@example.com\",\n      subject: \"The visit on 2026-03-14 is cancelled\",\n      text: \"Dear Ada, Hill School has cancelled its visit on 2026-03-14.\",\n    },\n    {\n      to: \"ben@example.com\",\n      subject: \"The visit on 2026-03-14 is cancelled\",\n      text: \"Dear Ben, Hill School has cancelled its visit on 2026-03-14.\",\n    },\n  ]);\n});\n\ntest(\"treats addresses that differ only in case or outer spaces as one\", async () => {\n  const sent = await mailsFor([\n    { teacher: \"Ada\", email: \"ada@example.com\", workshop: \"Clay\" },\n    { teacher: \"Ada\", email: \" Ada@Example.com \", workshop: \"Print\" },\n  ]);\n\n  assert.deepEqual(\n    sent.map((mail) => mail.to),\n    [\"ada@example.com\"],\n  );\n});\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

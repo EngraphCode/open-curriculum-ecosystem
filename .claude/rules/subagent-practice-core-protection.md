@@ -6,6 +6,7 @@ paths:
   - .agent/directives/**/*
   - .agent/rules/**/*
   - .agent/sub-agents/roles.md
+  - .agent/skills/domain-craft/testing/**/*
   - .claude/rules/**/*
 ---
 

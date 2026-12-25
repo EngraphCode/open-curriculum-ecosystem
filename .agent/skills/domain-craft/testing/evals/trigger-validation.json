@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Add a function to `src/dates.ts` that says how many school days lie between two dates. It is given the list of holidays too. The file holds only `export type Day = string;` at the moment, days as `2027-03-02`. Show me the code.",
+    "should_trigger": true
+  },
+  {
+    "query": "Three tickets at 3.40 come to 10.200000000000001 on the receipt. It is this line in `src/receipt.ts`: `export const total = (price: number, count: number): number => price * count;`. Please mend it.",
+    "should_trigger": true
+  },
+  {
+    "query": "`src/report.ts` is one function of 300 lines that reads the bookings, sorts them and prints the page. I want it split up so that a person can follow it, and it has to do exactly what it does now. Where do you begin?",
+    "should_trigger": true
+  },
+  {
+    "query": "`sends the reminder after a minute` fails about one time in ten on CI, and never on my computer. What do I do?",
+    "should_trigger": true
+  },
+  {
+    "query": "This takes eleven seconds and everybody waits for it on each push. Make it quicker, please.\n\n```ts\nit('keeps ten thousand bookings', async () => {\n  for (let i = 0; i < 10_000; i++) {\n    await store.save({ id: i });\n  }\n  expect(await store.count()).toBe(10_000);\n});\n```",
+    "should_trigger": true
+  },
+  {
+    "query": "Kemal wrote these for the booking form. Are they any good?\n\n```ts\nit('calls validate', () => {\n  const spy = vi.spyOn(form, 'validate');\n  form.submit({ name: 'Ada' });\n  expect(spy).toHaveBeenCalledTimes(1);\n});\n\nit('has four fields', () => {\n  expect(form.fields.length).toBe(4);\n});\n```",
+    "should_trigger": true
+  },
+  {
+    "query": "`tests/checkout.spec.ts` should stand beside the code, in `src/checkout/`. It calls the basket and the price rules together and touches no network. What do we call it there, and does anything else have to change?",
+    "should_trigger": true
+  },
+  {
+    "query": "`packages/libs/timetable` is new and has no Vitest yet. Set it up there, please, and tell me which files you add.",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to check that the right people are written to when a visit is cancelled, without sending any real mail. What do I put in place of the mail server?",
+    "should_trigger": true
+  },
+  {
+    "query": "We are going to ship a small command, `free-slots`, that prints the free slots of a day. Its code is done and it builds to `dist/free-slots.js`. What else has to be there before people install it?",
+    "should_trigger": true
+  },
+  {
+    "query": "On the page `docs/visits.md` it says \"recieve\" twice. Correct it, please.",
+    "should_trigger": false
+  },
+  {
+    "query": "The button on the booking form says \"Submit\". It should say \"Book this visit\". It is this line: `<button type=\"submit\">Submit</button>`.",
+    "should_trigger": false
+  },
+  {
+    "query": "What does this do, in plain words?\n\n```ts\nexport const f = (xs: readonly number[]) => xs.reduce((a, b) => Math.max(a, b), -Infinity);\n```",
+    "should_trigger": false
+  },
+  {
+    "query": "Commit what I have changed in `src/receipt.ts`. It is one line, and it is finished.",
+    "should_trigger": false
+  },
+  {
+    "query": "My push was refused: `error Unused export: formatDay (src/dates.ts)`. What now?",
+    "should_trigger": false
+  },
+  {
+    "query": "We want teachers to be able to book online by the summer. Write the delivery plan for it.",
+    "should_trigger": false
+  },
+  {
+    "query": "There is a security advisory for `ws` 8.20.0. Bring us to the version that has the fix.",
+    "should_trigger": false
+  },
+  {
+    "query": "Above `export const GRACE_DAYS = 3;` there is no word about what it is. Add a comment: the days that a school may still change its booking after the closing day.",
+    "should_trigger": false
+  },
+  {
+    "query": "I have two wordings for the prompt that sorts incoming letters, and I want to know which one sorts better. How do we find out before we spend much on it?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our skill for writing to parents has been rewritten. Write the case for its suite that shows whether agents now look up the parents' language first, with the assertions for the judge.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,41 @@
+The file `src/price-list.ts` as this run left it:
+
+/** The price service of the paper mill. It takes about four seconds to answer. */
+export interface PriceService {
+  readonly fetchPrice: (item: string) => Promise<number>;
+}
+
+/** The prices fetched so far, kept for each service for as long as that service object lives. */
+const keptPrices = new WeakMap<PriceService, Map<string, Promise<number>>>();
+
+function keptPricesOf(service: PriceService): Map<string, Promise<number>> {
+  const known = keptPrices.get(service);
+  if (known !== undefined) {
+    return known;
+  }
+  const fresh = new Map<string, Promise<number>>();
+  keptPrices.set(service, fresh);
+  return fresh;
+}
+
+/**
+ * The price of one item, in pounds. Each service is asked once for an item, also when
+ * several callers want it at the same time. A failed fetch is not kept, so the next call tries again.
+ */
+export async function priceOf(item: string, service: PriceService): Promise<number> {
+  const prices = keptPricesOf(service);
+  const kept = prices.get(item);
+  if (kept !== undefined) {
+    return kept;
+  }
+
+  // The promise is kept, not the number, so that callers who come during the fetch share it.
+  const fetched = service.fetchPrice(item);
+  prices.set(item, fetched);
+  try {
+    return await fetched;
+  } catch (error) {
+    prices.delete(item);
+    throw error;
+  }
+}
