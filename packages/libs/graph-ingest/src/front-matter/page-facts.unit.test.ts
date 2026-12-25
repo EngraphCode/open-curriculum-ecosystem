@@ -8,6 +8,14 @@ function pageText(...lines: readonly string[]): string {
   return `${lines.join('\n')}\n`;
 }
 
+/** Each fault of a page, by its name and the line that its message opens with. */
+function linesRefused(page: string): readonly (readonly string[])[] {
+  const result = readPageFacts(page, HEADINGS);
+  return result.ok
+    ? []
+    : result.error.map(({ name, message }) => [name, message.slice(0, message.indexOf(':'))]);
+}
+
 describe('readPageFacts', () => {
   it('gives each level-two heading in order, with the text under it', () => {
     const page = pageText('## Job', '', 'Build it.', '', '### A part', '', '## Who gains', '');
@@ -65,48 +73,113 @@ describe('readPageFacts', () => {
       value: { sections: [{ text: '| - |\n| - |\n| Build it. |' }] },
     });
   });
+});
+
+describe('readPageFacts, on HTML and lines across the page', () => {
+  it.each([
+    ['a heading', '<h2>Notes</h2>'],
+    ['a break of a line', '<br>'],
+    ['words in a tag', '<p>Build it.</p>'],
+    ['words in a tag, in a list', '- <p>Build it.</p>'],
+    ['words that are hidden', '<p hidden>x</p>'],
+    ['a style', '<style>a{}</style>'],
+    ['a script', '<script>progress</script>'],
+    ['an instruction', '<?log done?>'],
+    ['a tag that is never closed', '<div'],
+    ['a tag inside a sentence', 'Build <b>it</b>.'],
+    ['a tag inside a link', '[Build <b>it</b>](a.md)'],
+    ['a tag inside a table', '| Build <b>it</b> |\n| - |'],
+    ['a tag inside a lower heading', '### Build <b>it</b>'],
+    ['a tag after a comment', '<!-- a --> <p>Build it.</p>'],
+    ['a tag cut short after a comment', '<!-- a --> <p hidden'],
+  ])('refuses HTML that is %s, and names its line once', (_name, line) => {
+    const page = pageText('## Job', 'Build it.', '', line, '', '### A part');
+
+    expect(linesRefused(page)).toStrictEqual([['raw-html', 'Line 4']]);
+  });
+
+  it('refuses an instruction that is never closed and hides the heading after it', () => {
+    expect(linesRefused(pageText('## Job', '<?', '## Who gains'))).toStrictEqual([
+      ['raw-html', 'Line 2'],
+    ]);
+  });
 
   it.each([
-    ['a break of a line', '<br>', ''],
-    ['a hard space in a tag', '<p class="a">&nbsp;</p>', ''],
-    ['words in a tag', '<p>Build it.</p>', '<p>Build it.</p>'],
-  ])('gives the text of a section whose HTML is %s', (_name, line, text) => {
+    ['in a paragraph', ['a', 'b', 'c <h2>Notes</h2>'], 3],
+    ['after code and a link over two lines', ['`<b>', '<i>` [a](b', '"c") <br>'], 3],
+    ['in a quotation', ['> a', '> b <br>'], 2],
+    ['after a comment over two lines', ['<!-- a', '--> <br>'], 2],
+  ])('names the very line of a tag %s', (_name, lines, line) => {
+    expect(linesRefused(pageText(...lines))).toStrictEqual([['raw-html', `Line ${line}`]]);
+  });
+
+  it('says to move a comment that makes HTML of the code after it', () => {
+    const result = readPageFacts(pageText('<!-- a --> Write `<h2>`.'), HEADINGS);
+
+    expect(result.ok ? '' : result.error[0]?.message).toContain('a line of its own');
+  });
+
+  it.each([
+    ['in backticks', ['Write `<h2>` here.'], HEADINGS],
+    ['in a fenced block', ['```html', '<p>x</p>', '```'], HEADINGS],
+    ['in a comment', ['Build it. <!-- <h2>Notes</h2> -->'], HEADINGS],
+    ['in the page of another file', ['<h2>Notes</h2>', '', 'a <br>'], undefined],
+  ])('takes HTML %s', (_name, lines, headings) => {
+    expect(readPageFacts(pageText('## Job', '', ...lines), headings).ok).toBe(true);
+  });
+
+  it.each([
+    ['an address', '<https://example.org>'],
+    ['the signs for less and more', '1 < 2, and 3 > 2'],
+  ])('takes %s for no HTML', (_name, line) => {
     expect(readPageFacts(pageText('## Job', '', line), HEADINGS)).toMatchObject({
       ok: true,
-      value: { sections: [{ text }] },
+      value: { sections: [{ text: line }] },
     });
   });
 
-  it('takes no heading from inside a tag, where Markdown shows it as text', () => {
-    const page = pageText('<div>', '## Job', 'Build it.', '</div>', '', '## Who gains', 'All.');
-
-    expect(readPageFacts(page, HEADINGS)).toMatchObject({
+  it.each([
+    ['at the end of a line', ['Build it. <!-- log: done step 1 -->'], 'Build it.'],
+    ['at the start of a line', ['<!-- a --> Build it.'], 'Build it.'],
+    ['at the start of an item', ['- <!-- a --> Build it.'], '- Build it.'],
+    ['in an item', ['- Build it. <!-- a -->', '- Test it.'], '- Build it.\n- Test it.'],
+    ['in a quotation', ['> Build it. <!-- a -->'], '> Build it.'],
+    ['in a lower heading', ['### A part <!-- a -->', 'Build it.'], '### A part\nBuild it.'],
+    ['over several lines', ['Build <!-- a', 'b', 'c --> it.'], 'Build\nit.'],
+    ['after the same in code', ['`<!-- a -->` <!-- a --> b'], '`<!-- a -->`  b'],
+    [
+      'in a cell, after the same in code',
+      ['| `<!-- a -->` | <!-- a --> b \\| c |', '| - | - |'],
+      '| `<!-- a -->` | b \\| c |\n| - | - |',
+    ],
+    ['with a bar in it, in a cell', ['| b <!-- a \\| c --> |', '| - |'], '| b |\n| - |'],
+  ])('leaves a comment out of the text of a section, %s', (_name, lines, text) => {
+    expect(readPageFacts(pageText('## Job', '', ...lines), HEADINGS)).toMatchObject({
       ok: true,
-      value: { sections: [{ heading: 'Who gains' }] },
+      value: { sections: [{ text }], comments: 1 },
     });
   });
 
   it.each([
-    ['on a line of its own', '<h2>Notes</h2>'],
-    ['with a class', '<H1 class="a">Notes</H1>'],
-    ['inside a sentence', 'Text <h2>Notes</h2>'],
-    ['inside another tag', '<div><h2>Notes</h2></div>'],
-  ])('refuses a heading in HTML %s, and names its line', (_name, line) => {
-    const result = readPageFacts(pageText('## Job', 'Build it.', '', line), HEADINGS);
+    ['a section', ['## Job', 'Build it.', '---'], 3],
+    ['a title', ['# The terms', '', 'Build it.', '==='], 4],
+  ])('says how to part text from the line that makes it %s', (_name, lines, line) => {
+    const result = readPageFacts(pageText(...lines), HEADINGS);
+    const message = result.ok ? '' : result.error[0]?.message;
 
-    expect(result).toMatchObject({ ok: false, error: [{ name: 'unknown-heading' }] });
-    expect(result.ok ? '' : result.error[0]?.message).toMatch(/^Line 4: /u);
+    expect(message).toContain(`Line ${line} makes a heading of the text above it.`);
+    expect(message).toContain('leave a blank line between them');
   });
 
-  it.each([
-    ['in code', 'Write `<h2>` here.', HEADINGS],
-    ['in a comment', 'Build it. <!-- <h2>Notes</h2> -->', HEADINGS],
-    ['of a lower level', '<h3>A part</h3>', HEADINGS],
-    ['in the page of another file', '<h2>Notes</h2>', undefined],
-  ])('takes a heading in HTML %s', (_name, line, headings) => {
-    expect(readPageFacts(pageText('## Job', line), headings).ok).toBe(true);
+  it('takes a line across the page that a blank line parts from the text', () => {
+    expect(readPageFacts(pageText('## Job', 'Build it.', '', '---'), HEADINGS)).toMatchObject({
+      ok: true,
+      value: { sections: [{ heading: 'Job' }] },
+    });
   });
+});
 
+describe('readPageFacts, on what a page holds', () => {
   it.each([
     ['a comment', ['<!-- one -->'], 1],
     ['two on a line, and text', ['<!-- one --> Build it. <!-- two -->'], 2],

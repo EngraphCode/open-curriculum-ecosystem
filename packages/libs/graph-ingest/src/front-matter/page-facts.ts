@@ -15,7 +15,7 @@ import type { PlanFault } from './types.js';
 
 interface SectionFacts {
   readonly heading: string;
-  /** As it was typed, without blocks of comment, or empty where no reader sees a letter or a digit. */
+  /** As it was typed, without its comments, or empty where no reader sees a letter or a digit. */
   readonly text: string;
 }
 
@@ -95,18 +95,14 @@ function titleOf({ headings, shownOn }: ReadPage): string | undefined {
 type Lines = Pick<PageHeading, 'from' | 'to'>;
 
 /** The lines between two places as they were typed, without some headings, or nothing where nothing is shown. */
-function saidIn(
-  { text, shownOn, withoutComments }: ReadPage,
-  { from, to }: Lines,
-  but: readonly Lines[],
-): string {
+function saidIn({ typed, shownOn }: ReadPage, { from, to }: Lines, but: readonly Lines[]): string {
   const isIn = (line: number, part: Lines): boolean => line >= part.from && line < part.to;
   if (!shownOn.some((line) => isIn(line, { from, to }))) {
     return '';
   }
-  return text
-    .map((typed, line) => withoutComments.get(line) ?? typed)
+  return typed
     .filter((_line, line) => isIn(line, { from, to }) && !but.some((part) => isIn(line, part)))
+    .filter((line) => line !== undefined)
     .join('\n')
     .trim();
 }
@@ -122,11 +118,12 @@ function planFaults(
   known: ReadonlySet<string>,
   firstLine: number,
 ): readonly PlanFault[] {
-  const names = read.headings.filter(({ level }) => level === SECTION).map(({ words }) => words);
+  const sections = read.headings.filter(({ level }) => level === SECTION);
+  const html = new Map(read.html.map((place) => [place.line, place.isAfterComment]));
   return [
-    ...nameFaults(names, known, mayBeTitle(read)),
+    ...nameFaults(sections, { known, title: mayBeTitle(read), firstLine }),
     ...titleFaults(read, firstLine),
-    ...read.htmlHeadingsOn.map((line) => htmlHeading(line + firstLine)),
+    ...[...html].map(([line, isAfterComment]) => rawHtml(line + firstLine, isAfterComment)),
   ];
 }
 
@@ -139,31 +136,54 @@ function mayBeTitle({ headings: [first], shownOn }: ReadPage): string | undefine
 
 function titleFaults({ headings }: ReadPage, firstLine: number): readonly PlanFault[] {
   const [, ...more] = headings.filter(({ level }) => level === TITLE);
-  return more.map(({ words, from }) => {
-    const message = `Line ${from + firstLine}: "${words}" is a second heading of the first level, and a page has one, its title. Write a section with two \`#\`, and a part of one with three.`;
+  return more.map((heading) => {
+    const { words, from } = heading;
+    const message = `Line ${from + firstLine}: "${words}" is a second heading of the first level, and a page has one, its title. Write a section with two \`#\`, and a part of one with three.${underlineCure(heading, firstLine)}`;
     return { name: 'repeated-heading', key: words, message };
   });
 }
 
-function htmlHeading(line: number): PlanFault {
-  const message = `Line ${line}: a heading is written in HTML here. Write it as Markdown, a section with two \`#\`, or put it in backticks if it is text.`;
-  return { name: 'unknown-heading', message };
+/** What to do where a line across the page was meant, and it made a heading of the text above it. */
+function underlineCure(heading: PageHeading | undefined, firstLine: number): string {
+  if (heading?.isUnderlined !== true) {
+    return '';
+  }
+  const line = heading.to - 1 + firstLine;
+  return ` Line ${line} makes a heading of the text above it. If that is no heading, leave a blank line between them.`;
+}
+
+function rawHtml(line: number, isAfterComment: boolean): PlanFault {
+  const what = `Line ${line}: HTML is written here, and a plan's page holds none but comments, since a reader may not see what it holds.`;
+  const cure =
+    ' Write it as Markdown, a section with two `#`, or put it in backticks if it is text.';
+  const apart = isAfterComment
+    ? ' Put the comment on a line of its own, with a blank line after it: what follows a comment on its line is HTML to Markdown, in backticks too.'
+    : '';
+  return { name: 'raw-html', message: `${what}${cure}${apart}` };
+}
+
+interface Naming {
+  readonly known: ReadonlySet<string>;
+  readonly title: string | undefined;
+  readonly firstLine: number;
 }
 
 function nameFaults(
-  names: readonly string[],
-  known: ReadonlySet<string>,
-  title: string | undefined,
+  sections: readonly PageHeading[],
+  { known, title, firstLine }: Naming,
 ): readonly PlanFault[] {
+  const names = sections.map(({ words }) => words);
   return [...new Set(names)].flatMap((key): readonly PlanFault[] => {
+    const underlined = sections.find(({ words, isUnderlined }) => isUnderlined && words === key);
+    const blank = underlineCure(underlined, firstLine);
     if (!known.has(key)) {
       const cure = key === title ? ' If it is the title of the plan, write it with one `#`.' : '';
-      return [
-        { name: 'unknown-heading', key, message: `No plan has the heading "${key}".${cure}` },
-      ];
+      const message = `No plan has the heading "${key}".${cure}${blank}`;
+      return [{ name: 'unknown-heading', key, message }];
     }
     if (names.indexOf(key) !== names.lastIndexOf(key)) {
-      return [{ name: 'repeated-heading', key, message: `The heading "${key}" is repeated.` }];
+      const message = `The heading "${key}" is repeated.${blank}`;
+      return [{ name: 'repeated-heading', key, message }];
     }
     return [];
   });

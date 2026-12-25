@@ -84,6 +84,8 @@ interface Caused {
  * gives. Text that is no such id is not taken for a broken link.
  *
  * `unclosed-block` is a fenced block or a comment without its end.
+ *
+ * `raw-html` is any HTML on a plan's page but a comment.
  */
 export type PlanFileErrorName = (typeof PLAN_FILE_ERROR_NAMES)[number];
 
@@ -102,6 +104,7 @@ export const PLAN_FILE_ERROR_NAMES = [
   'unknown-heading',
   'repeated-heading',
   'unclosed-block',
+  'raw-html',
 ] as const;
 
 /** A fault in one file, before the file is named beside it. */

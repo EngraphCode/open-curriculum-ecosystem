@@ -5,19 +5,19 @@
  * @packageDocumentation
  */
 
-import MarkdownIt, { type Token } from 'markdown-it';
+import type { Token } from 'markdown-it';
 
+import {
+  COMMENT_MARK,
+  htmlPieces,
+  linesBefore,
+  MARKDOWN,
+  readHtml,
+  withoutPieces,
+  type HtmlPiece,
+} from './html-pieces.js';
 import { saysSomething } from './says-something.js';
 
-/** Raw HTML is read, so that it can be told from text. */
-const MARKDOWN = new MarkdownIt({ html: true });
-
-/** A comment of HTML. The first two forms are whole comments too. */
-const COMMENT = /<!--(?:>|->|[\s\S]*?--!?>)/gu;
-/** A tag of HTML, with any `>` in the quotes of its attributes. */
-const TAG = /<[a-z/!?](?:"[^"]*"|'[^']*'|[^'">])*>/giu;
-/** What opens a heading of a level that a page's title and its sections have. */
-const HEADING_TAG = /<h[12](?=[\s/>])/giu;
 /** A box that is ticked, as the first text of an item of a list. */
 const TICKED = /^\[[xX]\]\s/u;
 
@@ -30,6 +30,8 @@ export interface PageHeading {
   /** The first line that is the heading's, and the first after it, counted from 0. */
   readonly from: number;
   readonly to: number;
+  /** Whether a line under it makes it a heading, and no `#` before it. */
+  readonly isUnderlined: boolean;
 }
 
 /** Each line is counted from 0. */
@@ -37,24 +39,32 @@ export interface PageTokens {
   readonly headings: readonly PageHeading[];
   /** The lines on which text starts that a reader sees, headings left out. */
   readonly shownOn: readonly number[];
-  /** The lines on which HTML opens a heading of the first or second level. */
-  readonly htmlHeadingsOn: readonly number[];
-  /** What is left of each line of a block of HTML once its comments are taken out. */
-  readonly withoutComments: ReadonlyMap<number, string>;
+  /** Each line that holds HTML other than a comment, and each block of it by one line. */
+  readonly html: readonly HtmlPlace[];
+  /** The page as it was typed, without its comments. A line of text that held nothing else is gone. */
+  readonly typed: readonly (string | undefined)[];
   /** Each block that is opened and never closed. */
   readonly unclosed: readonly { readonly what: string; readonly line: number }[];
   readonly comments: number;
   readonly tickedBoxes: number;
 }
 
+interface HtmlPlace {
+  readonly line: number;
+  /** Whether a comment opens the block, so that Markdown takes what follows it for HTML. */
+  readonly isAfterComment: boolean;
+}
+
 interface Found extends PageTokens {
   readonly headings: PageHeading[];
   readonly shownOn: number[];
-  readonly htmlHeadingsOn: number[];
-  readonly withoutComments: Map<number, string>;
+  readonly html: HtmlPlace[];
+  readonly typed: (string | undefined)[];
   readonly unclosed: { what: string; line: number }[];
   comments: number;
   tickedBoxes: number;
+  /** How far a line has been read, since the cells of a table share one. */
+  readUpTo: { readonly line: number; readonly column: number };
 }
 
 /** Read a page of Markdown. */
@@ -62,11 +72,12 @@ export function readPageTokens(page: string): PageTokens {
   const found: Found = {
     headings: [],
     shownOn: [],
-    htmlHeadingsOn: [],
-    withoutComments: new Map(),
+    html: [],
+    typed: page.replace(/\n$/u, '').split('\n'),
     unclosed: [],
     comments: 0,
     tickedBoxes: 0,
+    readUpTo: { line: 0, column: 0 },
   };
   const tokens = MARKDOWN.parse(page, {});
   // The cells of a table have no line of their own, and stand on that of their row.
@@ -99,35 +110,44 @@ function shownIn({ type, content }: Token): string {
 }
 
 function readInline({ children, content }: Token, place: Place, found: Found): void {
+  const { line, holder } = place;
   const pieces = children ?? [];
-  for (const piece of pieces.filter(({ type }) => type === 'html_inline')) {
-    readHtml(piece.content, place.line, found);
+  const html = htmlPieces(pieces);
+  for (const { from } of html.filter(({ isComment }) => !isComment)) {
+    found.html.push({ line: line + linesBefore(content, from), isAfterComment: false });
   }
+  takeOutComments(html, { content, line, isCell: isCell(place), isText: true }, found);
   const words = pieces.map(shownIn).join('');
-  if (place.holder?.type === 'heading_open') {
-    found.headings.push(headingOf(place.holder, words, place.line));
+  if (holder?.type === 'heading_open') {
+    found.headings.push(headingOf(holder, words, line));
     return;
   }
   if (saysSomething(words)) {
-    found.shownOn.push(place.line);
+    found.shownOn.push(line);
   }
   found.tickedBoxes += Number(isTicked(content, place));
 }
 
+const isCell = ({ holder }: Place): boolean =>
+  holder?.type === 'td_open' || holder?.type === 'th_open';
+
 const isTicked = (content: string, { around }: Place): boolean =>
   around?.type === 'list_item_open' && TICKED.test(content);
 
-function headingOf({ tag, map }: Token, words: string, line: number): PageHeading {
+function headingOf({ tag, map, markup }: Token, words: string, line: number): PageHeading {
   const [from, to] = map ?? [line, line + 1];
-  return { level: Number(tag.slice(1)), words: words.trim(), from, to };
+  return {
+    level: Number(tag.slice(1)),
+    words: words.trim(),
+    from,
+    to,
+    isUnderlined: !markup.startsWith('#'),
+  };
 }
 
 function readBlock({ type, content, map }: Token, line: number, found: Found): void {
   if (type === 'html_block') {
-    const left = readHtml(content.replace(/\n$/u, ''), line, found);
-    for (const [index, text] of left.split('\n').entries()) {
-      found.withoutComments.set(line + index, text);
-    }
+    readHtmlBlock(content.replace(/\n$/u, ''), line, found);
     return;
   }
   if (type !== 'fence' && type !== 'code_block') {
@@ -147,21 +167,63 @@ function isClosed(content: string, map: Token['map']): boolean {
   return to - from === content.split('\n').length + 1;
 }
 
-/** Read what a piece of HTML shows and hides, and give it without its comments, line for line. */
-function readHtml(html: string, line: number, found: Found): string {
-  const left = html.replaceAll(COMMENT, (comment) => {
-    found.comments += 1;
-    return comment.replaceAll(/[^\n]/gu, '');
-  });
-  if (left.includes('<!--')) {
-    found.unclosed.push({ what: 'comment', line });
-    return left;
+/** Read what a block of HTML shows and hides. */
+function readHtmlBlock(content: string, line: number, found: Found): void {
+  const tokens = readHtml(content);
+  const html = htmlPieces(tokens);
+  const left = withoutPieces(content, html);
+  const open = left.indexOf(COMMENT_MARK);
+  if (open !== -1) {
+    found.unclosed.push({ what: 'comment', line: line + linesBefore(left, open) });
   }
-  for (const { index } of left.matchAll(HEADING_TAG)) {
-    found.htmlHeadingsOn.push(line + left.slice(0, index).split('\n').length - 1);
+  const isAfterComment = content.trimStart().startsWith(COMMENT_MARK);
+  const at = isAfterComment ? otherHtml(content, html, left) : 0;
+  if (at !== -1 && open === -1) {
+    found.html.push({ line: line + linesBefore(content, at), isAfterComment });
   }
-  if (saysSomething(MARKDOWN.utils.unescapeAll(left.replaceAll(TAG, '')))) {
+  if (saysSomething(tokens.map(shownIn).join(''))) {
     found.shownOn.push(line);
   }
-  return left;
+  takeOutComments(html, { content, line, isCell: false, isText: false }, found);
+}
+
+/** Where a block that a comment opens holds other HTML, whole or cut short, or -1. */
+function otherHtml(content: string, html: readonly HtmlPiece[], left: string): number {
+  const other = html.find(({ isComment }) => !isComment);
+  return other?.from ?? (left.includes('<') ? content.length : -1);
+}
+
+/** Some text that the parser gave, and the line of the page on which it starts. */
+interface Source {
+  readonly content: string;
+  readonly line: number;
+  readonly isCell: boolean;
+  readonly isText: boolean;
+}
+
+/** Count the comments of a text, and take them out of the lines as they were typed. */
+function takeOutComments(html: readonly HtmlPiece[], source: Source, found: Found): void {
+  const comments = html.filter(({ isComment }) => isComment);
+  found.comments += comments.length;
+  const kept = withoutPieces(source.content, comments).split('\n');
+  for (const [index, was] of source.content.split('\n').entries()) {
+    takeOut(was, kept[index] ?? '', { ...source, line: source.line + index }, found);
+  }
+}
+
+function takeOut(was: string, kept: string, { line, isCell, isText }: Source, found: Found): void {
+  // In a cell of a table, the parser gives a bar without the backslash that was typed before it.
+  const asTyped = (text: string): string =>
+    isCell ? text.trim().replaceAll('|', String.raw`\|`) : text.trim();
+  const typed = found.typed[line] ?? '';
+  const from = typed.indexOf(
+    asTyped(was),
+    found.readUpTo.line === line ? found.readUpTo.column : 0,
+  );
+  const before = typed.slice(0, Math.max(from, 0)) + asTyped(kept);
+  found.readUpTo = { line, column: before.length };
+  if (was !== kept) {
+    const left = from === -1 ? before : before + typed.slice(from + asTyped(was).length);
+    found.typed[line] = isText && left.trim() === '' ? undefined : left;
+  }
 }

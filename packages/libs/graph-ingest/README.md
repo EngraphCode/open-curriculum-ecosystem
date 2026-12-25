@@ -48,10 +48,12 @@ address given as a context is refused.
   second block that comes after some text is not looked for.
 - **Headings.** A page is read by a Markdown parser, and a heading is what Markdown shows as
   one: with `##`, underlined with `---`, on the line of a list item or in a quotation. In a
-  plan, these are refused: a second heading of the first level, as `repeated-heading`, and a
-  heading in `<h1>` or `<h2>` tags, as `unknown-heading`. Inside another HTML tag, `## Job` is
-  text and no heading. A fenced block or a comment that is never closed is refused, as
-  `unclosed-block`, since it would hide every heading after it.
+  plan, a second heading of the first level is refused, as `repeated-heading`. A fenced block or
+  a comment that is never closed is refused, as `unclosed-block`, since it would hide every heading after it.
+- **HTML.** A plan's page holds none but comments, and any other is refused, as `raw-html`: a tag,
+  a style, a script or an instruction. HTML in a fenced block or in backticks is text. What follows
+  a comment that opens a line is HTML to Markdown, in backticks too. A record may hold any HTML.
+- **Comments on the page** are in no section's text and in no summary.
 - **Empty text.** A section or a summary that shows no letter and no digit is empty: one that
   holds only a comment, a line across the page, a hard space, a picture or lower headings.
 - **Counts.** The page's facts count its ticked boxes and its comments, and the comments of the
