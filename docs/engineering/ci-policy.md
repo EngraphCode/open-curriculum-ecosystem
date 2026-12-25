@@ -4,16 +4,16 @@ This document clarifies what runs in GitHub CI and why.
 
 ## Type Generation (OpenAPI → SDK)
 
-- CI does NOT regenerate types. CI validates that the repo builds using the committed generated artifacts.
-- Local builds may run type generation via the Turbo task graph for fast feedback.
-- If the OpenAPI schema changes, run `pnpm sdk-codegen` locally and commit the changes.
+- CI generates the types, from the committed OpenAPI schema and not from the network: its build step runs `sdk-codegen` and `build`.
+- A local build may generate them too, through the Turbo task graph.
+- The generated files stay in version control. If the OpenAPI schema changes, run `pnpm sdk-codegen` locally and commit the changes.
 
-See ADR-043 (`docs/architecture/architectural-decisions/043-codegen-in-build-and-ci.md`).
+See [ADR-121](../architecture/architectural-decisions/121-quality-gate-surfaces.md) for what runs where, and [ADR-043](../architecture/architectural-decisions/043-codegen-in-build-and-ci.md) for what still holds of the older record.
 
 ## Build
 
 - Local: `pnpm build` may trigger `sdk-codegen` through the graph.
-- CI: `pnpm build --only` is used to avoid regenerating types and to ensure the committed artifacts are valid.
+- CI: `turbo run sdk-codegen build` generates and builds.
 
 ## Tests
 

@@ -34,8 +34,8 @@ New to the repo? Read these five ADRs first for the architectural foundations:
 - [ADR-003: Zod for Runtime Validation](003-zod-for-validation.md)
 - [ADR-004: Abstract Notion SDK Behind Interface](004-no-direct-notion-sdk-usage.md) ← **Deprecated** (workspace removed)
 - [ADR-005: Automatic PII Scrubbing](005-automatic-pii-scrubbing.md)
-- [ADR-006: Cellular Architecture Pattern](006-cellular-architecture-pattern.md)
-- [ADR-007: Accept Current Technical Debt as Architectural Markers](007-accept-current-technical-debt.md)
+- [ADR-006: Cellular Architecture Pattern](006-cellular-architecture-pattern.md) ← **Superseded in part by [ADR-040](040-neutral-architecture-and-identity-allowlist.md)**
+- [ADR-007: Accept Current Technical Debt as Architectural Markers](007-accept-current-technical-debt.md) ← **Superseded by [No Warning Toleration](../../../.agent/rules/no-warning-toleration.md)**
 - [ADR-008: Ecosystem Architecture Vision](008-ecosystem-architecture-vision.md)
 - [ADR-009: Mathematical Foundation for Architecture](009-mathematical-foundation-for-architecture.md)
 - [ADR-010: Use tsup for Bundling](010-tsup-for-bundling.md)
@@ -46,7 +46,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
 - [ADR-015: Node.js 24.x Requirement](015-node-24-minimum.md)
 - [ADR-016: Use dotenv for Environment Configuration](016-dotenv-for-configuration.md) ← **Superseded** by ADR-116
 - [ADR-017: Use Consola for Logging](017-consola-for-logging.md)
-- [ADR-018: Complete Biological Architecture](018-complete-biological-architecture.md)
+- [ADR-018: Complete Biological Architecture](018-complete-biological-architecture.md) ← **Superseded in part by [ADR-041](041-workspace-structure-option-a.md)**
 - [ADR-019: Domain-Driven File Splitting](019-domain-driven-file-splitting.md)
 - ADR-020: Biological Architecture Pattern (`../../archive/architecture/architectural-decisions/020-biological-architecture.md`) ← **Archived** (Greek ecosystem deprecated)
 - ADR-021: Genotype/Phenotype/Chorai (`../../archive/architecture/architectural-decisions/021-genotype-phenotype-chorai.md`) ← **Archived** (Greek ecosystem deprecated)
@@ -56,7 +56,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
 - [ADR-025: Erasable Syntax Only](025-erasable-syntax-only.md)
 - [ADR-026: OpenAPI Code Generation Strategy](026-openapi-code-generation-strategy.md)
 - [ADR-027: Runtime Isolation Strategy (Updated: Node.js-only SDK)](027-runtime-isolation-strategy.md)
-- [ADR-028: Zod Validation Deferral](028-zod-validation-deferral.md)
+- [ADR-028: Zod Validation Deferral](028-zod-validation-deferral.md) ← **Superseded in part by [principles.md](../../../.agent/directives/principles.md)**
 - [ADR-029: No Manual API Data Structures in MCP](029-no-manual-api-data.md)
 - [ADR-030: SDK as Single Source of Truth](030-sdk-single-source-truth.md)
 - [ADR-031: Generation-Time Extraction](031-generation-time-extraction.md)
@@ -69,8 +69,8 @@ New to the repo? Read these five ADRs first for the architectural foundations:
 - [ADR-038: Compilation Time Revolution](038-compilation-time-revolution.md)
 - [ADR-040: Neutral Architecture and Identity Allowlist](040-neutral-architecture-and-identity-allowlist.md)
 - [ADR-041: Workspace Structure Option A](041-workspace-structure-option-a.md)
-- [ADR-042: Runtime Adapters Folder](042-runtime-adapters-folder.md)
-- [ADR-043: Codegen in Build and CI](043-codegen-in-build-and-ci.md)
+- [ADR-042: Runtime Adapters Folder](042-runtime-adapters-folder.md) ← **Superseded in part by [ADR-041](041-workspace-structure-option-a.md)**
+- [ADR-043: Codegen in Build and CI](043-codegen-in-build-and-ci.md) ← **Superseded in part by [ADR-121](121-quality-gate-surfaces.md)**
 - [ADR-044: NL Delegates to Structured Search and Caching Ownership](044-nl-delegates-to-structured-search-and-caching-ownership.md) ← **Superseded by [ADR-107](107-deterministic-sdk-nl-in-mcp-boundary.md)**
 - [ADR-045: Hybrid Theming Bridge for Oak Components](045-hybrid-theming-bridge-for-oak-components.md) ← **Superseded by [ADR-151](151-mcp-app-styling-independence.md)**
 - [ADR-046: OpenAI Connector Facades in Streamable HTTP](046-openai-connector-facades-in-streamable-http.md) ← **Superseded by [ADR-141](141-mcp-apps-standard-primary.md)**
@@ -89,7 +89,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
 - [ADR-059: Knowledge Graph for Agent Context](059-knowledge-graph-for-agent-context.md)
 - [ADR-060: Agent Support Tool Metadata System](060-agent-support-metadata-system.md)
 - [ADR-061: Widget Call-to-Action System](061-widget-cta-system.md) _(superseded)_
-- [ADR-062: Knowledge Graph SVG Visualization](062-knowledge-graph-svg-visualization.md)
+- [ADR-062: Knowledge Graph SVG Visualization](062-knowledge-graph-svg-visualization.md) ← **Deprecated**
 - [ADR-063: SDK Domain Synonyms Source of Truth](063-sdk-domain-synonyms-source-of-truth.md)
 - [ADR-064: Elasticsearch Index Mapping Organization](064-elasticsearch-mapping-organization.md) ← **Superseded by [ADR-067](067-sdk-generated-elasticsearch-mappings.md)**
 - [ADR-065: Turbo Task Dependencies](065-turbo-task-dependencies.md)
@@ -455,6 +455,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   `*.plan.md` nodes, and a plan under `.agent/plans/tiers/` is governed by the
   shapes and rule queries in `.agent/ontologies/planning/`)
 - [ADR-217: Server-rendered HTML in the MCP app](217-server-rendered-html-in-the-mcp-app.md)
+  ← **Superseded in part by [static-content.ts](../../../apps/oak-curriculum-mcp-streamable-http/src/app/static-content.ts)**
   (React rendered to static markup; the design system delivered as app-served
   static assets under a closure-tested manifest; served-surface claims derived
   at render time; optional affordances as declared flags whose machinery ships
@@ -593,7 +594,7 @@ For understanding the agentic engineering practice:
 - **[ADR-148](148-design-token-architecture.md)** - Design token architecture: DTCG JSON source, three-tier model, CSS custom properties output, `packages/design/` location (§Source Format superseded in part by ADR-213)
 - **[ADR-149](149-frontend-specialist-expert-gateway-cluster.md)** - Frontend specialist expert gateway cluster: accessibility-expert, design-system-expert, react-component-expert cohort with MCP boundary rule
 - **[ADR-151](151-mcp-app-styling-independence.md)** - MCP App styling independence: CSS custom properties over styled-components, self-contained HTML resources, host theme composition
-- **[ADR-217](217-server-rendered-html-in-the-mcp-app.md)** - Server-rendered HTML in the MCP app: React static markup, design system as app-served assets under a closure-tested manifest, derived served-surface claims, flagged affordances whose machinery ships with their control
+- **[ADR-217](217-server-rendered-html-in-the-mcp-app.md)** - Server-rendered HTML in the MCP app: React static markup, design system as app-served assets under a closure-tested manifest, derived served-surface claims, flagged affordances whose machinery ships with their control ← **Superseded in part by [static-content.ts](../../../apps/oak-curriculum-mcp-streamable-http/src/app/static-content.ts)**
 - **[ADR-165](165-agent-work-practice-phenotype-boundary.md)** - Agent work Practice phenotype boundary: local implementation surfaces for PDR-035 agent-work authority
 
 For understanding semantic search and Elastic-native AI/ML approach:
@@ -643,9 +644,9 @@ For historical context on dense vector evaluation (superseded):
 For understanding the now deprecated and removed biological architecture:
 
 - **ADR-020 (`../../archive/architecture/architectural-decisions/020-biological-architecture.md`)** - Current biological architecture with Greek nomenclature
-- **[ADR-018](018-complete-biological-architecture.md)** - Evolution to complete biological model
+- **[ADR-018](018-complete-biological-architecture.md)** - Evolution to complete biological model ← **Superseded in part by [ADR-041](041-workspace-structure-option-a.md)**
 - **[ADR-009](009-mathematical-foundation-for-architecture.md)** - Mathematical grounding from complex systems theory
-- **[ADR-006](006-cellular-architecture-pattern.md)** - Original cellular architecture inspiration
+- **[ADR-006](006-cellular-architecture-pattern.md)** - Original cellular architecture inspiration ← **Superseded in part by [ADR-040](040-neutral-architecture-and-identity-allowlist.md)**
 
 ## About ADRs
 

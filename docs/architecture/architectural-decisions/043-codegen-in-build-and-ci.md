@@ -1,6 +1,12 @@
 # ADR-043: Type Generation in Build and CI
 
-Status: Accepted
+> **Superseded in part**, 25 December 2026. The ban on generating types in CI, and the
+> committed generated files as the source of CI builds, no longer hold:
+> [ADR-121](121-quality-gate-surfaces.md) took their place. Three parts still hold: a
+> local build may generate types; the generated files stay in version control; and CI
+> generates from the committed schema, not the network.
+
+Status: Superseded in part by [ADR-121](121-quality-gate-surfaces.md)
 Date: 2025-09-12
 
 ## Context
