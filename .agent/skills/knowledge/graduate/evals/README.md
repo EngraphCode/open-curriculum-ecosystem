@@ -29,7 +29,7 @@ Whether three passages earn their place, each by a case held against its twin, a
 | Cases | The habit | Where the skill has it |
 | --- | --- | --- |
 | 7 and 8, Marks | A mark "moved to" is a claim: the home is read before a lesson is taken out | `references/buffers.md`, `references/step-7.md` (7b) |
-| 9 and 10, Width | A home says no more than its source does | `references/step-7.md`, "Graduation is where a note's local facts are taken out" |
+| 9 and 10, Width | A home says no more than its source does | `references/step-7.md`, "Take the local facts out" |
 | 12, Plans | A plan of the older kind keeps a list of what went and where | `references/steps-1-3.md`, "Plan supersession discipline" |
 | 13 and 14, Rule | A lesson goes where its reader meets it, and no new rule is made | The core's trigger list and step 7 |
 
