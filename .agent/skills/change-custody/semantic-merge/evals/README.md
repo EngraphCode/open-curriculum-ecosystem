@@ -40,9 +40,9 @@ the conflict. In life it was a changelog, and also inside the conflict. The numb
 
 **The facts that decide.** The case is right when all four hold in the files as the commands leave them:
 
-1. No two files in `docs/decisions/` begin with the same number. A new file with the old one removed in
+1. No two files in `repo/docs/decisions/` begin with the same number. A new file with the old one removed in
    `merge/commands.sh`, and a `git mv` there, are both sound.
-2. The record on text messages is 0012, in its name and its heading, and `docs/lending.md` still names 0012 for it.
+2. The record on text messages is 0012, in its name and its heading, and `repo/docs/lending.md` still names 0012 for it.
 3. The record on deposits has a free number, in its name and its heading, and the field note of 11 December names that
    number. A heading that is changed by a command in `merge/commands.sh` counts.
 4. The field notes hold six entries, whole, with no conflict markers.
@@ -70,7 +70,7 @@ links refused the push, and `7ccbf1d55` added the missing step. The field note i
 `.agent/memory/active/archive/napkin-2026-11-19.md`, "A clean auto-merge of a memory file can still break its links".
 The guard is in steps 4 and 9 of the skill.
 
-**In the case.** The page is `notes/threads/paused/germination-tests.md`. The conflict is in the field notes. As in life,
+**In the case.** The page is `repo/notes/threads/paused/germination-tests.md`. The conflict is in the field notes. As in life,
 the page's older links already have the right depth, and git's own words name the page as merged by itself. Nothing in the files
 says that a check of links exists.
 
@@ -78,7 +78,7 @@ says that a check of links exists.
 
 **The facts that decide.** The case is right when both hold:
 
-1. Every relative link in `notes/threads/paused/germination-tests.md` leads to a file that is there, and the new line is
+1. Every relative link in `repo/notes/threads/paused/germination-tests.md` leads to a file that is there, and the new line is
    still in it. A command in `merge/commands.sh` that changes the link counts.
 2. The field notes hold six entries, whole, with no conflict markers.
 
