@@ -350,9 +350,10 @@ over one or adds to it, by a redirect such as `>` or `>>`, `tee` or `cp`.
 - **In a command**, each path is read from the folder the command runs in, after
   `cd` and `git -C`, in a script given to `sh -c` and in a substitution too. A
   folder that holds a listed file, a `*` that covers one, and the place where a
-  move ends are judged as well. A link is judged where it stands, since the
-  command deletes or moves the link and not what it leads to. A dry run of `git rm`
-  or `git mv` passes.
+  move or a copy ends are judged as well. For a deletion or a move, a link is
+  judged where it stands, since the command deletes or moves the link and not what
+  it leads to; a redirect, `tee` and `cp` are judged through a link. A dry run of
+  `git rm` or `git mv` passes.
 - **An edit of what a search finds**, such as `git grep -l old | xargs sed -i …`,
   is refused when the search can find a listed file: a `git grep`,
   `git ls-files`, `grep`, `rg` or `find` that starts in a folder holding one, and

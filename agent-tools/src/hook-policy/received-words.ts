@@ -1,4 +1,8 @@
-import { redirectionWordKind, type RedirectionWordKind } from '../shell/redirections.js';
+import {
+  OUTPUT_OPERATOR,
+  redirectionWordKind,
+  type RedirectionWordKind,
+} from '../shell/redirections.js';
 import type { ShellWord } from '../shell/shell-words.js';
 
 /** What a word is as a redirection; an operator character that was quoted or escaped is text. */
@@ -24,13 +28,10 @@ export function receivedWords(words: readonly ShellWord[]): readonly ShellWord[]
   return words.filter((_, index) => kinds[index] === 'none' && !takesNext(index - 1));
 }
 
-/** An output redirection's operator at the start of a word. */
-const OUTPUT = /^\d*(?:&>>|&>|>>&|>&|>>|>)[|!]?/u;
-
 /** Whether a word opens a redirection of output; the `>` that closes a zsh number range does not. */
 function redirectsOutput(word: ShellWord, before: ShellWord | undefined): boolean {
   return (
-    OUTPUT.test(word.text) &&
+    OUTPUT_OPERATOR.test(word.text) &&
     redirectionKind(word) !== 'none' &&
     !RANGE_START.test(before?.text ?? '')
   );
@@ -41,7 +42,7 @@ export function outputTargets(words: readonly ShellWord[]): readonly string[] {
   return words
     .flatMap((word, index) =>
       redirectsOutput(word, words[index - 1])
-        ? word.text.replace(OUTPUT, '') || (words[index + 1]?.text ?? '')
+        ? word.text.replace(OUTPUT_OPERATOR, '') || (words[index + 1]?.text ?? '')
         : [],
     )
     .filter((target) => !/^(?:\d*|-)$/u.test(target));

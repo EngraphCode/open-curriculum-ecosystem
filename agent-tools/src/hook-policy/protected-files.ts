@@ -28,7 +28,7 @@ import { diskRepositoryProbe, type RepositoryProbe } from './repository-probe.js
 type FileAct =
   /** It writes the file there, through a link. */
   | 'write'
-  /** The same, by a command; a link that leads nowhere is judged by its own name. */
+  /** The same, by a redirect, `tee` or `cp`; a link that leads nowhere is judged by its own name. */
   | 'overwrite'
   /** It deletes or moves what stands there, a link itself included, and a folder with all it holds. */
   | 'remove'
