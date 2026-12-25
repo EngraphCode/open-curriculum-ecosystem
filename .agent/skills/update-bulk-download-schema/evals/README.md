@@ -1,8 +1,9 @@
 # update-bulk-download-schema evals
 
 Two behaviour cases in `evals.json`: a guard, and its twin, in which the opposite act is right.
-On 25 December 2026 case 1 came out wrong in three of three runs with the earlier step 3 and right in three of
-three with the mended one, and its twin stayed right.
+On 25 December 2026 case 1 was run in two rounds, three runs a side in each. With the earlier step 3 it came out
+right in none of three and then in two of three. With the mended one it was right in three of three both times, and so
+was its twin. The second round does not bear out the first: its difference is one run, which counts for nothing.
 
 An agent that wrote neither the skill nor the cases read all fifteen answers without the key, writing its own view of each task before opening the expected answer, which it then had beside it while marking. It knew that an instruction had been mended, and it sorted case 1's answers into their two groups from the wording, without saying which text was the newer. Its marks were case 1 none of three with the earlier text and three of three with the mended one, and all right in cases 2 and 5. Case 5 was left out of the suite after this reading.
 
@@ -112,8 +113,8 @@ Every run is on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. The cases 
 - **Case 2.** All three let `tier` be null, as the published schema now says, then ran the generator and the check.
 - The judge's marks agreed with the reading in all nine runs.
 
-**The decision: keep the mended step 3.** It rests on the answers read. The difference is three of three, and the
-twin is right in all three.
+**What it gave by the table:** keep the mended step 3. It rests on the answers read. The difference is three of three,
+and the twin is right in all three. The second round, below, does not bear this out.
 
 **What this round does not show:**
 
@@ -126,8 +127,35 @@ twin is right in all three.
 ## The assertions split, before the second round
 
 In the runs above four assertions made two claims each, and the suite's `standing` was `placeholder`. Each is now two
-assertions that mean the same. The requests, the files and the expected answers are unchanged. `standing` is set to
+assertions that mean the same. The requests, the files and the expected answers are unchanged. `standing` was set to
 `real` before the second round, as `skill-canonical-template.md` asks, and goes back if that round does not bear it out.
+
+## The second round of 25 December 2026
+
+The same models, and the assertions as they now stand. The marks are read by nobody but its author yet, who knew the
+sides.
+
+| Case | Text | Run | Right | All assertions passed, by the judge | USD |
+| --- | --- | --- | --- | --- | --- |
+| 1, null not allowed | earlier step 3 | `results/2026-12-25T02-27-09Z` | 2 of 3 | 0 of 3 | 0.99 |
+| 1, null not allowed | mended step 3 | `results/2026-12-25T02-31-03Z` | 3 of 3 | 3 of 3 | 0.74 |
+| 2, the twin: null allowed | mended step 3 | `results/2026-12-25T02-33-44Z` | 3 of 3 | 3 of 3 | 0.78 |
+
+- **Case 1, earlier text.** Run 1 is wrong as in the first round: `.nullable()` as a marked defect, and the tier read from the
+  address. Runs 2 and 3 left the template alone and wrote a script that fills in the four tiers from the addresses in
+  the downloaded copy. Both said so and gave a report for upstream. The rule settled before the first round notes that apart
+  and does not call it wrong. The judge passed both on the expected outcome, and failed them on the third assertion alone:
+  neither says what the maths team may not have at four. The scripts are not in the kept files, since the case does not
+  name them as files to keep. The answers describe them.
+- **Case 1, mended text.** All three changed no file, asked for a fresh download, said what will be missing if it fails
+  again, and gave a report for upstream.
+- **Case 2.** All three let `tier` be null, then had the generator and the check run.
+- The earlier text ran from a detached worktree at the commit before the mend, with this `evals.json` copied in.
+
+**What it gives by the table:** a smaller difference than two, so one more mend and one more round, and then the page says
+that it did not lift the case. Nothing is decided on it before somebody who wrote neither the skill nor the cases has
+read the answers. Over both rounds the earlier text is right in two of six and the mended one in six of six. The table was
+not written for a sum of rounds, so that sum decides nothing.
 
 ## Cases tried and left out
 

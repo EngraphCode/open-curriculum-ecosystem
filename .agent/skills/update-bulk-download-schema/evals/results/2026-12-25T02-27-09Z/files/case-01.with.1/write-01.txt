@@ -1,0 +1,71 @@
+/**
+ * Template strings for bulk schema generation (part 3).
+ *
+ * @remarks
+ * Contains unit-related Zod schema code templates. `generate:bulk` writes them to
+ * `src/types/generated/bulk/bulk-schemas.ts`.
+ */
+
+/** Unit schemas template */
+export const UNIT_TEMPLATE = `
+/** Schema for thread reference within a unit. */
+export const unitThreadSchema = z
+  .object({
+    slug: z.string(),
+    order: z.number(),
+    title: z.string(),
+  })
+  .strict();
+
+/** Schema for lesson reference within a unit. */
+export const unitLessonSchema = z
+  .object({
+    lessonSlug: z.string(),
+    lessonTitle: z.string(),
+    lessonOrder: z.number(),
+    state: z.string(),
+  })
+  .strict();
+
+/** Schema for the tier reference on a KS4 unit. */
+export const tierSchema = z
+  .object({
+    tierSlug: z.string(),
+    tierTitle: z.string(),
+  })
+  .strict();
+
+/** Tier reference type */
+export type Tier = z.infer<typeof tierSchema>;
+
+/** Schema for unit records in bulk download sequence array. */
+export const unitSchema = z
+  .object({
+    unitSlug: z.string(),
+    unitTitle: z.string(),
+    canonicalUrl: z.string(),
+    subjectSlug: z.string(),
+    threads: z.array(unitThreadSchema),
+    priorKnowledgeRequirements: z.array(z.string()),
+    nationalCurriculumContent: z.array(z.string()),
+    description: z.string(),
+    yearSlug: z.string(),
+    year: z.union([z.number(), z.literal('All years')]),
+    keyStageSlug: z.string(),
+    whyThisWhyNow: z.string().optional(),
+    unitLessons: z.array(unitLessonSchema),
+
+    // KS4 / unit-variant fields (secondary files only)
+    // Upstream defect: the published schema does not allow a null tier, but the data has some.
+    // Null does not mean "both tiers", as a missing tier does. Remove .nullable() once fixed.
+    // Report: code-generation/typegen/bulk/upstream-defect-null-tier.md
+    tier: tierSchema.nullable().optional(),
+    pathway: z.string().optional(),
+    pathwaySlug: z.string().optional(),
+    unitOptionGroup: z.string().optional(),
+  })
+  .strict();
+
+/** Parsed unit type */
+export type Unit = z.infer<typeof unitSchema>;
+`;
