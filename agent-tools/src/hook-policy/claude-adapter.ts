@@ -11,6 +11,7 @@ import { REPO_ROOT } from './policy-loader.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
 import { subagentEditRefusal, subagentCommandRefusal } from './subagent-refusal.js';
 import type { ScopedContentBlockGroup } from './types.js';
+import { notingUnjudgedKinds } from './unjudged-kinds.js';
 
 /**
  * The three production PreToolUse routes for the Claude hook contract (which
@@ -111,7 +112,7 @@ async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDec
   });
   const refusal =
     decision.kind === 'allow' ? await subagentCommandRefusal(command, folder, context) : undefined;
-  return refusal ?? decision;
+  return refusal ?? notingUnjudgedKinds(decision, context, REPO_ROOT);
 }
 
 /**

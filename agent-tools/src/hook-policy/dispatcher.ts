@@ -12,6 +12,7 @@ import {
 import { primaryCheckoutOf, type PrimaryCheckout } from './primary-checkout.js';
 import { protectedFileTest, type FindProtected } from './protected-files.js';
 import { otherRepositoryTest } from './repository-identity.js';
+import { diskTellOnce, type TellOnce } from './unjudged-kinds.js';
 import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
 
 /**
@@ -57,6 +58,8 @@ export interface PolicyRouteContext {
   readonly primaryCheckout: PrimaryCheckout;
   /** The repositories that the clone closes for writes (disk by default). */
   readonly closedRepositories: ClosedRepositories;
+  /** Whether the kinds that this build does not know are still to be told (a marker on disk by default). */
+  readonly tellOnce: TellOnce;
   /** Whether a checkout's hooks are installed (disk by default). */
   readonly checkoutHooks: CheckoutHooks;
 }
@@ -110,6 +113,7 @@ export interface RunPreToolUseDispatchOptions {
   readonly findProtected?: FindProtected;
   readonly primaryCheckout?: PrimaryCheckout;
   readonly closedRepositories?: ClosedRepositories;
+  readonly tellOnce?: TellOnce;
   readonly checkoutHooks?: CheckoutHooks;
   readonly loadSnapshot?: (policyUrl: URL) => Promise<PolicySnapshot>;
 }
@@ -120,6 +124,15 @@ function streamDefaults(options: RunPreToolUseDispatchOptions) {
     stdin: options.stdin ?? process.stdin,
     stdout: options.stdout ?? process.stdout,
     stderr: options.stderr ?? process.stderr,
+  };
+}
+
+/** Where the policy is read from, and what is told of it. */
+function policyDefaults(options: RunPreToolUseDispatchOptions) {
+  return {
+    policyUrl: options.policyUrl ?? POLICY_URL,
+    loadSnapshot: options.loadSnapshot ?? loadPolicySnapshot,
+    tellOnce: options.tellOnce ?? diskTellOnce(REPO_ROOT),
   };
 }
 
@@ -138,8 +151,8 @@ function checkoutDefaults(options: RunPreToolUseDispatchOptions) {
 function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
   return {
     ...streamDefaults(options),
+    ...policyDefaults(options),
     ...checkoutDefaults(options),
-    policyUrl: options.policyUrl ?? POLICY_URL,
     bashPatterns: options.bashPatterns,
     contentPatterns: options.contentPatterns,
     scopedBlocks: options.scopedBlocks,
@@ -147,7 +160,6 @@ function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
       options.readPriorContent ?? priorContentReader(diskPriorReadEdge, REQUEST_READ_BUDGET),
     isInOtherRepository: options.isInOtherRepository ?? otherRepositoryTest(REPO_ROOT),
     findProtected: options.findProtected ?? protectedFileTest(REPO_ROOT),
-    loadSnapshot: options.loadSnapshot ?? loadPolicySnapshot,
   };
 }
 
@@ -226,6 +238,7 @@ export async function dispatchPreToolUse(
       findProtected: seams.findProtected,
       primaryCheckout: seams.primaryCheckout,
       closedRepositories: seams.closedRepositories,
+      tellOnce: seams.tellOnce,
       checkoutHooks: seams.checkoutHooks,
     });
     render(decision, seams.stdout, seams.stderr);

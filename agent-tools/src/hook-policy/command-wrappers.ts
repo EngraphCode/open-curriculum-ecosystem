@@ -25,6 +25,7 @@ export const WRAPPERS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
     ['time', '-f -o'],
     ['timeout', '-k --kill-after -s --signal'],
     ['gtimeout', '-k --kill-after -s --signal'],
+    ['lockf', '-t'],
     ['nice', '-n --adjustment'],
     ['stdbuf', '-i -o -e'],
     ['caffeinate', '-t -w'],
@@ -34,8 +35,8 @@ export const WRAPPERS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
   ].map(([name, options]) => [name, new Set(options.split(' '))]),
 );
 
-/** The wrappers whose first operand is their own (`timeout 60 gh …`). */
-export const TAKES_OPERAND: ReadonlySet<string> = new Set(['timeout', 'gtimeout']);
+/** The wrappers whose first operand is their own (`timeout 60 gh …`, `lockf a.lock gh …`). */
+export const TAKES_OPERAND: ReadonlySet<string> = new Set(['timeout', 'gtimeout', 'lockf']);
 
 /** Whether a word is `gh` itself, or stands before a command. */
 export function namesCommand(text: string): boolean {
