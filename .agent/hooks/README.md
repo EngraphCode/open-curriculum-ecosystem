@@ -231,11 +231,24 @@ Failure semantics:
   wrappers such as `env` and `xargs`. Nothing is refused in a clone with no
   `.github/merge-bot.json` at its primary checkout, which has no bot to write
   as. The pattern is a label, which an older build finds in no command.
+- `gh-closed-write` — a `gh` command that writes to a repository that this clone
+  closes for writes, whatever token it carries. The list is the clone's own, in
+  `.github/closed-repositories.json` at its primary checkout, which is not
+  tracked; the template is `.github/closed-repositories.json.example`. With no
+  file, or no list in it, nothing is refused. Where the file cannot be read or is
+  malformed, nothing is refused either, and the guard says so on each `gh` write. The
+  repository is read from `--repo`, `GH_REPO`, a GitHub address given to a `pr`,
+  `issue` or `repo` command, or the path of a `gh api` request, in any letter
+  case. A write that names none is refused where the clone it runs in has a remote
+  for a closed repository. A review is a write here. The bot's `merge-bot gh` and
+  `merge-bot mint-token` are read by their `--repo`. Every listed read passes, and
+  so does a write to any other repository. The pattern is a label, which an older
+  build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable
-(`chmod`), the `argv`, `invocation`, `env-file-print`, `hooks-path-change` and
-`gh-owner-write` entries also read all of the line's text as commands: quoted strings,
+(`chmod`), the `argv`, `invocation`, `env-file-print`, `hooks-path-change`,
+`gh-owner-write` and `gh-closed-write` entries also read all of the line's text as commands: quoted strings,
 here-strings and here-document bodies. So a script on a shell's standard input
 is refused as the same command typed plainly is, and so is a script written to
 a file and, in the same line, run by a shell or made executable.
@@ -411,7 +424,7 @@ has no effect.
 
 A guard answers in one of two ways when it runs cleanly, both with exit 0. A
 refusal is one JSON line on stdout with `permissionDecision: "deny"` and its
-reason. A pass leaves stdout empty: it makes no permission decision, so the
+reason. A pass leaves stdout empty, unless it carries a note: it makes no permission decision, so the
 host's own rules, prompt and automatic check apply. A pass also writes
 `[hook-policy] no policy match` to stderr, as a sign that the guard ran. Claude
 Code shows that line to neither the person nor the agent; it keeps it in its debug

@@ -1,3 +1,4 @@
+import { closedRepositoriesOf, type ClosedRepositories } from './closed-repositories.js';
 import type { PolicyDecision } from './evaluate.js';
 import { parseHookInput, readStreamText } from './hook-input.js';
 import { POLICY_URL, REPO_ROOT } from './policy-loader.js';
@@ -31,7 +32,7 @@ import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
  * payload, the injected policy sections (which win over the snapshot), the
  * memoised snapshot accessor for un-injected sections, the prior-content
  * reader for Write payloads, the tests for a file in another repository and for one
- * that no subagent changes, and the clone's primary checkout.
+ * that no subagent changes, the clone's primary checkout, and the repositories it closes for writes.
  */
 export interface PolicyRouteContext {
   /** The parsed hook stdin payload. */
@@ -52,6 +53,8 @@ export interface PolicyRouteContext {
   readonly findProtected: FindProtected;
   /** The clone's primary checkout, whose branch the bash route keeps (disk by default). */
   readonly primaryCheckout: PrimaryCheckout;
+  /** The repositories that the clone closes for writes (disk by default). */
+  readonly closedRepositories: ClosedRepositories;
 }
 
 /**
@@ -102,6 +105,7 @@ export interface RunPreToolUseDispatchOptions {
   readonly isInOtherRepository?: (filePath: string) => boolean;
   readonly findProtected?: FindProtected;
   readonly primaryCheckout?: PrimaryCheckout;
+  readonly closedRepositories?: ClosedRepositories;
   readonly loadSnapshot?: (policyUrl: URL) => Promise<PolicySnapshot>;
 }
 
@@ -129,6 +133,7 @@ function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
     isInOtherRepository: options.isInOtherRepository ?? otherRepositoryTest(REPO_ROOT),
     findProtected: options.findProtected ?? protectedFileTest(REPO_ROOT),
     primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
+    closedRepositories: options.closedRepositories ?? closedRepositoriesOf(REPO_ROOT),
     loadSnapshot: options.loadSnapshot ?? loadPolicySnapshot,
   };
 }
@@ -207,6 +212,7 @@ export async function dispatchPreToolUse(
       isInOtherRepository: seams.isInOtherRepository,
       findProtected: seams.findProtected,
       primaryCheckout: seams.primaryCheckout,
+      closedRepositories: seams.closedRepositories,
     });
     render(decision, seams.stdout, seams.stderr);
     return { exitCode: 0 };

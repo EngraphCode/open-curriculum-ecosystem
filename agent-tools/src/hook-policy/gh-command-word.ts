@@ -1,3 +1,4 @@
+import { KEYWORDS, namesCommand, TAKES_OPERAND, WRAPPERS } from './command-wrappers.js';
 import {
   followAssignment,
   isUnreadMint,
@@ -9,9 +10,9 @@ import { basename } from '../shell/interpreter-script.js';
 import type { ShellWord } from '../shell/shell-words.js';
 
 /**
- * The command word of one simple command, and whether a `GH_TOKEN` reaches it:
- * the shell keywords, assignments and wrapper commands before it are stepped
- * past, and what they do to the token is followed.
+ * The command word of one simple command, and whether a `GH_TOKEN`, and which
+ * `GH_REPO`, reaches it: the shell keywords, assignments and wrapper commands
+ * before it are stepped past, and what they do to the two is followed.
  *
  * @packageDocumentation
  */
@@ -23,6 +24,8 @@ export interface CommandWord {
   readonly args: readonly ShellWord[];
   /** Whether a token reaches the command. */
   readonly token: boolean;
+  /** The `GH_REPO` that reaches the command; empty for none. */
+  readonly repository: string;
   /** Whether a wrapper adds words of its own to the command (`xargs`). */
   readonly appendsArgs: boolean;
 }
@@ -31,46 +34,18 @@ export interface CommandWord {
 export interface ShellState {
   /** Whether a token is exported. */
   readonly exported: boolean;
+  /** The `GH_REPO` that is exported; empty for none. */
+  readonly repository: string;
   readonly names: MintedNames;
   readonly reading: LineReading;
 }
 
-const KEYWORDS: ReadonlySet<string> = new Set(
-  'if then elif else while until do { ! coproc'.split(' '),
-);
-
-/** The commands that run the command after their options, each with the options whose value is the next word. */
-const WRAPPERS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
-  [
-    ['env', '-u --unset -C --chdir -P'],
-    ['command', ''],
-    ['noglob', ''],
-    ['builtin', ''],
-    ['exec', '-a'],
-    ['nohup', ''],
-    ['setsid', ''],
-    ['time', '-f -o'],
-    ['timeout', '-k --kill-after -s --signal'],
-    ['gtimeout', '-k --kill-after -s --signal'],
-    ['nice', '-n --adjustment'],
-    ['stdbuf', '-i -o -e'],
-    ['caffeinate', '-t -w'],
-    ['sudo', '-u --user -g --group -h --host -p --prompt -C -D --chdir -R -T'],
-    ['doas', '-u -C'],
-    ['xargs', '-I -J -E -L -n -P -R -S -s -a -d --max-args --max-procs --max-lines --arg-file'],
-  ].map(([name, options]) => [name, new Set(options.split(' '))]),
-);
-
-/** The wrappers whose first operand is their own (`timeout 60 gh …`). */
-const TAKES_OPERAND: ReadonlySet<string> = new Set(['timeout', 'gtimeout']);
-/** The commands whose operands are assignments. */
-const DECLARES: ReadonlySet<string> = new Set('export declare typeset local readonly'.split(' '));
 const FIND_RUNS = /^-(?:exec|ok)(?:dir)?$/u;
 const ASSIGNMENT = /^[A-Za-z_]\w*\+?=/u;
 const TOKEN_ASSIGNMENT = 'GH_TOKEN=';
-/** `env`'s options that keep the token from the command. */
+const REPOSITORY_ASSIGNMENT = 'GH_REPO=';
+/** `env`'s options that keep every variable from the command. */
 const CLEARS_ENVIRONMENT = /^(?:-|-[a-zA-Z]*i|--ignore-environment)$/u;
-const UNSETS_TOKEN = /^(?:-u|--unset=)GH_TOKEN$/u;
 
 /** Words, and the state of the line they stand in. */
 interface ReadWords extends ShellState {
@@ -80,6 +55,7 @@ interface ReadWords extends ShellState {
 interface Cursor extends ReadWords {
   at: number;
   token: boolean;
+  repository: string;
   appendsArgs: boolean;
   /** The last wrapper stepped past; empty for none. */
   wrapper: string;
@@ -91,11 +67,6 @@ function wordAt({ words }: ReadWords, at: number): string {
 
 function textAt(cursor: Cursor): string {
   return wordAt(cursor, cursor.at);
-}
-
-function namesCommand(text: string): boolean {
-  const name = basename(text);
-  return name === 'gh' || KEYWORDS.has(text) || WRAPPERS.has(name);
 }
 
 /**
@@ -114,20 +85,24 @@ function isSplitValue(line: ReadWords, at: number): boolean {
   );
 }
 
+/** The value that the assignment at `at` gives. */
+export function valueAt(line: ReadWords, at: number): string {
+  const text = wordAt(line, at);
+  return isSplitValue(line, at + 1) ? wordAt(line, at + 1) : text.slice(text.indexOf('=') + 1);
+}
+
 /**
  * Whether the assignment at `at` gives a token. A value that a command
  * substitution gives, there or in a variable whose length is not read since,
  * is none: a failed mint leaves it empty, and `gh` then falls back to the
  * stored credential.
  */
-function givesToken(line: ReadWords, at: number): boolean {
+export function givesToken(line: ReadWords, at: number): boolean {
   const word = line.words[at];
   if (word === undefined || word.nested.length > 0) {
     return false;
   }
-  const value = isSplitValue(line, at + 1)
-    ? wordAt(line, at + 1)
-    : word.text.slice(TOKEN_ASSIGNMENT.length);
+  const value = valueAt(line, at);
   return value !== '' && !isUnreadMint(line.names, value, line.reading);
 }
 
@@ -135,19 +110,28 @@ function stepAssignment(cursor: Cursor): void {
   if (textAt(cursor).startsWith(TOKEN_ASSIGNMENT)) {
     cursor.token = givesToken(cursor, cursor.at);
   }
+  if (textAt(cursor).startsWith(REPOSITORY_ASSIGNMENT)) {
+    cursor.repository = valueAt(cursor, cursor.at);
+  }
   followAssignment(cursor.names, cursor.words, cursor.at, cursor.reading);
   cursor.at += isSplitValue(cursor, cursor.at + 1) ? 2 : 1;
 }
 
-/** Follow what one of `env`'s options does to the token. */
-function followEnvironment(cursor: Cursor): void {
+/** Whether one of `env`'s options keeps a variable from the command. */
+function unsets(cursor: Cursor, variable: string): boolean {
   const text = textAt(cursor);
-  const unsets =
-    UNSETS_TOKEN.test(text) ||
-    (/^(?:-[a-zA-Z]*u|--unset)$/u.test(text) && wordAt(cursor, cursor.at + 1) === 'GH_TOKEN');
-  if (unsets || CLEARS_ENVIRONMENT.test(text)) {
-    cursor.token = false;
-  }
+  return (
+    CLEARS_ENVIRONMENT.test(text) ||
+    text === `-u${variable}` ||
+    text === `--unset=${variable}` ||
+    (/^(?:-[a-zA-Z]*u|--unset)$/u.test(text) && wordAt(cursor, cursor.at + 1) === variable)
+  );
+}
+
+/** Follow what one of `env`'s options does to the token and the repository. */
+function followEnvironment(cursor: Cursor): void {
+  cursor.token &&= !unsets(cursor, 'GH_TOKEN');
+  cursor.repository = unsets(cursor, 'GH_REPO') ? '' : cursor.repository;
 }
 
 /** Whether an option word's value is the next word: a long name the table holds, or a cluster ending in such a letter. */
@@ -222,29 +206,7 @@ export function readCommandWord(segment: readonly ShellWord[], state: ShellState
     name: basename(textAt(cursor)) || cursor.wrapper,
     args: cursor.words.slice(cursor.at + 1),
     token: cursor.token,
+    repository: cursor.repository,
     appendsArgs: cursor.appendsArgs,
   };
-}
-
-/** What `export` or `unset` does to the exported token: gives it, takes it away, or neither (`null`). */
-function exportChange({ name, args }: CommandWord, state: ShellState): boolean | null {
-  const texts = args.map((word) => word.text);
-  const removes = name === 'unset' || (name === 'export' && texts.includes('-n'));
-  if (removes && texts.includes('GH_TOKEN')) {
-    return false;
-  }
-  const at = texts.findLastIndex((text) => text.startsWith(TOKEN_ASSIGNMENT));
-  return name === 'export' && at !== -1 ? givesToken({ ...state, words: args }, at) : null;
-}
-
-/** Whether a token is exported for the commands after this one, at the same shell level; follows what it declares. */
-export function exportedAfter(command: CommandWord, state: ShellState): boolean {
-  if (command.name === '') {
-    // An assignment alone changes a variable already exported, and exports nothing.
-    return state.exported && command.token;
-  }
-  if (DECLARES.has(command.name)) {
-    command.args.forEach((_, at) => followAssignment(state.names, command.args, at, state.reading));
-  }
-  return exportChange(command, state) ?? state.exported;
 }

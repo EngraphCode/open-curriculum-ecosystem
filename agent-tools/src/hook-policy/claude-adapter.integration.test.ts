@@ -34,6 +34,7 @@ function contextFor(
     isInOtherRepository: () => false,
     findProtected: () => undefined,
     primaryCheckout: { holds: () => false, defaultBranch: () => 'main' },
+    closedRepositories: { names: () => new Set(), hasRemoteIn: () => false },
     ...overrides,
   };
 }

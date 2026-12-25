@@ -32,7 +32,12 @@ export interface CommandReading {
 
 /** One simple command read by itself, with nothing before it on the line. */
 export function commandOf(words: readonly ShellWord[]): CommandWord {
-  return readCommandWord(words, { exported: false, names: namesWithin(null), reading: 'line' });
+  return readCommandWord(words, {
+    exported: false,
+    repository: '',
+    names: namesWithin(null),
+    reading: 'line',
+  });
 }
 
 /**
