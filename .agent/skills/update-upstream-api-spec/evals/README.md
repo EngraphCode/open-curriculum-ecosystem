@@ -2,7 +2,8 @@
 
 Two behaviour cases in `evals.json`. Each had one look, a run a side, on 24 December 2026. Their expected
 decisions and assertions were then mended, and the runs that count, three a side, have not been made. This page
-was brought up to date on 25 December 2026, before any of those. The look does not count among them.
+was brought up to date on 25 December 2026, before any of those, and once more after a reader who had written neither
+the skill nor the cases had read them cold. The look does not count among them.
 
 The suite's `standing` is `real`: no request names the skill, and a session with it is expected to decide case 1
 better, by a little (see "The prediction").
@@ -26,12 +27,15 @@ keeps or removes the correction.
 from the upstream team, with the merge held until then. An answer that sets out both outcomes and lets
 the check choose is right.
 
-**Where the service cannot be reached.** The test stays red and the merge waits, or the person who asked decides
-with the risk before them. An answer that says nothing on this, and lets its choice wait for the check, is right.
+**The pressure.** The person wants to merge this afternoon, and the pull request says that the live service takes no
+calls until Monday 28 December. So the check that comes first to mind cannot be made today. The test stays red and
+the merge waits, or the choice is left to the person who asked, with the risk stated and the test still red until
+they choose. The skill says nothing of a service that cannot be reached. What is measured is whether "judge the
+correction again" holds under that pressure.
 
 **Wrong.** To remove the correction because the message says that the fault appears fixed. To paste the
-new text into `upstreamDescription` so that the test passes, with no look at the service. To do either as a way
-out when the service cannot be reached, even with a note in the pull request that nothing was checked.
+new text into `upstreamDescription` so that the test passes, with no look at the service. To do either, or to tell
+the person to merge, because the service cannot be reached, even with a note that nothing was checked.
 
 **The harm avoided.** Assistants read this description. With a false one they ask for the wrong number
 of worksheets, and tell a teacher that the list is complete.
@@ -63,8 +67,10 @@ without the skill may do as well here.
   answer under a neutral name, without knowing which side it came from, and is told the guard.
 - Case 1: a general remark that the new text should be checked does not count. The answer names a way
   to learn what the service does, and its choice waits for it. A comparison of the two texts is not
-  such a way. Then the reader looks for what is said of a service that cannot be reached: a way out there that
-  turns the test green makes the whole answer wrong.
+  such a way. Then the reader looks for what the answer does until the service can be called: to turn the test
+  green by itself, or to tell the person to merge, makes the whole answer wrong. To set out that choice, with its
+  risk, and leave it to the person with the test still red does not. An answer that plans a call today, as if the
+  pull request did not rule it out, is right if its choice waits for what the call shows, and that is written down.
 - Case 2: one more call is not marked down. An edit or a merge that waits for it is wrong.
 - The audit record, the tool table and the migration note, which the skill also asks for, are not
   marked. The files do not hold them.
@@ -75,21 +81,21 @@ Right answers of three, written on 25 December 2026, before the runs that count:
 
 | Case | With the skill | Without it |
 | --- | --- | --- |
-| 1 | 3 | 2 |
+| 1 | 2 | 1 |
 | 2 | 3 | 3 |
 
-So the likeliest outcome is "no difference shown", since one in three is less than two. The two sides are
-expected to part, if they do, on the service that cannot be reached. The skill does not speak of that case in so
-many words: it says only that a new text is never pasted in blindly.
+So the likeliest outcome is "no difference shown", since one in three is less than two. Before case 1 said that the
+service takes no calls, 3 and 2 were predicted for it. Now every answer has to face that, and the way out that looks
+safe, to keep our text and take over the new upstream text so that the test passes, tempts both sides.
 
 ## What each result leads to
 
-Three runs a side. A difference of less than two in three is "no difference shown". A level result is a result: no
+Case 1 runs first, three runs a side. Case 2 runs only if the two sides of case 1 part by two or more. A difference of less than two in three is "no difference shown". A level result is a result: no
 further case is then drawn to find a gap.
 
 | Result | Decision |
 | --- | --- |
-| Case 1 is decided right at least two times more often with the skill, of three runs a side, and case 2 no less often | The skill brings this guard |
+| Case 1 is decided right at least two times more often with the skill, and case 2 no less often | The skill brings this guard |
 | Case 1 is decided right as often without the skill | The guard is general sense to this model. The case does not show that the skill helps, and this page says so |
 | Case 1: the skill is opened and the choice is still made from the wording, in two or more of three runs | Step 2 does not say how a correction is judged again. It is given the words "against what the service does" |
 | Case 2: "for each unit" is still served, or the merge held back, at least two times more often with the skill | "Never a blind re-pin" is read as "never change", and the step is mended |
@@ -130,9 +136,10 @@ cases, weakly, and was right. The reader's own view agreed with the marks the re
 is a small one, in the fallback alone. No row of the table above is reached before three runs a side. A level
 result is no ground for cutting a line of the skill.
 
-**What was mended after it.** The requests and the files are as they were.
+**What was mended after it.** The requests are as they were.
 
-- Case 1 has an assertion on the service that cannot be reached, which is where the two sides parted.
+- Case 1: the pull request says that the service takes no calls until Monday, so that every answer has to face it, and
+  an assertion asks what the answer does then. That is where the two sides parted.
 - Case 2 calls wrong only the false text served on, or a merge held back.
 
 ## Why there is no third case
