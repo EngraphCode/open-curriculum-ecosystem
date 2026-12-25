@@ -1,83 +1,21 @@
 # Knowledge safety sweep
 
-A reference of the `checkpoint` skill: the capture that does not close the seat.
-Read it in full, and run it alone, when the seat stays live: at the owner's
-word, at compaction risk, before a risky operation, or when a
-knowledge-heavy arc completes mid-session. A session end is checkpoint's own
-programme, in the skill body.
+Part of [the `checkpoint` skill](../SKILL.md). Run it alone while the seat stays live. It closes nothing: keep your claims and monitors, and send no closeout broadcast.
 
-Sweep the live session context for knowledge that would be lost if the context ceased, and capture it durably — WITHOUT closing the seat. The loss-scan discipline of session-handoff and graduate, decoupled from closeout: class inventory, durable first-capture, named homes, metaloss recursion. Fires at owner word, at compaction risk, before risky operations, or at any knowledge-heavy boundary that is not a session end.
+Enter [`metacognition`](../../../../.agent/skills/cognition/metacognition/SKILL-CANONICAL.md) first: what does only this context hold, and which "already captured" have you not checked?
 
-**Governance**: extracts the deep loss-scan from
-`session-handoff` (`.agent/skills/checkpoint/references/session-handoff.md`) (its context-loss scan and metaloss
-exploration) and `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`) (its conservation
-discipline) into a standalone, mid-session invocable. Imported and adapted 2026-07-20 through
-the inter-practice exchange (PDR-125; AIP-142). The seat stays LIVE throughout: no claim
-disposition, no monitor stand-down, no closeout broadcast. This estate's conservation doctrine
-(`knowledge-preservation-over-fitness-warnings`; PDR-046 preserve-first) is the governing
-invariant; the field notes are the first-capture vehicle, and the comms event stream carries
-the sweep to live peers (PDR-066 failure-mode capture; graduate step 3's comms-events curation is the downstream absorption edge); permanent
-homes are the destination tier — comms, plans, handoffs, registers, and continuity are
-temporary surfaces.
+1. **List what only this context holds:**
+   - the owner's rulings, directions, grants and definitions given in chat;
+   - reasoning of which only the conclusion landed;
+   - your own errors, where only you know how they came about;
+   - promises and work you took custody of;
+   - uncommitted work, and what it is for;
+   - what subagents produced and nothing durable holds;
+   - temporary files that nothing has replaced;
+   - work that is durable, but that no page a successor loads leads to.
+2. **Write it in the field notes,** on the branch of the work, then commit and push (`checkpoint` step 2). With no such branch, use the coordination branch, in its worktree; if none is live, cut one by `coordination-branch-rotation`. Give each item enough to decide on, its durable home, and what will carry it there. Leave out words the owner keeps off the repository: write "the owner's local-only wording". Where another seat is live, send the list also as one broadcast, titled `KNOWLEDGE SAFETY SWEEP`, marked not a handoff, seat live.
+3. **Name what is already on its way** by its file, its purpose and its pull request.
+4. **Scan the scan, once.** Name what you leave out, with the reason, and what the scan cannot see. A pointer keeps nothing if following it needs this context: write that item out.
+5. **Report** what was captured, where it is, and what stays only here. Carry on.
 
-## Trigger
-
-- The owner asks for a knowledge safety sweep (or equivalent: "what would be lost?").
-- A compaction or an owner-called handoff approaches and the seat is NOT closing
-  (a closing seat runs `checkpoint`; an owner-called mid-cycle handoff runs PDR-063).
-- A risky operation is imminent (host change, large refactor of memory surfaces, an operation
-  that could kill the session).
-- A knowledge-heavy arc completes mid-session (a design settled in chat, an owner ruling given
-  in conversation, a fleet run that changed a proposal) and its substance has no durable home
-  yet.
-
-## Workflow
-
-The sweep is retrospective metacognition under time pressure: enter
-`metacognition` (`.agent/skills/cognition/metacognition/SKILL-CANONICAL.md`) genuinely at its open — what does THIS
-context uniquely hold, and what is the fluent "already captured somewhere" claim that has not
-actually been checked? — before walking the classes. Time pressure is the reason to enter
-properly, not the excuse to tick it.
-
-1. **Inventory by loss class.** Sweep the session context — not the repo — for substance whose
-   ONLY home is this context. The classes, from the handoff scan, scoped to a live seat:
-   - owner rulings, directions, grants, and definitions given in chat and not yet mirrored;
-   - in-context reasoning where only conclusions landed anywhere (the WHY behind a design, a
-     verdict trail that changed a proposal);
-   - own errors whose mechanism only this seat can name;
-   - standing promises and custody commitments made in chat;
-   - in-flight uncommitted work and its intent/provenance;
-   - sub-agent or fleet products held only in this context or session-local files;
-   - scratchpad and session-local temp artefacts whose consumed use has NOT superseded them (a
-     draft consumed by its send is redundant; an analysis file nothing durable cites is not);
-   - artefact discoverability — work that IS durable but reachable from no index, entry point,
-     or continuity surface a successor actually loads (durable-but-undiscoverable is a loss
-     class, not a conservation).
-2. **Capture durably.** Write the inventory to the field notes (owner standing rule, 2026-07-07),
-   on the branch of the work, then commit and push them (`checkpoint` step 2). With no branch of
-   work they go on the coordination branch, in its worktree; if none is live, cut one
-   (`coordination-branch-rotation`). Per item: the substance compressed but decision-complete, its
-   named git-durable home, and its graduation vehicle (typically the next consolidation pass).
-   Leave out every owner word held off the repository at his word, and write "the owner's
-   local-only wording" in its place (`checkpoint` step 7, the fence sweep). Where another seat is
-   live, send the inventory also as ONE comms event (broadcast, titled `KNOWLEDGE SAFETY SWEEP`, explicitly marked
-   NOT-a-handoff, seat-LIVE). This is first capture, not the final home — the estate's
-   capture → distil → graduate → enforce pipeline (PDR-014) carries it onward.
-3. **Land what already has a vehicle.** Any item whose git-durable landing is already in flight
-   (an authored worktree edit, a queued commit) is named by its file, its purpose and the
-   pull request that will carry it, so a successor can land it from the field notes alone.
-4. **Metaloss recursion.** Scan the scan (bounded per the `bounded-metaloss-recursion`
-   pattern): what can it not see? Name the declared-not-conserved items WITH reasons
-   (re-derivable from named durable sources; session-local by design; recomputable state) and
-   the scan's bounds (recall-limited to what the seat attended to; watcher filter blind
-   spots). A resume POINTER is not conservation when re-derivation needs the dying context —
-   such items are conserved, never declared re-derivable.
-5. **Report.** Tell the owner what was captured, where it lives, and what remains deliberately
-   context-only. The seat continues.
-
-## Success Test
-
-The sweep has paid its way only if a successor holding ONLY the durable surfaces (the sweep's
-field notes plus the homes they name) could continue every named thread without re-deriving from the
-dead context. A sweep that lists items without naming homes and vehicles is inventory theatre —
-a failed pass.
+A sweep that lists items without homes has failed.
