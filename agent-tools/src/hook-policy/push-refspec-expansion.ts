@@ -46,42 +46,60 @@ function mayHaveNoSource(refspec: string): boolean {
   return at > 0 && /^:./su.test(refspec.slice(at));
 }
 
-/** Whether one simple command is a push whose source may be empty (`"$SRC:topic"`). */
-export const pushesEmptySource: SegmentTest = pushes(mayHaveNoSource);
-
-/** A word that gives a variable a value beginning with a colon. */
-const COLON_VALUE = /^([A-Za-z_]\w*)=(:.*)$/su;
+/** A word that gives a variable a value. */
+const ASSIGNMENT = /^([A-Za-z_]\w*)=(.*)$/su;
 
 /** The variable a refspec begins with. */
 const FIRST_VARIABLE = /^\$(?:(\w+)|\{(\w+)\})/u;
 
-/**
- * The variables that the line gives a value beginning with a colon, each with whether any such
- * value goes on past the colon.
- */
-function colonValues(segments: readonly (readonly ShellWord[])[]): ReadonlyMap<string, boolean> {
-  const goesOn = new Map<string, boolean>();
+/** The name of the variable a refspec begins with; empty for none. */
+function firstVariable(refspec: string): string {
+  const [, plain, braced] = FIRST_VARIABLE.exec(refspec) ?? [];
+  return plain ?? braced ?? '';
+}
+
+/** The variables that the line gives a value which passes the test. */
+function variablesGiven(
+  segments: readonly (readonly ShellWord[])[],
+  test: (value: string) => boolean,
+): ReadonlySet<string> {
+  const names = new Set<string>();
   someCommand(segments, (words) => {
     for (const { text } of words) {
-      const [, name, value] = COLON_VALUE.exec(text) ?? [];
-      if (name !== undefined) {
-        goesOn.set(name, goesOn.get(name) === true || value !== ':');
+      const [, name, value] = ASSIGNMENT.exec(text) ?? [];
+      if (name !== undefined && value !== undefined && test(value)) {
+        names.add(name);
       }
     }
     // Nothing is judged here, so that every command is read.
     return false;
   });
-  return goesOn;
+  return names;
 }
+
+/**
+ * Whether the line pushes a refspec whose source may be empty, written in place (`"$SRC:topic"`)
+ * or held in a variable that the line gives it (`B="$SRC:topic"; git push origin "$B"`).
+ */
+export function pushesEmptySource(segments: readonly (readonly ShellWord[])[]): boolean {
+  const holders = variablesGiven(segments, mayHaveNoSource);
+  return someCommand(
+    segments,
+    pushes((refspec) => mayHaveNoSource(refspec) || holders.has(firstVariable(refspec))),
+  );
+}
+
+/** A value that begins with a colon and goes on; what follows a separator there is the next command of a script. */
+const DELETION = /^:[^\s;&|]/u;
 
 /** Whether the line pushes a variable that it gives a deletion (`B=:topic; git push origin "$B"`). */
 export function pushesVariableDeletion(segments: readonly (readonly ShellWord[])[]): boolean {
-  const goesOn = colonValues(segments);
+  const deletions = variablesGiven(segments, (value) => DELETION.test(value));
+  const colons = variablesGiven(segments, (value) => value === ':');
   const deletes: RefspecTest = (refspec) => {
-    const [variable = '', plain, braced] = FIRST_VARIABLE.exec(refspec) ?? [];
-    const given = goesOn.get(plain ?? braced ?? '');
+    const name = firstVariable(refspec);
     // A lone colon pushes the branches that match, and deletes none.
-    return given !== undefined && (given || refspec !== variable);
+    return deletions.has(name) || (colons.has(name) && !/^\$(?:\w+|\{\w+\})$/u.test(refspec));
   };
-  return goesOn.size > 0 && someCommand(segments, pushes(deletes));
+  return someCommand(segments, pushes(deletes));
 }

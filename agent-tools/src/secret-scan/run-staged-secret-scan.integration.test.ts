@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { type GitleaksRun } from './gitleaks-run.js';
+import { EVERY_FILE_AS_TEXT, type GitleaksRun } from './gitleaks-run.js';
 import { runStagedSecretScan } from './run-staged-secret-scan.js';
 
 /**
@@ -18,13 +18,13 @@ function finding(file: string, line: number, rule: string): Record<string, strin
 
 function scan(
   answer: GitleaksRun,
-  index: { readonly named?: string; readonly present?: boolean } = {},
+  files: { readonly index?: string; readonly missing?: string } = {},
 ): { exit: number; said: string; asked: (readonly string[])[] } {
   const asked: (readonly string[])[] = [];
   const said: string[] = [];
   const exit = runStagedSecretScan({
-    indexFile: index.named,
-    exists: () => index.present ?? true,
+    indexFile: files.index,
+    exists: (path) => path !== files.missing,
     run: (args) => {
       asked.push(args);
       return answer;
@@ -39,7 +39,13 @@ describe('runStagedSecretScan', () => {
     const { asked } = scan(CLEAN);
 
     expect(asked.flat()).toEqual(
-      expect.arrayContaining(['git', '--staged', '--redact=100', '--log-level=debug']),
+      expect.arrayContaining([
+        'git',
+        '--staged',
+        '--redact=100',
+        '--log-level=debug',
+        '--ignore-gitleaks-allow',
+      ]),
     );
   });
 
@@ -80,13 +86,24 @@ describe('runStagedSecretScan', () => {
   });
 
   it('refuses when the index that git names is not there', () => {
-    const { exit, said } = scan(CLEAN, { named: '.git/next-index.lock', present: false });
+    const { exit, said } = scan(CLEAN, {
+      index: '.git/next-index.lock',
+      missing: '.git/next-index.lock',
+    });
 
     expect(exit).toBe(1);
     expect(said).toContain('.git/next-index.lock');
   });
 
+  it('refuses, and does not scan, when the file that has git show every file as text is missing', () => {
+    const { exit, said, asked } = scan(CLEAN, { missing: EVERY_FILE_AS_TEXT });
+
+    expect(exit).toBe(1);
+    expect(asked).toEqual([]);
+    expect(said).toContain(`${EVERY_FILE_AS_TEXT} is missing`);
+  });
+
   it('scans when the index that git names is there', () => {
-    expect(scan(CLEAN, { named: '.git/index', present: true })).toMatchObject({ exit: 0 });
+    expect(scan(CLEAN, { index: '.git/index' })).toMatchObject({ exit: 0 });
   });
 });

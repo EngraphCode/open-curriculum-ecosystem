@@ -66,11 +66,12 @@ concurrency:
 jobs:
   # Secret scan of every commit reachable from the checked-out commit (on a pull
   # request, its merge with the base branch), any branch or any tag, each
-  # two-parent merge's own changes included. Independent of Node/pnpm, so it runs from t=0 in
+  # two-parent merge's own changes included; a merge of three or more parents is
+  # refused. Independent of Node/pnpm, so it runs from t=0 in
   # parallel with `install` and everything downstream. Uses a version- and
   # checksum-pinned gitleaks binary (replacing a per-run docker pull) to match
   # the local pre-push hook and keep the scan fast. pnpm/Node are set up only to
-  # run the `pnpm secrets:scan` script (a plain gitleaks call); `pnpm install` is
+  # run the `pnpm secrets:scan` script (git and gitleaks calls); `pnpm install` is
   # intentionally omitted because the scan needs no node_modules.
   secret-scan:
     name: secret-scan

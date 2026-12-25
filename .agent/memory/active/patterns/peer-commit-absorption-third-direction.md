@@ -58,10 +58,15 @@ commit boundary**, regardless of which agent invokes commit and
 regardless of which direction the absorption would flow. Where
 each lane commits by path in its own worktree, with an index of
 its own, no peer's stage can reach its files, and the first and
-third directions are closed. In a checkout that agents share, the
-mitigations below are what there is.
+third directions are closed. A worktree does not close the second:
+the hooks run there too, and can add files to your commit.
 
-## Mitigations in a shared checkout
+In a checkout that agents share, such as the coordination worktree,
+one seat at a time runs git. Any other seat writes its file, runs no
+git, and names the paths to that seat
+(`.agent/rules/coordination-branch-rotation.md`, Action 5).
+
+## Mitigations in every checkout
 
 - **Explicit pathspec staging always.** `git add <file>...` not
   `git add .`. Pathspec at commit time too:
@@ -69,14 +74,17 @@ mitigations below are what there is.
   yours or the file is a shared record. The discipline is documented and
   visible in the commit-skill canonical and rule
   `stage-by-explicit-pathspec.md`.
-- **Inter-agent sidebars between known peers** (the companion
-  pattern). Two known agents can coordinate via sidebar; this
-  pattern's failure mode happens when a *third* agent enters
-  shared-state mid-session without sidebar awareness.
 - **Eyeball the post-hook staged set** before commit — PDR-059
   Class C check by hand. Five seconds of `git diff --cached
   --name-only` rules out the failure mode for the commit being
   authored.
+
+## Mitigation in a shared checkout
+
+- **Inter-agent sidebars between known peers** (the companion
+  pattern). Two known agents can coordinate via sidebar; this
+  pattern's failure mode happens when a *third* agent enters
+  shared-state mid-session without sidebar awareness.
 
 ## Cost when it fires
 
