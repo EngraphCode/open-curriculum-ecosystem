@@ -496,7 +496,8 @@ its scan ends in an error, the read or the prompt goes on, so a missing optional
 tool never stops a session, and the hook says so in one line that names the
 cure. Where `jq` is missing, or cannot read the hook input, each hook scans what
 it can still read, refuses a secret found there, and warns where that may not be
-the whole. On a bash older than 5.2 both refuse, and name the cure. The person sees the line (`systemMessage`) and the agent reads it
+the whole. On a bash older than 5.2 both refuse, and name the cure. The person
+sees the warning (`systemMessage`) and the agent reads it
 (`additionalContext`); it carries no permission decision, so the harness's own
 permission flow still applies
 ([hooks reference](https://code.claude.com/docs/en/hooks), read 2026-12-24).

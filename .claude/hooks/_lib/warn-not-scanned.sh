@@ -32,7 +32,7 @@ if [ "$outcome" = missing ]; then
   esac
   message="Secret scan is off: sonar is not on PATH, so files and prompts in this session are not scanned for secrets. Look for secrets yourself. To mend it, install sonarqube-cli or put sonar on PATH."
 elif [ "$outcome" = unread ]; then
-  message="Secret scan incomplete (jq is missing, or could not read the hook input): this ${subject} was not fully scanned for secrets. Look for secrets yourself. To mend it, install jq or put it on PATH."
+  message="Secret scan incomplete (jq is missing, or could not read the hook input): this ${subject} was not scanned, or not in full. Look for secrets yourself. To mend it, install jq or put it on PATH."
 else
   message="Secret scan failed (sonar exit code ${outcome}): this ${subject} was not scanned for secrets. Look for secrets yourself. To see the cause, run: sonar analyze secrets README.md"
 fi

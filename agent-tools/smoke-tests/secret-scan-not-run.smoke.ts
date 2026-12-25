@@ -67,7 +67,7 @@ function failedLine(event: HookEvent, subject: string, exitCode: number): string
 function unreadLine(event: HookEvent, subject: string): string {
   return warningLine(
     event,
-    `Secret scan incomplete (jq is missing, or could not read the hook input): this ${subject} was not fully scanned for secrets. Look for secrets yourself. To mend it, install jq or put it on PATH.`,
+    `Secret scan incomplete (jq is missing, or could not read the hook input): this ${subject} was not scanned, or not in full. Look for secrets yourself. To mend it, install jq or put it on PATH.`,
   );
 }
 
