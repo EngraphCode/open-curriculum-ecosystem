@@ -15,7 +15,7 @@ description: "Keep field notes as you work: record mistakes, corrections, surpri
 Keep field notes: the continuous, unprompted record of what a session learns as it happens. Maintain a per-repo field-notes file at .agent/memory/active/field-notes.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Read distilled.md and field-notes.md before doing anything. Write to the field notes continuously as you work. Log your own mistakes, not just user corrections.
 
 Maintain a per-repo markdown file that tracks mistakes, corrections,
-and patterns that work or don't. Read it before doing anything and
+and what works or doesn't. Read it before doing anything and
 update it continuously as you work.
 
 **This skill is always active. Every session. No trigger required.**
@@ -107,11 +107,16 @@ too. Write to it whenever you learn something worth recording:
 - **You catch your own mistake.** Log it. Your mistakes count
   the same as user corrections — maybe more.
 - **You try something and it fails.** Log the approach and why.
-- **You try something and it works well.** Log the pattern.
+- **You try something and it works well.** Log what worked, and where.
 - **Something surprises you.** Capture the expectation failure while it is
   still fresh.
 - **You re-read the field notes mid-task** because you are about to
   do something you have gotten wrong before. Good. Do this.
+- **One or two cases are an observation.** Write what happened, where,
+  and against what. Name no pattern, class or habit, of a tool, a reviewer
+  or an agent, below three independent cases
+  (`one-instance-is-an-observation`). Do not wait for a second case to
+  write it down or to mend it.
 
 The primary checkout holds the default branch, so no capture is written there:
 it goes at once in the worktree of the session's work, or in the coordination
@@ -246,7 +251,7 @@ Each session gets a heading and subsections:
 ### What Was Done
 - (summary of work completed)
 
-### Patterns to Remember
+### Observations
 - (actionable insights from this session)
 ```
 
@@ -267,7 +272,7 @@ into an archive is a promise nobody will read again.
 
 **Early in a session** — you misread a function signature and
 pass args in the wrong order. You catch it yourself. Log it
-under "Patterns to Remember":
+under "Observations":
 
 - `createUser(id, name)` not `createUser(name, id)` — this
   codebase does not follow conventional arg ordering

@@ -4,6 +4,15 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — field notes hold observations, not patterns
+
+- **The change.** `practice-bootstrap.md`: in the structure of a field-notes entry, the heading
+  "Patterns to Remember" is now "Observations".
+- **Why.** The rule `one-instance-is-an-observation` names no pattern below three independent cases,
+  and one session's notes seldom hold three.
+- **What a receiving repo does.** Use the new heading for new entries. Older entries keep theirs, and
+  whatever gathers lessons by heading reads both.
+
 ## [open-curriculum-ecosystem] 2026-12-25 — a wait for one command, no count as a trigger, and whose words a closeout holds
 
 - **The change.** The rule `use-monitor-for-event-driven-wake`: an agent that waits only for one

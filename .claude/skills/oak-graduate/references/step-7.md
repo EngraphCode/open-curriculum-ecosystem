@@ -21,8 +21,11 @@ amended, or a skill is written or amended.
    - Test: is the sentence true and useful for somebody who cloned the repository into another organisation, with no bot
      and other tools?
    - A dated record of what happened in one checkout is no guidance, and stays as written.
-   - The home gives the owner's words as the owner's, and a seat's reading as a reading or not at all. It says so when
-     the words were given in another repository. A home says no more than its sources, taken together, support.
+   - The home says what to do in its own words. The owner's exact words, with their date, stay in the record that
+     holds them; only a home that is itself a record (a decision record, a page of rulings) carries them exactly.
+     Before an entry or a passage that quotes them is removed, name the live record that holds them whole. If there is
+     none, leave the quotation where it is and say so: it may be private, so do not copy it. The home says so when they were given in another repository. A seat's reading is never written as the owner's. A
+     home says no more than its sources, taken together, support.
 
    **Inputs:**
    - `.agent/memory/active/distilled.md` and `.agent/memory/active/field-notes.md`.
