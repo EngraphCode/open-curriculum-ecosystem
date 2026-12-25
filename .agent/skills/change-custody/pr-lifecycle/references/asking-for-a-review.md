@@ -18,4 +18,4 @@ The owner: "There is no automatic requirement for a review, GitHub reviews are r
 
 ## When you review
 
-Derive what changed from the diff first, and hold the description against it: one that undersells its diff is a finding. The records of a review land on that pull request's branch, brought level with the default branch in the same push if it is behind. Where you cannot push there, post review comments and one signed comment. The owner: "I never wanted the review in a separate PR". One of its own needs the owner's word.
+Derive what changed from the diff first, and hold the description against it: one that undersells its diff is a finding. The records of a review land on that pull request's branch, never on a contributor's fork, brought level with the default branch in the same push if it is behind. On a fork, or where you cannot push, post review comments and one signed comment. The owner: "I never wanted the review in a separate PR". One of its own needs the owner's word.

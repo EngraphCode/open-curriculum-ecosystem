@@ -21,6 +21,8 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before new work start
 
 ## Other people's
 
+First read [a pull request from outside](a-pull-request-from-outside.md); all of it holds here.
+
 - **On the team's own repositories an outside pull request counts,** and is taken on: the Lead gives it a place and a lane. A green dependency bump lands in its turn; a red one is cured, or closed with a question to the owner. Where other people share the repository, theirs are not the team's to take on.
 - **One from a host that cannot run code** is checked out, tested here and judged as a colleague's work would be; what it lists as undone is your list. The owner marks it ready, or has said that he accepts it.
 - **A wanted branch with no pull request** gets its draft at once, counts, and goes before any new work.

@@ -7,7 +7,7 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this after every push to a
 1. **See that it is still OPEN.** A push to the branch of a merged pull request succeeds and lands nowhere. If it reads MERGED, check `git merge-base --is-ancestor <tip> origin/<base>`; what did not get in goes by cherry-pick to a new branch. Never delete the old one to tidy up.
 2. **Read all feedback again** ([phase 3](phase-3-harvest.md)). "0 unresolved" is a moment, not a state: a bot can write minutes after the push. Read again when you call it ready, and once more after you mark a draft ready, since that can bring new reviewers in.
 3. **Answer each thread** with the commit and what changed, then resolve it. Resolve only what is settled, never to clear a field.
-4. **Ask for no new review because you pushed.** `pr state` says what each reviewer still owes; [phase 2](phase-2-description.md) says when to ask.
+4. **Ask for no new review because you pushed.** `pr state` says what each reviewer still owes; [asking for a review](asking-for-a-review.md) says when to ask.
 5. **You own the loop until it merges,** never the owner. Keep [the watch](phase-5-watch.md) running from the first push. Say that a round is settled only as [the state machine](review-round-state-machine.md) defines it.
 
 **One push for all the findings of a round.** Each push can open a new round and runs the checks again.

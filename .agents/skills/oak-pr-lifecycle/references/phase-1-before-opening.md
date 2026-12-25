@@ -4,9 +4,10 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before a pull request
 
 ## Phase 1 — Before opening
 
-1. **Merge the default branch in, if you are behind.** Run `git remote set-head origin --auto`, read the
-   branch's name from `git symbolic-ref --short refs/remotes/origin/HEAD`, never type it from memory, then
-   fetch and merge it. Never rebase, pushed or not, whatever a handoff or a plan says. The owner: "anything
+1. **Before you open, if you are behind, fetch and merge `origin/<default>`.** Run `git remote set-head origin --auto`
+   and read the name from `git symbolic-ref --short refs/remotes/origin/HEAD`; never type it from memory. After
+   that, merge it in only as [Running a merge](running-a-merge.md) says, or to cure [a conflict or a
+   check](a-check-that-is-not-green.md), and not before each push. Never rebase, pushed or not, whatever a handoff or a plan says. The owner: "anything
    coming in from main must always be merged, not rebased, we must maintain the shared history". A branch that
    renamed files can read CONFLICTING until this merge is made.
    - Agent memory and state files are merged by the
@@ -23,7 +24,7 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before a pull request
    pull request on another's branch (`worktree-hygiene` §1).
 4. **Size it for review.** About 5 changed files is normal, 10 is acceptable, 20 is a problem: past 10,
    split it before opening. Past about 300 added lines or 8 files, look for a second story in it now; records
-   are exempt from this second test (PDR-132). What invites a deep review, such as a design or a rewritten rule,
+   are exempt from this second test (PDR-132). About eight claims settle in two rounds of review. What invites a deep review, such as a design or a rewritten rule,
    has a pull request of its own.
 5. **In records and rules, state a rule once, as a property, with its cases as examples.** A list of cases
    draws one finding a round for each case that it leaves out.

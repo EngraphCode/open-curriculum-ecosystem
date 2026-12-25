@@ -1,10 +1,10 @@
 # PR Lifecycle: merging without the command
 
-Part of [the `pr-lifecycle` skill](../SKILL.md). Read this only before you arm auto-merge, take over a merge that is armed, meet a merge queue, or merge with anything but `merge-bot merge`. All of [phase 7](phase-7-merge-ready.md) and [Running a merge](running-a-merge.md) holds as well.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this only before you arm auto-merge, take over a merge that is armed, meet a merge queue, or merge with anything but `merge-bot merge`, and before a queue or a protection rule is removed. All of [phase 7](phase-7-merge-ready.md) and [Running a merge](running-a-merge.md) holds as well.
 
 ## What the command would have read for you
 
-- **Each required check by name** on the exact head, from the ruleset, in the check runs and in the commit statuses: Vercel's can be only in the second. A check that was never created shows no failure. If the ruleset requires none, wait until all have run and passed.
+- **Every check on the exact head, required or not, and each required one by name,** from the ruleset, in the check runs and in the commit statuses: Vercel's can be only in the second. A check that was never created shows no failure. Wait until all have run and passed.
 - **The open threads,** every page, again on the last head, even after a mere sync.
 - **What each reviewer owes** ([the state machine](review-round-state-machine.md), item 3). GitHub does not hold a merge for it.
 - **The method:** pass a merge commit yourself and rely on no default. Read what the repository allows: `gh api repos/<owner>/<repo> --jq '{allow_merge_commit, allow_squash_merge, allow_rebase_merge}'`.

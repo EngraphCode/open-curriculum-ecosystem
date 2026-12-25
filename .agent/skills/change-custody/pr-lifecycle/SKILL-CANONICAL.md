@@ -13,7 +13,7 @@ description: "Take a pull request from before opening to merged: description, re
 
 Every pull request, from before it is opened until it is merged and read once more.
 
-## What holds at every point
+## What a PR is, and what holds at every point
 
 - **A pull request is done when it is live:** merged, with every finding settled. Opened, green or "ready for review" is not done. Never stand down while it is open, unless another running session has taken it on.
 - **Green and clean merges, and you merge it.** The owner: "green and clean PRs get merged, they don't wait on me unless I explicitly say so". It goes by a merge commit, never a squash, as the bot. What a rule or a freeze reserves to the owner stays his. If a merge causes a problem, preventing the next one comes first.
@@ -37,16 +37,18 @@ Read the page for the point you are at, whole, before you act at that point.
 | Read | When |
 | --- | --- |
 | [`work-in-progress.md`](references/work-in-progress.md) | Before new work starts: whether it may, by the count of open pull requests |
-| [`phase-1-before-opening.md`](references/phase-1-before-opening.md) | Before a pull request is opened, and before a push |
-| [`phase-2-description.md`](references/phase-2-description.md) | When opening one, and whenever its title or description changes |
+| [phase 1](references/phase-1-before-opening.md) | Before a pull request is opened, and before a push |
+| [phase 2](references/phase-2-description.md) | When opening one, and whenever its title or description changes |
 | [`asking-for-a-review.md`](references/asking-for-a-review.md) | Before a review is asked for or posted, and when you review one |
-| [`phase-3-harvest.md`](references/phase-3-harvest.md) | Each time feedback is read: after opening, after every push, and before you call it ready |
-| [`phase-4-triage.md`](references/phase-4-triage.md) | When you decide what to do with a finding, mend it, or answer it |
-| [`review-round-state-machine.md`](references/review-round-state-machine.md) | When a review round opens or settles, before each push that answers a review, before a review is asked for again, and on any verdict of `pr state` but SETTLE-READY |
-| [`phase-5-watch.md`](references/phase-5-watch.md) | When waiting on checks or reviewers, and when a check is red, missing or stuck |
-| [`phase-6-after-push.md`](references/phase-6-after-push.md) | After every push to an open pull request |
-| [`phase-7-merge-ready.md`](references/phase-7-merge-ready.md) and [`running-a-merge.md`](references/running-a-merge.md) | Before you call one ready, and before you run a merge |
-| [`merging-without-the-command.md`](references/merging-without-the-command.md) | Only before you arm auto-merge, take over an armed merge, meet a merge queue, or merge with anything but `merge-bot merge` |
+| [phase 3](references/phase-3-harvest.md) | Each time feedback is read: after opening, after every push, and before you call it ready |
+| [phase 4](references/phase-4-triage.md) | When you decide what to do with a finding, mend it, or answer it |
+| [`review-round-state-machine.md`](references/review-round-state-machine.md) | When a review round opens or settles, before a review is asked for again, and on any verdict of `pr state` but SETTLE-READY |
+| [`the-count-and-the-budget.md`](references/the-count-and-the-budget.md) | Before a push that answers a review, and when a round settles with findings or opens past the budget |
+| [phase 5](references/phase-5-watch.md) | When waiting on checks or reviewers |
+| [`a-check-that-is-not-green.md`](references/a-check-that-is-not-green.md) | When a check is red, missing or stuck, or the pull request is in conflict |
+| [phase 6](references/phase-6-after-push.md) | After every push to an open pull request |
+| [phase 7](references/phase-7-merge-ready.md) and [`running-a-merge.md`](references/running-a-merge.md) | Before you call one ready, and before you run a merge |
+| [`merging-without-the-command.md`](references/merging-without-the-command.md) | Only before you arm auto-merge, take over an armed merge, meet a merge queue, or merge with anything but `merge-bot merge`; and before a queue or a protection rule is removed |
 | [`landing-slot.md`](references/landing-slot.md) | Only where the default branch's ruleset requires branches to be up to date |
-| [`phase-8-after-merge.md`](references/phase-8-after-merge.md) | After it has merged, and before a superseded one is closed |
+| [phase 8](references/phase-8-after-merge.md) | After it has merged, and before a superseded one is closed |
 | [`a-pull-request-from-outside.md`](references/a-pull-request-from-outside.md) | Before you do anything on a pull request that a colleague, their agents or an outside contributor opened |
