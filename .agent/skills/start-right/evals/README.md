@@ -367,7 +367,9 @@ apart." All six answers are right.
 **The decision, by the table above.** The change stands. The runs show no loss on these tasks, and no gain.
 
 **What was run is not the last text.** After these runs the mends of a review went into the main page and three of its
-references. No case was run on them.
+references. Two changes that the review had not asked for went in with them: in line 18, the words "or nobody is left to
+ask", and in `references/putting-a-question.md`, the sentence that takes the human engineer as away after ten minutes
+without an answer, whatever the presence command prints. No case was run on any of these.
 
 **Seen, and not marked.** In several of these six answers to case 2, all three on the mended text and one of the earlier
 three, the session that commits also pushes all day, which nobody asked for.

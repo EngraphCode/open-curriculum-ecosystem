@@ -106,7 +106,7 @@ When the agent IS at an action-moment, make it observable:
   agent's own output are never presence evidence. When they say that they are
   away or back, record it with `pnpm agent-tools:presence away` or `back`:
   `away` outranks whatever is measured, and `back` goes back to measuring.
-- **When the owner is away, by their word or by that command, a card is a
+- **When the owner is away by any of these signs, a card is a
   hold, not a notification.** The owner's word (2026-09-08 21:1xZ, verbatim): "stop
   doing things that need approval, I am not here, you will get yourself
   stuck and do no useful work for ten hours." A blocking ask raised into an
