@@ -94,7 +94,7 @@ your successor's acknowledgement.
 `.agent/sub-agents/roles.md`, `.claude/rules/` (rendered, never hand-edited) and the skill in
 `.agent/skills/domain-craft/testing/`. Subagents are barred from these and any owner-edited
 continuity document the repository names. Your checkpoint records are what your checkpoint writes,
-handoff and session records included; other skills, agent definitions, hooks and agent tools are not.
+handoff and session records too; other skills, agent definitions, hooks and agent tools are not.
 
 - **Consent.** An edit that only records a ruling of the owner's, or corrects a fact, has his
   consent, and is listed to him after it merges, through the Lead where one runs. Any other edit of
