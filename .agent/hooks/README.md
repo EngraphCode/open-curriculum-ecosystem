@@ -335,7 +335,8 @@ runtime safety net if one is ever absent.
 guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
 deletes or moves one, before any content is checked. It also refuses a subagent's
 Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
-`git mv`, or that edits one in place, by `sed -i` or `perl -i`.
+`git mv`, that edits one in place, by `sed -i` or `perl -i`, or that writes
+over one or adds to it, by a redirect such as `>` or `>>`, `tee` or `cp`.
 
 - **Who acts** is told by `agent_id` in the payload, which Claude Code gives for
   a subagent's call and not for a main session's. `agent_type` does not decide: a

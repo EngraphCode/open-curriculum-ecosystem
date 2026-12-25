@@ -28,6 +28,8 @@ import { diskRepositoryProbe, type RepositoryProbe } from './repository-probe.js
 type FileAct =
   /** It writes the file there, through a link. */
   | 'write'
+  /** The same, by a command; a link that leads nowhere is judged by its own name. */
+  | 'overwrite'
   /** It deletes or moves what stands there, a link itself included, and a folder with all it holds. */
   | 'remove'
   /** It puts another file in the place of what stands there. */
@@ -104,11 +106,12 @@ export function protectedFileTest(
 
   // Only a write goes through a link; the others act on the link where it stands.
   const whereLinksLead = (filePath: string, paths: readonly string[], act: FileAct) => {
-    if (act === 'write') {
+    if (act === 'write' || act === 'overwrite') {
       const real = realPathOf(filePath, probe);
-      return real === undefined
-        ? { kind: 'unplaced' as const, name: basename(filePath) }
-        : at(real, paths, act);
+      if (real !== undefined) {
+        return at(real, paths, act);
+      }
+      return act === 'write' ? { kind: 'unplaced' as const, name: basename(filePath) } : undefined;
     }
     const folder = realPathOf(dirname(filePath), probe);
     return folder === undefined ? undefined : at(join(folder, basename(filePath)), paths, act);
