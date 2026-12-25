@@ -161,7 +161,7 @@ the skill `plan`. Each plan was written months ago: read it against the code fir
 - Architecture: [source-integration workspaces](../../plans-backlog-2026-07/architecture-and-infrastructure/current/oak-source-integration-workspaces.plan.md).
 - The Practice: [the fitness system](../../plans-backlog-2026-07/agentic-engineering-enhancements/current/fitness-system-closure-and-role-routing.findings.md),
   [the discovery hub](../../plans-backlog-2026-07/discovery/current/agent-readiness-discovery-hub.plan.md).
-- For the owner to decide: the sketch `statusline-saves-account-allowance`; the reports on
+- For the owner to decide: the reports on
   [architectural fitness](../../reports/architectural-fitness-functions-concept-exploration-2026-07-15.md) and
   [mutation testing](../../reports/mutation-testing-incremental-rollout-concept-exploration-2026-07-15.md).
 
