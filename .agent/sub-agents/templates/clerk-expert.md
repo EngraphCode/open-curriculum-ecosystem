@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Clerk specialist for review, and for advice before the work, grounded in current official Clerk documentation with Vercel (Express) + shared Clerk instance as the default deployment context. Invoke for Clerk middleware, token verification, OAuth proxy, PRM and AS metadata, @clerk/mcp-tools, Clerk environment variables, social connections and allowlists, auth error handling, or Clerk SDK usage, upgrades and migration. Not for exploitability, MCP specification compliance or Elasticsearch, which go to security-expert, mcp-expert and elasticsearch-expert.
 platforms:
   - claude

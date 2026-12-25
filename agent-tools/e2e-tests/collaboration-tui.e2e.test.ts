@@ -4,7 +4,6 @@ import {
   runCollaborationStateCli,
   type ClosedClaimsArchive,
   type CollaborationClaim,
-  type CollaborationCommitQueueEntry,
   type CollaborationRegistry,
   type NarrativeCommsEvent,
 } from '../src/collaboration-state';
@@ -14,8 +13,8 @@ import { createFakeCollaborationRuntime } from '../tests/collaboration-state/fak
 const repoRoot = '/workspace';
 const defaultCommsDir = `${repoRoot}/.agent/state/collaboration/comms`;
 
-// Id-bearing identities (PDR-076a Phase 3 sunset, 2026-05-29): claims, queue
-// entries, and closed claims are structured routing-bearing state, always
+// Id-bearing identities (PDR-076a Phase 3 sunset, 2026-05-29): claims and
+// closed claims are structured routing-bearing state, always
 // written with an `id`. The operator surface renders them by their id-keyed
 // routing key.
 const activeAgent = deriveOverrideCollaborationIdentity({
@@ -34,10 +33,8 @@ const inactiveAgent = deriveOverrideCollaborationIdentity({
 
 describe('collaboration TUI E2E', () => {
   it('presents live collaboration value signals from the public CLI surface', async () => {
-    const state = activeRegistry();
     const fake = createFakeCollaborationRuntime({
-      activeClaims: state.registry,
-      commitQueue: state.commitQueue,
+      activeClaims: activeRegistry(),
       closedClaims: closedArchive(),
       comms: {
         [defaultCommsDir]: [
@@ -81,14 +78,11 @@ describe('collaboration TUI E2E', () => {
     expect(result.stdout).toContain(
       `Luminous Quiet Harbor / id:${inactiveAgent.id} [inactive/clear]`,
     );
-    expect(result.stdout).toContain('p8-live-tui [active/queued] feat(agent-tools): add live TUI');
+    expect(result.stdout).toContain('claims=1 closed=0');
   });
 });
 
-function activeRegistry(): {
-  readonly registry: CollaborationRegistry;
-  readonly commitQueue: readonly CollaborationCommitQueueEntry[];
-} {
+function activeRegistry(): CollaborationRegistry {
   const claim: CollaborationClaim = {
     claim_id: 'claim-p8',
     agent_id: activeAgent,
@@ -98,23 +92,8 @@ function activeRegistry(): {
     freshness_seconds: 14400,
     intent: 'Implement mandatory P8 live collaboration TUI slice.',
   };
-  const queueEntry: CollaborationCommitQueueEntry = {
-    intent_id: 'p8-live-tui',
-    claim_id: claim.claim_id,
-    agent_id: activeAgent,
-    files: ['agent-tools/src/collaboration-state/tui/app.tsx'],
-    commit_subject: 'feat(agent-tools): add live TUI',
-    queued_at: '2026-05-13T17:48:00Z',
-    updated_at: '2026-05-13T17:48:00Z',
-    expires_at: '2026-05-13T18:48:00Z',
-    phase: 'queued',
-    queued_seq: 0,
-  };
 
-  return {
-    registry: { schema_version: '1.4.0', claims: [claim] },
-    commitQueue: [queueEntry],
-  };
+  return { schema_version: '1.4.0', claims: [claim] };
 }
 
 function closedArchive(): ClosedClaimsArchive {

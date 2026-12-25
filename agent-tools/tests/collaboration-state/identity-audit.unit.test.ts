@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { auditCodexIdentityRecords, type CommsEvent } from '../../src/collaboration-state';
-import {
-  collaborationAgentIdSchema,
-  collaborationAgentIdWriteSchema,
-  type CollaborationCommitQueueEntry,
-} from '../../src/collaboration-state/types';
+import { collaborationAgentIdSchema } from '../../src/collaboration-state/types';
 
 const nowIso = '2026-04-28T11:05:00Z';
 
@@ -28,29 +24,6 @@ const namedAgent = collaborationAgentIdSchema.parse({
 
 describe('auditCodexIdentityRecords', () => {
   it('reports anonymous Codex records across all four sources', () => {
-    // The queue lives in the per-intent store since registry 1.4.0, so the
-    // audit takes its live entries as an injected input, like comms events.
-    const commitQueue: readonly CollaborationCommitQueueEntry[] = [
-      {
-        intent_id: 'queued-anonymous',
-        claim_id: 'claim-queued',
-        // Anonymity (name/prefix) is orthogonal to the PDR-076a routing
-        // id: intents REQUIRE id at parse, and an anonymous seat still
-        // carries one. The id-less-intent rejection is covered by
-        // state-parsers.unit.test.ts.
-        agent_id: collaborationAgentIdWriteSchema.parse({
-          ...anonymousAgent,
-          id: 'a3c81f5e-7d2b-5c49-8e16-4f0a9d3b7c25',
-        }),
-        files: ['.agent/plans/example.md'],
-        commit_subject: 'docs(agent): anonymous queue',
-        queued_at: '2026-04-28T11:00:00Z',
-        updated_at: '2026-04-28T11:00:00Z',
-        expires_at: '2026-04-28T11:15:00Z',
-        phase: 'queued',
-        queued_seq: 0,
-      },
-    ];
     const activeText = JSON.stringify(
       {
         schema_version: '1.4.0',
@@ -189,14 +162,13 @@ describe('auditCodexIdentityRecords', () => {
       closedText,
       threadRecordText,
       commsEvents,
-      commitQueue,
     });
 
     expect(report.summary).toStrictEqual({
-      total: 10,
+      total: 9,
       by_classification: {
         'historical-no-repair': 6,
-        'live-risk': 2,
+        'live-risk': 1,
         'needs-evidence': 2,
       },
     });
@@ -210,11 +182,6 @@ describe('auditCodexIdentityRecords', () => {
         source: 'active',
         record_ref: 'claim:stale-active-anonymous',
         classification: 'needs-evidence',
-      },
-      {
-        source: 'active',
-        record_ref: 'commit_queue:queued-anonymous',
-        classification: 'live-risk',
       },
       {
         source: 'closed',
@@ -260,7 +227,6 @@ describe('auditCodexIdentityRecords', () => {
       activeText: JSON.stringify({ schema_version: '1.4.0', claims: [] }),
       closedText: JSON.stringify({ schema_version: '1.3.0', claims: [] }),
       threadRecordText: '',
-      commitQueue: [],
       commsEvents: [
         {
           schema_version: '2.0.0',
@@ -282,9 +248,7 @@ describe('auditCodexIdentityRecords', () => {
   it('throws at parse on a legacy flat-queue registry text instead of auditing it', () => {
     // The runtime readers migrate a legacy 1.3.0 file BEFORE any audit sees
     // it; text that still carries the flat queue reaching this pure audit is
-    // therefore a wiring defect, and the version pin fails it loudly. The
-    // id-less-intent rejection now lives at the per-intent store boundary
-    // (state-parsers.unit.test.ts pins it on parseCommitQueueIntentText).
+    // therefore a wiring defect, and the version pin fails it loudly.
     const activeText = JSON.stringify({
       schema_version: '1.3.0',
       commit_queue: [],
@@ -297,7 +261,6 @@ describe('auditCodexIdentityRecords', () => {
         activeText,
         closedText: JSON.stringify({ schema_version: '1.3.0', claims: [] }),
         threadRecordText: '',
-        commitQueue: [],
         commsEvents: [],
       }),
     ).toThrow('active claims registry must use schema_version 1.4.0');

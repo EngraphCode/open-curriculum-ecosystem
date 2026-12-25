@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Only when started with a brief by the coordinator or a session with no coordinator on its computer. The reviewer, on the strong tier unless its brief starts it on frontier, for one check that another coordination role calls for, such as a premise, work, direction or conformance review, a critique or a counterfactual exploration. Read-only; its stance (verify or challenge) is given by its brief, and it returns its findings in its hand-back. Not for a check of claim-and-passage pairs, which goes to adjudicator, and not for a specialist review, which goes to the reviewer the roster names.
 platforms:
   - claude

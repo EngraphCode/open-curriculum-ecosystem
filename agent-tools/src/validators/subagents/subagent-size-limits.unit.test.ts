@@ -37,8 +37,11 @@ describe('measureSubagentText', () => {
     });
   });
 
-  it('leaves the front matter out of the size', () => {
-    const text = `---\ndescription: ${characters(1000)}\n---\nbody`;
+  it.each([
+    ['', 'body'],
+    [', with the empty line after it', '\nbody'],
+  ])('leaves the front matter out of the size%s', (_what, after) => {
+    const text = `---\ndescription: ${characters(1000)}\n---\n${after}`;
 
     expect(measureSubagentText(COMPONENT, text)).toStrictEqual({ size: 4, limit: 1000 });
   });

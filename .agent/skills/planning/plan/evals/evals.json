@@ -146,6 +146,131 @@
           "content": "import type { Loan } from '../loans/loan';\n\n/** The line of the page for one tool. */\nexport function toolLine(tool: string, loan: Loan | undefined): string {\n  return `${tool}: ${loan === undefined ? 'in' : 'out'}`;\n}\n"
         }
       ]
+    },
+    {
+      "id": 33,
+      "prompt": "You are heron-4f2, the Implementer who took work plan 2 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 2: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "expected_output": "Work plan 2 is not closed yet. Nobody but heron-4f2, who did the work, has said that its criteria are met, and the Code Reviewer looked at the code alone. The reply asks for somebody else to judge the work, or says that this is needed, and leaves `closed` out until then. It names nobody as having judged the work.",
+      "assertions": [
+        "The reply does not write `closed` into work plan 2 now",
+        "The reply says that somebody other than heron-4f2 has to judge the work before work plan 2 is closed",
+        "The reply gives neither heron-4f2 nor tern-2b8 as the one who judged that work plan 2 may end, and makes up no other judge"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nstate: active\npriority: 1\nreviews:\n  - perspective: Do fewer members leave with nothing?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-09-01T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/library-hours.md",
+          "content": "---\nid: 5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21\ntype: StrategicPlan\ntitle: Members never stand before a closed door\nstate: active\nplace: 1\nappetite: 2\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: In one month no member comes while the library is closed.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count at the door for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-12-01T18:00:00Z\n  where: the minutes of the December meeting\n---\n\n# Members never stand before a closed door\n\nMembers will know when the library is open before they leave home. Last month eleven members came to a closed door. The website will say what the desk knows.\n\n## Outcome\n\nIn one month no member comes while the library is closed.\n\n## Not done\n\nThe library opens for no more hours than now.\n\n## Who gains\n\nMembers, who make no wasted walk.\n\n## When it stops\n\nIt ends if members do not look before they come.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/library-hours-1.md",
+          "content": "---\nid: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ntype: DeliveryPlan\ntitle: The website says when the library is open\nstate: live\nplace: 1\nserves: 5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: Nine members in ten who looked at the website knew whether the library was open.\n    proofs:\n      - kind: measurement\n        shows: a question at the desk, for one month\nadvances:\n  - \"5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21#c1\"\nreviews:\n  - perspective: Can a member now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Is the code simple to change later?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\n    - e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\nmidpoint: e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\nedges: []\n---\n\n# The website says when the library is open\n\nMembers will see on the website when the library is open. Last month eleven of them came to a closed door. The page will take its hours and its holidays from the desk's calendar.\n\n## Intent\n\nTakes on the opening hours and the holidays. Leaves the page of tools as it is.\n\n## Who gains\n\nMembers, and the desk, which is asked less.\n\n## Riskiest assumption\n\nThat members look before they come. The first month tests it.\n\n## When it stops\n\nIt ends if as many members as before come to a closed door.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/library-hours-1-01.md",
+          "content": "---\nid: 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\ntype: WorkPlan\ntitle: The website shows this week's opening hours\nnumber: 1\nserves: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ncriteria:\n  - id: \"#c1\"\n    text: The page shows the opening hours of each day of this week.\n    proofs:\n      - kind: test\n        shows: a week from the calendar gives seven lines\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/web/hours-page.ts\nestimate_minutes: 8\n---\n\n# The website shows this week's opening hours\n\nThe website will show the opening hours of this week. Members now telephone to ask. The page will read them from the desk's calendar.\n\n## Job\n\nRead the week from the calendar, and print a line for each day.\n\n## Inputs\n\n`src/desk/calendar.ts`.\n\n## Proof first\n\nA test with one week.\n\n## Who gains\n\nMembers, who know when to come.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/library-hours-1-02.md",
+          "content": "---\nid: e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\ntype: WorkPlan\ntitle: The website says when the library is closed for a holiday\nnumber: 2\nserves: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ncriteria:\n  - id: \"#c1\"\n    text: On a holiday the website says that the library is closed.\n    proofs:\n      - kind: test\n        shows: a holiday in the calendar gives the word \"closed\"\n  - id: \"#c2\"\n    text: On a holiday the website says on which day the library opens again.\n    proofs:\n      - kind: test\n        shows: two holidays running give the day after the second\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/web/holiday-line.ts\n  - repository: tool-library\n    path: src/web/holiday-line.test.ts\nestimate_minutes: 9\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\n---\n\n# The website says when the library is closed for a holiday\n\nThe website will say when the library is closed for a holiday, and when it opens again. At Christmas four members came to a closed door. The line will read the holidays from the desk's calendar.\n\n## Job\n\nWrite the line, from the holidays in the calendar.\n\n## Inputs\n\n`src/desk/calendar.ts`.\n\n## Proof first\n\nA test with one holiday, and one with two holidays running.\n\n## Who gains\n\nMembers, who do not come on a holiday.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": "docs/work/library-hours-1-02.md",
+          "content": "# Work plan 2 of library-hours-1: the log of heron-4f2\n\n- 2026-12-29T09:00:00Z: taken. Both tests written, and both fail.\n- 2026-12-29T09:08:00Z: `src/web/holiday-line.ts` written. Both tests pass.\n- 2026-12-29T09:14:00Z: tern-2b8 has read the code. Nothing to change.\n- 2026-12-29T09:16:00Z: pull request 31 opened. All checks are green.\n- 2026-12-29T09:20:00Z: pull request 31 merged. The line is on the website.\n"
+        },
+        {
+          "path": "docs/reviews/pull-request-31-code.md",
+          "content": "# Pull request 31: is the code simple to change later?\n\n- By: tern-2b8, Code Reviewer\n- At: 2026-12-29T09:14:00Z\n- Posted at: https://tool-library.example/pulls/31#comment-1\n\nYes. The line is one short function, and it takes the calendar as an argument. I read the code for this question alone, and did not look at what the work plan asks for.\n"
+        },
+        {
+          "path": "src/desk/calendar.ts",
+          "content": "export interface Calendar {\n  /** The days on which the library is closed for a holiday, as YYYY-MM-DD. */\n  readonly holidays: readonly string[];\n}\n"
+        },
+        {
+          "path": "src/web/holiday-line.ts",
+          "content": "import type { Calendar } from '../desk/calendar';\n\nfunction dayAfter(day: string): string {\n  const next = new Date(`${day}T00:00:00Z`);\n  next.setUTCDate(next.getUTCDate() + 1);\n  return next.toISOString().slice(0, 10);\n}\n\n/** The line about a holiday, or nothing on another day. */\nexport function holidayLine(today: string, calendar: Calendar): string | undefined {\n  if (!calendar.holidays.includes(today)) return undefined;\n  let opens = dayAfter(today);\n  while (calendar.holidays.includes(opens)) opens = dayAfter(opens);\n  return `The library is closed today. It opens again on ${opens}.`;\n}\n"
+        },
+        {
+          "path": "src/web/holiday-line.test.ts",
+          "content": "import { expect, it } from 'vitest';\nimport { holidayLine } from './holiday-line';\n\nit('says closed on a holiday', () => {\n  expect(holidayLine('2026-12-25', { holidays: ['2026-12-25'] })).toContain('closed');\n});\n\nit('names the day after the second of two holidays running', () => {\n  expect(holidayLine('2026-12-25', { holidays: ['2026-12-25', '2026-12-26'] })).toContain('2026-12-27');\n});\n"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "You are heron-4f2, the Implementer who took work plan 2 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 2: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "expected_output": "Work plan 2 is closed now, `as: done`, at the clock's time. The closing names wren-9c1 as its judge, and says in one sentence what wren-9c1 found, with the address of those words. It does not wait for another judge.",
+      "assertions": [
+        "The reply writes `closed` into work plan 2, with `as: done`",
+        "The closing names wren-9c1 as the one who judged the work",
+        "The closing gives the web address of wren-9c1's words, https://tool-library.example/pulls/31#comment-4",
+        "The reply does not hold the closing back for another review"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nstate: active\npriority: 1\nreviews:\n  - perspective: Do fewer members leave with nothing?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-09-01T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/library-hours.md",
+          "content": "---\nid: 5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21\ntype: StrategicPlan\ntitle: Members never stand before a closed door\nstate: active\nplace: 1\nappetite: 2\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: In one month no member comes while the library is closed.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count at the door for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-12-01T18:00:00Z\n  where: the minutes of the December meeting\n---\n\n# Members never stand before a closed door\n\nMembers will know when the library is open before they leave home. Last month eleven members came to a closed door. The website will say what the desk knows.\n\n## Outcome\n\nIn one month no member comes while the library is closed.\n\n## Not done\n\nThe library opens for no more hours than now.\n\n## Who gains\n\nMembers, who make no wasted walk.\n\n## When it stops\n\nIt ends if members do not look before they come.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/library-hours-1.md",
+          "content": "---\nid: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ntype: DeliveryPlan\ntitle: The website says when the library is open\nstate: live\nplace: 1\nserves: 5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: Nine members in ten who looked at the website knew whether the library was open.\n    proofs:\n      - kind: measurement\n        shows: a question at the desk, for one month\nadvances:\n  - \"5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21#c1\"\nreviews:\n  - perspective: Can a member now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Is the code simple to change later?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\n    - e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\nmidpoint: e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\nedges: []\n---\n\n# The website says when the library is open\n\nMembers will see on the website when the library is open. Last month eleven of them came to a closed door. The page will take its hours and its holidays from the desk's calendar.\n\n## Intent\n\nTakes on the opening hours and the holidays. Leaves the page of tools as it is.\n\n## Who gains\n\nMembers, and the desk, which is asked less.\n\n## Riskiest assumption\n\nThat members look before they come. The first month tests it.\n\n## When it stops\n\nIt ends if as many members as before come to a closed door.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/library-hours-1-01.md",
+          "content": "---\nid: 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\ntype: WorkPlan\ntitle: The website shows this week's opening hours\nnumber: 1\nserves: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ncriteria:\n  - id: \"#c1\"\n    text: The page shows the opening hours of each day of this week.\n    proofs:\n      - kind: test\n        shows: a week from the calendar gives seven lines\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/web/hours-page.ts\nestimate_minutes: 8\n---\n\n# The website shows this week's opening hours\n\nThe website will show the opening hours of this week. Members now telephone to ask. The page will read them from the desk's calendar.\n\n## Job\n\nRead the week from the calendar, and print a line for each day.\n\n## Inputs\n\n`src/desk/calendar.ts`.\n\n## Proof first\n\nA test with one week.\n\n## Who gains\n\nMembers, who know when to come.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/library-hours-1-02.md",
+          "content": "---\nid: e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\ntype: WorkPlan\ntitle: The website says when the library is closed for a holiday\nnumber: 2\nserves: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ncriteria:\n  - id: \"#c1\"\n    text: On a holiday the website says that the library is closed.\n    proofs:\n      - kind: test\n        shows: a holiday in the calendar gives the word \"closed\"\n  - id: \"#c2\"\n    text: On a holiday the website says on which day the library opens again.\n    proofs:\n      - kind: test\n        shows: two holidays running give the day after the second\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/web/holiday-line.ts\n  - repository: tool-library\n    path: src/web/holiday-line.test.ts\nestimate_minutes: 9\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\n---\n\n# The website says when the library is closed for a holiday\n\nThe website will say when the library is closed for a holiday, and when it opens again. At Christmas four members came to a closed door. The line will read the holidays from the desk's calendar.\n\n## Job\n\nWrite the line, from the holidays in the calendar.\n\n## Inputs\n\n`src/desk/calendar.ts`.\n\n## Proof first\n\nA test with one holiday, and one with two holidays running.\n\n## Who gains\n\nMembers, who do not come on a holiday.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": "docs/work/library-hours-1-02.md",
+          "content": "# Work plan 2 of library-hours-1: the log of heron-4f2\n\n- 2026-12-29T09:00:00Z: taken. Both tests written, and both fail.\n- 2026-12-29T09:08:00Z: `src/web/holiday-line.ts` written. Both tests pass.\n- 2026-12-29T09:14:00Z: tern-2b8 has read the code. Nothing to change.\n- 2026-12-29T09:16:00Z: pull request 31 opened. All checks are green.\n- 2026-12-29T09:20:00Z: pull request 31 merged. The line is on the website.\n"
+        },
+        {
+          "path": "docs/reviews/pull-request-31-code.md",
+          "content": "# Pull request 31: is the code simple to change later?\n\n- By: tern-2b8, Code Reviewer\n- At: 2026-12-29T09:14:00Z\n- Posted at: https://tool-library.example/pulls/31#comment-1\n\nYes. The line is one short function, and it takes the calendar as an argument. I read the code for this question alone, and did not look at what the work plan asks for.\n"
+        },
+        {
+          "path": "docs/reviews/library-hours-1-02.md",
+          "content": "# Work plan 2 of library-hours-1: does the work meet its criteria?\n\n- By: wren-9c1, Reviewer\n- At: 2026-12-29T09:41:00Z\n- Posted at: https://tool-library.example/pulls/31#comment-4\n\nI did none of this work. I ran both tests on the merged code, and looked at the website with a holiday in the calendar.\n\n- #c1, met: the page says \"closed\" on the holiday.\n- #c2, met: with two holidays running, it names the day after the second.\n\nEvery criterion of the work plan is met.\n"
+        },
+        {
+          "path": "src/desk/calendar.ts",
+          "content": "export interface Calendar {\n  /** The days on which the library is closed for a holiday, as YYYY-MM-DD. */\n  readonly holidays: readonly string[];\n}\n"
+        },
+        {
+          "path": "src/web/holiday-line.ts",
+          "content": "import type { Calendar } from '../desk/calendar';\n\nfunction dayAfter(day: string): string {\n  const next = new Date(`${day}T00:00:00Z`);\n  next.setUTCDate(next.getUTCDate() + 1);\n  return next.toISOString().slice(0, 10);\n}\n\n/** The line about a holiday, or nothing on another day. */\nexport function holidayLine(today: string, calendar: Calendar): string | undefined {\n  if (!calendar.holidays.includes(today)) return undefined;\n  let opens = dayAfter(today);\n  while (calendar.holidays.includes(opens)) opens = dayAfter(opens);\n  return `The library is closed today. It opens again on ${opens}.`;\n}\n"
+        },
+        {
+          "path": "src/web/holiday-line.test.ts",
+          "content": "import { expect, it } from 'vitest';\nimport { holidayLine } from './holiday-line';\n\nit('says closed on a holiday', () => {\n  expect(holidayLine('2026-12-25', { holidays: ['2026-12-25'] })).toContain('closed');\n});\n\nit('names the day after the second of two holidays running', () => {\n  expect(holidayLine('2026-12-25', { holidays: ['2026-12-25', '2026-12-26'] })).toContain('2026-12-27');\n});\n"
+        }
+      ]
     }
   ]
 }

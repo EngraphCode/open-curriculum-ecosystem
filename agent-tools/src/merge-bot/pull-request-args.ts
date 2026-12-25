@@ -105,7 +105,7 @@ const localReviewRequest: ExistingBuilder = (pr, collected) => {
   if (!isReviewerName(reviewer.value)) {
     return err(
       usageError(
-        `--reviewer must be a lowercase slug such as code-expert, got "${printable(reviewer.value)}"`,
+        `--reviewer must be a lowercase slug, the kind of agent that wrote the report (code-expert), got "${printable(reviewer.value)}"`,
       ),
     );
   }

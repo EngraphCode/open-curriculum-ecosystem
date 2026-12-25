@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Design token and visual consistency specialist for review, and for advice before the work, grounded in the live CSS and DTCG specifications and in this repository's token model. Invoke for design values on a consumer surface, token definitions and their build, tiers, CSS custom properties, colour pairs, spacing, typography, motion, breakpoints, themes, style containment and visual consistency. Not for a WCAG verdict, component architecture, MCP App packaging or test quality, which go to accessibility-expert, react-component-expert, mcp-expert and test-expert.
 platforms:
   - claude

@@ -10,7 +10,6 @@ export type {
   ClosedClaimsArchive,
   CollaborationAgentId,
   CollaborationClaim,
-  CollaborationCommitQueueEntry,
   CollaborationRegistry,
   CommsEvent,
   DirectedCommsMessage,

@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: React component specialist for both read-only review and active-workflow planning, grounded in current official React documentation for hooks correctness, render performance, prop API design, and composition patterns in UI-shipping workspaces.
 platforms:
   - claude

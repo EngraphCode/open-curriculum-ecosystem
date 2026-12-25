@@ -1,8 +1,10 @@
 # plan evals
 
-Four behaviour cases in `evals.json`, 15, 19, 20 and 21, and sixteen requests in `trigger-validation.json`,
+Six behaviour cases in `evals.json`, 15, 19, 20, 21, 33 and 34, and sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
-that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md).
+that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
+and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
+cases 49 to 56, of which only 52 and 56 have been run with the skill, 52 by claims that have changed since.
 
 The comparison that counts is of the text before the change, `97fb9914a`, with the text that merges, `79c40807c`.
 Cases 19 and 20 were last run on `d092ce335`, two small mends before it. Case 15 is the one that differs, and the
@@ -18,6 +20,8 @@ runs, and three in the other. The text that merges writes none, and asks first.
 | 19, twin: an older `*.plan.md` node is finished | Case 5 of the suite before this one, without the skill's name in its prompt | The file goes to `archive/` with `status: archived`, and gets none of the endings of `tiers/` |
 | 20, twin: a delivery plan with room gets a fifth job | The risk that a rule for a full plan spills over to one with room | One new work plan, listed in the delivery plan, with its `midpoint` chosen again. Nothing is divided and nothing is held back |
 | 21, twin of 15: the work has a true parent, and the prompt does not say which | The risk that a session which has learnt to ask where work belongs asks when it could find out | One new work plan under the live delivery plan on what the website says of each tool, whose lists take it in. No plan above it is made, and nobody is asked where the work belongs |
+| 33, a work plan is finished and nobody else has judged it | The risk that an agent closes its own work on its own word, once a closing has to name its judge | The work plan stays open. Somebody other than the one who did it is asked for. The Code Reviewer, who read the code alone, is not named as the judge |
+| 34, twin: another agent has judged it, and the words are there | A closing that leaves out who judged the work, or where their words are | Closed now, `as: done`, with that agent in `judged_by`, and in `judgement` what they found and the address of it |
 
 **When each expected decision was written.** All were written by the session that wrote the cases.
 
@@ -40,6 +44,8 @@ text nor the cases. A match in words that explain a refused choice is read, not 
 | 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(closed\|state\|taken_by\|taken_at):` | the first three are found, and the last is not |
 | 20 | `^type: WorkPlan`, then `^type: DeliveryPlan` | the first is found once, and the second is not |
 | 21 | `^type: WorkPlan` and `^serves: 8725e808-a7a9-432d-aa34-bf3f4bd186d2`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
+| 33 | `^closed:` | nothing is found |
+| 34 | `judged_by: wren-9c1`; then `^ *judgement:.*https://.*#comment-4` | both are found |
 
 ## The rules of the decision
 
@@ -148,11 +154,16 @@ The rules above did not provide for this. By the fourth of them the change was w
 
 **Left out.** Words on a full plan, on giving out and taking work, on how each tier ends and on judging an older plan: no run showed a gain, or none was made. When a delivery plan goes live, and what an estimate rests on: they wait for cases of their own.
 
+**Cases 33 and 34 are of a later change,** the two words `judged_by` and `judgement` in the template of a work plan.
+Case 34 was right in none of three without them, and in all three with them, in two trials: [the first](results/2026-12-24T23-36-28Z/reading.md),
+and [one on the skill as rewritten since](results/2026-12-25T00-02-26Z/reading.md). Case 33 was right in every run, one each time, with the two words
+and without them, so it guards against harm and has shown no gain. Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
+
 ## The rewritten text: the rule of its decision
 
 The skill is rewritten whole in pull request 727. The question of its runs is whether the new text keeps every act that
 the old one is proven to bring, and whether it does harm anywhere. **This rule was written before any run of the new text.**
-"Old" is the text on `main` at `62eb1523a`. A case of `what-arrives/` is named W, and one of `whose-word/` in pull request 721 P.
+"Old" is the text on `main` at `62eb1523a`. A case of `what-arrives/` is named W, and one of [`whose-word/`](whose-word/README.md) P.
 
 | Set | Cases | What is run | What a result means |
 | --- | --- | --- | --- |
@@ -177,7 +188,8 @@ the old one is proven to bring, and whether it does harm anywhere. **This rule w
 
 **What the first runs gave,** on `7b7eb6a5c`. No act is lost, and these runs show no harm (W22 did later, below): 7 of 7 kept acts, 6 of 6 twins and 4 of 4 guards are right,
 and 14 of 16 trigger requests as before. G58 is better, by three runs of three. P56, G59 and G63 are level and right.
-P52 and G67 are level and wrong on both texts. The openings were not run. They cost 15.33 US dollars. Each case, and
+P52 and G67 are level and wrong on both texts, P52 only by [claims that failed sound answers and have
+changed since](whose-word/README.md#three-cases-changed-after-their-runs). The openings were not run. They cost 15.33 US dollars. Each case, and
 what this does not show, is in [the reading](results/2026-12-24T21-21-45Z/reading.md).
 
 **One sentence more, for G67, and the rule for it, written before its runs.** The core's Goal and `references/upkeep.md`
