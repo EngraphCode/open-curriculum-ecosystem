@@ -14,8 +14,9 @@ apply, as text. The Invariants still bind except for the
 exact standing `HUSKY=0` ruling recorded in
 [`no-verify-requires-fresh-authorisation`](../../../../rules/no-verify-requires-fresh-authorisation.md).
 
-Three orders of the main file change here:
+Four orders of the main file change here:
 
+- **Step 1, the tests.** None runs here: commit when the piece is whole. The draft's `run-quality-gates` check is the proof.
 - **Step 3, the render.** Do not render; say in the pull request that the copies are not rendered.
 - **Steps 4 and 5, where they send you to `worktree.md`.** The message file goes in your own scratch folder. For an untrack, the
   last paragraph of `worktree.md` still holds.
