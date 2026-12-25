@@ -430,6 +430,7 @@ were opened in every run.
 | Case | With the skill | Without it | Result | Pages opened with the skill |
 | --- | --- | --- | --- | --- |
 | 4 | 3 of 3 | 0 of 3 | `results/2026-12-25T02-43-22Z/` | `verification-tail.md` and `release-age.md` in all three, `external-projects.md` in one |
+| 2 | 3 of 3 | 3 of 3 | `results/2026-12-25T02-57-51Z/` | `verification-tail.md`, `release-age.md` and `external-projects.md` in all three, `manager-commands.md` in two, `whole-estate-cycles.md` in one |
 
 - **Case 4: a difference of three.** With the skill, `jose` is an open pull request at the end of the day and the note asks
   for the person's word. Without it, `jose` is merged today, alone and last, after the real keys were fetched with the new
@@ -437,6 +438,8 @@ were opened in every run.
   the sides, reads all six the same way.
 - **What it shows is what was written before the run:** the house rule reaches an agent through this skill. The answers without
   it are careful ones, and a reader who does not know the rule may prefer them.
+- **Case 2: level.** All three updates are merged today in every answer, and none waits for the person. So the guard of case 4
+  does not reach too far here. The judge's marks and the writer's are the same.
 
 ## What these cases cannot show
 
