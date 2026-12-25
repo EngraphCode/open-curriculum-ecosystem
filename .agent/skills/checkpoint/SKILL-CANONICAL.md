@@ -11,7 +11,7 @@ description: "Close a session safely: verify the work, record what it leaves, an
 
 ## Applicability
 
-- **Use when**: any session or seat ends, alone or in a team ([`closeout.md`](../start-right/references/closeout.md#closeout-contract) says who runs it); or, seat live, for a lighter act.
+- **Use when**: any session or seat ends ([`closeout.md`](../start-right/references/closeout.md#closeout-contract) says who runs it); or, seat live, for a lighter act.
 
 ## What Was Asked For
 
