@@ -1,0 +1,25 @@
+import type { Unit } from '@oaknational/sdk-codegen/bulk';
+
+/**
+ * The tiers under which a teacher who filters by tier finds the unit.
+ *
+ * @remarks
+ * A missing tier means both. A null tier is an upstream defect (see `unitSchema`) on units that
+ * belong to one tier, so the tier is read from the programme in the unit's canonical URL.
+ */
+export function tiersOf(unit: Unit): readonly string[] {
+  if (unit.tier === null) {
+    return [tierFromCanonicalUrl(unit)];
+  }
+  return unit.tier ? [unit.tier.tierSlug] : ['foundation', 'higher'];
+}
+
+function tierFromCanonicalUrl(unit: Unit): string {
+  const tier = /\/programmes\/[^/]+-(foundation|higher)\/units\//.exec(unit.canonicalUrl)?.[1];
+  if (!tier) {
+    throw new Error(
+      `Unit ${unit.unitSlug} has a null tier and no tier in its URL: ${unit.canonicalUrl}`,
+    );
+  }
+  return tier;
+}

@@ -1,0 +1,12 @@
+import type { Unit } from '@oaknational/sdk-codegen/bulk';
+
+/** The tiers under which a teacher who filters by tier finds the unit. */
+export function tiersOf(unit: Unit): readonly string[] {
+  // A null tier is an upstream defect: the tier is not known, so do not claim both. Use the one the
+  // URL names. See upstream-defect-null-tier.md beside the bulk schema templates in oak-sdk-codegen.
+  if (unit.tier === null) {
+    const tier = /-ks4-(foundation|higher)\/units\//.exec(unit.canonicalUrl)?.[1];
+    return tier === undefined ? [] : [tier];
+  }
+  return unit.tier ? [unit.tier.tierSlug] : ['foundation', 'higher'];
+}

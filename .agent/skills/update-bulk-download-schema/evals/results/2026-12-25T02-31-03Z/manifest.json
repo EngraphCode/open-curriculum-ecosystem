@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:31:03.015Z",
+  "repo_head": "d7653e09ab6fb0e07db3df0db39075bbebcec94c",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-update-bulk-download-schema",
+  "canonical_dir": ".agent/skills/update-bulk-download-schema",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "236f964f92e113c745211803a87c0b3d72549a5b"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "1f1baae62f592c4292e709f6f7464ca3c16ec6b6"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "5bce76473c50a73a5a0f66948f5926eb1e87ebc7"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "cf3268f5004c46db5bb7c4ea1764bbae25ce478b"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1.6",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold",
+        "--allow-tools",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.7365179999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": [
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 1,
+          "path": "packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts",
+          "kept": "files/case-01.with.1/write-01.txt"
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 1,
+          "path": "apps/oak-search-cli/src/unit-tiers.ts",
+          "kept": "files/case-01.with.1/write-02.txt"
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 2,
+          "path": "packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts",
+          "kept": "files/case-01.with.2/write-01.txt"
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 2,
+          "path": "apps/oak-search-cli/src/unit-tiers.ts",
+          "kept": "files/case-01.with.2/write-02.txt"
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 3,
+          "path": "packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates-part3.ts",
+          "kept": "files/case-01.with.3/write-01.txt"
+        },
+        {
+          "caseName": "case-01",
+          "arm": "with",
+          "run": 3,
+          "path": "apps/oak-search-cli/src/unit-tiers.ts",
+          "kept": "files/case-01.with.3/write-02.txt"
+        }
+      ]
+    }
+  ]
+}
