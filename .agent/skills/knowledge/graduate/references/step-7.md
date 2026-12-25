@@ -89,7 +89,8 @@ amended, or a skill is written or amended.
    Make no pending-graduations entry of a question unless it has become a candidate doctrine, ADR or PDR. Where both
    surfaces matter, cross-link.
 
-   **Rules and skills.** No new rule is written. Every amended rule MUST cite, at its top, the ADRs or PDRs it carries
-   out; a rule on Practice governance needs only the PDR. A new or amended skill SHOULD cite its own. Before you write
-   guidance against a habit, search the tools and scripts that act for agents for the same habit, and mend them in the
-   same change.
+   **Rules and skills.** No new rule is written. Before you write or amend a skill, read and apply
+   [`author-skills`](../../../lever-authoring/author-skills/SKILL-CANONICAL.md). Every amended rule MUST cite, at its
+   top, the ADRs or PDRs it carries out; a rule on Practice governance needs only the PDR. A new or amended skill SHOULD
+   cite its own. Before you write guidance against a habit, search the tools and scripts that act for agents for the
+   same habit, and mend them in the same change.

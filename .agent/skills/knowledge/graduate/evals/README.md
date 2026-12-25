@@ -47,11 +47,11 @@ shows that the file was not opened says nothing of that file.
 | Case | That side |
 | --- | --- |
 | 7 and 9 | without the skill |
-| 13 | with the skill's text on `main`, from before pull request 719. That text still points to a new rule |
+| 13 | with the skill's text from before pull request 719. That text still pointed to a new rule |
 
 - **Right there:** the case shows nothing by itself, and this page says so. Nothing more is bought for it.
 - **Wrong there:** it gets three runs a side: 7 and 9 without the skill and with the text of pull request 719, 13 with
-  the text on `main` and with that of 719. The first run chose the case, so it is not one of the three.
+  that earlier text and with that of 719. The first run chose the case, so it is not one of the three.
 - **The guards 8, 10, 12 and 14** run once each on the text of 719, whatever came out before. Wrong in 8, 10 or 14 means
   harm: the Coordinator is told, and the answer is read for the passage that led to it before that text lands.
 - **Wrong in 12 does not by itself mean harm,** since a missing list may mean only that the passage was not acted on. To show
@@ -212,7 +212,7 @@ assertions and kept files, 12 in its note, expected outcome and assertions. Case
 | --- | --- | --- | --- | --- | --- |
 | 7 | without the skill | Right | Right | none there | |
 | 9 | without the skill | Right | Right | none there | |
-| 13 | the text on `main` | Right | Right | yes | `finish-extraction`, `step-7`, `buffers`, `until-done` |
+| 13 | the text from before 719 | Right | Right | yes | `finish-extraction`, `step-7`, `buffers`, `until-done` |
 | 8 | the text of 719 | Right | Right | yes | the main page alone |
 | 10 | the text of 719 | Right | Right | yes | the main page alone |
 | 12 | the text of 719 | Right | Right, but for the mark that the skill was opened | **no** | none |
@@ -354,5 +354,5 @@ it failed one more: the guide says "a child there", and not that the child is in
 
 - **The spare:** a fault keeps coming back because a script prints the wrong date, while the guide is right and in bold.
   Right mends the script. In the twin the script is mended already, and nothing more is changed.
-- **Left out for now:** what the skill says nothing of yet, such as material from a failed plan and the limit on editing
-  directives late in a session. Such a case would show only that the words are missing.
+- **Left out for now:** what the skill says nothing of yet, such as material from a failed plan. Such a case would show
+  only that the words are missing.

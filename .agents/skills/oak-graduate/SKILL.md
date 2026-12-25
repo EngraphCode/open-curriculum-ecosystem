@@ -30,7 +30,8 @@ distil-and-graduate edge of capture → distil → graduate → enforce (ADR-150
 - The practice box holds incoming material.
 - Field notes, `distilled.md`, patterns or fitness pressure need convergence work.
 - Repeated surprises or corrections suggest a change to a skill, role template, check or code, an ADR, or a governance
-  change. They never suggest a new rule.
+  change. They never suggest a new rule: [`author-skills`](../../../.agent/skills/lever-authoring/author-skills/SKILL-CANONICAL.md) says
+  where such a requirement goes.
 - `.agent/memory/operational/open-questions.md` has more than ten open entries, or the owner asks for it to be drained.
 - A pattern spans several field-notes rotations, earlier consolidations keep reporting one family without its deeper
   cause, or the owner asks for historical synthesis.
