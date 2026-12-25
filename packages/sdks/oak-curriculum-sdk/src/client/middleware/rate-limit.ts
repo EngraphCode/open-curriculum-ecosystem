@@ -17,6 +17,16 @@ interface RateLimitState {
 }
 
 /**
+ * The clock and wait the middleware uses. Each defaults to the real one.
+ */
+interface RateLimitTiming {
+  /** Clock in milliseconds since epoch. */
+  readonly now?: () => number;
+  /** Waits for the given number of milliseconds. */
+  readonly sleep?: (ms: number) => Promise<void>;
+}
+
+/**
  * Sleep utility for rate limiting delays.
  * Extracted for testability.
  *
@@ -36,18 +46,23 @@ export function sleep(ms: number): Promise<void> {
  * the request to enforce the minimum interval.
  *
  * @param config - Rate limit configuration
+ * @param timing - Clock and wait; default to the real ones
  * @returns Middleware function for openapi-fetch
  */
-export function createRateLimitMiddleware(config: RateLimitConfig): Middleware {
+export function createRateLimitMiddleware(
+  config: RateLimitConfig,
+  timing: RateLimitTiming = {},
+): Middleware {
+  const { now = () => Date.now(), sleep: wait = sleep } = timing;
   const state: RateLimitState = { lastRequestTime: 0 };
 
   return {
     async onRequest({ request }) {
-      const delay = calculateDelay(state.lastRequestTime, config);
+      const delay = calculateDelay(state.lastRequestTime, config, now);
       if (delay > 0) {
-        await sleep(delay);
+        await wait(delay);
       }
-      state.lastRequestTime = Date.now();
+      state.lastRequestTime = now();
       return request;
     },
   };
