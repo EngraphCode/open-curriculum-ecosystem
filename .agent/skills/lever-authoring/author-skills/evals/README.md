@@ -4,7 +4,7 @@ The people and the library in the cases are invented. The cases and the trigger 
 
 ## What was seen
 
-All runs were made on 24 December 2026, on claude-opus-5-6. The skill was opened in every run that had it.
+All runs of the cases were made on 24 December 2026, on claude-opus-5-6, and the skill was opened in every one that had it. The trigger requests ran on 25 December, and stand further down.
 
 **The first look, one run a side, showed no difference:** both sides decided well in all four cases. Cases 1 and 3 were then redrawn, and case 2 mended: its prompt had hinted at the answer.
 
@@ -108,7 +108,7 @@ One run of each, 25 December 2026, on claude-opus-5-6, with all 33 skills in the
 | The ten that should open it | 10 of 10 | Nothing |
 | The ten near misses | 0 of 10 | `commit` for the commit, `pr-lifecycle` for the pull request, `graduate` for the month's notes, and no skill for the other seven |
 
-**What this does not show:** one run of each can miss a request that fails now and then. The requests were written along with the skill, and eight of the ten that should open it hold the word "skill", which makes them easier. The working folder was empty, so the runs show that the skill is opened and not what is then done with it.
+**What this does not show:** one run of each can miss a request that fails now and then. `references/how-a-case-is-written.md` says to start with three runs of each, and that was not done. The requests were written along with the skill, and eight of the ten that should open it hold the word "skill", which makes them easier. The working folder was empty, so the runs show that the skill is opened and not what is then done with it.
 
 ## How the answers are read
 
