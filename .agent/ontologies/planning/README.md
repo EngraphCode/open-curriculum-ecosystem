@@ -41,6 +41,17 @@ The families of the rules that are queries:
 
 A new file in `rules/` makes a new family, and is read with no other change.
 
+## Running the cases
+
+`pnpm planning-ontology:check` runs every case, as CI does. While you work on some of the rules, run theirs alone:
+
+```sh
+pnpm --filter @oaknational/agent-tools validate-planning-ontology --family order
+pnpm --filter @oaknational/agent-tools validate-planning-ontology --rule wait-cycle
+```
+
+Each may be given more than once, and both together. A name that is no rule's or no family's is an error.
+
 ## Joining two lanes
 
 Take either `version.ttl`, since both lanes have stamped it and it holds nothing else.

@@ -166,7 +166,7 @@ async function judgeAll(
 /**
  * Run the cases over the base set, which itself has to break no rule.
  *
- * @param choice - the rules whose cases are run, in place of all the cases
+ * @param choice - the rules and the families whose cases are run, in place of all the cases
  */
 export async function runCases(
   all: AllCases,
@@ -183,7 +183,7 @@ export async function runCases(
     return families;
   }
   const { cases, wrong } = chooseCases(all.rules, choice, ontology.value, families.value);
-  const isAll = choice.rules.length === 0;
+  const isAll = choice.rules.length === 0 && choice.families.length === 0;
   const chosen = { ...all, rules: cases, prints: isAll ? all.prints : [] };
   const ofRules = cases.reduce((sum, { refused, twins }) => sum + refused.length + twins.length, 0);
   return ok({

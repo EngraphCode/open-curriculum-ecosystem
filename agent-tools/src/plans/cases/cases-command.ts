@@ -36,20 +36,22 @@ const BASE_THEMES = `${CASES_FOLDER}/themes.ttl`;
 /** How the name of a file of cases ends, after the name of its family. */
 const CASES_ENDING = '.json';
 
-const USAGE = `Usage: pnpm --filter @oaknational/agent-tools validate-planning-ontology [--rule <name>]...
+const USAGE = `Usage: pnpm --filter @oaknational/agent-tools validate-planning-ontology [--rule <name>]... [--family <name>]...
 
 Runs every case in ${CASES_FOLDER}: for each rule, sets of plans that it has to
 refuse, and near twins of them that no rule may refuse. It fails too where a rule has no case, or has
 its cases in another file than <family>.json. What the plans command prints of some of the sets
 is compared, word for word. Then it compares the list of themes with its page.
 
-With --rule, only the cases that it chooses are run, over the base set, and nothing printed is compared.
+With --rule or --family, only the cases that they choose are run, over the base set, and nothing printed is compared.
 
 Options:
   --rule <name>    Run the cases of this rule. May be given more than once.
+  --family <name>  Run the cases of the rules of this family, which has the name of their file in rules/ or
+                   shapes/, or is reading, for the faults of a page. May be given more than once.
   --help           Print this.
 
-Exit codes: 0 with every case as it says, 1 with one that is not, 2 when the check could not be made.`;
+Exit codes: 0 with every case as it says, 1 with one that is not or a name that is no rule's or family's, 2 when the check could not be made.`;
 
 const toMap = (files: readonly TextFile[]): ReadonlyMap<string, string> =>
   new Map(files.map((file) => [file.path, file.text]));
@@ -174,6 +176,7 @@ export async function runCasesCommand(input: CommandInput): Promise<CommandResul
     args: [...input.argv],
     options: {
       rule: { type: 'string', multiple: true },
+      family: { type: 'string', multiple: true },
       help: { type: 'boolean' },
     },
   });
@@ -183,7 +186,8 @@ export async function runCasesCommand(input: CommandInput): Promise<CommandResul
   if (flags.value.help === true) {
     return { exitCode: 0, output: [USAGE], errors: [] };
   }
-  const cases = await checkCases(input, { rules: flags.value.rule ?? [] });
+  const { rule: rules = [], family: families = [] } = flags.value;
+  const cases = await checkCases(input, { rules, families });
   if (cases.exitCode === 2) {
     return cases;
   }

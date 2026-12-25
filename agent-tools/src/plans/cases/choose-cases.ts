@@ -21,9 +21,10 @@ export interface PlacedCases extends RuleCases {
   readonly family: string;
 }
 
-/** What a run is of: these rules. With none, it is of all. */
+/** What a run is of: these rules, and the rules of these families. With neither, it is of all. */
 export interface Choice {
   readonly rules: readonly string[];
+  readonly families: readonly string[];
 }
 
 /** The family of the faults of the loader, which no file of rules speaks of. */
@@ -80,20 +81,26 @@ function misplaced(
   ];
 }
 
-/** Choose the cases of a run. A rule with no case is wrong. */
+/** Choose the cases of a run. A name that is no rule's or no family's is wrong, and so is a rule with no case. */
 export function chooseCases(
   all: readonly PlacedCases[],
-  { rules: wanted }: Choice,
+  { rules: named, families: chosen }: Choice,
   ontology: PlanningOntology,
   families: ReadonlyMap<string, string>,
 ): ChosenCases {
   const rules = [...ruleNames(ontology), ...PLAN_FILE_ERROR_NAMES];
-  if (wanted.length === 0) {
+  if (named.length === 0 && chosen.length === 0) {
     return { cases: all, wrong: misplaced(rules, all, rules, families) };
   }
-  const cases = all.filter(({ rule }) => wanted.includes(rule));
+  const known = new Set(families.values());
+  const ofFamilies = rules.filter((rule) => chosen.includes(families.get(rule) ?? ''));
+  const wanted = [...new Set([...named, ...ofFamilies])];
+  const cases = all.filter(({ rule, family }) => wanted.includes(rule) || chosen.includes(family));
   return {
     cases,
-    wrong: [...misplaced(wanted, cases, rules, families)],
+    wrong: [
+      ...chosen.filter((name) => !known.has(name)).map((name) => `${name} is no family of rules`),
+      ...misplaced(wanted, cases, rules, families),
+    ],
   };
 }
