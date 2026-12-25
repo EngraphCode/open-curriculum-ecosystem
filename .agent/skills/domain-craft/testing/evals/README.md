@@ -1,6 +1,6 @@
 # The suite of testing
 
-**The skill is unproven, and `standing` is `placeholder`.** With it, agents stopped counting calls in all three runs of case 2, which is a habit of this house. Cases 1 and 3 showed no difference. **The opening requests met their mark with the second description:** the skill opened on 9 of the 10 that should open it, where 8 were asked, and on none of the 10 others. That is one run of each. A plain request for a new function has never opened it. The people and the code in the cases are invented.
+**The skill is unproven, and `standing` is `placeholder`.** With it, agents stopped counting calls in all three runs of case 2, which is a habit of this house. Cases 1 and 3 showed no difference. The cases ran on an earlier text of the skill, and have not run on this one. **The opening requests met their mark with the second description:** the skill opened on 9 of the 10 that should open it, where 8 were asked, and on none of the 10 others. That is one run of each, and this description was written after the misses of the first were seen. A plain request for a new function has never opened it. The people and the code in the cases are invented.
 
 ## What was seen
 
@@ -48,7 +48,7 @@ Each result is in `results/`:
 - `2026-12-25T11-25-31Z/` is the twenty requests with the second description. The one miss did not run again.
 - `2026-12-25T11-09-45Z/` is the look with all the skills in the list, with no side without the skill.
 
-The three cases ran before the last mends to the skill's text, and have not run since.
+The three cases ran before the last mends to the skill's text, and have not run since. One of the pages mended is `fakes-and-ports`, which the agents opened in cases 2 and 3: its example of a service that must not be reached now returns a rejected promise, where it threw. The core and two other pages, `which-kind-of-test` and `only-in-this-repository`, were mended too.
 
 ## The cases
 
