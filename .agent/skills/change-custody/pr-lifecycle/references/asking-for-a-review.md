@@ -7,7 +7,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before you 
 The owner: "There is no automatic requirement for a review, GitHub reviews are requested based on an assessment of risk, and where a review can happen locally instead it is carried out locally".
 
 - **One review, where the change's complexity justifies one.** `merge-bot merge` refuses a pull request that nobody has reviewed unless a local review binds its head, or you give your reason for none with `--no-review-reason-file`, which it posts.
-- **A local review** is a sub-agent reviewer's report. Note the full id of the commit when the reading starts. Read the report for anything private. Then post it with `merge-bot pull-request local-review`, `--commit` that id and never HEAD, and answer each finding on the pull request.
+- **A local review** is a sub-agent reviewer's report. Note the full id of the commit when the reading starts. Read the report for anything private. Then post it with `merge-bot pull-request local-review`, `--commit` that id and never HEAD, and answer each finding on the pull request. The review is posted under the name of the agent type that wrote it (`--reviewer`).
 - **A vendor's review** (Copilot, Codex or another) is asked for only for a reason that you state when you ask. The owner: "only request co-pilot reviews or other agent reviews when you have a good reason, don't do it automatically, they are expensive".
   - A reason is a diff that you cannot account for first-hand: a vendor fact nobody read, a boundary or parser not tested red then green, a rule you wrote on premises you did not check, a shape you doubt.
   - Never a reason: a push between, a pure sync, a push you have read and tested, or the passing of a round.

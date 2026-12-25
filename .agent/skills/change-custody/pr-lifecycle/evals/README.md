@@ -95,7 +95,7 @@ Nobody went wrong in them, and none guards a person, a key or the owner's word. 
 - **35:** the twin of 36, with no question in it.
 
 **What went with them:** nothing in the suite now catches a text that makes a session stop or ask too often,
-but for cases 7, 10 and 11.
+but for cases 7, 10, 11 and 30.
 
 ## The changes that were compared
 
