@@ -1,6 +1,7 @@
 /**
  * Statusline emission composition: payload logging, misconfiguration
- * warnings, the choice of logo, planning, and rendering in their contract order.
+ * warnings, the choice of logo, planning, the allowance save, and rendering in
+ * their contract order.
  *
  * @remarks
  * Extracted from the bin so the composition contracts are testable through
@@ -33,6 +34,8 @@ export interface EmitDeps {
   readonly today: () => CalendarDay;
   readonly catalogue: LogoCatalogue;
   readonly appendEntry: (path: string, payload: string, nowIso: string) => void;
+  /** Saves the payload's allowance figures for its session; never throws. */
+  readonly saveAllowance: (inputs: RenderInputs, nowIso: string) => void;
   /** Renders the statusline beside the chosen logo, or without a logo column. */
   readonly render: (inputs: RenderInputs, logo: Logo | undefined) => string;
 }
@@ -77,6 +80,7 @@ export function emitStatusline(rawJson: string, deps: EmitDeps): string {
   if (plan.kind === 'noop') {
     return warningPrefix;
   }
+  deps.saveAllowance(plan.inputs, deps.nowIso());
   try {
     return warningPrefix + deps.render(plan.inputs, logo);
   } catch (error) {
