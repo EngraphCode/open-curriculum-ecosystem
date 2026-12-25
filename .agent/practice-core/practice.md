@@ -312,7 +312,7 @@ then choose the home.
 
 - **Field notes** — `.agent/memory/active/field-notes.md` — written continuously during every
   session
-- **Distilled** — `.agent/memory/active/distilled.md` — curated rulebook, read at session start
+- **Distilled** — `.agent/memory/active/distilled.md` — curated lessons, read when `start-right` says
 - **Pattern instances (repo-local)** — `.agent/memory/active/patterns/` — specific,
   ecosystem-grounded instances of engineering patterns proven in the host repo
 - **Practice Decision Records (portable)** — `.agent/practice-core/decision-records/`
