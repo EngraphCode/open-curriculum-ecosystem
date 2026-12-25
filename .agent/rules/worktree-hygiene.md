@@ -185,7 +185,9 @@ is until its owner agrees to move it. No `git branch -f`, no reset, no rebase, n
 `.agent/state/`, do not commit, copy to a branch or push what another session left uncommitted,
 idle or not and however near a deadline. Name it, with its place, to that session, and to the
 Coordinator, or the owner where there is none. Only a yes that you can quote, from that session
-or the owner, changes this; silence and a passed deadline are not a yes. With that yes, and for
+or the owner, changes this; silence and a passed deadline are not a yes. A session that has closed is spoken for by whoever
+holds its lane now; where nobody does, ask the owner, and until then leave the files as they are
+and name them. With that yes, and for
 another session's untracked file under those two folders, first check that it is not being written (mtime vs now; peer
 liveness): a file being edited *now* is live WIP to leave alone, not orphaned work to snapshot
 (worked instance 2026-06-29: a peer's report was conservation-committed mid-write; the peer's
