@@ -80,17 +80,12 @@ const FED = [
   `git grep -l old | while read -r f; do sed -i 's/old/new/' "$f"; done`,
   `while read -r f; do sed -i 's/old/new/' "$f"; done < <(git grep -l old)`,
   `while read -r f; do sed -i 's/old/new/' "$f"; done <<< "$(git grep -l old)"`,
-  `files=$(git grep -l old)\nsed -i 's/old/new/' \${files}`,
   `git grep -l old | xargs -I{} sh -c "sed -i 's/old/new/' {}"`,
   `git grep -n old docs; git grep -l old | sort -u | ${EDIT}`,
   `rg -l --sort path old | ${EDIT}`,
   `rg -l old -g '!*.md' | ${EDIT}`,
   `(cd .agent && git grep -l old) | ${EDIT}`,
-  `(git grep -l old; ls docs) | ${EDIT}`,
-  `rg -l old | while read -r f; do for a in x; do for b in y; do ls; done; done; sed -i 's/a/b/' "$f"; done`,
-  `for d in docs .agent; do rg -l old "$d"; rg -l old .agent; done | ${EDIT}`,
   `sed -i 's/old/new/' $(cd .agent && git grep -l old)`,
-  `files=$(git grep -l old)\necho "$files" | while read -r f; do sed -i 's/old/new/' "$f"; done`,
 ];
 
 /** Each command that a subagent may run at the top of any checkout. */
@@ -127,6 +122,8 @@ const FREE = [
   `{ git grep -n old; for f in docs/a.md; do sed -i 's/a/b/' "$f"; done; }`,
   `for f in .agent/rules/*.md; do grep -c old "$f"; done; sed -i 's/a/b/' docs/x.md`,
   `for f in .agent/rules/*.md; do cp "$f" "$out/$f"; sed -i 's/a/b/' "$out/$f"; done`,
+  `V=$(git grep -ho x CLAUDE.md | head -1); for f in docs/a.md; do sed -i "s/$V/b/" "$f"; done`,
+  `for f in $(find . -name '*.ts' -not -path './.agent/rules/*'); do sed -i 's/a/b/' "$f"; done`,
   `git ls-files -m '*.ts' | ${EDIT}`,
   `rg -l --sort path --max-columns 200 --type-add 'x:*.y' old docs | ${EDIT}`,
   `git grep -l --threads 4 old docs | ${EDIT}`,

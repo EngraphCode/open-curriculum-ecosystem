@@ -59,16 +59,18 @@ export function loopedEditsOf(line: readonly PlacedCommand[]): readonly ActAt[] 
   return line
     .filter(({ name }) => name === 'for')
     .flatMap((loop) => {
-      const [variable = '', , ...places] = loop.args.map(({ text }) => text);
+      const variable = loop.args[0]?.text ?? '';
+      // The text of a substitution is no place; what it finds is judged as a search.
+      const places = loop.args.slice(2).filter(({ nested }) => nested.length === 0);
       const isEdited = (file: string): boolean => namesVariable(file.split('/')[0] ?? '', variable);
       return loopFrom(line, loop).some((run) => editedFiles(run)?.some(isEdited) === true)
-        ? places.flatMap((place) => readingsOf(place, loop.folder))
+        ? places.flatMap(({ text }) => readingsOf(text, loop.folder))
         : [];
     })
     .map((path) => ({ path, act: 'write' }));
 }
 
-/** The searches of a line whose output goes to an in-place edit; one that only prints feeds none. */
+/** The searches of a line whose output goes to an in-place edit; one that only prints does not count. */
 export function searchesFeedingEdits(line: readonly PlacedCommand[]): readonly Search[] {
   const edits = new Set<PlacedCommand | undefined>(line.filter(editsWhatIsFound));
   if (edits.size === 0) {
