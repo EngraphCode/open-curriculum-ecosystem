@@ -11,71 +11,36 @@ metadata:
 
 ## Applicability
 
-One skill for the three questions that are asked of a specification, each answered by its own mode. Write: define, repair or revise a bounded specification of a named subject (a service, product, API, component, data set, agent behaviour or exploratory project), stating what it must do, preserve or permit, under which conditions, on whose authority, with what evidence. Connect: determine whether two individually specified things can be relied on together, whether the provider's guarantees meet the consumer's assumptions, and what the connection itself must guarantee. Assess: judge whether a specification and its evidence, at an exact revision, justify a named use, and issue one scoped disposition. Good: the mode chosen from the question asked, one mode run alone, and its return naming the next mode only where a new fact earns it. Bad: a specification written during an assessment, an endpoint's obligations rewritten while testing a connection, or readiness awarded for a use that was not assessed. Not for deciding whether something is useful (user-value), scheduling delivery (plan), implementing a settled contract (engineering methods), an inference between scales (the bridge claims of structured-inquiry's frame stage), or an evidence audit under Parallax's dispositions (structured-inquiry's audit stage).
+- **Use when**: it is not settled what a thing must do or can promise; two things that are each specified must work together; or somebody wants to rely on a specification.
+- **Not for**: what a thing is good for (`user-value`); the order of the work (`plan`); building what is settled; a claim that crosses scales, or evidence that conflicts (`structured-inquiry`). A small settled thing whose tests already say what it does needs no pass, and a trivial link needs one sentence.
+- **Right looks like**: one job done, for a named use of an exact version, with every gap named and in somebody's hands.
+- **Wrong looks like**: a specification repaired while it is assessed; one side rewritten while a pair is tested; a hope written as a promise.
 
-A specification is an attributable, versioned account of what an intended subject must do, preserve
-or permit, and what stays free, under stated conditions. Conformance is not usefulness: `user-value`
-says what a consumer could use a provision to accomplish; this skill makes the provision's
-commitments precise, tests whether reliance survives interaction, and judges adequacy for a named
-reliance. No mode certifies the next.
+## Choose one job
 
-## Choose the mode
+| The question | What must exist | Job: read its page whole, and no other |
+| --- | --- | --- |
+| What must this do, preserve or permit? What does this change alter? | The subject and its purpose | [Write](../../../.agent/skills/specification/references/write.md) |
+| Can these two be relied on together? | What each side owes, written down | [Connect](../../../.agent/skills/specification/references/connect.md) |
+| Is this ready for that use? | The specification at an exact version | [Assess](../../../.agent/skills/specification/references/assess.md) |
 
-Admit on the requested operation and the artefact's condition, not on the words "specification",
-"contract" or "requirement". Ask which question is being put, then read that mode's reference in
-full and run that mode alone.
+- **Go by the question and by what exists,** not by words such as "contract". A contract that is not written yet is a job to write. So is a repair after a failed assessment.
+- **Do that one job.** Pass on what belongs to another as a concrete fact, such as a missing duty, and do not start it. "Needs more detail" is no such fact.
 
-| Mode | The question | With in hand | Read |
-| --- | --- | --- | --- |
-| **Write** | "What must this thing do, preserve or permit?" or "this claim or condition changed; what does it alter?" | The subject, its purpose, the intended use, the authoritative material | [`references/write.md`](../../../.agent/skills/specification/references/write.md) |
-| **Connect** | "Can these individually defined things work together?" | Both endpoints identified, each with its contract already written, and their revisions | [`references/connect.md`](../../../.agent/skills/specification/references/connect.md) |
-| **Assess** | "Does this evidence justify this use of this specification?" or "is this revision ready for X?" | The record at an exact revision, the reliance, the evidence | [`references/assess.md`](../../../.agent/skills/specification/references/assess.md) |
+## What holds in every job
 
-Each mode's reference opens with its own admission test, which is the authority where this table is
-too short.
+1. **Name the thing, its version, the use, and who may decide on that use.**
+2. **Say what kind each statement is:** an adopted duty, a proposal, a design choice, a guess or an observation. A guess in exact words is still a guess, a plan for evidence is not evidence, and code that exists makes no requirement.
+3. **Invent nothing:** no figure, result, requirement, agreement or authority. Mark a gap as a gap.
+4. **Each unknown blocks a named use, gets a bounded look, or is accepted by someone who may.** Name who holds it. A blank is no permission. Work that does not rest on it goes on.
+5. **A duty binds only a party that has accepted it,** and covers what its holder controls. A hoped-for effect is a hypothesis. A mention or a right of access gives no power.
+6. **A pass shows what it ran, not meaning, use or effect.** Say where and on whom it was seen; claim no wider. A made-up user or the author's word is no evidence. What a test expects never comes from the code that it checks.
+7. **Evidence and assessments belong to one version.** A mended version needs its own assessment.
+8. **Ready means ready for a named use.** Write and connect award none: assess finds it, and only the person with the authority accepts it.
 
-- **One request, one mode.** A request to assess does not repair the record; a request to connect
-  does not rewrite an endpoint; a request to write does not award readiness. When a mode finds work
-  that belongs to another, it returns the finding and names that mode as a handoff. It does not start
-  it.
-- **A handoff carries a new fact.** A return from one mode to another names a concrete missing
-  obligation, a named seam with its endpoints and revisions, or a revision ready to be judged.
-  "Needs more detail" never bounces between two modes.
-- **The record must exist to be connected or assessed.** If an endpoint's own obligations are the
-  question, or the record does not yet exist or must change, the mode is write.
-- **A contract between two things that is not yet written is a subject to write.** "Define the
-  mapping contract between the API and the tool" or "specify the interface" asks what the contract
-  must say. That is the write mode, with the mapping or interface as its subject; it names the seam
-  and hands the seam's analysis to connect. Connect begins only when what each side owes is already
-  written down.
-- **A request to fix a record that failed assessment is a repair, so the mode is write.** The
-  repaired revision is never presented as having passed: it needs its own assessment, and evidence
-  that does not exist is named as missing.
-- **No pass at all** for a settled small implementation whose existing comment and tests already say
-  what it does, or for a trivial and uncontested edge: a sentence in the owning record suffices.
+## Done When
 
-Route away from the skill when the question is who could use the thing and why (`user-value`), how
-to deliver a selected change (`plan`), an inference that crosses scales or conceptual bases
-(the `frame` stage), or an evidence conflict or an inquiry's design (the `audit` stage,
-the `synthesise` stage, the `design-inquiry` stage). Those four are stages of the `structured-inquiry` skill.
-
-## The shared definitions
-
-The modes read these and never copy them:
-
-- [The specification record](../../../.agent/skills/specification/references/specification-record.md): vocabulary, coordinates, the common
-  record, the grammar of an obligation, the treatment of an unknown.
-- [Profiles](../../../.agent/skills/specification/references/profiles.md) and [lifecycle and change](../../../.agent/skills/specification/references/lifecycle-and-change.md).
-- [Assurance](../../../.agent/skills/specification/references/assurance.md): the four questions, the warrant each claim needs, the
-  acceptance profile.
-- [The connection method](../../../.agent/skills/specification/references/connection-method.md): relations and their contracts, the seam
-  record, the composition test.
-- [Assessment criteria](../../../.agent/skills/specification/references/assessment-criteria.md).
-
-## Boundaries
-
-No mode manufactures value evidence, implements software, approves deployment, accepts risk, or
-awards readiness for a use it did not assess. Readiness is always for a named use. A specification,
-a seam or an assessment is reopened when the revision, a material dependency, the shared context,
-the authority or the intended reliance changes; an assessment of revision N is not evidence about
-revision N+1.
+- The answer is given for the named use, in the form that the job's page asks. It can be followed without this conversation.
+- If another skill sent you, take back what it waits for: the answer, or the gap and who holds it.
+- You have said what reopens the answer: a new version, or a change in a dependency, the setting, the authority or the use.
+- Nothing was built, released or accepted as a risk here.
