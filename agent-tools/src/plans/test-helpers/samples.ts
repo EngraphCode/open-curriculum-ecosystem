@@ -128,11 +128,19 @@ export function shapesFile(path: string, shapes: string): { path: string; text: 
 }
 
 const TERMS = `${PREFIXES}
-<${PLANNING}> a owl:Ontology ;
-  owl:versionIRI <${PLANNING}/version/none> .
+<${PLANNING}> a owl:Ontology .
 plan:WorkPlan a owl:Class .
 plan:intent rdfs:label "Intent"@en ; rdfs:subPropertyOf plan:section .
 plan:hasCriterion rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .
+`;
+
+const VERSION = `${PREFIXES}
+<${PLANNING}> owl:versionIRI <${PLANNING}/version/none> .
+`;
+
+/** What is said of the rule that is a query. */
+const FAMILY = `${PREFIXES}
+rule:agreed-later rdfs:comment "Compares the time of each agreement with the present." .
 `;
 
 const PROOF_KIND = `
@@ -150,17 +158,21 @@ WHERE { ?subject plan:agreedAt ?at . FILTER(?at > <urn:value:now>) }
 `;
 
 const context = { path: 'context.jsonld', text: JSON.stringify({ '@context': CONTEXT }) };
-const terms = { path: 'planning.ttl', text: TERMS };
+const terms = [
+  { path: 'planning.ttl', text: TERMS },
+  { path: 'version.ttl', text: VERSION },
+  { path: 'rules/agreed.ttl', text: FAMILY },
+];
 const shapes = [shapesFile('parts/proofs.ttl', PROOF_KIND)];
 const ruleQueries = [{ path: 'agreed-later.rq', text: AGREED_LATER }];
 
 /** The ontology, with a file for each rule. */
 export const ontologyFiles: OntologyFiles = {
   context,
-  terms: [terms],
+  terms,
   shapes,
   ruleQueries,
-  versioned: [context, terms, ...shapes, ...ruleQueries],
+  versioned: [context, ...terms, ...shapes, ...ruleQueries],
 };
 
 /** A time after the sample work plan was agreed. */

@@ -12,6 +12,7 @@ import { markOfText } from '@oaknational/graph-ingest/front-matter';
 import type { RuleQuery } from '@oaknational/graph-validate';
 
 import type { TextFile } from './file-system.js';
+import { VERSION_FILE } from './read-ontology.js';
 import { PLAN, PLANNING, RDF_TYPE, SHACL } from './vocabulary.js';
 
 const IS_RULE = `${PLAN}Rule`;
@@ -39,12 +40,19 @@ export function ruleFacts(
   ];
 }
 
-/** The line that says which version the files are, and is no part of what they say. */
-const VERSION_LINE = /^.*versionIRI.*$/gmu;
+/** What says which version the files are, and is no part of what they say. */
+export const VERSION = /(owl:versionIRI\s+<)[^>]*(>)/u;
 
-/** The mark of the text of the ontology's files, whose names are no part of it. */
+/**
+ * The mark of the text of the ontology's files, whose names are no part of it. Only the
+ * version is left out, and only of its own file, so that nothing else can change unseen.
+ */
 export function ontologyMark(files: readonly TextFile[]): string {
-  return markOfText(files.map(({ text }) => text.replaceAll(VERSION_LINE, '')).join('\n'));
+  return markOfText(
+    files
+      .map(({ path, text }) => (path === VERSION_FILE ? text.replace(VERSION, '$1$2') : text))
+      .join('\n'),
+  );
 }
 
 export function markFact(files: readonly TextFile[]): Quad {

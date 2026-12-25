@@ -32,7 +32,9 @@ const lay = (...changes: readonly Change[]): LaidCase =>
 const textOf = ({ plans }: LaidCase, path = 'a.md'): string =>
   plans.find((one) => one.path === path)?.text ?? '';
 const versionOf = ({ ontology }: LaidCase): string | undefined =>
-  /versionIRI .*$/mu.exec(ontology.terms[0]?.text ?? '')?.[0];
+  /versionIRI .*$/mu.exec(
+    ontology.terms.find(({ path }) => path === 'version.ttl')?.text ?? '',
+  )?.[0];
 const TITLE: Change = { in: A, from: 'title: One', to: 'title: {a}' };
 const VERSION = /^version: [0-9a-f-]{36}$/mu;
 const AGREED = /^ {2}version: [0-9a-f-]{36}$/mu;

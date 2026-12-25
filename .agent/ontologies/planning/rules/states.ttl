@@ -1,0 +1,32 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# The state of a plan beside those of the plans above and below it.
+
+rule:ended-with-open a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6f-7a51-8fcb-727d6dfd3cb5" ;
+  rdfs:comment "Compares the state of each plan that has ended with the states of the plans that serve it." ;
+  sh:severity sh:Violation .
+
+rule:idle-holds-more a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6f-7c14-bd3a-2d500923e4a0" ;
+  rdfs:comment "Compares the state of each strategic plan with the state of the initiative that it serves." ;
+  sh:severity sh:Violation .
+
+rule:named-with-work-plans a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa70-79f8-9eb1-2b8fc46387e6" ;
+  rdfs:comment "Reads the state of the delivery plan that each work plan serves." ;
+  sh:severity sh:Violation .
+
+rule:sketch-with-delivery-plans a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa76-79a7-b040-d1436521b8e4" ;
+  rdfs:comment "Reads the state of the strategic plan that each delivery plan serves." ;
+  sh:severity sh:Violation .
+
+rule:written-and-started a plan:Rule ;
+  dcterms:identifier "01a2aeed-37c4-74d9-800c-35b5b669dd2b" ;
+  rdfs:comment "Compares the state of each written delivery plan with the states of its work plans." ;
+  sh:severity sh:Violation .

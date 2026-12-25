@@ -158,6 +158,30 @@
               "to": "How soon the work"
             }
           ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "# What comes before what",
+              "to": "# What stands before what"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "version.ttl",
+              "from": "and nobody edits it by hand",
+              "to": "and no person edits it by hand"
+            }
+          ]
         }
       ],
       "twins": [
@@ -223,7 +247,7 @@
           ],
           "changes": [
             {
-              "ontology": "rules.ttl",
+              "ontology": "rules/order.ttl",
               "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Violation .",
               "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  sh:severity sh:Violation ."
             }
@@ -238,7 +262,7 @@
           ],
           "changes": [
             {
-              "ontology": "rules.ttl",
+              "ontology": "rules/order.ttl",
               "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Violation .",
               "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Warning ."
             }

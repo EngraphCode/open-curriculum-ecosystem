@@ -11,7 +11,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { TextFile } from '../file-system.js';
 import type { PlaceFinder } from '../find-places.js';
 import type { OntologyFiles } from '../read-ontology.js';
-import { stampedTerms } from '../stamp-ontology.js';
+import { stampedVersion } from '../stamp-ontology.js';
 import type { Change, GroundFacts } from './case-form.js';
 import { agreedAsItStands, copyOf, MINT, replaceOnce, retitled, stamped } from './case-text.js';
 
@@ -99,11 +99,11 @@ function inOntology(
 }
 
 function stampOntology(laying: Laying): Result<undefined, string> {
-  const terms = stampedTerms(laying.ontology.versioned, MINT);
-  if (!terms.ok) {
-    return err(`the ontology: ${terms.error}`);
+  const version = stampedVersion(laying.ontology.versioned, MINT);
+  if (!version.ok) {
+    return err(`the ontology: ${version.error}`);
   }
-  laying.ontology = withFile(laying.ontology, terms.value.path, terms.value.text);
+  laying.ontology = withFile(laying.ontology, version.value.path, version.value.text);
   return ok(undefined);
 }
 

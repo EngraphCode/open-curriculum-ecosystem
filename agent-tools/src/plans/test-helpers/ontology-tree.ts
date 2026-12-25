@@ -30,7 +30,6 @@ export const ontologyTree: Tree = inRepo({
   ...filesIn('', [
     ontologyFiles.context,
     ...ontologyFiles.terms,
-    { path: 'rules.ttl', text: '' },
     { path: 'themes.ttl', text: THEME },
   ]),
   ...filesIn('shapes/', ontologyFiles.shapes),

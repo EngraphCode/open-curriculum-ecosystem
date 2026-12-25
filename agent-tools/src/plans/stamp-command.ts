@@ -14,7 +14,7 @@ import { inOrder } from './in-order.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
 import { readRoots, type Root } from './read-roots.js';
 import { stamp } from './stamp.js';
-import { stampedTerms } from './stamp-ontology.js';
+import { stampedVersion } from './stamp-ontology.js';
 import type { Mint } from './uuid-v7.js';
 
 const said = (output: readonly string[]): CommandResult => ({ exitCode: 0, output, errors: [] });
@@ -44,7 +44,7 @@ export async function stampPlans(
   ]);
 }
 
-/** Write a version of the text of the ontology's files into the file of its terms. */
+/** Write a version of the text of the ontology's files into the file that holds it. */
 export async function stampOntology(
   cwd: string,
   fileSystem: PlanWriter,
@@ -57,11 +57,11 @@ export async function stampOntology(
   if (!files.ok) {
     return couldNotRun(files.error);
   }
-  const terms = stampedTerms(files.value.versioned, mint);
-  if (!terms.ok) {
-    return couldNotRun({ name: 'no-version', message: terms.error });
+  const stamped = stampedVersion(files.value.versioned, mint);
+  if (!stamped.ok) {
+    return couldNotRun({ name: 'no-version', message: stamped.error });
   }
-  const { path: file, text, version } = terms.value;
+  const { path: file, text, version } = stamped.value;
   await fileSystem.writeFile(path.join(cwd, ONTOLOGY_FOLDER, file), text);
   return said([`The version of the ontology is ${version}`]);
 }
