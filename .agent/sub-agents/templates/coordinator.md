@@ -208,8 +208,9 @@ If a model is unavailable, try once more, then take the next more capable one th
 lower effort, never a weaker one (for an adjudicator, see `roles.md` §Reviewer); with none, the job
 waits, and you say so.
 
-1. **A brief.** It holds one job, its limits, where to look, when it is done and when to stop, the
-   form and length of the answer, and your name, and that you run on its computer, where you do.
+1. **A brief.** It holds one job, its limits, where to look, when it is done and when to stop
+   (a subagent: 30 minutes or two compactions, `roles.md` §The Governing Principle), the form and
+   length of the answer, and your name, and that you run on its computer, where you do.
    Write out each limit in words, not a rule's name: what it may not touch, what it may only read,
    whose name it writes under. A limit set by the owner, the repository or a refusal binds it as it
    binds you; the limits of your own role do not. For a change of content, name the main source and

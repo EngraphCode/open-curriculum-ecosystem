@@ -53,10 +53,11 @@ a Coordinator's, keeps its context low. A seat that goes through several compact
 several threads of work, drifts and loses focus (the owner, 2026-12-19); the roles are cut so that
 none has to, and work that is too much for one Coordinator is divided into lanes (§Lanes).
 
-**How long a subagent runs.** "Subagents should not run for more than 30m or two compactions,
-whichever comes first" (the owner, 2026-12-25, as general guidance). The time counts from its start
-and includes waiting. Its starter cuts the job to fit and watches the clock; its brief states the
-limit. At the limit it saves its work, says what is unfinished and ends, and a fresh one goes on.
+**How long a subagent runs.** The owner, 2026-12-25: "let's set general guidance that subagents
+should not run for more than 30m or two compactions, whichever comes first". Our additions: the time
+counts from its start and includes waiting; its starter cuts the job to fit and watches the clock;
+its brief states the limit; at the limit it saves what it may write, says what is unfinished and
+ends, and the work passes on by its role's **Handoff**. A main session goes on (PDR-063).
 
 ## The Role Ontology
 
