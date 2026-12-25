@@ -59,8 +59,9 @@ is amended, or a skill is written or amended.
    - **It has a home:** write the home first, then remove the note. Before the passage lands, read it against the home's
      other sections and against every rule it cites, for a contradiction.
    - **It is dropped:** it is wrong, spent, or already whole in its home. The commit message says which.
-   - **It stays:** it is not yet stable, or no home for it has been found. A line `Waits for` under its heading says
-     what it waits for: something that will happen, never a date. A settled lesson whose home is known goes there in
+   - **It stays:** it is not yet stable, or its home has still to be made. A stable lesson with no home is a finding:
+     classify it again, or make the missing home. A line `Waits for` under its heading says what it waits for: something
+     that will happen, never a date. A settled lesson whose home is known goes there in
      this pass or, where that home cannot be written in this pass, to `pending-graduations.md`.
 
    "Stable and useful enough to place" is the bar. Pressure on the target file never defers a graduation. The homes are

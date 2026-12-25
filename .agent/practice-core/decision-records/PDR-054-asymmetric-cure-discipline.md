@@ -24,6 +24,10 @@ together they close the asymmetry).
 > in a worktree of its own, there is no other agent's file in the index, and the check is not used. Where a worktree is shared, one
 > seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by the human
 > engineer's word.
+>
+> **Note, 2026-12-25.** The third instance no longer triggers the symmetric cure. By the human
+> engineer's decision of that day for the records on making a lesson permanent, applied here: a clear answer from the decision lenses, or
+> his word, decides, and no count of instances.
 
 ## Context
 
@@ -125,7 +129,8 @@ positives (the symmetric tripwire fires on legitimate work), operational
 complexity (more enforcement to maintain). These are real but they are
 trades against a structural failure mode that compounds with N. The
 trades belong in a host ADR; the *requirement* to install a symmetric
-cure is portable Practice governance.
+cure, once the decision lenses clearly call for one, is portable
+Practice governance.
 
 ## Consequences
 
@@ -139,7 +144,8 @@ cure is portable Practice governance.
 
 **Forbidden**:
 
-- Treating a behavioural cure as complete.
+- Treating a behavioural cure as complete once the decision lenses
+  clearly call for a symmetric one.
 - Authoring a behavioural cure for a shared-state failure mode without
   a sequenced graduation pointer to its symmetric form.
 - Marking an asymmetric structural cure as "structural" without the

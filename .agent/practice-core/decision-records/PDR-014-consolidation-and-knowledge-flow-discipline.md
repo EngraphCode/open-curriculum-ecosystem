@@ -141,7 +141,7 @@ Practically:
   processed-marker boundary is the starting point for any later
   "since last marker" pass.
 - Findings route through the same graduation destinations as any
-  consolidation finding: refined memory, pending-graduations registers,
+  consolidation finding: pending-graduations registers,
   host-local pattern instances, ADRs, PDRs (including PDRs with
   `pdr_kind: pattern` for ecosystem-agnostic abstractions), rules,
   command rubrics, scanners, or permanent documentation.

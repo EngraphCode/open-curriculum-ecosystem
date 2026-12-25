@@ -23,6 +23,10 @@ post-hook surface).
 > in a worktree of its own, there is no other agent's file in the index, and the check is not used. Where a worktree is shared, one
 > seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by the human
 > engineer's word.
+>
+> **Note, 2026-12-25.** The rationale no longer rests on a third instance. By the human
+> engineer's decision of that day for the records on making a lesson permanent, applied here: a clear answer from the decision lenses, or
+> his word, decides, and no count of instances.
 
 ## Context
 
