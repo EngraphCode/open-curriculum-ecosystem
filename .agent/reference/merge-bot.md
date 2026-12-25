@@ -801,8 +801,9 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   reading was not read. Commit what the reviewer is to read before the
   review starts: no commit id is true of uncommitted work. `--reviewer` is
   a lowercase slug: the kind of agent that wrote the report (`code-expert`),
-  never another's. A second of its kind side by side adds a number
-  (`code-expert-2`), and a re-reading keeps the first reading's name, number
+  never another's. Any other agent of that kind adds a number
+  (`code-expert-2`). Whoever of that kind re-reads an earlier review's
+  findings, a fresh agent included, keeps that review's name, number
   included. Each run posts one comment, and the latest by each reviewer
   speaks. The report ends with its one verdict line from the set, from column zero; a reviewer whose
   template ends with a `**Status**:` line is briefed to end with the

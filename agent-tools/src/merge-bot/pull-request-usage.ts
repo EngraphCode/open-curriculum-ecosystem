@@ -83,10 +83,11 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     with a Status line is briefed to end with this line instead.
     --reviewer is a lowercase slug: the kind of agent that wrote the report
     (the type it was started as, such as code-expert or implementer), never
-    another's. Two of one kind side by side add a number (code-expert-2),
-    since the later review under a name speaks for that name. A second
-    reading by the same reviewer keeps its first name, number included:
-    only that name ends its own change request.
+    another's. Any other agent of that kind adds a number (code-expert-2),
+    since the later review under a name speaks for that name. Whoever of
+    that kind re-reads an earlier review's findings, a fresh agent
+    included, keeps that review's name, number included: only that name
+    ends its change request.
     Refuses (exit 3), posting nothing, naming what it found: an empty
     report; the home directory, the checkout's absolute root or a
     machine-local path (named by kind); an @ (write a scoped package or a
