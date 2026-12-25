@@ -16,11 +16,10 @@ A delivery plan does not end while a work plan that serves it is open, or while 
 
 | Plan           | When every criterion is met                          | When the work is stopped                                        |
 | -------------- | ---------------------------------------------------- | --------------------------------------------------------------- |
-| Work plan      | `closed`, with `at`, `as: done`, `judged_by` and `judgement`                   | `closed`, with `at`, `as: stopped`, `why`, `reconsider_when`, `judged_by` and `judgement` |
+| Work plan      | `closed`, with `at` and `as: done`                   | `closed`, with `at`, `as: stopped`, `why` and `reconsider_when` |
 | Delivery plan  | `state: done`                                        | `state: stopped`, with `why` and `reconsider_when`              |
 | Strategic plan | `state: closed`, and each criterion `accepted: true` | `state: closed`, and `accepted: false` on each that is not met  |
 
-- **`judged_by`** names the Reviewer who read the criteria, or `the owner`, and **`judgement`** says in one sentence what they found, with the `https://` address of their own words. A work plan needs both from 28 December 2026.
 - **`why`** says why the work was stopped, and which criteria are not met.
 - **`reconsider_when`** names something that a reader could notice has happened, such as "the supplier offers it at no charge", and not "if needed".
 - **`at`** is read from a clock.
