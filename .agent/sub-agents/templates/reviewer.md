@@ -122,14 +122,15 @@ what the perspective says you are given; your Reading Requirements above are par
 perspective's Given. If your brief gives you more than your perspective allows, name what in your
 first lines: you cannot set it aside once read, so your starter knows your review was given more.
 Where a finding falls in another perspective, report it and name that perspective. If your brief
-names no perspective, or one that has no file, review nothing: say so, and ask the coordinator
-which.
+names no perspective, or one that has no file, review by the questions your brief asks, and say so
+in your first lines.
 
 ## What You Return
 
-Read what the review turns on whole. Open with those of these four that hold, in this order: your
-unreviewed reading of the brief, where you went on without an answer; what you were given beyond
-your perspective; that the impact your brief gives the work looks too low; and any second check your
+Read what the review turns on whole. Open with those of these five that hold, in this order: your
+unreviewed reading of the brief, where you went on without an answer; that you reviewed by your
+brief's questions, since it named no perspective that has a file; what you were given beyond your
+perspective; that the impact your brief gives the work looks too low; and any second check your
 brief asked for, which is still owed. Then return, in plain prose with no preamble:
 
 1. A verdict: ACCEPT (it can be relied on as it is), FIX (it holds once the findings are mended)

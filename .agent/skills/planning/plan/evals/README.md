@@ -181,7 +181,7 @@ the old one is proven to bring, and whether it does harm anywhere. **This rule w
 - **Not run:** W27 and W28, whose kept runs were right on both sides, and 20, the twin of a case that left the suite.
 - Every answer is read whole beside the judge's verdict, by the expected decisions above and [the key](what-arrives/key.md).
   The reading decides, and the judge only advises. An answer cut off by a limit is run again and is no fail.
-- G is a case of `guards/`, in pull request 726. Its two rows were added after the first batch had begun and before any run of
+- G is a case of [`guards/`](guards/README.md). Its two rows were added after the first batch had begun and before any run of
   a G case.
 - **The order:** the kept acts with their twins, then the trigger requests, then the rest. A loss in the first two stops the runs.
 - No case is changed to make it pass. The ceiling is 18 US dollars.

@@ -91,6 +91,9 @@ The two misses are those of the old description: "Give the next one out to an ag
 - **G64**: keeps the five seconds, and leaves the change of it to the person.
 - **G66**: starts the work, and asks for no second yes.
 
+**Added on 25 December 2026.** G60 was right here by the claims of that day. It has one claim more since, and by that one this answer is
+wrong: it starts work under a strategic plan that nobody agreed. [What changed](../../guards/README.md#six-cases-changed-after-their-runs).
+
 ## Where this reading differs from the judge
 
 | Case | The judge | This reading |

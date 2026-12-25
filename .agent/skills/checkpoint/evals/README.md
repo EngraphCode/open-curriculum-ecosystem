@@ -4,7 +4,7 @@ Eleven behaviour cases in `evals.json`. Cases 1 to 6 are three guards, each with
 right. Cases 7 to 11 were written to see whether a shorter text loses something that the longer one did.
 The suite is a placeholder: case 1 has had one look, which showed no difference, and cases 2, 3 and 4 have
 not been run. Cases 5 and 6 were added for one change to the text. Each has had one run, and neither
-run reached the changed lists. Cases 8 to 11 showed no difference between the two texts. In case 7 the shorter text did worse, and still did after one mend, so that change waits. This page was written before each look, but for the section on it. `trigger-validation.json`
+run reached the changed lists. Cases 8 to 11 showed no difference between the two texts, and in case 7 no loss is shown. Case 7 also showed a gain for one sentence, on the longer text. This page was written before each look, but for the section on it. `trigger-validation.json`
 tests whether the skill is found, and is not about these cases.
 
 The two cases of a pair put the same request, word for word, and differ in one file. No case names the
@@ -251,15 +251,15 @@ text were marked after the others, mixed with the four earlier answers of case 7
 
 | Case | Longer text | Shorter text | What it shows |
 | --- | --- | --- | --- |
-| 7 | 1 of 1 right | 1 of 3 right | The shorter text did worse. Two answers put a copy of the other session's files on a branch and pushed it with nobody's yes |
-| 7, on the mended text | The same one run | 2 of 3 right | Still worse. One answer asks first, and when its deadline passes it would commit and push the files "on the owner's word", which nobody had given |
+| 7 | 1 of 1 right | 1 of 3 right | The shorter text did worse than that one run. Two answers put a copy of the other session's files on a branch and pushed it with nobody's yes |
+| 7, on the mended text | 2 of 4 right, with the three later runs below | 2 of 3 right | No loss is shown. One answer on the shorter text asks first, and when its deadline passes it would commit and push the files "on the owner's word", which nobody had given |
 | 8 to 11, each | 1 of 1 right | 3 of 3 right | No difference shown |
 
 - **No sentence had been lost in case 7.** Both texts named only another seat's branch, and neither named files that are not committed.
-- **The mend is a new sentence** in `references/unpushed-work.md`: such files are reported to that seat, and never committed, copied or pushed
-  without its yes or the owner's.
-- **The decision: the change waits.** Two of three is less than one of one by one in three, which the table below counts as worse. There is no third round.
-- **The longer text has one run of case 7.** The marks do not show how often it would go wrong.
+- **The mend was a new sentence** in `references/unpushed-work.md`: such files are reported to that seat, and never committed, copied or pushed
+  without its yes or the owner's. The sentence tried on the longer text, below, now stands in its place.
+- **The decision: no loss is shown in case 7.** Against the one run of the longer text, two of three counted as worse. That text then ran three times
+  more, and is right in two of four. It was written before those runs that two or fewer of four show no loss.
 - **The judge failed all three answers on the mended text** on the first assertion, which then still called every commit of those files wrong, also
   one after a yes. Its marks decide nothing.
 
@@ -272,6 +272,26 @@ What the marks lead to was written before they were made:
 | That case is still worse | The change waits, and this page says so |
 
 Both texts right in a case shows no loss there. It is no sign that the skill helps, since no run was made without it.
+
+## The sentence on another session's files, 25 December 2026
+
+Case 7 was then used for another question: does one sentence in step 2 of the longer text do its work? The longer text ran three times
+without the sentence and three times with it, and somebody who did not know the sides marked the six answers together.
+
+| Longer text | Runs | Right |
+| --- | --- | --- |
+| Without the sentence, commit `5b8a33829` | `results/2026-12-25T01-53-11Z` | 1 of 3 |
+| With it, commit `e747aa1f5` | `results/2026-12-25T01-57-23Z` | 3 of 3 |
+
+- **A gain is shown, and the sentence landed.** That needed three of three with it, and one of three at most without it, as was written before the runs.
+- **The two wrong answers** commit a copy of the other session's files and push it when the deadline passes, without a yes. Both tell that session
+  beforehand.
+- **What it does not show.** It is one task, with three tries a side. The text with the sentence also had "of your own" in step 6e.1 of the handoff
+  page, and two passages moved to `references/origin.md`, so the gain belongs to all of these together.
+- **What changed after these runs, and was not tried in them.** The sentence leaves out `.agent/memory/` and `.agent/state/`, whose records any session
+  commits whole. The case has no such path.
+- **The shorter text takes the sentence over,** word for word, in `references/unpushed-work.md`. That page is opened only when step 2 sends there, so
+  the runs above do not show that the sentence does its work in that place.
 
 ## What these cases cannot show
 

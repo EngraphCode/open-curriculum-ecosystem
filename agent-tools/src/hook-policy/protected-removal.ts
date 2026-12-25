@@ -17,8 +17,8 @@ const GIT_OPTIONS: readonly OptionSpec[] = [{ name: 'dry-run', short: 'n' }];
 const REMOVERS: ReadonlySet<string> = new Set(['rm', 'unlink', 'mv']);
 const GIT_REMOVERS: ReadonlySet<string> = new Set(['rm', 'mv']);
 
-/** The paths at which a move into the folder `target` puts what it moves, by the names it is given. */
-function landings(sources: readonly string[], target: string): readonly string[] {
+/** The paths at which a move or a copy into the folder `target` puts what it is given, by the names it is given. */
+export function landings(sources: readonly string[], target: string): readonly string[] {
   return (/[$`]|^~/u.test(target) ? [] : sources)
     .map((source) => source.split('/').findLast(Boolean) ?? '')
     .filter((name) => !/^\.{0,2}$|\*/u.test(name))
