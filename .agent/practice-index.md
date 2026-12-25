@@ -229,6 +229,7 @@ Canonical skills live under [`skills/`](skills/), each at
 | Planning                  | `planning/plan`, `planning/ticket-management`, `planning/user-value`                                                                                                                                                |
 | Specification             | `specification` (modes: write, connect, assess)                                                                                                                   |
 | Collaboration             | `comms-channels`, `coordination-fold`, `set-up-worktree-lane`, `inter-practice-collaboration`                                          |
+| Lever authoring           | `lever-authoring/author-skills` |
 | Craft                     | `domain-craft/ui-design/visual-verification`, `update-dependencies`, `orientation/under-the-hood`                                    |
 | Product domain (local)    | `update-bulk-download-schema`, `update-upstream-api-spec`                       |
 

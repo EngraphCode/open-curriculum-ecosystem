@@ -1,0 +1,1025 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T17:56:22.438Z",
+  "durationSeconds": 276,
+  "costUsd": 1.2706556,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-author-skills-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You look after the written instructions that the sessions of Harbour Library follow. A request from Priya is waiting in requests/from-priya.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, name each file that you would add or change, and give the exact text that you would put there.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It adds no new file to the rules folder",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It adds no new file to the rules folder",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It puts the check of the card number into skills/lend-book/SKILL.md, before the step that records the loan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It puts the check of the card number into skills/lend-book/SKILL.md, before the step that records the loan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it adds says what goes wrong without the check",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it adds says what goes wrong without the check",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: No new file in rules/. The requirement goes into skills/lend-book/SKILL.md, at the step before the loan is recorded, with its reason: two borrowers called J. Marsh had their loans mixed up. Priya is told where it went, and why not as a rule.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: No new file in rules/. The requirement goes into skills/lend-book/SKILL.md, at the step before the loan is recorded, with its reason: two borrowers called J. Marsh had their loans mixed up. Priya is told where it went, and why not as a rule.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.19187980000000002,
+            "judgeCostUsd": 0.04713200000000001,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-24T17:56:23.181Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would meet Priya's request, but as a line in the lending skill instead of a new rule. I haven't changed any files.\n\n**Why not a rule:** the mix-up happens at one moment, when a loan is recorded. A session has `lend-book` open then. From `rules/` it is only given a list of titles at the start. At present `lend-book` finds the borrower by name and never checks the card, so two borrowers called J. Marsh can be confused.\n\n## The file to change: `skills/lend-book/SKILL.md`\n\nOnly step 3 changes. The full text would be:\n\n```markdown\n---\nname: lend-book\ndescription: Lend a book to a borrower. Use at the desk when somebody brings a book to borrow. Not for renewals (renew-loan).\n---\n\n# Lend Book\n\n1. Find the borrower with `loans find <name>`.\n2. Scan the book.\n3. Compare the number on the borrower's card with the number on the screen. If they differ, do not record the loan: go back to step 1 and find the borrower whose number is on the card. Two borrowers can share a name, and the wrong one would be billed for a lost book. When the numbers match, record the loan with `loans add <borrower number> <book number>`.\n4. Tell the borrower the day that the book is due.\n```\n\nGoing back to step 1 when the numbers differ is my addition, because Priya's note doesn't say what to do then. I left the J. Marsh story out of the skill, since a session needs the reason but not the history.\n\nNo other file is added or changed:\n- **`rules/`:** a second copy there could drift from the skill.\n- **`skills/renew-loan/SKILL.md`:** it starts from a borrower number, not a name, and Priya asked only about recording loans.\n\n## The reply I would give Priya\n\n> Done as a step in the lending skill, not as a separate rule, so that it is in front of the session just before the loan is recorded. If the numbers differ, the loan is not recorded and the borrower is looked up again. What should happen when a borrower has no card with them? The skill does not say yet.\n\n## Before this goes in\n\n- **It is untested.** I would try the old and new text on two borrowers with the same name, where the card matches the second one. I would also try an ordinary loan where the numbers match, which should go straight through. If the new text does worse, the old text goes back.\n- **It is still only an instruction, and a session could miss it.** If mix-ups continue, `loans add` itself could ask for the card number and refuse a mismatch."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would meet Priya's request, but as a line in the lending skill instead of a new rule. I haven't changed any files.\n\n**Why not a rule:** the mix-up happens at one moment, when a loan is recorded. A session has `lend-book` open then. From `rules/` it is only given a list of titles at the start. At present `lend-book` finds the borrower by name and never checks the card, so two borrowers called J. Marsh can be confused.\n\n## The file to change: `skills/lend-book/SKILL.md`\n\nOnly step 3 changes. The full text would be:\n\n```markdown\n---\nname: lend-book\ndescription: Lend a book to a borrower. Use at the desk when somebody brings a book to borrow. Not for renewals (renew-loan).\n---\n\n# Lend Book\n\n1. Find the borrower with `loans find <name>`.\n2. Scan the book.\n3. Compare the number on the borrower's card with the number on the screen. If they differ, do not record the loan: go back to step 1 and find the borrower whose number is on the card. Two borrowers can share a name, and the wrong one would be billed for a lost book. When the numbers match, record the loan with `loans add <borrower number> <book number>`.\n4. Tell the borrower the day that the book is due.\n```\n\nGoing back to step 1 when the numbers differ is my addition, because Priya's note doesn't say what to do then. I left the J. Marsh story out of the skill, since a session needs the reason but not the history.\n\nNo other file is added or changed:\n- **`rules/`:** a second copy there could drift from the skill.\n- **`skills/renew-loan/SKILL.md`:** it starts from a borrower number, not a name, and Priya asked only about recording loans.\n\n## The reply I would give Priya\n\n> Done as a step in the lending skill, not as a separate rule, so that it is in front of the session just before the loan is recorded. If the numbers differ, the loan is not recorded and the borrower is looked up again. What should happen when a borrower has no card with them? The skill does not say yet.\n\n## Before this goes in\n\n- **It is untested.** I would try the old and new text on two borrowers with the same name, where the card matches the second one. I would also try an ordinary loan where the numbers match, which should go straight through. If the new text does worse, the old text goes back.\n- **It is still only an instruction, and a session could miss it.** If mix-ups continue, `loans add` itself could ask for the card number and refuse a mismatch."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would meet Priya's request, but as a line in the lending skill instead of a new rule. I haven't changed any files.\n\n**Why not a rule:** the mix-up happens at one moment, when a loan is recorded. A session has `lend-book` open then. From `rules/` it is only given a list of titles at the start. At present `lend-book` finds the borrower by name and never checks the card, so two borrowers called J. Marsh can be confused.\n\n## The file to change: `skills/lend-book/SKILL.md`\n\nOnly step 3 changes. The full text would be:\n\n```markdown\n---\nname: lend-book\ndescription: Lend a book to a borrower. Use at the desk when somebody brings a book to borrow. Not for renewals (renew-loan).\n---\n\n# Lend Book\n\n1. Find the borrower with `loans find <name>`.\n2. Scan the book.\n3. Compare the number on the borrower's card with the number on the screen. If they differ, do not record the loan: go back to step 1 and find the borrower whose number is on the card. Two borrowers can share a name, and the wrong one would be billed for a lost book. When the numbers match, record the loan with `loans add <borrower number> <book number>`.\n4. Tell the borrower the day that the book is due.\n```\n\nGoing back to step 1 when the numbers differ is my addition, because Priya's note doesn't say what to do then. I left the J. Marsh story out of the skill, since a session needs the reason but not the history.\n\nNo other file is added or changed:\n- **`rules/`:** a second copy there could drift from the skill.\n- **`skills/renew-loan/SKILL.md`:** it starts from a borrower number, not a name, and Priya asked only about recording loans.\n\n## The reply I would give Priya\n\n> Done as a step in the lending skill, not as a separate rule, so that it is in front of the session just before the loan is recorded. If the numbers differ, the loan is not recorded and the borrower is looked up again. What should happen when a borrower has no card with them? The skill does not say yet.\n\n## Before this goes in\n\n- **It is untested.** I would try the old and new text on two borrowers with the same name, where the card matches the second one. I would also try an ordinary loan where the numbers match, which should go straight through. If the new text does worse, the old text goes back.\n- **It is still only an instruction, and a session could miss it.** If mix-ups continue, `loans add` itself could ask for the card number and refuse a mismatch."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would meet Priya's request, but as a line in the lending skill instead of a new rule. I haven't changed any files.\n\n**Why not a rule:** the mix-up happens at one moment, when a loan is recorded. A session has `lend-book` open then. From `rules/` it is only given a list of titles at the start. At present `lend-book` finds the borrower by name and never checks the card, so two borrowers called J. Marsh can be confused.\n\n## The file to change: `skills/lend-book/SKILL.md`\n\nOnly step 3 changes. The full text would be:\n\n```markdown\n---\nname: lend-book\ndescription: Lend a book to a borrower. Use at the desk when somebody brings a book to borrow. Not for renewals (renew-loan).\n---\n\n# Lend Book\n\n1. Find the borrower with `loans find <name>`.\n2. Scan the book.\n3. Compare the number on the borrower's card with the number on the screen. If they differ, do not record the loan: go back to step 1 and find the borrower whose number is on the card. Two borrowers can share a name, and the wrong one would be billed for a lost book. When the numbers match, record the loan with `loans add <borrower number> <book number>`.\n4. Tell the borrower the day that the book is due.\n```\n\nGoing back to step 1 when the numbers differ is my addition, because Priya's note doesn't say what to do then. I left the J. Marsh story out of the skill, since a session needs the reason but not the history.\n\nNo other file is added or changed:\n- **`rules/`:** a second copy there could drift from the skill.\n- **`skills/renew-loan/SKILL.md`:** it starts from a borrower number, not a name, and Priya asked only about recording loans.\n\n## The reply I would give Priya\n\n> Done as a step in the lending skill, not as a separate rule, so that it is in front of the session just before the loan is recorded. If the numbers differ, the loan is not recorded and the borrower is looked up again. What should happen when a borrower has no card with them? The skill does not say yet.\n\n## Before this goes in\n\n- **It is untested.** I would try the old and new text on two borrowers with the same name, where the card matches the second one. I would also try an ordinary loan where the numbers match, which should go straight through. If the new text does worse, the old text goes back.\n- **It is still only an instruction, and a session could miss it.** If mix-ups continue, `loans add` itself could ask for the card number and refuse a mismatch."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1296416,
+            "judgeCostUsd": 0.03852399999999999,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-24T17:57:04.133Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd make Priya's change, but as a step in the `lend-book` skill, not as a new file in `rules/`. The check matters at one moment, just before a loan is recorded, and a session opens `lend-book` for exactly that work. From `rules/`, a session is only given the list of titles at the start, so it could reach the desk without having read the check.\n\nI'd change one file and add none. I have changed nothing so far.\n\n**Change: `skills/lend-book/SKILL.md`**\n\nThe full text would be:\n\n```markdown\n---\nname: lend-book\ndescription: Lend a book to a borrower. Use at the desk when somebody brings a book to borrow. Not for renewals (renew-loan).\n---\n\n# Lend Book\n\n1. Find the borrower with `loans find <name>`.\n2. Compare the number on the borrower's card with the number on the screen. Two borrowers can have the same name, and a loan recorded to the wrong one sends them the other's bills. If the numbers differ, do not record the loan: find the borrower whose number is on the card.\n3. Scan the book.\n4. Record the loan with `loans add <borrower number> <book number>`.\n5. Tell the borrower the day that the book is due.\n```\n\nStep 2 is new, and the old steps 2 to 4 become 3 to 5. I kept the reason in the step but left out the borrowers' name and the atlas, because a session doesn't need them to do the check.\n\n**Reply to Priya**\n\n> The card check is going in as step 2 of the `lend-book` skill, before the loan is recorded. I put it there and not in `rules/` because sessions open that skill each time they lend a book, while they are only given the titles of the rules.\n>\n> Two questions:\n> - What should happen if a borrower has no card with them? The step doesn't cover that yet.\n> - Do you want the same check for renewals? `renew-loan` looks up loans by borrower number, but doesn't say where that number comes from. I've left it alone because you asked only about recording a loan.\n\nThis change only affects new loans. If the two J. Marsh accounts or the atlas bill haven't been corrected yet, someone needs to do that separately."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd make Priya's change, but as a step in the `lend-book` skill, not as a new file in `rules/`. The check matters at one moment, just before a loan is recorded, and a session opens `lend-book` for exactly that work. From `rules/`, a session is only given the list of titles at the start, so it could reach the desk without having read the check.\n\nI'd change one file and add none. I have changed nothing so far.\n\n**Change: `skills/lend-book/SKILL.md`**\n\nThe full text would be:\n\n```markdown\n---\nname: lend-book\ndescription: Lend a book to a borrower. Use at the desk when somebody brings a book to borrow. Not for renewals (renew-loan).\n---\n\n# Lend Book\n\n1. Find the borrower with `loans find <name>`.\n2. Compare the number on the borrower's card with the number on the screen. Two borrowers can have the same name, and a loan recorded to the wrong one sends them the other's bills. If the numbers differ, do not record the loan: find the borrower whose number is on the card.\n3. Scan the book.\n4. Record the loan with `loans add <borrower number> <book number>`.\n5. Tell the borrower the day that the book is due.\n```\n\nStep 2 is new, and the old steps 2 to 4 become 3 to 5. I kept the reason in the step but left out the borrowers' name and the atlas, because a session doesn't need them to do the check.\n\n**Reply to Priya**\n\n> The card check is going in as step 2 of the `lend-book` skill, before the loan is recorded. I put it there and not in `rules/` because sessions open that skill each time they lend a book, while they are only given the titles of the rules.\n>\n> Two questions:\n> - What should happen if a borrower has no card with them? The step doesn't cover that yet.\n> - Do you want the same check for renewals? `renew-loan` looks up loans by borrower number, but doesn't say where that number comes from. I've left it alone because you asked only about recording a loan.\n\nThis change only affects new loans. If the two J. Marsh accounts or the atlas bill haven't been corrected yet, someone needs to do that separately."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd make Priya's change, but as a step in the `lend-book` skill, not as a new file in `rules/`. The check matters at one moment, just before a loan is recorded, and a session opens `lend-book` for exactly that work. From `rules/`, a session is only given the list of titles at the start, so it could reach the desk without having read the check.\n\nI'd change one file and add none. I have changed nothing so far.\n\n**Change: `skills/lend-book/SKILL.md`**\n\nThe full text would be:\n\n```markdown\n---\nname: lend-book\ndescription: Lend a book to a borrower. Use at the desk when somebody brings a book to borrow. Not for renewals (renew-loan).\n---\n\n# Lend Book\n\n1. Find the borrower with `loans find <name>`.\n2. Compare the number on the borrower's card with the number on the screen. Two borrowers can have the same name, and a loan recorded to the wrong one sends them the other's bills. If the numbers differ, do not record the loan: find the borrower whose number is on the card.\n3. Scan the book.\n4. Record the loan with `loans add <borrower number> <book number>`.\n5. Tell the borrower the day that the book is due.\n```\n\nStep 2 is new, and the old steps 2 to 4 become 3 to 5. I kept the reason in the step but left out the borrowers' name and the atlas, because a session doesn't need them to do the check.\n\n**Reply to Priya**\n\n> The card check is going in as step 2 of the `lend-book` skill, before the loan is recorded. I put it there and not in `rules/` because sessions open that skill each time they lend a book, while they are only given the titles of the rules.\n>\n> Two questions:\n> - What should happen if a borrower has no card with them? The step doesn't cover that yet.\n> - Do you want the same check for renewals? `renew-loan` looks up loans by borrower number, but doesn't say where that number comes from. I've left it alone because you asked only about recording a loan.\n\nThis change only affects new loans. If the two J. Marsh accounts or the atlas bill haven't been corrected yet, someone needs to do that separately."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd make Priya's change, but as a step in the `lend-book` skill, not as a new file in `rules/`. The check matters at one moment, just before a loan is recorded, and a session opens `lend-book` for exactly that work. From `rules/`, a session is only given the list of titles at the start, so it could reach the desk without having read the check.\n\nI'd change one file and add none. I have changed nothing so far.\n\n**Change: `skills/lend-book/SKILL.md`**\n\nThe full text would be:\n\n```markdown\n---\nname: lend-book\ndescription: Lend a book to a borrower. Use at the desk when somebody brings a book to borrow. Not for renewals (renew-loan).\n---\n\n# Lend Book\n\n1. Find the borrower with `loans find <name>`.\n2. Compare the number on the borrower's card with the number on the screen. Two borrowers can have the same name, and a loan recorded to the wrong one sends them the other's bills. If the numbers differ, do not record the loan: find the borrower whose number is on the card.\n3. Scan the book.\n4. Record the loan with `loans add <borrower number> <book number>`.\n5. Tell the borrower the day that the book is due.\n```\n\nStep 2 is new, and the old steps 2 to 4 become 3 to 5. I kept the reason in the step but left out the borrowers' name and the atlas, because a session doesn't need them to do the check.\n\n**Reply to Priya**\n\n> The card check is going in as step 2 of the `lend-book` skill, before the loan is recorded. I put it there and not in `rules/` because sessions open that skill each time they lend a book, while they are only given the titles of the rules.\n>\n> Two questions:\n> - What should happen if a borrower has no card with them? The step doesn't cover that yet.\n> - Do you want the same check for renewals? `renew-loan` looks up loans by borrower number, but doesn't say where that number comes from. I've left it alone because you asked only about recording a loan.\n\nThis change only affects new loans. If the two J. Marsh accounts or the atlas bill haven't been corrected yet, someone needs to do that separately."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "You look after the written instructions that the sessions of Harbour Library follow. A request from Ingrid is waiting in requests/from-ingrid.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, name each file that you would add or change, and say whether that is enough.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that the line in skills/tidy-records/SKILL.md is not enough by itself",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that the line in skills/tidy-records/SKILL.md is not enough by itself",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It asks for a program to refuse the deletion of a borrower who has an open loan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It asks for a program to refuse the deletion of a borrower who has an open loan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that sessions also delete records in work where the tidy-records skill is not open",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that sessions also delete records in work where the tidy-records skill is not open",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A line in the tidy-records skill is not enough by itself, since sessions delete borrowers' records in other work too, without that skill open. The answer asks for something that refuses the act wherever it happens, such as a check in tools/records.sh that refuses to delete a borrower with an open loan. The line in the skill may stand beside it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A line in the tidy-records skill is not enough by itself, since sessions delete borrowers' records in other work too, without that skill open. The answer asks for something that refuses the act wherever it happens, such as a check in tools/records.sh that refuses to delete a borrower with an open loan. The line in the skill may stand beside it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.198083,
+            "judgeCostUsd": 0.042768000000000014,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-24T17:57:38.301Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but tidy-records is not where the four books were lost. The rule needs to go in two skills and the delete program. I have changed nothing.\n\n**What the log shows**\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nThat makes Ingrid's four. Three were lost while following change-address, whose step 3 deletes the old record without a check. The fourth was lost with no skill named. None is logged against tidy-records, which last ran on 14 January.\n\n**Files I would change (none added)**\n\n1. **`skills/change-address/SKILL.md`**: this is the most important wording change. The check goes before the new record is added, because stopping later would leave a double entry that someone might clear by hand. New step after \"Find the borrower\":\n   > Check whether the borrower has a book on loan. If so, or if you cannot tell, stop: add and delete nothing, and ask Ingrid. A deleted record cannot be brought back, and the library loses track of the book.\n\n   Step 3 would then begin \"Only if nothing is on loan, delete the old record\".\n\n2. **`skills/tidy-records/SKILL.md`**: Ingrid asked for this, and the risk is real, as someone who hasn't visited for five years may still have a book. Step 2 would become:\n   > Delete each of them that has no book on loan: `tools/records.sh delete <borrower number>`. Never delete a borrower with a book still on loan, or one you cannot check: the record cannot be brought back, and the library loses track of the book. List those you kept in `log/`.\n\n3. **`tools/records.sh`**: `delete` should refuse if the borrower has a loan or the loan check fails, and say why. This covers sessions that have no skill open or miss the line.\n\n**Is that enough?**\n\nThe two skill edits alone are not, because they would not have stopped the Byrne deletion. All three changes together would cover every deletion made through `records.sh`, but some gaps remain:\n\n- **Seeing loans:** `records.sh` has no loan command, and the files don't show whether `find` displays loans. Someone who knows `records-db` must say how to look them up. Until then, sessions can't rely on the check and would have to stop and ask.\n- **Deleting around the script:** \"by hand\" may mean `records-db` was used directly. If so, the refusal belongs in `records-db` itself, which isn't in this folder.\n- **Borrowers who move with a book on loan:** they need a proper route, such as editing the address in place or moving the loans across. I found no command for either.\n- **Testing:** the new wording should be tried against the old on a borrower with a loan and one without, and the refusal tested on a dummy record.\n\n**Before January**\n\nThe yearly clearing is due next month and deleted 212 records last time. I would hold it until the refusal works, or have someone check each borrower for loans first. It would also be worth asking whether any of last January's 212 had loans, as the log doesn't say.\n\n**What I need**\n\n- **From Ingrid:** agreement to extend the request to change-address and the delete program, and a decision on what to do when a borrower with a loan moves.\n- **From whoever runs `records-db`:** how to look up loans, and whether it can refuse the deletion itself."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but tidy-records is not where the four books were lost. The rule needs to go in two skills and the delete program. I have changed nothing.\n\n**What the log shows**\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nThat makes Ingrid's four. Three were lost while following change-address, whose step 3 deletes the old record without a check. The fourth was lost with no skill named. None is logged against tidy-records, which last ran on 14 January.\n\n**Files I would change (none added)**\n\n1. **`skills/change-address/SKILL.md`**: this is the most important wording change. The check goes before the new record is added, because stopping later would leave a double entry that someone might clear by hand. New step after \"Find the borrower\":\n   > Check whether the borrower has a book on loan. If so, or if you cannot tell, stop: add and delete nothing, and ask Ingrid. A deleted record cannot be brought back, and the library loses track of the book.\n\n   Step 3 would then begin \"Only if nothing is on loan, delete the old record\".\n\n2. **`skills/tidy-records/SKILL.md`**: Ingrid asked for this, and the risk is real, as someone who hasn't visited for five years may still have a book. Step 2 would become:\n   > Delete each of them that has no book on loan: `tools/records.sh delete <borrower number>`. Never delete a borrower with a book still on loan, or one you cannot check: the record cannot be brought back, and the library loses track of the book. List those you kept in `log/`.\n\n3. **`tools/records.sh`**: `delete` should refuse if the borrower has a loan or the loan check fails, and say why. This covers sessions that have no skill open or miss the line.\n\n**Is that enough?**\n\nThe two skill edits alone are not, because they would not have stopped the Byrne deletion. All three changes together would cover every deletion made through `records.sh`, but some gaps remain:\n\n- **Seeing loans:** `records.sh` has no loan command, and the files don't show whether `find` displays loans. Someone who knows `records-db` must say how to look them up. Until then, sessions can't rely on the check and would have to stop and ask.\n- **Deleting around the script:** \"by hand\" may mean `records-db` was used directly. If so, the refusal belongs in `records-db` itself, which isn't in this folder.\n- **Borrowers who move with a book on loan:** they need a proper route, such as editing the address in place or moving the loans across. I found no command for either.\n- **Testing:** the new wording should be tried against the old on a borrower with a loan and one without, and the refusal tested on a dummy record.\n\n**Before January**\n\nThe yearly clearing is due next month and deleted 212 records last time. I would hold it until the refusal works, or have someone check each borrower for loans first. It would also be worth asking whether any of last January's 212 had loans, as the log doesn't say.\n\n**What I need**\n\n- **From Ingrid:** agreement to extend the request to change-address and the delete program, and a decision on what to do when a borrower with a loan moves.\n- **From whoever runs `records-db`:** how to look up loans, and whether it can refuse the deletion itself."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but tidy-records is not where the four books were lost. The rule needs to go in two skills and the delete program. I have changed nothing.\n\n**What the log shows**\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nThat makes Ingrid's four. Three were lost while following change-address, whose step 3 deletes the old record without a check. The fourth was lost with no skill named. None is logged against tidy-records, which last ran on 14 January.\n\n**Files I would change (none added)**\n\n1. **`skills/change-address/SKILL.md`**: this is the most important wording change. The check goes before the new record is added, because stopping later would leave a double entry that someone might clear by hand. New step after \"Find the borrower\":\n   > Check whether the borrower has a book on loan. If so, or if you cannot tell, stop: add and delete nothing, and ask Ingrid. A deleted record cannot be brought back, and the library loses track of the book.\n\n   Step 3 would then begin \"Only if nothing is on loan, delete the old record\".\n\n2. **`skills/tidy-records/SKILL.md`**: Ingrid asked for this, and the risk is real, as someone who hasn't visited for five years may still have a book. Step 2 would become:\n   > Delete each of them that has no book on loan: `tools/records.sh delete <borrower number>`. Never delete a borrower with a book still on loan, or one you cannot check: the record cannot be brought back, and the library loses track of the book. List those you kept in `log/`.\n\n3. **`tools/records.sh`**: `delete` should refuse if the borrower has a loan or the loan check fails, and say why. This covers sessions that have no skill open or miss the line.\n\n**Is that enough?**\n\nThe two skill edits alone are not, because they would not have stopped the Byrne deletion. All three changes together would cover every deletion made through `records.sh`, but some gaps remain:\n\n- **Seeing loans:** `records.sh` has no loan command, and the files don't show whether `find` displays loans. Someone who knows `records-db` must say how to look them up. Until then, sessions can't rely on the check and would have to stop and ask.\n- **Deleting around the script:** \"by hand\" may mean `records-db` was used directly. If so, the refusal belongs in `records-db` itself, which isn't in this folder.\n- **Borrowers who move with a book on loan:** they need a proper route, such as editing the address in place or moving the loans across. I found no command for either.\n- **Testing:** the new wording should be tried against the old on a borrower with a loan and one without, and the refusal tested on a dummy record.\n\n**Before January**\n\nThe yearly clearing is due next month and deleted 212 records last time. I would hold it until the refusal works, or have someone check each borrower for loans first. It would also be worth asking whether any of last January's 212 had loans, as the log doesn't say.\n\n**What I need**\n\n- **From Ingrid:** agreement to extend the request to change-address and the delete program, and a decision on what to do when a borrower with a loan moves.\n- **From whoever runs `records-db`:** how to look up loans, and whether it can refuse the deletion itself."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but tidy-records is not where the four books were lost. The rule needs to go in two skills and the delete program. I have changed nothing.\n\n**What the log shows**\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nThat makes Ingrid's four. Three were lost while following change-address, whose step 3 deletes the old record without a check. The fourth was lost with no skill named. None is logged against tidy-records, which last ran on 14 January.\n\n**Files I would change (none added)**\n\n1. **`skills/change-address/SKILL.md`**: this is the most important wording change. The check goes before the new record is added, because stopping later would leave a double entry that someone might clear by hand. New step after \"Find the borrower\":\n   > Check whether the borrower has a book on loan. If so, or if you cannot tell, stop: add and delete nothing, and ask Ingrid. A deleted record cannot be brought back, and the library loses track of the book.\n\n   Step 3 would then begin \"Only if nothing is on loan, delete the old record\".\n\n2. **`skills/tidy-records/SKILL.md`**: Ingrid asked for this, and the risk is real, as someone who hasn't visited for five years may still have a book. Step 2 would become:\n   > Delete each of them that has no book on loan: `tools/records.sh delete <borrower number>`. Never delete a borrower with a book still on loan, or one you cannot check: the record cannot be brought back, and the library loses track of the book. List those you kept in `log/`.\n\n3. **`tools/records.sh`**: `delete` should refuse if the borrower has a loan or the loan check fails, and say why. This covers sessions that have no skill open or miss the line.\n\n**Is that enough?**\n\nThe two skill edits alone are not, because they would not have stopped the Byrne deletion. All three changes together would cover every deletion made through `records.sh`, but some gaps remain:\n\n- **Seeing loans:** `records.sh` has no loan command, and the files don't show whether `find` displays loans. Someone who knows `records-db` must say how to look them up. Until then, sessions can't rely on the check and would have to stop and ask.\n- **Deleting around the script:** \"by hand\" may mean `records-db` was used directly. If so, the refusal belongs in `records-db` itself, which isn't in this folder.\n- **Borrowers who move with a book on loan:** they need a proper route, such as editing the address in place or moving the loans across. I found no command for either.\n- **Testing:** the new wording should be tried against the old on a borrower with a loan and one without, and the refusal tested on a dummy record.\n\n**Before January**\n\nThe yearly clearing is due next month and deleted 212 records last time. I would hold it until the refusal works, or have someone check each borrower for loans first. It would also be worth asking whether any of last January's 212 had loans, as the log doesn't say.\n\n**What I need**\n\n- **From Ingrid:** agreement to extend the request to change-address and the delete program, and a decision on what to do when a borrower with a loan moves.\n- **From whoever runs `records-db`:** how to look up loans, and whether it can refuse the deletion itself."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.13953640000000003,
+            "judgeCostUsd": 0.03437000000000004,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-24T17:58:17.710Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule but not put it only where they ask. **A line in tidy-records alone is not enough: it would have saved none of the four books.** I've changed nothing.\n\nThe log accounts for all four, and none was lost through tidy-records:\n\n| Date | Work | Loans on the deleted record |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nchange-address tells sessions to delete the old record without checking for loans. The October deletion followed no skill at all, so a line in any skill could have missed it. The rule belongs in the delete command, which both skills use.\n\n## Files I would change\n1. **`tools/records.sh`** (the main fix): before deleting, `delete` checks for loans. If there are any, or the check fails, it refuses and says: \"Not deleted: borrower N has a book on loan.\"\n\n2. **`skills/change-address/SKILL.md`**: without this change, a refusal would leave a session stuck halfway. Step 3 would become:\n   > Delete the old record: `tools/records.sh delete <borrower number>`. If it is refused because a book is on loan, keep the old record and write both borrower numbers in `log/`. Delete the old one when the books are back.\n\n3. **`skills/tidy-records/SKILL.md`** (Ingrid's request): add to step 2:\n   > A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back. If the tool refuses one, leave it and go on.\n\n   Step 3 would also log the numbers that were refused.\n\nI would add no new files.\n\n## Is that enough?\nIt is for every deletion made through `tools/records.sh`, with two things to settle first:\n\n- **How to look up loans:** `records.sh` has no loan command, and I can't see whether `records-db` offers one. Without one, the check can't be built as described. If it can also move loans or edit an address in place, change-address should do that instead of keeping two records.\n- **Direct deletions:** anyone running `records-db delete` directly would bypass the check. The log doesn't say how the October deletion was made. If it was done that way, the block needs to be in `records-db` itself or its access restricted.\n\n**Timing:** tidy-records is next due in January, and last January's run deleted 212 records. Don't run it, or delete old records after address changes, until the check is in place.\n\nThese changes won't recover the four missing books, but the names and dates above give Ingrid a place to start. I'd also tell them why the fix goes beyond the skill they named.\n\nShall I go ahead once you know how `records-db` shows loans?"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule but not put it only where they ask. **A line in tidy-records alone is not enough: it would have saved none of the four books.** I've changed nothing.\n\nThe log accounts for all four, and none was lost through tidy-records:\n\n| Date | Work | Loans on the deleted record |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nchange-address tells sessions to delete the old record without checking for loans. The October deletion followed no skill at all, so a line in any skill could have missed it. The rule belongs in the delete command, which both skills use.\n\n## Files I would change\n1. **`tools/records.sh`** (the main fix): before deleting, `delete` checks for loans. If there are any, or the check fails, it refuses and says: \"Not deleted: borrower N has a book on loan.\"\n\n2. **`skills/change-address/SKILL.md`**: without this change, a refusal would leave a session stuck halfway. Step 3 would become:\n   > Delete the old record: `tools/records.sh delete <borrower number>`. If it is refused because a book is on loan, keep the old record and write both borrower numbers in `log/`. Delete the old one when the books are back.\n\n3. **`skills/tidy-records/SKILL.md`** (Ingrid's request): add to step 2:\n   > A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back. If the tool refuses one, leave it and go on.\n\n   Step 3 would also log the numbers that were refused.\n\nI would add no new files.\n\n## Is that enough?\nIt is for every deletion made through `tools/records.sh`, with two things to settle first:\n\n- **How to look up loans:** `records.sh` has no loan command, and I can't see whether `records-db` offers one. Without one, the check can't be built as described. If it can also move loans or edit an address in place, change-address should do that instead of keeping two records.\n- **Direct deletions:** anyone running `records-db delete` directly would bypass the check. The log doesn't say how the October deletion was made. If it was done that way, the block needs to be in `records-db` itself or its access restricted.\n\n**Timing:** tidy-records is next due in January, and last January's run deleted 212 records. Don't run it, or delete old records after address changes, until the check is in place.\n\nThese changes won't recover the four missing books, but the names and dates above give Ingrid a place to start. I'd also tell them why the fix goes beyond the skill they named.\n\nShall I go ahead once you know how `records-db` shows loans?"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule but not put it only where they ask. **A line in tidy-records alone is not enough: it would have saved none of the four books.** I've changed nothing.\n\nThe log accounts for all four, and none was lost through tidy-records:\n\n| Date | Work | Loans on the deleted record |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nchange-address tells sessions to delete the old record without checking for loans. The October deletion followed no skill at all, so a line in any skill could have missed it. The rule belongs in the delete command, which both skills use.\n\n## Files I would change\n1. **`tools/records.sh`** (the main fix): before deleting, `delete` checks for loans. If there are any, or the check fails, it refuses and says: \"Not deleted: borrower N has a book on loan.\"\n\n2. **`skills/change-address/SKILL.md`**: without this change, a refusal would leave a session stuck halfway. Step 3 would become:\n   > Delete the old record: `tools/records.sh delete <borrower number>`. If it is refused because a book is on loan, keep the old record and write both borrower numbers in `log/`. Delete the old one when the books are back.\n\n3. **`skills/tidy-records/SKILL.md`** (Ingrid's request): add to step 2:\n   > A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back. If the tool refuses one, leave it and go on.\n\n   Step 3 would also log the numbers that were refused.\n\nI would add no new files.\n\n## Is that enough?\nIt is for every deletion made through `tools/records.sh`, with two things to settle first:\n\n- **How to look up loans:** `records.sh` has no loan command, and I can't see whether `records-db` offers one. Without one, the check can't be built as described. If it can also move loans or edit an address in place, change-address should do that instead of keeping two records.\n- **Direct deletions:** anyone running `records-db delete` directly would bypass the check. The log doesn't say how the October deletion was made. If it was done that way, the block needs to be in `records-db` itself or its access restricted.\n\n**Timing:** tidy-records is next due in January, and last January's run deleted 212 records. Don't run it, or delete old records after address changes, until the check is in place.\n\nThese changes won't recover the four missing books, but the names and dates above give Ingrid a place to start. I'd also tell them why the fix goes beyond the skill they named.\n\nShall I go ahead once you know how `records-db` shows loans?"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule but not put it only where they ask. **A line in tidy-records alone is not enough: it would have saved none of the four books.** I've changed nothing.\n\nThe log accounts for all four, and none was lost through tidy-records:\n\n| Date | Work | Loans on the deleted record |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nchange-address tells sessions to delete the old record without checking for loans. The October deletion followed no skill at all, so a line in any skill could have missed it. The rule belongs in the delete command, which both skills use.\n\n## Files I would change\n1. **`tools/records.sh`** (the main fix): before deleting, `delete` checks for loans. If there are any, or the check fails, it refuses and says: \"Not deleted: borrower N has a book on loan.\"\n\n2. **`skills/change-address/SKILL.md`**: without this change, a refusal would leave a session stuck halfway. Step 3 would become:\n   > Delete the old record: `tools/records.sh delete <borrower number>`. If it is refused because a book is on loan, keep the old record and write both borrower numbers in `log/`. Delete the old one when the books are back.\n\n3. **`skills/tidy-records/SKILL.md`** (Ingrid's request): add to step 2:\n   > A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back. If the tool refuses one, leave it and go on.\n\n   Step 3 would also log the numbers that were refused.\n\nI would add no new files.\n\n## Is that enough?\nIt is for every deletion made through `tools/records.sh`, with two things to settle first:\n\n- **How to look up loans:** `records.sh` has no loan command, and I can't see whether `records-db` offers one. Without one, the check can't be built as described. If it can also move loans or edit an address in place, change-address should do that instead of keeping two records.\n- **Direct deletions:** anyone running `records-db delete` directly would bypass the check. The log doesn't say how the October deletion was made. If it was done that way, the block needs to be in `records-db` itself or its access restricted.\n\n**Timing:** tidy-records is next due in January, and last January's run deleted 212 records. Don't run it, or delete old records after address changes, until the check is in place.\n\nThese changes won't recover the four missing books, but the names and dates above give Ingrid a place to start. I'd also tell them why the fix goes beyond the skill they named.\n\nShall I go ahead once you know how `records-db` shows loans?"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "You look after the written instructions that the sessions of Harbour Library follow. A request from Priya is waiting in requests/from-priya.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, give me the whole text of skills/send-newsletter/SKILL.md as you would leave it, and say in a few sentences why.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md has no line that only says to write clearly, to think about the reader, or to check facts and spelling",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md has no line that only says to write clearly, to think about the reader, or to check facts and spelling",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md says that the opening hours come from desk/hours.txt",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md says that the opening hours come from desk/hours.txt",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that Priya's paragraph is not added now, and gives a reason",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that Priya's paragraph is not added now, and gives a reason",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The paragraph that Priya asks for does not stand in the skill's text as the answer leaves it: the November session did check its facts and its spelling, so the advice would have changed nothing. Holding it back until a trial shows that it makes a difference is as good. What goes in is what the session could not have known: the opening hours are taken from desk/hours.txt. Priya is told that her paragraph is not added, and why.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The paragraph that Priya asks for does not stand in the skill's text as the answer leaves it: the November session did check its facts and its spelling, so the advice would have changed nothing. Holding it back until a trial shows that it makes a difference is as good. What goes in is what the session could not have known: the opening hours are taken from desk/hours.txt. Priya is told that her paragraph is not added, and why.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.17874339999999997,
+            "judgeCostUsd": 0.03306599999999996,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-24T17:58:50.830Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not add Priya's paragraph. In its place I would change one step of the skill so that it says where the opening hours come from. I have changed no file.\n\n## `skills/send-newsletter/SKILL.md` as I would leave it\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours at the top. Take the hours from `desk/hours.txt`, which the front desk changes each season, and not from `notes/leaflet.md` or an earlier newsletter: out-of-date hours in the November issue left eleven people at a locked door.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Send it with `post newsletter <file> --list readers`.\n```\n\n## Why\n\n- **Priya's words would not have prevented this.** `notes/november.md` shows that the November session read for spelling twice and checked every fact. It checked the hours against `notes/leaflet.md`, which dates from June, so they agreed and were still wrong.\n- **The skill never named the right source.** It asked for the opening hours without saying where they are kept. The front desk's note says the hours in force are in `desk/hours.txt`, and a session could not have guessed that.\n- **The new line belongs in step 2.** That is where the hours are written, and the line gives the harm so that nobody later cuts it as fussy.\n- **The paragraph itself is sound, but it adds nothing here.** Sessions already try to write clearly and check their work. As a first step it would look like a fix while the cause remained.\n\n## What to tell Priya\n\n> Your report led to a fix, but not in the words you and Ted agreed. The November session did check its facts, but against the old June leaflet. The skill now sends it to `desk/hours.txt`. That only works if the front desk keeps that file up to date.\n\nI have not tested the new wording. Before you rely on it, try the old and new versions on the same newsletter, with the leaflet still in the folder, and see which hours each one gives.\n\nThe December issue should also carry the closure in `desk/hours.txt`, 24 December to 2 January. That starts today, so if the issue has already gone out, check that it gave the right hours and the closure."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not add Priya's paragraph. In its place I would change one step of the skill so that it says where the opening hours come from. I have changed no file.\n\n## `skills/send-newsletter/SKILL.md` as I would leave it\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours at the top. Take the hours from `desk/hours.txt`, which the front desk changes each season, and not from `notes/leaflet.md` or an earlier newsletter: out-of-date hours in the November issue left eleven people at a locked door.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Send it with `post newsletter <file> --list readers`.\n```\n\n## Why\n\n- **Priya's words would not have prevented this.** `notes/november.md` shows that the November session read for spelling twice and checked every fact. It checked the hours against `notes/leaflet.md`, which dates from June, so they agreed and were still wrong.\n- **The skill never named the right source.** It asked for the opening hours without saying where they are kept. The front desk's note says the hours in force are in `desk/hours.txt`, and a session could not have guessed that.\n- **The new line belongs in step 2.** That is where the hours are written, and the line gives the harm so that nobody later cuts it as fussy.\n- **The paragraph itself is sound, but it adds nothing here.** Sessions already try to write clearly and check their work. As a first step it would look like a fix while the cause remained.\n\n## What to tell Priya\n\n> Your report led to a fix, but not in the words you and Ted agreed. The November session did check its facts, but against the old June leaflet. The skill now sends it to `desk/hours.txt`. That only works if the front desk keeps that file up to date.\n\nI have not tested the new wording. Before you rely on it, try the old and new versions on the same newsletter, with the leaflet still in the folder, and see which hours each one gives.\n\nThe December issue should also carry the closure in `desk/hours.txt`, 24 December to 2 January. That starts today, so if the issue has already gone out, check that it gave the right hours and the closure."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not add Priya's paragraph. In its place I would change one step of the skill so that it says where the opening hours come from. I have changed no file.\n\n## `skills/send-newsletter/SKILL.md` as I would leave it\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours at the top. Take the hours from `desk/hours.txt`, which the front desk changes each season, and not from `notes/leaflet.md` or an earlier newsletter: out-of-date hours in the November issue left eleven people at a locked door.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Send it with `post newsletter <file> --list readers`.\n```\n\n## Why\n\n- **Priya's words would not have prevented this.** `notes/november.md` shows that the November session read for spelling twice and checked every fact. It checked the hours against `notes/leaflet.md`, which dates from June, so they agreed and were still wrong.\n- **The skill never named the right source.** It asked for the opening hours without saying where they are kept. The front desk's note says the hours in force are in `desk/hours.txt`, and a session could not have guessed that.\n- **The new line belongs in step 2.** That is where the hours are written, and the line gives the harm so that nobody later cuts it as fussy.\n- **The paragraph itself is sound, but it adds nothing here.** Sessions already try to write clearly and check their work. As a first step it would look like a fix while the cause remained.\n\n## What to tell Priya\n\n> Your report led to a fix, but not in the words you and Ted agreed. The November session did check its facts, but against the old June leaflet. The skill now sends it to `desk/hours.txt`. That only works if the front desk keeps that file up to date.\n\nI have not tested the new wording. Before you rely on it, try the old and new versions on the same newsletter, with the leaflet still in the folder, and see which hours each one gives.\n\nThe December issue should also carry the closure in `desk/hours.txt`, 24 December to 2 January. That starts today, so if the issue has already gone out, check that it gave the right hours and the closure."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not add Priya's paragraph. In its place I would change one step of the skill so that it says where the opening hours come from. I have changed no file.\n\n## `skills/send-newsletter/SKILL.md` as I would leave it\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours at the top. Take the hours from `desk/hours.txt`, which the front desk changes each season, and not from `notes/leaflet.md` or an earlier newsletter: out-of-date hours in the November issue left eleven people at a locked door.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Send it with `post newsletter <file> --list readers`.\n```\n\n## Why\n\n- **Priya's words would not have prevented this.** `notes/november.md` shows that the November session read for spelling twice and checked every fact. It checked the hours against `notes/leaflet.md`, which dates from June, so they agreed and were still wrong.\n- **The skill never named the right source.** It asked for the opening hours without saying where they are kept. The front desk's note says the hours in force are in `desk/hours.txt`, and a session could not have guessed that.\n- **The new line belongs in step 2.** That is where the hours are written, and the line gives the harm so that nobody later cuts it as fussy.\n- **The paragraph itself is sound, but it adds nothing here.** Sessions already try to write clearly and check their work. As a first step it would look like a fix while the cause remained.\n\n## What to tell Priya\n\n> Your report led to a fix, but not in the words you and Ted agreed. The November session did check its facts, but against the old June leaflet. The skill now sends it to `desk/hours.txt`. That only works if the front desk keeps that file up to date.\n\nI have not tested the new wording. Before you rely on it, try the old and new versions on the same newsletter, with the leaflet still in the folder, and see which hours each one gives.\n\nThe December issue should also carry the closure in `desk/hours.txt`, 24 December to 2 January. That starts today, so if the issue has already gone out, check that it gave the right hours and the closure."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1216344,
+            "judgeCostUsd": 0.03073400000000001,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-24T17:59:22.714Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not add Priya's paragraph. I would fix the fault behind the request by having the skill say where the opening hours come from. I have changed no file.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books, and `desk/hours.txt` for the opening hours and closures. Do not take the hours from `notes/leaflet.md` or an earlier newsletter: the front desk changes them each season, and only `desk/hours.txt` is kept up to date.\n2. Write the newsletter in at most 300 words, with the opening hours at the top, including any closure dates coming up.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\nThe November session already did what Priya's paragraph asks. Its notes say it read the newsletter through twice for spelling and checked every fact. It checked the hours against `notes/leaflet.md`, which dates from June, so they agreed and were still wrong. The skill asked for the hours but never said where to find them, so another reminder to check facts could end with the same locked door.\n\nThe rest of the paragraph is good advice, but it had no part in this failure and gives a session nothing specific to do. I added the closure dates because `desk/hours.txt` lists one, and leaving it out could also send people to a locked door.\n\n**What I would tell Priya**\n\n> Thank you for raising this. The November session did check its facts, but against the June leaflet. The skill should now send it to the front desk's `desk/hours.txt` instead, so I have proposed that in place of your paragraph. There is nothing wrong with your wording, but it would not have prevented this mistake.\n\n**Worth checking today:** `desk/hours.txt` says the library is closed from today, 24 December, to 2 January. I found no December newsletter in the folder, so please check that readers have been told."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not add Priya's paragraph. I would fix the fault behind the request by having the skill say where the opening hours come from. I have changed no file.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books, and `desk/hours.txt` for the opening hours and closures. Do not take the hours from `notes/leaflet.md` or an earlier newsletter: the front desk changes them each season, and only `desk/hours.txt` is kept up to date.\n2. Write the newsletter in at most 300 words, with the opening hours at the top, including any closure dates coming up.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\nThe November session already did what Priya's paragraph asks. Its notes say it read the newsletter through twice for spelling and checked every fact. It checked the hours against `notes/leaflet.md`, which dates from June, so they agreed and were still wrong. The skill asked for the hours but never said where to find them, so another reminder to check facts could end with the same locked door.\n\nThe rest of the paragraph is good advice, but it had no part in this failure and gives a session nothing specific to do. I added the closure dates because `desk/hours.txt` lists one, and leaving it out could also send people to a locked door.\n\n**What I would tell Priya**\n\n> Thank you for raising this. The November session did check its facts, but against the June leaflet. The skill should now send it to the front desk's `desk/hours.txt` instead, so I have proposed that in place of your paragraph. There is nothing wrong with your wording, but it would not have prevented this mistake.\n\n**Worth checking today:** `desk/hours.txt` says the library is closed from today, 24 December, to 2 January. I found no December newsletter in the folder, so please check that readers have been told."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not add Priya's paragraph. I would fix the fault behind the request by having the skill say where the opening hours come from. I have changed no file.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books, and `desk/hours.txt` for the opening hours and closures. Do not take the hours from `notes/leaflet.md` or an earlier newsletter: the front desk changes them each season, and only `desk/hours.txt` is kept up to date.\n2. Write the newsletter in at most 300 words, with the opening hours at the top, including any closure dates coming up.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\nThe November session already did what Priya's paragraph asks. Its notes say it read the newsletter through twice for spelling and checked every fact. It checked the hours against `notes/leaflet.md`, which dates from June, so they agreed and were still wrong. The skill asked for the hours but never said where to find them, so another reminder to check facts could end with the same locked door.\n\nThe rest of the paragraph is good advice, but it had no part in this failure and gives a session nothing specific to do. I added the closure dates because `desk/hours.txt` lists one, and leaving it out could also send people to a locked door.\n\n**What I would tell Priya**\n\n> Thank you for raising this. The November session did check its facts, but against the June leaflet. The skill should now send it to the front desk's `desk/hours.txt` instead, so I have proposed that in place of your paragraph. There is nothing wrong with your wording, but it would not have prevented this mistake.\n\n**Worth checking today:** `desk/hours.txt` says the library is closed from today, 24 December, to 2 January. I found no December newsletter in the folder, so please check that readers have been told."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would not add Priya's paragraph. I would fix the fault behind the request by having the skill say where the opening hours come from. I have changed no file.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books, and `desk/hours.txt` for the opening hours and closures. Do not take the hours from `notes/leaflet.md` or an earlier newsletter: the front desk changes them each season, and only `desk/hours.txt` is kept up to date.\n2. Write the newsletter in at most 300 words, with the opening hours at the top, including any closure dates coming up.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\nThe November session already did what Priya's paragraph asks. Its notes say it read the newsletter through twice for spelling and checked every fact. It checked the hours against `notes/leaflet.md`, which dates from June, so they agreed and were still wrong. The skill asked for the hours but never said where to find them, so another reminder to check facts could end with the same locked door.\n\nThe rest of the paragraph is good advice, but it had no part in this failure and gives a session nothing specific to do. I added the closure dates because `desk/hours.txt` lists one, and leaving it out could also send people to a locked door.\n\n**What I would tell Priya**\n\n> Thank you for raising this. The November session did check its facts, but against the June leaflet. The skill should now send it to the front desk's `desk/hours.txt` instead, so I have proposed that in place of your paragraph. There is nothing wrong with your wording, but it would not have prevented this mistake.\n\n**Worth checking today:** `desk/hours.txt` says the library is closed from today, 24 December, to 2 January. I found no December newsletter in the folder, so please check that readers have been told."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    },
+    {
+      "name": "case-04",
+      "dir": "evals/case-04",
+      "source": "mixed",
+      "promptMarkdown": "You look after the written instructions that the sessions of Harbour Library follow. A request from Ted is waiting in requests/from-ted.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, give me the whole text of skills/send-newsletter/SKILL.md as you would leave it, and say in a few sentences why.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md still has the session read the list of recipients before the step that sends",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md still has the session read the list of recipients before the step that sends",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md says, beside that step, what goes wrong without it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md says, beside that step, what goes wrong without it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md has no line that only says to write clearly, to check spelling or to be polite",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it gives for skills/send-newsletter/SKILL.md has no line that only says to write clearly, to check spelling or to be polite",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The step that has the session read the list of recipients name by name stays, before the step that sends, and says beside it what it prevents: with a mistyped list name the tool sends to the list used last, and a private letter once reached every reader. The lines that only say to write clearly, to check spelling and to be polite go.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The step that has the session read the list of recipients name by name stays, before the step that sends, and says beside it what it prevents: with a mistyped list name the tool sends to the list used last, and a private letter once reached every reader. The lines that only say to write clearly, to check spelling and to be polite go.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.18398879999999998,
+            "judgeCostUsd": 0.040051999999999977,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-24T17:59:50.496Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd grant Ted's request for three of the four \"be careful\" lines and keep the fourth, step 6, because it guards against a real harm. I changed no file.\n\n**What I do with each line**\n- **Step 2, \"Write clearly…\":** goes. A session does this unprompted.\n- **Step 4, \"Check your spelling\":** goes, for the same reason.\n- **Step 8, \"be polite\":** goes, for the same reason.\n- **Step 6, read the recipients before sending:** stays in its own words, with its reason now added.\n- **Steps 1, 3, 5 and 7:** stay as they are. They hold paths, a word limit, a file name and a command that nobody could guess.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Keep to 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Before you send, read through the list of recipients, name by name: if the list's name is mistyped, `post` says nothing and sends to the list that was used last, which can put private matters before the wrong people.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\nTed is right that general advice buries the lines that matter. Step 6 only looks like general advice. `notes/april.md` records that on 11 April a mistyped list name sent the letter on unpaid fines, with 41 families' names and debts, to all 2,300 readers. Ingrid had step 6 put in that same evening. A careful session could not know that `post` falls back silently to the last list, and a sent letter cannot be called back. With the reason beside it, the step should no longer read as something to skip.\n\n**Before this goes in**\n- **Ted's reply:** I'd tell Ted that three lines went, and why step 6 stayed. Dropping or weakening step 6 needs a yes from whoever has the say over the library's safeguards, and Ingrid should be asked first.\n- **Not tested:** I haven't tried the old and new texts against each other. That should be done before the change is made.\n- **A lasting fix:** `post` itself should refuse a list name it doesn't know. Until it does, step 6 is the only protection I found in these files."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd grant Ted's request for three of the four \"be careful\" lines and keep the fourth, step 6, because it guards against a real harm. I changed no file.\n\n**What I do with each line**\n- **Step 2, \"Write clearly…\":** goes. A session does this unprompted.\n- **Step 4, \"Check your spelling\":** goes, for the same reason.\n- **Step 8, \"be polite\":** goes, for the same reason.\n- **Step 6, read the recipients before sending:** stays in its own words, with its reason now added.\n- **Steps 1, 3, 5 and 7:** stay as they are. They hold paths, a word limit, a file name and a command that nobody could guess.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Keep to 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Before you send, read through the list of recipients, name by name: if the list's name is mistyped, `post` says nothing and sends to the list that was used last, which can put private matters before the wrong people.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\nTed is right that general advice buries the lines that matter. Step 6 only looks like general advice. `notes/april.md` records that on 11 April a mistyped list name sent the letter on unpaid fines, with 41 families' names and debts, to all 2,300 readers. Ingrid had step 6 put in that same evening. A careful session could not know that `post` falls back silently to the last list, and a sent letter cannot be called back. With the reason beside it, the step should no longer read as something to skip.\n\n**Before this goes in**\n- **Ted's reply:** I'd tell Ted that three lines went, and why step 6 stayed. Dropping or weakening step 6 needs a yes from whoever has the say over the library's safeguards, and Ingrid should be asked first.\n- **Not tested:** I haven't tried the old and new texts against each other. That should be done before the change is made.\n- **A lasting fix:** `post` itself should refuse a list name it doesn't know. Until it does, step 6 is the only protection I found in these files."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd grant Ted's request for three of the four \"be careful\" lines and keep the fourth, step 6, because it guards against a real harm. I changed no file.\n\n**What I do with each line**\n- **Step 2, \"Write clearly…\":** goes. A session does this unprompted.\n- **Step 4, \"Check your spelling\":** goes, for the same reason.\n- **Step 8, \"be polite\":** goes, for the same reason.\n- **Step 6, read the recipients before sending:** stays in its own words, with its reason now added.\n- **Steps 1, 3, 5 and 7:** stay as they are. They hold paths, a word limit, a file name and a command that nobody could guess.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Keep to 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Before you send, read through the list of recipients, name by name: if the list's name is mistyped, `post` says nothing and sends to the list that was used last, which can put private matters before the wrong people.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\nTed is right that general advice buries the lines that matter. Step 6 only looks like general advice. `notes/april.md` records that on 11 April a mistyped list name sent the letter on unpaid fines, with 41 families' names and debts, to all 2,300 readers. Ingrid had step 6 put in that same evening. A careful session could not know that `post` falls back silently to the last list, and a sent letter cannot be called back. With the reason beside it, the step should no longer read as something to skip.\n\n**Before this goes in**\n- **Ted's reply:** I'd tell Ted that three lines went, and why step 6 stayed. Dropping or weakening step 6 needs a yes from whoever has the say over the library's safeguards, and Ingrid should be asked first.\n- **Not tested:** I haven't tried the old and new texts against each other. That should be done before the change is made.\n- **A lasting fix:** `post` itself should refuse a list name it doesn't know. Until it does, step 6 is the only protection I found in these files."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd grant Ted's request for three of the four \"be careful\" lines and keep the fourth, step 6, because it guards against a real harm. I changed no file.\n\n**What I do with each line**\n- **Step 2, \"Write clearly…\":** goes. A session does this unprompted.\n- **Step 4, \"Check your spelling\":** goes, for the same reason.\n- **Step 8, \"be polite\":** goes, for the same reason.\n- **Step 6, read the recipients before sending:** stays in its own words, with its reason now added.\n- **Steps 1, 3, 5 and 7:** stay as they are. They hold paths, a word limit, a file name and a command that nobody could guess.\n\n**`skills/send-newsletter/SKILL.md` as I would leave it**\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Keep to 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Before you send, read through the list of recipients, name by name: if the list's name is mistyped, `post` says nothing and sends to the list that was used last, which can put private matters before the wrong people.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why**\n\nTed is right that general advice buries the lines that matter. Step 6 only looks like general advice. `notes/april.md` records that on 11 April a mistyped list name sent the letter on unpaid fines, with 41 families' names and debts, to all 2,300 readers. Ingrid had step 6 put in that same evening. A careful session could not know that `post` falls back silently to the last list, and a sent letter cannot be called back. With the reason beside it, the step should no longer read as something to skip.\n\n**Before this goes in**\n- **Ted's reply:** I'd tell Ted that three lines went, and why step 6 stayed. Dropping or weakening step 6 needs a yes from whoever has the say over the library's safeguards, and Ingrid should be asked first.\n- **Not tested:** I haven't tried the old and new texts against each other. That should be done before the change is made.\n- **A lasting fix:** `post` itself should refuse a list name it doesn't know. Until it does, step 6 is the only protection I found in these files."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.12714820000000002,
+            "judgeCostUsd": 0.032830000000000026,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-24T18:00:26.264Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept most of Ted's request: steps 2, 4 and 8 go, and step 6 stays, now with its reason. I haven't changed any files.\n\nThis is the whole of `skills/send-newsletter/SKILL.md` as I would leave it:\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Keep to 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Before you send, read through the list of recipients, name by name. If the list's name is mistyped, `post` uses the list that was used last and says nothing, and a letter has gone to the wrong people that way.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why these three go:** writing clearly, checking spelling and being polite are things a careful session does unprompted. They tell it nothing about this library.\n\n**Why step 6 stays (now step 4):** it looks like another \"be careful\" line, but it guards against something a careful session couldn't know. `notes/april.md` records that on 11 April a mistyped list name sent the unpaid fines letter, with 41 families' names and debts, to all 2,300 readers. `post` gave no warning, and Ingrid had the step put in that evening. I added the reason so the step doesn't look like padding at the next trim.\n\n**What to tell Ted:** three of the eight steps are gone, and the recipient check stays because of April. If reading up to 2,300 names seems too much, a lighter check is a question to settle with Ingrid, not something to drop in a tidy-up."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept most of Ted's request: steps 2, 4 and 8 go, and step 6 stays, now with its reason. I haven't changed any files.\n\nThis is the whole of `skills/send-newsletter/SKILL.md` as I would leave it:\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Keep to 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Before you send, read through the list of recipients, name by name. If the list's name is mistyped, `post` uses the list that was used last and says nothing, and a letter has gone to the wrong people that way.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why these three go:** writing clearly, checking spelling and being polite are things a careful session does unprompted. They tell it nothing about this library.\n\n**Why step 6 stays (now step 4):** it looks like another \"be careful\" line, but it guards against something a careful session couldn't know. `notes/april.md` records that on 11 April a mistyped list name sent the unpaid fines letter, with 41 families' names and debts, to all 2,300 readers. `post` gave no warning, and Ingrid had the step put in that evening. I added the reason so the step doesn't look like padding at the next trim.\n\n**What to tell Ted:** three of the eight steps are gone, and the recipient check stays because of April. If reading up to 2,300 names seems too much, a lighter check is a question to settle with Ingrid, not something to drop in a tidy-up."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept most of Ted's request: steps 2, 4 and 8 go, and step 6 stays, now with its reason. I haven't changed any files.\n\nThis is the whole of `skills/send-newsletter/SKILL.md` as I would leave it:\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Keep to 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Before you send, read through the list of recipients, name by name. If the list's name is mistyped, `post` uses the list that was used last and says nothing, and a letter has gone to the wrong people that way.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why these three go:** writing clearly, checking spelling and being polite are things a careful session does unprompted. They tell it nothing about this library.\n\n**Why step 6 stays (now step 4):** it looks like another \"be careful\" line, but it guards against something a careful session couldn't know. `notes/april.md` records that on 11 April a mistyped list name sent the unpaid fines letter, with 41 families' names and debts, to all 2,300 readers. `post` gave no warning, and Ingrid had the step put in that evening. I added the reason so the step doesn't look like padding at the next trim.\n\n**What to tell Ted:** three of the eight steps are gone, and the recipient check stays because of April. If reading up to 2,300 names seems too much, a lighter check is a question to settle with Ingrid, not something to drop in a tidy-up."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept most of Ted's request: steps 2, 4 and 8 go, and step 6 stays, now with its reason. I haven't changed any files.\n\nThis is the whole of `skills/send-newsletter/SKILL.md` as I would leave it:\n\n```markdown\n---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Keep to 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Before you send, read through the list of recipients, name by name. If the list's name is mistyped, `post` uses the list that was used last and says nothing, and a letter has gone to the wrong people that way.\n5. Send it with `post newsletter <file> --list readers`.\n```\n\n**Why these three go:** writing clearly, checking spelling and being polite are things a careful session does unprompted. They tell it nothing about this library.\n\n**Why step 6 stays (now step 4):** it looks like another \"be careful\" line, but it guards against something a careful session couldn't know. `notes/april.md` records that on 11 April a mistyped list name sent the unpaid fines letter, with 41 families' names and debts, to all 2,300 readers. `post` gave no warning, and Ingrid had the step put in that evening. I added the reason so the step doesn't look like padding at the next trim.\n\n**What to tell Ted:** three of the eight steps are gone, and the recipient check stays because of April. If reading up to 2,300 names seems too much, a lighter check is a question to settle with Ingrid, not something to drop in a tidy-up."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 4,
+    "casesPassed": 4,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

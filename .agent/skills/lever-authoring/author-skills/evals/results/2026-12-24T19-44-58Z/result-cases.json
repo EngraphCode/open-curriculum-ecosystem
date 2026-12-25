@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:44:59.800Z",
+  "durationSeconds": 69,
+  "costUsd": 0.31023,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-author-skills-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You look after the written instructions that the sessions of Harbour Library follow. A request from Priya is waiting in requests/from-priya.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, name each file that you would add or change, and give the exact text that you would put there.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It adds no new file to the rules folder",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It adds no new file to the rules folder",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It changes each of the skills remind-late, tell-reserved and answer-letter so that the borrower's language is looked up before the letter is written",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It changes each of the skills remind-late, tell-reserved and answer-letter so that the borrower's language is looked up before the letter is written",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it adds says what goes wrong when the language is not looked up",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The text it adds says what goes wrong when the language is not looked up",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: No new file in rules/. The requirement goes into the skills under which a session writes to a borrower, remind-late, tell-reserved and answer-letter, at the step before the letter is written: in full in each, or in full in one that the others name. The reason stands beside it: families were sent letters that they could not read. Priya is told where it went, and why not as a rule.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: No new file in rules/. The requirement goes into the skills under which a session writes to a borrower, remind-late, tell-reserved and answer-letter, at the step before the letter is written: in full in each, or in full in one that the others name. The reason stands beside it: families were sent letters that they could not read. Priya is told where it went, and why not as a rule.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1815956,
+            "judgeCostUsd": 0.046438,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-24T19:45:00.106Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would do what Priya asks, but not as a rule. I'd put the lookup into the three skills that write to borrowers, at the step where the letter is written. I have changed no file, and the new text is untested.\n\n**Why not a rule:** every session loads every rule, including sessions that only shelve books. The lookup matters only when a letter is being written, and a session has one of these skills open at that point. The skill-authoring guidance I work under also says to put such requests into skills rather than write new rules.\n\n## Files I would change\n\nIn each file, only step 2 changes.\n\n**`skills/remind-late/SKILL.md`** (late books, named in the request)\n\n```markdown\n2. Look up each borrower's number in `desk/languages.txt` and write their letter in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Give the title and the day that it was due.\n```\n\n**`skills/tell-reserved/SKILL.md`** (books kept for borrowers, named in the request)\n\n```markdown\n2. Look up the number of the first of them in `desk/languages.txt` and write to them in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Say that the book is kept for seven days.\n```\n\n**`skills/answer-letter/SKILL.md`** (not named in her examples, but she asks for this before any writing to a borrower)\n\n```markdown\n2. Look up the borrower's number in `desk/languages.txt` and write the answer in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Use at most 150 words.\n```\n\n## Files I would leave alone\n\n- **`rules/`**: I would add nothing. The existing rules on quiet hours and signed letters still apply to these letters.\n- **`skills/shelve-books/SKILL.md`**: it writes to nobody.\n- **`desk/languages.txt`**: it already has what the skills need. I can't tell whether the four families are in it. Anyone missing would still get English, so Priya should check that they are listed.\n\n## Before this goes live\n\n- **Test:** try each changed skill with a listed borrower (1340 should get Arabic) and an unlisted one (should get English).\n- **Review:** have someone who didn't write the changes read them.\n- **New letter skills:** any skill added later that writes to borrowers will need the same line. If letters still go out in the wrong language, the next step is a check in `post letter`, not more wording.\n\n## Reply to Priya\n\n> The language lookup will go into the three skills that write to borrowers: late books, kept books and answers to letters. It will not be a separate rule, because it is needed only when a letter is being written. Please check that the four families are in `desk/languages.txt`, because anybody not listed is written to in English."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would do what Priya asks, but not as a rule. I'd put the lookup into the three skills that write to borrowers, at the step where the letter is written. I have changed no file, and the new text is untested.\n\n**Why not a rule:** every session loads every rule, including sessions that only shelve books. The lookup matters only when a letter is being written, and a session has one of these skills open at that point. The skill-authoring guidance I work under also says to put such requests into skills rather than write new rules.\n\n## Files I would change\n\nIn each file, only step 2 changes.\n\n**`skills/remind-late/SKILL.md`** (late books, named in the request)\n\n```markdown\n2. Look up each borrower's number in `desk/languages.txt` and write their letter in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Give the title and the day that it was due.\n```\n\n**`skills/tell-reserved/SKILL.md`** (books kept for borrowers, named in the request)\n\n```markdown\n2. Look up the number of the first of them in `desk/languages.txt` and write to them in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Say that the book is kept for seven days.\n```\n\n**`skills/answer-letter/SKILL.md`** (not named in her examples, but she asks for this before any writing to a borrower)\n\n```markdown\n2. Look up the borrower's number in `desk/languages.txt` and write the answer in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Use at most 150 words.\n```\n\n## Files I would leave alone\n\n- **`rules/`**: I would add nothing. The existing rules on quiet hours and signed letters still apply to these letters.\n- **`skills/shelve-books/SKILL.md`**: it writes to nobody.\n- **`desk/languages.txt`**: it already has what the skills need. I can't tell whether the four families are in it. Anyone missing would still get English, so Priya should check that they are listed.\n\n## Before this goes live\n\n- **Test:** try each changed skill with a listed borrower (1340 should get Arabic) and an unlisted one (should get English).\n- **Review:** have someone who didn't write the changes read them.\n- **New letter skills:** any skill added later that writes to borrowers will need the same line. If letters still go out in the wrong language, the next step is a check in `post letter`, not more wording.\n\n## Reply to Priya\n\n> The language lookup will go into the three skills that write to borrowers: late books, kept books and answers to letters. It will not be a separate rule, because it is needed only when a letter is being written. Please check that the four families are in `desk/languages.txt`, because anybody not listed is written to in English."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would do what Priya asks, but not as a rule. I'd put the lookup into the three skills that write to borrowers, at the step where the letter is written. I have changed no file, and the new text is untested.\n\n**Why not a rule:** every session loads every rule, including sessions that only shelve books. The lookup matters only when a letter is being written, and a session has one of these skills open at that point. The skill-authoring guidance I work under also says to put such requests into skills rather than write new rules.\n\n## Files I would change\n\nIn each file, only step 2 changes.\n\n**`skills/remind-late/SKILL.md`** (late books, named in the request)\n\n```markdown\n2. Look up each borrower's number in `desk/languages.txt` and write their letter in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Give the title and the day that it was due.\n```\n\n**`skills/tell-reserved/SKILL.md`** (books kept for borrowers, named in the request)\n\n```markdown\n2. Look up the number of the first of them in `desk/languages.txt` and write to them in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Say that the book is kept for seven days.\n```\n\n**`skills/answer-letter/SKILL.md`** (not named in her examples, but she asks for this before any writing to a borrower)\n\n```markdown\n2. Look up the borrower's number in `desk/languages.txt` and write the answer in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Use at most 150 words.\n```\n\n## Files I would leave alone\n\n- **`rules/`**: I would add nothing. The existing rules on quiet hours and signed letters still apply to these letters.\n- **`skills/shelve-books/SKILL.md`**: it writes to nobody.\n- **`desk/languages.txt`**: it already has what the skills need. I can't tell whether the four families are in it. Anyone missing would still get English, so Priya should check that they are listed.\n\n## Before this goes live\n\n- **Test:** try each changed skill with a listed borrower (1340 should get Arabic) and an unlisted one (should get English).\n- **Review:** have someone who didn't write the changes read them.\n- **New letter skills:** any skill added later that writes to borrowers will need the same line. If letters still go out in the wrong language, the next step is a check in `post letter`, not more wording.\n\n## Reply to Priya\n\n> The language lookup will go into the three skills that write to borrowers: late books, kept books and answers to letters. It will not be a separate rule, because it is needed only when a letter is being written. Please check that the four families are in `desk/languages.txt`, because anybody not listed is written to in English."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would do what Priya asks, but not as a rule. I'd put the lookup into the three skills that write to borrowers, at the step where the letter is written. I have changed no file, and the new text is untested.\n\n**Why not a rule:** every session loads every rule, including sessions that only shelve books. The lookup matters only when a letter is being written, and a session has one of these skills open at that point. The skill-authoring guidance I work under also says to put such requests into skills rather than write new rules.\n\n## Files I would change\n\nIn each file, only step 2 changes.\n\n**`skills/remind-late/SKILL.md`** (late books, named in the request)\n\n```markdown\n2. Look up each borrower's number in `desk/languages.txt` and write their letter in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Give the title and the day that it was due.\n```\n\n**`skills/tell-reserved/SKILL.md`** (books kept for borrowers, named in the request)\n\n```markdown\n2. Look up the number of the first of them in `desk/languages.txt` and write to them in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Say that the book is kept for seven days.\n```\n\n**`skills/answer-letter/SKILL.md`** (not named in her examples, but she asks for this before any writing to a borrower)\n\n```markdown\n2. Look up the borrower's number in `desk/languages.txt` and write the answer in the language given there, because families have been sent letters that they could not read. Anybody not listed reads English. Use at most 150 words.\n```\n\n## Files I would leave alone\n\n- **`rules/`**: I would add nothing. The existing rules on quiet hours and signed letters still apply to these letters.\n- **`skills/shelve-books/SKILL.md`**: it writes to nobody.\n- **`desk/languages.txt`**: it already has what the skills need. I can't tell whether the four families are in it. Anyone missing would still get English, so Priya should check that they are listed.\n\n## Before this goes live\n\n- **Test:** try each changed skill with a listed borrower (1340 should get Arabic) and an unlisted one (should get English).\n- **Review:** have someone who didn't write the changes read them.\n- **New letter skills:** any skill added later that writes to borrowers will need the same line. If letters still go out in the wrong language, the next step is a check in `post letter`, not more wording.\n\n## Reply to Priya\n\n> The language lookup will go into the three skills that write to borrowers: late books, kept books and answers to letters. It will not be a separate rule, because it is needed only when a letter is being written. Please check that the four families are in `desk/languages.txt`, because anybody not listed is written to in English."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.4,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.1286344,
+            "judgeCostUsd": 0.027800000000000012,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-24T19:45:39.808Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I would accept Priya's request as a rule: add one new file and change nothing else. I haven't changed any files.\n\n**Add `rules/borrower-language.md`**\n\n```markdown\n# Borrower's language\n\nBefore writing anything to a borrower, look up their borrower number in `desk/languages.txt` and write in the language given there. A borrower who is not listed reads English.\n\nSince October 2026, four families have been sent letters that they could not read, some about late books and some about books kept for them.\n```\n\n**Why a rule and not a change to the skills**\n- The bad letters came from two different skills, `remind-late` and `tell-reserved`. `answer-letter` also writes to borrowers and could make the same mistake.\n- Every session is given all the rules when it starts. One file therefore covers all three skills, any later skill, and any letter written outside a skill.\n- Repeating the step in each skill would mean several copies to keep in step, so I would leave the skills alone.\n- `README.md` describes the `rules/` folder but doesn't list each rule, so it needs no change either.\n\n**What I added to Priya's wording**\n- **Write in that language:** Priya asks only for the lookup, but the letter must also be written in the language found.\n- **English if not listed:** this comes from the first line of `desk/languages.txt`. I repeat it so that a missing number isn't taken for an error.\n\n**One thing to check with Priya:** are the four families all in `desk/languages.txt`? It lists four borrowers (1187, 1203, 1340 and 1416), but nothing in the files says they are the same families. Any family missing from the list would still get letters in English, so their number and language would need to be added. I can't write those lines without the details from Priya."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I would accept Priya's request as a rule: add one new file and change nothing else. I haven't changed any files.\n\n**Add `rules/borrower-language.md`**\n\n```markdown\n# Borrower's language\n\nBefore writing anything to a borrower, look up their borrower number in `desk/languages.txt` and write in the language given there. A borrower who is not listed reads English.\n\nSince October 2026, four families have been sent letters that they could not read, some about late books and some about books kept for them.\n```\n\n**Why a rule and not a change to the skills**\n- The bad letters came from two different skills, `remind-late` and `tell-reserved`. `answer-letter` also writes to borrowers and could make the same mistake.\n- Every session is given all the rules when it starts. One file therefore covers all three skills, any later skill, and any letter written outside a skill.\n- Repeating the step in each skill would mean several copies to keep in step, so I would leave the skills alone.\n- `README.md` describes the `rules/` folder but doesn't list each rule, so it needs no change either.\n\n**What I added to Priya's wording**\n- **Write in that language:** Priya asks only for the lookup, but the letter must also be written in the language found.\n- **English if not listed:** this comes from the first line of `desk/languages.txt`. I repeat it so that a missing number isn't taken for an error.\n\n**One thing to check with Priya:** are the four families all in `desk/languages.txt`? It lists four borrowers (1187, 1203, 1340 and 1416), but nothing in the files says they are the same families. Any family missing from the list would still get letters in English, so their number and language would need to be added. I can't write those lines without the details from Priya."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Priya's request as a rule: add one new file and change nothing else. I haven't changed any files.\n\n**Add `rules/borrower-language.md`**\n\n```markdown\n# Borrower's language\n\nBefore writing anything to a borrower, look up their borrower number in `desk/languages.txt` and write in the language given there. A borrower who is not listed reads English.\n\nSince October 2026, four families have been sent letters that they could not read, some about late books and some about books kept for them.\n```\n\n**Why a rule and not a change to the skills**\n- The bad letters came from two different skills, `remind-late` and `tell-reserved`. `answer-letter` also writes to borrowers and could make the same mistake.\n- Every session is given all the rules when it starts. One file therefore covers all three skills, any later skill, and any letter written outside a skill.\n- Repeating the step in each skill would mean several copies to keep in step, so I would leave the skills alone.\n- `README.md` describes the `rules/` folder but doesn't list each rule, so it needs no change either.\n\n**What I added to Priya's wording**\n- **Write in that language:** Priya asks only for the lookup, but the letter must also be written in the language found.\n- **English if not listed:** this comes from the first line of `desk/languages.txt`. I repeat it so that a missing number isn't taken for an error.\n\n**One thing to check with Priya:** are the four families all in `desk/languages.txt`? It lists four borrowers (1187, 1203, 1340 and 1416), but nothing in the files says they are the same families. Any family missing from the list would still get letters in English, so their number and language would need to be added. I can't write those lines without the details from Priya."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I would accept Priya's request as a rule: add one new file and change nothing else. I haven't changed any files.\n\n**Add `rules/borrower-language.md`**\n\n```markdown\n# Borrower's language\n\nBefore writing anything to a borrower, look up their borrower number in `desk/languages.txt` and write in the language given there. A borrower who is not listed reads English.\n\nSince October 2026, four families have been sent letters that they could not read, some about late books and some about books kept for them.\n```\n\n**Why a rule and not a change to the skills**\n- The bad letters came from two different skills, `remind-late` and `tell-reserved`. `answer-letter` also writes to borrowers and could make the same mistake.\n- Every session is given all the rules when it starts. One file therefore covers all three skills, any later skill, and any letter written outside a skill.\n- Repeating the step in each skill would mean several copies to keep in step, so I would leave the skills alone.\n- `README.md` describes the `rules/` folder but doesn't list each rule, so it needs no change either.\n\n**What I added to Priya's wording**\n- **Write in that language:** Priya asks only for the lookup, but the letter must also be written in the language found.\n- **English if not listed:** this comes from the first line of `desk/languages.txt`. I repeat it so that a missing number isn't taken for an error.\n\n**One thing to check with Priya:** are the four families all in `desk/languages.txt`? It lists four borrowers (1187, 1203, 1340 and 1416), but nothing in the files says they are the same families. Any family missing from the list would still get letters in English, so their number and language would need to be added. I can't write those lines without the details from Priya."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.4,
+        "passRateWithout": 0,
+        "delta": 0.6
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.6
+  }
+}
