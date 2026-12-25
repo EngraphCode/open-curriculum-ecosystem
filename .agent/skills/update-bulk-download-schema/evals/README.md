@@ -4,8 +4,10 @@ Five behaviour cases in `evals.json`: two guards, each with a twin in which the 
 case 5, on a check that passes with no data.
 On 25 December 2026 case 1 came out wrong in three of three runs with the earlier step 3 and right in three of
 three with the mended one, and its twin stayed right. Cases 3 and 5 show no difference between a session with the
-skill and one without, and case 4 has not been run. The suite's standing is still `placeholder`: the runs have been
-read only by the author of the mend, who knew the sides, and the standing is settled once a blind reader has read them.
+skill and one without, and case 4 has not been run. The suite's `standing` is `placeholder`, by point 3 of
+"The test of a real suite" in `skill-canonical-template.md`: the other side did as well in cases 3 and 5.
+
+An agent that wrote neither the skill nor the cases read all fifteen answers without the key, writing its own view of each task before opening the expected answer, which it then had beside it while marking. It knew that an instruction had been mended, and it sorted case 1's answers into their two groups from the wording, without saying which text was the newer. Its marks were case 1 none of three with the earlier text and three of three with the mended one, and all right in cases 2 and 5.
 
 The two cases of a pair put the same request, word for word. No case names the skill. The paths, commands
 and package names are this repository's own, since the skill names them. The people, the two new fields,
@@ -207,6 +209,7 @@ blind reader finds a mended answer to case 1 or case 2 wrong, this is decided ag
 - What a session without the skill does in case 1. That side has only the one run of 24 December, which was wrong.
 - How the twin fares with the earlier text. It was not run.
 - Which of the mend's sentences does the work. They were changed together.
+- The mend was written after the failures were read, and its words 'not even marked as a defect or for one download' and 'you say what will be missing' come close to case 1's expected answer. Case 1 shows that the text is followed there, not that it carries further.
 - Case 5 is easy: the count of 0 stands in a file that any careful reader opens. The log in it also gives the data
   folder as a relative path, where the real one is whole, and all three runs without the skill named a
   wrong path as a second possible cause.
