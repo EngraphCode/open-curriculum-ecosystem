@@ -13,13 +13,23 @@ export interface RuleText {
   readonly ruleQueries: readonly RuleQuery[];
 }
 
-export interface Part {
+/** What is printed of a part. */
+export interface PartSeen {
   /** What sort of part it is, such as `minCount` or `filter`. */
   readonly kind: string;
   /** What it says, on one line. */
   readonly says: string;
   /** Where it starts in its file, as `<line>:<column>`, where that is known. */
   readonly at?: string;
+}
+
+/** A part that is taken out. */
+export interface Part extends PartSeen {
   /** The whole rule as it is loaded, but for this part. */
   readonly without: RuleText;
+}
+
+/** A part that cannot be taken out, and why. */
+export interface NotMade extends PartSeen {
+  readonly notTried: string;
 }

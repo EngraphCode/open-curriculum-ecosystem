@@ -21,6 +21,8 @@ const TWIN = [change('The terms load', 'They load')];
 const NO_TITLE = refusedAfter('title: Write the terms\n', '');
 const OTHER_TITLE = refusedAfter('title: Write the terms', 'title: Read the terms');
 const TWO_TITLES = refusedAfter('title: Write the terms', 'title: [Write the terms, Write it]');
+const THREE_TITLES = refusedAfter('title: Write the terms', 'title: [Write it, Write that, Go]');
+const SHORT_TITLE = [change('title: Write the terms', 'title: Write it')];
 const ONE_MORE_SECTION = refusedAfter('They are written down.', 'Down.\n\n## Intent\n\nThey are.');
 
 const shape = (says: string): Files => ({
@@ -37,24 +39,33 @@ SELECT ?subject (sh:Violation AS ?severity) ("no" AS ?message)
 WHERE { ${where} }`,
 });
 
+interface RunWith {
+  readonly argv?: readonly string[];
+  /** Twins beside the one that every run has. */
+  readonly twins?: readonly unknown[];
+}
+
 /** Try the parts of the one rule in these files, with these cases. */
 const run = async (
   files: Files,
   refused: readonly unknown[],
-  ...argv: readonly string[]
+  { argv = ['--rule', 'tried'], twins = [] }: RunWith = {},
 ): Promise<CommandResult> =>
   runPartsCommand({
-    argv: argv.length === 0 ? ['--rule', 'tried'] : argv,
+    argv,
     cwd: '/repo',
     fileSystem: treeOf({
       ...ontologyTree,
       ...caseFiles,
       ...files,
       [`/repo/${CASES}/rules/proofs.json`]: JSON.stringify({
-        cases: [{ rule: 'tried', refused, twins: [TWIN] }],
+        cases: [{ rule: 'tried', refused, twins: [TWIN, ...twins] }],
       }),
     }),
   });
+
+/** The last line of every run that could be made. */
+const NOT_TAKEN: unknown = expect.stringMatching(/^Not taken out, so read these yourself: /u);
 
 /** The kind and the text of each part that has no case. */
 const withNoCase = ({ errors }: CommandResult): readonly string[] =>
@@ -66,7 +77,11 @@ describe('the parts of a shape', () => {
   const titled = shape('sh:path plan:title ; sh:minCount 1 ; sh:pattern "^Write"');
 
   it('ends with 0 where a case misses each of them', async () => {
-    expect(await run(titled, [NO_TITLE, OTHER_TITLE])).toMatchObject({ exitCode: 0, errors: [] });
+    expect(await run(titled, [NO_TITLE, OTHER_TITLE])).toStrictEqual({
+      exitCode: 0,
+      output: [expect.stringMatching(/^parts: OK /u), NOT_TAKEN],
+      errors: [],
+    });
   });
 
   it('names the one that no case misses, with its rule and its file', async () => {
@@ -76,6 +91,7 @@ describe('the parts of a shape', () => {
     expect(errors).toStrictEqual([
       'NO CASE | tried | shapes/tried.ttl | pattern | sh:pattern "^Write" on title',
       expect.stringContaining('With no case: 1 (1 pattern). Not tried: 0.'),
+      NOT_TAKEN,
     ]);
   });
 
@@ -85,14 +101,64 @@ describe('the parts of a shape', () => {
       `sh:or ( [ sh:path plan:title ; sh:minCount 1 ; sh:maxCount 1 ]
                [ sh:path plan:nothing ; sh:minCount 1 ] )`,
       [NO_TITLE],
-      ['maxCount: sh:maxCount "1" on title'],
+      [
+        'member of or: path nothing minCount "1" in sh:or',
+        'maxCount: sh:maxCount "1" on title',
+        'limit: sh:maxCount 1 read as 2 on title',
+        'limit: sh:minCount 1 read as 2 on nothing',
+      ],
     ],
     [
       'inside the shapes that a shape joins, where each has a case',
       `sh:or ( [ sh:path plan:title ; sh:minCount 1 ; sh:maxCount 1 ]
                [ sh:path plan:nothing ; sh:minCount 1 ] )`,
       [NO_TITLE, TWO_TITLES],
+      [
+        'member of or: path nothing minCount "1" in sh:or',
+        'limit: sh:minCount 1 read as 2 on nothing',
+      ],
+    ],
+    [
+      'that a shape joins with sh:and',
+      `sh:and ( [ sh:path plan:title ; sh:minCount 1 ]
+                [ sh:path plan:title ; sh:pattern "^Write" ] )`,
+      [NO_TITLE],
+      [
+        'member of and: path title pattern "^Write" in sh:and',
+        'pattern: sh:pattern "^Write" on title',
+      ],
+    ],
+    [
+      'that a shape joins with sh:xone, where each has a case',
+      `sh:xone ( [ sh:path plan:title ; sh:minCount 1 ]
+                 [ sh:path plan:title ; sh:pattern "^Read" ; sh:minCount 1 ] )`,
+      [OTHER_TITLE, NO_TITLE],
       [],
+    ],
+    [
+      'that a shape rules out',
+      `sh:not [ sh:path plan:title ; sh:pattern "^Read" ] ,
+              [ sh:path plan:title ; sh:pattern "^Never" ]`,
+      [OTHER_TITLE],
+      ['not: sh:not path title pattern "^Never"'],
+    ],
+    [
+      'that are one value of a list',
+      'sh:path plan:title ; sh:in ( "Write the terms" "Write it" )',
+      [OTHER_TITLE],
+      ['member of in: "Write it" in sh:in on title'],
+    ],
+    [
+      'that are the only value of a list, where a twin has it',
+      'sh:path plan:title ; sh:in ( "Write the terms" )',
+      [OTHER_TITLE],
+      [],
+    ],
+    [
+      'that are a limit which no case stands just under',
+      'sh:path plan:title ; sh:maxCount 2',
+      [THREE_TITLES],
+      ['limit: sh:maxCount 2 read as 1 on title'],
     ],
     [
       'that count what has a shape',
@@ -118,6 +184,46 @@ describe('the parts of a shape', () => {
   });
 });
 
+describe('the parts of a shape that a twin alone can miss', () => {
+  it('finds a case for a value of a list where a twin has the value', async () => {
+    const listed = shape('sh:path plan:title ; sh:in ( "Write the terms" "Write it" )');
+
+    expect(await run(listed, [OTHER_TITLE], { twins: [SHORT_TITLE] })).toMatchObject({
+      exitCode: 0,
+    });
+  });
+
+  it('names a limit that is no whole number as not tried, and ends with 1', async () => {
+    const { exitCode, errors } = await run(
+      shape(`sh:node [ sh:property [ sh:path plan:title ; sh:minCount 1 ] ,
+                                    [ sh:path plan:lineCount ; sh:minInclusive 1.5 ] ]`),
+      [NO_TITLE],
+    );
+
+    expect(exitCode).toBe(1);
+    expect(errors).toStrictEqual([
+      expect.stringMatching(/^NO CASE .*sh:minInclusive "1.5" on lineCount/u),
+      expect.stringMatching(/^NOT TRIED .* limit .*sh:minInclusive 1.5 .*no whole number/u),
+      expect.stringContaining('Not tried: 1 (1 limit).'),
+      NOT_TAKEN,
+    ]);
+  });
+
+  it('names the only shape of a list as not tried, since no list may be empty', async () => {
+    const { exitCode, errors } = await run(
+      shape('sh:or ( [ sh:path plan:title ; sh:minCount 1 ] )'),
+      [NO_TITLE],
+    );
+
+    expect(exitCode).toBe(1);
+    expect(errors).toStrictEqual([
+      expect.stringMatching(/^NOT TRIED .* member of or /u),
+      expect.stringContaining('With no case: 0. Not tried: 1 (1 member of or).'),
+      NOT_TAKEN,
+    ]);
+  });
+});
+
 describe('the parts of a query', () => {
   const TITLE = '?subject a plan:WorkPlan ; plan:title ?title .';
   const READ = 'STRSTARTS(?title, "Read")';
@@ -135,6 +241,7 @@ describe('the parts of a query', () => {
       [
         'filter not exists: FILTER NOT EXISTS { ?subject plan:nothing ?x . FILTER(?x = "}") }',
         'filter: FILTER(?x = "}")',
+        'sign: = read as != in (?x = "}")',
       ],
     ],
     [
@@ -148,6 +255,7 @@ describe('the parts of a query', () => {
       [
         'side of a condition: (?title = "a" && ?title != "b")',
         'side of a condition: ?title != "b"',
+        'sign: != read as = in (?title = "a" && ?title != "b")',
       ],
     ],
     [
@@ -161,9 +269,55 @@ describe('the parts of a query', () => {
       `FILTER(${READ} && STRLEN(?title) > 3)`,
       [
         'side of a condition: STRLEN(?title) > 3',
+        `sign: > read as >= in (${READ} && STRLEN(?title) > 3)`,
         `number: 3 read as 4 in (${READ} && STRLEN(?title) > 3)`,
         `number: 3 read as 2 in (${READ} && STRLEN(?title) > 3)`,
       ],
+    ],
+    [
+      'the sign that no case stands on, where it is written with two marks',
+      `FILTER(${READ} && STRLEN(?title) <= 20)`,
+      [
+        'side of a condition: STRLEN(?title) <= 20',
+        `sign: <= read as < in (${READ} && STRLEN(?title) <= 20)`,
+        `number: 20 read as 21 in (${READ} && STRLEN(?title) <= 20)`,
+        `number: 20 read as 19 in (${READ} && STRLEN(?title) <= 20)`,
+      ],
+    ],
+    [
+      'a branch of a UNION, first, between or last',
+      `{ ?subject plan:title "a" } UNION { ?subject plan:title "Read the terms" }
+       UNION { ?subject plan:title "b" }`,
+      [
+        'branch of a union: { ?subject plan:title "a" }',
+        'branch of a union: { ?subject plan:title "b" }',
+      ],
+    ],
+    [
+      'a member of an IN',
+      'FILTER(?title IN ("a", "Read the terms", CONCAT("b", "c")))',
+      ['member of IN: "a"', 'member of IN: CONCAT("b", "c")'],
+    ],
+    [
+      'nothing where the only member of an IN has a case',
+      'FILTER(?title IN ("Read the terms"))',
+      [],
+    ],
+    [
+      'a row of VALUES, whatever the form of its term',
+      `VALUES ?bad { "Read the terms" "a"@en "9"^^<http://www.w3.org/2001/XMLSchema#integer>
+         plan:x <urn:x:y> } FILTER(?title = ?bad)`,
+      [
+        'row of VALUES: "a"@en',
+        'row of VALUES: "9"^^<http://www.w3.org/2001/XMLSchema#integer>',
+        'row of VALUES: plan:x',
+        'row of VALUES: <urn:x:y>',
+      ],
+    ],
+    [
+      'a row of VALUES for more than one variable',
+      'VALUES (?bad ?why) { ("Read the terms" 1) ("a" UNDEF) } FILTER(?title = ?bad)',
+      ['row of VALUES: ("a" UNDEF)'],
     ],
   ])('names %s', async (_, where, parts) => {
     const found = await run(query(`${TITLE} ${where}`), [OTHER_TITLE]);
@@ -183,6 +337,35 @@ describe('the parts of a query', () => {
       expect.stringMatching(/^NO CASE .*FILTER\(isLiteral/u),
       expect.stringMatching(/^NOT TRIED .*-1 read as 0/u),
       expect.stringContaining('With no case: 1 (1 filter). Not tried: 1 (1 number).'),
+      NOT_TAKEN,
+    ]);
+  });
+
+  it('names rows of VALUES that it cannot tell apart as not tried', async () => {
+    const { exitCode, errors } = await run(
+      query(`${TITLE} VALUES ?bad { "Read the terms" +1 } FILTER(?title = ?bad)`),
+      [OTHER_TITLE],
+    );
+
+    expect(exitCode).toBe(1);
+    expect(errors).toStrictEqual([
+      expect.stringMatching(/^NOT TRIED .* row of VALUES .*cannot be told apart/u),
+      expect.stringContaining('With no case: 0. Not tried: 1 (1 row of VALUES).'),
+      NOT_TAKEN,
+    ]);
+  });
+
+  it('names a number that is not whole as not tried', async () => {
+    const { exitCode, errors } = await run(query(`${TITLE} FILTER(STRLEN(?title) < 14.5)`), [
+      OTHER_TITLE,
+    ]);
+
+    expect(exitCode).toBe(1);
+    expect(errors).toStrictEqual([
+      expect.stringMatching(/^NO CASE .* sign .*< read as <= /u),
+      expect.stringMatching(/^NOT TRIED .* number .*14\.5 in .*no whole number/u),
+      expect.stringContaining('With no case: 1 (1 sign). Not tried: 1 (1 number).'),
+      NOT_TAKEN,
     ]);
   });
 
@@ -208,18 +391,23 @@ describe('the command', () => {
     expect(errors).toStrictEqual([
       'NOT TRIED | tried | queries/rules/tried.rq:4:3 | filter | FILTER | it is no query',
       expect.stringContaining('With no case: 0. Not tried: 1 (1 filter).'),
+      NOT_TAKEN,
     ]);
   });
 
   it.each<[string, readonly string[], string]>([
-    ['a case that is wrong with the whole rule', [], 'tried, refused 1, does not end as it says'],
+    [
+      'a case that is wrong with the whole rule',
+      ['--rule', 'tried'],
+      'tried, refused 1, does not end as it says',
+    ],
     ['a name that is no rule', ['--rule', 'nowhere'], 'nowhere is no shape and no query'],
     ['a flag that it does not know', ['--bogus'], 'Usage: '],
   ])('ends with 2 for %s', async (_, argv, said) => {
     const { exitCode, errors } = await run(
       shape('sh:path plan:title ; sh:minCount 1'),
       [OTHER_TITLE],
-      ...argv,
+      { argv },
     );
 
     expect(exitCode).toBe(2);

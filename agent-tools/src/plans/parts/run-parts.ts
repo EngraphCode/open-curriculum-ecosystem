@@ -19,12 +19,12 @@ import {
 import type { Change, RuleCases } from '../cases/case-form.js';
 import { layCase, type Ground } from '../cases/lay-case.js';
 import type { CouldNotRunError } from '../command-result.js';
-import type { Part } from './part.js';
+import type { NotMade, Part, PartSeen } from './part.js';
 import { readParts, type RuleParts } from './read-parts.js';
 import { refusedByEach, type Places } from './try-rule.js';
 
 /** A part that a builder has to look at. */
-export interface PartFound extends Omit<Part, 'without'> {
+export interface PartFound extends PartSeen {
   readonly rule: string;
   /** The file of the rule, from the folder of the ontology. */
   readonly file: string;
@@ -40,7 +40,7 @@ export interface PartsRun {
 
 function toFound(
   { rule, file }: RuleParts,
-  { kind, says, at }: Part,
+  { kind, says, at }: PartSeen,
   notTried?: string,
 ): PartFound {
   return {
@@ -172,8 +172,10 @@ async function tryRule(
   ground: Ground,
   ontology: PlanningOntology,
 ): Promise<Result<readonly PartFound[], CouldNotRunError>> {
-  let { parts } = rule;
-  const notTried: PartFound[] = [];
+  let parts: readonly Part[] = rule.parts.filter((part): part is Part => 'without' in part);
+  const notTried = rule.parts
+    .filter((part): part is NotMade => 'notTried' in part)
+    .map((part) => toFound(rule, part, part.notTried));
   for (const set of cases.filter((one) => one.rule === rule.rule).flatMap(setsOf)) {
     const left = await tryCase(rule, parts, set, ground, ontology);
     if (!left.ok) {

@@ -15,19 +15,27 @@ import {
 import { onOneLine } from '../print.js';
 import { runParts, type PartFound, type PartsRun } from './run-parts.js';
 
+/** What no run takes out. It ends every run, so that a clean end is not read as full cover. */
+const NOT_TAKEN =
+  'Not taken out, so read these yourself: in a shape, the target, the path, sh:node, sh:property, ' +
+  'sh:ignoredProperties, and an sh:or, sh:xone or sh:and as a whole; in a query, the patterns of ' +
+  'the graph, the paths, a text in quotes, a number beside no sign, a NOT or an EXISTS inside a ' +
+  'condition, a MINUS or a HAVING as a whole, and what a SELECT, a GROUP BY or a BIND works out, but for the conditions in it.';
+
 const USAGE = `Usage: pnpm agent-tools:plans:parts [--rule <name>]...
 
 Takes each part out of a rule in turn, runs the rule's own cases, and names each part that no
 case misses: such a part needs a case that goes red without it, or it goes. No file is changed.
 
-In a shape, a part is a count, a limit, a pattern, a class, a datatype, a kind of node, a list or a
-value to be one of, or sh:closed. In a query, it is a FILTER, with or without NOT EXISTS, an
-OPTIONAL, one side of || or &&, or a number that something is compared with, which is read as
-one more and as one less.
+In a shape, a part is a count, a limit, a pattern, a class, a datatype, a kind of node, sh:hasValue,
+sh:closed, an sh:not, a list of sh:in and each value of it, or a member of sh:or, sh:xone or sh:and.
+Each limit is also read as one more and as one less, but for a count under 0 and a least count of 0,
+which is the count taken out. In a query, a part is a FILTER, with or without NOT EXISTS, an OPTIONAL,
+one side of || or &&, a branch of a UNION, a member of an IN or a row of VALUES. A sign that compares
+is read as its neighbour (< and <=, > and >=, = and !=), and a number beside one as one more and as
+one less. Each member of a list is tried, however long the list is.
 
-Not taken out, so read these yourself: in a shape, the target, the path, sh:or, sh:xone, sh:and,
-sh:not, sh:node and sh:property; in a query, the patterns of the graph, the paths, UNION, VALUES, the members of
-an IN, a text in quotes, the sign of a comparison, and an EXISTS that is the whole of a BIND.
+${NOT_TAKEN}
 
 Options:
   --rule <name>  Try the parts of this rule alone. May be given more than once.
@@ -52,11 +60,15 @@ function count(found: readonly PartFound[]): string {
   return kinds === '' ? all : `${all} (${kinds})`;
 }
 
-/** What is printed of a run. The last line says also how many parts could not be tried. */
+/** What is printed of a run. The last line but one says also how many parts could not be tried. */
 export function printRun({ rules, parts, found }: PartsRun): CommandResult {
   const all = `${String(parts)} parts, rules: ${String(rules)}`;
   if (found.length === 0) {
-    return { exitCode: 0, output: [`parts: OK (${all}). Some case misses each.`], errors: [] };
+    return {
+      exitCode: 0,
+      output: [`parts: OK (${all}). Some case misses each.`, NOT_TAKEN],
+      errors: [],
+    };
   }
   const noCase = found.filter(({ notTried }) => notTried === undefined);
   const notTried = found.filter((one) => one.notTried !== undefined);
@@ -66,6 +78,7 @@ export function printRun({ rules, parts, found }: PartsRun): CommandResult {
     errors: [
       ...found.map(lineOf),
       `parts: ${all}. With no case: ${count(noCase)}. Not tried: ${count(notTried)}.`,
+      NOT_TAKEN,
     ],
   };
 }

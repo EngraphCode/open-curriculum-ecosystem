@@ -13,9 +13,10 @@ import type { CouldNotRunError } from '../command-result.js';
 import type { TextFile } from '../file-system.js';
 import type { OntologyFiles } from '../read-ontology.js';
 import { RULE_BASE } from '../vocabulary.js';
-import type { Part, RuleText } from './part.js';
+import type { NotMade, Part, RuleText } from './part.js';
 import { partsOfQuery } from './query-parts.js';
-import { partsOfShape, statementsOf } from './shape-parts.js';
+import { partsOfShape } from './shape-parts.js';
+import { statementsOf } from './shape-statements.js';
 
 /** One rule, with where it stands and all its parts. */
 export interface RuleParts {
@@ -24,7 +25,7 @@ export interface RuleParts {
   /** Its file, from the folder of the ontology. */
   readonly file: string;
   readonly whole: RuleText;
-  readonly parts: readonly Part[];
+  readonly parts: readonly (Part | NotMade)[];
 }
 
 interface ShapeFile {
