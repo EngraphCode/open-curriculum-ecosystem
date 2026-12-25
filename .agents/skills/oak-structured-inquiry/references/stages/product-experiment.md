@@ -138,7 +138,7 @@ Before exposure:
 - run synthetic or replay tests; use an A/A test when its cost is justified and platform integrity is uncertain;
 - define SRM and data-quality alerts independently of effect monitoring;
 - record concurrent experiments and expected interactions;
-- obtain required product, engineering, data, accessibility, privacy, safeguarding, ethics, and domain approvals.
+- obtain required product, engineering, data, accessibility, privacy, safeguarding, ethics, and domain approvals, and the signature that step 4 of the `experiment` skill asks for.
 
 During collection, investigate SRM, unexpected exposure, guardrail breaches, telemetry changes, interference, incidents, and protocol deviations before interpreting treatment effects. Do not "correct" unexplained SRM and continue as though validity were restored.
 

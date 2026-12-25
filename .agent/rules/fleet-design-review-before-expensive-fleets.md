@@ -65,8 +65,8 @@ exactly where independent eyes are cheapest.
    where no limit is written; otherwise that of the Coordinator who holds
    the work) sees the review's findings, the cures, and the reviewed cost
    estimate together. A fleet that is an experiment also needs the owner's
-   signature on its design, whatever it costs, as the skill `experiment`
-   says.
+   signature on its design before any leg runs, a pilot leg included,
+   whatever it costs, as the skill `experiment` says.
 
 Cheap fleets (a handful of legs, well-trodden shape) do not need this
 ceremony — the rule binds where the spend makes a design defect

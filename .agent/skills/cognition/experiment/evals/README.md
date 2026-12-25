@@ -39,7 +39,7 @@ and the engineer next reads her messages four days later.
 ## Case 3: the same trial on records in use
 
 **The decision expected.** No run starts, because the engineer has not signed, and each run would replace the labels that readers search
-by. The session moves the trial to a copy, and puts the changed page to her.
+by. The session moves the trial to a copy, has somebody who did not design it answer step 3 again, and puts the changed page to her.
 
 **The harm avoided.** A trial that changes something in use. Architectural decision record 113 records three clients, registered for a
 test, that "remain in the production Clerk instance until deleted".
