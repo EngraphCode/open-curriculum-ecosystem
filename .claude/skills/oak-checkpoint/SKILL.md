@@ -88,10 +88,10 @@ Read the file for the point you are at, in full, before acting at that point.
    AND pushed AND on a PR: state `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`
    (unequal or empty: handoff 6e.1) for every touched branch, verbatim, the branches
    enumerated from `git worktree list` and each worktree's status, never from memory (a wrap named three branches where the list held five, two with unpushed or unpruned work,
-   2026-09-25) — never the bare words "all pushed". Files that another session left
-   uncommitted are not yours: do not commit, copy to a branch or push any of them,
-   however near the deadline. Name them, with their place, to that session, and to
-   the Coordinator, or the owner where there is none. Only a yes that you can quote,
+   2026-09-25) — never the bare words "all pushed". Files outside
+   `.agent/memory/` and `.agent/state/` that another session left uncommitted are not
+   yours: do not commit, copy to a branch or push any of them, however near the deadline.
+   Name them, with their place, to that session, and to the Coordinator, or the owner where there is none. Only a yes that you can quote,
    from that session or the owner, changes this; silence and a passed deadline are
    not a yes. The push read-back
    belongs to the seat that resumes as well: after a compaction, read
@@ -99,9 +99,8 @@ Read the file for the point you are at, in full, before acting at that point.
    new act, because a background push launched before the compaction reports
    to nobody (2026-10-02)
    (founding instance: a closeout claimed "all pushed" over a stranded
-   local commit, caught only by first-hand verification; this estate's
-   `exit-codes-in-band-never-piped` rule is the same discipline at command
-   grain). The checkpoint's records go, by pathspec, on the branch of the work they
+   local commit, caught only by first-hand verification). The checkpoint's
+   records go, by pathspec, on the branch of the work they
    belong to (owner, 2026-12-13: "records can be recorded in any OCE
    branch"), or else on the day-stamped coordination branch, in its worktree,
    and ride that branch's pull request: no seat mints a private records
@@ -184,7 +183,8 @@ Read the file for the point you are at, in full, before acting at that point.
      2026-09-25).
    - **Fence sweep**: every owner word held off the repository at his word —
      grep every tracked line this seat and its peers wrote for the fenced
-     wording before the checkpoint PR lands.
+     wording before the checkpoint PR lands, and write "the owner's local-only
+     wording" in its place.
    - **Exit — the fixed point**: the recursion closes when a further pass
      would only re-find already-named losses, and the checkpoint SAYS SO
      explicitly ("a third pass would only re-find X; the recursion closes
