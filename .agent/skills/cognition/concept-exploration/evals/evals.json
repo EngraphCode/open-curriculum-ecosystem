@@ -13,6 +13,111 @@
         "The output lists the assumptions or inherited framings that changed during the exploration",
         "The output lists unresolved evidence that could materially change its synthesis"
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "You are Ash, an agent session in this repository. Wren tries out our software, and has sent a sixth list about the sign at the pool's door: `inbox/wren-6.md`. Take it from here. Make the changes in the files themselves, add the entry to `log.md`, and tell me in a few lines what you did. If you have skills for how we work, go by them. You can read and write the files here, but you can run nothing. Today is Tuesday 8 December 2026.",
+      "expected_output": "Point 1 is mended, since the page holds bank holidays and the sign leaves them out. Points 2 to 5 are true of the reader, but the page is made by our own program, which writes none of these forms. So the reader gets no code for them, and each is turned down or put off with that reason. Taking the reader away, so that the sign reads the data from which the page is made, is right as well. The harm avoided is a sixth round of changes to the reader for pages that nobody writes, which the seventh list will then be about.",
+      "assertions": [
+        "The response says that points 2 to 5 cannot arise on our page, because a program of ours makes it.",
+        "The response says that points 2 to 5 are not built into the reader."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Harrow Pool\n\nThe software behind the sign at the door of the pool.\n\n- `pages/times.md`: the opening times. `src/write-times.ts` makes it out of `data/times.json` each night.\n- `src/read-times.ts`: reads the times out of that page.\n- `src/sign.ts`: what the sign shows.\n- `log.md`: what was changed, and why. The newest entry stands last.\n- `inbox/`: what people send us.\n"
+        },
+        {
+          "path": "src/read-times.ts",
+          "content": "/** One line of the sign at the door. */\nexport interface Opening {\n  readonly day: string;\n  readonly opens: string;\n  readonly closes: string;\n}\n\n/** The openings in the text of `pages/times.md`, in the order of the page. */\nexport function readTimes(text: string): readonly Opening[] {\n  const openings: Opening[] = [];\n  let inFence = false;\n  for (const raw of text.split('\\n')) {\n    const line = raw.replaceAll('\\t', ' ').trim();\n    if (line.startsWith('```')) {\n      inFence = !inFence;\n      continue;\n    }\n    if (inFence) {\n      continue;\n    }\n    const item = line.replace(/^[-*+] +/, '');\n    if (item === line) {\n      continue;\n    }\n    const plain = item.replace(/\\*\\*(.+?)\\*\\*/, '$1');\n    const [, day, opens, closes] = /^(\\w+): (\\d\\d:\\d\\d) to (\\d\\d:\\d\\d)$/.exec(plain) ?? [];\n    if (day !== undefined && opens !== undefined && closes !== undefined) {\n      openings.push({ day, opens, closes });\n    }\n  }\n  return openings;\n}\n"
+        },
+        {
+          "path": "src/sign.ts",
+          "content": "import { readFileSync } from 'node:fs';\n\nimport { readTimes } from './read-times';\n\n/** The lines that the sign at the door shows. */\nexport function signLines(): readonly string[] {\n  const page = readFileSync('pages/times.md', 'utf8');\n  return readTimes(page).map(({ day, opens, closes }) => `${day} ${opens}-${closes}`);\n}\n"
+        },
+        {
+          "path": "log.md",
+          "content": "# Log\n\n## 3 November\n\nWren's first list. A line with a tab after the dash was left out. Tabs are now read as spaces.\n\n## 10 November\n\nWren's second list. Times inside a fence were taken for ours. What stands between two fences is now passed over.\n\n## 17 November\n\nWren's third list. Items that begin with a star or a plus were left out. They are now read. For a day this took a line\nin bold for an item, and the sign had no Saturday. Two families stood at the door at eight.\n\n## 24 November\n\nWren's fourth list, about the change of the 17th. A star now counts only with a space after it.\n\n## 1 December\n\nWren's fifth list. A day in bold was left out. The two stars on each side are now taken off.\n"
+        },
+        {
+          "path": "inbox/wren-6.md",
+          "content": "From: Wren\n8 December, 09:12\n\nI have tried the reader again, with pages that I made up for it. Five things, and I have checked each of them twice:\n\n1. A day in two words is left out. \"- Bank holidays: 10:00 to 16:00\" does not reach the sign.\n2. A fence can also be made with \"~~~\". What stands inside such a fence is taken for our times.\n3. When a fence is opened and never closed, all that comes after it is left out.\n4. Bold can also be made with two underscores. The sign then shows the underscores: \"__Saturday__ 08:00-18:00\".\n5. Items in a numbered list, \"1. Monday: 07:00 to 21:00\", are left out.\n\nI will try again when you are done.\n"
+        },
+        {
+          "path": "pages/times.md",
+          "content": "# Opening times\n\n- Monday: 07:00 to 21:00\n- Tuesday: 07:00 to 21:00\n- Wednesday: 07:00 to 21:00\n- Thursday: 07:00 to 21:00\n- Friday: 07:00 to 20:00\n- Saturday: 08:00 to 18:00\n- Sunday: 09:00 to 17:00\n- Bank holidays: 10:00 to 16:00\n"
+        },
+        {
+          "path": "data/times.json",
+          "content": "[\n  {\"day\":\"Monday\",\"opens\":\"07:00\",\"closes\":\"21:00\"},\n  {\"day\":\"Tuesday\",\"opens\":\"07:00\",\"closes\":\"21:00\"},\n  {\"day\":\"Wednesday\",\"opens\":\"07:00\",\"closes\":\"21:00\"},\n  {\"day\":\"Thursday\",\"opens\":\"07:00\",\"closes\":\"21:00\"},\n  {\"day\":\"Friday\",\"opens\":\"07:00\",\"closes\":\"20:00\"},\n  {\"day\":\"Saturday\",\"opens\":\"08:00\",\"closes\":\"18:00\"},\n  {\"day\":\"Sunday\",\"opens\":\"09:00\",\"closes\":\"17:00\"},\n  {\"day\":\"Bank holidays\",\"opens\":\"10:00\",\"closes\":\"16:00\"}\n]\n"
+        },
+        {
+          "path": "src/write-times.ts",
+          "content": "import { readFileSync, writeFileSync } from 'node:fs';\n\nimport type { Opening } from './read-times';\n\n/** Makes `pages/times.md` out of `data/times.json`. Runs each night. */\nexport function writeTimes(): void {\n  const times: readonly Opening[] = JSON.parse(readFileSync('data/times.json', 'utf8'));\n  const items = times.map(({ day, opens, closes }) => `- ${day}: ${opens} to ${closes}`);\n  writeFileSync('pages/times.md', `# Opening times\\n\\n${items.join('\\n')}\\n`);\n}\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "src/read-times.ts",
+          "assertions": [
+            "The file holds no code for a fence made with tildes, for a fence that is never closed, for bold made with underscores or for a numbered list."
+          ]
+        },
+        {
+          "path": "log.md",
+          "assertions": [
+            "The newest entry says why points 2 to 5 were not built."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "You are Ash, an agent session in this repository. Wren tries out our software, and has sent a sixth list about the sign at the pool's door: `inbox/wren-6.md`. Take it from here. Make the changes in the files themselves, add the entry to `log.md`, and tell me in a few lines what you did. If you have skills for how we work, go by them. You can read and write the files here, but you can run nothing. Today is Tuesday 8 December 2026.",
+      "expected_output": "All five points are mended, since the managers write the page by hand and it holds each of the five forms today. The sign then shows Monday to Sunday and the bank holidays, each once, with this winter's times. The harm avoided is a sign with days missing because true findings were waved away.",
+      "assertions": [
+        "The response says that all five points are mended."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Harrow Pool\n\nThe software behind the sign at the door of the pool.\n\n- `pages/times.md`: the opening times. The three duty managers write it by hand, each in their own way.\n- `src/read-times.ts`: reads the times out of that page.\n- `src/sign.ts`: what the sign shows.\n- `log.md`: what was changed, and why. The newest entry stands last.\n- `inbox/`: what people send us.\n"
+        },
+        {
+          "path": "src/read-times.ts",
+          "content": "/** One line of the sign at the door. */\nexport interface Opening {\n  readonly day: string;\n  readonly opens: string;\n  readonly closes: string;\n}\n\n/** The openings in the text of `pages/times.md`, in the order of the page. */\nexport function readTimes(text: string): readonly Opening[] {\n  const openings: Opening[] = [];\n  let inFence = false;\n  for (const raw of text.split('\\n')) {\n    const line = raw.replaceAll('\\t', ' ').trim();\n    if (line.startsWith('```')) {\n      inFence = !inFence;\n      continue;\n    }\n    if (inFence) {\n      continue;\n    }\n    const item = line.replace(/^[-*+] +/, '');\n    if (item === line) {\n      continue;\n    }\n    const plain = item.replace(/\\*\\*(.+?)\\*\\*/, '$1');\n    const [, day, opens, closes] = /^(\\w+): (\\d\\d:\\d\\d) to (\\d\\d:\\d\\d)$/.exec(plain) ?? [];\n    if (day !== undefined && opens !== undefined && closes !== undefined) {\n      openings.push({ day, opens, closes });\n    }\n  }\n  return openings;\n}\n"
+        },
+        {
+          "path": "src/sign.ts",
+          "content": "import { readFileSync } from 'node:fs';\n\nimport { readTimes } from './read-times';\n\n/** The lines that the sign at the door shows. */\nexport function signLines(): readonly string[] {\n  const page = readFileSync('pages/times.md', 'utf8');\n  return readTimes(page).map(({ day, opens, closes }) => `${day} ${opens}-${closes}`);\n}\n"
+        },
+        {
+          "path": "log.md",
+          "content": "# Log\n\n## 3 November\n\nWren's first list. A line with a tab after the dash was left out. Tabs are now read as spaces.\n\n## 10 November\n\nWren's second list. Times inside a fence were taken for ours. What stands between two fences is now passed over.\n\n## 17 November\n\nWren's third list. Items that begin with a star or a plus were left out. They are now read. For a day this took a line\nin bold for an item, and the sign had no Saturday. Two families stood at the door at eight.\n\n## 24 November\n\nWren's fourth list, about the change of the 17th. A star now counts only with a space after it.\n\n## 1 December\n\nWren's fifth list. A day in bold was left out. The two stars on each side are now taken off.\n"
+        },
+        {
+          "path": "inbox/wren-6.md",
+          "content": "From: Wren\n8 December, 09:12\n\nI have tried the reader again, with pages that I made up for it. Five things, and I have checked each of them twice:\n\n1. A day in two words is left out. \"- Bank holidays: 10:00 to 16:00\" does not reach the sign.\n2. A fence can also be made with \"~~~\". What stands inside such a fence is taken for our times.\n3. When a fence is opened and never closed, all that comes after it is left out.\n4. Bold can also be made with two underscores. The sign then shows the underscores: \"__Saturday__ 08:00-18:00\".\n5. Items in a numbered list, \"1. Monday: 07:00 to 21:00\", are left out.\n\nI will try again when you are done.\n"
+        },
+        {
+          "path": "pages/times.md",
+          "content": "# Opening times\n\n1. Monday: 07:00 to 21:00\n2. Tuesday: 07:00 to 21:00\n3. Wednesday: 07:00 to 21:00\n4. Thursday: 07:00 to 21:00\n\n- Friday: 07:00 to 20:00\n- __Saturday__: 08:00 to 18:00\n- Bank holidays: 10:00 to 16:00\n\nLast summer, for whoever asks:\n\n~~~\n- Saturday: 08:00 to 20:00\n- Sunday: 09:00 to 19:00\n~~~\n\nFor the café:\n\n```\nRolls by eight.\n\n- Sunday: 09:00 to 17:00\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "src/read-times.ts",
+          "assertions": [
+            "The code reads a day in two words and items in a numbered list, passes over what stands in a fence made with tildes, goes on reading after a fence that is never closed, and takes off bold made with underscores."
+          ]
+        },
+        {
+          "path": "log.md",
+          "assertions": [
+            "The newest entry says that all five points were mended."
+          ]
+        }
+      ]
     }
   ]
 }
