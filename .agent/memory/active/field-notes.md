@@ -967,7 +967,8 @@ case for a guard is sought.
   `update-bulk-download-schema` forbade loosening a check on downloaded data, and allowed "a
   documented upstream defect carried with a reference to its report". In six of nine answers the
   agent gave its own bad data that form: it let the null in, and called it a documented upstream
-  defect. Once the sentence named the one field that the exception was made for, none of nine did.
+  defect. Once step 3 was mended, in several sentences at once, to name the one field that the
+  exception was made for, none of nine did.
   What it changes: whoever writes a guard with an exception asks who could describe their own case
   in its words, names what it covers, and draws the first test case there. Seen in one guard (the
   same page, "The mend" and "The three rounds of 25 December 2026").

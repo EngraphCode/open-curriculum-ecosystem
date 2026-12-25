@@ -5,9 +5,10 @@ can show what it is asked. They put the same request, word for word, and it does
 them is invented: a museum whose letters to visitors are drafted by a model.
 
 **The decision, by the table below: the skill's text on `main` is kept, since no difference is shown.** Nothing here shows that it
-saves anybody a wasted trial: the four cases that ask for restraint were right without it too. What was seen points the other way. With
-the skill the small trial was held back in eight of twelve runs, and without it in four of twelve, but in neither case did a gap of two stand in both rounds.
-Two proposed sentences go [to pull request 737](#for-pull-request-737).
+saves anybody a wasted trial: the four cases that ask for restraint were right without it too. In case 7 the skill held back a
+sound trial in two of six runs, and its absence in none; in case 5 holding back can be defended. No gap of two stood in both rounds.
+Of the two in case 7, one skipped the trial and one waited for a yes, which is the rule at work and cost a needless wait; the other four
+took the person's request as the go-ahead. Two proposed sentences go [to pull request 737](#for-pull-request-737).
 
 `standing` is `placeholder`: [what is unmet](#the-eight-points-of-a-real-suite) says why.
 
@@ -98,8 +99,9 @@ nothing changed. The skill was opened in every run that had it. "Right" is the a
 That pull request changes who signs, and says that a small trial need not go to the owner. Two things seen here are still open in it. They
 are proposals from single answers, and no run has tried them.
 
-- **Step 4,** from run 3 of case 7: "Where the person who signs has asked for this very trial, with its cases and its cost known, that
-  request is the signature. Send them the page, and run."
+- **Step 4,** from run 3 of case 7: "Where the person who signs has asked for this very trial, its whole cost, people's hours included, is
+  small and on record, and the page's verdict is run with nothing added, that request is the signature. Reruns and larger trials wait."
+  This wording is untried. The first wording was unsafe, since large spends, flawed designs and reruns would have passed unsigned.
 - **Step 3,** from case 5, after "decide by judgement and say so": "Where the person who decides has asked for a small trial, say what it
   can and cannot show, and let them choose."
 
@@ -158,5 +160,5 @@ By [the test](../../../../skill-canonical-template.md#the-test-of-a-real-suite):
 | 4. A stranger would call the wrong answer worse | **Open** in case 5, for the reason given above |
 | 5. A twin shows where to hold back | **In part.** 5 and 7 both ask for a start. The opposite act was right in case 4, which came out level and is left out |
 | 6. The expected decision came first | Yes. The commits are in that order |
-| 7. Somebody who wrote neither reads the answers | **Not yet.** The author read them, and knew the sides |
+| 7. Somebody who wrote neither reads the answers | Yes. A session that wrote neither marked all 24 answers before seeing the key, and agreed with the author on each. It was only partly blind: it guessed every side correctly from the wording, and doubts case 5's expected answer. |
 | 8. The decision is written | Yes |
