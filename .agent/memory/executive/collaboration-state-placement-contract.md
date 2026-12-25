@@ -22,7 +22,7 @@ governed here.
 
 | Substance kind | Canonical home | Shape |
 | --- | --- | --- |
-| Operational recipes — sequence-of-actions, imperative steps for open / refresh / close / archive / queue ops / decision-thread / sidebar / escalation lifecycle | [`collaboration-state-lifecycle.md`][lifecycle] | Numbered or bullet steps; recipe-shaped |
+| Operational recipes — sequence-of-actions, imperative steps for open / refresh / close / archive / decision-thread / sidebar / escalation lifecycle | [`collaboration-state-lifecycle.md`][lifecycle] | Numbered or bullet steps; recipe-shaped |
 | Surface index, schema-evolution rules, write-safety contract, default-value rationale, session-close-and-resume semantics | [`collaboration-state-conventions.md`][conventions] | Tables + invariants; index-shaped |
 | Doctrine — knowledge-vs-mechanical-refusal, scope discipline, posture, threat model, cleanup ethics, peer-vs-owner authority, founding patterns | [`agent-collaboration.md`][directive] | Stance + principles; doctrine-shaped |
 | Field-level provenance, semantics, validation, enum constraints, additive-only compatibility | Schema `description` and `$comment_provenance` blocks in [`active-claims.schema.json`][active-schema], [`closed-claims.schema.json`][closed-schema], [`conversation.schema.json`][conv-schema], [`escalation.schema.json`][esc-schema] | Co-located with field; JSON Schema annotation |
