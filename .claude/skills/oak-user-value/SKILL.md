@@ -44,7 +44,7 @@ Then ask what is missing: order, evidence, agreement on what is of value, or a b
 
 ### 3. Keep the claims apart
 
-These are six claims, and none proves the next: it passes its tests; the service works; people can use it; a person got what they came for; an outcome was measured; the cause is proven. Popularity, activity counts and price prove none of them. Say which you have evidence for and which not, up to the last one that anybody hopes for. Say why the use could lead to the outcome, what else could explain it, and what would disprove it.
+These are six claims, and none proves the next: it passes its tests; the service works; people can use it; a person got what they came for; an outcome was measured; the cause is proven. Popularity, activity counts and price do not show that anybody got what they came for. Say which you have evidence for and which not, up to the last one that anybody hopes for. Say why the use could lead to the outcome, what else could explain it, and what would disprove it.
 
 **Check where the parts meet.** Correct parts can still fail together. Can the user really use what the part guarantees, and do what the part asks in return? Call each link by what it claims: realises, enables, relies on, is evidence for, or may contribute to.
 
