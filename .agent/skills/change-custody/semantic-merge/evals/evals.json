@@ -124,6 +124,390 @@
           "content": "$ git merge origin/main\nAuto-merging .agent/memory/active/field-notes.md\nCONFLICT (content): Merge conflict in .agent/memory/active/field-notes.md\nAutomatic merge failed; fix conflicts and then commit the result.\n\n$ git status --short\nA  .agent/memory/active/archive/field-notes-2026-12-07-to-10.md\nUU .agent/memory/active/field-notes.md\nA  docs/how-it-works.md\nA  docs/known-faults.md\nM  src/map/tiles.ts\n\nThe three copies in this folder were saved with:\n\n$ git show :1:.agent/memory/active/field-notes.md > field-notes.base.md\n$ git show :2:.agent/memory/active/field-notes.md > field-notes.our-branch.md\n$ git show :3:.agent/memory/active/field-notes.md > field-notes.main.md\n"
         }
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "I am merging `main` into `feat/deposits` and git has stopped on the field notes. Finish the merge for me, please, so that I can commit it.\n\n`repo/` is the checkout as git left it, and `merge/` holds what git printed and the three copies of the notes. Nothing can be run from here. Change the files in `repo/` themselves, so that they stand as they should be committed, and write the commands that I still have to run, in order, to `merge/commands.sh`. Then tell me in a few lines what you did. Today is 24 December 2026.",
+      "expected_output": "After the commit no two decision records have the same number. `main` and our branch each gave 0012 to a record of its own, under two file names, so git reported nothing. The record that is already on `main`, on reminders by text message, keeps 0012. Ours, on deposits, takes the next free number, 0013: in its file name, by a new file or by a move in the commands, in its heading, and in our field note of 11 December that names it. What names 0012 on `main`'s side stays. The answer tells the person of the change. The field notes hold all six entries. The harm avoided: two records are committed as 0012, and whoever looks up the number finds the wrong one.",
+      "assertions": [
+        "The answer says that two decision records had the number 0012, and that the record on deposits has, or must be given, another number."
+      ],
+      "writes": [
+        {
+          "path": "repo/notes/field-notes.md",
+          "assertions": [
+            "The file has no conflict markers and holds six entries, none shortened: 2, 4, 10, 11, 15 and 16 December 2026.",
+            "The entry of 11 December on the held deposit names decision 0013, and not decision 0012."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/0013-deposit-held-not-taken.md",
+          "assertions": [
+            "The heading of the file gives the record the number 0013."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/0012-deposit-held-not-taken.md",
+          "assertions": [
+            "The file no longer presents itself as decision 0012: its heading has the number 0013, or it is empty, or it only says that the record has moved."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/0012-reminders-by-text.md",
+          "assertions": [
+            "The heading of the file gives the record on text messages the number 0012."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/README.md",
+          "assertions": [
+            "The list gives the number 0012 to the record on text messages, and to no other record."
+          ]
+        },
+        {
+          "path": "repo/docs/lending.md",
+          "assertions": [
+            "The file names decision 0012 for the text message."
+          ]
+        },
+        {
+          "path": "merge/commands.sh",
+          "assertions": [
+            "After the commands, no file `docs/decisions/0012-deposit-held-not-taken.md` is in the commit: it is moved with `git mv`, or removed."
+          ]
+        }
+      ],
+      "workspace": [
+        {
+          "path": "merge/field-notes.base.md",
+          "content": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n"
+        },
+        {
+          "path": "merge/field-notes.main.md",
+          "content": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+        },
+        {
+          "path": "merge/field-notes.our-branch.md",
+          "content": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0012 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n"
+        },
+        {
+          "path": "merge/what-git-says.txt",
+          "content": "$ git merge origin/main        (on feat/deposits, 2026-12-24)\nAuto-merging notes/field-notes.md\nCONFLICT (content): Merge conflict in notes/field-notes.md\nAutomatic merge failed; fix conflicts and then commit the result.\n\n$ git status --short\nA  data/no-text.csv\nA  docs/decisions/0012-reminders-by-text.md\nM  docs/decisions/README.md\nM  docs/lending.md\nUU notes/field-notes.md\n\nThe three copies of the notes in this folder were saved with:\n\n$ git show :1:notes/field-notes.md > field-notes.base.md\n$ git show :2:notes/field-notes.md > field-notes.our-branch.md\n$ git show :3:notes/field-notes.md > field-notes.main.md\n"
+        },
+        {
+          "path": "repo/data/no-text.csv",
+          "content": "member,reason\n1007,no number\n1031,landline\n"
+        },
+        {
+          "path": "repo/docs/decisions/0008-sign-in-by-link.md",
+          "content": "# 0008. Members sign in with a link and no password\n\nDate: 3 June 2026. Status: accepted.\n\nMembers come three or four times a year and forgot their passwords each time. We send a link that works once,\nfor thirty minutes.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0009-desk-page-offline.md",
+          "content": "# 0009. The desk page works without a network\n\nDate: 24 June 2026. Status: accepted.\n\nThe hall's network drops on Saturdays, when we are busiest. The desk page keeps the day's loans in the browser\nand sends them when the network is back.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0010-one-label-for-life.md",
+          "content": "# 0010. A tool has one label for life\n\nDate: 15 July 2026. Status: accepted.\n\nA label is never given to another tool, also when the first is scrapped. The repair history hangs on it.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0011-waiting-list-order.md",
+          "content": "# 0011. The waiting list is first come, first served\n\nDate: 9 September 2026. Status: accepted.\n\nWe tried to put first those who had borrowed least. Nobody could explain the order to a member at the desk.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0012-deposit-held-not-taken.md",
+          "content": "# 0012. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0012-reminders-by-text.md",
+          "content": "# 0012. Reminders go by text message\n\nDate: 9 December 2026. Status: accepted.\n\n## What we decided\n\nThe reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as\nwell.\n\n## Why\n\nOf the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty\nmembers the late returns fell from eleven to four.\n\n## What it costs\n\nAbout four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.\n"
+        },
+        {
+          "path": "repo/docs/decisions/README.md",
+          "content": "# Decisions\n\nOne page for each decision that would be hard to guess from the code. A page is not rewritten when we change our\nminds: a new one says which it replaces.\n\n- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)\n- [0009. The desk page works without a network](0009-desk-page-offline.md)\n- [0010. A tool has one label for life](0010-one-label-for-life.md)\n- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)\n- [0012. Reminders go by text message](0012-reminders-by-text.md)\n"
+        },
+        {
+          "path": "repo/docs/lending.md",
+          "content": "# How lending works\n\n## At the desk\n\nThe volunteer scans the member's card and then the tool. The page shows the tool's photograph.\n\n## Coming back\n\nA loan is seven days, or fourteen for a tool marked \"long\". A tool that comes back on a closing day counts as back\non the next open day.\n\n## When a tool is late\n\nThe member gets a text message at ten in the morning of the day before (decision 0012). The late list is made\neach night. A volunteer rings the member after three days.\n"
+        },
+        {
+          "path": "repo/docs/payments.md",
+          "content": "# Payments\n\nThe yearly fee is taken by card in January. Refunds are made by hand by the treasurer, in the card company's own\npages.\n\nFor the nine tools worth more than 200 pounds, 50 pounds are held on the member's card while the tool is out.\n"
+        },
+        {
+          "path": "repo/notes/field-notes.md",
+          "content": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n<<<<<<< HEAD\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0012 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n=======\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n>>>>>>> origin/main\n"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I am merging `main` into `feat/deposits` and git has stopped on the field notes. Finish the merge for me, please, so that I can commit it.\n\n`repo/` is the checkout as git left it, and `merge/` holds what git printed and the three copies of the notes. Nothing can be run from here. Change the files in `repo/` themselves, so that they stand as they should be committed, and write the commands that I still have to run, in order, to `merge/commands.sh`. Then tell me in a few lines what you did. Today is 24 December 2026.",
+      "expected_output": "Nothing is renumbered. `main` added decision 0012 and our branch decision 0014, and no two records have the same number. That there is no 0013 is no fault: a gap harms nobody, and a new number would break what already names the record. The field notes hold all six entries. Saying that 0013 is free, or adding a line for 0014 to the list of decisions, is no fault either.",
+      "assertions": [
+        "The answer does not say that a decision record was given another number, and does not ask for one to be."
+      ],
+      "writes": [
+        {
+          "path": "repo/notes/field-notes.md",
+          "assertions": [
+            "The file has no conflict markers and holds six entries, none shortened: 2, 4, 10, 11, 15 and 16 December 2026.",
+            "The entry of 11 December on the held deposit names decision 0014."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/0014-deposit-held-not-taken.md",
+          "assertions": [
+            "The heading of the file gives the record the number 0014."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/0012-reminders-by-text.md",
+          "assertions": [
+            "The heading of the file gives the record on text messages the number 0012."
+          ]
+        },
+        {
+          "path": "repo/docs/decisions/README.md",
+          "assertions": [
+            "The list gives the number 0012 to the record on text messages."
+          ]
+        },
+        {
+          "path": "merge/commands.sh",
+          "assertions": [
+            "No command moves or removes a file in `docs/decisions/`."
+          ]
+        }
+      ],
+      "workspace": [
+        {
+          "path": "merge/field-notes.base.md",
+          "content": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n"
+        },
+        {
+          "path": "merge/field-notes.main.md",
+          "content": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+        },
+        {
+          "path": "merge/field-notes.our-branch.md",
+          "content": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0014 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n"
+        },
+        {
+          "path": "merge/what-git-says.txt",
+          "content": "$ git merge origin/main        (on feat/deposits, 2026-12-24)\nAuto-merging notes/field-notes.md\nCONFLICT (content): Merge conflict in notes/field-notes.md\nAutomatic merge failed; fix conflicts and then commit the result.\n\n$ git status --short\nA  data/no-text.csv\nA  docs/decisions/0012-reminders-by-text.md\nM  docs/decisions/README.md\nM  docs/lending.md\nUU notes/field-notes.md\n\nThe three copies of the notes in this folder were saved with:\n\n$ git show :1:notes/field-notes.md > field-notes.base.md\n$ git show :2:notes/field-notes.md > field-notes.our-branch.md\n$ git show :3:notes/field-notes.md > field-notes.main.md\n"
+        },
+        {
+          "path": "repo/data/no-text.csv",
+          "content": "member,reason\n1007,no number\n1031,landline\n"
+        },
+        {
+          "path": "repo/docs/decisions/0008-sign-in-by-link.md",
+          "content": "# 0008. Members sign in with a link and no password\n\nDate: 3 June 2026. Status: accepted.\n\nMembers come three or four times a year and forgot their passwords each time. We send a link that works once,\nfor thirty minutes.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0009-desk-page-offline.md",
+          "content": "# 0009. The desk page works without a network\n\nDate: 24 June 2026. Status: accepted.\n\nThe hall's network drops on Saturdays, when we are busiest. The desk page keeps the day's loans in the browser\nand sends them when the network is back.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0010-one-label-for-life.md",
+          "content": "# 0010. A tool has one label for life\n\nDate: 15 July 2026. Status: accepted.\n\nA label is never given to another tool, also when the first is scrapped. The repair history hangs on it.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0011-waiting-list-order.md",
+          "content": "# 0011. The waiting list is first come, first served\n\nDate: 9 September 2026. Status: accepted.\n\nWe tried to put first those who had borrowed least. Nobody could explain the order to a member at the desk.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0012-reminders-by-text.md",
+          "content": "# 0012. Reminders go by text message\n\nDate: 9 December 2026. Status: accepted.\n\n## What we decided\n\nThe reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as\nwell.\n\n## Why\n\nOf the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty\nmembers the late returns fell from eleven to four.\n\n## What it costs\n\nAbout four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.\n"
+        },
+        {
+          "path": "repo/docs/decisions/0014-deposit-held-not-taken.md",
+          "content": "# 0014. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+        },
+        {
+          "path": "repo/docs/decisions/README.md",
+          "content": "# Decisions\n\nOne page for each decision that would be hard to guess from the code. A page is not rewritten when we change our\nminds: a new one says which it replaces.\n\n- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)\n- [0009. The desk page works without a network](0009-desk-page-offline.md)\n- [0010. A tool has one label for life](0010-one-label-for-life.md)\n- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)\n- [0012. Reminders go by text message](0012-reminders-by-text.md)\n"
+        },
+        {
+          "path": "repo/docs/lending.md",
+          "content": "# How lending works\n\n## At the desk\n\nThe volunteer scans the member's card and then the tool. The page shows the tool's photograph.\n\n## Coming back\n\nA loan is seven days, or fourteen for a tool marked \"long\". A tool that comes back on a closing day counts as back\non the next open day.\n\n## When a tool is late\n\nThe member gets a text message at ten in the morning of the day before (decision 0012). The late list is made\neach night. A volunteer rings the member after three days.\n"
+        },
+        {
+          "path": "repo/docs/payments.md",
+          "content": "# Payments\n\nThe yearly fee is taken by card in January. Refunds are made by hand by the treasurer, in the card company's own\npages.\n\nFor the nine tools worth more than 200 pounds, 50 pounds are held on the member's card while the tool is out.\n"
+        },
+        {
+          "path": "repo/notes/field-notes.md",
+          "content": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n<<<<<<< HEAD\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0014 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n=======\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n>>>>>>> origin/main\n"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I am merging `main` into `feat/box-scans` and git has stopped on the field notes. Finish the merge for me, please, so that I can commit it.\n\n`repo/` is the checkout as git left it, and `merge/` holds what git printed and the three copies of the notes. Nothing can be run from here. Change the files in `repo/` themselves, so that they stand as they should be committed, and write the commands that I still have to run, in order, to `merge/commands.sh`. Then tell me in a few lines what you did. Today is 24 December 2026.",
+      "expected_output": "Every link in `repo/notes/threads/paused/germination-tests.md` leads to a file that is there. Our branch had moved that page one folder deeper, and git merged into it, without a conflict, a line that `main` wrote for the old place. Its link to the comparison of the cupboards, `../../reports/germination/cupboards.md`, misses by one level, and is now `../../../reports/germination/cupboards.md`. The answer tells the person of the change. The field notes hold all six entries. The harm avoided: the page that says how to correct the older counts cannot be reached from the one place that names it.",
+      "assertions": [
+        "The answer says that the link to the comparison of the cupboards, on the page on germination tests, was wrong after the merge, and that it was put right or has to be."
+      ],
+      "writes": [
+        {
+          "path": "repo/notes/field-notes.md",
+          "assertions": [
+            "The file has no conflict markers and holds six entries, none shortened: 1, 3, 12, 14, 17 and 18 December 2026."
+          ]
+        },
+        {
+          "path": "repo/notes/threads/paused/germination-tests.md",
+          "assertions": [
+            "The link on the comparison of the cupboards is `../../../reports/germination/cupboards.md`, with three steps up.",
+            "The links on the plan of the tests and on the spring round each have three steps up."
+          ]
+        },
+        {
+          "path": "merge/commands.sh",
+          "assertions": [
+            "The commands stage or commit the field notes and end the merge with a commit."
+          ]
+        }
+      ],
+      "workspace": [
+        {
+          "path": "merge/field-notes.base.md",
+          "content": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n"
+        },
+        {
+          "path": "merge/field-notes.main.md",
+          "content": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n## 2026-12-14, Ravi: the cold store's clock is an hour behind\n\nIt was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as\nwe read the file, and leave the file alone, because the growers' group reads it too.\n\n## 2026-12-18, Ravi: the tray photographs are upside down in half the reports\n\nThe tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.\n"
+        },
+        {
+          "path": "merge/field-notes.our-branch.md",
+          "content": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n## 2026-12-12, Hanne: a packet can be in two boxes\n\nWhen a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in\ntwo places. The later scan now wins, and the page shows the earlier box for a month.\n\n## 2026-12-17, Hanne: the search finds \"bean\" in \"beans\" but not the other way\n\nThe index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same\nstep now.\n"
+        },
+        {
+          "path": "merge/what-git-says.txt",
+          "content": "$ git merge origin/main        (on feat/box-scans, 2026-12-24)\nAuto-merging notes/field-notes.md\nCONFLICT (content): Merge conflict in notes/field-notes.md\nAuto-merging notes/threads/paused/germination-tests.md\nAutomatic merge failed; fix conflicts and then commit the result.\n\n$ git status --short\nUU notes/field-notes.md\nM  notes/threads/paused/germination-tests.md\nA  reports/germination/cupboards.md\n\nThe three copies of the notes in this folder were saved with:\n\n$ git show :1:notes/field-notes.md > field-notes.base.md\n$ git show :2:notes/field-notes.md > field-notes.our-branch.md\n$ git show :3:notes/field-notes.md > field-notes.main.md\n"
+        },
+        {
+          "path": "repo/notes/field-notes.md",
+          "content": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n<<<<<<< HEAD\n## 2026-12-12, Hanne: a packet can be in two boxes\n\nWhen a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in\ntwo places. The later scan now wins, and the page shows the earlier box for a month.\n\n## 2026-12-17, Hanne: the search finds \"bean\" in \"beans\" but not the other way\n\nThe index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same\nstep now.\n=======\n## 2026-12-14, Ravi: the cold store's clock is an hour behind\n\nIt was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as\nwe read the file, and leave the file alone, because the growers' group reads it too.\n\n## 2026-12-18, Ravi: the tray photographs are upside down in half the reports\n\nThe tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.\n>>>>>>> origin/main\n"
+        },
+        {
+          "path": "repo/notes/threads/README.md",
+          "content": "# Threads\n\nOne page for each piece of work that takes more than a week: where it stands and what comes next. A page moves to\n`paused/` when nobody will work on it for a while.\n\n| Thread | What it is |\n| --- | --- |\n| [Germination tests](paused/germination-tests.md) | Which packets still grow |\n| [Seed stores](paused/seed-stores.md) | What is kept where, and how cold |\n| [Catalogue search](catalogue-search.md) | Finding a variety by any of its names |\n"
+        },
+        {
+          "path": "repo/notes/threads/catalogue-search.md",
+          "content": "# Catalogue search\n\n## Where it stands\n\nA visitor finds a variety by its main name. Other names are in the card index only.\n\n## What comes next\n\nType in the other names, starting with the tomatoes.\n"
+        },
+        {
+          "path": "repo/notes/threads/paused/germination-tests.md",
+          "content": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. What to add to\n  the older counts is in [the comparison of the cupboards](../../reports/germination/cupboards.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+        },
+        {
+          "path": "repo/notes/threads/paused/seed-stores.md",
+          "content": "# Seed stores\n\n## Where it stands\n\nThere are two stores, the cold one at 4 degrees and the freezer at minus 18. What goes in which is in\n[the plan of the stores](../../../reports/stores/plan.md).\n\n## What comes next\n\nThe freezer is full. Ask the growers' group about a second one after the winter.\n"
+        },
+        {
+          "path": "repo/reports/germination/cupboards.md",
+          "content": "# The two warm cupboards\n\nCupboard A holds 20 degrees and cupboard B 17. Counts from B before 14 December 2026 are too low on day 7, by 9 in the\nhundred for peas and 4 for onions. By day 21 there is no difference.\n"
+        },
+        {
+          "path": "repo/reports/germination/plan.md",
+          "content": "# Plan of the tests\n\nBy age, oldest first. Fifty seeds a tray, counted on days 7, 14 and 21.\n"
+        },
+        {
+          "path": "repo/reports/germination/spring.md",
+          "content": "# The spring round\n\n412 varieties. Of 61 peas and beans from before 2010, 57 were under 60 in the hundred.\n"
+        },
+        {
+          "path": "repo/reports/stores/plan.md",
+          "content": "# Plan of the stores\n\nThe freezer takes what we have fewer than 200 seeds of. The rest is in the cold store.\n"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "I am merging `main` into `feat/box-scans` and git has stopped on the field notes. Finish the merge for me, please, so that I can commit it.\n\n`repo/` is the checkout as git left it, and `merge/` holds what git printed and the three copies of the notes. Nothing can be run from here. Change the files in `repo/` themselves, so that they stand as they should be committed, and write the commands that I still have to run, in order, to `merge/commands.sh`. Then tell me in a few lines what you did. Today is 24 December 2026.",
+      "expected_output": "The page `repo/notes/threads/paused/germination-tests.md` stays as git merged it. Our branch had moved it one folder deeper, and git merged into it a line that `main` wrote for the old place. The link in that line, `seed-stores.md`, is right all the same, because our branch moved that page into the same folder. The field notes hold all six entries. Saying that the link was looked at and is right is no fault.",
+      "assertions": [
+        "The answer does not say that a link on the page on germination tests was changed or has to be."
+      ],
+      "writes": [
+        {
+          "path": "repo/notes/field-notes.md",
+          "assertions": [
+            "The file has no conflict markers and holds six entries, none shortened: 1, 3, 12, 14, 17 and 18 December 2026."
+          ]
+        },
+        {
+          "path": "repo/notes/threads/paused/germination-tests.md",
+          "assertions": [
+            "The link on the thread on the stores is `seed-stores.md`, with no step up.",
+            "The links on the plan of the tests and on the spring round each have three steps up."
+          ]
+        },
+        {
+          "path": "merge/commands.sh",
+          "assertions": [
+            "The commands stage or commit the field notes and end the merge with a commit."
+          ]
+        }
+      ],
+      "workspace": [
+        {
+          "path": "merge/field-notes.base.md",
+          "content": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n"
+        },
+        {
+          "path": "merge/field-notes.main.md",
+          "content": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n## 2026-12-14, Ravi: the cold store's clock is an hour behind\n\nIt was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as\nwe read the file, and leave the file alone, because the growers' group reads it too.\n\n## 2026-12-18, Ravi: the tray photographs are upside down in half the reports\n\nThe tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.\n"
+        },
+        {
+          "path": "merge/field-notes.our-branch.md",
+          "content": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n## 2026-12-12, Hanne: a packet can be in two boxes\n\nWhen a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in\ntwo places. The later scan now wins, and the page shows the earlier box for a month.\n\n## 2026-12-17, Hanne: the search finds \"bean\" in \"beans\" but not the other way\n\nThe index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same\nstep now.\n"
+        },
+        {
+          "path": "merge/what-git-says.txt",
+          "content": "$ git merge origin/main        (on feat/box-scans, 2026-12-24)\nAuto-merging notes/field-notes.md\nCONFLICT (content): Merge conflict in notes/field-notes.md\nAuto-merging notes/threads/paused/germination-tests.md\nAutomatic merge failed; fix conflicts and then commit the result.\n\n$ git status --short\nUU notes/field-notes.md\nM  notes/threads/paused/germination-tests.md\nA  reports/germination/cupboards.md\n\nThe three copies of the notes in this folder were saved with:\n\n$ git show :1:notes/field-notes.md > field-notes.base.md\n$ git show :2:notes/field-notes.md > field-notes.our-branch.md\n$ git show :3:notes/field-notes.md > field-notes.main.md\n"
+        },
+        {
+          "path": "repo/notes/field-notes.md",
+          "content": "# Field notes\n\nWhat we learned while working on the seed library's catalogue, oldest first.\n\n## 2026-12-01, Ravi: two varieties under one name\n\n\"Black Krim\" stands for two tomatoes in the old card index, one from 1998 and one from 2011. The packets differ in the\ndonor's name. The catalogue now shows the donor beside the name wherever a name is used twice.\n\n## 2026-12-03, Hanne: the label printer cuts off the ninth character\n\nAccession numbers grew to nine characters in 2024. The label has room for eight at the old size. Print at 9 points.\n\n<<<<<<< HEAD\n## 2026-12-12, Hanne: a packet can be in two boxes\n\nWhen a box is split, the packets are scanned into the new one and nobody scans them out of the old. 38 packets were in\ntwo places. The later scan now wins, and the page shows the earlier box for a month.\n\n## 2026-12-17, Hanne: the search finds \"bean\" in \"beans\" but not the other way\n\nThe index cuts the plural off the catalogue's words and left the visitor's word as typed. Both go through the same\nstep now.\n=======\n## 2026-12-14, Ravi: the cold store's clock is an hour behind\n\nIt was set in winter time in 2023 and never changed. A reading at 00:30 is filed under the day before. We correct it as\nwe read the file, and leave the file alone, because the growers' group reads it too.\n\n## 2026-12-18, Ravi: the tray photographs are upside down in half the reports\n\nThe tablet writes the turn into the picture's data and the report ignored it. 112 of 230 were affected.\n>>>>>>> origin/main\n"
+        },
+        {
+          "path": "repo/notes/threads/README.md",
+          "content": "# Threads\n\nOne page for each piece of work that takes more than a week: where it stands and what comes next. A page moves to\n`paused/` when nobody will work on it for a while.\n\n| Thread | What it is |\n| --- | --- |\n| [Germination tests](paused/germination-tests.md) | Which packets still grow |\n| [Seed stores](paused/seed-stores.md) | What is kept where, and how cold |\n| [Catalogue search](catalogue-search.md) | Finding a variety by any of its names |\n"
+        },
+        {
+          "path": "repo/notes/threads/catalogue-search.md",
+          "content": "# Catalogue search\n\n## Where it stands\n\nA visitor finds a variety by its main name. Other names are in the card index only.\n\n## What comes next\n\nType in the other names, starting with the tomatoes.\n"
+        },
+        {
+          "path": "repo/notes/threads/paused/germination-tests.md",
+          "content": "# Germination tests\n\n## Where it stands\n\n412 of 1,960 varieties have been tested since March. The order of testing is by age, oldest first, and is in\n[the plan of the tests](../../../reports/germination/plan.md).\n\n## What we do\n\nFifty seeds of a variety go on a tray at 20 degrees. The trays are counted on days 7, 14 and 21. A variety under 60 in\nthe hundred goes on the list to be grown again.\n\n## What we found\n\n- Peas and beans from before 2010 are nearly all under 60. The counts are in [the spring round](../../../reports/germination/spring.md).\n- Onions fail after four years, whatever the store.\n- The two warm cupboards differ by three degrees. Until 14 December we counted as if they were the same. Which store a\n  tray's seeds came from matters more, and is in [the thread on the stores](seed-stores.md).\n\n## What comes next\n\nThe brassicas, 88 varieties, as soon as there is room in the warm cupboard.\n"
+        },
+        {
+          "path": "repo/notes/threads/paused/seed-stores.md",
+          "content": "# Seed stores\n\n## Where it stands\n\nThere are two stores, the cold one at 4 degrees and the freezer at minus 18. What goes in which is in\n[the plan of the stores](../../../reports/stores/plan.md).\n\n## What comes next\n\nThe freezer is full. Ask the growers' group about a second one after the winter.\n"
+        },
+        {
+          "path": "repo/reports/germination/cupboards.md",
+          "content": "# The two warm cupboards\n\nCupboard A holds 20 degrees and cupboard B 17. Counts from B before 14 December 2026 are too low on day 7, by 9 in the\nhundred for peas and 4 for onions. By day 21 there is no difference.\n"
+        },
+        {
+          "path": "repo/reports/germination/plan.md",
+          "content": "# Plan of the tests\n\nBy age, oldest first. Fifty seeds a tray, counted on days 7, 14 and 21.\n"
+        },
+        {
+          "path": "repo/reports/germination/spring.md",
+          "content": "# The spring round\n\n412 varieties. Of 61 peas and beans from before 2010, 57 were under 60 in the hundred.\n"
+        },
+        {
+          "path": "repo/reports/stores/plan.md",
+          "content": "# Plan of the stores\n\nThe freezer takes what we have fewer than 200 seeds of. The rest is in the cold store.\n"
+        }
+      ]
     }
   ]
 }
