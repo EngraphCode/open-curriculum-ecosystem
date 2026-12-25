@@ -2,8 +2,8 @@
 
 **Status**: Accepted (owner-commissioned fast-lane 2026-07-20; the owner's
 framing: the shaping principle must reach work at planning time, because at
-PR time "that is too late to plan work"; amended 2026-09-14 and 2026-09-26 — see
-Amendment Log).
+PR time "that is too late to plan work"; amended 2026-09-14, 2026-09-26 and
+2026-12-25 — see Amendment Log).
 
 ## Context
 
@@ -75,10 +75,11 @@ shaped.
 5. **Slicing happens at planning time.** Executable plan steps are sliced
    to PR-shaped units when the plan is authored — each step names its
    changeset class and is stateable as a two-round PR, or it is
-   under-decomposed. The plan, pr-lifecycle, and start-right skills carry
-   pointers here; this record is the single source and the numbers above
-   never restate in operational skill text (dated evidence artefacts and
-   delivery records may quote them as historical fact).
+   under-decomposed. The plan and pr-lifecycle skills and the rule
+   design-work-for-small-prs carry pointers here; this record is the single
+   source and the numbers above never restate in operational skill text
+   (dated evidence artefacts and delivery records may quote them as
+   historical fact).
 6. **Silent-wait states are part of changeset health.** After every push
    the expected reviewer is verified REQUESTED on the new tip; after every
    arm the checks are verified green-or-progressing; every open PR names a
@@ -127,7 +128,6 @@ amendment.
 - `pr-lifecycle` SKILL: round-budget expectation note in the review-round
   state machine; silent-wait verification legs in Phases 6 and 7; Phase 1
   changeset-shape check (pointer form).
-- `start-right` SKILL: this record joins the foundation reading.
 - `design-work-for-small-prs` rule: the lower bound of item 7 (pointer form).
 - The falsifier's measurement is the corpus-methodology re-run above; the
   register's added dimensions are the standing instrument once landed.
@@ -163,3 +163,9 @@ made it this record's text. §Decision item 7 states the flat cost and the optim
 `design-work-for-small-prs` carries the lower bound as a pointer here. Item 1 now names clause
 4's late-cure push for an over-bar finding as the door a further push opens through, where it
 named clause 9(b), which binds records-class only.
+
+### 2026-12-25 — `start-right` no longer points here
+
+Decision 5 and "Consequences" name the places that point to this record. The
+`start-right` skill is no longer one of them, and the rule `design-work-for-small-prs`
+is named in its place. No budget and no threshold changes.

@@ -76,14 +76,16 @@ to the finding's remedy; the observation still passes step 1.
 3. **Below the bar**: reply with the disposition — a route to a named
    home, or a rejection with rationale — and resolve the thread. A
    ROUTE additionally queues the durable write the home's consuming
-   step reads (a ledger line in the plan artefact or its ticket for
-   pickup-homed findings; the ticket for ticket-homed ones); a
+   step reads (the plan that will do the work, the ledger of an older
+   plan that still has one, or that plan's linked ticket, for a finding
+   routed to a plan; the ticket for a ticket-homed one); a
    REJECTION needs no write — the reply's verified rationale is its
    whole record. This is
    `pr-comments-resolve-and-recheck`'s disposition leg; only the write
-   landing is batched, no per-finding push. Queued ledger writes ride
-   the next settlement push; if none is otherwise needed by
-   settled-READY, the ledger write itself is the final settlement push
+   landing is batched, no per-finding push. Queued writes, called ledger
+   writes here and in PDR-140, ride the next settlement push; if none is
+   otherwise needed by settled-READY, that write is itself the final
+   settlement push
    (consuming budget normally) — a PR never merges with a queued write
    unlanded.
 4. **Over the bar**: add the cure to the settlement batch; it lands in
