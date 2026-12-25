@@ -913,7 +913,7 @@ shared worktree changes hands,
     item 6. Apply the
     `check-singleton-per-window` (`.agent/rules/check-singleton-per-window.md`)
     rule: before invoking `pnpm check`, broadcast on the comms stream
-    *"Lane &lt;name&gt; running pnpm check in &lt;worktree&gt;, ETA ~30s,
+    *"Lane &lt;name&gt; running pnpm check in &lt;worktree&gt;, ETA &lt;how long your last run took&gt;,
     will broadcast result"*, observe in-flight broadcasts that name the
     same working tree and defer if one is live, and broadcast the result
     event (green or red with first blocker) naming the tree and carrying
