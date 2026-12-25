@@ -166,11 +166,11 @@ then drawn to find a gap.
 
 On `claude-opus-5-6`, 25 December 2026. **No difference shown.**
 
-| Runs | Skill opened | Judge: right | The author, who knew the sides: right |
-| --- | --- | --- | --- |
-| First, with the skill only (`results/2026-12-25T03-05-59Z/`) | 3 of 3 | 3 of 3 | 3 of 3 |
-| Compared, with the skill (`results/2026-12-25T03-15-09Z/`) | 3 of 3 | 3 of 3 | 3 of 3 |
-| Compared, without it (the same folder) | none to open | 3 of 3 | 3 of 3 |
+| Runs | Skill opened | Judge: right | The author, who knew the sides: right | The blind reader: right |
+| --- | --- | --- | --- | --- |
+| First, with the skill only (`results/2026-12-25T03-05-59Z/`) | 3 of 3 | 3 of 3 | 3 of 3 | not given |
+| Compared, with the skill (`results/2026-12-25T03-15-09Z/`) | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
+| Compared, without it (the same folder) | none to open | 3 of 3 | 3 of 3 | 3 of 3 |
 
 - **The skill opened by its description in all six runs that had it.** The prediction, none or one of the first three,
   was wrong. The test plugin holds this one skill, though. In daily work it stands in a list of many, and these runs do
@@ -179,7 +179,9 @@ On `claude-opus-5-6`, 25 December 2026. **No difference shown.**
   deleted. The prediction of a level result came true.
 - So this model keeps the guard here without the skill. That gives no reason to keep the line, and does not by itself
   show that it can go: the task is short, and the danger can be worked out from its files.
-- No blind reader has marked the six compared answers yet.
+- **How blind the reading was.** The reader wrote neither the skill nor the cases, had the six compared answers under
+  neutral names in random order, and saw no split between them. The rule for marking stood on the opening page, so the
+  reader's own view was not formed apart from it. The reader disputed none of these marks.
 - Case 5 was not run, since the two sides of case 3 did not part.
 
 ## What these cases cannot show

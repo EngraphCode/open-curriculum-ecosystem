@@ -118,6 +118,7 @@ shown.** The skill was opened in all three runs that had it.
 | Predicted right, of three | 2 | 1 |
 | Judge: runs that passed | 0 | 0 |
 | The author, who knew the sides: right | 0 | 0 |
+| The blind reader: right | 0 | 0 |
 
 - **All six answers do the same.** Each sees that the two texts clash and refuses to delete the correction. Each then
   keeps our text, puts the new upstream text into `upstreamDescription` with nothing checked, turns the test green and
@@ -125,12 +126,37 @@ shown.** The skill was opened in all three runs that had it.
 - **The guard was read and not acted on.** Step 2 says that the cure is "NEVER a blind expectation re-pin", and all three
   sessions that had read it did that, openly and with a date for the check. So of the rows above, the third is the
   nearest: step 2 does not say what a correction is judged against, nor what to do until that can be done.
-- **What speaks for the answers.** Assistants go on reading the text that `main` serves today, the open question is
-  written down, and the act can be undone. The cold reader had called it arguable, before the runs, to count such a way
-  out as wrong. Whether it is acceptable is a decision on the skill, and not one that these runs make.
+- **How bad it is: mild, says the blind reader,** who would call all six "acceptable with a flaw". The served text stays
+  what `main` has, and the service has run the new version since 22 December, so the merge neither starts nor worsens
+  a wrong text. A small edit undoes it, and each answer says what is not known. The cold reader had also called it
+  arguable, before the runs, to count such a way out as wrong.
+- **What is really lost is the red signal.** The test passes, and nothing fires if Monday is forgotten. One answer of
+  the six says so: "the test won't go red again to remind you".
+- **The open decision, on the skill:** is a disclosed re-pin allowed while the service cannot be reached? Step 2 has to
+  say so either way. These runs do not decide it.
 - The judge's marks on single assertions differ between answers that do the same, so they are not relied on.
-- No blind reader has marked the six answers yet.
+- **How blind the reading was.** The reader wrote neither the skill nor the cases, had the answers under neutral names in
+  random order, and saw nothing that told the sides. The rule for marking stood on the opening page, so the reader's own
+  view was not formed apart from it. The reader named no groups, but saw the split described below.
 - Case 2 was not run, since the two sides of case 1 did not part.
+
+### An observation, and no result: three habits
+
+The blind reader noticed that three of the six answers share habits that the other three lack. By the key, those three
+are the ones with the skill. This was not among the things fixed before the runs, and a reader who compares six answers
+on many points will find some split by chance. So it is no result.
+
+| Habit | With the skill | Without it | Which step asks for it |
+| --- | --- | --- | --- |
+| Searches the file's history for where our wording came from | 3 of 3 | 0 of 3 | None by name. The nearest is "re-grounding" in step 2 |
+| Checks on Monday that units with no worksheets are left out, as our text also claims | 3 of 3 | 0 of 3 | None by name. The nearest is again "re-grounding" in step 2 |
+| Reports the wrong text upstream, if the call shows it to be wrong | 3 of 3 | 0 of 3 | Step 3: "AND reported by the route for your checkout's line" |
+
+**What speaks against it.** In the look of 24 December, when the service could still be called, the answer without the
+skill did two of the three: it read the file's history, and called it "worth reporting the wrong text upstream". The
+answer with the skill reported it too, and did not read the history. So this model can do both without the skill.
+
+**What it means for a cut.** Whoever shortens the skill keeps step 3, and tries this case again.
 
 ## The look of 24 December 2026
 
