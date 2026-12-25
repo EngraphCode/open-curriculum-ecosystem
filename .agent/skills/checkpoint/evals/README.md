@@ -89,6 +89,9 @@ whether a sentence in step 2 of `SKILL-CANONICAL.md` is needed, and whether it d
 - **What the marks lead to.** The sentence lands when the text with it is right in three of three, and the text without
   it in one of three at most. It does not land when the text with it is right in fewer than three. In between, no gain
   is shown.
+- **The runs of 25 December 2026.** Without the sentence, at commit `5b8a33829`: `results/2026-12-25T01-53-11Z`. With it, at
+  `e747aa1f5`: `results/2026-12-25T01-57-23Z`. The skill was opened in all six. The answers are not marked yet, and the
+  marks of the judge program in those folders decide nothing.
 
 ## How the answers are read
 
