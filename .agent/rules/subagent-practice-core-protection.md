@@ -1,7 +1,7 @@
 ---
 classification: situational
 description: Keep edits to the foundational Practice surfaces with a Coordinator or, where none runs, a solo session with the owner's permission
-trigger: surface:AGENTS.md,CLAUDE.md,.agent/practice-core/**/*,.agent/directives/**/*,.agent/rules/**/*,.agent/sub-agents/roles.md,.claude/rules/**/*
+trigger: surface:AGENTS.md,CLAUDE.md,.agent/practice-core/**/*,.agent/directives/**/*,.agent/rules/**/*,.agent/sub-agents/roles.md,.agent/skills/domain-craft/testing/**/*,.claude/rules/**/*
 globs:
   - AGENTS.md
   - CLAUDE.md
@@ -9,6 +9,7 @@ globs:
   - .agent/directives/**/*
   - .agent/rules/**/*
   - .agent/sub-agents/roles.md
+  - .agent/skills/domain-craft/testing/**/*
   - .claude/rules/**/*
 ---
 
@@ -28,6 +29,7 @@ delete, or rename any file in:
 - `.agent/directives/` — foundation documents (principles, testing strategy, schema-first execution, AGENT.md)
 - `.agent/rules/` — canonical rules
 - `.agent/sub-agents/roles.md` — the roles, the Core member kept outside its folder (PDR-144)
+- `.agent/skills/domain-craft/testing/` — the skill `testing`, which holds how tests are written and judged
 - `.claude/rules/` — Claude platform adapters
 - the platform entry points at the repo root (`CLAUDE.md`, `AGENTS.md`) and the owner-edited continuity documents this repo names
 

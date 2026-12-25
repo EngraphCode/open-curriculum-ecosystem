@@ -130,6 +130,7 @@ describe('the guard on edits: the files that no subagent changes', () => {
       '.agent/skills/x/SKILL-CANONICAL.md',
       '.agent/skills/domain-craft/ui-design/x.md',
       '.agent/skills/domain-craft/testing-notes.md',
+      '.claude/skills/oak-testing/SKILL.md',
       '.agent/sub-agents/templates/x.md',
       '.agent/hooks/policy.json',
       '.agent/memory/active/x.md',
