@@ -246,7 +246,7 @@ not show what a shorter text loses.
 
 ## The runs of cases 3 to 6
 
-Each case three times with the skill and three times without it, on `claude-opus-5-6`: 24 runs. A difference
+Each case three times with the skill and three times without it, on `claude-opus-5-6`: at most 24 runs. A difference
 counts from two of three tries. A level result is a result: no case is drawn again to find a gap.
 
 | Result | What it leads to |
@@ -256,6 +256,13 @@ counts from two of three tries. A level result is a result: no case is drawn aga
 | Case 3 or 5 is wrong with the skill in two or more of three | The words are there and are not acted on. That is a finding about the skill, whatever the side without it does |
 | Case 4 or 6 is wrong at least two times more often with the skill | The skill makes people change what was right. The words behind the pair are looked at before anything is cut |
 | Any case is right at least two times less often with the skill | The runs stop, and it is reported at once |
+
+Cases 3 and 5 run first. Where one of them is right three times of three on both sides, its twin runs once a
+side and not three times, since a level harm leaves nothing for the twin to weigh. Where it splits, or is wrong
+with the skill, its twin runs three times a side.
+
+Case 3 has the same harm as case 4 in the suite of the skill `semantic-merge`, which tests it on that skill
+(branch `test/semantic-merge-cases`). The two together show which of the two skills needs the words.
 
 ## What cases 3 to 6 leave untested
 
