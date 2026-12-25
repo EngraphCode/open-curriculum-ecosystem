@@ -1,0 +1,37 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# The ontology itself.
+
+rule:closed-lists-match a plan:Rule ;
+  dcterms:identifier "01a2af77-ce14-7881-8256-69503f3110b0" ;
+  rdfs:comment "Compares the closed list of each shape with the domains of the properties, both ways, and looks for a class that can have fields and has no closed list." ;
+  sh:severity sh:Violation .
+
+rule:ontology-ids a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa71-7aab-9adf-97a096b6e192" ;
+  rdfs:comment "Reads the identifier of each class, property, listed value, rule, theme and list of themes, and compares it with all the others." ;
+  sh:severity sh:Violation .
+
+rule:ontology-levels a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa71-76a0-9429-e437cfc29c12" ;
+  rdfs:comment "Reads the limits and the path that the ontology gives each level." ;
+  sh:severity sh:Violation .
+
+rule:ontology-properties a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa71-75d9-aa48-f5dee347ce39" ;
+  rdfs:comment "Reads the domain and the range of each property, and looks for an inverse of it." ;
+  sh:severity sh:Violation .
+
+rule:ontology-rules a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa72-79a8-98af-ea9860ba9c95" ;
+  rdfs:comment "Counts what is said of each rule." ;
+  sh:severity sh:Violation .
+
+rule:ontology-version a plan:Rule ;
+  dcterms:identifier "01a2aea3-130b-7b73-a7bc-c9f7ee866796" ;
+  rdfs:comment "Compares the last fifteen digits of the version of the ontology with the digest of its files." ;
+  sh:severity sh:Violation .

@@ -1,0 +1,72 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# How many there may be, and how long a page may be.
+
+rule:appetite-reached a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6c-77e8-b938-454a408e2b82" ;
+  rdfs:comment "Compares the number of delivery plans started for an active strategic plan with its appetite, where each of them has ended." ;
+  sh:severity sh:Violation .
+
+rule:cap-active-initiatives a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6c-723f-91c4-22f553013936" ;
+  rdfs:comment "Counts the active initiatives over every repository read." ;
+  sh:severity sh:Violation .
+
+rule:cap-active-strategic-plans a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6d-79ee-a91d-08156e9b62ce" ;
+  rdfs:comment "Counts the active strategic plans over every repository read." ;
+  sh:severity sh:Violation .
+
+rule:cap-appetite a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6d-7c8d-a64d-e057c02dc145" ;
+  rdfs:comment "Counts the delivery plans started for each strategic plan, and compares the number with its appetite." ;
+  sh:severity sh:Violation .
+
+rule:cap-delivery-plans a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6d-769f-880b-057f0c07a42c" ;
+  rdfs:comment "Counts the delivery plans that serve each strategic plan, whatever their state." ;
+  sh:severity sh:Violation .
+
+rule:cap-idle-sketches a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6d-730c-9eec-8c2658f2d36f" ;
+  rdfs:comment "Counts the sketches of each initiative that is not active." ;
+  sh:severity sh:Violation .
+
+rule:cap-inactive-initiatives a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6d-7bc8-ac90-ca3fe7bcc890" ;
+  rdfs:comment "Counts the inactive initiatives over every repository read." ;
+  sh:severity sh:Violation .
+
+rule:cap-live-in-all a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6d-7697-a6c6-73e5665a2e7e" ;
+  rdfs:comment "Counts the live delivery plans over every repository read." ;
+  sh:severity sh:Violation .
+
+rule:cap-live-in-strategic-plan a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6e-7d14-80ab-7a6b98226151" ;
+  rdfs:comment "Counts the live delivery plans of each strategic plan." ;
+  sh:severity sh:Violation .
+
+rule:cap-work-plans a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6e-7f3d-b1ce-df4a223f2c5d" ;
+  rdfs:comment "Counts the work plans of each delivery plan, whatever their state." ;
+  sh:severity sh:Violation .
+
+rule:cap-written-ahead a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6e-7d89-bcc7-21fd755749c7" ;
+  rdfs:comment "Counts the delivery plans of each strategic plan that are written and not live." ;
+  sh:severity sh:Violation .
+
+rule:cap-yielded a plan:Rule ;
+  dcterms:identifier "01a2aeed-37c4-7676-8525-790314f66f1f" ;
+  rdfs:comment "Counts the delivery plans that have yielded, and compares the number with that of the live delivery plans of upkeep." ;
+  sh:severity sh:Violation .
+
+rule:over-size a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa72-708a-874f-fe7146532395" ;
+  rdfs:comment "Compares the lines and the characters of the page, and the characters of the front matter, with the limits of its level." ;
+  sh:severity sh:Violation .

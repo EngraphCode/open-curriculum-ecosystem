@@ -1,0 +1,37 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# The stages, the pull requests and the checkpoints of a delivery plan.
+
+rule:carried-once a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa6e-7130-9cb5-5927b909e999" ;
+  rdfs:comment "Counts, for each work plan, the pull requests of its delivery plan that carry it." ;
+  sh:severity sh:Violation .
+
+rule:first-work-plan-first a plan:Rule ;
+  dcterms:identifier "01a2aea3-130b-774e-a420-ce9624663412" ;
+  rdfs:comment "Compares the work plan of the checkpoint after the first one with the order of the stages, of the pull requests and of the waits." ;
+  sh:severity sh:Violation .
+
+rule:midpoint-placed a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa70-75f4-9ded-d8f2103d1eff" ;
+  rdfs:comment "Compares the midpoint of a delivery plan with the number of its stages and of its work plans." ;
+  sh:severity sh:Violation .
+
+rule:pull-request-carries-own a plan:Rule ;
+  dcterms:identifier "01a2ae9d-fa73-7905-ba7c-313732a21ffe" ;
+  rdfs:comment "Compares the work plans in the pull requests of a delivery plan with those that serve it." ;
+  sh:severity sh:Violation .
+
+rule:pull-request-checkpoint a plan:Rule ;
+  dcterms:identifier "01a2aea3-130c-793d-b1fe-63e3bcfe053b" ;
+  rdfs:comment "Counts, for each pull request of a delivery plan, the checkpoints of that plan that stand before it, and looks for one that stands before the pull request of another." ;
+  sh:severity sh:Violation .
+
+rule:tripwire-own a plan:Rule ;
+  dcterms:identifier "01a2aea3-130c-7cce-938e-eb9fefd75738" ;
+  rdfs:comment "Compares the limit of each tripwire with the stopping criteria of the plan." ;
+  sh:severity sh:Violation .

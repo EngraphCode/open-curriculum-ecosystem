@@ -75,7 +75,9 @@
             }
           ],
           "also": [
-            "ontology-version at all plans"
+            "ontology-version at all plans",
+            "closed-lists-match at in no plan (https://example.org/oce/planning-shapes#delivery-plan-no-other)",
+            "closed-lists-match at in no plan (https://example.org/oce/planning-shapes#work-plan-no-other)"
           ]
         },
         {
@@ -92,14 +94,52 @@
           "also": [
             "ontology-version at all plans"
           ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#serves)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:serves a owl:ObjectProperty ;\n",
+              "to": "plan:serves a owl:ObjectProperty ;\n  owl:inverseOf plan:isServedBy ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning#serves)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:serves a owl:ObjectProperty ;\n",
+              "to": "plan:isServedBy owl:inverseOf plan:serves .\n\nplan:serves a owl:ObjectProperty ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
         }
       ],
       "twins": [
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nthemes: [lending]\n"
+            "ontology": "planning.ttl",
+            "from": "# ---------------- the sections of a page\n",
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+          },
+          {
+            "ontology": "vision.ttl",
+            "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+            "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
@@ -116,6 +156,30 @@
               "ontology": "planning.ttl",
               "from": "How early the work",
               "to": "How soon the work"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "rules/order.ttl",
+              "from": "# What comes before what",
+              "to": "# What stands before what"
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "version.ttl",
+              "from": "and nobody edits it by hand",
+              "to": "and no person edits it by hand"
             }
           ]
         }
@@ -183,7 +247,7 @@
           ],
           "changes": [
             {
-              "ontology": "rules.ttl",
+              "ontology": "rules/order.ttl",
               "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Violation .",
               "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  sh:severity sh:Violation ."
             }
@@ -198,7 +262,7 @@
           ],
           "changes": [
             {
-              "ontology": "rules.ttl",
+              "ontology": "rules/order.ttl",
               "from": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Violation .",
               "to": "rule:wait-cycle a plan:Rule ;\n  dcterms:identifier \"01a2ae9d-fa79-7342-9e4e-d2fbb895ce6a\" ;\n  rdfs:comment \"Follows, from each plan, what it waits for, what its parent waits for, and what has to end before a delivery plan does, and looks for the same plan again.\" ;\n  sh:severity sh:Warning ."
             }
@@ -214,6 +278,193 @@
             "in": "example/work-plans/list.md",
             "from": "title: List the tools\n",
             "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "closed-lists-match",
+      "refused": [
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "vision.ttl",
+              "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:priority"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "vision.ttl",
+              "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+              "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#proof-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "parts.ttl",
+              "from": "rule:proof-no-other a sh:NodeShape ;\n",
+              "to": "rule:proof-text a sh:PropertyShape ;\n  dcterms:identifier \"01a2af78-21d9-7ae0-82c6-1c7ecf49eefa\" ;\n  rdfs:comment \"Counts the values.\" ;\n  sh:path plan:text ; sh:maxCount 1 ;\n  sh:severity sh:Violation ;\n  sh:message \"Give one.\" .\n\nrule:proof-no-other a sh:NodeShape ;\n"
+            },
+            {
+              "ontology": "parts.ttl",
+              "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
+              "to": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n  sh:property rule:proof-text ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#vision-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "# ---------------- the sections of a page\n",
+              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#job-card-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "job-card.ttl",
+              "from": "plan:hasTheme plan:serves plan:estimateMinutes plan:writes plan:hasStep",
+              "to": "plan:hasTheme plan:serves plan:estimateMinutes plan:hasStep"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "in no plan (https://example.org/oce/planning-shapes#job-card-no-other)"
+          ],
+          "changes": [
+            {
+              "ontology": "job-card.ttl",
+              "from": "plan:hasTheme plan:serves plan:estimateMinutes plan:writes plan:hasStep",
+              "to": "plan:serves plan:estimateMinutes plan:writes plan:hasStep"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "parts.ttl",
+              "from": "rule:file-link-no-other a sh:NodeShape ;\n",
+              "to": "rule:file-link-one-path a sh:PropertyShape ;\n  dcterms:identifier \"01a2af78-230a-7e1f-88e6-0f467a65eb66\" ;\n  rdfs:comment \"Counts the values.\" ;\n  sh:path plan:path ; sh:minCount 1 ;\n  sh:severity sh:Violation ;\n  sh:message \"Give one.\" .\n\nrule:file-link-no-other a sh:NodeShape ;\n"
+            },
+            {
+              "ontology": "parts.ttl",
+              "from": "  sh:targetClass plan:FileLink ;\n  sh:closed true ;\n",
+              "to": "  sh:targetClass plan:FileLink ;\n  sh:property rule:file-link-one-path ;\n  sh:closed false ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Version a owl:Class ;\n",
+              "to": "plan:Pigment a owl:Class ;\n  dcterms:identifier \"01a2af7d-6a9a-7f82-8858-9e47e6ba83c8\" ;\n  rdfs:label \"Pigment\"@en ;\n  rdfs:subClassOf plan:Part ;\n  skos:definition \"What gives a colour.\"@en .\n\nplan:Version a owl:Class ;\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "ontology": "planning.ttl",
+              "from": "plan:Version a owl:Class ;\n",
+              "to": "plan:Pigment a owl:Class ;\n  dcterms:identifier \"01a2af7d-6a9a-7f82-8858-9e47e6ba83c8\" ;\n  rdfs:label \"Pigment\"@en ;\n  skos:definition \"What gives a colour.\"@en .\n\nplan:Version a owl:Class ;\n"
+            },
+            {
+              "ontology": "planning.ttl",
+              "from": "# ---------------- the sections of a page\n",
+              "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Pigment ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+            },
+            {
+              "stampOntology": true
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "ontology": "planning.ttl",
+            "from": "# ---------------- the sections of a page\n",
+            "to": "plan:colour a owl:DatatypeProperty ;\n  dcterms:identifier \"01a2af7d-6a07-7178-8772-fcc3ab089052\" ;\n  rdfs:label \"colour\"@en ;\n  skos:definition \"The colour of the page.\"@en ;\n  rdfs:domain plan:Vision ;\n  rdfs:range xsd:string .\n\n# ---------------- the sections of a page\n"
+          },
+          {
+            "ontology": "vision.ttl",
+            "from": "plan:visionOf plan:hasTheme plan:hasAgreement",
+            "to": "plan:visionOf plan:hasTheme plan:hasAgreement plan:colour"
+          },
+          {
+            "stampOntology": true
+          }
+        ],
+        [
+          {
+            "ontology": "parts.ttl",
+            "from": "rule:proof-no-other a sh:NodeShape ;\n",
+            "to": "rule:proof-runs-once a sh:PropertyShape ;\n  dcterms:identifier \"01a2af78-2276-7f88-8781-7c54178e399d\" ;\n  rdfs:comment \"Counts the values.\" ;\n  sh:path plan:runs ; sh:maxCount 1 ;\n  sh:severity sh:Violation ;\n  sh:message \"Give one.\" .\n\nrule:proof-no-other a sh:NodeShape ;\n"
+          },
+          {
+            "ontology": "parts.ttl",
+            "from": "    rdf:type plan:proofKind plan:shows plan:runs\n  ) ;\n",
+            "to": "    rdf:type plan:proofKind plan:shows\n  ) ;\n  sh:property rule:proof-runs-once ;\n"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]

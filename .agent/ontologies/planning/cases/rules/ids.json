@@ -1,0 +1,201 @@
+{
+  "cases": [
+    {
+      "rule": "uuid-form",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+              "to": "version: draft\n"
+            },
+            {
+              "keep": "version",
+              "of": "example/work-plans/list.md"
+            }
+          ],
+          "also": [
+            "version-matches at example/work-plans/list.md"
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    version: 01a2aec2-81ba-7838-842d-f74fde539ff2\n",
+              "to": "    version: 7\n"
+            },
+            {
+              "keep": "agreement",
+              "of": "example/delivery-plans/shelf.md"
+            },
+            {
+              "keep": "version",
+              "of": "example/delivery-plans/shelf.md"
+            }
+          ],
+          "also": [
+            "agreed-text at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+            "to": "version: draft\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "version-matches",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "saves a question",
+              "to": "saves two questions"
+            },
+            {
+              "keep": "version",
+              "of": "example/work-plans/list.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "saves a question",
+            "to": "saves two questions"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "saves a question. It",
+            "to": "saves a question.\nIt"
+          },
+          {
+            "keep": "version",
+            "of": "example/work-plans/list.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "version-taken-twice",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md",
+            "example/work-plans/label.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+              "to": "version: 01a2aec2-81ba-7296-86d0-c814313552ff\n"
+            },
+            {
+              "keep": "version",
+              "of": "example/work-plans/list.md"
+            }
+          ],
+          "also": [
+            "version-matches at example/work-plans/list.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "version: 01a2aec2-81ba-742c-896b-cacd854e9a74\n",
+            "to": "version: 01a2aec2-81ba-7296-86d0-c814313552ff\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "id-changed",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "before": "example/work-plans/list.md",
+              "id": "{new1}"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "before": "example/work-plans/list.md",
+            "id": "{list}"
+          }
+        ],
+        [
+          {
+            "before": "example/work-plans/list.md",
+            "id": "10d08b81-8299-43fe-b03a-3dbfab1374af"
+          }
+        ],
+        [
+          {
+            "before": "example/job-cards/which-names.md",
+            "id": "{new1}"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "card-never-changed",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "Somebody has to look at each pair.",
+              "to": "Somebody looks at each pair."
+            },
+            {
+              "keep": "card id",
+              "of": "example/job-cards/which-names.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "Somebody has to look at each pair.",
+            "to": "Somebody looks at each pair."
+          }
+        ]
+      ]
+    }
+  ]
+}

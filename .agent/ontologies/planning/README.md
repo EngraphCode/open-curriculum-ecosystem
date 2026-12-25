@@ -1,0 +1,44 @@
+# The planning ontology
+
+The six levels of plan, what each holds, how they relate, and every rule that a program holds them to. To change
+anything here, follow
+[changing the framework](../../skills/planning/plan/references/changing-the-framework.md).
+
+| File or folder     | What it holds                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------ |
+| `planning.ttl`     | The terms, in OWL: classes, properties, listed values and sizes                      |
+| `context.jsonld`   | The word that an author types for each term                                          |
+| `shapes/`          | The rules that are shapes, in SHACL, a file for each level, and what is said of each |
+| `queries/rules/`   | The rules that are queries, in SPARQL, a file for each rule                          |
+| `rules/`           | What each rule of `queries/rules/` calculates, a file for each family                |
+| `queries/answers/` | The queries that the command prints the answers of                                   |
+| `themes.ttl`       | The themes of this repository                                                        |
+| `version.ttl`      | The version, of the text of every file above but the answers and the themes          |
+| `cases/`           | For each rule, sets of plans that it refuses, and near twins that pass               |
+
+## The families of rules
+
+Each rule that is a query is in one family: what is said of it is in `rules/<family>.ttl`, and its
+cases are in `cases/rules/<family>.json`. The other files there hold the cases of the rules that are shapes, and of
+the reading of a page.
+
+| Family     | What its rules speak of                                              |
+| ---------- | -------------------------------------------------------------------- |
+| `agreed`   | What an agreement covers, and what needs one                         |
+| `caps`     | How many there may be, and how long a page may be                    |
+| `delivery` | The stages, the pull requests and the checkpoints of a delivery plan |
+| `fields`   | What one plan says: its level, its values, its proofs and its page   |
+| `ids`      | Ids and versions                                                     |
+| `links`    | What a plan serves, up to the vision, and what it belongs to         |
+| `ontology` | The ontology itself                                                  |
+| `order`    | What comes before what: waits and places in an order                 |
+| `paths`    | The files that a plan names, and where the plan itself is            |
+| `states`   | The state of a plan beside those of the plans above and below it     |
+| `writes`   | What two plans change, and how they are related                      |
+
+A new file in `rules/` makes a new family, and is read with no other change.
+
+## Joining two lanes
+
+Take either `version.ttl`, since both lanes have stamped it and it holds nothing else.
+Then stamp again, with `pnpm agent-tools:plans --stamp-ontology`.

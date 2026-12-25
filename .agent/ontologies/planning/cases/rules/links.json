@@ -1,0 +1,310 @@
+{
+  "cases": [
+    {
+      "rule": "one-vision",
+      "refused": [
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "copy": "example/vision.md",
+              "to": "example/vision-2.md"
+            }
+          ],
+          "also": [
+            "wrong-place at example/vision-2.md"
+          ]
+        },
+        {
+          "at": [
+            "all plans"
+          ],
+          "changes": [
+            {
+              "repository": "another"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "repository": "another"
+          },
+          {
+            "write": "another/vision.md",
+            "text": "---\nid: {new1}\nversion: 01a2aeb0-8239-7bcd-849c-6291930e6bf7\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2aec2-81ba-7319-849c-6291930e6bf7\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "vision-of-another",
+      "refused": [
+        {
+          "at": [
+            "example/vision.md"
+          ],
+          "changes": [
+            {
+              "in": "example/vision.md",
+              "from": "  name: example\n",
+              "to": "  name: another\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "repository": "another"
+          },
+          {
+            "write": "another/vision.md",
+            "text": "---\nid: {new1}\nversion: 01a2aeb0-8239-7bcd-849c-6291930e6bf7\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2aec2-81ba-7319-849c-6291930e6bf7\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "theme-not-listed",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nthemes: [growing]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "path-to-vision",
+      "refused": [
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "    plan: {vision}\n",
+              "to": "    plan: {strat}\n"
+            }
+          ],
+          "also": [
+            "initiative-serves at example/initiatives/borrowing.md",
+            "path-to-vision at example/strategic-plans/first-loans.md",
+            "path-to-vision at example/delivery-plans/shelf.md",
+            "path-to-vision at example/delivery-plans/book.md",
+            "path-to-vision at example/work-plans/label.md",
+            "path-to-vision at example/work-plans/list.md",
+            "path-to-vision at example/work-plans/sign.md",
+            "path-to-vision at example/job-cards/which-names.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/alone.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/work-plans/list.md",
+              "to": "example/work-plans/alone.md",
+              "title": "Mend the list"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "kind: new work\nserves:\n  - id: b0000009-0000-7000-8000-000000000037\n    plan: {shelf}",
+              "to": "kind: bug fix\nrestores:\n  - id: b0000009-0000-7000-8000-000000000037\n    thing: {thing}\nagreed:\n  - id: {new9}\n    at: 2026-01-08T09:00:00Z\n    version: new"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "  - example/shelf/list.md\n  - example/docs/guide.md",
+              "to": "  - example/shelf/alone.md"
+            },
+            {
+              "in": "example/work-plans/alone.md",
+              "from": "b0000009-0000-7000-8000-00000000003c\n    path: example/docs/guide.md",
+              "to": "b0000009-0000-7000-8000-00000000003c\n    path: example/shelf/alone.md"
+            },
+            {
+              "in": "example/vision.md",
+              "from": "  name: example\n",
+              "to": "  name: another\n"
+            }
+          ],
+          "also": [
+            "vision-of-another at example/vision.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "title: Neighbours borrow before they buy\n",
+            "to": "title: Neighbours borrow before they buy\nthemes: [lending]\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "link-to-itself",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nconflicts_with:\n  - id: {new1}\n    plan: {list}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nshares_interface_with:\n  - id: {new1}\n    plan: {list}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\nconflicts_with:\n  - id: {new1}\n    plan: {sign}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": ""
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "kind-of-parent",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "kind: new work\n",
+              "to": "kind: bug fix\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "kind: new work\n",
+            "to": "kind: maintenance\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "advances-parent",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/second.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/second.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: sketch\nplace: 2"
+            },
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: b0000009-0000-7000-8000-00000000000b\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "    criterion: {strat-c}\n",
+            "to": "    criterion: {strat-c2}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "thing-of-another",
+      "refused": [
+        {
+          "at": [
+            "example/opening-hours.md"
+          ],
+          "changes": [
+            {
+              "repository": "another"
+            },
+            {
+              "write": "another/vision.md",
+              "text": "---\nid: {new1}\nversion: 01a2aeb0-8239-7bcd-849c-6291930e6bf7\ntype: Vision\ntitle: The vision of the tool library\nrepository:\n  id: {new2}\n  name: another\nagreed:\n  - id: {new3}\n    at: 2026-01-05T09:00:00Z\n    version: 01a2aec2-81ba-7319-849c-6291930e6bf7\n---\n\n# The vision of the tool library\n\nA street that shares its tools.\n\n## The vision\n\nEvery household on the street can borrow the tool that it needs, on the day that it needs it.\n"
+            },
+            {
+              "in": "example/opening-hours.md",
+              "from": "path: example/docs/guide.md",
+              "to": "path: another/docs/guide.md"
+            },
+            {
+              "place": "another/docs/guide.md"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/opening-hours.md",
+            "from": "path: example/docs/guide.md",
+            "to": "path: example/shelf/labels.md"
+          }
+        ]
+      ]
+    }
+  ]
+}

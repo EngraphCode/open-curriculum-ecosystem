@@ -1,0 +1,295 @@
+{
+  "cases": [
+    {
+      "rule": "place-taken-twice",
+      "refused": [
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md",
+            "example/strategic-plans/more-1.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more-1.md",
+              "title": "More loans 1"
+            },
+            {
+              "in": "example/strategic-plans/more-1.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: sketch\nplace: 1"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md",
+            "example/initiatives/more-1.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/initiatives/borrowing.md",
+              "to": "example/initiatives/more-1.md",
+              "title": "Neighbours lend 1"
+            },
+            {
+              "in": "example/initiatives/more-1.md",
+              "from": "state: active\npriority: 1",
+              "to": "state: active\npriority: 1"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md",
+            "example/delivery-plans/book.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/book.md",
+              "from": "place: 2\n",
+              "to": "place: 1\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2",
+              "to": "  - id: {st2}\n    place: 1"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - id: {card-2}\n    place: 2",
+              "to": "  - id: {card-2}\n    place: 1"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more-1.md",
+            "title": "More loans 1"
+          },
+          {
+            "in": "example/strategic-plans/more-1.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: sketch\nplace: 2"
+          }
+        ],
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "place: 2\n",
+            "to": "place: 7\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "place-left-out",
+      "refused": [
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "  - id: {st2}\n    place: 2",
+              "to": "  - id: {st2}\n    place: 3"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "  - id: {card-2}\n    place: 2",
+              "to": "  - id: {card-2}\n    place: 3"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "      - id: {pr2}\n        place: 1",
+              "to": "      - id: {pr2}\n        place: 2"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "  - id: {card-1}\n    place: 1",
+            "to": "  - id: {card-1}\n    place: 2"
+          },
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "  - id: {card-2}\n    place: 2",
+            "to": "  - id: {card-2}\n    place: 1"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "wait-cycle",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/label.md",
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/label.md",
+              "from": "title: Label the shelf\n",
+              "to": "title: Label the shelf\nwaits_for:\n  - id: {new1}\n    plan: {list}\n"
+            }
+          ],
+          "also": [
+            "first-work-plan-first at example/delivery-plans/shelf.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: {list}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/label.md",
+            "from": "title: Label the shelf\n",
+            "to": "title: Label the shelf\ndocuments:\n  - id: {new1}\n    path: example/docs/guide.md\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "waits-for-dropped",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "state: open\n",
+              "to": "state: stopped\nwhy: The names are on the tools.\nreconsider_when: The street has more tools than the shelf can hold.\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "state: open\n",
+            "to": "state: done\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "waits-against-order",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    plan: {label}\n",
+              "to": "    plan: {sign}\n"
+            },
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "title: The shelf and its list\n",
+              "to": "title: The shelf and its list\nwaits_for:\n  - id: {new1}\n    plan: {book}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/book.md",
+            "from": "title: The loans book\n",
+            "to": "title: The loans book\nwaits_for:\n  - id: {new1}\n    plan: {shelf}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "decision-measured-first",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: By name.\n    measured_by:\n      id: {new1}\n      plan: {label}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "    answer: By name.\n",
+            "to": "    answer: By name.\n    measured_by:\n      id: {new1}\n      plan: {list}\n"
+          }
+        ]
+      ]
+    }
+  ]
+}

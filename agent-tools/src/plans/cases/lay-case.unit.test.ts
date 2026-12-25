@@ -31,6 +31,10 @@ const lay = (...changes: readonly Change[]): LaidCase =>
   unwrapOrThrow(mapErr(layCase(ground, changes), (why) => new Error(why)));
 const textOf = ({ plans }: LaidCase, path = 'a.md'): string =>
   plans.find((one) => one.path === path)?.text ?? '';
+const versionOf = ({ ontology }: LaidCase): string | undefined =>
+  /versionIRI .*$/mu.exec(
+    ontology.terms.find(({ path }) => path === 'version.ttl')?.text ?? '',
+  )?.[0];
 const TITLE: Change = { in: A, from: 'title: One', to: 'title: {a}' };
 const VERSION = /^version: [0-9a-f-]{36}$/mu;
 const AGREED = /^ {2}version: [0-9a-f-]{36}$/mu;
@@ -112,6 +116,15 @@ describe('a case', () => {
 
     expect(lay(change).ontology.terms[0]?.text).toContain('"Aim"');
     expect(lay().ontology).toBe(ontologyFiles);
+  });
+
+  it('gives a changed ontology the version of its text only where it is told to', () => {
+    const change: Change = { ontology: 'planning.ttl', from: '"Intent"', to: '"Aim"' };
+    const stamped = lay(change, { stampOntology: true });
+
+    expect(versionOf(lay(change))).toBe(versionOf(lay()));
+    expect(versionOf(stamped)).not.toBe(versionOf(lay()));
+    expect(stamped.ontology.terms[0]?.text).toContain('"Aim"');
   });
 
   it.each<[string, Change]>([

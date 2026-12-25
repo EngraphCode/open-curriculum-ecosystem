@@ -20,16 +20,23 @@ import {
 /** Where the ontology and its rules are, from the repository's root. */
 export const ONTOLOGY_FOLDER = '.agent/ontologies/planning';
 
-/** The rules, as text: shapes in Turtle, and one query for each rule that shapes cannot state. */
+/**
+ * The rules, as text: shapes in Turtle, one query for each rule that shapes cannot state, and what is
+ * said of the queries, in a file for each family of them.
+ */
 interface RuleFiles {
   readonly shapes: readonly TextFile[];
   readonly ruleQueries: readonly TextFile[];
+  readonly families: readonly TextFile[];
 }
 
 /** The files of the ontology, as text. */
-export interface OntologyFiles extends RuleFiles {
+export interface OntologyFiles extends Omit<RuleFiles, 'families'> {
   readonly context: TextFile;
-  /** The file of terms, what is said of the rules, and the themes. Each is read by itself, as Turtle. */
+  /**
+   * The file of terms, that of the version, each family of rules, and the themes. Each is read by
+   * itself, as Turtle.
+   */
   readonly terms: readonly TextFile[];
   /** Every file whose text the version of the ontology is of. The themes are each repository's own. */
   readonly versioned: readonly TextFile[];
@@ -38,7 +45,13 @@ export interface OntologyFiles extends RuleFiles {
 /** Where the list of the repository's themes is, from its root. */
 export const THEMES_PATH = `${ONTOLOGY_FOLDER}/themes.ttl`;
 
-const SHAPES_ENDING = '.ttl';
+/** The file that holds the version of the ontology, and nothing else. */
+export const VERSION_FILE = 'version.ttl';
+
+/** The folder of what is said of the rules that are queries. */
+const FAMILIES = 'rules';
+
+const TURTLE_ENDING = '.ttl';
 
 /** How the name of a file that holds one query ends. */
 export const QUERY_ENDING = '.rq';
@@ -71,7 +84,7 @@ async function readAllRules(
   fileSystem: PlanFileSystem,
 ): Promise<Result<RuleFiles, ReadError>> {
   const folder = path.join(cwd, ONTOLOGY_FOLDER);
-  const shapes = await readRuleFolder(fileSystem, path.join(folder, 'shapes'), SHAPES_ENDING);
+  const shapes = await readRuleFolder(fileSystem, path.join(folder, 'shapes'), TURTLE_ENDING);
   if (!shapes.ok) {
     return shapes;
   }
@@ -80,7 +93,20 @@ async function readAllRules(
     path.join(folder, 'queries', 'rules'),
     QUERY_ENDING,
   );
-  return queries.ok ? ok({ shapes: shapes.value, ruleQueries: queries.value }) : queries;
+  if (!queries.ok) {
+    return queries;
+  }
+  const families = await readRuleFolder(fileSystem, path.join(folder, FAMILIES), TURTLE_ENDING);
+  return families.ok
+    ? ok({
+        shapes: shapes.value,
+        ruleQueries: queries.value,
+        families: families.value.map(({ path: name, text }) => ({
+          path: `${FAMILIES}/${name}`,
+          text,
+        })),
+      })
+    : families;
 }
 
 /** Read files by their paths from a folder, and stop at the first that cannot be read. */
@@ -116,7 +142,7 @@ export async function readOntologyFiles(
   if (!context.ok) {
     return context;
   }
-  const own = await readAll(['planning.ttl', 'rules.ttl'], fileSystem, folder);
+  const own = await readAll(['planning.ttl', VERSION_FILE], fileSystem, folder);
   if (!own.ok) {
     return own;
   }
@@ -125,12 +151,15 @@ export async function readOntologyFiles(
     return themes;
   }
   const rules = await readAllRules(cwd, fileSystem);
-  return rules.ok
-    ? ok({
-        context: context.value,
-        terms: [...own.value, ...themes.value],
-        versioned: [context.value, ...own.value, ...rules.value.shapes, ...rules.value.ruleQueries],
-        ...rules.value,
-      })
-    : rules;
+  if (!rules.ok) {
+    return rules;
+  }
+  const { shapes, ruleQueries, families } = rules.value;
+  return ok({
+    context: context.value,
+    terms: [...own.value, ...families, ...themes.value],
+    versioned: [context.value, ...own.value, ...families, ...shapes, ...ruleQueries],
+    shapes,
+    ruleQueries,
+  });
 }
