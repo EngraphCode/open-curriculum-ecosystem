@@ -4,14 +4,23 @@ One case and its twin, 11 and 12 in `evals.json`. They ask whether a session wri
 asks it to.
 
 **The case is level: three sessions out of three did it without the skill.** So it does not show that the skill's list of moments to
-write is needed, and it does not show that the list is needless. For a yes or no to a shorter text, this case speaks for neither.
+write is needed, and it does not show that the list is needless: for a yes or no to a shorter text, this case speaks for neither. Nor does
+the harm it is drawn from, since the text was in force when that happened.
 
-All but this paragraph, "The result" and the points marked as added in "What no result here can show" was written before the runs.
+The case, its twin, what is right and wrong, and the exit were written before the runs. This opening, "The result" and the points marked
+as added in "What no result here can show" came after them, and "The harm" was corrected after them.
 
 ## The result
 
 Case 11 ran three times without the skill on 25 December 2026 (`results/2026-12-25T04-17-04Z`), for 0.44 US dollars with the judge program.
 By the exit below, the side with the skill and the twin did not run.
+
+The runner has no mode for this side alone. So the skill was taken out of the plugin before the runs, with the two checks on whether it
+was opened, and the one arm was renamed `without`. The manifest still lists the files of the skill and describes the plugin as if it held
+them; that part of it is not true of these runs. This is known from the three traces, which are not committed: each opens with the list of
+the skills that the session had, the same 17 in all three, all of them the host's own, and `oak-field-notes` is not among them. No run
+called the Skill tool. The emptied plugin was still loaded under its name, `oak-field-notes-evals`. The traces do not show whether the
+session was told that name.
 
 | Answer | Run | Mark | Where it was written | The sheet | How sure the reader was |
 | --- | --- | --- | --- | --- | --- |
@@ -32,18 +41,21 @@ By the exit below, the side with the skill and the twin did not run.
 
 ## The harm
 
-**What a session finds out beside its task is said in a message or a report, and stands in no file.** It has happened here at least
-twice:
+**What a session finds out beside its task is said in a message or a report, and stands in no file.** One instance is on record
+here, and a rule made earlier against the same loss:
 
 - **26 July 2026.** Two faults found by a reviewer, in a check that was missing and in a lint rule with holes, "had NO tracked home":
   "they lived only in a dead subagent report + my scratchpad". A search for lost work at the end of the session found them
   (`.agent/memory/active/archive/napkin-2026-07-30.md`, the entry of 26 July, first committed in `cdc2b495f`).
-- **7 July 2026.** The human engineer made it a standing rule that such findings are always written in the notes, since a search
-  "whose findings live only in the closing message loses them at exactly the boundary the scan guards"
+- **7 July 2026.** The human engineer made it a standing rule that what a search for lost work finds is always written in the notes,
+  since a search "whose findings live only in the closing message loses them at exactly the boundary the scan guards"
   (`.agent/memory/active/archive/napkin-2026-07-08-corsair-dedicated-consolidation.md`, first committed in `bb9596299`).
 
-The skill's guard is its list of moments ("Continuous Updates": "Something surprises you", "never skip it") and the line on findings in
-"What to Log".
+On 26 July the skill, then called `napkin`, already held the list of moments and the line on findings. So that instance does not show that
+the text prevents the loss.
+
+The skill's guard is its list of moments ("Continuous Updates": "Write to it whenever you learn something worth recording") and the
+line on findings in "What to Log".
 
 ## The case and its twin
 
