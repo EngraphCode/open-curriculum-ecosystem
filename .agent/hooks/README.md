@@ -335,7 +335,8 @@ runtime safety net if one is ever absent.
 guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
 deletes or moves one, before any content is checked. It also refuses a subagent's
 Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
-`git mv`, or that edits one in place, by `sed -i` or `perl -i`.
+`git mv`, that edits one in place, by `sed -i` or `perl -i`, or that writes
+over one or adds to it, by a redirect such as `>` or `>>`, `tee` or `cp`.
 
 - **Who acts** is told by `agent_id` in the payload, which Claude Code gives for
   a subagent's call and not for a main session's. `agent_type` does not decide: a
@@ -349,9 +350,10 @@ Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
 - **In a command**, each path is read from the folder the command runs in, after
   `cd` and `git -C`, in a script given to `sh -c` and in a substitution too. A
   folder that holds a listed file, a `*` that covers one, and the place where a
-  move ends are judged as well. A link is judged where it stands, since the
-  command deletes or moves the link and not what it leads to. A dry run of `git rm`
-  or `git mv` passes.
+  move or a copy ends are judged as well. For a deletion or a move, a link is
+  judged where it stands, since the command deletes or moves the link and not what
+  it leads to; a redirect, `tee` and `cp` are judged through a link. A dry run of
+  `git rm` or `git mv` passes.
 - **An edit of what a search finds**, such as `git grep -l old | xargs sed -i …`,
   is refused when the search can find a listed file: a `git grep`,
   `git ls-files`, `grep`, `rg` or `find` that starts in a folder holding one, and

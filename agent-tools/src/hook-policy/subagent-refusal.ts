@@ -9,6 +9,7 @@ import type { Search } from './file-search.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
 import type { ActAt } from './protected-files.js';
 import { editsOf, loopedEditsOf, searchesFeedingEdits } from './protected-edit.js';
+import { overwritesOf } from './protected-overwrite.js';
 import { removalsOf } from './protected-removal.js';
 import { reachedBy } from './search-reach.js';
 import type { ContentChange, ProtectedFiles } from './types.js';
@@ -79,7 +80,7 @@ function refusalOfSearch(
 }
 
 /**
- * The refusal of a subagent's command that deletes, moves or edits in place a
+ * The refusal of a subagent's command that deletes, moves, edits in place or writes over a
  * protected file, or edits what a search that reaches one finds. Who
  * acts is asked first: for a main session the command is not read again. A
  * malformed list stops no command, so that the list can be mended.
@@ -94,7 +95,7 @@ export async function subagentCommandRefusal(
   }
   const lines = commandsOfLine(command, folder);
   const acts = lines.flatMap((line) => [
-    ...line.flatMap((run) => [...removalsOf(run), ...editsOf(run)]),
+    ...line.flatMap((run) => [...removalsOf(run), ...editsOf(run), ...overwritesOf(run)]),
     ...loopedEditsOf(line),
   ]);
   const searches = lines.flatMap(searchesFeedingEdits);

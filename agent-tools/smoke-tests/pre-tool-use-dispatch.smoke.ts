@@ -116,6 +116,7 @@ for (const [act, payload] of [
   ['edit', PROTECTED_EDIT],
   ['deletion', PROTECTED_DELETION],
   ['search and edit', FOUND_EDIT],
+  ['overwriting', command('ls > AGENTS.md')],
 ] as const) {
   const refusal = await ask(JSON.stringify({ ...payload, agent_id: 'smoke' }));
   if (!refusal.stdout.includes('"permissionDecision":"deny"')) {
@@ -124,7 +125,7 @@ for (const [act, payload] of [
     );
   }
 }
-process.stdout.write('pre-tool-use-dispatch smoke OK: six passes and three refusals, exit 0\n');
+process.stdout.write('pre-tool-use-dispatch smoke OK: six passes and four refusals, exit 0\n');
 
 function fail(message: string): never {
   process.stderr.write(`${message}\n`);
