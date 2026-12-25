@@ -534,7 +534,7 @@ returns a paginated object with `.items`" not "Made an error."
 
 - {summary of work completed}
 
-### Patterns to Remember
+### Observations
 
 - {actionable insights}
 ```

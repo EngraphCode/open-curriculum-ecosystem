@@ -134,7 +134,8 @@ doctrine intake:
 
 When adding tests to existing green code would make them audit-shaped, check
 whether the untestability is itself the defect: a test that is merely
-audit-shaped is deleted or rewritten (`tdd-as-design` §Describe vs. Audit),
+audit-shaped is rewritten, or deleted where no behaviour loses its only proof
+(`tdd-as-design` §Describe vs. Audit),
 while a seam testable only through prohibited mechanisms, or a test that seems
 to need real IO, IS the defect. In both of those shapes the product code lacks
 a dependency-injection seam (ADR-078):

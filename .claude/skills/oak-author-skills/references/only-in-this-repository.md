@@ -39,7 +39,6 @@ The hooks and CI run these, and their messages give the numbers.
 - **Name a file outside the skill's own folder** by its path from the top of the repository, as code.
 - **Enter a new skill in the table "Skills" of `.agent/practice-index.md`,** and take a retired one out.
 - **Give the size of the list** when you add a skill: all names, descriptions and paths together, as `.agents/skills/` holds them, have 10,000 characters.
-- **Building the review system and running a review are two skills,** as agreed.
 - **A run of the suite is paid for,** so `.agent/rules/fleet-design-review-before-expensive-fleets.md` governs it. Its traces are not committed.
 
 ## After a compaction

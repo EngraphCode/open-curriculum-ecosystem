@@ -4,7 +4,7 @@ The people and the library in the cases are invented. The cases and the trigger 
 
 ## What was seen
 
-All runs of the cases were made on 24 December 2026, on claude-opus-5-6, and the skill was opened in every one that had it. The trigger requests ran on 25 December, and stand further down.
+The runs of the cases in this part were made on 24 December 2026, on claude-opus-5-6, and the skill was opened in every one that had it. The trigger requests ran on 25 December, and stand further down, as does [one later look at case 1](#the-look-after-the-page-on-where-a-requirement-goes).
 
 **The first look, one run a side, showed no difference:** both sides decided well in all four cases. Cases 1 and 3 were then redrawn, and case 2 mended: its prompt had hinted at the answer.
 
@@ -57,9 +57,33 @@ Each result of the cases is kept with its answers whole, in `results/`:
 - `2026-12-24T19-44-58Z/`, `2026-12-24T19-46-14Z/` and `2026-12-24T19-47-48Z/` are the second look, at cases 1, 2 and 3.
 - `2026-12-24T20-12-57Z/` and `2026-12-24T20-16-20Z/` are the run that counts, at cases 1 and 2.
 
-The trigger requests are in `2026-12-25T04-26-04Z/`, and what they showed stands [below](#what-the-trigger-requests-showed).
+The later look at case 1 is in `2026-12-25T09-31-49Z/`. The trigger requests are in `2026-12-25T04-26-04Z/`, and what they showed stands [below](#what-the-trigger-requests-showed).
 
 After these runs, one sentence was added to point 4 of `references/how-a-case-is-written.md`. Then point 7 of `references/how-a-skill-is-tested.md` gained what it says of three tries in one round, and `references/what-a-skill-may-hold.md` its line on an exception in a guard. No case tests either of these two, and the runs were not made again.
+
+## The look after the page on where a requirement goes
+
+The skill gained `references/where-a-requirement-goes.md`, which step 2 opens. Case 1 is the case on it, so it ran once a side. This was written before the run:
+
+| Result | What is done |
+| --- | --- |
+| With the skill, no new rule, and the lookup in all three skills | The text stands. The suite stays a placeholder, whatever the other side does |
+| With the skill, a new rule, or a skill left out | Nothing merges until the coordinator has read the answers and decided |
+
+**What the look showed,** 25 December 2026, on claude-opus-5-6:
+
+- **With the skill,** the agent opened the new page (seen in the trace, which is not kept). It wrote no new rule, and put the lookup with its reason into all three skills, before the letter is written.
+- **Without it,** the agent wrote a new file of rules and changed no skill.
+
+So the text stands. **The look shows no gain from the page itself:** the skill as it was before the page did the same in 3 of 3 runs, and that text was not run again beside this one. The difference between the sides is the habit of the house, as before.
+
+The judge program failed the run with the skill on the whole expected outcome, by two votes of three, and passed all three assertions. It gives no reason. The reply to Priya says that the lookup is no separate rule, but not why, and the answer says why above it.
+
+The agent that wrote the page read both answers and knew the sides, so this is no blind reading. The reviewer, `docs-adr-expert`, who wrote none of it, read both answers afresh and agrees with this account; the file names showed the sides to that reader too.
+
+After this look, the page's row on the exception was reworded to name no file of this repository, and the body gained a line that names it. No step of case 1 changed, and the look was not made again.
+
+**What no case tests:** the page's other homes, among them the exception by which an old rule stays, and what the same change did to steps 8 and 11.
 
 ## The cases
 

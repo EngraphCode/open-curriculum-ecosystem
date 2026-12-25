@@ -2,7 +2,7 @@
 
 This runbook provides step-by-step debugging workflows for the Oak Open Curriculum Ecosystem using Phase 2 observability features (correlation IDs, timing metrics, error enrichment).
 
-**Last Updated**: 2026-12-24  
+**Last Updated**: 2026-12-25  
 **Applies To**: HTTP Server (Vercel)
 
 ## Production Endpoints and Hosts
@@ -908,7 +908,6 @@ REQUEST SUMMARY
 Name                    | Method | Status | Duration | Result
 --------------------------------------------------------------------------------
 Health Check            | GET    | 200    | 45ms     | ✅ OK
-Landing Page            | GET    | 200    | 67ms     | ✅ OK
 MCP Initialize          | POST   | 200    | 234ms    | ✅ OK
 ================================================================================
 ```
@@ -918,7 +917,6 @@ Exit code: `0` = all tests passed, `1` = one or more tests failed
 **Troubleshooting test failures:**
 
 - **Health check fails**: Server not ready, check harness logs
-- **Landing page fails**: Base middleware issue, check setupBaseMiddleware logs
 - **MCP initialize fails**: Auth or handler issue, check auth.bootstrap and MCP handler logs
 
 ### Harness Limitations and Considerations

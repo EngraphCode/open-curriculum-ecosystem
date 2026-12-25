@@ -9,8 +9,9 @@ is past about 500 lines, before any of it is extracted, merged, archived or repl
    a place to tick a box. A rotation whose lessons were not consolidated goes to `.agent/memory/active/unconsolidated/`,
    and stays there until a pass processes it.
 
-   a. **Extract** every entry that would change behaviour if read next session, from "Patterns to Remember", "Mistakes
-   Made", "Key Insight", "Lessons" and their like. "What Was Done" is history: do not distil it.
+   a. **Extract** every entry that would change behaviour if read next session, from "Observations", "Patterns to
+   Remember" (in older notes), "Mistakes Made", "Key Insight", "Lessons" and their like. "What Was Done" is history: do not
+   distil it.
 
    b. **Merge** each into `.agent/memory/active/distilled.md`: new, add it; duplicate, skip it; sharper, update the
    entry; contradiction, investigate, and verify before you overwrite. The more recent finding usually wins.

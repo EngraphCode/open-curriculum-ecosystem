@@ -395,9 +395,8 @@ The application uses a carefully ordered middleware chain that is **critical for
 └─────────────────────────────────────────────────────────────┘
                            ↓
 ┌─────────────────────────────────────────────────────────────┐
-│ Phase 5: Static Assets & Landing Page                       │
+│ Phase 5: Static Assets                                      │
 │  • Static File Serving (/public)                           │
-│  • Landing Page Handler (/)                                 │
 └─────────────────────────────────────────────────────────────┘
                            ↓
 ┌─────────────────────────────────────────────────────────────┐
@@ -448,7 +447,7 @@ export async function createApp(options: CreateAppOptions): Promise<ExpressWithA
   setupBaseMiddleware(app, log);
 
   // Phase 2: Security (CORS, DNS rebinding, security headers)
-  const { dnsRebindingMiddleware, allowedHosts } = setupSecurityMiddleware(app, runtimeConfig, log, ...);
+  const { allowedHosts } = setupSecurityMiddleware(app, runtimeConfig, log, ...);
 
   // Phase 2.5: OAuth metadata + proxy routes (async — fetches upstream metadata)
   await setupOAuthAndCaching(app, runtimeConfig, log, ..., allowedHosts, ...);
@@ -459,8 +458,8 @@ export async function createApp(options: CreateAppOptions): Promise<ExpressWithA
   // Phase 4: Core endpoints (MCP factory, health checks)
   const { mcpFactory, ready } = initializeCoreEndpoints(app, options, runtimeConfig, log);
 
-  // Phase 5: Static assets & landing page
-  mountStaticContentRoutes(app, dnsRebindingMiddleware, log, runtimeConfig.displayHostname);
+  // Phase 5: Static assets (`/` has no route)
+  mountStaticContentRoutes(app, log, { staticRoot: options.staticRoot });
 
   // Phase 6: Path-specific /mcp middleware
   app.use('/mcp', createEnsureMcpAcceptHeader(log), createMcpReadinessMiddleware(ready, log));

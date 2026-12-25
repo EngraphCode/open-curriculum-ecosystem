@@ -223,8 +223,8 @@ Canonical skills live under [`skills/`](skills/), each at
 | Skill family              | Skills                                                                                                                                                                                                              |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Session entry and exit    | `start-right`, `checkpoint`                                                                                                                    |
-| Cognition                 | `cognition/metacognition`, `reason`, `concept-exploration`, `free-play`, `proportionality`, `retrospective`, `cricket`, `structured-inquiry`                                                                 |
-| Knowledge                 | `knowledge/field-notes`, `graduate`                                                                    |
+| Cognition                 | `cognition/metacognition`, `reason`, `concept-exploration`, `free-play`, `proportionality`, `retrospective`, `cricket`, `structured-inquiry`, `experiment`                                                                 |
+| Knowledge                 | `knowledge/field-notes`, `graduate`, `one-home`                                                                    |
 | Change custody            | `change-custody/commit`, `gates`, `pr-lifecycle`, `semantic-merge`, `complex-merge`                                                                       |
 | Planning                  | `planning/plan`, `planning/ticket-management`, `planning/user-value`                                                                                                                                                |
 | Specification             | `specification` (modes: write, connect, assess)                                                                                                                   |

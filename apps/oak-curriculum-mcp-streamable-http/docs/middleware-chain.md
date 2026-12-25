@@ -64,8 +64,8 @@ For any incoming HTTP request, middleware executes in this order:
    9a. robots.txt handler (publicly accessible; registered before
        clerkMiddleware and in every auth mode — MCP-703)
    ↓
-   [For GET /:]
-   9a. Landing Page Handler
+   [For any path with no route, GET / among them:]
+   9a. Not-found refusal (404 JSON)
 ```
 
 ## Request Flow Diagrams
@@ -116,9 +116,9 @@ sequenceDiagram
     else Path is /.well-known/*
         ClerkAuth->>Handler: Pass to well-known handler
         Handler->>Handler: Return OAuth metadata, or the OpenAI challenge token (MCP-700)
-    else Path is /
-        ClerkAuth->>Handler: Pass to landing page handler
-        Handler->>Handler: Return landing page HTML
+    else Path has no route (/ among them)
+        ClerkAuth->>Handler: Pass to not-found refusal
+        Handler->>Handler: Return 404 JSON
     end
 
     Handler->>Express: Response
@@ -231,22 +231,8 @@ Response (200 OK + OAuth metadata JSON)
 
 #### GET /
 
-```text
-Client Request
-    ↓
-[1] Request Entry Log
-[2] JSON Body Parser
-[3] Correlation ID
-[4] Request Logger (debug)
-[5] Error Logger
-[6] DNS Rebinding Protection
-[7] CORS
-[8] clerkMiddleware (global)
-    ↓
-[9] Landing Page Handler
-    ↓
-Response (200 OK + HTML)
-```
+`/` has no route. A request for it reaches the end of the chain, where the
+not-found refusal (`app/not-found.ts`) answers `404` with `{"error":"Not found"}`.
 
 ## Middleware Responsibilities
 
@@ -267,7 +253,7 @@ Response (200 OK + HTML)
 | AS metadata handler (local)   | OAuth    | Returns OAuth server metadata        | Yes              | -                   |
 | streamableHttpHandlerClerk    | MCP      | Handles MCP requests                 | Yes              | -                   |
 | Health Check Handler          | Health   | Returns health status                | Yes              | -                   |
-| Landing Page Handler          | UI       | Returns landing page HTML            | Yes              | -                   |
+| Not-found refusal             | Routing  | Answers unmatched paths with 404     | Yes              | -                   |
 
 **Terminates?** = Whether the middleware sends a response and ends the request lifecycle
 
@@ -302,7 +288,7 @@ flowchart TD
     RouteCheck -->|/mcp| MCPPath[Accept Header Check]
     RouteCheck -->|/healthz or /mcp/healthz| HealthHandler[Health Check Handler]
     RouteCheck -->|/.well-known/*| OAuthMeta[OAuth Metadata Handler]
-    RouteCheck -->|/| Landing[Landing Page Handler]
+    RouteCheck -->|/ or other path with no route| NotFound[Return 404 Not Found]
 
     MCPPath --> ValidAccept{Valid Accept?}
     ValidAccept -->|No| Return400[Return 400]
@@ -326,7 +312,6 @@ flowchart TD
     RawHandler --> Success
     HealthHandler --> Success
     OAuthMeta --> Success
-    Landing --> Success
 
     Success --> LogComplete[Log Request Completed]
     Block403 --> LogComplete
@@ -334,6 +319,7 @@ flowchart TD
     Return400 --> LogComplete
     Return401 --> LogComplete
     Return503 --> LogComplete
+    NotFound --> LogComplete
 
     LogComplete --> End[Response Sent]
 ```
@@ -369,9 +355,8 @@ flowchart TD
    - MCP server initialization
    - Health check handlers (`/healthz` and `/mcp/healthz`)
 
-5. **Phase 5**: Static Assets & Landing Page
+5. **Phase 5**: Static Assets
    - Static file serving (`/public`)
-   - Landing page handler (`/`)
 
 6. **Phase 6**: Path-Specific /mcp Middleware
    - Accept header validation
@@ -399,7 +384,7 @@ Then, depending on path:
   /robots.txt → Crawler-directive handler (public, every auth mode)
   /.well-known/openai-apps-challenge → Domain-verification challenge handler (public, every auth mode)
   /.well-known/* → OAuth metadata handler
-  / → Landing page handler
+  / → No route (404)
   /static/* → Static file handler
 ```
 
