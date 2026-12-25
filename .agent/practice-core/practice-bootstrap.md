@@ -510,8 +510,8 @@ usual graduation bar.
 
 The field notes are the capture stage of the knowledge loop. The skill is always active.
 
-**Session start**: Read `.agent/memory/active/distilled.md` (if exists), then
-`.agent/memory/active/field-notes.md` (if exists; create if not).
+**Session start**: Create `.agent/memory/active/field-notes.md` if it does not exist. Do not read it
+at the start: search it, and `distilled.md`, when something surprises you or went wrong before.
 
 **Continuous updates**: Write whenever you learn something worth
 recording -- errors you figure out, user corrections, your own mistakes,

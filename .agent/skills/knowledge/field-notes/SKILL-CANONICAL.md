@@ -1,7 +1,7 @@
 ---
 name: field-notes
 classification: passive
-description: "Keep field notes as you work: record mistakes, corrections, surprises and what works, and read them with distilled.md before starting. Use in every session, from the first action. Not for graduating entries (graduate)."
+description: "Keep field notes as you work: record mistakes, corrections, surprises and what works. Use in every session, from the first action. They are written, and not read at the start. Not for graduating entries (graduate)."
 ---
 
 # Field Notes
@@ -11,25 +11,26 @@ description: "Keep field notes as you work: record mistakes, corrections, surpri
 
 ## Applicability
 
-Keep field notes: the continuous, unprompted record of what a session learns as it happens. Maintain a per-repo field-notes file at .agent/memory/active/field-notes.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Read distilled.md and field-notes.md before doing anything. Write to the field notes continuously as you work. Log your own mistakes, not just user corrections.
+Keep field notes: the continuous, unprompted record of what a session learns as it happens. Maintain a per-repo field-notes file at .agent/memory/active/field-notes.md that tracks mistakes, corrections, surprises, and what works. Always active, every session, unconditionally. Write to the field notes continuously as you work. Log your own mistakes, not just user corrections.
 
 Maintain a per-repo markdown file that tracks mistakes, corrections,
-and what works or doesn't. Read it before doing anything and
-update it continuously as you work.
+and what works or doesn't. Update it continuously as you work.
 
 **This skill is always active. Every session. No trigger required.**
 
-## Session Start: Read Your Notes
+## When to Look in the Notes
 
-First thing, every session — read both files before doing anything:
+Do not read `.agent/memory/active/field-notes.md`, the recent session log, at the start of a session
+(the human engineer, 2026-12-25). Search it for the tool, file or message in question when something
+surprises you, and before you try again what went wrong before.
 
-1. **`.agent/memory/active/distilled.md`** — Refined cross-session
-   lessons, patterns, and troubleshooting. This is the high-signal reference.
-   Internalise and apply silently.
-2. **`.agent/memory/active/field-notes.md`** — Recent session log. Scan for
-   context from the most recent sessions.
+`.agent/memory/active/distilled.md` holds refined cross-session lessons that wait for a permanent
+home. `start-right`, step 3, says when to read it.
 
-If neither file exists, create `field-notes.md` at
+A lesson that every session needs is therefore not safe here: `graduate` moves it to the text that is
+open when it matters.
+
+If `field-notes.md` does not exist, create `field-notes.md` at
 `.agent/memory/active/field-notes.md` with a session heading and start
 logging. The distillation rotation in the
 [`graduate` skill](../graduate/SKILL-CANONICAL.md)
@@ -109,8 +110,8 @@ too. Write to it whenever you learn something worth recording:
 - **You try something and it works well.** Log what worked, and where.
 - **Something surprises you.** Capture the expectation failure while it is
   still fresh.
-- **You re-read the field notes mid-task** because you are about to
-  do something you have gotten wrong before. Good. Do this.
+- **You are about to do something that went wrong before.** Search the
+  field notes for it first.
 - **One or two cases are an observation.** Write what happened, where,
   and against what. Name no pattern, class or habit, of a tool, a reviewer
   or an agent, below three independent cases
@@ -184,7 +185,7 @@ The field notes are a lesson log, not a state log. Check-ins, cadence ticks,
 "where things are" blocks and landing lists go on the thread record and, where
 another seat is live, the comms stream; the field notes take
 behaviour-changing lessons only, because
-`start-right` loads it whole into every session. At 876 KB (2026-09-27) it
+a search must find them and `graduate` reads the file whole. At 876 KB (2026-09-27) it
 passed the Read tool's cap so no reviewer could read it, and two days after
 its rotation it held 5,161 lines, mostly check-ins. Rotate it at its
 trigger, never as relief.
@@ -280,6 +281,6 @@ under "Observations":
 
 - This repo uses absolute imports from `src/` — always
 
-**Later** — you re-read the field notes before editing another file
-and use absolute imports without being told. That is the loop
-working.
+**Later** — an import fails. You search the field notes for it, find
+the entry, and use absolute imports without being told. That is the
+loop working.
