@@ -4,8 +4,8 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this in full when th
 consolidation ("graduate until done", "consolidate until done", "drain the buffers", "finish the consolidation"), before
 the first step. The consolidation step of a session's close, and the graduation of one entry, do not take this pass.
 
-It adds to the skill's numbered steps and replaces none. The pass ends when the completion contract below is proven, or
-with an exact report of what is not done.
+It adds to the skill's numbered steps and replaces none. The pass ends when the completion contract below is proven. A
+session that stops before that reports exactly what is not done.
 
 **The goal, in the owner's words (2026-10-01):** "we are not here to tidy things away or hit numerical goals, we are
 here to make sure that knowledge is preserved, discoverable and accessible. Where there is ceremony it is only permitted
@@ -71,7 +71,8 @@ The goal is `complete` only when all six are verified in the current session, ov
    whether it belongs there. A verdict that rests on size, role or a limit is forbidden. Run
    `pnpm practice:fitness:informational` as a noticer, and never as the gate.
 2. **Every live drainable buffer in scope is empty.** The open-questions register goes to zero as well
-   ([`step-7.md`](step-7.md), 7b.1). The only entry that may stand is one the owner keeps open, live, in this pass.
+   ([`step-7.md`](step-7.md), 7b.1). The only entry that may stand is a question the owner keeps open, live, in this
+   pass. It gets no disposition.
 3. **Every split, child, dated or renamed buffer file is counted.** Its name does not make it something else.
 4. **The other sources that `graduate` names are accounted for, where in scope:** Claude's and Codex's memory, plans
    outside the repository, drift in entry points, named comms evidence, and any rescue set, with its plan's workstream
@@ -79,7 +80,7 @@ The goal is `complete` only when all six are verified in the current session, ov
 5. **Every item is `graduated`, `duplicate` or `rejected`.** There is no fourth. (A question answered or re-homed counts
    as `graduated`, and one withdrawn as `rejected`.) `carried-forward`, "left live", "not now", "trigger not fired" and
    "out of scope" are not decisions. An item that truly cannot be decided stays in its own buffer, counted, and the pass
-   is `pending`: report exactly what is not done.
+   is `pending` and has not ended: a session that stops there reports exactly what is not done.
 6. **The closeout reports value and impact,** as below.
 
 Anything else is `pending`. A dedicated pass never gives `partial slice landed`. Never raise a hard, character or
