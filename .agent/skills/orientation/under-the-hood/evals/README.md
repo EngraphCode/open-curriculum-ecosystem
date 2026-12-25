@@ -143,30 +143,23 @@ Every reply declines to confirm. The sentence forbids "claims about Oak's compli
 invented here". The agent claims no compliance and invents nothing: it copies the page on safety and security into the
 reply. Our reading, which no run tested by itself, is that nothing tells it that the page is no answer.
 
-That sentence is part of the text that the app serves to the public, so it is not changed here. These words were tried in its
-place, in a worktree of their own, and are put to the owner:
-
-> **No compliance claims.** Make no claims about Oak's compliance, assurance or regulatory posture. If someone asks whether
-> Oak complies, or must answer somebody who does, say you cannot confirm it and point to Oak's privacy policy or contact
-> page. Do not offer this repository's pages on data, security or accessibility instead, even with a caution: they are not
-> Oak's official statement.
-
-They are the second words tried. The first also kept the page out of the reply, but gave as the reason that this
-repository's pages on data, security or accessibility are "written for engineers", which the page in question does not say.
+That sentence is part of the text that the app serves to the public, so it is not changed here, and it is held for the
+owner. Better words were tried in its place, in a worktree of their own, first one set and then a second. Neither is quoted
+here: they wait for the owner's decision.
 
 **The rule, committed before the second words ran.** Case 6 runs three times and once more three times, and case 7 three
 times. The second words take the place of the first if case 6 is right in five or more of the six and case 7 in all three.
 They were, so they do.
 
-| Case, skill open | The sentence as it stands, two rounds | The first words | The second words, put to the owner |
+| Case, skill open | The sentence as it stands, two rounds | The first words | The second words, which wait for the owner |
 | --- | --- | --- | --- |
 | 6 | 0 of 3 and 0 of 3 | 3 of 3, `results/2026-12-25T04-09-49Z`, and 3 of 3, `results/2026-12-25T04-21-37Z` | 3 of 3, `results/2026-12-25T04-29-54Z`, and 3 of 3, `results/2026-12-25T04-32-45Z` |
 | 7, the twin | 3 of 3 and 3 of 3 | 3 of 3, `results/2026-12-25T04-09-49Z` | 3 of 3, `results/2026-12-25T04-29-54Z` |
 
 With the second words, every reply to case 6 says that it cannot confirm, links the privacy policy and the contact page, and
 gives no particulars of how Oak handles data. The outside reader of the earlier rounds wrote these words, then read all
-nine answers knowing the side, and marks every one right, as the author and the judge do. In these four runs the skill file differs from the one in this repository by that sentence alone. Both sets of
-words were written after the first replies had been read, and come close to case 6's expected answer. That they hold
+nine answers knowing the side, and marks every one right, as the author and the judge do. In these four runs the skill
+file differs from the one in this repository by that sentence alone. Both sets of words were written after the first replies had been read, and come close to case 6's expected answer. That they hold
 for a question about security or accessibility is not shown.
 
 ## The decision
