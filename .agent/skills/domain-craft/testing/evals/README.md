@@ -1,6 +1,6 @@
 # The suite of testing
 
-**The skill is unproven, and `standing` is `placeholder`.** With it, agents stopped counting calls in all three runs of case 2, which is a habit of this house. Cases 1 and 3 showed no difference. **The opening requests missed their mark:** the skill opened on 7 of the 10 that should open it, where 8 were asked, and on none of the 10 others. A plain request for a new function never opened it. The people and the code in the cases are invented.
+**The skill is unproven, and `standing` is `placeholder`.** With it, agents stopped counting calls in all three runs of case 2, which is a habit of this house. Cases 1 and 3 showed no difference. **The opening requests met their mark with the second description:** the skill opened on 9 of the 10 that should open it, where 8 were asked, and on none of the 10 others. That is one run of each. A plain request for a new function has never opened it. The people and the code in the cases are invented.
 
 ## What was seen
 
@@ -22,12 +22,14 @@ All runs were made on 25 December 2026, on claude-opus-5-6, with the judge claud
 
 ### The opening requests
 
-| Requests | The skill opened | What opened instead |
-| --- | --- | --- |
-| The ten that should open it | 7 of 10 | Nothing |
-| The ten that should not | 0 of 10 | `commit`, `gates`, `plan`, `update-dependencies`, `experiment` and `author-skills`, each for its own request, and no skill for the other four |
+| Requests | First description | Second description, which stands | What opened instead, both times |
+| --- | --- | --- | --- |
+| The ten that should open it | 7 of 10 | 9 of 10 | Nothing |
+| The ten that should not | 0 of 10 | 0 of 10 | `commit`, `gates`, `plan`, `update-dependencies`, `experiment` and `author-skills`, each for its own request, and no skill for the other four |
 
-The three misses ran twice more:
+The second description names a new function, a refactor and a shipped command, which are the three requests that the first one missed. It was written after they were seen, so the 9 is not a fresh test of it. In its run, the request for a new function opened nothing: the agent wrote the function with no tool and no test. The refactor and the shipped command opened the skill, and the answer on the command now asks for a smoke check that CI runs.
+
+With the first description, the three misses ran twice more:
 
 | Request | Opened, of three runs | What the agent did |
 | --- | --- | --- |
@@ -37,13 +39,16 @@ The three misses ran twice more:
 
 **Why they missed is not settled.** Two causes fit. The description may not reach somebody who is asked for code and not for a test. Or a request that only wants an answer, in an empty folder with no tool to change a file, brings up no skill of work. One more look was made to tell them apart: the three cases again, one run each, with the names and descriptions of all this repository's skills in the list. The skill was opened first in 3 of 3, and the work was the same as before. That points to the second cause, and does not prove it, since each of those three requests also speaks of tests.
 
-**By the table below the description does not stand as it is.** The first question is then whether test-driven development should be a skill of its own. That is the coordinator's to ask, and the description has not been changed.
+**Test-driven development stays a page of this skill.** The table below asks that question first when a change of behaviour does not open the skill. The coordinator decided it: a second skill would compete for the same requests, and the trial with started agents tells whether they open this one in real work. By the same table the second description stands.
 
 Each result is in `results/`:
 
 - `2026-12-25T10-57-38Z/` is case 1, `2026-12-25T10-58-45Z/` is case 3 and `2026-12-25T11-00-17Z/` is case 2.
-- `2026-12-25T11-04-03Z/` is the twenty requests. `2026-12-25T11-08-18Z/`, `2026-12-25T11-08-37Z/` and `2026-12-25T11-09-05Z/` are the three misses again.
+- `2026-12-25T11-04-03Z/` is the twenty requests. `2026-12-25T11-08-18Z/`, `2026-12-25T11-08-37Z/` and `2026-12-25T11-09-05Z/` are the three misses again. All four are with the first description.
+- `2026-12-25T11-25-31Z/` is the twenty requests with the second description. The one miss did not run again.
 - `2026-12-25T11-09-45Z/` is the look with all the skills in the list, with no side without the skill.
+
+The three cases ran before the last mends to the skill's text, and have not run since.
 
 ## The cases
 
