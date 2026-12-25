@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-082: n=2 Collaboration Mode (Lightweight Protocol for Two-Agent Teams)
 
-**Status**: Adopted (amended 2026-09-24, 2026-12-06, 2026-12-22 and 2026-12-24 — see Amendment Log)
+**Status**: Adopted (amended 2026-09-24, 2026-12-06, 2026-12-22, 2026-12-24 and 2026-12-25 — see Amendment Log)
 **Date**: 2026-05-25
 **Adopted**: 2026-06-15
 **Related**:
@@ -125,7 +125,6 @@ below the overhead cost:
 | Periodic heartbeat broadcasts | Same as above. |
 | Standby-state heartbeat broadcasts (`verdict-standby`, `amendment-review-standby`, etc.) | No information beyond chat-visible state. |
 | Directed events between the two agents | Chat-relay via the owner is equally efficient and visible. |
-| Team-cadence 120s message-sweep | Owner-chat IS the cadence; agent responds when owner directs. |
 | Multi-section team-start ceremony | A single concise registration broadcast suffices; owner already sees both agents start. |
 
 ### What changes at n=2
@@ -137,9 +136,7 @@ below the overhead cost:
   the channel the `comms-channels` skill names for a message to one
   live reader; the line names the current state, any blocker and the
   next action. State lines are liveness, not coordination, so the
-  comms-event budget below does not count them. The team-cadence sweep that §What
-  drops at n=2 removes read and broadcast state; a seat's own report
-  to its partner is not part of it. A seat reads its partner's
+  comms-event budget below does not count them. A seat reads its partner's
   silence past that interval as unknown state, never as work in
   progress and never as a block, and answers with a ping by the same
   channel after `ping-before-escalate`'s cross-check, never with an
@@ -389,6 +386,12 @@ consumer-presence generalisation reached two instances and graduated as
 described under Adoption.
 
 ## Amendment Log
+
+### 2026-12-25 — the 120-second message sweep is gone for every team
+
+The timed sweep of messages no longer exists at any team size, so §What drops at n=2 no longer lists it. Two agents
+read their messages at the same points as everybody else, which `start-right` names. The state line every 120 seconds
+of a long turn is unchanged. The older entries of this record name the sweep as it was then.
 
 ### 2026-12-24 — the commit queue is for a host whose agents share one index
 

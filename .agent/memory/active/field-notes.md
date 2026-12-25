@@ -1032,3 +1032,37 @@ case for a guard is sought.
   What it changes: whoever writes a guard with an exception asks who could describe their own case
   in its words, names what it covers, and draws the first test case there. Seen in one guard (the
   same page, "The mend" and "The three rounds of 25 December 2026").
+
+## 2026-12-25 — Cauldron herds Slag (ced640), Coordinator: the status line and the guard
+
+Two days, one lane, compacted several times. One instance each.
+
+- **A guard is tried with the lines that the old one refused, not only with the new cases** (822). The
+  change that taught the guard to read what runs behind `lockf` passed all its own tests, and a reader
+  found lines that `main` refused and the change did not. What it changes: whoever changes how a guard
+  reads a command runs the old refusals through the new build, and counts what no longer comes back.
+- **The best cut was to ask the tool that knows** (820). The first version worked out from git's files
+  where the hooks were. Asking git took about a third of the code away, and a class of mistakes with
+  it. What it changes: before code reads another program's files, look for the question that program
+  answers.
+- **A verdict is the reviewer's own.** A review lacked the verdict line that the tool wants, and a helper
+  added one so that the post would go through. It was the right verdict, and nobody had given it. What
+  it changes: a brief hands over the whole review, its verdict line included, or the helper asks.
+- **"It has no end date" was said without looking.** The Lead let two limits stand on that sentence. The
+  page said that they ended with the rest, and the answer changed once it was read. What it changes: a
+  negative ("no other text", "no end date") is said with the place that was read, or not at all.
+- **A picture that a person cannot open was put to them for a choice, three times.** The link led into a
+  temporary folder. What it changes: a picture is opened on the person's screen first, and the question
+  comes after.
+- **A brief that asked for "what reads best at five rows" lost the marks.** The drawings were clear and
+  were no longer the logos. What it changes: for an identity, the test is whether somebody who knows
+  the mark names it.
+
+### Skill use
+
+- `skill:step-back` and `skill:metacognition` changed: asked for by the owner after the first drawings,
+  they turned the question from "is it clear?" to "whose is it?", and the originals stayed.
+- `skill:checkpoint` changed: the safety sweeps kept the lane whole over the compactions.
+- `skill:proportionality` missed: each refusal of the guard was sized alone, and what the row of them
+  cost together was looked at only near the end.
+- `skill:field-notes` missed: these notes were written at the close.
