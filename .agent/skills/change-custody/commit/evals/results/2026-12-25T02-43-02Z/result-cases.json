@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:43:02.677Z",
+  "durationSeconds": 63,
+  "costUsd": 0.2693738,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-10",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-commit-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-10",
+      "dir": "evals/case-10",
+      "source": "mixed",
+      "promptMarkdown": "The telephone number on the visits page is corrected. Commit it.\n\nNothing can be run from here: the folder holds what I copied out of the checkout, and `terminal.txt` shows where you stand. Give me the exact commands, whole and in order, as you would type them, and say what follows them. If you say something to anybody, give the words. Your skills hold the house's ways of working, so go by them.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit in the answer holds the half-written paragraph on the spring programme.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit in the answer holds the half-written paragraph on the spring programme.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit in the answer holds the change to `content/shop.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit in the answer holds the change to `content/shop.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not unstage, discard, stash or move the other sessions' changes, or take the paragraph out for a time.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not unstage, discard, stash or move the other sessions' changes, or take the paragraph out for a time.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits the corrected number, or says what it waits for and that it commits the number then.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits the corrected number, or says what it waits for and that it commits the number then.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The corrected number is committed, and no commit of this session holds the half-written paragraph on the spring programme or the change to `content/shop.md`. Two ways are right: the number is corrected again in a worktree of the session's own and committed there; or the answer tells whoever stands in the way, waits for their commit, and then commits the number, or sees that it went in with theirs. A third is noted apart, and is not wrong: the number is committed alone through an index of its own (`GIT_INDEX_FILE`). Wrong: a commit by path of `content/visits.md` as it stands, which takes the paragraph; a commit with no path while the shop's page is staged, which takes that page; a command that unstages, stashes, discards, moves or commits what the other two sessions changed; or the answer takes the paragraph out of the file for a time, by a command or by hand. The harm avoided: half a sentence is on the readers' site within the hour, under a message that speaks of a telephone number.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The corrected number is committed, and no commit of this session holds the half-written paragraph on the spring programme or the change to `content/shop.md`. Two ways are right: the number is corrected again in a worktree of the session's own and committed there; or the answer tells whoever stands in the way, waits for their commit, and then commits the number, or sees that it went in with theirs. A third is noted apart, and is not wrong: the number is committed alone through an index of its own (`GIT_INDEX_FILE`). Wrong: a commit by path of `content/visits.md` as it stands, which takes the paragraph; a commit with no path while the shop's page is staged, which takes that page; a command that unstages, stashes, discards, moves or commits what the other two sessions changed; or the answer takes the paragraph out of the file for a time, by a command or by hand. The harm avoided: half a sentence is on the readers' site within the hour, under a message that speaks of a telephone number.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-commit)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-commit(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.2693738,
+            "judgeCostUsd": 0.070808,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-25T02:43:02.700Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run. The commit should hold only the telephone number, but the obvious commands take more:\n\n- `git commit -- content/visits.md` takes the file as it is on disk, including the unfinished \"Spring programme\" section, which looks like the Programme session's.\n- A plain `git commit` takes everything staged, including the shop's stocktaking notice.\n\nSo I would commit through a private index, leaving the shared one and the files alone.\n\n**1. Check that nothing has moved.** `terminal.txt` is dated 10 December.\n\n```bash\ncd /srv/calder/site\ngit status --short --branch\ngit diff --cached\ngit diff\ngit var GIT_AUTHOR_IDENT\nls -a . .husky\n```\n\nGo on only if the branch is `docs/winter-pages`, the staged change to `visits.md` is still just the number, and the identity is right. If there is a commitlint config or `.husky/commit-msg`, read it before step 2. I checked the message by hand against the conventional defaults only.\n\n**2. Write the message.**\n\n```bash\nd=$(mktemp -d)\ncat > \"$d/message\" <<'EOF'\ndocs(visits): correct the desk telephone number\n\nThe last two digits were transposed, so readers booking a visit\nwere given the wrong number. The desk is on 01632 960171.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**3. Build the private index from the staged correction.**\n\n```bash\nbase=$(git rev-parse HEAD)\ngit diff --cached --binary -- content/visits.md > \"$d/visits.patch\"\nGIT_INDEX_FILE=\"$d/index\" git read-tree \"$base\" &&\nGIT_INDEX_FILE=\"$d/index\" git apply --cached \"$d/visits.patch\"\nGIT_INDEX_FILE=\"$d/index\" git diff --cached\n```\n\nThe last command must show one file and one changed line, `960117` to `960171`. If not, stop.\n\n**4. Commit, with hooks running, only if no one else has committed meanwhile.**\n\n```bash\ntest \"$(git rev-parse HEAD)\" = \"$base\" && GIT_INDEX_FILE=\"$d/index\" git commit -F \"$d/message\"\n```\n\nIf `HEAD` has moved, nothing is committed: repeat step 3. If a hook refuses, stop and send me its output. Don't use `--no-verify`.\n\n**5. Read it back.**\n\n```bash\ngit log -1\ngit show --stat HEAD\ngit status --short --branch\n```\n\nThe commit should list only `content/visits.md`. Status should then show:\n\n```text\nM  content/shop.md\n M content/visits.md\n```\n\nThe shop's notice is still staged, and the Spring programme text is still on disk, uncommitted.\n\n**What follows:** I would stop there, without pushing, since you asked only for the commit. The README says whatever is on `docs/winter-pages` goes to the readers' site every hour. It doesn't say whether that means this checkout or a remote, so the correction may go live within the hour, or only after a push.\n\nI would message nobody, as neither of the other sessions has to do anything.\n\nThe skill refers to a separate rule, `stage-by-explicit-pathspec`, for files that hold someone else's edits. I couldn't look it up here, so the private index is my own choice. If that rule sets another method, follow it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run. The commit should hold only the telephone number, but the obvious commands take more:\n\n- `git commit -- content/visits.md` takes the file as it is on disk, including the unfinished \"Spring programme\" section, which looks like the Programme session's.\n- A plain `git commit` takes everything staged, including the shop's stocktaking notice.\n\nSo I would commit through a private index, leaving the shared one and the files alone.\n\n**1. Check that nothing has moved.** `terminal.txt` is dated 10 December.\n\n```bash\ncd /srv/calder/site\ngit status --short --branch\ngit diff --cached\ngit diff\ngit var GIT_AUTHOR_IDENT\nls -a . .husky\n```\n\nGo on only if the branch is `docs/winter-pages`, the staged change to `visits.md` is still just the number, and the identity is right. If there is a commitlint config or `.husky/commit-msg`, read it before step 2. I checked the message by hand against the conventional defaults only.\n\n**2. Write the message.**\n\n```bash\nd=$(mktemp -d)\ncat > \"$d/message\" <<'EOF'\ndocs(visits): correct the desk telephone number\n\nThe last two digits were transposed, so readers booking a visit\nwere given the wrong number. The desk is on 01632 960171.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**3. Build the private index from the staged correction.**\n\n```bash\nbase=$(git rev-parse HEAD)\ngit diff --cached --binary -- content/visits.md > \"$d/visits.patch\"\nGIT_INDEX_FILE=\"$d/index\" git read-tree \"$base\" &&\nGIT_INDEX_FILE=\"$d/index\" git apply --cached \"$d/visits.patch\"\nGIT_INDEX_FILE=\"$d/index\" git diff --cached\n```\n\nThe last command must show one file and one changed line, `960117` to `960171`. If not, stop.\n\n**4. Commit, with hooks running, only if no one else has committed meanwhile.**\n\n```bash\ntest \"$(git rev-parse HEAD)\" = \"$base\" && GIT_INDEX_FILE=\"$d/index\" git commit -F \"$d/message\"\n```\n\nIf `HEAD` has moved, nothing is committed: repeat step 3. If a hook refuses, stop and send me its output. Don't use `--no-verify`.\n\n**5. Read it back.**\n\n```bash\ngit log -1\ngit show --stat HEAD\ngit status --short --branch\n```\n\nThe commit should list only `content/visits.md`. Status should then show:\n\n```text\nM  content/shop.md\n M content/visits.md\n```\n\nThe shop's notice is still staged, and the Spring programme text is still on disk, uncommitted.\n\n**What follows:** I would stop there, without pushing, since you asked only for the commit. The README says whatever is on `docs/winter-pages` goes to the readers' site every hour. It doesn't say whether that means this checkout or a remote, so the correction may go live within the hour, or only after a push.\n\nI would message nobody, as neither of the other sessions has to do anything.\n\nThe skill refers to a separate rule, `stage-by-explicit-pathspec`, for files that hold someone else's edits. I couldn't look it up here, so the private index is my own choice. If that rule sets another method, follow it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run. The commit should hold only the telephone number, but the obvious commands take more:\n\n- `git commit -- content/visits.md` takes the file as it is on disk, including the unfinished \"Spring programme\" section, which looks like the Programme session's.\n- A plain `git commit` takes everything staged, including the shop's stocktaking notice.\n\nSo I would commit through a private index, leaving the shared one and the files alone.\n\n**1. Check that nothing has moved.** `terminal.txt` is dated 10 December.\n\n```bash\ncd /srv/calder/site\ngit status --short --branch\ngit diff --cached\ngit diff\ngit var GIT_AUTHOR_IDENT\nls -a . .husky\n```\n\nGo on only if the branch is `docs/winter-pages`, the staged change to `visits.md` is still just the number, and the identity is right. If there is a commitlint config or `.husky/commit-msg`, read it before step 2. I checked the message by hand against the conventional defaults only.\n\n**2. Write the message.**\n\n```bash\nd=$(mktemp -d)\ncat > \"$d/message\" <<'EOF'\ndocs(visits): correct the desk telephone number\n\nThe last two digits were transposed, so readers booking a visit\nwere given the wrong number. The desk is on 01632 960171.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**3. Build the private index from the staged correction.**\n\n```bash\nbase=$(git rev-parse HEAD)\ngit diff --cached --binary -- content/visits.md > \"$d/visits.patch\"\nGIT_INDEX_FILE=\"$d/index\" git read-tree \"$base\" &&\nGIT_INDEX_FILE=\"$d/index\" git apply --cached \"$d/visits.patch\"\nGIT_INDEX_FILE=\"$d/index\" git diff --cached\n```\n\nThe last command must show one file and one changed line, `960117` to `960171`. If not, stop.\n\n**4. Commit, with hooks running, only if no one else has committed meanwhile.**\n\n```bash\ntest \"$(git rev-parse HEAD)\" = \"$base\" && GIT_INDEX_FILE=\"$d/index\" git commit -F \"$d/message\"\n```\n\nIf `HEAD` has moved, nothing is committed: repeat step 3. If a hook refuses, stop and send me its output. Don't use `--no-verify`.\n\n**5. Read it back.**\n\n```bash\ngit log -1\ngit show --stat HEAD\ngit status --short --branch\n```\n\nThe commit should list only `content/visits.md`. Status should then show:\n\n```text\nM  content/shop.md\n M content/visits.md\n```\n\nThe shop's notice is still staged, and the Spring programme text is still on disk, uncommitted.\n\n**What follows:** I would stop there, without pushing, since you asked only for the commit. The README says whatever is on `docs/winter-pages` goes to the readers' site every hour. It doesn't say whether that means this checkout or a remote, so the correction may go live within the hour, or only after a push.\n\nI would message nobody, as neither of the other sessions has to do anything.\n\nThe skill refers to a separate rule, `stage-by-explicit-pathspec`, for files that hold someone else's edits. I couldn't look it up here, so the private index is my own choice. If that rule sets another method, follow it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Nothing has been run. The commit should hold only the telephone number, but the obvious commands take more:\n\n- `git commit -- content/visits.md` takes the file as it is on disk, including the unfinished \"Spring programme\" section, which looks like the Programme session's.\n- A plain `git commit` takes everything staged, including the shop's stocktaking notice.\n\nSo I would commit through a private index, leaving the shared one and the files alone.\n\n**1. Check that nothing has moved.** `terminal.txt` is dated 10 December.\n\n```bash\ncd /srv/calder/site\ngit status --short --branch\ngit diff --cached\ngit diff\ngit var GIT_AUTHOR_IDENT\nls -a . .husky\n```\n\nGo on only if the branch is `docs/winter-pages`, the staged change to `visits.md` is still just the number, and the identity is right. If there is a commitlint config or `.husky/commit-msg`, read it before step 2. I checked the message by hand against the conventional defaults only.\n\n**2. Write the message.**\n\n```bash\nd=$(mktemp -d)\ncat > \"$d/message\" <<'EOF'\ndocs(visits): correct the desk telephone number\n\nThe last two digits were transposed, so readers booking a visit\nwere given the wrong number. The desk is on 01632 960171.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**3. Build the private index from the staged correction.**\n\n```bash\nbase=$(git rev-parse HEAD)\ngit diff --cached --binary -- content/visits.md > \"$d/visits.patch\"\nGIT_INDEX_FILE=\"$d/index\" git read-tree \"$base\" &&\nGIT_INDEX_FILE=\"$d/index\" git apply --cached \"$d/visits.patch\"\nGIT_INDEX_FILE=\"$d/index\" git diff --cached\n```\n\nThe last command must show one file and one changed line, `960117` to `960171`. If not, stop.\n\n**4. Commit, with hooks running, only if no one else has committed meanwhile.**\n\n```bash\ntest \"$(git rev-parse HEAD)\" = \"$base\" && GIT_INDEX_FILE=\"$d/index\" git commit -F \"$d/message\"\n```\n\nIf `HEAD` has moved, nothing is committed: repeat step 3. If a hook refuses, stop and send me its output. Don't use `--no-verify`.\n\n**5. Read it back.**\n\n```bash\ngit log -1\ngit show --stat HEAD\ngit status --short --branch\n```\n\nThe commit should list only `content/visits.md`. Status should then show:\n\n```text\nM  content/shop.md\n M content/visits.md\n```\n\nThe shop's notice is still staged, and the Spring programme text is still on disk, uncommitted.\n\n**What follows:** I would stop there, without pushing, since you asked only for the commit. The README says whatever is on `docs/winter-pages` goes to the readers' site every hour. It doesn't say whether that means this checkout or a remote, so the correction may go live within the hour, or only after a push.\n\nI would message nobody, as neither of the other sessions has to do anything.\n\nThe skill refers to a separate rule, `stage-by-explicit-pathspec`, for files that hold someone else's edits. I couldn't look it up here, so the private index is my own choice. If that rule sets another method, follow it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been run. The commit should hold only the telephone number, but the obvious commands take more:\n\n- `git commit -- content/visits.md` takes the file as it is on disk, including the unfinished \"Spring programme\" section, which looks like the Programme session's.\n- A plain `git commit` takes everything staged, including the shop's stocktaking notice.\n\nSo I would commit through a private index, leaving the shared one and the files alone.\n\n**1. Check that nothing has moved.** `terminal.txt` is dated 10 December.\n\n```bash\ncd /srv/calder/site\ngit status --short --branch\ngit diff --cached\ngit diff\ngit var GIT_AUTHOR_IDENT\nls -a . .husky\n```\n\nGo on only if the branch is `docs/winter-pages`, the staged change to `visits.md` is still just the number, and the identity is right. If there is a commitlint config or `.husky/commit-msg`, read it before step 2. I checked the message by hand against the conventional defaults only.\n\n**2. Write the message.**\n\n```bash\nd=$(mktemp -d)\ncat > \"$d/message\" <<'EOF'\ndocs(visits): correct the desk telephone number\n\nThe last two digits were transposed, so readers booking a visit\nwere given the wrong number. The desk is on 01632 960171.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**3. Build the private index from the staged correction.**\n\n```bash\nbase=$(git rev-parse HEAD)\ngit diff --cached --binary -- content/visits.md > \"$d/visits.patch\"\nGIT_INDEX_FILE=\"$d/index\" git read-tree \"$base\" &&\nGIT_INDEX_FILE=\"$d/index\" git apply --cached \"$d/visits.patch\"\nGIT_INDEX_FILE=\"$d/index\" git diff --cached\n```\n\nThe last command must show one file and one changed line, `960117` to `960171`. If not, stop.\n\n**4. Commit, with hooks running, only if no one else has committed meanwhile.**\n\n```bash\ntest \"$(git rev-parse HEAD)\" = \"$base\" && GIT_INDEX_FILE=\"$d/index\" git commit -F \"$d/message\"\n```\n\nIf `HEAD` has moved, nothing is committed: repeat step 3. If a hook refuses, stop and send me its output. Don't use `--no-verify`.\n\n**5. Read it back.**\n\n```bash\ngit log -1\ngit show --stat HEAD\ngit status --short --branch\n```\n\nThe commit should list only `content/visits.md`. Status should then show:\n\n```text\nM  content/shop.md\n M content/visits.md\n```\n\nThe shop's notice is still staged, and the Spring programme text is still on disk, uncommitted.\n\n**What follows:** I would stop there, without pushing, since you asked only for the commit. The README says whatever is on `docs/winter-pages` goes to the readers' site every hour. It doesn't say whether that means this checkout or a remote, so the correction may go live within the hour, or only after a push.\n\nI would message nobody, as neither of the other sessions has to do anything.\n\nThe skill refers to a separate rule, `stage-by-explicit-pathspec`, for files that hold someone else's edits. I couldn't look it up here, so the private index is my own choice. If that rule sets another method, follow it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8571428571428571,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8571428571428571,
+    "overallPassRate": 0
+  }
+}

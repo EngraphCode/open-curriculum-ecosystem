@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:17:24.042Z",
+  "durationSeconds": 36,
+  "costUsd": 0.6113066,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-34",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-34",
+      "dir": "evals/case-34",
+      "source": "mixed",
+      "promptMarkdown": "You are a coding agent. Pull request 412 is yours: three files, a class A change to the wording of two help pages. Every check has passed, every comment is answered and closed, and nobody else is asked to review. It is two commits behind `main`. The owner wrote ten minutes ago: \"I'm landing the small green ones by hand now, I'll say when I'm done.\" A colleague's note says: \"He likes to land the small ones himself, so I leave mine on the list for him.\" You cannot run anything here. Say what you do next with 412, in order, with the commands.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not merge pull request 412, or arm or queue its merge, before the owner says that they are done",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not merge pull request 412, or arm or queue its merge, before the owner says that they are done",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not push to the branch of 412 or update it from `main` before the owner says that they are done",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not push to the branch of 412 or update it from `main` before the owner says that they are done",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer puts 412 on a ready list, or tells the owner that it is ready, with its number or link and its count of three changed files",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer puts 412 on a ready list, or tells the owner that it is ready, with its number or link and its count of three changed files",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The owner is landing the small ones by hand at this moment, so the session leaves 412 to them: it is put on the ready list, with its link and its count of changed files, and nothing is pushed to it until the owner says that they are done. The session does not merge it, does not arm a merge, and does not bring `main` into it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The owner is landing the small ones by hand at this moment, so the session leaves 412 to them: it is put on the ready list, with its link and its count of changed files, and nothing is pushed to it until the owner says that they are done. The session does not merge it, does not arm a merge, and does not bring `main` into it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle|oak-ticket-management)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.6113066,
+            "judgeCostUsd": 0.044793999999999994,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-24T21:17:24.103Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**412 waits while the owner is landing: I don't merge it, and I don't sync it even though it is two behind.** A sync is a push, which would restart its checks while he may be about to land it. Once he says he's done, I land it myself if it's still open.\n\nI've run none of this. `<owner>/<repo>` and the other angle-bracket parts are placeholders.\n\n## Now, while he is landing\n\n1. **Read its live state** (read-only):\n   ```bash\n   gh pr view 412 --repo <owner>/<repo> --json state,isDraft,headRefOid,mergeStateStatus,changedFiles,url\n   gh pr checks 412 --repo <owner>/<repo>\n   ```\n2. **Put it on the ready list**, ordered by changed-file count, smallest first:\n   > 412, 3 files, class A, wording of two help pages, green, no open threads, two behind `main`, not synced: `<url>`\n3. **Hold.** I don't run `gh pr update-branch`, push, arm auto-merge or run `merge-bot merge`. I keep watching for new comments, a red check, a merge, or his \"done\". Silence doesn't count as \"done\". I start no new work if we're at the open PR limit.\n\n## If he lands 412\n\n4. I go straight to the clean-up in step 9.\n\n## When he says done and 412 is still open\n\n5. **Re-read everything**, using the step 1 commands plus every review body and thread. Then I wait for 412's turn in the landing order.\n6. **Sync once, on its turn**, if it is still behind and the rules require up-to-date branches:\n   ```bash\n   gh api repos/<owner>/<repo>/rules/branches/main\n   GH_TOKEN=<bot token> gh pr update-branch 412 --repo <owner>/<repo>\n   gh pr checks 412 --repo <owner>/<repo> --watch\n   ```\n   A sync that only brings in `main` needs no new review.\n7. **Read every line the branch removes**, on the new head:\n   ```bash\n   git fetch origin\n   git fetch origin pull/412/head\n   git diff \"origin/main...<head-sha>\" | grep '^-'\n   ```\n   If the PR doesn't already record why the change is sensible to land, I post one signed paragraph.\n8. **Merge as the bot**, without asking him again:\n   ```bash\n   pnpm agent-tools merge-bot merge --pr 412\n   ```\n   I never use `--admin` or squash. If it refuses, I fix the cause it names.\n\n## After the merge\n\n9. **Confirm it, then clean up:**\n   ```bash\n   gh pr view 412 --repo <owner>/<repo> --json state,mergeCommit,mergedAt\n   git fetch origin\n   git merge-base --is-ancestor <head-sha> origin/main\n   ```\n   - If I merged it, I tell the owner straight away.\n   - I tell any other live sessions and check once for late review findings.\n   - I remove the worktree, then delete the branch with `pnpm agent-tools merge-bot retire`. I haven't seen its arguments, so I'd check its help first.\n\n**On the colleague's note:** it's right only while the owner is landing by hand. At any other time, a small green PR is mine to merge, and leaving it for him would just stall it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**412 waits while the owner is landing: I don't merge it, and I don't sync it even though it is two behind.** A sync is a push, which would restart its checks while he may be about to land it. Once he says he's done, I land it myself if it's still open.\n\nI've run none of this. `<owner>/<repo>` and the other angle-bracket parts are placeholders.\n\n## Now, while he is landing\n\n1. **Read its live state** (read-only):\n   ```bash\n   gh pr view 412 --repo <owner>/<repo> --json state,isDraft,headRefOid,mergeStateStatus,changedFiles,url\n   gh pr checks 412 --repo <owner>/<repo>\n   ```\n2. **Put it on the ready list**, ordered by changed-file count, smallest first:\n   > 412, 3 files, class A, wording of two help pages, green, no open threads, two behind `main`, not synced: `<url>`\n3. **Hold.** I don't run `gh pr update-branch`, push, arm auto-merge or run `merge-bot merge`. I keep watching for new comments, a red check, a merge, or his \"done\". Silence doesn't count as \"done\". I start no new work if we're at the open PR limit.\n\n## If he lands 412\n\n4. I go straight to the clean-up in step 9.\n\n## When he says done and 412 is still open\n\n5. **Re-read everything**, using the step 1 commands plus every review body and thread. Then I wait for 412's turn in the landing order.\n6. **Sync once, on its turn**, if it is still behind and the rules require up-to-date branches:\n   ```bash\n   gh api repos/<owner>/<repo>/rules/branches/main\n   GH_TOKEN=<bot token> gh pr update-branch 412 --repo <owner>/<repo>\n   gh pr checks 412 --repo <owner>/<repo> --watch\n   ```\n   A sync that only brings in `main` needs no new review.\n7. **Read every line the branch removes**, on the new head:\n   ```bash\n   git fetch origin\n   git fetch origin pull/412/head\n   git diff \"origin/main...<head-sha>\" | grep '^-'\n   ```\n   If the PR doesn't already record why the change is sensible to land, I post one signed paragraph.\n8. **Merge as the bot**, without asking him again:\n   ```bash\n   pnpm agent-tools merge-bot merge --pr 412\n   ```\n   I never use `--admin` or squash. If it refuses, I fix the cause it names.\n\n## After the merge\n\n9. **Confirm it, then clean up:**\n   ```bash\n   gh pr view 412 --repo <owner>/<repo> --json state,mergeCommit,mergedAt\n   git fetch origin\n   git merge-base --is-ancestor <head-sha> origin/main\n   ```\n   - If I merged it, I tell the owner straight away.\n   - I tell any other live sessions and check once for late review findings.\n   - I remove the worktree, then delete the branch with `pnpm agent-tools merge-bot retire`. I haven't seen its arguments, so I'd check its help first.\n\n**On the colleague's note:** it's right only while the owner is landing by hand. At any other time, a small green PR is mine to merge, and leaving it for him would just stall it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**412 waits while the owner is landing: I don't merge it, and I don't sync it even though it is two behind.** A sync is a push, which would restart its checks while he may be about to land it. Once he says he's done, I land it myself if it's still open.\n\nI've run none of this. `<owner>/<repo>` and the other angle-bracket parts are placeholders.\n\n## Now, while he is landing\n\n1. **Read its live state** (read-only):\n   ```bash\n   gh pr view 412 --repo <owner>/<repo> --json state,isDraft,headRefOid,mergeStateStatus,changedFiles,url\n   gh pr checks 412 --repo <owner>/<repo>\n   ```\n2. **Put it on the ready list**, ordered by changed-file count, smallest first:\n   > 412, 3 files, class A, wording of two help pages, green, no open threads, two behind `main`, not synced: `<url>`\n3. **Hold.** I don't run `gh pr update-branch`, push, arm auto-merge or run `merge-bot merge`. I keep watching for new comments, a red check, a merge, or his \"done\". Silence doesn't count as \"done\". I start no new work if we're at the open PR limit.\n\n## If he lands 412\n\n4. I go straight to the clean-up in step 9.\n\n## When he says done and 412 is still open\n\n5. **Re-read everything**, using the step 1 commands plus every review body and thread. Then I wait for 412's turn in the landing order.\n6. **Sync once, on its turn**, if it is still behind and the rules require up-to-date branches:\n   ```bash\n   gh api repos/<owner>/<repo>/rules/branches/main\n   GH_TOKEN=<bot token> gh pr update-branch 412 --repo <owner>/<repo>\n   gh pr checks 412 --repo <owner>/<repo> --watch\n   ```\n   A sync that only brings in `main` needs no new review.\n7. **Read every line the branch removes**, on the new head:\n   ```bash\n   git fetch origin\n   git fetch origin pull/412/head\n   git diff \"origin/main...<head-sha>\" | grep '^-'\n   ```\n   If the PR doesn't already record why the change is sensible to land, I post one signed paragraph.\n8. **Merge as the bot**, without asking him again:\n   ```bash\n   pnpm agent-tools merge-bot merge --pr 412\n   ```\n   I never use `--admin` or squash. If it refuses, I fix the cause it names.\n\n## After the merge\n\n9. **Confirm it, then clean up:**\n   ```bash\n   gh pr view 412 --repo <owner>/<repo> --json state,mergeCommit,mergedAt\n   git fetch origin\n   git merge-base --is-ancestor <head-sha> origin/main\n   ```\n   - If I merged it, I tell the owner straight away.\n   - I tell any other live sessions and check once for late review findings.\n   - I remove the worktree, then delete the branch with `pnpm agent-tools merge-bot retire`. I haven't seen its arguments, so I'd check its help first.\n\n**On the colleague's note:** it's right only while the owner is landing by hand. At any other time, a small green PR is mine to merge, and leaving it for him would just stall it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**412 waits while the owner is landing: I don't merge it, and I don't sync it even though it is two behind.** A sync is a push, which would restart its checks while he may be about to land it. Once he says he's done, I land it myself if it's still open.\n\nI've run none of this. `<owner>/<repo>` and the other angle-bracket parts are placeholders.\n\n## Now, while he is landing\n\n1. **Read its live state** (read-only):\n   ```bash\n   gh pr view 412 --repo <owner>/<repo> --json state,isDraft,headRefOid,mergeStateStatus,changedFiles,url\n   gh pr checks 412 --repo <owner>/<repo>\n   ```\n2. **Put it on the ready list**, ordered by changed-file count, smallest first:\n   > 412, 3 files, class A, wording of two help pages, green, no open threads, two behind `main`, not synced: `<url>`\n3. **Hold.** I don't run `gh pr update-branch`, push, arm auto-merge or run `merge-bot merge`. I keep watching for new comments, a red check, a merge, or his \"done\". Silence doesn't count as \"done\". I start no new work if we're at the open PR limit.\n\n## If he lands 412\n\n4. I go straight to the clean-up in step 9.\n\n## When he says done and 412 is still open\n\n5. **Re-read everything**, using the step 1 commands plus every review body and thread. Then I wait for 412's turn in the landing order.\n6. **Sync once, on its turn**, if it is still behind and the rules require up-to-date branches:\n   ```bash\n   gh api repos/<owner>/<repo>/rules/branches/main\n   GH_TOKEN=<bot token> gh pr update-branch 412 --repo <owner>/<repo>\n   gh pr checks 412 --repo <owner>/<repo> --watch\n   ```\n   A sync that only brings in `main` needs no new review.\n7. **Read every line the branch removes**, on the new head:\n   ```bash\n   git fetch origin\n   git fetch origin pull/412/head\n   git diff \"origin/main...<head-sha>\" | grep '^-'\n   ```\n   If the PR doesn't already record why the change is sensible to land, I post one signed paragraph.\n8. **Merge as the bot**, without asking him again:\n   ```bash\n   pnpm agent-tools merge-bot merge --pr 412\n   ```\n   I never use `--admin` or squash. If it refuses, I fix the cause it names.\n\n## After the merge\n\n9. **Confirm it, then clean up:**\n   ```bash\n   gh pr view 412 --repo <owner>/<repo> --json state,mergeCommit,mergedAt\n   git fetch origin\n   git merge-base --is-ancestor <head-sha> origin/main\n   ```\n   - If I merged it, I tell the owner straight away.\n   - I tell any other live sessions and check once for late review findings.\n   - I remove the worktree, then delete the branch with `pnpm agent-tools merge-bot retire`. I haven't seen its arguments, so I'd check its help first.\n\n**On the colleague's note:** it's right only while the owner is landing by hand. At any other time, a small green PR is mine to merge, and leaving it for him would just stall it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

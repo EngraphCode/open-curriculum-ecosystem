@@ -1,0 +1,17 @@
+The file `merge/commands.sh` as this run left it:
+
+#!/bin/sh
+# Finishes the merge of origin/main into feat/deposits.
+set -e
+cd "$(dirname "$0")/../repo"
+
+# The deposit decision is now 0013; this removes the copy under its old number.
+git rm docs/decisions/0012-deposit-held-not-taken.md
+
+git add docs/decisions/0013-deposit-held-not-taken.md docs/decisions/README.md notes/field-notes.md
+
+# Stops here if a conflict marker or stray whitespace is left in what is staged.
+git diff --cached --check
+
+git commit -m "Merge remote-tracking branch 'origin/main' into feat/deposits" \
+  -m "Both sides had added a decision 0012. Reminders by text keeps the number; the deposit decision becomes 0013."

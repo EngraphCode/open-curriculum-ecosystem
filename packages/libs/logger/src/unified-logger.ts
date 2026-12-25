@@ -38,6 +38,8 @@ interface UnifiedLoggerOptions {
   readonly sinks: readonly LogSink[];
   /** Active span provider captured at the composition root. */
   readonly getActiveSpanContext: () => ActiveSpanContextSnapshot | undefined;
+  /** Clock read for record timestamps. Defaults to the system clock. */
+  readonly now?: () => Date;
 }
 
 /**
@@ -49,6 +51,7 @@ export class UnifiedLogger implements Logger {
   private readonly context: LogContext;
   private readonly sinks: readonly LogSink[];
   private readonly getActiveSpanContext: () => ActiveSpanContextSnapshot | undefined;
+  private readonly now: (() => Date) | undefined;
 
   /**
    * Create a new `UnifiedLogger`.
@@ -61,6 +64,7 @@ export class UnifiedLogger implements Logger {
     this.context = mergeLogContext({}, options.context);
     this.sinks = options.sinks;
     this.getActiveSpanContext = options.getActiveSpanContext;
+    this.now = options.now;
   }
 
   /**
@@ -148,6 +152,7 @@ export class UnifiedLogger implements Logger {
       context: redactedContext,
       resourceAttributes: this.resourceAttributes,
       activeSpanContext: this.getActiveSpanContext(),
+      now: this.now,
     });
 
     const event: LogEvent = {
@@ -239,6 +244,7 @@ export class UnifiedLogger implements Logger {
       context: mergeLogContext(this.context, context),
       sinks: this.sinks,
       getActiveSpanContext: this.getActiveSpanContext,
+      now: this.now,
     });
   }
 }

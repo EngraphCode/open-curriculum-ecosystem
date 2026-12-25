@@ -4,6 +4,7 @@ type: WorkPlan
 title: Read the last line of a station file
 number: 1
 serves: 8d11d5eb-2127-48ff-a073-2301e1bcf657
+kind: bug fix
 criteria:
   - id: "#c1"
     text: The change can be seen at the desk

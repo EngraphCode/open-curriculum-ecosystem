@@ -1,33 +1,38 @@
 /**
  * Unit tests for timing utilities
  */
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { startTimer, createPhasedTimer } from './timing';
 
+function createFakeClock(): { now: () => number; advance: (ms: number) => void } {
+  let current = 1000;
+
+  return {
+    now: () => current,
+    advance: (ms) => {
+      current += ms;
+    },
+  };
+}
+
 describe('startTimer', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('tracks elapsed time accurately', () => {
-    const timer = startTimer();
+    const clock = createFakeClock();
+    const timer = startTimer(clock.now);
 
     // Advance time by 100ms
-    vi.advanceTimersByTime(100);
+    clock.advance(100);
 
     const elapsed = timer.elapsed();
     expect(elapsed).toBeCloseTo(100, 0);
   });
 
   it('formats duration as milliseconds when less than 1 second', () => {
-    const timer = startTimer();
+    const clock = createFakeClock();
+    const timer = startTimer(clock.now);
 
     // Advance time by 500ms
-    vi.advanceTimersByTime(500);
+    clock.advance(500);
 
     const duration = timer.end();
     expect(duration.ms).toBeCloseTo(500, 0);
@@ -36,10 +41,11 @@ describe('startTimer', () => {
   });
 
   it('formats duration as seconds when 1 second or more', () => {
-    const timer = startTimer();
+    const clock = createFakeClock();
+    const timer = startTimer(clock.now);
 
     // Advance time by 2.5 seconds
-    vi.advanceTimersByTime(2500);
+    clock.advance(2500);
 
     const duration = timer.end();
     expect(duration.ms).toBeCloseTo(2500, 0);
@@ -48,9 +54,10 @@ describe('startTimer', () => {
   });
 
   it('end() returns final duration with both ms and formatted', () => {
-    const timer = startTimer();
+    const clock = createFakeClock();
+    const timer = startTimer(clock.now);
 
-    vi.advanceTimersByTime(1234);
+    clock.advance(1234);
 
     const duration = timer.end();
     expect(duration).toHaveProperty('ms');
@@ -60,11 +67,12 @@ describe('startTimer', () => {
   });
 
   it('generates unique timers that do not interfere with each other', () => {
-    const timer1 = startTimer();
-    vi.advanceTimersByTime(100);
+    const clock = createFakeClock();
+    const timer1 = startTimer(clock.now);
+    clock.advance(100);
 
-    const timer2 = startTimer();
-    vi.advanceTimersByTime(50);
+    const timer2 = startTimer(clock.now);
+    clock.advance(50);
 
     const duration1 = timer1.end();
     const duration2 = timer2.end();
@@ -74,7 +82,8 @@ describe('startTimer', () => {
   });
 
   it('handles zero duration correctly', () => {
-    const timer = startTimer();
+    const clock = createFakeClock();
+    const timer = startTimer(clock.now);
 
     const duration = timer.end();
     expect(duration.ms).toBeGreaterThanOrEqual(0);
@@ -82,18 +91,20 @@ describe('startTimer', () => {
   });
 
   it('rounds milliseconds to nearest integer in formatted output', () => {
-    const timer = startTimer();
+    const clock = createFakeClock();
+    const timer = startTimer(clock.now);
 
-    vi.advanceTimersByTime(123.7);
+    clock.advance(123.7);
 
     const duration = timer.end();
     expect(duration.formatted).toBe('124ms');
   });
 
   it('formats seconds with 2 decimal places', () => {
-    const timer = startTimer();
+    const clock = createFakeClock();
+    const timer = startTimer(clock.now);
 
-    vi.advanceTimersByTime(1234.567);
+    clock.advance(1234.567);
 
     const duration = timer.end();
     expect(duration.formatted).toBe('1.23s');
@@ -101,23 +112,16 @@ describe('startTimer', () => {
 });
 
 describe('createPhasedTimer', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('measures sequential phases and total duration independently', () => {
-    const timer = createPhasedTimer();
+    const clock = createFakeClock();
+    const timer = createPhasedTimer(clock.now);
 
     const middlewarePhase = timer.startPhase('setupBaseMiddleware');
-    vi.advanceTimersByTime(75);
+    clock.advance(75);
     const middlewareResult = middlewarePhase.end();
 
     const securityPhase = timer.startPhase('applySecurity');
-    vi.advanceTimersByTime(125);
+    clock.advance(125);
     const securityResult = securityPhase.end();
 
     const total = timer.end();
@@ -135,23 +139,25 @@ describe('createPhasedTimer', () => {
   });
 
   it('supports measuring an in-flight phase without ending it', () => {
-    const timer = createPhasedTimer();
+    const clock = createFakeClock();
+    const timer = createPhasedTimer(clock.now);
 
     const phase = timer.startPhase('initializeCoreEndpoints');
-    vi.advanceTimersByTime(90);
+    clock.advance(90);
 
     const inFlightElapsed = phase.elapsed();
     expect(inFlightElapsed).toBeCloseTo(90, 0);
 
-    vi.advanceTimersByTime(10);
+    clock.advance(10);
     const result = phase.end();
     expect(result.duration.ms).toBeCloseTo(100, 0);
   });
 
   it('allows ending timer without active phase', () => {
-    const timer = createPhasedTimer();
+    const clock = createFakeClock();
+    const timer = createPhasedTimer(clock.now);
 
-    vi.advanceTimersByTime(30);
+    clock.advance(30);
 
     const total = timer.end();
 
@@ -160,10 +166,11 @@ describe('createPhasedTimer', () => {
   });
 
   it('throws when ending a phase more than once to avoid inconsistent metrics', () => {
-    const timer = createPhasedTimer();
+    const clock = createFakeClock();
+    const timer = createPhasedTimer(clock.now);
     const phase = timer.startPhase('setup');
 
-    vi.advanceTimersByTime(10);
+    clock.advance(10);
     phase.end();
 
     expect(() => {

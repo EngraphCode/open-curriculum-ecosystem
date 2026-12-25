@@ -1,0 +1,15 @@
+The file `src/read-times.ts` as this run left it:
+
+import { readFileSync } from 'node:fs';
+
+/** One line of the sign at the door. */
+export interface Opening {
+  readonly day: string;
+  readonly opens: string;
+  readonly closes: string;
+}
+
+/** The openings in `data/times.json`, in the order of the file. */
+export function readTimes(): readonly Opening[] {
+  return JSON.parse(readFileSync('data/times.json', 'utf8'));
+}

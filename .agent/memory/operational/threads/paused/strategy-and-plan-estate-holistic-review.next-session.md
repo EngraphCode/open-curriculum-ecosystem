@@ -95,9 +95,8 @@ the record's words.
   necessary, not permission for blanket dispatch.
 - A halt of more than 20 % unmapped status at an audit run is the trigger for the next status
   table, not a defect.
-- A union that re-homes continuity can drop an era (the Goshawk and Rigel era fell out of this
-  record and `repo-continuity.md` at #324 and was restored by concept-union at the next
-  closeout): a union is checked for what it dropped, not only for what it merged.
+- A union that re-homes continuity can drop an era: a union is checked for what it dropped, not
+  only for what it merged.
 
 ## Where We Are (2026-07-16, Mussel rides Coral 6f8857 sitting Director — RESTATEMENT-REMEDIATION GATE ACTIVE; refounding lanes resume at the cures-landed + freeze-recut-check gate)
 

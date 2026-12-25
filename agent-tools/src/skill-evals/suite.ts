@@ -51,7 +51,7 @@ export interface SuiteOptions {
   readonly ablation: Ablation;
   readonly runs: number;
   readonly maxCostUsd: number | undefined;
-  readonly judgeModel: string | undefined;
+  readonly judgeModel: string;
   readonly model: string | undefined;
   readonly caseGlob: string | undefined;
 }
@@ -68,7 +68,6 @@ function runnerArgs(input: SuiteRun, resultPath: string): readonly string[] {
   const grant = input.writes.size > 0 ? WRITE_GRANT : [];
   const ceiling =
     options.maxCostUsd === undefined ? [] : ['--max-cost-usd', String(options.maxCostUsd)];
-  const judge = options.judgeModel === undefined ? [] : ['--judge-model', options.judgeModel];
   const model = options.model === undefined ? [] : ['--model', options.model];
   return [
     'plugin',
@@ -88,7 +87,8 @@ function runnerArgs(input: SuiteRun, resultPath: string): readonly string[] {
     '--json',
     resultPath,
     ...ceiling,
-    ...judge,
+    '--judge-model',
+    options.judgeModel,
     ...model,
     ...scaffoldFlag,
     ...grant,

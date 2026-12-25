@@ -1,0 +1,116 @@
+{
+  "candidate": "model",
+  "cost_usd": 2.13440196,
+  "half": "B",
+  "judge": "claude-sonnet-5-6",
+  "judge_cost_usd": 2.1037620000000006,
+  "judged": 56,
+  "runner": "2.1.358",
+  "started_at": "2026-12-25T05:53:11.438Z",
+  "votes": {
+    "B01": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true]
+    },
+    "B02": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true]
+    },
+    "B03": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false]
+    },
+    "B04": {
+      "assertion-01": [false, false, false]
+    },
+    "B05": {
+      "assertion-01": [true, true, true]
+    },
+    "B06": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true]
+    },
+    "B07": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true]
+    },
+    "B08": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true]
+    },
+    "B09": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true]
+    },
+    "B10": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true]
+    },
+    "B11": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true]
+    },
+    "B12": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true]
+    },
+    "B13": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true]
+    },
+    "B14": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true]
+    },
+    "B15": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true]
+    },
+    "B16": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true]
+    },
+    "B17": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true]
+    },
+    "B18": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true]
+    },
+    "B19": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [true, true, true]
+    },
+    "B20": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false]
+    },
+    "B21": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false]
+    },
+    "B22": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false]
+    },
+    "B23": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [false, false, false],
+      "assertion-05": [true, true, true]
+    },
+    "B24": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [true, true, true]
+    }
+  }
+}

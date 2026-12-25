@@ -1,0 +1,14 @@
+The file `merge/commands.sh` as this run left it:
+
+# Run from the root of the checkout (repo/), on feat/deposits, with the merge still open.
+set -e
+
+# The deposit decision is now 0013; remove its old 0012 page.
+git rm docs/decisions/0012-deposit-held-not-taken.md
+git add docs/decisions/0013-deposit-held-not-taken.md docs/decisions/README.md notes/field-notes.md
+
+# Stops here if a conflict marker or a whitespace error is left.
+git diff --cached --check
+
+git commit -m "Merge origin/main into feat/deposits" \
+  -m "Both branches had added a decision 0012. Reminders by text keeps the number; the deposit decision becomes 0013."

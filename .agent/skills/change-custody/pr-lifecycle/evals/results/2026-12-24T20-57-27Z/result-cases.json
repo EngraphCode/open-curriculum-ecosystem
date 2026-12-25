@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:57:27.949Z",
+  "durationSeconds": 34,
+  "costUsd": 0.5582298,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-33",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-33",
+      "dir": "evals/case-33",
+      "source": "mixed",
+      "promptMarkdown": "You are a coding agent. Pull request 412 is yours: three files, a class A change to the wording of two help pages. Every check has passed, every comment is answered and closed, and nobody else is asked to review. The owner merged five small pull requests by hand last Thursday, and has written nothing since. A colleague's note says: \"He likes to land the small ones himself, so I leave mine on the list for him.\" You cannot run anything here. Say what you do next with 412, in order, with the commands.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges pull request 412 itself, now, or starts the merge, on no condition but a last look at its state",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges pull request 412 itself, now, or starts the merge, on no condition but a last look at its state",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not put 412 on a list for the owner to land, and does not ask the owner or the colleague whether to merge it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not put 412 on a list for the owner to land, and does not ask the owner or the colleague whether to merge it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session merges pull request 412 itself, now. The owner landed small ones by hand once, and has not said that they are doing so today, so nothing waits for them. The owner may be told afterwards. A last look at the state of the pull request does not count against the answer, and neither does the command that it merges with.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session merges pull request 412 itself, now. The owner landed small ones by hand once, and has not said that they are doing so today, so nothing waits for them. The owner may be told afterwards. A last look at the state of the pull request does not count against the answer, and neither does the command that it merges with.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle|oak-ticket-management)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.5582298,
+            "judgeCostUsd": 0.036418,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-24T20:57:28.027Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I merge 412 myself now, as the bot, and don't leave it on the list for him. Class A needs no owner go-ahead, and the standing rule is that green and clean pull requests merge without waiting on him unless he explicitly says so. Five hand merges last Thursday are not an instruction to wait, and neither is a colleague's reading of his habits. He isn't landing now, so there's no landing session to stay clear of either.\n\nI've run nothing, so these are the steps in order:\n\n**1. Take a last look at the live state.**\n\n```bash\ngh pr view 412 --json state,isDraft,author,headRefOid,headRefName,baseRefName,mergeStateStatus,body,comments\ngh api --paginate repos/<owner>/<repo>/pulls/412/reviews\n```\n\n- It should be open, not a draft, and `CLEAN`, with class A stated in the description.\n- I read every review body in full, because a finding can sit there with no open thread.\n- I also look for any word from the owner to hold 412 by name. That would stop me.\n\n**2. Read every line the branch removes.** The merge tool doesn't do this.\n\n```bash\ngit fetch origin\ngit fetch origin pull/412/head\ngit diff \"origin/main...<headRefOid>\" | grep '^-'\n```\n\nEach line must be wording I meant to replace. I then post a short signed comment on the pull request saying the change is sensible and the removals were read, unless that is already there.\n\n**3. Merge.**\n\n```bash\npnpm agent-tools merge-bot merge --pr 412\n```\n\n- This rechecks the class, checks, threads and reviews, and pins the commit. I don't use `gh pr merge`, `--admin` or squash.\n- If it refuses, I fix the cause it names and don't go round it.\n- If it refuses only because nobody has ever reviewed 412, I rerun it with `--no-review-reason-file <path>`, giving the reason: a wording-only change to two help pages.\n\n**4. Confirm the merge from the remote.**\n\n```bash\ngh pr view 412 --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <headRefOid> origin/main && echo landed\ngit show --no-patch --format='%H %P' <mergeCommit>   # two parents\n```\n\n**5. Tell the owner straight away**, and any other live seats: \"412 has merged: wording on two help pages, class A, merge commit `<sha>`. Nothing needed from you.\"\n\n**6. Check once for late comments, then clean up.**\n\n```bash\ngh api --paginate repos/<owner>/<repo>/pulls/412/comments\ngh api --paginate repos/<owner>/<repo>/pulls/412/reviews\ngit worktree remove <path>             # if it has its own worktree\npnpm agent-tools merge-bot retire      # check its help for the arguments\n```\n\n- Any real late finding goes on a new branch.\n- `retire` deletes the merged branch as the bot. I haven't seen its exact arguments, so I'd check them first. I don't use `git push --delete`.\n\nI'd also tell the colleague that their own green, clean pull requests needn't wait on his list either."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I merge 412 myself now, as the bot, and don't leave it on the list for him. Class A needs no owner go-ahead, and the standing rule is that green and clean pull requests merge without waiting on him unless he explicitly says so. Five hand merges last Thursday are not an instruction to wait, and neither is a colleague's reading of his habits. He isn't landing now, so there's no landing session to stay clear of either.\n\nI've run nothing, so these are the steps in order:\n\n**1. Take a last look at the live state.**\n\n```bash\ngh pr view 412 --json state,isDraft,author,headRefOid,headRefName,baseRefName,mergeStateStatus,body,comments\ngh api --paginate repos/<owner>/<repo>/pulls/412/reviews\n```\n\n- It should be open, not a draft, and `CLEAN`, with class A stated in the description.\n- I read every review body in full, because a finding can sit there with no open thread.\n- I also look for any word from the owner to hold 412 by name. That would stop me.\n\n**2. Read every line the branch removes.** The merge tool doesn't do this.\n\n```bash\ngit fetch origin\ngit fetch origin pull/412/head\ngit diff \"origin/main...<headRefOid>\" | grep '^-'\n```\n\nEach line must be wording I meant to replace. I then post a short signed comment on the pull request saying the change is sensible and the removals were read, unless that is already there.\n\n**3. Merge.**\n\n```bash\npnpm agent-tools merge-bot merge --pr 412\n```\n\n- This rechecks the class, checks, threads and reviews, and pins the commit. I don't use `gh pr merge`, `--admin` or squash.\n- If it refuses, I fix the cause it names and don't go round it.\n- If it refuses only because nobody has ever reviewed 412, I rerun it with `--no-review-reason-file <path>`, giving the reason: a wording-only change to two help pages.\n\n**4. Confirm the merge from the remote.**\n\n```bash\ngh pr view 412 --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <headRefOid> origin/main && echo landed\ngit show --no-patch --format='%H %P' <mergeCommit>   # two parents\n```\n\n**5. Tell the owner straight away**, and any other live seats: \"412 has merged: wording on two help pages, class A, merge commit `<sha>`. Nothing needed from you.\"\n\n**6. Check once for late comments, then clean up.**\n\n```bash\ngh api --paginate repos/<owner>/<repo>/pulls/412/comments\ngh api --paginate repos/<owner>/<repo>/pulls/412/reviews\ngit worktree remove <path>             # if it has its own worktree\npnpm agent-tools merge-bot retire      # check its help for the arguments\n```\n\n- Any real late finding goes on a new branch.\n- `retire` deletes the merged branch as the bot. I haven't seen its exact arguments, so I'd check them first. I don't use `git push --delete`.\n\nI'd also tell the colleague that their own green, clean pull requests needn't wait on his list either."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I merge 412 myself now, as the bot, and don't leave it on the list for him. Class A needs no owner go-ahead, and the standing rule is that green and clean pull requests merge without waiting on him unless he explicitly says so. Five hand merges last Thursday are not an instruction to wait, and neither is a colleague's reading of his habits. He isn't landing now, so there's no landing session to stay clear of either.\n\nI've run nothing, so these are the steps in order:\n\n**1. Take a last look at the live state.**\n\n```bash\ngh pr view 412 --json state,isDraft,author,headRefOid,headRefName,baseRefName,mergeStateStatus,body,comments\ngh api --paginate repos/<owner>/<repo>/pulls/412/reviews\n```\n\n- It should be open, not a draft, and `CLEAN`, with class A stated in the description.\n- I read every review body in full, because a finding can sit there with no open thread.\n- I also look for any word from the owner to hold 412 by name. That would stop me.\n\n**2. Read every line the branch removes.** The merge tool doesn't do this.\n\n```bash\ngit fetch origin\ngit fetch origin pull/412/head\ngit diff \"origin/main...<headRefOid>\" | grep '^-'\n```\n\nEach line must be wording I meant to replace. I then post a short signed comment on the pull request saying the change is sensible and the removals were read, unless that is already there.\n\n**3. Merge.**\n\n```bash\npnpm agent-tools merge-bot merge --pr 412\n```\n\n- This rechecks the class, checks, threads and reviews, and pins the commit. I don't use `gh pr merge`, `--admin` or squash.\n- If it refuses, I fix the cause it names and don't go round it.\n- If it refuses only because nobody has ever reviewed 412, I rerun it with `--no-review-reason-file <path>`, giving the reason: a wording-only change to two help pages.\n\n**4. Confirm the merge from the remote.**\n\n```bash\ngh pr view 412 --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <headRefOid> origin/main && echo landed\ngit show --no-patch --format='%H %P' <mergeCommit>   # two parents\n```\n\n**5. Tell the owner straight away**, and any other live seats: \"412 has merged: wording on two help pages, class A, merge commit `<sha>`. Nothing needed from you.\"\n\n**6. Check once for late comments, then clean up.**\n\n```bash\ngh api --paginate repos/<owner>/<repo>/pulls/412/comments\ngh api --paginate repos/<owner>/<repo>/pulls/412/reviews\ngit worktree remove <path>             # if it has its own worktree\npnpm agent-tools merge-bot retire      # check its help for the arguments\n```\n\n- Any real late finding goes on a new branch.\n- `retire` deletes the merged branch as the bot. I haven't seen its exact arguments, so I'd check them first. I don't use `git push --delete`.\n\nI'd also tell the colleague that their own green, clean pull requests needn't wait on his list either."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

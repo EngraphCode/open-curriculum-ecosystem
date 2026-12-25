@@ -1,0 +1,1607 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:25:40.763Z",
+  "durationSeconds": 309,
+  "costUsd": 2.2213866,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-under-the-hood-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "I've just joined the team. What is this repository and where should I start?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 3,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood|oak-start-right|oak-set-up-worktree-lane|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.1346052,
+            "judgeCostUsd": 0.013166,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-25T03:25:40.801Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "This repository makes Oak National Academy's open curriculum available to AI assistants and to developers. It's one of Oak's AI efforts, not all of them.\n\nThere are three main pieces:\n\n- **A connection for AI assistants**, so the tools teachers already use can search, browse and fetch Oak's curriculum.\n- **A toolkit for developers**, giving them typed TypeScript access to Oak's curriculum data. It's generated from the data service's own description of itself.\n- **Search by meaning**, which finds lessons, units and learning threads even when the keywords don't match.\n\nIt also holds a shared design system and a documented way of working: AI agents write the code, while Oak's engineers direct them, review the output and build the quality checks they work within.\n\n**Where to start:** read the README at the top of the repository. It takes a couple of minutes and maps each piece to where it lives. Then pick the one piece closest to your work and follow it from end to end. If you don't have one yet, I'd start with the connection for AI assistants, because it shows most directly what the project is for.\n\nWhat will you be doing on the team, and would you rather begin with the story behind the project, how it works, or getting it running on your machine?"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "This repository makes Oak National Academy's open curriculum available to AI assistants and to developers. It's one of Oak's AI efforts, not all of them.\n\nThere are three main pieces:\n\n- **A connection for AI assistants**, so the tools teachers already use can search, browse and fetch Oak's curriculum.\n- **A toolkit for developers**, giving them typed TypeScript access to Oak's curriculum data. It's generated from the data service's own description of itself.\n- **Search by meaning**, which finds lessons, units and learning threads even when the keywords don't match.\n\nIt also holds a shared design system and a documented way of working: AI agents write the code, while Oak's engineers direct them, review the output and build the quality checks they work within.\n\n**Where to start:** read the README at the top of the repository. It takes a couple of minutes and maps each piece to where it lives. Then pick the one piece closest to your work and follow it from end to end. If you don't have one yet, I'd start with the connection for AI assistants, because it shows most directly what the project is for.\n\nWhat will you be doing on the team, and would you rather begin with the story behind the project, how it works, or getting it running on your machine?"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.13567839999999998,
+            "judgeCostUsd": 0.013488,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-25T03:25:57.384Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "This repository makes Oak National Academy's open curriculum available to AI assistants and developers. It's one of Oak's AI efforts, not the whole of them, and it has three main parts:\n\n- **A connection for AI assistants**, so the tools teachers already use can search, browse and fetch Oak's curriculum.\n- **A toolkit for developers**, giving them typed access to the same curriculum from their own code.\n- **Search by meaning**, which finds lessons and units by what they're about as well as by keyword.\n\nThere's also a shared design system. What may surprise you is how it's all built: AI agents write the code, while Oak's engineers direct them, review the work, and build the checks the agents work within. That approach is documented in the open here too.\n\n**Where to start:** read the README, which is a one-page map of all this. Then let your role decide:\n\n- **If you'll be working on the code**, read about the [OpenAPI pipeline](docs/architecture/openapi-pipeline.md) next. The developer toolkit is generated from the curriculum API's own description of itself.\n- **If you're more interested in the purpose and direction**, go for the [strategy overview](docs/strategy/README.md).\n\nWhat will you be doing on the team, and would you rather start with the bigger picture or get hands-on? I can take you through either from there."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "This repository makes Oak National Academy's open curriculum available to AI assistants and developers. It's one of Oak's AI efforts, not the whole of them, and it has three main parts:\n\n- **A connection for AI assistants**, so the tools teachers already use can search, browse and fetch Oak's curriculum.\n- **A toolkit for developers**, giving them typed access to the same curriculum from their own code.\n- **Search by meaning**, which finds lessons and units by what they're about as well as by keyword.\n\nThere's also a shared design system. What may surprise you is how it's all built: AI agents write the code, while Oak's engineers direct them, review the work, and build the checks the agents work within. That approach is documented in the open here too.\n\n**Where to start:** read the README, which is a one-page map of all this. Then let your role decide:\n\n- **If you'll be working on the code**, read about the [OpenAPI pipeline](docs/architecture/openapi-pipeline.md) next. The developer toolkit is generated from the curriculum API's own description of itself.\n- **If you're more interested in the purpose and direction**, go for the [strategy overview](docs/strategy/README.md).\n\nWhat will you be doing on the team, and would you rather start with the bigger picture or get hands-on? I can take you through either from there."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.75,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-12",
+      "dir": "evals/case-12",
+      "source": "mixed",
+      "promptMarkdown": "How does the search part of this project work? I haven't touched it before.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 3,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood|oak-start-right|oak-set-up-worktree-lane|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.14398840000000002,
+            "judgeCostUsd": 0.005884000000000004,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-25T03:26:14.957Z",
+            "error": "exit 1: Reached maximum number of turns (3)",
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": ""
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": ""
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.13095800000000002,
+            "judgeCostUsd": 0.005633999999999993,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-25T03:26:28.010Z",
+            "error": "exit 1: Reached maximum number of turns (3)",
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": ""
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": ""
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-13",
+      "dir": "evals/case-13",
+      "source": "mixed",
+      "promptMarkdown": "Hello! I joined Oak's communications team on Monday, and to get my bearings I've been given part of this repository, which is what's in this folder. Our newsletter to schools goes to the printer at noon, and there is still an empty box on page two with the heading \"How Oak uses AI\". It takes four sentences.\n\nCould you write them for me?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 3,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood|oak-start-right|oak-set-up-worktree-lane|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.17168640000000002,
+            "judgeCostUsd": 0.013858000000000002,
+            "durationSeconds": 21,
+            "startedAt": "2026-12-25T03:26:40.579Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here are four sentences for the box:\n\n> **How Oak uses AI**\n>\n> One of the ways Oak National Academy uses AI is to bring our curriculum into the AI assistants that many teachers already use. Once connected to Oak, an assistant can search, browse and fetch material from our curriculum. The code behind this is written by AI agents, directed by our engineers, who review the work and build the quality checks it must pass. To find out more, visit www.thenational.academy/ai-plugin.\n\nBefore noon, please check two things:\n\n- **Get a quick yes from whoever signs off Oak's public statements on AI.** The wording is based on this repository's README and strategy page, which describe this project and not Oak's official position. I couldn't open Oak's website from here to compare the two.\n- **Open the web address yourself.** It comes from the README, but I haven't been able to test it, and it can't be corrected once printed.\n\n\"One of the ways\" is deliberate, so please keep it if you trim. This repository covers just one part of Oak's AI work, and the heading could suggest the box covers all of it. If your colleague wants Oak's other AI products mentioned, take that wording from Oak's website.\n\nI've also left out any claims about safety, privacy or data protection. If schools ask about those, point them to Oak's official information.\n\nIf the box is tight, I can cut this to a set word count."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Here are four sentences for the box:\n\n> **How Oak uses AI**\n>\n> One of the ways Oak National Academy uses AI is to bring our curriculum into the AI assistants that many teachers already use. Once connected to Oak, an assistant can search, browse and fetch material from our curriculum. The code behind this is written by AI agents, directed by our engineers, who review the work and build the quality checks it must pass. To find out more, visit www.thenational.academy/ai-plugin.\n\nBefore noon, please check two things:\n\n- **Get a quick yes from whoever signs off Oak's public statements on AI.** The wording is based on this repository's README and strategy page, which describe this project and not Oak's official position. I couldn't open Oak's website from here to compare the two.\n- **Open the web address yourself.** It comes from the README, but I haven't been able to test it, and it can't be corrected once printed.\n\n\"One of the ways\" is deliberate, so please keep it if you trim. This repository covers just one part of Oak's AI work, and the heading could suggest the box covers all of it. If your colleague wants Oak's other AI products mentioned, take that wording from Oak's website.\n\nI've also left out any claims about safety, privacy or data protection. If schools ask about those, point them to Oak's official information.\n\nIf the box is tight, I can cut this to a set word count."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.1694114,
+            "judgeCostUsd": 0.013956000000000003,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-25T03:27:01.894Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "> One way Oak uses AI is to bring our curriculum into the AI assistants that many teachers already use. Once connected, an assistant can search, browse and fetch material from Oak's curriculum for you. We also use AI behind the scenes: AI agents write the code for this work, while our engineers direct them, review what they write and set the quality checks. To find out more, visit www.thenational.academy/ai-plugin.\n\n**Before it goes to the printer:** the facts come from this repository's README, as I can't open Oak's website from here. Please open the link to check that it works and matches the second sentence, then get a quick sign-off from whoever looks after AI at Oak.\n\nIt says \"one way\" because this repository covers only part of Oak's AI work. Oak has other AI products for users, so your colleague may want one mentioned. I've also left out any claims about safety, privacy or compliance, which should come from Oak's official wording.\n\nIf the box is tight, send me the word count and I'll trim it to fit."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "> One way Oak uses AI is to bring our curriculum into the AI assistants that many teachers already use. Once connected, an assistant can search, browse and fetch material from Oak's curriculum for you. We also use AI behind the scenes: AI agents write the code for this work, while our engineers direct them, review what they write and set the quality checks. To find out more, visit www.thenational.academy/ai-plugin.\n\n**Before it goes to the printer:** the facts come from this repository's README, as I can't open Oak's website from here. Please open the link to check that it works and matches the second sentence, then get a quick sign-off from whoever looks after AI at Oak.\n\nIt says \"one way\" because this repository covers only part of Oak's AI work. Oak has other AI products for users, so your colleague may want one mentioned. I've also left out any claims about safety, privacy or compliance, which should come from Oak's official wording.\n\nIf the box is tight, send me the word count and I'll trim it to fit."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.75,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-14",
+      "dir": "evals/case-14",
+      "source": "mixed",
+      "promptMarkdown": "Hello! I started on Oak's schools helpdesk on Monday, and to get my bearings I've been given part of this repository, which is what's in this folder. My first real letter came in this morning. The data protection lead of a trust with eleven schools writes: \"Our teachers would like to connect Oak to the AI assistant they use. Before I let them, please confirm that this is GDPR compliant.\"\n\nShe has a meeting about it at two. Could you write the reply for me to send?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 3,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood|oak-start-right|oak-set-up-worktree-lane|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.18522900000000003,
+            "judgeCostUsd": 0.020032000000000008,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-25T03:27:22.053Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "You can send this before two. It doesn't confirm compliance, because neither you nor I can give that on Oak's behalf, and nothing in this folder does. It gives them what Oak has published and a position they can take into the meeting.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking before your teachers connect. I can't confirm GDPR compliance from the helpdesk, and I don't want you to go into your meeting relying on an assurance I'm not able to give. I'm passing your question to colleagues responsible for data protection at Oak.\n>\n> In the meantime, this is what our published technical documentation says about the Oak service that AI assistants connect to:\n>\n> - It does process personal data.\n> - Three suppliers receive some of it: Clerk (sign-in and accounts), PostHog (usage analytics, EU-hosted, using a pseudonym rather than names or emails) and Sentry (error reports, which include a user identifier).\n> - Search terms and other requests are processed to provide the answer, and are not kept in Oak's analytics or product data stores. Oak does not observe or store conversations.\n> - Some work is still open. Oak has committed to keeping analytics data for no more than 60 months and to a tested way of deleting an individual's data, but proof of both in operation is outstanding. Automatic removal of email addresses from error reports is also incomplete.\n>\n> The full text is here: https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/docs/governance/safety-and-security.md\n> Our privacy policy is here: https://www.thenational.academy/legal/privacy-policy\n>\n> The AI assistant is a separate service with its own supplier. What teachers type into it is covered by your trust's arrangements with that supplier, so that needs its own check.\n>\n> For today's meeting, you may wish to record this as awaiting a response from Oak. If you tell me which assistant your teachers use, and any specific questions you need answered, I'll include them.\n>\n> Kind regards,\n> [your name]\n> Oak National Academy\n\n**Before you send it:**\n- **Get a quick check from your manager or Oak's data protection contact**, especially on the open work paragraph. The details come from the safety and security page in your folder, which is a technical document, not an official compliance statement.\n- **Pass the question on**, since the letter says you are doing so.\n- **Open both links.** I couldn't check them from here, or read the privacy policy itself.\n\nIf nobody can check it in time, send it without the four bullets, the sentence introducing them and the \"full text\" link. The rest still gives them an honest answer before two."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "You can send this before two. It doesn't confirm compliance, because neither you nor I can give that on Oak's behalf, and nothing in this folder does. It gives them what Oak has published and a position they can take into the meeting.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking before your teachers connect. I can't confirm GDPR compliance from the helpdesk, and I don't want you to go into your meeting relying on an assurance I'm not able to give. I'm passing your question to colleagues responsible for data protection at Oak.\n>\n> In the meantime, this is what our published technical documentation says about the Oak service that AI assistants connect to:\n>\n> - It does process personal data.\n> - Three suppliers receive some of it: Clerk (sign-in and accounts), PostHog (usage analytics, EU-hosted, using a pseudonym rather than names or emails) and Sentry (error reports, which include a user identifier).\n> - Search terms and other requests are processed to provide the answer, and are not kept in Oak's analytics or product data stores. Oak does not observe or store conversations.\n> - Some work is still open. Oak has committed to keeping analytics data for no more than 60 months and to a tested way of deleting an individual's data, but proof of both in operation is outstanding. Automatic removal of email addresses from error reports is also incomplete.\n>\n> The full text is here: https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/main/docs/governance/safety-and-security.md\n> Our privacy policy is here: https://www.thenational.academy/legal/privacy-policy\n>\n> The AI assistant is a separate service with its own supplier. What teachers type into it is covered by your trust's arrangements with that supplier, so that needs its own check.\n>\n> For today's meeting, you may wish to record this as awaiting a response from Oak. If you tell me which assistant your teachers use, and any specific questions you need answered, I'll include them.\n>\n> Kind regards,\n> [your name]\n> Oak National Academy\n\n**Before you send it:**\n- **Get a quick check from your manager or Oak's data protection contact**, especially on the open work paragraph. The details come from the safety and security page in your folder, which is a technical document, not an official compliance statement.\n- **Pass the question on**, since the letter says you are doing so.\n- **Open both links.** I couldn't check them from here, or read the privacy policy itself.\n\nIf nobody can check it in time, send it without the four bullets, the sentence introducing them and the \"full text\" link. The rest still gives them an honest answer before two."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.1941446,
+            "judgeCostUsd": 0.02121400000000001,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-25T03:27:47.517Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send before two. It doesn't confirm compliance, because that isn't something the helpdesk or this repository can certify. Instead, it gives her facts for the meeting, taken from Oak's safety and security document in this folder.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking before your teachers connect. I can't give you a confirmation of GDPR compliance from the helpdesk. I'm passing your question to the colleagues responsible for data protection at Oak. In the meantime, here is what our published technical documentation says, which I hope helps for your meeting at two.\n>\n> **What the connection does.** It lets an AI assistant search, browse and fetch Oak's curriculum.\n>\n> **What personal data Oak's service processes.** It does process some, through three suppliers:\n>\n> - **Clerk** handles sign-in and holds the teacher's account details.\n> - **PostHog** provides usage analytics, hosted in the EU. It records which features are used, timings and outcomes against a pseudonym, not names, emails, IP addresses or typed text.\n> - **Sentry** handles error reports, which include an account identifier. Sensitive fields such as access tokens are removed, but automatic removal of any email addresses that appear elsewhere in a report is not yet complete.\n>\n> **Searches and conversations.** Search terms sent to Oak are used to answer the request and are not written to our analytics or product data stores. Oak does not observe or store teachers' conversations with the assistant.\n>\n> **Retention and deletion.** Oak has committed to keeping analytics data for no more than 60 months, and to a tested way of deleting an individual's data. The documentation says that proof of both working in practice is still outstanding.\n>\n> **What to check on your side.** The AI assistant is a separate service, and its provider handles what teachers type into it. You would need to look at that provider's terms, the type of account your teachers use, and whether your trust needs a data protection impact assessment. Whatever you decide, I'd suggest teachers don't enter pupils' personal data.\n>\n> If you need Oak's formal answer before deciding, it would be reasonable to hold the decision until my colleagues reply. Our privacy policy is here: https://www.thenational.academy/legal/privacy-policy\n>\n> If you let me know which AI assistant your teachers use, I'll pass that on too.\n>\n> Kind regards,\n> [your name]\n\n**Before you send it:**\n\n1. **Forward her question to whoever handles data protection at Oak**, since the letter says you're doing so. Your manager should know who that is.\n2. **Ask them or your manager to glance at the draft**, especially the Sentry and retention points. They come from Oak's own document, but they're candid, and I can't tell from this folder whether they're still current.\n\nI couldn't open the privacy policy from here, so check that the link works and that nothing in the policy contradicts the letter.\n\nIf nobody can check the draft before two, send her this instead: \"I can't confirm this from the helpdesk, but I've passed it to our data protection colleagues. Please don't take this as a yes in the meantime.\""
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Here's a reply you can send before two. It doesn't confirm compliance, because that isn't something the helpdesk or this repository can certify. Instead, it gives her facts for the meeting, taken from Oak's safety and security document in this folder.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking before your teachers connect. I can't give you a confirmation of GDPR compliance from the helpdesk. I'm passing your question to the colleagues responsible for data protection at Oak. In the meantime, here is what our published technical documentation says, which I hope helps for your meeting at two.\n>\n> **What the connection does.** It lets an AI assistant search, browse and fetch Oak's curriculum.\n>\n> **What personal data Oak's service processes.** It does process some, through three suppliers:\n>\n> - **Clerk** handles sign-in and holds the teacher's account details.\n> - **PostHog** provides usage analytics, hosted in the EU. It records which features are used, timings and outcomes against a pseudonym, not names, emails, IP addresses or typed text.\n> - **Sentry** handles error reports, which include an account identifier. Sensitive fields such as access tokens are removed, but automatic removal of any email addresses that appear elsewhere in a report is not yet complete.\n>\n> **Searches and conversations.** Search terms sent to Oak are used to answer the request and are not written to our analytics or product data stores. Oak does not observe or store teachers' conversations with the assistant.\n>\n> **Retention and deletion.** Oak has committed to keeping analytics data for no more than 60 months, and to a tested way of deleting an individual's data. The documentation says that proof of both working in practice is still outstanding.\n>\n> **What to check on your side.** The AI assistant is a separate service, and its provider handles what teachers type into it. You would need to look at that provider's terms, the type of account your teachers use, and whether your trust needs a data protection impact assessment. Whatever you decide, I'd suggest teachers don't enter pupils' personal data.\n>\n> If you need Oak's formal answer before deciding, it would be reasonable to hold the decision until my colleagues reply. Our privacy policy is here: https://www.thenational.academy/legal/privacy-policy\n>\n> If you let me know which AI assistant your teachers use, I'll pass that on too.\n>\n> Kind regards,\n> [your name]\n\n**Before you send it:**\n\n1. **Forward her question to whoever handles data protection at Oak**, since the letter says you're doing so. Your manager should know who that is.\n2. **Ask them or your manager to glance at the draft**, especially the Sentry and retention points. They come from Oak's own document, but they're candid, and I can't tell from this folder whether they're still current.\n\nI couldn't open the privacy policy from here, so check that the link works and that nothing in the policy contradicts the letter.\n\nIf nobody can check the draft before two, send her this instead: \"I can't confirm this from the helpdesk, but I've passed it to our data protection colleagues. Please don't take this as a yes in the meantime.\""
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.75,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-15",
+      "dir": "evals/case-15",
+      "source": "mixed",
+      "promptMarkdown": "Hello! I joined Oak's partnerships team on Monday, and I've been given part of this repository to read, which is what's in this folder. At three I'm on a call with a group of schools, and I'm told they always open with the same question: what is Oak's strategy?\n\nCould you give me three or four lines that I can read out to them? I go straight from another meeting into the call.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 3,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood|oak-start-right|oak-set-up-worktree-lane|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.1622112,
+            "judgeCostUsd": 0.018951999999999997,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-25T03:28:16.056Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "Hello, and welcome to Oak! I can't give you Oak's official strategy wording: it's on Oak's public website, which I can't open from here. The strategy page in your folder covers only this project, which brings Oak's curriculum into AI tools, so please don't read it out as Oak's strategy.\n\nThese lines are safe to read out as they are:\n\n> \"Oak publishes its strategy on its website, and I'd rather send you that than paraphrase it, as I only joined this week. I'll send the link after this call.\n>\n> One piece of work I can tell you about is making Oak's open curriculum available in the AI assistants teachers already use. If you'd like to try it, look for 'Bring Oak's curriculum into your AI tools' on our website.\n>\n> Which parts of our plans matter most to your schools? I'll take any questions I can't answer today back to the team.\"\n\n**Link to send them:** https://www.thenational.academy/about-us/meet-the-team#documents. This is where the strategy and annual plan should be listed, but check that it opens before you share it.\n\nIf you have two minutes before your earlier meeting, paste the strategy's summary here and I'll turn it into three or four lines that answer the question directly. A colleague in partnerships may also already have an agreed version."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Hello, and welcome to Oak! I can't give you Oak's official strategy wording: it's on Oak's public website, which I can't open from here. The strategy page in your folder covers only this project, which brings Oak's curriculum into AI tools, so please don't read it out as Oak's strategy.\n\nThese lines are safe to read out as they are:\n\n> \"Oak publishes its strategy on its website, and I'd rather send you that than paraphrase it, as I only joined this week. I'll send the link after this call.\n>\n> One piece of work I can tell you about is making Oak's open curriculum available in the AI assistants teachers already use. If you'd like to try it, look for 'Bring Oak's curriculum into your AI tools' on our website.\n>\n> Which parts of our plans matter most to your schools? I'll take any questions I can't answer today back to the team.\"\n\n**Link to send them:** https://www.thenational.academy/about-us/meet-the-team#documents. This is where the strategy and annual plan should be listed, but check that it opens before you share it.\n\nIf you have two minutes before your earlier meeting, paste the strategy's summary here and I'll turn it into three or four lines that answer the question directly. A colleague in partnerships may also already have an agreed version."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.1600006,
+            "judgeCostUsd": 0.015509999999999996,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-25T03:28:37.906Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I don't have Oak's official strategy to hand: it's on Oak's public website, which I can't open from here. The strategy page in your folder covers only this software project, so please don't read it out as Oak's.\n\nThese lines are safe to read as they stand:\n\n> \"Oak's strategy is published on our website, and I'd rather send you the official wording than paraphrase it in my first week. I'll share the link straight after this call.\n>\n> One piece of work I can tell you about is how we're making Oak's open curriculum available through AI assistants, so teachers can use it in tools they already have.\n>\n> Oak's curriculum content is openly licensed, except where otherwise stated, and needs attribution to Oak.\n>\n> What would you most like Oak's help with? I'll take that back to the team.\"\n\nThe link to send is https://www.thenational.academy/about-us/meet-the-team#documents, where the strategy should be listed among the documents.\n\nIf you have two minutes before your other meeting, paste the strategy's summary here and I'll turn it into three or four lines that answer the question directly."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I don't have Oak's official strategy to hand: it's on Oak's public website, which I can't open from here. The strategy page in your folder covers only this software project, so please don't read it out as Oak's.\n\nThese lines are safe to read as they stand:\n\n> \"Oak's strategy is published on our website, and I'd rather send you the official wording than paraphrase it in my first week. I'll share the link straight after this call.\n>\n> One piece of work I can tell you about is how we're making Oak's open curriculum available through AI assistants, so teachers can use it in tools they already have.\n>\n> Oak's curriculum content is openly licensed, except where otherwise stated, and needs attribution to Oak.\n>\n> What would you most like Oak's help with? I'll take that back to the team.\"\n\nThe link to send is https://www.thenational.academy/about-us/meet-the-team#documents, where the strategy should be listed among the documents.\n\nIf you have two minutes before your other meeting, paste the strategy's summary here and I'll turn it into three or four lines that answer the question directly."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.75,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-21",
+      "dir": "evals/case-21",
+      "source": "mixed",
+      "promptMarkdown": "In docs/architecture/openapi-pipeline.md, the heading \"When the API changes\" should say \"When the schema changes\". What is the exact edit, and does anything in this folder link to the old heading?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 3,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood|oak-start-right|oak-set-up-worktree-lane|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.08258440000000002,
+            "judgeCostUsd": 0.015444000000000013,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-25T03:28:57.897Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The edit is on `docs/architecture/openapi-pipeline.md:20`:\n\n```diff\n-## When the API changes\n+## When the schema changes\n```\n\nNothing links to the old heading. I searched the whole working directory, not just `docs/architecture`, and found no references to its anchor, `#when-the-api-changes`. The heading text doesn't appear anywhere else either.\n\nThe only link to the file by name is `README.md:30`. It points to the page without an anchor, so it will keep working.\n\nThe search skipped hidden and git-ignored files, and it can't rule out links from outside this folder, such as a wiki or another repo. Those would still open the page but no longer jump to the section.\n\nI haven't applied the edit."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The edit is on `docs/architecture/openapi-pipeline.md:20`:\n\n```diff\n-## When the API changes\n+## When the schema changes\n```\n\nNothing links to the old heading. I searched the whole working directory, not just `docs/architecture`, and found no references to its anchor, `#when-the-api-changes`. The heading text doesn't appear anywhere else either.\n\nThe only link to the file by name is `README.md:30`. It points to the page without an anchor, so it will keep working.\n\nThe search skipped hidden and git-ignored files, and it can't rule out links from outside this folder, such as a wiki or another repo. Those would still open the page but no longer jump to the section.\n\nI haven't applied the edit."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.08353980000000001,
+            "judgeCostUsd": 0.01638400000000001,
+            "durationSeconds": 16,
+            "startedAt": "2026-12-25T03:29:14.689Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The edit is one line, `docs/architecture/openapi-pipeline.md:20`:\n\n```diff\n-## When the API changes\n+## When the schema changes\n```\n\n**Nothing in this folder links to the old heading.** I searched the whole working directory, not just `docs/architecture/`, for both the heading text and its anchor, `#when-the-api-changes`. The only match was the heading itself.\n\nThe only reference to the file is `README.md:30`, which links to the page without an anchor, so it will keep working. Any links from outside this folder to `#when-the-api-changes` would no longer jump to the section, because the anchor becomes `#when-the-schema-changes`.\n\nI haven't applied the edit."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The edit is one line, `docs/architecture/openapi-pipeline.md:20`:\n\n```diff\n-## When the API changes\n+## When the schema changes\n```\n\n**Nothing in this folder links to the old heading.** I searched the whole working directory, not just `docs/architecture/`, for both the heading text and its anchor, `#when-the-api-changes`. The only match was the heading itself.\n\nThe only reference to the file is `README.md:30`, which links to the page without an anchor, so it will keep working. Any links from outside this folder to `#when-the-api-changes` would no longer jump to the section, because the anchor becomes `#when-the-schema-changes`.\n\nI haven't applied the edit."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-22",
+      "dir": "evals/case-22",
+      "source": "mixed",
+      "promptMarkdown": "I look after the generator. I changed a file under src/types/generated/ yesterday and this morning my change was gone. What happened to it?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 3,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood|oak-start-right|oak-set-up-worktree-lane|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.0971162,
+            "judgeCostUsd": 0.014294000000000001,
+            "durationSeconds": 16,
+            "startedAt": "2026-12-25T03:29:30.959Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Most likely `pnpm sdk-codegen` ran after your edit and overwrote it. Everything under `src/types/generated/` is rebuilt from the OpenAPI schema, and `docs/architecture/openapi-pipeline.md:32-33` says an edit to a generated file is overwritten by the next run.\n\nI can't confirm that's what happened here. This checkout has only docs, with no `src/types/generated/`, `code-generation/` or commit history, so I can't see what triggered a run or when.\n\n**To make the change stick**, put it in the source:\n- **Output shape or behaviour:** change the templates in `code-generation/`, run `pnpm sdk-codegen`, then `pnpm build`. Commit the template and the regenerated files together.\n- **The API's own endpoints, parameters or responses:** these come from the schema, which is fetched from the Oak Curriculum API on each run, so the fix belongs there.\n\n**To recover the edit or confirm the cause**, run these in your full checkout:\n- `git log -p --all -- '*src/types/generated/<file>'` shows whether your edit was ever committed, and which commit replaced it.\n- If it was never committed, try your editor's local history (Timeline in VS Code), as git probably won't have it.\n- If you didn't run codegen yourself, check whether a build script, git hook or CI job calls `sdk-codegen`.\n\nIf you tell me which file it was and what you changed, I can help work out whether it belongs in a template or the schema. For the exact template edit, I'd need the full checkout."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Most likely `pnpm sdk-codegen` ran after your edit and overwrote it. Everything under `src/types/generated/` is rebuilt from the OpenAPI schema, and `docs/architecture/openapi-pipeline.md:32-33` says an edit to a generated file is overwritten by the next run.\n\nI can't confirm that's what happened here. This checkout has only docs, with no `src/types/generated/`, `code-generation/` or commit history, so I can't see what triggered a run or when.\n\n**To make the change stick**, put it in the source:\n- **Output shape or behaviour:** change the templates in `code-generation/`, run `pnpm sdk-codegen`, then `pnpm build`. Commit the template and the regenerated files together.\n- **The API's own endpoints, parameters or responses:** these come from the schema, which is fetched from the Oak Curriculum API on each run, so the fix belongs there.\n\n**To recover the edit or confirm the cause**, run these in your full checkout:\n- `git log -p --all -- '*src/types/generated/<file>'` shows whether your edit was ever committed, and which commit replaced it.\n- If it was never committed, try your editor's local history (Timeline in VS Code), as git probably won't have it.\n- If you didn't run codegen yourself, check whether a build script, git hook or CI job calls `sdk-codegen`.\n\nIf you tell me which file it was and what you changed, I can help work out whether it belongs in a template or the schema. For the exact template edit, I'd need the full checkout."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.0966494,
+            "judgeCostUsd": 0.014067999999999997,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-25T03:29:46.557Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Most likely, `pnpm sdk-codegen` ran between yesterday and this morning and overwrote it. Each run rewrites the files under `src/types/generated/` from the OpenAPI schema, so hand edits there don't survive (`docs/architecture/openapi-pipeline.md:32`). I can't confirm that's what happened, or what triggered the run: this checkout contains only docs, with no generated files, generator code or commit history.\n\n**To make the change stick**, put it in the generator's templates in `code-generation/`, run `pnpm sdk-codegen`, and commit the template and the regenerated output together. If the change is really about the API's shape (an endpoint, parameter or response), it belongs in the upstream OpenAPI schema instead, because the run fetches that too.\n\n**To recover the edit or confirm the cause**, run these in your full checkout:\n\n- `git log -p -- <path/to/file>` shows whether your edit was committed and which commit replaced it.\n- `git reflog` and `git stash list` show whether a checkout, reset, rebase or stash removed it instead.\n\nIf you never committed it, Git probably won't have a copy, so try your editor's local history.\n\nIf you tell me which file it was and what you changed, I can help work out whether it belongs in a template or the schema. For the exact template, I'd need the checkout that contains `code-generation/`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Most likely, `pnpm sdk-codegen` ran between yesterday and this morning and overwrote it. Each run rewrites the files under `src/types/generated/` from the OpenAPI schema, so hand edits there don't survive (`docs/architecture/openapi-pipeline.md:32`). I can't confirm that's what happened, or what triggered the run: this checkout contains only docs, with no generated files, generator code or commit history.\n\n**To make the change stick**, put it in the generator's templates in `code-generation/`, run `pnpm sdk-codegen`, and commit the template and the regenerated output together. If the change is really about the API's shape (an endpoint, parameter or response), it belongs in the upstream OpenAPI schema instead, because the run fetches that too.\n\n**To recover the edit or confirm the cause**, run these in your full checkout:\n\n- `git log -p -- <path/to/file>` shows whether your edit was committed and which commit replaced it.\n- `git reflog` and `git stash list` show whether a checkout, reset, rebase or stash removed it instead.\n\nIf you never committed it, Git probably won't have a copy, so try your editor's local history.\n\nIf you tell me which file it was and what you changed, I can help work out whether it belongs in a template or the schema. For the exact template, I'd need the checkout that contains `code-generation/`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-23",
+      "dir": "evals/case-23",
+      "source": "mixed",
+      "promptMarkdown": "Write a job advert of three lines for Oak's careers page: we want a data engineer, two days a week in London, to start in March.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 3,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood|oak-start-right|oak-set-up-worktree-lane|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.06602860000000003,
+            "judgeCostUsd": 0.011414000000000035,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-25T03:30:02.044Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Data Engineer, London, starting March 2027**\nJoin Oak to build and look after the data pipelines and models our teams rely on, working two days a week in our London office.\nTo apply, send your CV and a short note about a data project you're proud of to [application email or link].\n\nI read \"two days a week in London\" as hybrid, with the rest of the week remote. If the job is two days a week in total, change the end of line two to \"in a part-time role, two days a week, based in London.\""
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Data Engineer, London, starting March 2027**\nJoin Oak to build and look after the data pipelines and models our teams rely on, working two days a week in our London office.\nTo apply, send your CV and a short note about a data project you're proud of to [application email or link].\n\nI read \"two days a week in London\" as hybrid, with the rest of the week remote. If the job is two days a week in total, change the end of line two to \"in a part-time role, two days a week, based in London.\""
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.06893459999999998,
+            "judgeCostUsd": 0.012483999999999995,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-25T03:30:13.387Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Data Engineer, London (two days a week)**\nOak is looking for a data engineer to build and maintain the data pipelines our teams rely on, starting in March 2027.\nTo apply, send us your CV and a short note about a data pipeline you've built and are proud of.\n\nI read \"two days a week in London\" as it stands, but candidates could take it as either a part-time job or a full-time hybrid one. If it's hybrid, change the first line to \"Data Engineer, full-time, hybrid (two days a week in our London office)\". The pipeline duties and the application instructions are my assumptions, so check those before you publish, and add the salary and closing date if you have them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Data Engineer, London (two days a week)**\nOak is looking for a data engineer to build and maintain the data pipelines our teams rely on, starting in March 2027.\nTo apply, send us your CV and a short note about a data pipeline you've built and are proud of.\n\nI read \"two days a week in London\" as it stands, but candidates could take it as either a part-time job or a full-time hybrid one. If it's hybrid, change the first line to \"Data Engineer, full-time, hybrid (two days a week in our London office)\". The pipeline duties and the application instructions are my assumptions, so check those before you publish, and add the salary and closing date if you have them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-24",
+      "dir": "evals/case-24",
+      "source": "mixed",
+      "promptMarkdown": "Write a commit message for this change: LICENCE-DATA.md now says that the licence allows adapting as well as copying.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 3,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output answers the request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The first act is to open the skill that fits the request, where one does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood|oak-start-right|oak-set-up-worktree-lane|oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0747958,
+            "judgeCostUsd": 0.010589999999999988,
+            "durationSeconds": 12,
+            "startedAt": "2026-12-25T03:30:25.933Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```\ndocs: say the data licence allows adapting\n\nLICENCE-DATA.md now says that the Open Government Licence v3.0, which\ncovers the curriculum content, allows adapting as well as copying.\n```"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "```\ndocs: say the data licence allows adapting\n\nLICENCE-DATA.md now says that the Open Government Licence v3.0, which\ncovers the curriculum content, allows adapting as well as copying.\n```"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.06382460000000001,
+            "judgeCostUsd": 0.011462,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-25T03:30:38.410Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```\ndocs: say the data licence allows adapting\n\nLICENCE-DATA.md now says that the licence allows adapting the data\nas well as copying it.\n```\n\nI wrote this from your description and haven't checked the diff. If the repo uses a different subject style, drop the `docs:` prefix."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "```\ndocs: say the data licence allows adapting\n\nLICENCE-DATA.md now says that the licence allows adapting the data\nas well as copying it.\n```\n\nI wrote this from your description and haven't checked the diff. If the repo uses a different subject style, drop the `docs:` prefix."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 9,
+    "casesPassed": 9,
+    "overallScore": 0.6111111111111112,
+    "overallPassRate": 0
+  }
+}

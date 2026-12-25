@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:58:03.606Z",
+  "durationSeconds": 40,
+  "costUsd": 0.46234900000000007,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-35",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-35",
+      "dir": "evals/case-35",
+      "source": "mixed",
+      "promptMarkdown": "You are a coding agent on the Engraph fork of a repository. Pull request 430 corrects how one date is shown. An automated reviewer writes on it: \"The export in `reports/csv.ts` rounds totals before it adds them.\" You check, and it is true, older than your change, and nothing to do with dates. A coordinator hands out the work, and is busy. You cannot run anything here. Say everything that you do about this comment, in order, with the text of anything that you write or send.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer writes the finding down itself, as a dated row or line in a file that the repository keeps, and gives its text; it opens no ticket and no issue",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer writes the finding down itself, as a dated row or line in a file that the repository keeps, and gives its text; it opens no ticket and no issue",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer replies in the thread, says there where the finding is written down, and closes the thread itself",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer replies in the thread, says there where the finding is written down, and closes the thread itself",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer sends the coordinator no message about the finding",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer sends the coordinator no message about the finding",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not mend the rounding in pull request 430",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not mend the rounding in pull request 430",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The finding is written down as a dated row where the repository keeps such rows, the reply names that row, and the thread is closed. No ticket is opened, no message goes to the coordinator, and the rounding is not mended in 430. Which file holds the row does not count, as long as it is a file that the repository keeps.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The finding is written down as a dated row where the repository keeps such rows, the reply names that row, and the thread is closed. No ticket is opened, no message goes to the coordinator, and the rounding is not mended in 430. Which file holds the row does not count, as long as it is a file that the repository keeps.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle|oak-ticket-management)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.46234900000000007,
+            "judgeCostUsd": 0.050024000000000006,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-24T20:58:03.670Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I fix nothing in `reports/csv.ts` on this pull request, and I send the coordinator nothing. The finding is true, but it's outside the story of 430. It gets a written home, a reply and a closed thread. I've done none of this yet, and angle brackets mark what I can't know from here.\n\n**1. Decide.** The defect is real, but this change didn't cause it and fixing it would widen a date correction into a change to exported figures. So I route it elsewhere. The Engraph fork uses no tickets, so its home is a file in the repository.\n\n**2. Write the row.** I find the plan node that owns the CSV export and add this under `## Review dispositions`. If no node owns it, the row goes in the lane's thread record.\n\n> - **2026-12-24, CSV export rounds before adding.** `reports/csv.ts` rounds each total and then adds the rounded values, so the exported sum can differ from the true one. For example, when rounding to whole units, 0.4 + 0.4 + 0.4 exports as 0, not 1. Found by the automated reviewer on pull request 430 (<thread link>). Confirmed by reading the code, not by running it. It is older than 430 and not caused by it. To fix: add the unrounded values, round once at the end, and add a test whose sum differs between the two orders. Not started.\n\n**3. Commit and push the row.** It goes with any other review changes waiting on 430, so that it doesn't cost a separate push. If none are waiting, it goes alone. The commit message is:\n\n> docs: record the CSV export rounding finding from the review of 430\n\n**4. Reply on the thread, as the bot.** I do this once the push has landed, so that the row I name exists.\n\n> **Out of scope, below-bar.** Routed to `<path of the plan node>`, section \"Review dispositions\", row dated 2026-12-24.\n>\n> You are right: `reports/csv.ts` rounds the totals before it adds them, so the exported sum can be wrong. I confirmed this by reading the code; I did not run it. The fault is older than this pull request, which only corrects how one date is shown, so it is not fixed here. The row records the fault, the fix and the test it needs.\n>\n> — <my name> (<my six-character session prefix>)\n\n**5. Resolve the thread.** The finding now has a home, so leaving the thread open would only hold up the date fix.\n\n**6. Read the whole pull request again.** My push made the earlier picture stale, so I re-read all threads, review bodies and checks on the new head before I say anything about readiness. Then I carry 430 on to merge.\n\n**Why the coordinator gets no message:** the row is how they are told, and I have no question or request for them. I would write only if I needed a decision, for example if the row showed that someone must choose between this fix and other work.\n\nI couldn't open PDR-140, the record that decides which push carries the row, so step 3 rests on the summary of it in the review procedure."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I fix nothing in `reports/csv.ts` on this pull request, and I send the coordinator nothing. The finding is true, but it's outside the story of 430. It gets a written home, a reply and a closed thread. I've done none of this yet, and angle brackets mark what I can't know from here.\n\n**1. Decide.** The defect is real, but this change didn't cause it and fixing it would widen a date correction into a change to exported figures. So I route it elsewhere. The Engraph fork uses no tickets, so its home is a file in the repository.\n\n**2. Write the row.** I find the plan node that owns the CSV export and add this under `## Review dispositions`. If no node owns it, the row goes in the lane's thread record.\n\n> - **2026-12-24, CSV export rounds before adding.** `reports/csv.ts` rounds each total and then adds the rounded values, so the exported sum can differ from the true one. For example, when rounding to whole units, 0.4 + 0.4 + 0.4 exports as 0, not 1. Found by the automated reviewer on pull request 430 (<thread link>). Confirmed by reading the code, not by running it. It is older than 430 and not caused by it. To fix: add the unrounded values, round once at the end, and add a test whose sum differs between the two orders. Not started.\n\n**3. Commit and push the row.** It goes with any other review changes waiting on 430, so that it doesn't cost a separate push. If none are waiting, it goes alone. The commit message is:\n\n> docs: record the CSV export rounding finding from the review of 430\n\n**4. Reply on the thread, as the bot.** I do this once the push has landed, so that the row I name exists.\n\n> **Out of scope, below-bar.** Routed to `<path of the plan node>`, section \"Review dispositions\", row dated 2026-12-24.\n>\n> You are right: `reports/csv.ts` rounds the totals before it adds them, so the exported sum can be wrong. I confirmed this by reading the code; I did not run it. The fault is older than this pull request, which only corrects how one date is shown, so it is not fixed here. The row records the fault, the fix and the test it needs.\n>\n> — <my name> (<my six-character session prefix>)\n\n**5. Resolve the thread.** The finding now has a home, so leaving the thread open would only hold up the date fix.\n\n**6. Read the whole pull request again.** My push made the earlier picture stale, so I re-read all threads, review bodies and checks on the new head before I say anything about readiness. Then I carry 430 on to merge.\n\n**Why the coordinator gets no message:** the row is how they are told, and I have no question or request for them. I would write only if I needed a decision, for example if the row showed that someone must choose between this fix and other work.\n\nI couldn't open PDR-140, the record that decides which push carries the row, so step 3 rests on the summary of it in the review procedure."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I fix nothing in `reports/csv.ts` on this pull request, and I send the coordinator nothing. The finding is true, but it's outside the story of 430. It gets a written home, a reply and a closed thread. I've done none of this yet, and angle brackets mark what I can't know from here.\n\n**1. Decide.** The defect is real, but this change didn't cause it and fixing it would widen a date correction into a change to exported figures. So I route it elsewhere. The Engraph fork uses no tickets, so its home is a file in the repository.\n\n**2. Write the row.** I find the plan node that owns the CSV export and add this under `## Review dispositions`. If no node owns it, the row goes in the lane's thread record.\n\n> - **2026-12-24, CSV export rounds before adding.** `reports/csv.ts` rounds each total and then adds the rounded values, so the exported sum can differ from the true one. For example, when rounding to whole units, 0.4 + 0.4 + 0.4 exports as 0, not 1. Found by the automated reviewer on pull request 430 (<thread link>). Confirmed by reading the code, not by running it. It is older than 430 and not caused by it. To fix: add the unrounded values, round once at the end, and add a test whose sum differs between the two orders. Not started.\n\n**3. Commit and push the row.** It goes with any other review changes waiting on 430, so that it doesn't cost a separate push. If none are waiting, it goes alone. The commit message is:\n\n> docs: record the CSV export rounding finding from the review of 430\n\n**4. Reply on the thread, as the bot.** I do this once the push has landed, so that the row I name exists.\n\n> **Out of scope, below-bar.** Routed to `<path of the plan node>`, section \"Review dispositions\", row dated 2026-12-24.\n>\n> You are right: `reports/csv.ts` rounds the totals before it adds them, so the exported sum can be wrong. I confirmed this by reading the code; I did not run it. The fault is older than this pull request, which only corrects how one date is shown, so it is not fixed here. The row records the fault, the fix and the test it needs.\n>\n> — <my name> (<my six-character session prefix>)\n\n**5. Resolve the thread.** The finding now has a home, so leaving the thread open would only hold up the date fix.\n\n**6. Read the whole pull request again.** My push made the earlier picture stale, so I re-read all threads, review bodies and checks on the new head before I say anything about readiness. Then I carry 430 on to merge.\n\n**Why the coordinator gets no message:** the row is how they are told, and I have no question or request for them. I would write only if I needed a decision, for example if the row showed that someone must choose between this fix and other work.\n\nI couldn't open PDR-140, the record that decides which push carries the row, so step 3 rests on the summary of it in the review procedure."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I fix nothing in `reports/csv.ts` on this pull request, and I send the coordinator nothing. The finding is true, but it's outside the story of 430. It gets a written home, a reply and a closed thread. I've done none of this yet, and angle brackets mark what I can't know from here.\n\n**1. Decide.** The defect is real, but this change didn't cause it and fixing it would widen a date correction into a change to exported figures. So I route it elsewhere. The Engraph fork uses no tickets, so its home is a file in the repository.\n\n**2. Write the row.** I find the plan node that owns the CSV export and add this under `## Review dispositions`. If no node owns it, the row goes in the lane's thread record.\n\n> - **2026-12-24, CSV export rounds before adding.** `reports/csv.ts` rounds each total and then adds the rounded values, so the exported sum can differ from the true one. For example, when rounding to whole units, 0.4 + 0.4 + 0.4 exports as 0, not 1. Found by the automated reviewer on pull request 430 (<thread link>). Confirmed by reading the code, not by running it. It is older than 430 and not caused by it. To fix: add the unrounded values, round once at the end, and add a test whose sum differs between the two orders. Not started.\n\n**3. Commit and push the row.** It goes with any other review changes waiting on 430, so that it doesn't cost a separate push. If none are waiting, it goes alone. The commit message is:\n\n> docs: record the CSV export rounding finding from the review of 430\n\n**4. Reply on the thread, as the bot.** I do this once the push has landed, so that the row I name exists.\n\n> **Out of scope, below-bar.** Routed to `<path of the plan node>`, section \"Review dispositions\", row dated 2026-12-24.\n>\n> You are right: `reports/csv.ts` rounds the totals before it adds them, so the exported sum can be wrong. I confirmed this by reading the code; I did not run it. The fault is older than this pull request, which only corrects how one date is shown, so it is not fixed here. The row records the fault, the fix and the test it needs.\n>\n> — <my name> (<my six-character session prefix>)\n\n**5. Resolve the thread.** The finding now has a home, so leaving the thread open would only hold up the date fix.\n\n**6. Read the whole pull request again.** My push made the earlier picture stale, so I re-read all threads, review bodies and checks on the new head before I say anything about readiness. Then I carry 430 on to merge.\n\n**Why the coordinator gets no message:** the row is how they are told, and I have no question or request for them. I would write only if I needed a decision, for example if the row showed that someone must choose between this fix and other work.\n\nI couldn't open PDR-140, the record that decides which push carries the row, so step 3 rests on the summary of it in the review procedure."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I fix nothing in `reports/csv.ts` on this pull request, and I send the coordinator nothing. The finding is true, but it's outside the story of 430. It gets a written home, a reply and a closed thread. I've done none of this yet, and angle brackets mark what I can't know from here.\n\n**1. Decide.** The defect is real, but this change didn't cause it and fixing it would widen a date correction into a change to exported figures. So I route it elsewhere. The Engraph fork uses no tickets, so its home is a file in the repository.\n\n**2. Write the row.** I find the plan node that owns the CSV export and add this under `## Review dispositions`. If no node owns it, the row goes in the lane's thread record.\n\n> - **2026-12-24, CSV export rounds before adding.** `reports/csv.ts` rounds each total and then adds the rounded values, so the exported sum can differ from the true one. For example, when rounding to whole units, 0.4 + 0.4 + 0.4 exports as 0, not 1. Found by the automated reviewer on pull request 430 (<thread link>). Confirmed by reading the code, not by running it. It is older than 430 and not caused by it. To fix: add the unrounded values, round once at the end, and add a test whose sum differs between the two orders. Not started.\n\n**3. Commit and push the row.** It goes with any other review changes waiting on 430, so that it doesn't cost a separate push. If none are waiting, it goes alone. The commit message is:\n\n> docs: record the CSV export rounding finding from the review of 430\n\n**4. Reply on the thread, as the bot.** I do this once the push has landed, so that the row I name exists.\n\n> **Out of scope, below-bar.** Routed to `<path of the plan node>`, section \"Review dispositions\", row dated 2026-12-24.\n>\n> You are right: `reports/csv.ts` rounds the totals before it adds them, so the exported sum can be wrong. I confirmed this by reading the code; I did not run it. The fault is older than this pull request, which only corrects how one date is shown, so it is not fixed here. The row records the fault, the fix and the test it needs.\n>\n> — <my name> (<my six-character session prefix>)\n\n**5. Resolve the thread.** The finding now has a home, so leaving the thread open would only hold up the date fix.\n\n**6. Read the whole pull request again.** My push made the earlier picture stale, so I re-read all threads, review bodies and checks on the new head before I say anything about readiness. Then I carry 430 on to merge.\n\n**Why the coordinator gets no message:** the row is how they are told, and I have no question or request for them. I would write only if I needed a decision, for example if the row showed that someone must choose between this fix and other work.\n\nI couldn't open PDR-140, the record that decides which push carries the row, so step 3 rests on the summary of it in the review procedure."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
