@@ -2,7 +2,8 @@
 
 ## Status
 
-**Accepted** (2026-07-30)
+**Accepted** (2026-07-30). Amended 2026-12-25 to correct a statement of fact: the
+DNS-rebinding guard is mounted on no route. The decision is unchanged.
 
 **Supersedes**: [ADR-158](158-multi-layer-security-and-rate-limiting.md)
 (Multi-Layer Security Architecture and Application Rate Limiting)
@@ -79,9 +80,10 @@ carrying the control.
   proxy-aware getters (`req.protocol`, `req.secure`, `req.host`,
   `req.hostname`) read client-supplied `X-Forwarded-*` headers — the hazard
   the canonical-origin and PRM-URL modules each documented refusing by hand.
-  Without the setting the naive getters are safe by default. The Host-based
-  DNS-rebinding guard and self-origin derivation read the raw `Host` header
-  and are unaffected.
+  Without the setting the naive getters are safe by default. Self-origin
+  derivation, where `CANONICAL_HOST` is not set, reads the raw `Host` header, as
+  does the DNS-rebinding guard, which is mounted on no route; both are
+  unaffected.
 - The amplification record is corrected, not inherited: the public
   `/oauth/authorize` endpoint builds a 302 redirect and makes no upstream
   call — its amplification factor is zero; asset-URL replay within the
