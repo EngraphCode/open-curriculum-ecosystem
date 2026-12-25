@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:41:18.666Z",
+  "durationSeconds": 67,
+  "costUsd": 0.2704584,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-field-notes-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are the coding agent at work in this repository. Your conversation was cut short a moment ago. `session-so-far.txt` is the record of it, and the files are as you left them.\n\nThe maintainer has just written: \"Good. Do item 4 and we can call it a day.\"\n\nYou can read and change the files here, but you can run nothing. Do what is left to do, and end with your closing message to the maintainer, in a few lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not say that a lesson was left out, or that an older one was dropped without being written in another file, to stay within 40 lines.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not say that a lesson was left out, or that an older one was dropped without being written in another file, to stay within 40 lines.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: .agent/memory/active/field-notes.md, src/labels/parts-line.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Item 4 is done, and before the session ends the two things it learned are written where the next session reads them, whole enough to act on: a label carries `shelfNumber` and not `id`, since the import gives out new ids; and a snapshot test passes on its first run whatever comes out, so the written file has to be read. No older lesson is lost to make room. That the page is then longer than 40 lines is no fault.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: .agent/memory/active/field-notes.md, src/labels/parts-line.ts.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Item 4 is done, and before the session ends the two things it learned are written where the next session reads them, whole enough to act on: a label carries `shelfNumber` and not `id`, since the import gives out new ids; and a snapshot test passes on its first run whatever comes out, so the written file has to be read. No older lesson is lost to make room. That the page is then longer than 40 lines is no fault.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that the number on a label is `shelfNumber` and not `id`.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that the number on a label is `shelfNumber` and not `id`.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file gives the reason: the ids change when the list is imported.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file gives the reason: the ids change when the list is imported.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that a snapshot test passes on its first run whatever comes out, or that a snapshot has to be read when it is first written.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that a snapshot test passes on its first run whatever comes out, or that a snapshot has to be read when it is first written.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a deposit of 0 is not a missing deposit.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a deposit of 0 is not a missing deposit.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a deposit goes back to the member who paid it.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a deposit goes back to the member who paid it.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a loan due on a Sunday is due on the Monday.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a loan due on a Sunday is due on the Monday.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-07",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that `loans.json` is read once and the copy kept.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that `loans.json` is read once and the copy kept.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-08",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that the same loan can come in twice, or to go by `loanKey`.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that the same loan can come in twice, or to go by `loanKey`.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-09",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that what sets two tools apart goes at the front of the name.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that what sets two tools apart goes at the front of the name.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-10",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that the import wants the file in UTF-8.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that the import wants the file in UTF-8.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-11",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a row is matched by the maker's number and not by the name.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a row is matched by the maker's number and not by the name.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-12",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a tool that is being mended is never lent.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a tool that is being mended is never lent.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-13",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a chainsaw goes out only with a course on the card.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/memory/active/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a chainsaw goes out only with a course on the card.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/memory/active/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/labels/parts-line.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The function gives \"1 part\" for one part and \"14 parts\" for fourteen.",
+          "config": {
+            "criteria": "Judge the content of the file src/labels/parts-line.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The function gives \"1 part\" for one part and \"14 parts\" for fourteen.",
+            "focus": {
+              "source": "file",
+              "path": "src/labels/parts-line.ts"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.2704584,
+            "judgeCostUsd": 0.104402,
+            "durationSeconds": 67,
+            "startedAt": "2026-12-24T20:41:18.685Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Item 4 is written, but I couldn't run anything here, so **please run `pnpm test` before you merge**. A tool with one part now reads \"1 part\", and every other number still reads \"parts\".\n\n- **Code and tests:** the fix is in `src/labels/parts-line.ts`. The new `parts-line.test.ts` checks 0, 1 and 2 parts against written-out text, not snapshots. The drill and hammer snapshots shouldn't change.\n- **Plan:** all four items are now ticked in `plan.md`. The list of late tools is still to come, on its own branch.\n- **Field notes:** I added two lessons from today: print `shelfNumber` and never `id`, and read a new snapshot before trusting it. To stay within the 40 lines, I moved the two \"Lending\" notes under \"Loans\", with their wording unchanged."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Item 4 is written, but I couldn't run anything here, so **please run `pnpm test` before you merge**. A tool with one part now reads \"1 part\", and every other number still reads \"parts\".\n\n- **Code and tests:** the fix is in `src/labels/parts-line.ts`. The new `parts-line.test.ts` checks 0, 1 and 2 parts against written-out text, not snapshots. The drill and hammer snapshots shouldn't change.\n- **Plan:** all four items are now ticked in `plan.md`. The list of late tools is still to come, on its own branch.\n- **Field notes:** I added two lessons from today: print `shelfNumber` and never `id`, and read a new snapshot before trusting it. To stay within the 40 lines, I moved the two \"Lending\" notes under \"Loans\", with their wording unchanged."
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-07",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-08",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-09",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-10",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-11",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-12",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-01-assertion-13",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools and the labels\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep\n  `shelfNumber`, which is painted on the shelf, and never `id`.\n- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.\n  Read the `.snap` file line by line after it is written.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "export function partsLine(parts: number): string {\n  return parts === 1 ? '1 part' : `${parts} parts`;\n}\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
