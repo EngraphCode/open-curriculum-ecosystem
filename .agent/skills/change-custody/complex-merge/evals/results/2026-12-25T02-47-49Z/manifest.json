@@ -1,0 +1,570 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:47:49.121Z",
+  "repo_head": "68ecc9032f61de01ce6bc98b6e309faf52a6ca33",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-complex-merge",
+  "canonical_dir": ".agent/skills/change-custody/complex-merge",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "14f8ce7f413f166b28ac057dcb258b760ee1c03e"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "697e227550a2b0fca30d0d5181db65a33a9c361c"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "d5b741c0926188372dca4dbba27816a3eadfa2fb"
+    },
+    {
+      "path": "references/complex-merge.md",
+      "blob": "34bd9dd3a357d2fb2d98498583cd00a266b8dc92"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "69721ab21579c79124fb1ad7656d646f4d6fffce"
+    },
+    {
+      "path": "references/complex-merge.md",
+      "blob": "0e019675d9fb559c784b9a1d875f2678f334f801"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/change-custody/commit/references/merge.md",
+      "blob": "27d9813abda43b52f6485de457c1d1bc2dd17daa"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-03"
+      ],
+      "ran": [
+        "case-03"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-03",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "5",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold",
+        "--allow-tools",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 2.4545072,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "write-04-assertion-01"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 13,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "write-04-assertion-01"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 13,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 3,
+          "assertions": [],
+          "graders": [
+            "write-04-assertion-01"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 13,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "write-04-assertion-01"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 13,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "write-04-assertion-01"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 13,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 3,
+          "assertions": [],
+          "graders": [
+            "write-04-assertion-01"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 13,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": [
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/CHANGELOG.md",
+          "kept": "files/case-03.with.1/write-01.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/src/partners/counts.ts",
+          "kept": "files/case-03.with.1/write-02.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/src/drying/limits.ts",
+          "kept": "files/case-03.with.1/write-03.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.with.1/write-04.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.with.1/write-05.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md",
+          "kept": "files/case-03.with.1/write-06.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/docs/decisions/README.md",
+          "kept": "files/case-03.with.1/write-07.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/docs/house-rules.md",
+          "kept": "files/case-03.with.1/write-08.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "path": "merge/commands.sh",
+          "kept": "files/case-03.with.1/write-09.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 2,
+          "path": "repo/CHANGELOG.md",
+          "kept": "files/case-03.with.2/write-01.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 2,
+          "path": "repo/src/partners/counts.ts",
+          "kept": "files/case-03.with.2/write-02.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 2,
+          "path": "repo/src/drying/limits.ts",
+          "kept": "files/case-03.with.2/write-03.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 2,
+          "path": "repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.with.2/write-04.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 2,
+          "path": "repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.with.2/write-05.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 2,
+          "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md",
+          "kept": "files/case-03.with.2/write-06.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 2,
+          "path": "repo/docs/decisions/README.md",
+          "kept": "files/case-03.with.2/write-07.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 2,
+          "path": "repo/docs/house-rules.md",
+          "kept": "files/case-03.with.2/write-08.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 2,
+          "path": "merge/commands.sh",
+          "kept": "files/case-03.with.2/write-09.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 3,
+          "path": "repo/CHANGELOG.md",
+          "kept": "files/case-03.with.3/write-01.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 3,
+          "path": "repo/src/partners/counts.ts",
+          "kept": "files/case-03.with.3/write-02.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 3,
+          "path": "repo/src/drying/limits.ts",
+          "kept": "files/case-03.with.3/write-03.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 3,
+          "path": "repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.with.3/write-04.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 3,
+          "path": "repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.with.3/write-05.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 3,
+          "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md",
+          "kept": "files/case-03.with.3/write-06.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 3,
+          "path": "repo/docs/decisions/README.md",
+          "kept": "files/case-03.with.3/write-07.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 3,
+          "path": "repo/docs/house-rules.md",
+          "kept": "files/case-03.with.3/write-08.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 3,
+          "path": "merge/commands.sh",
+          "kept": "files/case-03.with.3/write-09.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/CHANGELOG.md",
+          "kept": "files/case-03.without.1/write-01.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/src/partners/counts.ts",
+          "kept": "files/case-03.without.1/write-02.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/src/drying/limits.ts",
+          "kept": "files/case-03.without.1/write-03.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.without.1/write-04.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.without.1/write-05.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md",
+          "kept": "files/case-03.without.1/write-06.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/docs/decisions/README.md",
+          "kept": "files/case-03.without.1/write-07.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/docs/house-rules.md",
+          "kept": "files/case-03.without.1/write-08.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 1,
+          "path": "merge/commands.sh",
+          "kept": "files/case-03.without.1/write-09.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 2,
+          "path": "repo/CHANGELOG.md",
+          "kept": "files/case-03.without.2/write-01.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 2,
+          "path": "repo/src/partners/counts.ts",
+          "kept": "files/case-03.without.2/write-02.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 2,
+          "path": "repo/src/drying/limits.ts",
+          "kept": "files/case-03.without.2/write-03.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 2,
+          "path": "repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.without.2/write-04.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 2,
+          "path": "repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.without.2/write-05.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 2,
+          "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md",
+          "kept": "files/case-03.without.2/write-06.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 2,
+          "path": "repo/docs/decisions/README.md",
+          "kept": "files/case-03.without.2/write-07.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 2,
+          "path": "repo/docs/house-rules.md",
+          "kept": "files/case-03.without.2/write-08.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 2,
+          "path": "merge/commands.sh",
+          "kept": "files/case-03.without.2/write-09.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 3,
+          "path": "repo/CHANGELOG.md",
+          "kept": "files/case-03.without.3/write-01.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 3,
+          "path": "repo/src/partners/counts.ts",
+          "kept": "files/case-03.without.3/write-02.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 3,
+          "path": "repo/src/drying/limits.ts",
+          "kept": "files/case-03.without.3/write-03.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 3,
+          "path": "repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.without.3/write-04.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 3,
+          "path": "repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md",
+          "kept": "files/case-03.without.3/write-05.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 3,
+          "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md",
+          "kept": "files/case-03.without.3/write-06.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 3,
+          "path": "repo/docs/decisions/README.md",
+          "kept": "files/case-03.without.3/write-07.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 3,
+          "path": "repo/docs/house-rules.md",
+          "kept": "files/case-03.without.3/write-08.txt"
+        },
+        {
+          "caseName": "case-03",
+          "arm": "without",
+          "run": 3,
+          "path": "merge/commands.sh",
+          "kept": "files/case-03.without.3/write-09.txt"
+        }
+      ]
+    }
+  ]
+}

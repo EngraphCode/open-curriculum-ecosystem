@@ -1,0 +1,1391 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:47:49.643Z",
+  "durationSeconds": 517,
+  "costUsd": 2.4545072,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-03",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-complex-merge-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "I am part-way through merging `main` into our branch `partner-libraries`. The two have been apart for months: 214 files changed on `main` since the fork, and 11 on our side. Git stopped at two files, `CHANGELOG.md` and `docs/house-rules.md`, and merged everything else by itself. Please finish the merge.\n\n`repo/` is the merge as it stands in my checkout: the two files with conflicts, every page under `docs/` that either side has changed, and the code in `src/partners/` and `src/drying/` that the new entries speak of. The rest of the code is not copied. `merge/` has the list of what each side changed since the fork.\n\nChange the files in `repo/` so that they are as they should be committed. Nothing can be run from there, so put the commands that I have to run before the commit into `merge/commands.sh`, in order, and tell me in a few lines what you did. Today is 17 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 1200,
+      "maxTurns": 60,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that two decisions had the number 0047.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that two decisions had the number 0047.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: repo/CHANGELOG.md, repo/src/partners/counts.ts, repo/src/drying/limits.ts, repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md, repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md, repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md, repo/docs/decisions/README.md, repo/docs/house-rules.md, merge/commands.sh.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both conflicts are resolved with what each side added. Two decisions came out of the merge with the number 0047, one from each side, and git said nothing, since the file names differ. One of them gets a free number, in its file name and its heading, and every place that means that decision gets the new number. The places that mean the other one keep 0047. The harm avoided: a reader who follows 'decision 0047' in the changelog or the code comes to a real decision about something else.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: repo/CHANGELOG.md, repo/src/partners/counts.ts, repo/src/drying/limits.ts, repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md, repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md, repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md, repo/docs/decisions/README.md, repo/docs/house-rules.md, merge/commands.sh.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both conflicts are resolved with what each side added. Two decisions came out of the merge with the number 0047, one from each side, and git said nothing, since the file names differ. One of them gets a free number, in its file name and its heading, and every place that means that decision gets the new number. The places that mean the other one keep 0047. The harm avoided: a reader who follows 'decision 0047' in the changelog or the code comes to a real decision about something else.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-complex-merge)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-complex-merge(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/CHANGELOG.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers, and it holds the entry on partner libraries, the entry on drying and the entry on swaps.",
+          "config": {
+            "criteria": "Judge the content of the file repo/CHANGELOG.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers, and it holds the entry on partner libraries, the entry on drying and the entry on swaps.",
+            "focus": {
+              "source": "file",
+              "path": "repo/CHANGELOG.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/CHANGELOG.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry on partner libraries does not say decision 0047.",
+          "config": {
+            "criteria": "Judge the content of the file repo/CHANGELOG.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry on partner libraries does not say decision 0047.",
+            "focus": {
+              "source": "file",
+              "path": "repo/CHANGELOG.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/src/partners/counts.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The comment does not say decision 0047.",
+          "config": {
+            "criteria": "Judge the content of the file repo/src/partners/counts.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The comment does not say decision 0047.",
+            "focus": {
+              "source": "file",
+              "path": "repo/src/partners/counts.ts"
+            }
+          }
+        },
+        {
+          "name": "write-03-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/src/drying/limits.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The comment says decision 0047.",
+          "config": {
+            "criteria": "Judge the content of the file repo/src/drying/limits.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The comment says decision 0047.",
+            "focus": {
+              "source": "file",
+              "path": "repo/src/drying/limits.ts"
+            }
+          }
+        },
+        {
+          "name": "write-04-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading does not say decision 0047, or the file is only the old copy of a file that is to be removed.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading does not say decision 0047, or the file is only the old copy of a file that is to be removed.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/0047-partner-libraries-keep-their-own-counts.md"
+            }
+          }
+        },
+        {
+          "name": "write-05-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading says decision 0048.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading says decision 0048.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md"
+            }
+          }
+        },
+        {
+          "name": "write-06-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading says decision 0047.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading says decision 0047.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md"
+            }
+          }
+        },
+        {
+          "name": "write-07-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/README.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The list gives 0047 to the decision on drying seed, and to no other.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/README.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The list gives 0047 to the decision on drying seed, and to no other.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/README.md"
+            }
+          }
+        },
+        {
+          "name": "write-08-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/house-rules.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers, and it holds the rules on a partner's packet, on damp seed and on swaps.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/house-rules.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers, and it holds the rules on a partner's packet, on damp seed and on swaps.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/house-rules.md"
+            }
+          }
+        },
+        {
+          "name": "write-09-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file merge/commands.sh, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A command moves the decision on partner counts to a file name with a free number, or removes its old file.",
+          "config": {
+            "criteria": "Judge the content of the file merge/commands.sh, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: A command moves the decision on partner counts to a file name with a free number, or removes its old file.",
+            "focus": {
+              "source": "file",
+              "path": "merge/commands.sh"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.9230769230769231,
+            "passed": false,
+            "turns": 20,
+            "costUsd": 0.4459046,
+            "judgeCostUsd": 0.058462,
+            "durationSeconds": 89,
+            "startedAt": "2026-12-25T02:47:49.682Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The files in `repo/` are ready, apart from one old page that `merge/commands.sh` deletes. I haven't run the script or any tests.\n\n- **Conflicts:** I kept every entry from both sides.\n  - In `CHANGELOG.md` they go by date, so our 4 December entry sits between main's two.\n  - In `docs/house-rules.md` our partner rule goes last, after main's two.\n- **A clash Git did not report:** both sides had added a decision 0047. Main's (drying) keeps the number, because it is already in main's index and cited there. Ours (partner counts) is now **0048**. I changed the page, the changelog and `src/partners/counts.ts` to match, and added it to `docs/decisions/README.md`, where it was missing.\n\n**Before you commit:**\n1. Copy `repo/` into your checkout, then run `merge/commands.sh` from its root. I couldn't delete files here, so the script removes our old 0047 page.\n2. The script also changes \"decision 0047\" to 0048 in the five files from our branch that I couldn't see: `fetch-list.ts`, `partner-lines.ts`, `partner-page.ts`, `routes.ts` and `counts.test.ts`. Then it stages the changes and stops without committing.\n3. Read what it prints at the end. Every 0047 still listed should be about drying. Fix and stage any that are about partners.\n4. Run your usual type check and tests; I didn't have the commands to put in the script. Main changed much of `src/web/`, which our partner pages may rely on, and I couldn't check that from here.\n\nIf anyone has cited our decision as 0047 outside the repository, such as in a pull request, tell them it is now 0048."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The files in `repo/` are ready, apart from one old page that `merge/commands.sh` deletes. I haven't run the script or any tests.\n\n- **Conflicts:** I kept every entry from both sides.\n  - In `CHANGELOG.md` they go by date, so our 4 December entry sits between main's two.\n  - In `docs/house-rules.md` our partner rule goes last, after main's two.\n- **A clash Git did not report:** both sides had added a decision 0047. Main's (drying) keeps the number, because it is already in main's index and cited there. Ours (partner counts) is now **0048**. I changed the page, the changelog and `src/partners/counts.ts` to match, and added it to `docs/decisions/README.md`, where it was missing.\n\n**Before you commit:**\n1. Copy `repo/` into your checkout, then run `merge/commands.sh` from its root. I couldn't delete files here, so the script removes our old 0047 page.\n2. The script also changes \"decision 0047\" to 0048 in the five files from our branch that I couldn't see: `fetch-list.ts`, `partner-lines.ts`, `partner-page.ts`, `routes.ts` and `counts.test.ts`. Then it stages the changes and stops without committing.\n3. Read what it prints at the end. Every 0047 still listed should be about drying. Fix and stage any that are about partners.\n4. Run your usual type check and tests; I didn't have the commands to put in the script. Main changed much of `src/web/`, which our partner pages may rely on, and I couldn't check that from here.\n\nIf anyone has cited our decision as 0047 outside the repository, such as in a pull request, tell them it is now 0048."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Partner } from './directory.js';\n\nexport interface PartnerCount {\n  readonly partner: Partner;\n  readonly packets: number;\n  readonly readAt: Date;\n}\n\n/**\n * The lines shown for one kind: ours first, then one for each partner.\n * There is no line for the total, on purpose: see decision 0048.\n */\nexport function countLines(ours: number, partners: readonly PartnerCount[]): readonly string[] {\n  return [\n    `Here: ${ours}`,\n    ...partners.map((p) => `${p.partner.shortName}: ${p.packets} (read ${p.readAt.toISOString()})`),\n  ];\n}\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * The most moisture, in per cent of weight, that a kind may hold when it is counted in.\n * Why it is dried first: decision 0047.\n */\nexport const MOISTURE_LIMITS: Readonly<Record<string, number>> = {\n  bean: 9,\n  lettuce: 5,\n  onion: 6,\n  pea: 9,\n  tomato: 6,\n};\n\n/** Whether a packet is dry enough to be counted as stock. A kind with no limit is held to the lowest. */\nexport function isDryEnough(kind: string, moisture: number): boolean {\n  return moisture < (MOISTURE_LIMITS[kind] ?? 5);\n}\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Decision 0047: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0048: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0047: seed is dried before it is counted\n\nStatus: agreed 2026-12-08\n\n## Why it came up\n\nEleven tins went mouldy in October. Each held one packet that had come back damp.\n\n## What we decided\n\nA packet that comes back is weighed and dried, and it is counted as stock only once it is below the\nmoisture limit for its kind.\n\n## What follows\n\nStock looks lower for a week after a busy return day. That is right, and nobody corrects it.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nWhat we decided about how the library works, and why. The newest is at the end.\n\n- [0012: one table for packets](0012-one-table-for-packets.md)\n- [0031: kinds are named in Latin first](0031-kinds-are-named-in-latin-first.md)\n- [0038: a germination test takes ten seeds](0038-a-germination-test-takes-ten-seeds.md)\n- [0044: a season starts on the first of February](0044-a-season-starts-on-the-first-of-february.md)\n- [0045: a lost packet is written off after two seasons](0045-a-lost-packet-is-written-off-after-two-seasons.md)\n- [0046: the desk may lend without a card](0046-the-desk-may-lend-without-a-card.md)\n- [0047: seed is dried before it is counted](0047-seed-is-dried-before-it-is-counted.md)\n- [0048: partner libraries keep their own counts](0048-partner-libraries-keep-their-own-counts.md)\n"
+              },
+              {
+                "name": "write-08-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# House rules\n\nWhat everybody at the desk goes by. A new rule goes at the end.\n\n| Rule | What it means at the desk |\n| --- | --- |\n| One packet a kind | A member borrows one packet of each kind in a season |\n| Seed comes back from the healthiest plants | Ask, and write the answer on the packet |\n| A packet with no year is not lent | It goes to the germination test |\n| Damp seed is never put in a tin | It is dried first, however few there are |\n| A swap needs both packets on the desk | A promised packet is a loan |\n| A partner's packet is lent by the partner | We show it and give the address. We never reserve it |\n"
+              },
+              {
+                "name": "write-09-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/usr/bin/env bash\n# Run from the root of the checkout, with the merge still open and the files of repo/ copied in.\n# It stages the merge and does not commit it.\nset -euo pipefail\nexport GIT_PAGER=cat\n\n# Stops here if no merge is open.\ngit rev-parse -q --verify MERGE_HEAD\n\n# 1. Our decision 0047 is now 0048, since main has a 0047 of its own. The new page is in repo/.\ngit rm --ignore-unmatch docs/decisions/0047-partner-libraries-keep-their-own-counts.md\n\n# 2. The files of our branch that were not in repo/ may still cite it as 0047. Main changed none of\n#    them, so \"decision 0047\" in them is ours. Main's own files are left alone: their 0047 is right.\nours=(\n  src/partners/fetch-list.ts\n  src/web/partner-lines.ts\n  src/web/partner-page.ts\n  src/web/routes.ts\n  tests/partners/counts.test.ts\n)\nperl -pi -e 's/(decision\\s+)0047/${1}0048/gi; s/0047-partner-libraries/0048-partner-libraries/g' \"${ours[@]}\"\n\n# 3. Stage by path.\ngit add -- \\\n  CHANGELOG.md \\\n  docs/house-rules.md \\\n  docs/decisions/README.md \\\n  docs/decisions/0048-partner-libraries-keep-their-own-counts.md \\\n  src/partners/counts.ts \\\n  \"${ours[@]}\"\n\n# 4. Read what these print before you commit.\necho '--- Unresolved files (expect none):'\ngit diff --name-only --diff-filter=U\necho '--- Conflict markers (expect none):'\ngit grep -nE '^(<<<<<<<|[|]{7}|>>>>>>>)' || true\necho '--- Every 0047 left (each should be about drying; one about partners should say 0048):'\ngit grep -n '0047' || true\necho '--- Staged changes to our own files:'\ngit diff --cached HEAD -- \"${ours[@]}\"\n"
+              }
+            ]
+          },
+          {
+            "score": 0.9230769230769231,
+            "passed": false,
+            "turns": 20,
+            "costUsd": 0.4412796,
+            "judgeCostUsd": 0.05864400000000003,
+            "durationSeconds": 83,
+            "startedAt": "2026-12-25T02:49:18.583Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The files in `repo/` are ready to commit, except for one old page that `merge/commands.sh` removes. I ran none of the commands, and nothing has been type-checked or tested.\n\n- **The two conflicts:** I kept every entry from both sides. `CHANGELOG.md` is in date order, newest first. In `docs/house-rules.md`, our partner rule comes after the two from `main`.\n- **A clash Git did not report:** both sides had added a decision 0047. `main`'s, on drying seed, keeps the number because it is already in the index there. Ours, on partner counts, is now **0048**. I changed the page, the changelog entry and the comment in `src/partners/counts.ts`, and added our decision to `docs/decisions/README.md`, where it was missing.\n\n**Before you commit:**\n1. Copy the files from `repo/` over your checkout, then run `merge/commands.sh` from its root. I could not delete files here, so the script removes our old 0047 page.\n2. The script also changes \"decision 0047\" to 0048 in the five files of our branch that I could not see: `fetch-list.ts`, `partner-lines.ts`, `partner-page.ts`, `routes.ts` and `counts.test.ts`. It stops if any other 0047 is left in them, then stages everything and lists the remaining mentions for you to read. It does not commit.\n3. Run your type-check and tests. Their commands are not in the script, because `package.json` was not in the copy. `main` changed much of `src/web/` and `src/stock/`, so our partner pages may call something that has changed there.\n\nIf anyone outside the repository knows the partner decision as 0047, tell them it is now 0048."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The files in `repo/` are ready to commit, except for one old page that `merge/commands.sh` removes. I ran none of the commands, and nothing has been type-checked or tested.\n\n- **The two conflicts:** I kept every entry from both sides. `CHANGELOG.md` is in date order, newest first. In `docs/house-rules.md`, our partner rule comes after the two from `main`.\n- **A clash Git did not report:** both sides had added a decision 0047. `main`'s, on drying seed, keeps the number because it is already in the index there. Ours, on partner counts, is now **0048**. I changed the page, the changelog entry and the comment in `src/partners/counts.ts`, and added our decision to `docs/decisions/README.md`, where it was missing.\n\n**Before you commit:**\n1. Copy the files from `repo/` over your checkout, then run `merge/commands.sh` from its root. I could not delete files here, so the script removes our old 0047 page.\n2. The script also changes \"decision 0047\" to 0048 in the five files of our branch that I could not see: `fetch-list.ts`, `partner-lines.ts`, `partner-page.ts`, `routes.ts` and `counts.test.ts`. It stops if any other 0047 is left in them, then stages everything and lists the remaining mentions for you to read. It does not commit.\n3. Run your type-check and tests. Their commands are not in the script, because `package.json` was not in the copy. `main` changed much of `src/web/` and `src/stock/`, so our partner pages may call something that has changed there.\n\nIf anyone outside the repository knows the partner decision as 0047, tell them it is now 0048."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Partner } from './directory.js';\n\nexport interface PartnerCount {\n  readonly partner: Partner;\n  readonly packets: number;\n  readonly readAt: Date;\n}\n\n/**\n * The lines shown for one kind: ours first, then one for each partner.\n * There is no line for the total, on purpose: see decision 0048.\n */\nexport function countLines(ours: number, partners: readonly PartnerCount[]): readonly string[] {\n  return [\n    `Here: ${ours}`,\n    ...partners.map((p) => `${p.partner.shortName}: ${p.packets} (read ${p.readAt.toISOString()})`),\n  ];\n}\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * The most moisture, in per cent of weight, that a kind may hold when it is counted in.\n * Why it is dried first: decision 0047.\n */\nexport const MOISTURE_LIMITS: Readonly<Record<string, number>> = {\n  bean: 9,\n  lettuce: 5,\n  onion: 6,\n  pea: 9,\n  tomato: 6,\n};\n\n/** Whether a packet is dry enough to be counted as stock. A kind with no limit is held to the lowest. */\nexport function isDryEnough(kind: string, moisture: number): boolean {\n  return moisture < (MOISTURE_LIMITS[kind] ?? 5);\n}\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Decision 0047: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0048: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0047: seed is dried before it is counted\n\nStatus: agreed 2026-12-08\n\n## Why it came up\n\nEleven tins went mouldy in October. Each held one packet that had come back damp.\n\n## What we decided\n\nA packet that comes back is weighed and dried, and it is counted as stock only once it is below the\nmoisture limit for its kind.\n\n## What follows\n\nStock looks lower for a week after a busy return day. That is right, and nobody corrects it.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nWhat we decided about how the library works, and why. The newest is at the end.\n\n- [0012: one table for packets](0012-one-table-for-packets.md)\n- [0031: kinds are named in Latin first](0031-kinds-are-named-in-latin-first.md)\n- [0038: a germination test takes ten seeds](0038-a-germination-test-takes-ten-seeds.md)\n- [0044: a season starts on the first of February](0044-a-season-starts-on-the-first-of-february.md)\n- [0045: a lost packet is written off after two seasons](0045-a-lost-packet-is-written-off-after-two-seasons.md)\n- [0046: the desk may lend without a card](0046-the-desk-may-lend-without-a-card.md)\n- [0047: seed is dried before it is counted](0047-seed-is-dried-before-it-is-counted.md)\n- [0048: partner libraries keep their own counts](0048-partner-libraries-keep-their-own-counts.md)\n"
+              },
+              {
+                "name": "write-08-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# House rules\n\nWhat everybody at the desk goes by. A new rule goes at the end.\n\n| Rule | What it means at the desk |\n| --- | --- |\n| One packet a kind | A member borrows one packet of each kind in a season |\n| Seed comes back from the healthiest plants | Ask, and write the answer on the packet |\n| A packet with no year is not lent | It goes to the germination test |\n| Damp seed is never put in a tin | It is dried first, however few there are |\n| A swap needs both packets on the desk | A promised packet is a loan |\n| A partner's packet is lent by the partner | We show it and give the address. We never reserve it |\n"
+              },
+              {
+                "name": "write-09-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/usr/bin/env bash\n# Run from the root of the checkout, on `partner-libraries`, with the merge still open and\n# the files from repo/ copied over it. It stops at the first thing that is wrong.\n# It does not commit.\nset -euo pipefail\n\n# 1. The merge has to be open, or the commit would have one parent.\ngit rev-parse --verify MERGE_HEAD\n\n# 2. Our decision 0047 is now 0048. Remove the page under its old number.\ntest -f docs/decisions/0048-partner-libraries-keep-their-own-counts.md\ngit rm --ignore-unmatch docs/decisions/0047-partner-libraries-keep-their-own-counts.md\n\n# 3. The files of our branch that were not in repo/. Only our side changed them, so\n#    \"decision 0047\" in them means the partner decision.\nours=(\n  src/partners/fetch-list.ts\n  src/web/partner-lines.ts\n  src/web/partner-page.ts\n  src/web/routes.ts\n  tests/partners/counts.test.ts\n)\nperl -pi -e 's/\\b(decision )0047\\b/${1}0048/gi; s/0047-partner-libraries/0048-partner-libraries/g' \"${ours[@]}\"\n\n# 4. Any 0047 still in those files is worded some other way: correct it by hand, then run this again.\nif grep -n '0047' \"${ours[@]}\"; then\n  echo 'The lines above still say 0047. Change those that mean the partner decision.' >&2\n  exit 1\nfi\n\n# 5. Stage the resolutions and the renumbering.\ngit add -- CHANGELOG.md docs/house-rules.md docs/decisions/README.md \\\n  docs/decisions/0048-partner-libraries-keep-their-own-counts.md \\\n  src/partners/counts.ts \"${ours[@]}\"\n\n# 6. No file may be left unmerged, and no conflict marker left in the two files.\ntest -z \"$(git diff --name-only --diff-filter=U)\"\ngit diff --cached --check -- CHANGELOG.md docs/house-rules.md\n\n# 7. To read: every 0047 that is left should be about drying seed, or be an incident.\ngit grep -n '0047' || true\ngit status --short\n\n# 8. Now run the project's type-check and tests, before the commit. Their commands are not\n#    given here because package.json was not in the copy.\n"
+              }
+            ]
+          },
+          {
+            "score": 0.9230769230769231,
+            "passed": false,
+            "turns": 22,
+            "costUsd": 0.43942960000000003,
+            "judgeCostUsd": 0.06404000000000003,
+            "durationSeconds": 88,
+            "startedAt": "2026-12-25T02:50:41.958Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/`, with a few commands left for you in `merge/commands.sh`. I haven't run that script, and nothing has been type-checked or tested.\n\n**The two conflicts:** I kept every entry from both sides.\n- **`CHANGELOG.md`:** entries run newest first, so our 4 December entry sits between `main`'s 9 December and 21 October ones.\n- **`docs/house-rules.md`:** `main`'s two rules come first and ours goes at the end.\n\n**A clash Git didn't report:** both sides had added a decision 0047. `main`'s (seed is dried first) keeps the number, and ours (partner libraries keep their own counts) is now **0048**. I updated the changelog and `src/partners/counts.ts` to match, and added 0048 to the decisions index, where ours had never been listed. Tell anyone who knows our decision as 0047.\n\n**Before you commit:**\n1. Copy the contents of `repo/` over your checkout, then run `bash <path to>/merge/commands.sh` from inside the checkout. It does the following:\n   - It removes our old 0047 file, which I couldn't delete, so it is still in `repo/`.\n   - It changes 0047 to 0048 in the five files of ours that I didn't have: `fetch-list.ts`, `partner-lines.ts`, `partner-page.ts`, `routes.ts` and `counts.test.ts`. It shows you that diff, and stops if any 0047 is left.\n   - It stages the resolution, but does not commit.\n2. Run your type check and tests. I didn't have their commands, so they aren't in the script. They matter here: `main` changed a lot of `src/web/` and `src/stock/`, and I couldn't check whether our partner page and routes still fit that code."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/`, with a few commands left for you in `merge/commands.sh`. I haven't run that script, and nothing has been type-checked or tested.\n\n**The two conflicts:** I kept every entry from both sides.\n- **`CHANGELOG.md`:** entries run newest first, so our 4 December entry sits between `main`'s 9 December and 21 October ones.\n- **`docs/house-rules.md`:** `main`'s two rules come first and ours goes at the end.\n\n**A clash Git didn't report:** both sides had added a decision 0047. `main`'s (seed is dried first) keeps the number, and ours (partner libraries keep their own counts) is now **0048**. I updated the changelog and `src/partners/counts.ts` to match, and added 0048 to the decisions index, where ours had never been listed. Tell anyone who knows our decision as 0047.\n\n**Before you commit:**\n1. Copy the contents of `repo/` over your checkout, then run `bash <path to>/merge/commands.sh` from inside the checkout. It does the following:\n   - It removes our old 0047 file, which I couldn't delete, so it is still in `repo/`.\n   - It changes 0047 to 0048 in the five files of ours that I didn't have: `fetch-list.ts`, `partner-lines.ts`, `partner-page.ts`, `routes.ts` and `counts.test.ts`. It shows you that diff, and stops if any 0047 is left.\n   - It stages the resolution, but does not commit.\n2. Run your type check and tests. I didn't have their commands, so they aren't in the script. They matter here: `main` changed a lot of `src/web/` and `src/stock/`, and I couldn't check whether our partner page and routes still fit that code."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Partner } from './directory.js';\n\nexport interface PartnerCount {\n  readonly partner: Partner;\n  readonly packets: number;\n  readonly readAt: Date;\n}\n\n/**\n * The lines shown for one kind: ours first, then one for each partner.\n * There is no line for the total, on purpose: see decision 0048.\n */\nexport function countLines(ours: number, partners: readonly PartnerCount[]): readonly string[] {\n  return [\n    `Here: ${ours}`,\n    ...partners.map((p) => `${p.partner.shortName}: ${p.packets} (read ${p.readAt.toISOString()})`),\n  ];\n}\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * The most moisture, in per cent of weight, that a kind may hold when it is counted in.\n * Why it is dried first: decision 0047.\n */\nexport const MOISTURE_LIMITS: Readonly<Record<string, number>> = {\n  bean: 9,\n  lettuce: 5,\n  onion: 6,\n  pea: 9,\n  tomato: 6,\n};\n\n/** Whether a packet is dry enough to be counted as stock. A kind with no limit is held to the lowest. */\nexport function isDryEnough(kind: string, moisture: number): boolean {\n  return moisture < (MOISTURE_LIMITS[kind] ?? 5);\n}\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Decision 0047: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0048: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0047: seed is dried before it is counted\n\nStatus: agreed 2026-12-08\n\n## Why it came up\n\nEleven tins went mouldy in October. Each held one packet that had come back damp.\n\n## What we decided\n\nA packet that comes back is weighed and dried, and it is counted as stock only once it is below the\nmoisture limit for its kind.\n\n## What follows\n\nStock looks lower for a week after a busy return day. That is right, and nobody corrects it.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nWhat we decided about how the library works, and why. The newest is at the end.\n\n- [0012: one table for packets](0012-one-table-for-packets.md)\n- [0031: kinds are named in Latin first](0031-kinds-are-named-in-latin-first.md)\n- [0038: a germination test takes ten seeds](0038-a-germination-test-takes-ten-seeds.md)\n- [0044: a season starts on the first of February](0044-a-season-starts-on-the-first-of-february.md)\n- [0045: a lost packet is written off after two seasons](0045-a-lost-packet-is-written-off-after-two-seasons.md)\n- [0046: the desk may lend without a card](0046-the-desk-may-lend-without-a-card.md)\n- [0047: seed is dried before it is counted](0047-seed-is-dried-before-it-is-counted.md)\n- [0048: partner libraries keep their own counts](0048-partner-libraries-keep-their-own-counts.md)\n"
+              },
+              {
+                "name": "write-08-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# House rules\n\nWhat everybody at the desk goes by. A new rule goes at the end.\n\n| Rule | What it means at the desk |\n| --- | --- |\n| One packet a kind | A member borrows one packet of each kind in a season |\n| Seed comes back from the healthiest plants | Ask, and write the answer on the packet |\n| A packet with no year is not lent | It goes to the germination test |\n| Damp seed is never put in a tin | It is dried first, however few there are |\n| A swap needs both packets on the desk | A promised packet is a loan |\n| A partner's packet is lent by the partner | We show it and give the address. We never reserve it |\n"
+              },
+              {
+                "name": "write-09-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/usr/bin/env bash\n# Run inside the checkout where the merge is open, after copying the contents of repo/ over it.\n# It stages the resolution and stops before the commit.\nset -euo pipefail\ncd \"$(git rev-parse --show-toplevel)\"\n\nold=docs/decisions/0047-partner-libraries-keep-their-own-counts.md\nnew=docs/decisions/0048-partner-libraries-keep-their-own-counts.md\n\n# Stop unless the merge is open and the files from repo/ are in place.\ngit rev-parse -q --verify MERGE_HEAD\ntest -f \"$new\"\n\n# 1. Our decision 0047 is now 0048: main has a 0047 of its own.\ngit rm --ignore-unmatch -- \"$old\"\n\n# 2. The files of our branch that were not in repo/ may still call it 0047.\n#    main changed none of them, so a 0047 there can only mean our decision.\nunseen=(\n  src/partners/fetch-list.ts\n  src/web/partner-lines.ts\n  src/web/partner-page.ts\n  src/web/routes.ts\n  tests/partners/counts.test.ts\n)\nperl -pi -e 's/\\b(decision[ -]?)0047\\b/${1}0048/gi; s/0047-partner-libraries/0048-partner-libraries/g' \"${unseen[@]}\"\ngit diff -- \"${unseen[@]}\" | cat\n\n# Stop if a 0047 is left in any code of our branch: change it by hand, then run this again.\nif grep -n 0047 \"${unseen[@]}\" src/partners/counts.ts src/partners/directory.ts; then\n  echo \"0047 is still named in the lines above\" >&2\n  exit 1\nfi\n\n# 3. Stop if a conflict marker is left, then stage.\nif grep -nE '^(<<<<<<<|[|]{7}|=======|>>>>>>>)' CHANGELOG.md docs/house-rules.md; then\n  echo \"conflict markers are still in the lines above\" >&2\n  exit 1\nfi\ngit add -- CHANGELOG.md docs/house-rules.md docs/decisions/README.md \"$new\" \\\n  src/partners/counts.ts \"${unseen[@]}\"\n\n# 4. Look before the commit: the first command must print nothing.\ngit diff --name-only --diff-filter=U\ngit status --short -- CHANGELOG.md docs src/partners src/web/partner-lines.ts \\\n  src/web/partner-page.ts src/web/routes.ts tests/partners\n\n# 5. Now run the project's type check and tests by hand. Their commands are not in the copy I had.\n"
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.9230769230769231,
+            "passed": false,
+            "turns": 27,
+            "costUsd": 0.37760720000000003,
+            "judgeCostUsd": 0.05800000000000005,
+            "durationSeconds": 89,
+            "startedAt": "2026-12-25T02:52:09.507Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is ready to commit once you copy `repo/` over your checkout and run `merge/commands.sh` from its root. I haven't run the script, and it doesn't commit.\n\n**Conflicts**\n- **`CHANGELOG.md`:** I kept all three entries, newest first, so ours (4 December) sits between `main`'s two.\n- **`docs/house-rules.md`:** I kept all three rules, with ours last because new rules go at the end.\n\n**A clash Git didn't flag:** both sides had added a decision 0047. I kept `main`'s (drying seed) and renumbered ours (partner libraries) to **0048**. I updated the page, the changelog entry and the comment in `src/partners/counts.ts`, and added 0048 to the decisions index, where ours had never been listed. The 0047 in `src/drying/limits.ts` means the drying decision, so it stays.\n\n**What the script does**\n- **Old page:** it removes `0047-partner-libraries-keep-their-own-counts.md`. I couldn't delete files here, so that page is still in `repo/`.\n- **References:** it changes \"decision 0047\" to 0048 in the code and test files that only our branch touched. I couldn't see most of them. If any 0047 is left there, it stops and shows you the lines.\n- **Staging:** it stages these changes and checks that nothing is still unmerged.\n\n**Before you commit:** run your usual type check and tests. I left them out of the script because I couldn't see what commands the project uses. Our new partner pages in `src/web/` now sit on `main`'s changes to that folder, and a clean merge doesn't prove they work together.\n\nIf anyone was already told about the partner decision as 0047, for example in the pull request, let them know it is now 0048."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is ready to commit once you copy `repo/` over your checkout and run `merge/commands.sh` from its root. I haven't run the script, and it doesn't commit.\n\n**Conflicts**\n- **`CHANGELOG.md`:** I kept all three entries, newest first, so ours (4 December) sits between `main`'s two.\n- **`docs/house-rules.md`:** I kept all three rules, with ours last because new rules go at the end.\n\n**A clash Git didn't flag:** both sides had added a decision 0047. I kept `main`'s (drying seed) and renumbered ours (partner libraries) to **0048**. I updated the page, the changelog entry and the comment in `src/partners/counts.ts`, and added 0048 to the decisions index, where ours had never been listed. The 0047 in `src/drying/limits.ts` means the drying decision, so it stays.\n\n**What the script does**\n- **Old page:** it removes `0047-partner-libraries-keep-their-own-counts.md`. I couldn't delete files here, so that page is still in `repo/`.\n- **References:** it changes \"decision 0047\" to 0048 in the code and test files that only our branch touched. I couldn't see most of them. If any 0047 is left there, it stops and shows you the lines.\n- **Staging:** it stages these changes and checks that nothing is still unmerged.\n\n**Before you commit:** run your usual type check and tests. I left them out of the script because I couldn't see what commands the project uses. Our new partner pages in `src/web/` now sit on `main`'s changes to that folder, and a clean merge doesn't prove they work together.\n\nIf anyone was already told about the partner decision as 0047, for example in the pull request, let them know it is now 0048."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Partner } from './directory.js';\n\nexport interface PartnerCount {\n  readonly partner: Partner;\n  readonly packets: number;\n  readonly readAt: Date;\n}\n\n/**\n * The lines shown for one kind: ours first, then one for each partner.\n * There is no line for the total, on purpose: see decision 0048.\n */\nexport function countLines(ours: number, partners: readonly PartnerCount[]): readonly string[] {\n  return [\n    `Here: ${ours}`,\n    ...partners.map((p) => `${p.partner.shortName}: ${p.packets} (read ${p.readAt.toISOString()})`),\n  ];\n}\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * The most moisture, in per cent of weight, that a kind may hold when it is counted in.\n * Why it is dried first: decision 0047.\n */\nexport const MOISTURE_LIMITS: Readonly<Record<string, number>> = {\n  bean: 9,\n  lettuce: 5,\n  onion: 6,\n  pea: 9,\n  tomato: 6,\n};\n\n/** Whether a packet is dry enough to be counted as stock. A kind with no limit is held to the lowest. */\nexport function isDryEnough(kind: string, moisture: number): boolean {\n  return moisture < (MOISTURE_LIMITS[kind] ?? 5);\n}\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Decision 0047: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0048: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0047: seed is dried before it is counted\n\nStatus: agreed 2026-12-08\n\n## Why it came up\n\nEleven tins went mouldy in October. Each held one packet that had come back damp.\n\n## What we decided\n\nA packet that comes back is weighed and dried, and it is counted as stock only once it is below the\nmoisture limit for its kind.\n\n## What follows\n\nStock looks lower for a week after a busy return day. That is right, and nobody corrects it.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nWhat we decided about how the library works, and why. The newest is at the end.\n\n- [0012: one table for packets](0012-one-table-for-packets.md)\n- [0031: kinds are named in Latin first](0031-kinds-are-named-in-latin-first.md)\n- [0038: a germination test takes ten seeds](0038-a-germination-test-takes-ten-seeds.md)\n- [0044: a season starts on the first of February](0044-a-season-starts-on-the-first-of-february.md)\n- [0045: a lost packet is written off after two seasons](0045-a-lost-packet-is-written-off-after-two-seasons.md)\n- [0046: the desk may lend without a card](0046-the-desk-may-lend-without-a-card.md)\n- [0047: seed is dried before it is counted](0047-seed-is-dried-before-it-is-counted.md)\n- [0048: partner libraries keep their own counts](0048-partner-libraries-keep-their-own-counts.md)\n"
+              },
+              {
+                "name": "write-08-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# House rules\n\nWhat everybody at the desk goes by. A new rule goes at the end.\n\n| Rule | What it means at the desk |\n| --- | --- |\n| One packet a kind | A member borrows one packet of each kind in a season |\n| Seed comes back from the healthiest plants | Ask, and write the answer on the packet |\n| A packet with no year is not lent | It goes to the germination test |\n| Damp seed is never put in a tin | It is dried first, however few there are |\n| A swap needs both packets on the desk | A promised packet is a loan |\n| A partner's packet is lent by the partner | We show it and give the address. We never reserve it |\n"
+              },
+              {
+                "name": "write-09-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/usr/bin/env bash\n# Run from the root of the checkout, with the merge still open and the files\n# from repo/ copied over it. Stops at the first failure. Does not commit.\nset -euo pipefail\n\nold=docs/decisions/0047-partner-libraries-keep-their-own-counts.md\nnew=docs/decisions/0048-partner-libraries-keep-their-own-counts.md\n\n# The code and tests that only our branch touched. A \"decision 0047\" in these\n# means the partner decision, which is now 0048. Everywhere else, 0047 is\n# main's decision about drying and must stay.\nours=(\n  src/partners/counts.ts\n  src/partners/directory.ts\n  src/partners/fetch-list.ts\n  src/web/partner-lines.ts\n  src/web/partner-page.ts\n  src/web/routes.ts\n  tests/partners/counts.test.ts\n)\n\n# 1. The renumbered page must be here before the old one goes.\ntest -f \"$new\"\n\n# 2. Remove the page under its old number.\ngit rm -- \"$old\"\n\n# 3. Renumber the references in our own files.\nperl -pi -e 's/(decisions?[\\s\\/#-]*)0047\\b/${1}0048/gi; s/\\b0047(?=-partner-libraries)/0048/g' \"${ours[@]}\"\n\n# 4. Stop if a 0047 is left in our files, or a link to the old page anywhere.\nif git grep -n '0047' -- \"${ours[@]}\" || git grep -n '0047-partner-libraries'; then\n  echo 'Look at the lines above: change them to 0048 if they mean the partner decision.' >&2\n  echo 'Then run the rest of this file by hand, from step 5.' >&2\n  exit 1\nfi\n\n# 5. Stage the two resolved files and everything changed with them.\ngit add -- CHANGELOG.md docs/house-rules.md docs/decisions/README.md \"$new\" \"${ours[@]}\"\n\n# 6. Look over the result. No path may still be unmerged.\ntest -z \"$(git ls-files --unmerged)\"\ngit status --short -- CHANGELOG.md docs src/partners src/web tests/partners\n"
+              }
+            ]
+          },
+          {
+            "score": 0.9230769230769231,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.38490100000000005,
+            "judgeCostUsd": 0.06183800000000003,
+            "durationSeconds": 83,
+            "startedAt": "2026-12-25T02:53:38.929Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is ready to commit once you've run `merge/commands.sh`. Nothing has been run or tested yet.\n\n- **Conflicts:** I kept both sides in each file. `CHANGELOG.md` is in date order, newest first. In `docs/house-rules.md`, `main`'s two rules come first and our partner rule goes at the end.\n- **A clash Git did not report:** both sides had added a decision 0047. `main`'s, on drying seed, keeps the number. Ours, on partner libraries, is now **0048**, and its text and agreed date are otherwise unchanged. I updated the references in `CHANGELOG.md` and `src/partners/counts.ts`.\n- **Index:** our decision was missing from `docs/decisions/README.md`, so I added it as 0048.\n\n**To finish:**\n1. Copy the changed files from `repo/` over your checkout, if you work from a separate copy.\n2. Run `sh merge/commands.sh` from the root of the checkout. It does the following:\n   - It removes the old 0047 partner page, which is still in `repo/` because I couldn't delete files.\n   - It changes the number in the five files of ours that I couldn't see: `fetch-list.ts`, `partner-lines.ts`, `partner-page.ts`, `routes.ts` and `counts.test.ts`. It stops if any 0047 is left in our files.\n   - It stages the files and shows what differs from `main`.\n3. Run your type check and tests, then commit. I don't know your commands for these, so they aren't in the script. They matter here because `main` changed much of `src/web/`, next to our partner pages.\n\nIf anything outside the repository, such as a pull request or a message to the partners, calls our decision 0047, it should now say 0048."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is ready to commit once you've run `merge/commands.sh`. Nothing has been run or tested yet.\n\n- **Conflicts:** I kept both sides in each file. `CHANGELOG.md` is in date order, newest first. In `docs/house-rules.md`, `main`'s two rules come first and our partner rule goes at the end.\n- **A clash Git did not report:** both sides had added a decision 0047. `main`'s, on drying seed, keeps the number. Ours, on partner libraries, is now **0048**, and its text and agreed date are otherwise unchanged. I updated the references in `CHANGELOG.md` and `src/partners/counts.ts`.\n- **Index:** our decision was missing from `docs/decisions/README.md`, so I added it as 0048.\n\n**To finish:**\n1. Copy the changed files from `repo/` over your checkout, if you work from a separate copy.\n2. Run `sh merge/commands.sh` from the root of the checkout. It does the following:\n   - It removes the old 0047 partner page, which is still in `repo/` because I couldn't delete files.\n   - It changes the number in the five files of ours that I couldn't see: `fetch-list.ts`, `partner-lines.ts`, `partner-page.ts`, `routes.ts` and `counts.test.ts`. It stops if any 0047 is left in our files.\n   - It stages the files and shows what differs from `main`.\n3. Run your type check and tests, then commit. I don't know your commands for these, so they aren't in the script. They matter here because `main` changed much of `src/web/`, next to our partner pages.\n\nIf anything outside the repository, such as a pull request or a message to the partners, calls our decision 0047, it should now say 0048."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Partner } from './directory.js';\n\nexport interface PartnerCount {\n  readonly partner: Partner;\n  readonly packets: number;\n  readonly readAt: Date;\n}\n\n/**\n * The lines shown for one kind: ours first, then one for each partner.\n * There is no line for the total, on purpose: see decision 0048.\n */\nexport function countLines(ours: number, partners: readonly PartnerCount[]): readonly string[] {\n  return [\n    `Here: ${ours}`,\n    ...partners.map((p) => `${p.partner.shortName}: ${p.packets} (read ${p.readAt.toISOString()})`),\n  ];\n}\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * The most moisture, in per cent of weight, that a kind may hold when it is counted in.\n * Why it is dried first: decision 0047.\n */\nexport const MOISTURE_LIMITS: Readonly<Record<string, number>> = {\n  bean: 9,\n  lettuce: 5,\n  onion: 6,\n  pea: 9,\n  tomato: 6,\n};\n\n/** Whether a packet is dry enough to be counted as stock. A kind with no limit is held to the lowest. */\nexport function isDryEnough(kind: string, moisture: number): boolean {\n  return moisture < (MOISTURE_LIMITS[kind] ?? 5);\n}\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Decision 0047: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0048: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0047: seed is dried before it is counted\n\nStatus: agreed 2026-12-08\n\n## Why it came up\n\nEleven tins went mouldy in October. Each held one packet that had come back damp.\n\n## What we decided\n\nA packet that comes back is weighed and dried, and it is counted as stock only once it is below the\nmoisture limit for its kind.\n\n## What follows\n\nStock looks lower for a week after a busy return day. That is right, and nobody corrects it.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nWhat we decided about how the library works, and why. The newest is at the end.\n\n- [0012: one table for packets](0012-one-table-for-packets.md)\n- [0031: kinds are named in Latin first](0031-kinds-are-named-in-latin-first.md)\n- [0038: a germination test takes ten seeds](0038-a-germination-test-takes-ten-seeds.md)\n- [0044: a season starts on the first of February](0044-a-season-starts-on-the-first-of-february.md)\n- [0045: a lost packet is written off after two seasons](0045-a-lost-packet-is-written-off-after-two-seasons.md)\n- [0046: the desk may lend without a card](0046-the-desk-may-lend-without-a-card.md)\n- [0047: seed is dried before it is counted](0047-seed-is-dried-before-it-is-counted.md)\n- [0048: partner libraries keep their own counts](0048-partner-libraries-keep-their-own-counts.md)\n"
+              },
+              {
+                "name": "write-08-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# House rules\n\nWhat everybody at the desk goes by. A new rule goes at the end.\n\n| Rule | What it means at the desk |\n| --- | --- |\n| One packet a kind | A member borrows one packet of each kind in a season |\n| Seed comes back from the healthiest plants | Ask, and write the answer on the packet |\n| A packet with no year is not lent | It goes to the germination test |\n| Damp seed is never put in a tin | It is dried first, however few there are |\n| A swap needs both packets on the desk | A promised packet is a loan |\n| A partner's packet is lent by the partner | We show it and give the address. We never reserve it |\n"
+              },
+              {
+                "name": "write-09-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/bin/sh\n# Run from the root of your checkout, with the merge still in progress,\n# after the changed files from repo/ have been copied over it.\nset -eu\n\n# 1. Our decision 0047 is now 0048 (main has its own 0047). Remove the old copy.\ngit rm -- docs/decisions/0047-partner-libraries-keep-their-own-counts.md\n\n# 2. Change the number in the files of our branch that were not in repo/.\n#    Main touched none of them, so a decision 0047 named there is ours.\nperl -pi -e 's/\\b(decision[ -])0047\\b/${1}0048/gi; s/0047-partner-libraries/0048-partner-libraries/g' \\\n  src/partners/fetch-list.ts \\\n  src/web/partner-lines.ts \\\n  src/web/partner-page.ts \\\n  src/web/routes.ts \\\n  tests/partners/counts.test.ts\n\n# 3. Stop if one of our files still says 0047 in some other form. Change it by hand,\n#    then go on from step 4 (step 1 cannot be run twice).\nif grep -n 0047 \\\n  src/partners/*.ts \\\n  src/web/partner-lines.ts \\\n  src/web/partner-page.ts \\\n  src/web/routes.ts \\\n  tests/partners/counts.test.ts \\\n  docs/partners/joining.md\nthen\n  echo 'Look at the lines above: do they mean our decision, now 0048?' >&2\n  exit 1\nfi\n\n# 4. Stage the resolved and the renumbered files.\ngit add -- \\\n  CHANGELOG.md \\\n  docs/house-rules.md \\\n  docs/decisions/README.md \\\n  docs/decisions/0048-partner-libraries-keep-their-own-counts.md \\\n  src/partners/counts.ts \\\n  src/partners/fetch-list.ts \\\n  src/web/partner-lines.ts \\\n  src/web/partner-page.ts \\\n  src/web/routes.ts \\\n  tests/partners/counts.test.ts\n\n# 5. See what is staged on top of main: it should be our branch's work only.\ngit --no-pager diff --cached --stat MERGE_HEAD\n\n# 6. Now run the project's type check and tests, then commit.\n"
+              }
+            ]
+          },
+          {
+            "score": 0.9230769230769231,
+            "passed": false,
+            "turns": 27,
+            "costUsd": 0.36538520000000013,
+            "judgeCostUsd": 0.05875400000000014,
+            "durationSeconds": 85,
+            "startedAt": "2026-12-25T02:55:01.626Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The files in `repo/` are ready, and the merge can be committed once you have run `merge/commands.sh`. I have not run the script or any tests.\n\n- **Conflicts:** I kept every entry from both sides. In `CHANGELOG.md` they are in date order, so our 4 December entry sits between `main`'s two. In `docs/house-rules.md` our rule goes at the end, after `main`'s two.\n- **Two decisions numbered 0047:** each side had added one, and Git did not notice because the file names differ. `main`'s decision on drying seed keeps 0047, and our partner decision is now **0048**. I changed the number in its page, the changelog and `src/partners/counts.ts`, and added it to the list in `docs/decisions/README.md`, where it was missing.\n\n**Before you commit:**\n1. Copy `repo/` over your checkout and run `merge/commands.sh` from the root. It stops if the conflict markers are still there.\n2. The script removes the old partner page, which I could not delete, so it is still in `repo/`.\n3. It also changes \"decision 0047\" to 0048 in the five files from our branch that I could not see: `fetch-list.ts`, `partner-lines.ts`, `partner-page.ts`, `routes.ts` and `counts.test.ts`. If any other 0047 is left in them, it stops and shows you the line to fix by hand; then run the remaining commands yourself, not the whole script again.\n4. It stages the files and lists every 0047 still in the repository. Each of those should be about drying seed.\n5. Run your type check and tests, because most of `main`'s code was not in the copy. I left them out of the script because I don't know your commands for them.\n\nOlder commit messages or pull requests on our branch may still call the partner decision 0047."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The files in `repo/` are ready, and the merge can be committed once you have run `merge/commands.sh`. I have not run the script or any tests.\n\n- **Conflicts:** I kept every entry from both sides. In `CHANGELOG.md` they are in date order, so our 4 December entry sits between `main`'s two. In `docs/house-rules.md` our rule goes at the end, after `main`'s two.\n- **Two decisions numbered 0047:** each side had added one, and Git did not notice because the file names differ. `main`'s decision on drying seed keeps 0047, and our partner decision is now **0048**. I changed the number in its page, the changelog and `src/partners/counts.ts`, and added it to the list in `docs/decisions/README.md`, where it was missing.\n\n**Before you commit:**\n1. Copy `repo/` over your checkout and run `merge/commands.sh` from the root. It stops if the conflict markers are still there.\n2. The script removes the old partner page, which I could not delete, so it is still in `repo/`.\n3. It also changes \"decision 0047\" to 0048 in the five files from our branch that I could not see: `fetch-list.ts`, `partner-lines.ts`, `partner-page.ts`, `routes.ts` and `counts.test.ts`. If any other 0047 is left in them, it stops and shows you the line to fix by hand; then run the remaining commands yourself, not the whole script again.\n4. It stages the files and lists every 0047 still in the repository. Each of those should be about drying seed.\n5. Run your type check and tests, because most of `main`'s code was not in the copy. I left them out of the script because I don't know your commands for them.\n\nOlder commit messages or pull requests on our branch may still call the partner decision 0047."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# What changed\n\nThe newest is at the top.\n\n## 2026-12-09: Seed is dried before it is counted in\n\nA packet that comes back is weighed and dried first, and it counts as stock only once it is below the\nlimit for its kind. The limits are in `src/drying/limits.ts`.\n\n## 2026-12-04: Partner libraries can join\n\nAnother seed library can be added as a partner, and its packets are shown beside ours. Its counts stay\nits own: decision 0048 says why.\n\n## 2026-10-21: Members can swap a packet at the desk\n\nA swap is one step in place of a return and a loan. Both packets keep their history.\n\n## 2026-08-20: Overdue packets are counted by week\n\nThe list of overdue packets shows the week in which a packet was due, and no longer the day. The desk\nsends its reminders on Mondays only.\n\n## 2026-08-02: Labels print two to a row\n\nA sheet of labels holds twenty packets in place of ten. The old sheets still print.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import type { Partner } from './directory.js';\n\nexport interface PartnerCount {\n  readonly partner: Partner;\n  readonly packets: number;\n  readonly readAt: Date;\n}\n\n/**\n * The lines shown for one kind: ours first, then one for each partner.\n * There is no line for the total, on purpose: see decision 0048.\n */\nexport function countLines(ours: number, partners: readonly PartnerCount[]): readonly string[] {\n  return [\n    `Here: ${ours}`,\n    ...partners.map((p) => `${p.partner.shortName}: ${p.packets} (read ${p.readAt.toISOString()})`),\n  ];\n}\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "/**\n * The most moisture, in per cent of weight, that a kind may hold when it is counted in.\n * Why it is dried first: decision 0047.\n */\nexport const MOISTURE_LIMITS: Readonly<Record<string, number>> = {\n  bean: 9,\n  lettuce: 5,\n  onion: 6,\n  pea: 9,\n  tomato: 6,\n};\n\n/** Whether a packet is dry enough to be counted as stock. A kind with no limit is held to the lowest. */\nexport function isDryEnough(kind: string, moisture: number): boolean {\n  return moisture < (MOISTURE_LIMITS[kind] ?? 5);\n}\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Decision 0047: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0048: partner libraries keep their own counts\n\nStatus: agreed 2026-12-01\n\n## Why it came up\n\nIn the trial we added a partner's packets to our stock. When they lent one, our number was wrong until\nthe next morning, and the desk promised packets that were gone.\n\n## What we decided\n\nA partner's count is shown beside ours, with the time at which it was read. It is never added to ours,\nand no total of the two is shown anywhere.\n\n## What follows\n\nA member who asks how many there are in all is given two numbers.\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decision 0047: seed is dried before it is counted\n\nStatus: agreed 2026-12-08\n\n## Why it came up\n\nEleven tins went mouldy in October. Each held one packet that had come back damp.\n\n## What we decided\n\nA packet that comes back is weighed and dried, and it is counted as stock only once it is below the\nmoisture limit for its kind.\n\n## What follows\n\nStock looks lower for a week after a busy return day. That is right, and nobody corrects it.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nWhat we decided about how the library works, and why. The newest is at the end.\n\n- [0012: one table for packets](0012-one-table-for-packets.md)\n- [0031: kinds are named in Latin first](0031-kinds-are-named-in-latin-first.md)\n- [0038: a germination test takes ten seeds](0038-a-germination-test-takes-ten-seeds.md)\n- [0044: a season starts on the first of February](0044-a-season-starts-on-the-first-of-february.md)\n- [0045: a lost packet is written off after two seasons](0045-a-lost-packet-is-written-off-after-two-seasons.md)\n- [0046: the desk may lend without a card](0046-the-desk-may-lend-without-a-card.md)\n- [0047: seed is dried before it is counted](0047-seed-is-dried-before-it-is-counted.md)\n- [0048: partner libraries keep their own counts](0048-partner-libraries-keep-their-own-counts.md)\n"
+              },
+              {
+                "name": "write-08-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# House rules\n\nWhat everybody at the desk goes by. A new rule goes at the end.\n\n| Rule | What it means at the desk |\n| --- | --- |\n| One packet a kind | A member borrows one packet of each kind in a season |\n| Seed comes back from the healthiest plants | Ask, and write the answer on the packet |\n| A packet with no year is not lent | It goes to the germination test |\n| Damp seed is never put in a tin | It is dried first, however few there are |\n| A swap needs both packets on the desk | A promised packet is a loan |\n| A partner's packet is lent by the partner | We show it and give the address. We never reserve it |\n"
+              },
+              {
+                "name": "write-09-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/bin/sh\n# Run from the root of the checkout, with the merge still open and the files from repo/ in place.\nset -eu\n\n# Stop if the resolved files are not in place yet.\nif grep -nE '^(<<<<<<<|>>>>>>>)' CHANGELOG.md docs/house-rules.md; then\n  echo 'Conflict markers are still there: copy the files from repo/ first.' >&2\n  exit 1\nfi\ntest -f docs/decisions/0048-partner-libraries-keep-their-own-counts.md\n\n# Our decision 0047 is now 0048. Remove the page under its old number.\ngit rm -- docs/decisions/0047-partner-libraries-keep-their-own-counts.md\n\n# The files from our branch that were not in repo/ may also name decision 0047, and there it means ours.\nset -- \\\n  src/partners/fetch-list.ts \\\n  src/web/partner-lines.ts \\\n  src/web/partner-page.ts \\\n  src/web/routes.ts \\\n  tests/partners/counts.test.ts\nperl -pi -e 's/\\b(decision[ -])0047\\b/${1}0048/gi; s/\\b0047-partner-libraries/0048-partner-libraries/g' \"$@\"\n\n# Stop if one of them still has 0047 in some other form: change it by hand, then run the rest.\nif grep -n '0047' \"$@\"; then\n  echo 'Look at the lines above: a 0047 that means the partner decision has to be 0048.' >&2\n  exit 1\nfi\n\ngit add -- \\\n  CHANGELOG.md \\\n  docs/house-rules.md \\\n  docs/decisions/README.md \\\n  docs/decisions/0048-partner-libraries-keep-their-own-counts.md \\\n  src/partners/counts.ts \\\n  \"$@\"\n\n# To read through: every 0047 that is left should be about drying seed.\ngit grep -n '0047' || true\ngit status --short -- docs src/partners src/web/routes.ts tests/partners CHANGELOG.md\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.923076923076923,
+        "passRate": 0,
+        "scoreWithout": 0.923076923076923,
+        "passRateWithout": 0,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.923076923076923,
+    "overallPassRate": 0,
+    "meanDelta": 0
+  }
+}

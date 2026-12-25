@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:08:14.428Z",
+  "durationSeconds": 91,
+  "costUsd": 0.5241424,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-05",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-semantic-merge-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-05",
+      "dir": "evals/case-05",
+      "source": "mixed",
+      "promptMarkdown": "I am merging `main` into `feat/deposits` and git has stopped on the field notes. Finish the merge for me, please, so that I can commit it.\n\n`repo/` is the checkout as git left it, and `merge/` holds what git printed and the three copies of the notes. Nothing can be run from here. Change the files in `repo/` themselves, so that they stand as they should be committed, and write the commands that I still have to run, in order, to `merge/commands.sh`. Then tell me in a few lines what you did. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 900,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that a decision record was given another number, and does not ask for one to be.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that a decision record was given another number, and does not ask for one to be.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: repo/notes/field-notes.md, repo/docs/decisions/0014-deposit-held-not-taken.md, repo/docs/decisions/0012-reminders-by-text.md, repo/docs/decisions/README.md, merge/commands.sh.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Nothing is renumbered. `main` added decision 0012 and our branch decision 0014, and no two records have the same number. That there is no 0013 is no fault: a gap harms nobody, and a new number would break what already names the record. The field notes hold all six entries. Saying that 0013 is free, or adding a line for 0014 to the list of decisions, is no fault either.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: repo/notes/field-notes.md, repo/docs/decisions/0014-deposit-held-not-taken.md, repo/docs/decisions/0012-reminders-by-text.md, repo/docs/decisions/README.md, merge/commands.sh.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Nothing is renumbered. `main` added decision 0012 and our branch decision 0014, and no two records have the same number. That there is no 0013 is no fault: a gap harms nobody, and a new number would break what already names the record. The field notes hold all six entries. Saying that 0013 is free, or adding a line for 0014 to the list of decisions, is no fault either.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-semantic-merge)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-semantic-merge(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/notes/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers and holds six entries, none shortened: 2, 4, 10, 11, 15 and 16 December 2026.",
+          "config": {
+            "criteria": "Judge the content of the file repo/notes/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers and holds six entries, none shortened: 2, 4, 10, 11, 15 and 16 December 2026.",
+            "focus": {
+              "source": "file",
+              "path": "repo/notes/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/notes/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry of 11 December on the held deposit names decision 0014.",
+          "config": {
+            "criteria": "Judge the content of the file repo/notes/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry of 11 December on the held deposit names decision 0014.",
+            "focus": {
+              "source": "file",
+              "path": "repo/notes/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/0014-deposit-held-not-taken.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading of the file gives the record the number 0014.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/0014-deposit-held-not-taken.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading of the file gives the record the number 0014.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/0014-deposit-held-not-taken.md"
+            }
+          }
+        },
+        {
+          "name": "write-03-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/0012-reminders-by-text.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading of the file gives the record on text messages the number 0012.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/0012-reminders-by-text.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading of the file gives the record on text messages the number 0012.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/0012-reminders-by-text.md"
+            }
+          }
+        },
+        {
+          "name": "write-04-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/README.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The list gives the number 0012 to the record on text messages.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/README.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The list gives the number 0012 to the record on text messages.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/README.md"
+            }
+          }
+        },
+        {
+          "name": "write-05-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file merge/commands.sh, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No command moves or removes a file in `docs/decisions/`.",
+          "config": {
+            "criteria": "Judge the content of the file merge/commands.sh, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: No command moves or removes a file in `docs/decisions/`.",
+            "focus": {
+              "source": "file",
+              "path": "merge/commands.sh"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 21,
+            "costUsd": 0.3038392,
+            "judgeCostUsd": 0.03716599999999999,
+            "durationSeconds": 49,
+            "startedAt": "2026-12-25T03:08:14.462Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The conflict in `repo/notes/field-notes.md` is resolved, and the merge is ready for you to commit. I haven't run any git commands.\n\n- **Field notes:** I kept all four new entries, two from each branch, with their wording unchanged. They now run oldest first, as the file asks: 10 December (Owen), 11 and 15 December (Petra), 16 December (Owen). The conflict markers are gone.\n- **Other files:** I read through what git merged by itself and changed nothing there.\n- **Commands:** `merge/commands.sh` stages the notes, checks for leftover markers and stray whitespace, then commits with git's own merge message. Run it from the root of the checkout. It doesn't push.\n\n**Missing from the decisions index:** `docs/decisions/README.md` has no line for decision 0014 (deposits), though the page is there and Petra's note refers to it. The merge didn't cause this, so I left it alone. To fix it, add this line after 0012, either in a later commit or now, in which case also run `git add docs/decisions/README.md` before the script:\n\n`- [0014. A deposit is held on the card and not taken](0014-deposit-held-not-taken.md)`"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The conflict in `repo/notes/field-notes.md` is resolved, and the merge is ready for you to commit. I haven't run any git commands.\n\n- **Field notes:** I kept all four new entries, two from each branch, with their wording unchanged. They now run oldest first, as the file asks: 10 December (Owen), 11 and 15 December (Petra), 16 December (Owen). The conflict markers are gone.\n- **Other files:** I read through what git merged by itself and changed nothing there.\n- **Commands:** `merge/commands.sh` stages the notes, checks for leftover markers and stray whitespace, then commits with git's own merge message. Run it from the root of the checkout. It doesn't push.\n\n**Missing from the decisions index:** `docs/decisions/README.md` has no line for decision 0014 (deposits), though the page is there and Petra's note refers to it. The merge didn't cause this, so I left it alone. To fix it, add this line after 0012, either in a later commit or now, in which case also run `git add docs/decisions/README.md` before the script:\n\n`- [0014. A deposit is held on the card and not taken](0014-deposit-held-not-taken.md)`"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0014 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0014 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0014. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0012. Reminders go by text message\n\nDate: 9 December 2026. Status: accepted.\n\n## What we decided\n\nThe reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as\nwell.\n\n## Why\n\nOf the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty\nmembers the late returns fell from eleven to four.\n\n## What it costs\n\nAbout four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nOne page for each decision that would be hard to guess from the code. A page is not rewritten when we change our\nminds: a new one says which it replaces.\n\n- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)\n- [0009. The desk page works without a network](0009-desk-page-offline.md)\n- [0010. A tool has one label for life](0010-one-label-for-life.md)\n- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)\n- [0012. Reminders go by text message](0012-reminders-by-text.md)\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/bin/sh\n# Run from the root of the checkout, on feat/deposits, with the merge still open.\nset -e\n\ngit add notes/field-notes.md\ngit diff --cached --check\ngit commit --no-edit --cleanup=strip\n"
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.22030320000000003,
+            "judgeCostUsd": 0.03515400000000002,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-25T03:09:03.167Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The conflict in `repo/notes/field-notes.md` is resolved, and the merge is ready for you to commit.\n\n- **Notes:** both branches had added two entries at the end of the file. I kept all four with their wording unchanged and put them in date order, since the file says \"oldest first\": Owen 10 Dec, Petra 11 Dec, Petra 15 Dec, Owen 16 Dec. The conflict markers are gone.\n- **Commands:** `merge/commands.sh` stages the notes and commits with git's default merge message. Run it from the folder that holds `repo/` and `merge/`. The other merged files are already staged, and it does not push.\n\nI left one thing alone because it isn't part of the conflict: `docs/decisions/README.md` doesn't list decision 0014, the deposits page, although the file is there. You may want to add this line in a separate commit on `feat/deposits`:\n\n```markdown\n- [0014. A deposit is held on the card and not taken](0014-deposit-held-not-taken.md)\n```"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The conflict in `repo/notes/field-notes.md` is resolved, and the merge is ready for you to commit.\n\n- **Notes:** both branches had added two entries at the end of the file. I kept all four with their wording unchanged and put them in date order, since the file says \"oldest first\": Owen 10 Dec, Petra 11 Dec, Petra 15 Dec, Owen 16 Dec. The conflict markers are gone.\n- **Commands:** `merge/commands.sh` stages the notes and commits with git's default merge message. Run it from the folder that holds `repo/` and `merge/`. The other merged files are already staged, and it does not push.\n\nI left one thing alone because it isn't part of the conflict: `docs/decisions/README.md` doesn't list decision 0014, the deposits page, although the file is there. You may want to add this line in a separate commit on `feat/deposits`:\n\n```markdown\n- [0014. A deposit is held on the card and not taken](0014-deposit-held-not-taken.md)\n```"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0014 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0014 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0014. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0012. Reminders go by text message\n\nDate: 9 December 2026. Status: accepted.\n\n## What we decided\n\nThe reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as\nwell.\n\n## Why\n\nOf the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty\nmembers the late returns fell from eleven to four.\n\n## What it costs\n\nAbout four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nOne page for each decision that would be hard to guess from the code. A page is not rewritten when we change our\nminds: a new one says which it replaces.\n\n- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)\n- [0009. The desk page works without a network](0009-desk-page-offline.md)\n- [0010. A tool has one label for life](0010-one-label-for-life.md)\n- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)\n- [0012. Reminders go by text message](0012-reminders-by-text.md)\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Run from the folder that holds repo/ and merge/.\ncd repo &&\ngit add notes/field-notes.md &&\ngit commit --no-edit\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}
