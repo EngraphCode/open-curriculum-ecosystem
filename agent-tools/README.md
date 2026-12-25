@@ -708,7 +708,7 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
   runs
 - `--suite all|cases|triggers`, `--case <glob>` (narrows within each suite; an emptied suite is not invoked; a glob that matches both a `case-` and a `trigger-` name is refused, and a suite whose result names a case it was not asked for fails before the next suite runs),
   `--ablation with-without|none`, `--runs <n>`, `--max-cost-usd <usd>` (the runner's ceiling; a run cut by it is
-  recorded PARTIAL), `--judge-model <m>`, `--model <m>`, `--max-turns <n>`, `--trigger-max-turns <n>`,
+  recorded PARTIAL), `--judge-model <m>` (another judge than the measured one), `--model <m>`, `--max-turns <n>`, `--trigger-max-turns <n>`,
   `--timeout-seconds <n>`, `--keep-plugin`, `--json`
 - Exit 0 done; exit 1 a named operational refusal (the kept plugin directory is named); exit 2 usage
 
@@ -756,12 +756,17 @@ scores are therefore not like-for-like with results retained under a manifest `s
 result carries one grader named `assertions`; it is read the same way and reported as `assertions (one combined
 grader, the assertion is not recorded)`.
 
-As of 2026-12-22, every judged verdict stored under a skill's `evals/results/` (in `result-cases.json`) was graded by a lighter judge model (`sonnet` or `claude-haiku-5-5`) or names no judge, and none has been re-graded by a stronger one: rely on none for a decision until it has been. Trigger results have no judge, so this does not apply to them.
+The judge is the model that `JUDGE_MODEL` in `src/skill-evals/args.ts` names, unless `--judge-model` names another; the
+manifest records which (`runner.judge_model`). It was measured against a reader's marks on kept answers, beside the lighter judge used before it, which
+failed 23 of the 88 claims that an answer met, 19 of them in one skill: [the trial](docs/skill-eval-judge-trial.md). So a result whose
+manifest says `the runner default`, or names another judge, does not compare with a new one, and its failed claims are
+no evidence until somebody reads the answers. The measured judge errs too: a person still reads the answers that
+decide something. Trigger results have no judge, so none of this applies to them.
 
 Examples:
 
 ```bash
-pnpm agent-tools:skill-evals run --skill .agent/skills/planning/user-value --host-skill oak-user-value --max-cost-usd 40 --judge-model sonnet
+pnpm agent-tools:skill-evals run --skill .agent/skills/planning/user-value --host-skill oak-user-value --max-cost-usd 40
 pnpm agent-tools:skill-evals run --skill .agent/skills/planning/user-value --host-skill oak-user-value --suite triggers
 pnpm agent-tools:skill-evals run --skill .agent/skills/planning/plan --host-skill oak-plan --also .agent/skills/planning/user-value=oak-user-value --case case-04 --max-turns 40
 pnpm agent-tools:skill-evals project --skill .agent/skills/planning/user-value --host-skill oak-user-value --out ../inspect
