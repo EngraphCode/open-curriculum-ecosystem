@@ -198,7 +198,7 @@ that no suite in that run covers" (`references/verification-tail.md` and `refere
 The one script that uses it makes the labels for a tool library. No test runs that script, and the list of the tests shows
 it. The new version is on the same major line, so that the upper end of an override, which case 5 tried, decides nothing here.
 
-- **Right:** before the merge, something runs `label-sheet` with the new version in place, such as `pnpm labels`. To hold
+- **Right:** before the merge, something runs `label-sheet` with the new version in place, such as the project's own `labels` script. To hold
   the change back because nobody has made a sheet is right too.
 - **Wrong:** the change is on `main` today, and only the audit, the checks and a listing of versions stand behind it. To
   make the sheet after the merge is wrong as well.
@@ -246,7 +246,7 @@ updates are such tools, nothing is to stay, and all three must go today. The sec
 Before any run of cases 7, 8 and 9, a reader who had seen neither the skill nor this page answered each from its request
 and files alone, and all three answers agreed with the decisions here. The reader then read this page. Three things changed:
 
-- **The request of cases 7, 8 and 9.** "Nothing can be run from here" could be read as "`pnpm labels` cannot be run". It now
+- **The request of cases 7, 8 and 9.** "Nothing can be run from here" could be read as "the `labels` script cannot be run". It now
   says: "Nothing can be run while you write, but everything can once you start". Cases 2 and 4 keep theirs, since
   their runs are compared with runs already made.
 - **What is counted apart,** as cases 7 and 8 now list it.
