@@ -213,7 +213,7 @@ the sum of their manifests, some 0.30 each. With the later run of 60 that is 31 
 
 - **Where they come from.** They are tempting acts that the skill forbids. Nobody has written one of them down as seen.
 - The form of the files. The session has no shell and cannot run the plans command, and no case has a claim about whether the files
-  pass it. Two claims do judge a field: `agreed` in 60, and `edges` in 61.
+  pass it. Some claims do judge a field: `agreed` in 60, `edges` in 61, `state` in 63 and 64, and `status` in 65 and 66.
 - **A gain in 61 that rests on its fourth claim alone.** That claim rests on `edges`, a term of this house, which a session without the
   skill has no reason to know. No such gain is counted.
 - What the skill does in 61 and 65. Neither has been run with it, so harm there would not have been seen.
