@@ -81,6 +81,8 @@ The judge program failed the run with the skill on the whole expected outcome, b
 
 The agent that wrote the page read both answers and knew the sides, so this is no blind reading.
 
+After this look, the page's row on the exception was reworded to name no file of this repository, and the body gained a line that names it. No step of case 1 changed, and the look was not made again.
+
 **What no case tests:** the page's other homes, among them the exception by which an old rule stays, and what the same change did to steps 8 and 11.
 
 ## The cases

@@ -69,6 +69,7 @@ The reader answers yes to each question. A no names the question and the lines, 
 - **Measure** with `wc -m <file>`. The body has at most 14,000 characters, and a reference that every use reads counts with it.
 - **A skill's permission** is two entries in `.claude/settings.json`, `Skill(oak-<name>)` and `Skill(oak-<name>:*)`. They wait for the human engineer.
 - **What is committed is published:** this repository is public.
+- **A rule that stays** is linked from the root `AGENTS.md`, the file that Codex reads first, outside the block between the two GENERATED markers. A Coordinator edits that file.
 - **Building the review system and running a review are two skills,** as agreed.
 - **The reader** is `docs-adr-expert`, beside those that `.agent/rules/invoke-code-experts.md` names.
 - Open [`references/only-in-this-repository.md`](../../../.agent/skills/lever-authoring/author-skills/references/only-in-this-repository.md) for a new skill, for what every session loads, for the checks, and before a run is paid for.

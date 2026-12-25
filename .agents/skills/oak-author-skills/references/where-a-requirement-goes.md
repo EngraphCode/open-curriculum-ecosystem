@@ -45,7 +45,7 @@ Take the first that fits. **A home fits only if everyone whom the requirement bi
 | **A step of a named skill** | Its moment belongs to an activity that has a skill | The step stands before the act |
 | **A hook or a check** | A program can see it wherever it binds | It refuses the wrong act, passes the nearest right one, and says what to do instead |
 | **A line that every session loads** | It must hold at every moment, and no program sees it | One sentence, resting on a harm or a ruling; few by intent; the human engineer's yes to the words |
-| **Its old rule, as an exception** | None of these, nor a role's text or a directive, can hold it | Why each fails, how its text reaches those it binds, the human engineer's yes, and a direct link to the rule in the root `AGENTS.md`, the file that Codex reads first, with a few words on when it applies. The link goes outside the block between the two GENERATED markers, and in the pull request that settles that the rule stays |
+| **Its old rule, as an exception** | None of these, nor a role's text or a directive, can hold it | Why each fails, how its text reaches those it binds, the human engineer's yes, and a direct link to the rule in the entry file of every platform that does not load the rules by itself, with a few words on when it applies. The link goes in with the pull request that settles that the rule stays |
 
 - **What must hold at every moment never stands in a skill alone.**
 - **A guard that a program can see gets its check too.** Where the check covers some of the places, build it, and find another home for the rest. An old text stays where it is at least until the check refuses the act.
