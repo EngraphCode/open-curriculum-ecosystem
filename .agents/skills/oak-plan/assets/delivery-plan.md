@@ -101,7 +101,7 @@ reviews:
     # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
     # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
     pull_request:
-# The owner's agreement to this plan. Work whose links upwards reach an agreed plan serves something the owner has ratified.
+# The owner's agreement to this plan. Work starts only under an agreed strategic plan or delivery plan. For upkeep that `restores` a criterion, an agreed initiative is enough, and upkeep of a thing in use needs no agreement. New work that serves a repair is not upkeep.
 # A delivery plan has at most one `agreed`, with its `at` and its `where`. Keep one.
 agreed:
   # The time at which the owner agreed, read from the record of the words.
