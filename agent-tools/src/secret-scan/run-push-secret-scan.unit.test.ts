@@ -80,6 +80,7 @@ describe('pushedRangeArgs', () => {
         '--redact=100',
         '--log-level=debug',
         '--ignore-gitleaks-allow',
+        '--config=./.gitleaks.toml',
         `--log-opts=--remerge-diff --text --no-color ${range}`,
       ]),
     );

@@ -162,7 +162,7 @@ export function pushedRangeArgs(range: string): string[] {
     '--redact=100',
     '--log-level=debug',
     '--ignore-gitleaks-allow',
-    '--config=.gitleaks.toml',
+    '--config=./.gitleaks.toml',
     '--source',
     '.',
     `--log-opts=--remerge-diff --text --no-color ${range}`,
