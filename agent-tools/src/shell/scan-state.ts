@@ -7,6 +7,12 @@ import { continuesRedirection, isRedirectionPrefix, type Heredoc } from './redir
  * line.
  */
 
+/** One sub-shell of the line, a pair of bare parentheses; the same object for every command in it. */
+export interface Subshell {
+  /** The sub-shell that it stands in; `undefined` for the line's own shell. */
+  readonly outer: Subshell | undefined;
+}
+
 /**
  * One shell word: its text after quote removal, and the bodies of any command
  * substitutions it carries (from unquoted or double-quoted text; a
@@ -19,6 +25,8 @@ export interface ShellWord {
   readonly literalFrom?: number;
   /** Set on the last word of a command whose output a pipe carries to the next one. */
   readonly piped?: true;
+  /** Set on the first word of a command that a sub-shell runs. */
+  readonly subshell?: Subshell;
   /** Written against the redirection after it, whose descriptor it names (`{fd}>x`, `2<<E`). */
   readonly prefixesRedirection?: true;
 }
@@ -39,6 +47,8 @@ export interface ScanState {
   /** The end of the last line found to close every quote it opens after a glob flag, so that it is read for that once. */
   quotesCloseUntil: number;
   heredocs: Heredoc[];
+  /** The sub-shell being read; `undefined` in the line's own shell. */
+  subshell: Subshell | undefined;
 }
 
 /** The state before any of the line is read. */
@@ -54,6 +64,7 @@ export function startScan(): ScanState {
     quotesCloseUntil: 0,
     nested: [],
     heredocs: [],
+    subshell: undefined,
   };
 }
 
@@ -81,15 +92,27 @@ export function endWord(state: ScanState): void {
 /** Close the word being read and the open segment; a segment with no words is not recorded. */
 export function endSegment(state: ScanState): void {
   endWord(state);
-  if (state.words.length > 0) {
-    state.segments.push(state.words);
+  const { words, subshell } = state;
+  const [first, ...rest] = words;
+  if (first !== undefined) {
+    state.segments.push(subshell === undefined ? words : [{ ...first, subshell }, ...rest]);
   }
   state.words = [];
+}
+
+/** Enter or leave a sub-shell at a parenthesis; one that closes nothing is passed over. */
+function followSubshell(operator: string, state: ScanState): void {
+  if (operator === '(') {
+    state.subshell = { outer: state.subshell };
+  } else if (operator === ')') {
+    state.subshell = state.subshell?.outer;
+  }
 }
 
 /** Close the open segment at an operator; a pipe marks the command before it, which a parenthesis may have closed (`(env) | sort`). */
 export function endSegmentAt(operator: string, state: ScanState): void {
   endSegment(state);
+  followSubshell(operator, state);
   if (operator !== '|' && operator !== '|&') {
     return;
   }

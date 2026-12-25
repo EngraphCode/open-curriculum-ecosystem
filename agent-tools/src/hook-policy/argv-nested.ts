@@ -17,7 +17,7 @@ export type SegmentTest = (words: readonly ShellWord[]) => boolean;
 export const MAX_NESTED_SCAN_DEPTH = 2;
 
 /** The nested command texts one segment carries. */
-function nestedCommands(words: readonly ShellWord[]): readonly string[] {
+export function nestedCommands(words: readonly ShellWord[]): readonly string[] {
   return [
     ...words.flatMap((word) => word.nested),
     ...interpreterScriptWords(words).map((word) => word.text),

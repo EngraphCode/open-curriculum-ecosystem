@@ -31,7 +31,7 @@ export async function openClaim(
   const activePath = required(options, 'active');
   const nowIso = required(options, 'now');
   // Validate the claim's `--now` at entry: a malformed value parses to NaN and
-  // would mark every peer claim stale (claimReport / liveAgentIdentities), so
+  // would mark every peer claim stale (claimReport / liveClaimIdentities), so
   // `hasOtherLiveAgents` returns false and the solo fast-path skips the watcher
   // check even when other agents are live. Fail loud instead.
   if (Number.isNaN(Date.parse(nowIso))) {
@@ -43,9 +43,9 @@ export async function openClaim(
   unwrapOrThrow(await readActiveClaimsFile(activePath));
 
   // F-95: classify the watcher OUTSIDE the lock (3x-interval-grained, not a
-  // race, and it keeps the lock window short); claims AND queue are read
-  // INSIDE the locked operation so neither a claims-side nor a queue-only
-  // peer appearing mid-open can slip past the populated-vs-solo decision.
+  // race, and it keeps the lock window short); the claims are read INSIDE the
+  // locked operation, so a peer whose claim appears mid-open cannot slip past
+  // the populated-vs-solo decision.
   const watcherVerdict = await resolveOpenClaimWatcherGate({ options, identity, runtime });
 
   await runLockedClaimOpen({ activePath, openedClaim, nowIso, identity, watcherVerdict });

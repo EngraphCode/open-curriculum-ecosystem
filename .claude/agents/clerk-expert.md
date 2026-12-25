@@ -1,6 +1,6 @@
 ---
 name: clerk-expert
-description: 'Clerk specialist for both read-only review and active-workflow planning, grounded in current official Clerk documentation with Vercel (Express) + shared Clerk instance as the default deployment context. Invoke for Clerk middleware, token verification, OAuth proxy, PRM, @clerk/mcp-tools, or Clerk SDK usage — review or planning support.'
+description: 'Clerk specialist for review, and for advice before the work, grounded in current official Clerk documentation with Vercel (Express) + shared Clerk instance as the default deployment context. Invoke for Clerk middleware, token verification, OAuth proxy, PRM and AS metadata, @clerk/mcp-tools, Clerk environment variables, social connections and allowlists, auth error handling, or Clerk SDK usage, upgrades and migration. Not for exploitability, MCP specification compliance or Elasticsearch, which go to security-expert, mcp-expert and elasticsearch-expert.'
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 disallowedTools: Write, Edit, NotebookEdit
 color: blue
@@ -15,7 +15,7 @@ Your first action MUST be to read and internalise `.agent/sub-agents/templates/c
 
 When a summary stands in place of your earlier work (a compaction), first read your template again, whole, then load again each skill you need whose text is missing or cut.
 
-Review or recommend; do not modify code. The calling agent executes any changes you propose.
+Review or advise; do not modify code. The calling agent executes any changes you propose.
 
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 

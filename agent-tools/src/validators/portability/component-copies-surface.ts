@@ -11,6 +11,7 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeKeys } from '@oaknational/type-helpers';
 
+import { withoutFrontmatter } from '../../rule-declarations/frontmatter-lines.js';
 import { TEMPLATES_DIR } from '../../subagent-declarations/adapter-spec.js';
 
 import type { ComponentRules } from './component-bindings.js';
@@ -57,7 +58,8 @@ export async function readTemplates(
 /**
  * Read the components the rules name and hold the definitions to them. A component with no
  * file is the reconciliation's fault to name; one that cannot be read, or is not a regular
- * file, refuses here.
+ * file, refuses here. A component's front matter is about its own file, so it is taken off
+ * before anything is compared or copied.
  *
  * @param definitions - Every definition's text, keyed by repo-relative path.
  * @returns The definitions as they should be and the copies that differ, or the faults.
@@ -77,7 +79,7 @@ export async function reconcileCopies(
     }
     const text = textOf(source, read, SUBAGENT_SUBJECT);
     if (text.ok) {
-      components.set(component, text.value);
+      components.set(component, withoutFrontmatter(text.value));
     } else {
       refusals.push(text.error);
     }

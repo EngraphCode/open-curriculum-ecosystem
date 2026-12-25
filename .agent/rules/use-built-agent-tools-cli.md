@@ -1,13 +1,13 @@
 ---
 classification: situational
-description: "Invoking any agent-tools CLI (agent-identity, collaboration-state, commit-queue, context-cost, and peers): bind to the built dist artefact via the pnpm agent-tools:* shortcuts, never rebuild per invocation; rebuild once after editing source, merging main, or a branch switch. Sequence CLI calls after any running check/build chain — a half-written dist kills the loader; a stale dist makes validators and gates misbehave. A missing affordance is a friction to record, never a licence to fork. Failure shape: per-invocation rebuilds resolving one session seed to different agent names mid-conversation."
+description: "Invoking any agent-tools CLI (agent-identity, collaboration-state, context-cost, and peers): bind to the built dist artefact via the pnpm agent-tools:* shortcuts, never rebuild per invocation; rebuild once after editing source, merging main, or a branch switch. Sequence CLI calls after any running check/build chain — a half-written dist kills the loader; a stale dist makes validators and gates misbehave. A missing affordance is a friction to record, never a licence to fork. Failure shape: per-invocation rebuilds resolving one session seed to different agent names mid-conversation."
 trigger: tool:agent-tools-cli
 ---
 
 # Use Only The Built Agent-Tools CLI
 
 When invoking any agent-tools CLI (`agent-identity`, `collaboration-state`,
-`commit-queue`, `branch-touched-files`, `context-cost`, `claude-agent-ops`,
+`branch-touched-files`, `context-cost`, `claude-agent-ops`,
 and any other agent-tools entrypoint), use only the **built** (`dist/`)
 artefact, never a path that re-runs the build on each invocation. The
 goal is decoupling: agent-tools can be developed (refactored, retyped,
@@ -20,7 +20,7 @@ agents that are *using* it concurrently.
   without an inline `pnpm -s build && node dist/...` step. The unified
   `pnpm agent-tools <topic> <action>` entrypoint and the per-topic
   shortcuts (`pnpm agent-tools:agent-identity`,
-  `pnpm agent-tools:collaboration-state`, `pnpm agent-tools:commit-queue`,
+  `pnpm agent-tools:collaboration-state`,
   `pnpm agent-tools:branch-touched-files`, `pnpm agent-tools:context-cost`,
   `pnpm agent-tools:claude-agent-ops`) all resolve to the built artefact
   per [`agent-tools/README.md` §Unified entrypoint](../../agent-tools/README.md#unified-entrypoint).

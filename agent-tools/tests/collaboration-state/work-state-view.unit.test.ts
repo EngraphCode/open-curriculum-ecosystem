@@ -66,7 +66,6 @@ function activeAgent(identity: CollaborationAgentId, intent: string): ActiveAgen
         intent,
       },
     ],
-    commit_queue: [],
     closed_claims: [],
   };
 }

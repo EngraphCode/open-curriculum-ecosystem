@@ -160,6 +160,8 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
   // Each pattern of these is a label: a build that predates the kind finds it in no command.
   'environment-print',
   'hooks-path-change',
+  'push-empty-source',
+  'push-variable-deletion',
   'primary-branch-switch',
   'gh-owner-write',
 ] as const;

@@ -203,8 +203,10 @@ export type RedirectionWordKind = 'glued' | 'operator' | 'heredoc' | 'none';
 
 /** A here-document operator at a word's start, after an optional IO number: `<<` or `<<-`, never the `<<<` here-string. */
 const HEREDOC_WORD = /^\d*<<(?!<)/u;
-/** A redirection operator at a word's start: an optional IO number, the operator, and zsh's clobber mark on an output operator. */
-const OPERATOR_WORD = /^\d*(?:(?:&>>|&>|>>&|>&|>>|>)[|!]?|<<<|<>|<&|<)/u;
+/** An output redirection's operator at a word's start: an optional IO number, the operator, and zsh's clobber mark. */
+export const OUTPUT_OPERATOR = /^\d*(?:&>>|&>|>>&|>&|>>|>)[|!]?/u;
+/** A redirection operator at a word's start, of output or of input. */
+const OPERATOR_WORD = new RegExp(String.raw`${OUTPUT_OPERATOR.source}|^\d*(?:<<<|<>|<&|<)`, 'u');
 
 /** Read one scanned word as the redirection it is. */
 export function redirectionWordKind(word: string): RedirectionWordKind {

@@ -1,0 +1,35 @@
+---
+id: posted-tickets
+status: ratified
+last_updated: 2026-12-24
+---
+
+# Tickets by post
+
+## Intent
+
+A visitor who has no telephone that shows a ticket gets it by post, in time, and does not ring to ask
+where it is.
+
+## Steps
+
+1. The shop offers "send it by post" up to five working days before the evening, for 2 pounds.
+2. The office prints the day's tickets at 14:00, in the order of the streets, with the envelopes.
+3. The page "My tickets" shows the day on which the envelope left.
+4. A ticket that has not come by the day before is printed again at the desk, and the old one is
+   stopped.
+
+## Done when
+
+- A ticket that is bought by noon leaves the house on that day.
+- The office has fewer than three calls a week that ask where a ticket is.
+
+## What went, and where
+
+24 December 2026. Agreed on 16 December, so that this plan can be built by the end of February 2027.
+
+| What | Where it is now | Why |
+| --- | --- | --- |
+| Wrapping as a present | `tiers/delivery/gift-vouchers.md`, step 5 | The vouchers have the red envelope anyway |
+| The form for lost envelopes | `tiers/delivery/refunds.md`, step 4 | It is the same page and the same people |
+| Sending abroad | nowhere, dropped | There were four last year, and two were late |

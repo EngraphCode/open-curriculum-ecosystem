@@ -93,35 +93,26 @@ export interface CollaborationClaim {
   readonly closure?: CollaborationClosure;
 }
 
-export {
-  type CollaborationCommitQueueEntry,
-  type CollaborationCommitQueueEntryDraft,
-} from './commit-queue-entry-types.js';
-
 /**
  * The exact schema version this code reads and writes for the active-claims
  * registry, under the latest-only support contract stated in
  * active-claims.schema.json's $comment_compatibility note. Every parse
- * guard and write reconstruction moves in lockstep through this constant —
- * the exact-version pin is what keeps the field-by-field intent
- * reconstruction non-destructive (registry-entry-parser.ts carries the
- * full contract). The composed write gates redden a constant the schema's
+ * guard and write moves in lockstep through this constant. The composed write gates redden a constant the schema's
  * enum does not list; the reverse drift (the enum gaining a version this
  * constant has not adopted) has no mechanical guard yet. Test fixtures and
  * assertions deliberately keep the raw literal so a version bump reddens
  * the contract pins; validity-constructing helpers ride the constant.
  *
- * 1.4.0 (owner ruling 2026-08-17, QUEUE-LOCAL): the flat `commit_queue`
- * array left this file for the per-intent store; the claims file carries
- * claims only, and the readers migrate a legacy 1.3.0 file once on first
- * contact (`active-claims-legacy-migration.ts`).
+ * 1.4.0 (owner ruling 2026-08-17): the flat `commit_queue` array left this
+ * file, which carries claims only; the readers migrate a legacy 1.3.0 file
+ * once on first contact (`active-claims-legacy-migration.ts`).
  */
 export const ACTIVE_CLAIMS_SCHEMA_VERSION = '1.4.0';
 
 /**
  * The exact schema version for the closed-claims archive — a separate
  * surface pinned separately. It stays at 1.3.0 through the registry's
- * 1.4.0 queue split: the archive never carried a commit_queue, so nothing
+ * 1.4.0: the archive never carried a commit_queue, so nothing
  * in its shape changed.
  */
 export const CLOSED_CLAIMS_SCHEMA_VERSION = '1.3.0';

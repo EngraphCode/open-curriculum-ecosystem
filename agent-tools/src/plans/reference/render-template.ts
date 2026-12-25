@@ -14,6 +14,7 @@ import type { FieldEntry, PartEntry, TemplateEntry, TierEntries } from './templa
 const HEAD = [
   'Fill in every value left empty, or take out the field, the entry or the heading where its words let you.',
   'Then take out these comments and those of the page.',
+  'Put a value that holds a colon and a space in quotes.',
   'Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.',
 ];
 /** The title and the summary. The heading is left empty, so a template that nobody filled in is refused. */

@@ -20,6 +20,11 @@ the pre-hook `verify-staged` cure named by this PDR's §Implementation
 governs the leading side, classification governs the trailing side,
 together they close the asymmetry).
 
+> **Note, 2026-12-24.** The check `verify-staged` in this record is for a host whose agents share one git index. Where each agent commits
+> in a worktree of its own, there is no other agent's file in the index, and the check is not used. Where a worktree is shared, one
+> seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by the human
+> engineer's word.
+
 ## Context
 
 A *cure* that addresses a recurring failure mode can be authored at any of

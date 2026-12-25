@@ -6,6 +6,7 @@ import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 
 import { resolveRepoRoot } from '../../core/repo-root.js';
+import type { TextFile } from '../../plans/file-system.js';
 import { readSubagentDeclaration } from '../../subagent-declarations/read-subagent-declaration.js';
 
 import {
@@ -13,7 +14,9 @@ import {
   getAgentDefinitionListingIssues,
 } from './agent-definition-listings.js';
 
+import { getAgentFileKindIssues } from './agent-file-kinds.js';
 import { frontmatterName, validateFrontmatter } from './frontmatter-schema.js';
+import { getRoleListIssues } from './role-lists.js';
 import { measureSubagentText } from './subagent-size-limits.js';
 import {
   CODEX_CONFIG_PATH,
@@ -30,12 +33,20 @@ const CODEX_ADAPTER_DIR = '.codex/agents';
 const TEMPLATE_DIR = '.agent/sub-agents/templates';
 const COMPONENTS_DIR = '.agent/sub-agents/components';
 const SUBAGENT_README_PATH = '.agent/sub-agents/README.md';
+const ROLES_PATH = '.agent/sub-agents/roles.md';
+const ROLES_ONTOLOGY_PATH = '.agent/ontologies/usage-events/roles.ttl';
+const AGENT_FILES_ONTOLOGY_PATH = '.agent/ontologies/agent-files/agent-files.ttl';
 const EXECUTIVE_CATALOGUE_PATH = '.agent/memory/executive/invoke-code-experts.md';
 
 /** Read a file relative to the repo root as a UTF-8 string. */
 async function readText(relPath: string): Promise<string> {
   const filePath = path.join(repoRoot, relPath);
   return fs.readFile(filePath, 'utf8');
+}
+
+/** Read a file relative to the repo root, with its path beside its text. */
+async function readTextFile(relPath: string): Promise<TextFile> {
+  return { path: relPath, text: await readText(relPath) };
 }
 
 /** Check whether a file relative to the repo root exists. */
@@ -174,7 +185,9 @@ for (const templateFile of templateFiles) {
   }
 }
 
-for (const file of [...templateFiles, ...(await listMarkdownFilesInFolders(COMPONENTS_DIR))]) {
+const componentFiles = await listMarkdownFilesInFolders(COMPONENTS_DIR);
+
+for (const file of [...templateFiles, ...componentFiles]) {
   const measured = measureSubagentText(file, await readText(file));
   if (measured?.refusal !== undefined) {
     addIssue(measured.refusal);
@@ -194,6 +207,28 @@ for (const issue of getAgentDefinitionListingIssues({
   addIssue(issue);
 }
 
+const forPrograms = await readTextFile(ROLES_ONTOLOGY_PATH);
+const register = await readTextFile(SUBAGENT_README_PATH);
+
+for (const issue of getRoleListIssues({
+  definitions: agentDefinitions,
+  forPeople: await readTextFile(ROLES_PATH),
+  forPrograms,
+  register,
+})) {
+  addIssue(issue);
+}
+
+for (const issue of getAgentFileKindIssues({
+  templates: await Promise.all(templateFiles.map(readTextFile)),
+  components: await Promise.all(componentFiles.map(readTextFile)),
+  terms: await readTextFile(AGENT_FILES_ONTOLOGY_PATH),
+  forPrograms,
+  register,
+})) {
+  addIssue(issue);
+}
+
 if (issues.length > 0) {
   process.stderr.write(
     `Sub-agent standards validation failed (${issues.length} issue${issues.length === 1 ? '' : 's'}):\n`,
@@ -205,5 +240,5 @@ if (issues.length > 0) {
 }
 
 process.stdout.write(
-  `Sub-agent standards validation passed: ${claudeWrapperFiles.length} Claude wrappers, ${codexAdapterFiles.length} Codex adapters, and ${templateFiles.length} template files are compliant, and the register, the roster and the executive catalogue name every agent definition.\n`,
+  `Sub-agent standards validation passed: ${claudeWrapperFiles.length} Claude wrappers, ${codexAdapterFiles.length} Codex adapters, and ${templateFiles.length} template files are compliant, and the register, the roster and the executive catalogue name every agent definition, the lists of roles agree, every agent file says its kind, and every definition its role.\n`,
 );

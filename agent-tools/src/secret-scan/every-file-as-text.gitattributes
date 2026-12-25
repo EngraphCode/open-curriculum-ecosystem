@@ -1,0 +1,3 @@
+# The secret scans have git read this file (gitleaks-run.ts):
+# git then shows every file as text.
+* diff

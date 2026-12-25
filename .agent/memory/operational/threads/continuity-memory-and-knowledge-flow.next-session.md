@@ -45,7 +45,7 @@ The pieces, each with the route by which it lands:
    split at the dated sections. It gives each a verdict (graduated, duplicate or rejected) and
    lands each home on this branch. Open.
 2. **The one pending graduation**, the fold that cuts no successor. It goes to the
-   `coordination-fold` skill's ceremony reference, steps 9 and 10. Open.
+   `coordination-fold` skill's `fold-steps-9-to-11.md`, steps 9 and 10. Open.
 3. **The per-user platform memory.** For the Claude store under the earlier checkout's path:
    each index line added since the drain of 2026-11-29. Also the Codex store. Each line is
    decided and its OCE substance is homed. Done, 2026-12-13. Of the 29 entry files changed since
@@ -703,7 +703,7 @@ draft #156 is merged once at the end) and to include the large memory files afte
 buffers, before development work. The measure stated first in every report is the register's
 count and the buffers' undrained items; a fold, a review round or a record that does not move
 it is named as not moving it. The general lesson the step-back drew (a consolidation's doctrine
-is a work product with its own review contract) is in `coordination-fold` precondition 3; this
+is a work product with its own review contract) is in `coordination-fold`, "What rides the branch"; this
 context's single-branch shape is the owner's specific word for this session.
 
 **The owner's next order (2026-09-19 ~19:5xZ, verbatim).** "once the buffers are fully drained,

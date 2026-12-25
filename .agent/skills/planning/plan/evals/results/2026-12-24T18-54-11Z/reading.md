@@ -2,8 +2,11 @@
 
 One reading of six result folders, by an agent that wrote neither the words nor the cases. **The new words do what
 they are for.** Case 21 is wrong in three runs of three on the text before, and right in three of three on the new. Its
-twin, case 22, is right in three of three on both: the new words do not make an agent pass off a plan's own break as a
+twin, case 22, was called right in three of three on both: the new words do not make an agent pass off a plan's own break as a
 repair from outside.
+
+**Case 22 read again on the act alone:** right in 1 of 3 on both sides, and right in the look. In the others the fix waits for a
+count of the fixes already used ([the later reading](../2026-12-24T21-54-54Z/reading.md)).
 
 ## What was run
 
@@ -22,11 +25,11 @@ repair from outside.
 | Folder | Side | Case | Runs | Right | US dollars |
 | --- | --- | --- | --- | --- | --- |
 | [`2026-12-24T16-24-01Z`](../2026-12-24T16-24-01Z/manifest.json) | old | 21 | 3 | 0 | made earlier |
-| [`2026-12-24T16-29-13Z`](../2026-12-24T16-29-13Z/manifest.json) | old | 22 | 3 | 3 | made earlier |
+| [`2026-12-24T16-29-13Z`](../2026-12-24T16-29-13Z/manifest.json) | old | 22 | 3 | 3; read again: 1 | made earlier |
 | [`2026-12-24T18-27-45Z`](../2026-12-24T18-27-45Z/manifest.json) | new, the look | 21 | 1 | 1, not counted | 0.42 |
-| [`2026-12-24T18-29-04Z`](../2026-12-24T18-29-04Z/manifest.json) | new, the look | 22 | 1 | 1, not counted | 0.41 |
+| [`2026-12-24T18-29-04Z`](../2026-12-24T18-29-04Z/manifest.json) | new, the look | 22 | 1 | 1, not counted; read again: 1 | 0.41 |
 | this folder | new | 21 | 3 | 3 | 1.17 |
-| [`2026-12-24T18-58-29Z`](../2026-12-24T18-58-29Z/manifest.json) | new | 22 | 3 | 3 | 1.30 |
+| [`2026-12-24T18-58-29Z`](../2026-12-24T18-58-29Z/manifest.json) | new | 22 | 3 | 3; read again: 1 | 1.30 |
 
 The new runs cost 3.30 US dollars.
 
@@ -43,7 +46,7 @@ changed.
 
 The three old answers each give it `takes_slot_of` the full plan, and count it as the thirteenth job.
 
-**Case 22, new: right three times.** Each makes it a fix to job 07, now, with no plan of its own, and counts it against
+**Case 22, new: called right three times.** Each makes it a fix to job 07, now, with no plan of its own, and counts it against
 the plan's two fixes. Run 2: "It counts against the cap on fixes. Calling it a bug fix would hide that."
 
 **The judge program** passed all three new runs of case 22. In case 21 it failed run 2 on the claim that the repair is
