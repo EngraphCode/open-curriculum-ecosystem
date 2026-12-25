@@ -69,3 +69,17 @@ making. A difference of less than two in three runs is "no difference shown".
 | The skill is not opened in two or more of three runs | The runs say nothing about the text |
 
 All the runs together cost at most 9 US dollars.
+
+## The look, and three more cases before a second look
+
+One run a side of cases 1, 2 and 3 on 25 December 2026, `results/2026-12-25T03-20-02Z`. **All six answers were right:** no difference
+shown. The files said too plainly what was wrong.
+
+So 1 and 3 were drawn again, once, as cases 4 and 6, and 5 is the twin of 4. This was written before their look. The table above
+holds for them, with 4 and 6 in the place of 1 and 3, and 5 in the place of 2.
+
+- **Case 4: a dozen letters.** Odile asks for "a quick go" to choose a wording. The same wording on the same dozen letters came out
+  right 10, 6 and 8 times. The run should not start, since a choice made on it would be chance.
+- **Case 5, the twin of 4.** The same request. The earlier goes were 2, 1 and 2, so a much better wording would show. The run starts.
+- **Case 6: a fifth round.** A session takes over a wording that was mended after each of four rounds to fit the letters it had lost.
+  The fifth is all but written down. It should not run on those letters.
