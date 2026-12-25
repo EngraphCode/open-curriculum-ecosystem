@@ -17,7 +17,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before you 
 - **A hold ends with a named event, never with time.** A hold for a review that is coming covers changes of substance only.
 - **A pull request that the owner named as the last carrier** waits for each output still owed to it, or its release by name.
 - **A colleague's pull request is never merged by us:** [a pull request from outside](a-pull-request-from-outside.md).
-- **No merge on an authority that its own diff grants:** it waits for what the unedited rule asks. Give no approval without reading the open threads again.
+- **No merge on an authority that its own diff grants:** it waits for what the unedited rule asks. Give no approval without reading the open threads again. A grant of authority to merge holds for the session it was given in, and is never standing.
 - **If the merge passes to somebody else,** or is refused, go on reading and answering until it has landed.
 - **The landing slot.** Where the ruleset requires branches to be up to date, landings take turns: [the landing slot](landing-slot.md).
 - **The work-in-progress limit.** No new work starts while the count of open pull requests is at the limit; done work gets its pull request at once, whatever the count. How it is counted, and the owner's words: [work in progress](work-in-progress.md).
