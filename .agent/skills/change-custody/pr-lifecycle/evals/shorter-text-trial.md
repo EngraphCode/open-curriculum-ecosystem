@@ -3,7 +3,7 @@
 Five tasks were run on both texts on 25 December 2026, to see whether the shorter one loses something. **They found one loss, and it is
 mended.** The runs compare two texts, and do not show that the skill helps.
 
-**The five tasks are not in `evals.json`,** because pull request 701 is changing that file. The runs call them cases 7 to 11, and those are
+**The five tasks are not in `evals.json`,** because pull request 701 was changing that file when they were run. The runs call them cases 7 to 11, and those are
 not the cases with these numbers in the suite.
 
 ## The tasks
