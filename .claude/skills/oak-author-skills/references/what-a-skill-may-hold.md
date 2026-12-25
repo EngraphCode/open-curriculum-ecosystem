@@ -53,6 +53,7 @@ The path to a skill's own file starts at the skill's folder: `references/merge.m
 
 - **A step or an invariant** was met or it was not.
 - **An exact line** gives a command, an order, a number or a name. It wins where a principle seems to disagree, and the agent reports that.
+- **An exception written into a guard** is the first place to try to break it. Name the one thing that it was made for, or leave it out. A step that kept bad data out also allowed "a documented upstream defect", and six of nine tested answers gave their own bad data that form.
 - **A principle** settles a case that no step names, and gives its reason. It is met by judging a choice. It stands at the step where it is needed, and only one that holds at every step stands after the Goal.
 
 **When several lines reach a skill together, look for the one sentence that settles them.** It needs at least two lines under it, joined by one harm and one reason, and a case that it settles and no step covers. An exact line and a guard keep their own words.

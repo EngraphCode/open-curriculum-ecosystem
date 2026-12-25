@@ -15,6 +15,7 @@ This page holds for the Open Curriculum Ecosystem alone, as the section of the s
 | The principles, and the decision lenses | `.agent/directives/principles.md` |
 | How a skill is reviewed from its use | `.agent/plans/runbooks/skill-review.plan.md`. Its steps 9 and 10 say how the earlier text and the new one are run |
 | How the record of a skill's use is read | `.agent/skills/references/skill-use-evidence.md` |
+| The rounds behind what the skill says of three tries, and of an exception in a guard | `.agent/skills/update-bulk-download-schema/evals/README.md` |
 
 This skill holds against the template, and against the rule `capability-landing-decision-procedure`, until each is mended.
 

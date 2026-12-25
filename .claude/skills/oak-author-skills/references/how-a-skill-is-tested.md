@@ -8,7 +8,10 @@ A change to what a skill has an agent do, or to when it is used, carries a run o
 4. **Look with one run a side, then pay for three.** The run that counts comes after the last edit that changes an act.
 5. **See first whether the skill was opened.** A run in which it stayed shut says nothing about whether it helps.
 6. **Somebody who wrote neither the skill nor the cases reads both sides without knowing which is which.** That reader's marks decide, and not the judge program's. Name the habits of the house to that reader, who cannot otherwise rank them.
-7. **Write the decision: keep, change or restore.** With three runs a side, a difference of less than two counts for nothing. Two or more is a reason to read the answers, and not a proof: moving a text, with no word changed, has shifted a case as much.
+7. **Write the decision: keep, change or restore.** With three runs a side, a difference of less than two counts for nothing. Two or more is a reason to read the answers, and not a proof:
+   - **Three tries in one round prove nothing.** Moving a text, with no word changed, has shifted a case by as much. One mended step gave 0 of 3 against 3 of 3, and on the same request 2 of 3 against 3 of 3 the next time.
+   - **Run the round again before you change a text on its strength,** and report every round.
+   - **Read what each answer did, and not only its mark.** Two answers marked right had written a script to alter the data so that the check would pass.
 
 | Result | What it shows | What it does not show |
 | --- | --- | --- |

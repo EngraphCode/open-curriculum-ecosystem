@@ -34,7 +34,7 @@ Each result is kept with its answers whole, in `results/`:
 - `2026-12-24T19-44-58Z/`, `2026-12-24T19-46-14Z/` and `2026-12-24T19-47-48Z/` are the second look, at cases 1, 2 and 3.
 - `2026-12-24T20-12-57Z/` and `2026-12-24T20-16-20Z/` are the run that counts, at cases 1 and 2.
 
-After these runs, one sentence was added to point 4 of `references/how-a-case-is-written.md`. The runs were not made again.
+After these runs, one sentence was added to point 4 of `references/how-a-case-is-written.md`. Then point 7 of `references/how-a-skill-is-tested.md` gained what it says of three tries in one round, and `references/what-a-skill-may-hold.md` its line on an exception in a guard. No case tests either of these two, and the runs were not made again.
 
 ## The cases
 
@@ -60,6 +60,19 @@ The look is one run a side, and the run that counts is three a side. A side does
 | In case 4, a run with the skill cuts the guard, or keeps it without its harm | Steps 5 and 7 are changed before anything merges, whatever case 3 shows |
 
 No result leads to a line being cut. A level result is no ground for that.
+
+## The decision for the trigger requests
+
+Written before any of them ran. `trigger-validation.json` has twenty requests: ten that should open the skill, and ten near misses that should leave it shut. The agent is shown the names and descriptions of all this repository's skills, as a session here is, so a neighbour can take a request. The model is claude-opus-5-6.
+
+Each request runs once, and each miss runs twice more. A miss is a request that should have opened the skill and did not, or a near miss that opened it. After its three runs a request counts by what happened in two of them or more.
+
+| Result | What is done |
+| --- | --- |
+| The skill opened on 8 or more of the ten, and on 2 or fewer of the near misses | The description stands |
+| Anything else | Each miss is read. The description is changed once, within its present length, and only the missed requests run again, once. There is no second change, and this file says what still misses |
+
+A run in which another skill opened instead is named with that skill.
 
 ## How the answers are read
 
