@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Meta-level plan specialist, read-only, focused on proportionality, assumption validity, and blocking legitimacy. Invoke when plans are being drafted, marked decision-complete, propose 3+ agents, assert blocking relationships, integrate a third-party vendor, or commit to technology choices before research. Not for code, tests, boundaries or documentation, which go to code-expert, test-expert, an architecture-expert and docs-adr-expert.
 platforms:
   - claude
