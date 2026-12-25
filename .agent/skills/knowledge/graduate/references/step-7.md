@@ -61,7 +61,7 @@ is amended, or a skill is written or amended.
    - **It is dropped:** it is wrong, spent, or already whole in its home. The commit message says which.
    - **It stays:** it is not yet stable, or no home for it has been found. A line `Waits for` under its heading says
      what it waits for: something that will happen, never a date. A settled lesson whose home is known goes there in
-     this pass.
+     this pass or, where that home cannot be written in this pass, to `pending-graduations.md`.
 
    "Stable and useful enough to place" is the bar. Pressure on the target file never defers a graduation. The homes are
    in [`ephemeral-to-permanent-homing.md`](../../../../memory/operational/ephemeral-to-permanent-homing.md). Where that
