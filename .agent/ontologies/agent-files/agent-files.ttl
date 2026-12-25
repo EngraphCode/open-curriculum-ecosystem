@@ -1,0 +1,90 @@
+@prefix agent: <https://example.org/oce/agent-files#> .
+@prefix usage: <https://example.org/oce/usage-events#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# The agent files ontology: the kinds of file that instruct our agents, and how they relate.
+#
+# - A file says its kind, in the field `node` of its front matter, where the file stands for one node.
+#   It says the narrowest kind that fits, by the label of that kind here.
+# - `pnpm subagents:check` takes the right word from this file: it is the label of the kind with the
+#   longest `foundIn` that begins the file's path.
+# - Two kinds are said in no file. .agent/sub-agents/roles.md holds many roles. A subagent is one node
+#   with a file for each platform, and the platform fixes the fields of that file.
+# - A README.md, roles-and-agents.md, capabilities.json and archive/, all in .agent/sub-agents/, are of
+#   no kind.
+# - The role is defined in .agent/ontologies/usage-events/usage-events.ttl, and the roles there are in
+#   roles.ttl beside it. This file adds only where a role is found, and an example.
+# - The namespace is a placeholder until the ontology is published at an address of its own.
+
+<https://example.org/oce/agent-files>
+  a owl:Ontology ;
+  rdfs:label "Agent files ontology"@en ;
+  skos:definition "The kinds of file that instruct our agents, where each is found, and how they relate."@en ;
+  owl:versionInfo "0.1.0" .
+
+# ================================================================ the kinds
+
+agent:Template a owl:Class ;
+  rdfs:label "template"@en ;
+  skos:definition "The one page, written by hand, that defines an agent or its variants: a declaration, then instructions."@en ;
+  agent:foundIn ".agent/sub-agents/templates/" ;
+  skos:example ".agent/sub-agents/templates/reviewer.md" .
+
+agent:Component a owl:Class ;
+  rdfs:label "component"@en ;
+  skos:definition "A text with a file of its own that is copied into a template, or that a template orders its agent to read."@en ;
+  agent:foundIn ".agent/sub-agents/components/" ;
+  skos:example ".agent/sub-agents/components/personas/barney.md" .
+
+agent:Perspective a owl:Class ;
+  rdfs:subClassOf agent:Component ;
+  rdfs:label "perspective"@en ;
+  skos:definition "A component that tells one reader of a review what to look at."@en ;
+  agent:foundIn ".agent/sub-agents/components/perspectives/" ;
+  skos:example ".agent/sub-agents/components/perspectives/goal.md" .
+
+agent:Subagent a owl:Class ;
+  rdfs:label "subagent"@en ;
+  skos:definition "An agent that a platform starts by name, its file generated from a template."@en ;
+  agent:foundIn ".claude/agents/" , ".codex/agents/" ;
+  skos:example ".claude/agents/code-expert.md" .
+
+usage:Role
+  agent:foundIn ".agent/sub-agents/roles.md" ;
+  skos:example "reviewer" .
+
+# ================================================================ where a kind is found
+
+agent:foundIn a owl:DatatypeProperty ;
+  rdfs:label "found in"@en ;
+  skos:definition "Where the files of a kind are, from the root of the repository: a folder, which ends with a slash, or one file."@en ;
+  rdfs:domain owl:Class ; rdfs:range xsd:string .
+
+# ================================================================ how the kinds relate
+
+agent:serves a owl:ObjectProperty ;
+  rdfs:label "serves"@en ;
+  skos:definition "The one role that the agent of a template works in."@en ;
+  skos:scopeNote "Seen in the field `role` of the template's declaration, which may be left out, and in the register, .agent/sub-agents/README.md, under its heading Roles."@en ;
+  rdfs:domain agent:Template ; rdfs:range usage:Role .
+
+agent:uses a owl:ObjectProperty ;
+  rdfs:label "uses"@en ;
+  skos:definition "A component whose text a template gives its agent."@en ;
+  skos:scopeNote "Seen in the template, as a copy of the component between two marker lines, or as an order to read its file."@en ;
+  rdfs:domain agent:Template ; rdfs:range agent:Component .
+
+agent:readsWhenNamed a owl:ObjectProperty ;
+  rdfs:label "reads when named"@en ;
+  skos:definition "A perspective that the agent of a template reads when its brief names it."@en ;
+  skos:scopeNote "Seen in .agent/sub-agents/templates/reviewer.md, under its heading Your Perspective: its agent reads the one perspective that its brief names."@en ;
+  rdfs:domain agent:Template ; rdfs:range agent:Perspective .
+
+agent:generatedFrom a owl:ObjectProperty ;
+  rdfs:label "generated from"@en ;
+  skos:definition "The template that the files of a subagent are made from."@en ;
+  skos:scopeNote "Seen in what `pnpm portability:fix` writes: from the declaration of each template, a file for each platform and variant that it names."@en ;
+  rdfs:domain agent:Subagent ; rdfs:range agent:Template .

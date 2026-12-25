@@ -66,8 +66,20 @@ const variantSchema = z
   })
   .strict();
 
+/**
+ * What a declaration of either shape may say of its own file, at its top level: the kind of file
+ * and the role of its agent. No adapter carries them; `pnpm subagents:check` holds each to its home.
+ */
+const fileFields = {
+  /** The label of the kind of file, from `.agent/ontologies/agent-files/agent-files.ttl`. */
+  node: line.optional(),
+  /** The role that the register gives the definition. */
+  role: line.optional(),
+};
+
 const roleSchema = z
   .object({
+    ...fileFields,
     description: line,
     platforms: z.array(platform).min(1).optional(),
     /** The capability tier that sets the model on every platform, in place of a platform model. */
@@ -77,7 +89,7 @@ const roleSchema = z
   })
   .strict();
 
-const fanOutSchema = z.object({ variants: z.array(variantSchema).min(1) }).strict();
+const fanOutSchema = z.object({ ...fileFields, variants: z.array(variantSchema).min(1) }).strict();
 
 /** The platform blocks a role or a variant may carry, checked against its `platforms`. */
 const BLOCKS = SUBAGENT_PLATFORMS;
@@ -106,11 +118,17 @@ function variantIssue(name: string, variant: z.infer<typeof variantSchema>): str
   return issue === undefined ? undefined : `variants: ${variant.name}: ${issue}`;
 }
 
+/** The kind and the role that a declaration of either shape may say. */
+interface FileFields {
+  readonly node?: string;
+  readonly role?: string;
+}
+
 export type CodexFields = z.infer<typeof codexFields>;
 export type SubagentVariant = z.infer<typeof variantSchema>;
 
 /** A role: one adapter per platform under the template's own name. */
-export interface RoleDeclaration {
+export interface RoleDeclaration extends FileFields {
   readonly kind: 'role';
   readonly name: string;
   readonly description: string;
@@ -129,7 +147,7 @@ export interface RoleDeclaration {
 }
 
 /** A fan-out: adapters only under the variants' names, never the template's. */
-export interface FanOutDeclaration {
+export interface FanOutDeclaration extends FileFields {
   readonly kind: 'fan-out';
   readonly name: string;
   readonly variants: readonly SubagentVariant[];
@@ -161,7 +179,7 @@ export function parseSubagentDeclaration(
     return err(`${name}: ${issue}`);
   }
   if ('variants' in parsed.data) {
-    return ok({ kind: 'fan-out', name, variants: parsed.data.variants });
+    return ok({ kind: 'fan-out', name, ...parsed.data });
   }
   return ok({ kind: 'role', name, ...parsed.data });
 }

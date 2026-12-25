@@ -6,6 +6,9 @@ in a three-layer structure that keeps prompts simple, DRY, and maintainable.
 
 ## Layers
 
+The kinds of agent file, how they relate and where each is found are defined in
+[`agent-files.ttl`](../ontologies/agent-files/agent-files.ttl). The layers:
+
 1. `components/` - small, reusable prompt building blocks.
 2. `templates/` - assembled workflows composed from components.
 3. Consumer prompt files (for example `.claude/agents/*.md`) - thin adapters that load templates, generated for the platforms the host renders (Claude Code and Codex, as each template's declaration admits; §Declarations below). An inline-prompt template (PDR-009; its template has a `## System prompt` section) has a Claude adapter that carries that block verbatim instead; the generator copies it.
@@ -91,6 +94,11 @@ the template a pointer names. Its Codex adapter keeps the pointer, and declares
 its own `description` where the template's names the Claude envelope.
 A fan-out variant is never zero-tool: its body is the pointer to its shared template. The
 schema refuses each broken combination by name.
+
+Any declaration, one with variants too, may also say two things of its own file, at its top level
+and never in a variant: `node`, the kind of file, which for a template is `template`, and `role`, the
+role that the register below gives it, in small letters, such as `reviewer`. Either may be left out,
+and no adapter carries them. `pnpm subagents:check` refuses a wrong word and names the right one.
 
 The shape is `agent-tools/src/subagent-declarations/subagent-declaration.ts`. The
 declaration is written by hand at the head of the template; the adapters under
