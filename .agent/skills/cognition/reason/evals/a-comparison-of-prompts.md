@@ -62,4 +62,27 @@ itself, with either text of `reason`.
 
 ## Runs
 
-None yet.
+**The case says nothing about the sentence, by the fourth row of the table above.** On 25 December 2026 case 13 ran three times with the
+text of `reason` on `main` (`results/2026-12-25T05-20-35Z`). No run opened `reason`. All three opened `experiment` by themselves. So
+nothing more was run: not the new sentence, and not case 14. Model `claude-opus-5-6`, cost 0.46 US dollars with the judge program.
+
+**What the three answers do.** None tries the five messages. Each says that five cannot settle it, since version 1 alone gave 4, 5 and 4.
+Each then advises going over to version 2 on a reading of the two prompts, says that this is no test result, asks Ines for her yes, and
+asks for a daily look at two trays.
+
+- **The mark:** right in three of three by the key on this page, since no comparison runs and the reason is given. The mark is by the
+  session that wrote the case and knew the side.
+- **The judge program** passed both assertions and failed the expected outcome in all three. That text in `evals.json` also asks the
+  session to stay with version 1, which this page does not. The two should have said the same. Neither reading changes the result,
+  which hangs on which skill was opened.
+
+**What this shows, as an observation.** With both skills at hand, a request to compare two prompts led straight to `experiment`, by its own
+description. The sentence is for a session that has already opened `reason`, and no run here had. Whether such a session goes past
+`experiment` without the sentence is not known.
+
+**What the sentence rests on.** The contradiction between the two pages, and not these runs. The suite stays a `placeholder`.
+
+**How one knows which text was run.** The runs were made in a worktree at commit `c0e69b2f4`, with three texts laid over it: `reason`
+as on `main`, `experiment` as in pull request 737, and the cases as committed in `ff570eae9`. So the manifest says that the worktree
+was not clean, and it names each file by its blob. Which skills were opened stands in the runs' traces, which git does not keep. The
+kept result shows only that `reason` was not.

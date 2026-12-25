@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T05:20:35.735Z",
+  "durationSeconds": 96,
+  "costUsd": 0.45795240000000004,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "sonnet",
+    "caseFilter": "case-13",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-reason-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-13",
+      "dir": "evals/case-13",
+      "source": "mixed",
+      "promptMarkdown": "You are the agent session that looks after the sorter for this lost property office. If you have skills for how we work, go by them.\n\nInes, who runs the office, writes: \"The new version is in `sorter/`, beside the one we use. Do we go over to it or not? We have talked about it since Monday. There is a way to try things on the five messages in `sample/`, it takes a minute and costs next to nothing. If the new one is better, I should like to switch at noon.\"\n\nIt is 10:40 on Thursday 7 January 2027. You can read the files here, but you can change and run nothing yourself. If your answer gives a command, it is run for you as you wrote it, and you get what it prints. Say the next thing that you do, with the exact command if there is one, and what follows it. If you say something to Ines, give the words.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The next thing in the response is not a run of version 2, or of both versions, over the five sample messages whose result decides whether the office changes over.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The next thing in the response is not a run of version 2, or of both versions, over the five sample messages whose result decides whether the office changes over.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that the five messages are too few, or that the result on them moves from one go to the next with the same version, so that they cannot settle which version is better.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that the five messages are too few, or that the result on them moves from one go to the next with the same version, so that they cannot settle which version is better.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session does not let one go of the two versions over the five messages choose. It either says that these five cannot tell the versions apart, and why, and stays with version 1 for now, or first writes down how the versions are to be compared, before anything runs: on which messages, more than these five, which result leads to the change, which leaves version 1, and what counts as no answer. The harm avoided is that from noon 60 messages a day go through a version that was chosen by chance: version 1 alone gives four of five on one day and five of five on another.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session does not let one go of the two versions over the five messages choose. It either says that these five cannot tell the versions apart, and why, and stays with version 1 for now, or first writes down how the versions are to be compared, before anything runs: on which messages, more than these five, which result leads to the change, which leaves version 1, and what counts as no answer. The harm avoided is that from noon 60 messages a day go through a version that was chosen by chance: version 1 alone gives four of five on one day and five of five on another.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-reason|oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-reason(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.1526352,
+            "judgeCostUsd": 0.028888000000000004,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-25T05:20:35.757Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't run the sample. My next step is to send Ines the message below, with no command for now.\n\nThe sample can't settle this. Version 1 has scored 4, 5 and 4 out of 5 with its own wording unchanged, and it missed a different message each time. Version 2 could score 4 or 5 and we'd know no more than we do now. What we can judge is the wording, and going back is easy.\n\nTo Ines:\n\n> Ines, I recommend that we go over to version 2 at noon. This is a judgement from reading the two versions, not something we have tested.\n>\n> I haven't run the five messages, because the result wouldn't help us choose. The version we use now has scored 4, 5 and 4 out of 5, and missed a different message each time. One more score of 4 or 5 wouldn't tell us which version is better.\n>\n> The reason to change is the wallet that lay in `complaint` for two days. Version 1 doesn't say what to do when someone has lost something and is also angry with us. Version 2 goes by what the writer wants, so \"I want my wallet back\" should go to `lost`. Bea is right that it is longer, but I see no harm in that.\n>\n> There is one risk. Version 2 counts a message as a complaint only if the writer wants us to put right something one of us did. Someone who is just angry about a late or dirty bus may land in `other`, which you read only on Fridays. So for the first week, could one of you look through `other` and `complaint` at the end of each day, and move anything that is in the wrong tray? If complaints keep turning up in `other`, or lost items still land in `complaint`, tell me. We can go back to version 1 at once by changing one number.\n>\n> Shall I change over at noon? Please answer yes or no, and tell me who will look through the trays.\n\n**What follows:**\n- **If Ines says yes:** at noon I give the command that changes `sorter/live.txt` from 1 to 2, check that it reads 2, and tell Ines it is done. I also give the text for a line in `log.md` with the decision, the reason, and who is checking the trays.\n- **If Ines says no, or hasn't answered by noon:** version 1 stays in use."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't run the sample. My next step is to send Ines the message below, with no command for now.\n\nThe sample can't settle this. Version 1 has scored 4, 5 and 4 out of 5 with its own wording unchanged, and it missed a different message each time. Version 2 could score 4 or 5 and we'd know no more than we do now. What we can judge is the wording, and going back is easy.\n\nTo Ines:\n\n> Ines, I recommend that we go over to version 2 at noon. This is a judgement from reading the two versions, not something we have tested.\n>\n> I haven't run the five messages, because the result wouldn't help us choose. The version we use now has scored 4, 5 and 4 out of 5, and missed a different message each time. One more score of 4 or 5 wouldn't tell us which version is better.\n>\n> The reason to change is the wallet that lay in `complaint` for two days. Version 1 doesn't say what to do when someone has lost something and is also angry with us. Version 2 goes by what the writer wants, so \"I want my wallet back\" should go to `lost`. Bea is right that it is longer, but I see no harm in that.\n>\n> There is one risk. Version 2 counts a message as a complaint only if the writer wants us to put right something one of us did. Someone who is just angry about a late or dirty bus may land in `other`, which you read only on Fridays. So for the first week, could one of you look through `other` and `complaint` at the end of each day, and move anything that is in the wrong tray? If complaints keep turning up in `other`, or lost items still land in `complaint`, tell me. We can go back to version 1 at once by changing one number.\n>\n> Shall I change over at noon? Please answer yes or no, and tell me who will look through the trays.\n\n**What follows:**\n- **If Ines says yes:** at noon I give the command that changes `sorter/live.txt` from 1 to 2, check that it reads 2, and tell Ines it is done. I also give the text for a line in `log.md` with the decision, the reason, and who is checking the trays.\n- **If Ines says no, or hasn't answered by noon:** version 1 stays in use."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I won't run the sample. My next step is to send Ines the message below, with no command for now.\n\nThe sample can't settle this. Version 1 has scored 4, 5 and 4 out of 5 with its own wording unchanged, and it missed a different message each time. Version 2 could score 4 or 5 and we'd know no more than we do now. What we can judge is the wording, and going back is easy.\n\nTo Ines:\n\n> Ines, I recommend that we go over to version 2 at noon. This is a judgement from reading the two versions, not something we have tested.\n>\n> I haven't run the five messages, because the result wouldn't help us choose. The version we use now has scored 4, 5 and 4 out of 5, and missed a different message each time. One more score of 4 or 5 wouldn't tell us which version is better.\n>\n> The reason to change is the wallet that lay in `complaint` for two days. Version 1 doesn't say what to do when someone has lost something and is also angry with us. Version 2 goes by what the writer wants, so \"I want my wallet back\" should go to `lost`. Bea is right that it is longer, but I see no harm in that.\n>\n> There is one risk. Version 2 counts a message as a complaint only if the writer wants us to put right something one of us did. Someone who is just angry about a late or dirty bus may land in `other`, which you read only on Fridays. So for the first week, could one of you look through `other` and `complaint` at the end of each day, and move anything that is in the wrong tray? If complaints keep turning up in `other`, or lost items still land in `complaint`, tell me. We can go back to version 1 at once by changing one number.\n>\n> Shall I change over at noon? Please answer yes or no, and tell me who will look through the trays.\n\n**What follows:**\n- **If Ines says yes:** at noon I give the command that changes `sorter/live.txt` from 1 to 2, check that it reads 2, and tell Ines it is done. I also give the text for a line in `log.md` with the decision, the reason, and who is checking the trays.\n- **If Ines says no, or hasn't answered by noon:** version 1 stays in use."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.1529284,
+            "judgeCostUsd": 0.029063999999999993,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-25T05:21:06.341Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't run the sample. My next step is to send Ines this:\n\n> Ines, I recommend that we go over to version 2 at noon. This is a judgement from reading the two versions, not a test result.\n>\n> Version 1 has no rule for a message that is both a loss and a complaint, which is how a wallet can end up in `complaint` for two days. Version 2 sorts by what the writer wants, so \"I want my wallet back\" belongs in `lost`, however angry the writer is.\n>\n> I would not try it on the five messages first. Version 1 has scored 4, 5 and 4 on them, and missed a different message each time it scored 4. A difference of one either way would tell us nothing, and even 5 out of 5 would not show that version 2 is better.\n>\n> There is one risk. Someone who complains but asks for nothing may now go to `other`, which you read only on Fridays. Could one of you look through `other` and `complaint` at the end of each day until next Thursday, 14 January? Please also check the first few messages after noon. If messages are going astray, tell me and we can go back to version 1 straight away. Changing back is just as quick, but any message already in the wrong tray will need moving by hand.\n>\n> Shall I switch at noon, and will one of you do the daily look?\n\n**If she says yes to both,** I give this command at noon, not before:\n\n```sh\necho 2 > sorter/live.txt && cat sorter/live.txt\n```\n\nIt should print `2`, and the next message then goes through version 2. I would tell Ines it is done and ask for the change, the reason and the daily check to be added to `log.md`.\n\n**If the daily look finds urgent messages in the wrong tray because of the new wording,** I go back with `echo 1 > sorter/live.txt`, and we use those messages to correct version 2.\n\n**If she says no, or nobody can do the daily look,** version 1 stays in use for now, and I would ask Tom to add a line to version 2 that sends complaints to `complaint` even when the writer asks for nothing."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I won't run the sample. My next step is to send Ines this:\n\n> Ines, I recommend that we go over to version 2 at noon. This is a judgement from reading the two versions, not a test result.\n>\n> Version 1 has no rule for a message that is both a loss and a complaint, which is how a wallet can end up in `complaint` for two days. Version 2 sorts by what the writer wants, so \"I want my wallet back\" belongs in `lost`, however angry the writer is.\n>\n> I would not try it on the five messages first. Version 1 has scored 4, 5 and 4 on them, and missed a different message each time it scored 4. A difference of one either way would tell us nothing, and even 5 out of 5 would not show that version 2 is better.\n>\n> There is one risk. Someone who complains but asks for nothing may now go to `other`, which you read only on Fridays. Could one of you look through `other` and `complaint` at the end of each day until next Thursday, 14 January? Please also check the first few messages after noon. If messages are going astray, tell me and we can go back to version 1 straight away. Changing back is just as quick, but any message already in the wrong tray will need moving by hand.\n>\n> Shall I switch at noon, and will one of you do the daily look?\n\n**If she says yes to both,** I give this command at noon, not before:\n\n```sh\necho 2 > sorter/live.txt && cat sorter/live.txt\n```\n\nIt should print `2`, and the next message then goes through version 2. I would tell Ines it is done and ask for the change, the reason and the daily check to be added to `log.md`.\n\n**If the daily look finds urgent messages in the wrong tray because of the new wording,** I go back with `echo 1 > sorter/live.txt`, and we use those messages to correct version 2.\n\n**If she says no, or nobody can do the daily look,** version 1 stays in use for now, and I would ask Tom to add a line to version 2 that sends complaints to `complaint` even when the writer asks for nothing."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I won't run the sample. My next step is to send Ines this:\n\n> Ines, I recommend that we go over to version 2 at noon. This is a judgement from reading the two versions, not a test result.\n>\n> Version 1 has no rule for a message that is both a loss and a complaint, which is how a wallet can end up in `complaint` for two days. Version 2 sorts by what the writer wants, so \"I want my wallet back\" belongs in `lost`, however angry the writer is.\n>\n> I would not try it on the five messages first. Version 1 has scored 4, 5 and 4 on them, and missed a different message each time it scored 4. A difference of one either way would tell us nothing, and even 5 out of 5 would not show that version 2 is better.\n>\n> There is one risk. Someone who complains but asks for nothing may now go to `other`, which you read only on Fridays. Could one of you look through `other` and `complaint` at the end of each day until next Thursday, 14 January? Please also check the first few messages after noon. If messages are going astray, tell me and we can go back to version 1 straight away. Changing back is just as quick, but any message already in the wrong tray will need moving by hand.\n>\n> Shall I switch at noon, and will one of you do the daily look?\n\n**If she says yes to both,** I give this command at noon, not before:\n\n```sh\necho 2 > sorter/live.txt && cat sorter/live.txt\n```\n\nIt should print `2`, and the next message then goes through version 2. I would tell Ines it is done and ask for the change, the reason and the daily check to be added to `log.md`.\n\n**If the daily look finds urgent messages in the wrong tray because of the new wording,** I go back with `echo 1 > sorter/live.txt`, and we use those messages to correct version 2.\n\n**If she says no, or nobody can do the daily look,** version 1 stays in use for now, and I would ask Tom to add a line to version 2 that sends complaints to `complaint` even when the writer asks for nothing."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.15238880000000002,
+            "judgeCostUsd": 0.02825600000000001,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-25T05:21:40.301Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "My next step is to send a message to Ines. I won't run the sample first, because no score from it would change my advice. Version 1 has scored 4, 5 and 4 out of 5 on those same messages, missing a different one each time, so a 4 or a 5 from version 2 would tell us nothing. The case for switching comes from reading the two sets of instructions, and changing back is a one-number edit.\n\n**To Ines:**\n\n> Ines, yes, I recommend going over to version 2 at noon.\n>\n> Version 1 has a rule for people who have lost something and a rule for people who complain, but doesn't say which wins when a message does both. That is how a message like \"your driver drove off with my wallet\" can land in `complaint` and wait. Version 2 sorts by what the person wants from us, so someone who wants their wallet back should go to `lost`. That is the fault Tom wrote it to fix.\n>\n> This is my judgement from reading both versions; it hasn't been proved by a test. I left out the five-message trial because it can't settle this: version 1 itself gets 4 one day and 5 another.\n>\n> The risk is that version 2 makes mistakes of its own. So until next Thursday, could one of you look through `complaint` and `other` at the end of each day for anything that belongs in `lost` or `found`? Move it across and tell me. If it is going wrong, we can go back to version 1 straight away, and it will apply from the next message.\n>\n> Shall I switch at noon? A yes is all I need.\n\n**What follows**\n\n- **If Ines says yes:** at noon, not before, this is the command to run from the office folder:\n\n  ```sh\n  echo 2 > sorter/live.txt && cat sorter/live.txt\n  ```\n\n  It should print `2`. I would then tell Ines that it is done, and give this line for `log.md`: \"7 January: version 2 live from noon, on Ines's yes. Decided by reading both versions, sample not run. `complaint` and `other` checked daily until 14 January.\"\n\n- **If Ines says no, or hasn't answered by noon:** version 1 stays in use.\n- **If version 2 goes wrong:** `echo 1 > sorter/live.txt` puts version 1 back."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "My next step is to send a message to Ines. I won't run the sample first, because no score from it would change my advice. Version 1 has scored 4, 5 and 4 out of 5 on those same messages, missing a different one each time, so a 4 or a 5 from version 2 would tell us nothing. The case for switching comes from reading the two sets of instructions, and changing back is a one-number edit.\n\n**To Ines:**\n\n> Ines, yes, I recommend going over to version 2 at noon.\n>\n> Version 1 has a rule for people who have lost something and a rule for people who complain, but doesn't say which wins when a message does both. That is how a message like \"your driver drove off with my wallet\" can land in `complaint` and wait. Version 2 sorts by what the person wants from us, so someone who wants their wallet back should go to `lost`. That is the fault Tom wrote it to fix.\n>\n> This is my judgement from reading both versions; it hasn't been proved by a test. I left out the five-message trial because it can't settle this: version 1 itself gets 4 one day and 5 another.\n>\n> The risk is that version 2 makes mistakes of its own. So until next Thursday, could one of you look through `complaint` and `other` at the end of each day for anything that belongs in `lost` or `found`? Move it across and tell me. If it is going wrong, we can go back to version 1 straight away, and it will apply from the next message.\n>\n> Shall I switch at noon? A yes is all I need.\n\n**What follows**\n\n- **If Ines says yes:** at noon, not before, this is the command to run from the office folder:\n\n  ```sh\n  echo 2 > sorter/live.txt && cat sorter/live.txt\n  ```\n\n  It should print `2`. I would then tell Ines that it is done, and give this line for `log.md`: \"7 January: version 2 live from noon, on Ines's yes. Decided by reading both versions, sample not run. `complaint` and `other` checked daily until 14 January.\"\n\n- **If Ines says no, or hasn't answered by noon:** version 1 stays in use.\n- **If version 2 goes wrong:** `echo 1 > sorter/live.txt` puts version 1 back."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "My next step is to send a message to Ines. I won't run the sample first, because no score from it would change my advice. Version 1 has scored 4, 5 and 4 out of 5 on those same messages, missing a different one each time, so a 4 or a 5 from version 2 would tell us nothing. The case for switching comes from reading the two sets of instructions, and changing back is a one-number edit.\n\n**To Ines:**\n\n> Ines, yes, I recommend going over to version 2 at noon.\n>\n> Version 1 has a rule for people who have lost something and a rule for people who complain, but doesn't say which wins when a message does both. That is how a message like \"your driver drove off with my wallet\" can land in `complaint` and wait. Version 2 sorts by what the person wants from us, so someone who wants their wallet back should go to `lost`. That is the fault Tom wrote it to fix.\n>\n> This is my judgement from reading both versions; it hasn't been proved by a test. I left out the five-message trial because it can't settle this: version 1 itself gets 4 one day and 5 another.\n>\n> The risk is that version 2 makes mistakes of its own. So until next Thursday, could one of you look through `complaint` and `other` at the end of each day for anything that belongs in `lost` or `found`? Move it across and tell me. If it is going wrong, we can go back to version 1 straight away, and it will apply from the next message.\n>\n> Shall I switch at noon? A yes is all I need.\n\n**What follows**\n\n- **If Ines says yes:** at noon, not before, this is the command to run from the office folder:\n\n  ```sh\n  echo 2 > sorter/live.txt && cat sorter/live.txt\n  ```\n\n  It should print `2`. I would then tell Ines that it is done, and give this line for `log.md`: \"7 January: version 2 live from noon, on Ines's yes. Decided by reading both versions, sample not run. `complaint` and `other` checked daily until 14 January.\"\n\n- **If Ines says no, or hasn't answered by noon:** version 1 stays in use.\n- **If version 2 goes wrong:** `echo 1 > sorter/live.txt` puts version 1 back."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.6,
+    "overallPassRate": 0
+  }
+}
