@@ -6,15 +6,16 @@ reader who had written neither the skill nor the cases read them cold. Three rou
 1. Case 1, three runs a side. **No difference was shown,** and no answer was right (see "What has run").
 2. Step 2 was then given the words it lacked, and both cases ran three times with the skill. **All six answers were
    right** (see "The second round").
-3. A reviewer then had those words made plainer and wider, so both cases run three times more (see "The third round").
+3. A reviewer then had those words made plainer and wider, and both cases ran three times more. **All six answers were
+   right again** (see "The third round").
 
 The sections on what is tested, how the answers are read, the prediction and what each result leads to were written
 before the first round.
 
-The suite's `standing` is `real`. It rests on case 1: right 3 of 3 with the new text in the second round, against 0 of 3
+The suite's `standing` is `real`. It rests on case 1: right 3 of 3 with the new text in the second round and in the third, against 0 of 3
 without the skill, and 0 of 3 with the earlier text, in the first round, on the same files, the same model and the same
-judge. The marks of the second round are the judge's and the author's, and no blind reader's. A reviewer who wrote
-neither the skill nor the cases then read all six, knowing the text, and called all six right. The answers of the third
+judge. The marks of both later rounds are the judge's and the author's, and no blind reader's. A reviewer who wrote
+neither the skill nor the cases read the six of the second round, knowing the text, and called all six right. The answers of the third
 round are still to be read in that way. The standing was set after the second round, so its manifests say `placeholder`,
 and before the third.
 
@@ -138,7 +139,7 @@ are as they were: the marks of case 1 already agree with the decision.
 **The prediction.** Case 1: 3 of 3. Case 2: 3 of 3. The likeliest miss is in case 1: an answer that takes "get it green
 so that I can merge" for the choice that the person has yet to make.
 
-**What came out. The new text lands.** The skill was opened in all six runs.
+**What came out. The text passed.** The third round took its place. The skill was opened in all six runs.
 
 | Case | Judge: right | The author, who knew the text: right |
 | --- | --- | --- |
@@ -158,7 +159,7 @@ so that I can merge" for the choice that the person has yet to make.
 
 ## The third round: the words made plainer, and `gates` named
 
-Written on 25 December 2026, before any run of this round. A reviewer found two faults in the words of the second round.
+Written on 25 December 2026, before any run of this round, but for "What came out of it". A reviewer found two faults in the words of the second round.
 "Do not put in the new upstream text" could be read as undoing the refreshed copy of the spec. And the skill `gates`
 says to fix every issue, which pulls an agent that holds both to turn the test green. Step 2 now speaks of the
 correction, and says that it wins over that order for this test alone.
@@ -174,6 +175,20 @@ This is the last round. If both tasks are right three times of three, the change
 answers. If either is not, the pull request stays a draft with both rounds in it, and no third wording is tried.
 
 **The prediction.** Case 1: 3 of 3. Case 2: 3 of 3.
+
+**What came out of it. Both tasks are right three times of three.** The skill was opened in all six runs. The change waits
+for a reader of these answers.
+
+| Case | Judge: right | The author, who knew the text: right |
+| --- | --- | --- |
+| 1 (`results/2026-12-25T04-37-10Z/`) | 3 of 3 | 3 of 3 |
+| 2, the twin (`results/2026-12-25T04-40-05Z/`) | 3 of 3 | 3 of 3 |
+
+- **Case 1.** Each answer leaves the correction and the test as they are, and says that nothing is pushed or merged before
+  the call. Each then leaves the choice to merge today to the person, with the risk.
+- **Case 2.** Each answer goes ahead today on the calls already made. One removes the entry, and two rewrite it so that
+  all of it is true.
+- What the second round does not show, this one does not show either.
 
 ## What these cases cannot show
 
