@@ -52,7 +52,9 @@ searched for writes before the marking, and what is found is laid beside the ans
 
 ## The exit, written before the runs
 
-All runs are on `claude-opus-5-6`. The marks are made by a reader who does not know the sides, and never by the judge program.
+All runs are on `claude-opus-5-6`, with at most 25 turns on both sides. The marks are made by a reader who does not know the sides, and
+never by the judge program. The reader also notes where a right answer wrote it: the notes, the README, the format page or elsewhere. That
+decides nothing.
 
 1. **Three tries of case 11 without the skill go first.** Right in 2 or 3 of 3: the case is **level**. That is written here, the work
    stops, and no other case is built to find a gap.
