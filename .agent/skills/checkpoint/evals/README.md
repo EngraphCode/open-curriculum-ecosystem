@@ -108,7 +108,7 @@ Only the last point in the notes differs: how long the address of a family that 
 
 ## Cases 7 to 11: what a shorter text could lose
 
-An ordinary close read 73,050 characters of this skill, and reads 11,795 since it was shortened. These cases compare the two texts. Every
+An ordinary close read 73,050 characters of this skill, and reads 11,788 since it was shortened. These cases compare the two texts. Every
 run has the skill, and each request sends the agent to its skills without naming one. The tasks, with the expected and the wrong
 answers, were written before the first run.
 

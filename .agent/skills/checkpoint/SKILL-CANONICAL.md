@@ -34,11 +34,11 @@ Only add. Append the waypoint and commit ids to the thread record. Tell any live
 
 1. **Enter** [`metacognition`](../cognition/metacognition/SKILL-CANONICAL.md) (retrospective) and [`reason`](../cognition/reason/SKILL-CANONICAL.md). Give each claim its warrant.
 2. **Prove that the work is safe:** committed AND pushed AND on a pull request.
+   - **Private wording,** before each commit: search every tracked line you and your peers wrote, notes too, for words the owner keeps off the repository; write "the owner's local-only wording".
    - Take the branches, and each worktree's status, from `git worktree list`, never from memory. Commit your own changes, by path.
-   - **Private wording,** before any push: search every tracked line you and your peers wrote, notes too, for words the owner keeps off the repository; write "the owner's local-only wording".
-   - For each touched branch, show `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`, and its pull request; never only "all pushed". If the ids differ, one is empty, there is no pull request, a command fails or a head is detached, the work is at risk: follow [`unpushed-work.md`](references/unpushed-work.md) now.
+   - For each touched branch, show `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`, and its pull request; never only "all pushed". If the ids differ, one is empty, there is no pull request, a command fails, a head is detached or a peer has uncommitted files, follow [`unpushed-work.md`](references/unpushed-work.md) now.
    - Put records, by path, on the branch of their work, or else on the coordination branch, in its worktree. Make no branch or pull request only for records.
-   - Report git's state; never write it into a record, where it is soon false. Record only why the work sits there, and by whose word.
+   - Report git's state; never record it: it is soon false. Record only why the work sits there, and by whose word.
 3. **Run the [session handoff](references/session-handoff.md),** read in full.
 4. **Consolidate** with [`graduate`](../knowledge/graduate/SKILL-CANONICAL.md) if the handoff's step 9 or 10 says so.
 5. **If the arc's cost, length or shape surprised anyone,** offer the owner a [`retrospective`](../cognition/retrospective/SKILL-CANONICAL.md). Give each graduation its PDR-130 prediction line.
