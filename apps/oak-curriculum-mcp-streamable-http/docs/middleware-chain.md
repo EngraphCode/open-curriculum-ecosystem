@@ -64,15 +64,16 @@ If a step raises an error, the error handlers run. They are registered last.
 
 ### Host header validation
 
-No middleware in this chain validates the Host header for every request. The
-DNS rebinding guard, `dnsRebindingProtection` in `src/security.ts`, is mounted
+No middleware validates the Host header of every request; only when auth is enabled and `CANONICAL_HOST` is not set do the OAuth metadata endpoints, and `POST /mcp` except for public resource reads, answer 403 to a missing, malformed or unlisted Host. The DNS rebinding guard, `dnsRebindingProtection` in `src/security.ts`, is mounted
 on no route.
 
 The Host header is checked only where the server derives its own address from
 the request: in the OAuth metadata handlers and in `mcpAuthClerk`
 (`deriveSelfOrigin` in `src/host-validation-error.ts`). There, a missing,
 malformed or unlisted Host is answered with 403. When `CANONICAL_HOST` is set,
-the server uses that address and does not consult the Host header.
+the server uses that address and does not consult the Host header. With auth
+disabled neither is registered, and a public resource read skips `mcpAuthClerk`,
+so no Host check is made.
 
 ## Request Flow Diagrams
 
@@ -98,7 +99,7 @@ sequenceDiagram
     Security->>Security: Apply CORS headers
     Security->>Security: Apply security headers
 
-    alt Path is a public route (/.well-known/*, /robots.txt, /oauth/*)
+    alt Path is one of the public routes (step 6 above)
         Security->>Handler: Pass to public route handler
         Handler->>Handler: Return its response, with no Clerk step
     else Any other path

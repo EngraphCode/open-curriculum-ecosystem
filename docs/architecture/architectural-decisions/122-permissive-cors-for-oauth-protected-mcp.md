@@ -5,7 +5,10 @@
 Accepted (2026-02-28). Amended 2026-05-10 (permissive CORS versus Origin/Host
 validation) and 2026-06-23 to record the actual `/mcp` posture: Host validation
 is enforced in the auth layer, Origin is deliberately permissive, and the OAuth
-Bearer token is the security boundary. See ADR-158 for the layer topology.
+Bearer token is the security boundary. See ADR-158 for the layer topology. Amended
+2026-12-25 to correct statements of fact: the standalone DNS-rebinding middleware is
+mounted on no route, and the auth layer checks the Host only where `CANONICAL_HOST`
+is not set. The decision is unchanged.
 
 **Related**: [ADR-052 (OAuth 2.1)](052-oauth-2.1-for-mcp-http-authentication.md), [ADR-053 (Clerk)](053-clerk-as-identity-provider.md), [ADR-113 (MCP spec-compliant auth for all methods)](113-mcp-spec-compliant-auth-for-all-methods.md), [ADR-116 (resolveEnv pipeline)](116-resolve-env-pipeline-architecture.md), [ADR-158 (multi-layer security)](158-multi-layer-security-and-rate-limiting.md), [ADR-219 (rate limiting is an edge concern)](219-rate-limiting-is-an-edge-concern.md)
 
@@ -27,13 +30,12 @@ are removed.
 
 CORS is an interoperability policy, not a security control. The security
 boundary for the authenticated `/mcp` endpoint is the OAuth 2.1 Bearer token.
-Host validation is enforced on `/mcp` within the auth layer — the
+Where `CANONICAL_HOST` is not set, Host validation is enforced on `/mcp` within the auth layer — the
 `getPRMUrl`/`getMcpResourceUrl` host-allowlist check rejects a disallowed Host
 with `403` before authentication — while Origin is deliberately not validated,
 because a header-borne Bearer token with `credentials: false` gives a
 cross-origin page nothing to attach or replay. The standalone DNS-rebinding
-middleware guards the unauthenticated browser-reachable surfaces (the landing
-page and Host-sensitive metadata derivation). See ADR-158 for the layer topology.
+middleware is mounted on no route. See ADR-158 for the layer topology.
 
 ## Rationale
 
@@ -63,11 +65,8 @@ Origin/Host validation matters on surfaces that have no other boundary.
 DNS-rebinding middleware were the unauthenticated landing page and the `/mcp`
 HTML-negotiation leg, and both were removed on 2026-08-20 when this app stopped
 serving HTML. The middleware is retained and tested but **mounted on no route**;
-MCP-650 owns remounting it on `POST /mcp`. Until then the only Host controls are
-the Cloudflare and Vercel edges. Host-sensitive metadata derivation is still
-bounded by the allow-list, and by `CANONICAL_HOST` where it is set. The authenticated `/mcp`
-endpoint is Host-validated in the auth layer (a disallowed Host is rejected with
-`403` before authentication) and bounded by the Bearer token, which a
+MCP-650 owns remounting it on `POST /mcp`. No middleware validates the Host header of every request; only when auth is enabled and `CANONICAL_HOST` is not set do the OAuth metadata endpoints, and `POST /mcp` except for public resource reads, answer 403 to a missing, malformed or unlisted Host. The authenticated `/mcp`
+endpoint is bounded by the Bearer token, which a
 cross-origin browser cannot attach or replay (see "CORS adds no security for
 Bearer-token authentication" above). Explicit Origin validation on `/mcp` would
 add configuration surface and risk breaking legitimate browser and iframe MCP

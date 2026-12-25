@@ -69,16 +69,12 @@ The Oak MCP server includes comprehensive instrumentation for production debuggi
 
 The HTTP server now logs explicit bootstrap phases so you can pinpoint where startup time is spent (or where it fails):
 
-- `bootstrap.phase.start` / `bootstrap.phase.finish` wrap `setupBaseMiddleware`, `applySecurity`, `initializeCoreEndpoints`, and `setupAuthRoutes`
-- `bootstrap.mcp.transport.connect.start` / `bootstrap.mcp.transport.connect.finish` measure the MCP transport handshake (`server.connect`)
+- `bootstrap.phase.start` / `bootstrap.phase.finish` wrap `setupBaseMiddleware`, `createCorsMiddleware`, `createSecurityHeaders`, `initializeCoreEndpoints`, and `setupAuthRoutes`
 - Logs include `appId`, human-readable duration, and raw `durationMs`
 
 ```bash
 # Inspect the most recent bootstrap phases
 jq 'select(.message == "bootstrap.phase.finish") | {appId, phase, duration, durationMs}' vercel-logs.txt | tail -8
-
-# Confirm transport connection latency
-jq 'select(.message == "bootstrap.mcp.transport.connect.finish") | {duration, durationMs}' vercel-logs.txt | tail -5
 ```
 
 ### Authentication Setup Diagnostics
@@ -748,7 +744,8 @@ The harness emits structured JSON logs. Key patterns to look for:
 
 # Bootstrap phases complete (from Phase 1 instrumentation)
 {"level":"INFO","message":"bootstrap.phase.finish","phase":"setupBaseMiddleware","durationMs":12.34}
-{"level":"INFO","message":"bootstrap.phase.finish","phase":"applySecurity","durationMs":5.67}
+{"level":"INFO","message":"bootstrap.phase.finish","phase":"createCorsMiddleware","durationMs":1.23}
+{"level":"INFO","message":"bootstrap.phase.finish","phase":"createSecurityHeaders","durationMs":4.44}
 
 # Server ready
 {"level":"INFO","message":"Server listening","port":3001}
@@ -844,7 +841,8 @@ grep '"level":"ERROR"' validation.log
 
 ```json
 {"phase":"setupBaseMiddleware","duration":"12.34ms"}
-{"phase":"applySecurity","duration":"5.67ms"}
+{"phase":"createCorsMiddleware","duration":"1.23ms"}
+{"phase":"createSecurityHeaders","duration":"4.44ms"}
 {"phase":"initializeCoreEndpoints","duration":"8.90ms"}
 {"phase":"setupAuthRoutes","duration":"45.67ms"}
 {"step":"auth.disabled.register","duration":"2.34ms"}

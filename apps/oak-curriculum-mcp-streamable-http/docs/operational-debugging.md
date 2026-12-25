@@ -129,8 +129,7 @@ jq -s 'sort_by(.durationMs) | reverse | .[0:10]' logs/server.log
 
 The server emits structured diagnostics while building the Express app so you can identify which stage is slow or failing in production.
 
-- `bootstrap.phase.start` / `bootstrap.phase.finish` – wraps key startup phases (`setupBaseMiddleware`, `applySecurity`, `initializeCoreEndpoints`, `setupAuthRoutes`)
-- `bootstrap.mcp.transport.connect.start` / `bootstrap.mcp.transport.connect.finish` – measures the MCP transport handshake (`server.connect`)
+- `bootstrap.phase.start` / `bootstrap.phase.finish` – wraps key startup phases (`setupBaseMiddleware`, `createCorsMiddleware`, `createSecurityHeaders`, `initializeCoreEndpoints`, `setupAuthRoutes`)
 - `auth.bootstrap.step.start` / `auth.bootstrap.step.finish` / `auth.bootstrap.step.error` – instruments Clerk/OAuth setup (middleware creation, registration, unauthenticated fallback)
 
 > Tip: set `LOG_LEVEL=debug` locally or in staging to see the corresponding `*.start` entries. Finish/error logs are emitted at `info`/`error` regardless of log level so they remain visible in production.
@@ -143,9 +142,6 @@ jq 'select(.message == "bootstrap.phase.finish") | {appId, phase, duration, dura
 
 # Total startup time per app instance
 jq 'select(.message == "bootstrap.complete") | {appId, duration, durationMs}' vercel-logs.txt | tail -5
-
-# MCP transport connection timing
-jq 'select(.message == "bootstrap.mcp.transport.connect.finish") | {duration, durationMs}' vercel-logs.txt | tail -5
 ```
 
 ### Inspecting authentication setup
@@ -158,7 +154,7 @@ jq 'select(.message == "auth.bootstrap.step.finish" and .step == "clerkMiddlewar
 jq 'select(.message == "auth.bootstrap.step.error")' vercel-logs.txt
 ```
 
-These diagnostics help distinguish between Express wiring issues, MCP transport delays, and authentication configuration problems (e.g., missing Clerk keys).
+These diagnostics help distinguish between Express wiring issues and authentication configuration problems (e.g., missing Clerk keys).
 
 ## Error Debugging
 

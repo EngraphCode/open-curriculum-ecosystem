@@ -72,9 +72,9 @@ needs `mcpjam cloud login`). It exposes the full response envelope, so the dual-
 host cannot show (prompt enumeration returns none: the app serves zero
 prompts, §11). Caveats: `apps conformance`
 is server-side only (it does not prove host lifecycle, sandbox, or postMessage);
-and run `protocol conformance` against the **no-auth** build to exercise the
-Host/Origin checks, since an auth build rejects the probe at the auth layer and
-masks them. See `.agent/reports/evals-and-assurance-position-2026-06-23.md` for
+and run `protocol conformance` against the **no-auth** build, since an auth build
+rejects the probes at the auth layer; that build makes no Host or Origin check, so
+its rebinding probe is expected to fail. See `.agent/reports/evals-and-assurance-position-2026-06-23.md` for
 how conformance and evals fit the test / evaluate / assure picture, and the
 machine-level `mcp-inspector` skill for reading MCPJam output conservatively.
 
@@ -215,8 +215,8 @@ trailing-slash class, not a defect of this route).
 | 1.5 | RFC 9207 issuer alignment (owner-held) | Remove and re-add the server in Claude Code (v2 runtime — no `MCP_SDK_GENERATION` override; record the version), `/mcp` → Authenticate; then the same from Cursor.                                                                                                                             | Sign-in completes and the tools list loads; the `iss` on the authorisation response equals the issuer the client recorded from 1.2.                                                                    |
 
 **Infrastructure checks (once after a preview/production deploy):** Node runtime
-(not Edge); required envs set (`OAK_API_KEY`, `ALLOWED_HOSTS`,
-`ELASTICSEARCH_URL`, `ELASTICSEARCH_API_KEY`); a POST `/mcp` with a valid Bearer
+(not Edge); required envs set (`OAK_API_KEY`, `ELASTICSEARCH_URL`,
+`ELASTICSEARCH_API_KEY`); a POST `/mcp` with a valid Bearer
 token returns `200` SSE-wrapped JSON-RPC.
 
 ---

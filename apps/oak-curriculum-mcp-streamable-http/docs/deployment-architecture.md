@@ -422,8 +422,9 @@ The application uses a carefully ordered middleware chain that is **critical for
 └─────────────────────────────────────────────────────────────┘
 ```
 
-No phase mounts a guard against DNS rebinding: `dnsRebindingProtection` in
-`src/security.ts` is mounted on no route. Where the Host header is checked is in
+No middleware validates the Host header of every request; only when auth is enabled and `CANONICAL_HOST` is not set do the OAuth metadata endpoints, and `POST /mcp` except for public resource reads, answer 403 to a missing, malformed or unlisted Host. The DNS
+rebinding guard, `dnsRebindingProtection` in `src/security.ts`, is mounted on no
+route. The detail is in
 [middleware-chain.md](./middleware-chain.md#host-header-validation).
 
 ### Critical Ordering: clerkMiddleware MUST Run Early
