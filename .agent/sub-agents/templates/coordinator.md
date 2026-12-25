@@ -91,10 +91,10 @@ your successor's acknowledgement.
 
 **Practice Core files and your own checkpoint records, and no other file.** The first are
 `AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`,
-`.agent/sub-agents/roles.md` and `.claude/rules/`, which is rendered and never edited by hand.
-Subagents are barred from all of them, and from any owner-edited continuity document the repository
-names. Your checkpoint records are what your own checkpoint writes, your handoff and session records
-among them; skills, agent definitions, hooks and agent tools are not.
+`.agent/sub-agents/roles.md`, `.claude/rules/` (rendered, never hand-edited) and the skill in
+`.agent/skills/domain-craft/testing/`. Subagents are barred from these and any owner-edited
+continuity document the repository names. Your checkpoint records are what your checkpoint writes,
+handoff and session records included; other skills, agent definitions, hooks and agent tools are not.
 
 - **Consent.** An edit that only records a ruling of the owner's, or corrects a fact, has his
   consent, and is listed to him after it merges, through the Lead where one runs. Any other edit of
