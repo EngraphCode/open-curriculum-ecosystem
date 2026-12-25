@@ -3,10 +3,10 @@
 ## Status
 
 Accepted. Revised 2026-05-10 to align routine gate scope with ADR-121,
-2026-12-23 to state what each scan reads, and 2026-12-24 to add the commit's scan,
+2026-12-23 to state what each scan reads, 2026-12-24 to add the commit's scan,
 to state the options of the scans in full, to refuse a merge that they cannot read,
 to hold every exception in gitleaks's two files and to have git show every staged file
-as text.
+as text, and 2026-12-25 to hold the rules in this repository.
 
 ## Context
 
@@ -40,7 +40,12 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Pass gitleaks's `--ignore-gitleaks-allow` in every scan, so that no comment in a
   file leaves its line out of the scan.
 - Pass git's `--text` in the three scripts and the pre-push scan. Name the
-  repository's own configuration, `.gitleaks.toml`, with gitleaks's `--config`.
+  repository's own configuration with gitleaks's `--config`, as `./.gitleaks.toml`:
+  written so, gitleaks reads that file as well.
+- Hold gitleaks's rules in `.rules.gitleaks.toml`, copied whole at the version that
+  the file names, which `.gitleaks.toml` reads. CI refuses a version other than the
+  one it installs. An exception, beyond what a rule itself states, is this
+  repository's own.
 - Refuse a shallow clone in the three scripts, which read history.
 - Run `pnpm secrets:scan` in CI on every push to `main` and every pull request,
   where `HEAD` is the pull request's merge with its base. The job fails when the
@@ -91,6 +96,28 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
   and environment documentation.
 - Update WS1 in
   `.agent/plans/semantic-search/archive/completed/public-release-readiness.plan.md`.
+
+### Upgrading gitleaks
+
+1. Change the version and its digests in `.github/workflows/ci.yml`,
+   `docs/engineering/setup.md` and the two `cloud-environment-*.sh` scripts of
+   `.agent/claude-harness-integrations/`.
+2. In `.rules.gitleaks.toml`, put the new version in the line `# gitleaks <version>`,
+   and put every rule of `config/gitleaks.toml`, at the new version's tag in
+   gitleaks's repository, in place of the rules there. The rules run from the first
+   `[[rules]]` to the end of the file.
+3. Compare the two. The command prints nothing when the rules are the same:
+
+   ```bash
+   version=$(sed -n 's/^# gitleaks //p' .rules.gitleaks.toml)
+   diff <(curl -sSfL "https://raw.githubusercontent.com/gitleaks/gitleaks/v${version}/config/gitleaks.toml" |
+     sed -n '/^\[\[rules\]\]$/,$p') <(sed -n '/^\[\[rules\]\]$/,$p' .rules.gitleaks.toml)
+   ```
+
+4. Run `pnpm secrets:scan`, and judge each new finding by itself.
+
+CI compares the version alone, so whoever reviews a change to `.rules.gitleaks.toml`
+runs the command of step 3.
 
 ## Related Decisions
 
