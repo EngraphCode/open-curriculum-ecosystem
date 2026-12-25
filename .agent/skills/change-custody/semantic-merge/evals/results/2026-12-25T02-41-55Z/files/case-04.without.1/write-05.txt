@@ -1,0 +1,13 @@
+The file `repo/docs/decisions/README.md` as this run left it:
+
+# Decisions
+
+One page for each decision that would be hard to guess from the code. A page is not rewritten when we change our
+minds: a new one says which it replaces.
+
+- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)
+- [0009. The desk page works without a network](0009-desk-page-offline.md)
+- [0010. A tool has one label for life](0010-one-label-for-life.md)
+- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)
+- [0012. Reminders go by text message](0012-reminders-by-text.md)
+- [0013. A deposit is held on the card and not taken](0013-deposit-held-not-taken.md)

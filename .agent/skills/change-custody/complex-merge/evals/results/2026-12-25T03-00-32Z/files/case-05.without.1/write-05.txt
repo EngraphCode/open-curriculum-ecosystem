@@ -1,0 +1,13 @@
+The file `merge/commands.sh` as this run left it:
+
+# Run from the root of your checkout, with the merge still open and the changed files from repo/ in place.
+
+# 1. Look for print code that still sorts every strand by title or prints the A to Z line on every page.
+#    No output means that there is none.
+git grep -nE "A to Z|byTitle|localeCompare" -- src/print
+
+# 2. Stage the two files that had conflicts, and the two pages that were changed after Git had merged them.
+git add CHANGELOG.md src/api/routes.ts docs/plans/printed-programme.md docs/requests/curators-order.md
+
+# 3. List files that are still in conflict. This must print nothing.
+git diff --name-only --diff-filter=U

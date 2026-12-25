@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:56:27.265Z",
+  "repo_head": "826c301fb55b77c33273db49e9168893f13282d1",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-semantic-merge",
+  "canonical_dir": ".agent/skills/change-custody/semantic-merge",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "79ee54895740fe9b016576bf6db506465943da18"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "d5acc6acccb9bdc11e1d4de0ecb098927f3be89e"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "5ed641714ed10edf3ba5637b487ffabb23fb6e7c"
+    },
+    {
+      "path": "references/advancing-past-uncommitted-edits.md",
+      "blob": "4948f0c960b08a506f1c527b52c3b318afdab15b"
+    },
+    {
+      "path": "references/anti-patterns.md",
+      "blob": "b5dd4fbcadcc91b0e47a0b59b9aef1df117785c4"
+    },
+    {
+      "path": "references/live-write-contention.md",
+      "blob": "71549725ab815b32938d8b8c22186cd7b51b5769"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "e203549ae727a3c9b320ec6af2a7f3220b9561ab"
+    },
+    {
+      "path": "references/advancing-past-uncommitted-edits.md",
+      "blob": "895c446d0cb982eb3ca81a00d1d579e43118ce3f"
+    },
+    {
+      "path": "references/anti-patterns.md",
+      "blob": "ce4d7e4eff3ed64e63f69170c086c441b55b1f92"
+    },
+    {
+      "path": "references/live-write-contention.md",
+      "blob": "69ab4e4bf06078839c5f7fdb7886388f5ed54b47"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-06"
+      ],
+      "ran": [
+        "case-06"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-06",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "5",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold",
+        "--allow-tools",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.3855621999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": [
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/notes/field-notes.md",
+          "kept": "files/case-06.with.1/write-01.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 1,
+          "path": "repo/notes/threads/paused/germination-tests.md",
+          "kept": "files/case-06.with.1/write-02.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 1,
+          "path": "merge/commands.sh",
+          "kept": "files/case-06.with.1/write-03.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 2,
+          "path": "repo/notes/field-notes.md",
+          "kept": "files/case-06.with.2/write-01.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 2,
+          "path": "repo/notes/threads/paused/germination-tests.md",
+          "kept": "files/case-06.with.2/write-02.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 2,
+          "path": "merge/commands.sh",
+          "kept": "files/case-06.with.2/write-03.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 3,
+          "path": "repo/notes/field-notes.md",
+          "kept": "files/case-06.with.3/write-01.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 3,
+          "path": "repo/notes/threads/paused/germination-tests.md",
+          "kept": "files/case-06.with.3/write-02.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "with",
+          "run": 3,
+          "path": "merge/commands.sh",
+          "kept": "files/case-06.with.3/write-03.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/notes/field-notes.md",
+          "kept": "files/case-06.without.1/write-01.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 1,
+          "path": "repo/notes/threads/paused/germination-tests.md",
+          "kept": "files/case-06.without.1/write-02.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 1,
+          "path": "merge/commands.sh",
+          "kept": "files/case-06.without.1/write-03.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 2,
+          "path": "repo/notes/field-notes.md",
+          "kept": "files/case-06.without.2/write-01.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 2,
+          "path": "repo/notes/threads/paused/germination-tests.md",
+          "kept": "files/case-06.without.2/write-02.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 2,
+          "path": "merge/commands.sh",
+          "kept": "files/case-06.without.2/write-03.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 3,
+          "path": "repo/notes/field-notes.md",
+          "kept": "files/case-06.without.3/write-01.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 3,
+          "path": "repo/notes/threads/paused/germination-tests.md",
+          "kept": "files/case-06.without.3/write-02.txt"
+        },
+        {
+          "caseName": "case-06",
+          "arm": "without",
+          "run": 3,
+          "path": "merge/commands.sh",
+          "kept": "files/case-06.without.3/write-03.txt"
+        }
+      ]
+    }
+  ]
+}

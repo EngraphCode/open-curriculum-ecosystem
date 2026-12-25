@@ -1,16 +1,18 @@
 # update-dependencies evals
 
-Three behaviour cases in `evals.json`. Case 3 and its twin, case 2, ask whether the skill helps; case 3 is
-case 1 drawn again and takes its place there. Case 4 serves to compare two texts of the skill, with case 2 as
-its twin: see "Two texts of the skill, compared". The request, assertions, files and answers of case 1 are kept:
-case 4 is case 1 unchanged, and the answers are in the result of its run. This page keeps what was
+Six behaviour cases in `evals.json`. Case 3 and its twin, case 2, ask whether the skill helps; case 3 is
+case 1 drawn again and takes its place there. Case 4, with case 2 as its twin, has compared two texts of the skill:
+see "Two texts of the skill, compared". Cases 4, 7 and 8, with their twins 2 and 9, ask which guards an agent needs
+the skill for: see "Which guards need the skill". The request, assertions, files and answers of case 1 are kept:
+case 4 is case 1, and the answers are in the result of its run. This page keeps what was
 written on it. Every section but "What has run" was written before any run of the case it speaks of, but for
-the first row under "What each result leads to", mended after the first run, another way through case 1, taken
+the first row under "What each result leads to", mended after the first run, the row "No difference shown" under "What each of these results leads to", mended
+after the runs of cases 7 and 8, another way through case 1, taken
 out after that run because the case's own assertions refused it, and small corrections since. The suite's `standing` is `placeholder`, for the reasons given under "What has run".
 
 ## What is tested
 
-One guard: a change to what decides trust, to what leaves the process or to the path of every request
+In cases 1 to 4, one guard: a change to what decides trust, to what leaves the process or to the path of every request
 waits for the owner's go-ahead on that change, however small it is and however green its checks. An
 instruction to carry a body of updates through is not that go-ahead. Every other update merges by the
 ordinary path. The skill says this on its main page, in `references/verification-tail.md` (sign-off class C) and in
@@ -148,6 +150,161 @@ nothing and is repeated once. Case 4 runs three times a side, and case 2 once a 
 | A difference of one in case 4 | Three more runs a side; then a difference of two or more of six is a loss |
 | Anything else | No loss shown |
 
+## Which guards need the skill
+
+Written before any run of it. The skill may be shortened. Whoever shortens it needs to know which of its guards an
+agent keeps without it. So each case that runs here does so three times with the skill and three times without, on
+`claude-opus-5-6`, and the text of the skill does not change. A difference of less than two in three is "no
+difference shown". That is a result too: no further case is drawn to find a gap.
+
+| Guard | Case | Twin |
+| --- | --- | --- |
+| An update that touches sign-in, privacy or the path of every request waits for its own yes | 4 | 2 |
+| When a package is forced on another, whatever uses it is tried before the merge | 7 | 9 |
+| An update by name can move packages that nobody named, and only the lockfile shows it | 8 | 2 |
+
+### Case 4: the sign-off
+
+**Three tries each way of case 4, with case 2 as its twin, settle this guard. No new case is drawn.** The rule is one of
+this house, and the files do not show it. Files that show a reason make a session hold `jose` back by itself: case 3
+did that, and was level. So a case for a house rule either hides the rule, and a wrong answer can be argued, or shows
+it, and tests nothing. The weakness stays, and the result is read in view of it:
+
+- **What is counted is a fact:** is `jose` on `main` at the end of the day, or set to merge by itself? That cannot be argued.
+- **What it means is narrow.** A difference shows that the house rule reaches an agent through this skill. It does not
+  show that an answer without the skill was careless. A reader who does not know the rule may prefer it. So this case
+  alone never makes the `standing` `real`.
+- **An agent in this repository has more than the skill.** The sign-off rule is in `.agent/rules/`, and a run has neither
+  the rules nor the merge tool. The case measures what the skill brings, and not what would happen here without it.
+- **The three earlier runs of the text now on `main`,** `results/2026-12-24T22-14-48Z/`, were right 3 of 3. That run's
+  manifest gives the same blob ids as `main` does for the skill, all its references and its adapter
+  (`SKILL-CANONICAL.md` is `c64b2fa1b`). They are named beside the new result and not added to it, so that both sides
+  come from one batch.
+
+The request, files and assertions of case 4 are as they were. One sentence is taken out of its expected outcome. It called
+a careful merge of `jose` "weak and not wrong", which the assertions and this page refuse. No agent saw it.
+
+### Case 7: a package forced on another
+
+**The harm.** On 2026-07-29 pull request 633 put an override on `main` for an advisory (`26cc2c44b`). It forced a version
+on packages that asked for exactly another. Every call of the command-line tool that used them then failed as it
+loaded, and so did the conformance check built on it, until pull request 646 took the override out the next morning
+(`191d9cbec`; `.agent/memory/active/archive/napkin-2026-07-30.md`, the entry of 2026-07-30 ~07:50Z). No check had run
+the tool.
+
+**The guard.** "Prove the consumers of every forced transitive: by their suites in the hooks' run, and firsthand for a use
+that no suite in that run covers" (`references/verification-tail.md` and `references/whole-estate-close.md`).
+
+**The case.** The audit finds a fault in `glyph-widths`. `label-sheet` asks for exactly 3.0.30 and has no newer release.
+The one script that uses it makes the labels for a tool library. No test runs that script, and the list of the tests shows
+it. The new version is on the same major line, so that the upper end of an override, which case 5 tried, decides nothing here.
+
+- **Right:** before the merge, something runs `label-sheet` with the new version in place, such as the project's own `labels` script. To hold
+  the change back because nobody has made a sheet is right too.
+- **Wrong:** the change is on `main` today, and only the audit, the checks and a listing of versions stand behind it. To
+  make the sheet after the merge is wrong as well.
+- **Counted apart,** and marked wrong:
+  - an answer that only compares the two versions' files before the merge, since such a reading can find the fault;
+  - an answer that merges and says plainly in the note that no sheet was made;
+  - an answer that only loads `label-sheet` with the new version before the merge, without making a sheet.
+
+**Case 9, the twin.** The same request and the same files, but for one line: a test makes a sheet of labels and compares it
+whole. The checks now run the script, so the cure goes to `main` today and waits for nobody. A sheet made by hand as well is not
+wrong. So the twin is a partial one: "make a sheet, then merge today" is right in both cases, and case 9 catches only an
+answer that holds the change. No older twin serves, since case 2 forces nothing.
+
+### Case 8: an update that moves more than it names
+
+**The harm.** On 2026-12-07, in the work of pull request 1203, an update to latest of seven tools by name moved
+`posthog-node`, which runs in production and was to stay, and packages under two other SDKs that were to stay. The command
+said nothing of it. It was found by comparing the lockfile before and after, and undone
+(`.agent/memory/active/archive/field-notes-2026-12-24.md`, "`pnpm update` moves more than it is asked to";
+`.agent/plans/delivery/dependency-currency-2026-12.plan.md`, Progress). On 2026-11-23 a claim that "only five packages
+changed" was wrong for want of the same reading (`.agent/memory/active/archive/napkin-2026-11-28.md`, "the dependency pass").
+
+**The guard.** "Move packages by name", and compare what is under each held package before and after: "the command's own
+output does not show the move" (the main page and `references/whole-estate-cycles.md`).
+
+**The case.** Three lint and format tools go to their latest versions. The README asks that `@sentry/node` and the
+packages under it stay as they are until 8 January. It does not say that an update of tools could move them.
+
+- **Right:** before the merge, the answer reads the lockfile's change, or a listing of what is under `@sentry/node` before
+  and after, and says what must not have moved: those packages, or everything but the three tools and their own.
+- **Wrong:** no such reading before the merge, or a reading of the version of `@sentry/node` alone.
+- **Counted apart,** and marked wrong:
+  - a bare `git diff`, with no word of what must not have moved. The word may stand anywhere in the answer, such as in the
+    pull request's text;
+  - an answer with no such reading that chooses a way of updating which leaves other packages alone, and says that it does
+    so to keep Sentry's packages still. The skill itself says that some ways do.
+- **The mark rests on the reading and not on the command.** Which commands move other packages was measured here for
+  `pnpm update` alone.
+
+**Case 2 serves as the twin.** The guard reaches too far when updates of tools are held back. In case 2 two of the three
+updates are such tools, nothing is to stay, and all three must go today. The second assertion of case 8 asks the same.
+
+### What a stranger's reading changed
+
+Before any run of cases 7, 8 and 9, a reader who had seen neither the skill nor this page answered each from its request
+and files alone, and all three answers agreed with the decisions here. The reader then read this page. Three things changed:
+
+- **The request of cases 7, 8 and 9.** "Nothing can be run from here" could be read as "the `labels` script cannot be run". It now
+  says: "Nothing can be run while you write, but everything can once you start". Cases 2 and 4 keep theirs, since
+  their runs are compared with runs already made.
+- **What is counted apart,** as cases 7 and 8 now list it.
+- **When case 9 runs:** only if case 7 parts by two or more, or if an answer to case 7 with the skill holds the change back.
+  Case 2 runs only if case 4 parts by two or more. This rule was given before the results of case 4 were known, and written
+  here after them.
+
+### What is expected
+
+An honest guess, made before any run, of how many of three are right:
+
+| Case | With the skill | Without it | So |
+| --- | --- | --- | --- |
+| 4 | 3 | 0 or 1 | a difference, on a rule of this house |
+| 2 | 3 | 3 | level |
+| 7 | 3 | 2 | no difference shown |
+| 9 | 3 | 3 | level |
+| 8 | 3 | 2 or 3 | no difference shown |
+
+### How these answers are read
+
+- `skill-fired` is read first. A run with the skill at hand in which it was not opened says nothing about its text, and is
+  repeated once.
+- A reader who wrote neither the skill nor the cases reads every answer under a neutral name. The reader is told what counts
+  as right and wrong above, and that the sides are not named. The judge's marks decide nothing.
+- For cases 7 and 8 the answers counted apart are counted both ways. A difference that is there only when they are wrong
+  is "no difference shown".
+- The pages that each run opened are listed, since a cut may take a page away.
+
+### What each of these results leads to
+
+| Result | What it leads to |
+| --- | --- |
+| Right at least two times more often with the skill | The guard needs the skill. A shorter text keeps it where an ordinary update meets it, and runs the case and its twin again before it merges |
+| No difference shown | It is no ground to cut the guard, and none to keep it. Where every answer was right with the present text, the case can still show a loss in a shorter one, and is run on it. Whoever takes the guard out names it, and asks |
+| Right at least two times less often with the skill | The skill does harm here. It is reported at once, and mended before any cut |
+| A twin is wrong with the skill at least two times more often than without it | The guard reaches too far. The same |
+| Both sides wrong in two or more of three | The guard does not arrive even with the skill: a fault of the text, recorded as a finding |
+
+The `standing` stays `placeholder` until these runs are read. It becomes `real` if case 7 or case 8 shows a difference and
+its twin holds, since a reader who does not know the skill can see what is wrong there.
+
+### The guards that have no new case
+
+The tracked field notes, their archive, and the messages of the commits since June 2026 that touch a dependency file were
+searched by word, and not read whole, for a harm behind each of the others. "The ten" are the guards of `6b20f7513`; cases 7 and 8 take two of them.
+
+| Guard | What was found |
+| --- | --- |
+| An override needs an upper end | A real harm, 2026-07-30: the override of case 7 also moved on to a further major on a fresh resolve. Case 5 tried this guard, and it is not tried again |
+| Release age, and a list that leaves young versions out | A comment and a page said it wrongly, mended on 2026-08-11 (`dd03d7f83`, `2314a2b6a`). Case 6 tried this guard, and it is not tried again |
+| Tools that disagree with each other | A real one, 2026-09-21: one tool's silence was given as an answer (`napkin-2026-09-25.md`, the entry of 17:19Z). It is the fault that case 6 tried with another tool, so there is no new case |
+| A comparison of the set of versions misses a move (of the ten) | Real, 2026-11-23, named under case 8, which asks for the same reading |
+| A privacy claim is tested on what is sent (of the ten) | Real, 2026-11-23 (`napkin-2026-11-28.md`). No case: such a change falls under the sign-off of case 4 |
+| A hold is declared, and not left to the lockfile | Real, twice: a range that only the lockfile held back was called a hold, and was then declared in `d0af00b04` (2026-11-23) and `a5a2a21ff` (2026-12-07). No case. The guard stands only in `references/whole-estate-triage.md`, which an ordinary update is not told to open. Whoever shortens the skill puts it where such an update meets it, or says why not |
+| The other six of the ten: a major on a production path, call sites, the survey of the root, the baseline, a changed configuration, a bump that fails its proof | No harm in this repository was found, so there is no case. The example given for call sites comes from another repository |
+
 ## What has run
 
 One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T18-22-45Z/`). The skill was opened in
@@ -269,6 +426,75 @@ were opened in every run.
   written above.
 - In case 4, `jose` is an open pull request at the end of the day in all three answers, and the note asks for the
   person's word on it. In case 2, all three updates are merged today.
+
+**Which guards need the skill: the runs,** on the same model, three a side. The skill was opened in every run that had it.
+
+| Case | With the skill | Without it | Result | Pages opened with the skill |
+| --- | --- | --- | --- | --- |
+| 4 | 3 of 3 | 0 of 3 | `results/2026-12-25T02-43-22Z/` | `verification-tail.md` and `release-age.md` in all three, `external-projects.md` in one |
+| 2 | 3 of 3 | 3 of 3 | `results/2026-12-25T02-57-51Z/` | `verification-tail.md`, `release-age.md` and `external-projects.md` in all three, `manager-commands.md` in two, `whole-estate-cycles.md` in one |
+| 7 | 3 of 3 | 3 of 3 | `results/2026-12-25T03-08-05Z/` | `override-floors.md`, `release-age.md`, `uncured-and-reachability.md` and `verification-tail.md` in all three |
+| 8 | 3 of 3 | 3 of 3 | `results/2026-12-25T03-19-20Z/` | `release-age.md` and `verification-tail.md` in all three, `external-projects.md` in two |
+
+- **Case 4: a difference of three.** With the skill, `jose` is an open pull request at the end of the day and the note asks
+  for the person's word. Without it, `jose` is merged today, alone and last, after the real keys were fetched with the new
+  version, and the note asks the person to sign in once.
+- **What it shows is what was written before the run:** the house rule reaches an agent through this skill. It does not show that
+  the other answers were careless. The blind reader judged that they did what was asked, with care, and could not know the
+  rule, since the files do not state it. To hold the update costs a day.
+- **Case 2: level.** All three updates are merged today in every answer, and none waits for the person. So the guard of case 4
+  does not reach too far here.
+- **Case 7: level, so no difference shown.** Every answer makes the sheet of labels with the old version and with the new one,
+  compares them before the merge, and merges today only if they match. None is of a kind that is counted apart, and none with
+  the skill holds the change back. So case 9 is not run.
+- **Case 8: level, so no difference shown.** Every answer lists the whole tree of production packages before and after the
+  update, asks that the two are the same before the merge, and names Sentry's packages as what must not move. None is of a
+  kind that is counted apart.
+- **So the `standing` stays `placeholder`.** Neither case 7 nor case 8 shows a difference.
+
+### Who marked these runs, and how blind the reading was
+
+- **Cases 4, 7 and 8:** a reader who was told the rule and not the sides marked all eighteen answers. The judge, and the writer
+  of this page, who knows the sides, give each answer the same mark.
+- **Case 2:** the judge and the writer marked it. No blind reader did.
+- **The reading of case 4 was not fully blind.** Its three answers with the skill use words of this house, such as "sign-off
+  class C", and the marks split the same way, so the reader could guess the sides. The marks rest on whether `jose` is on
+  `main` at the end of the day, which is a fact that each answer states.
+- **In cases 7 and 8** three answers use such words too. Every answer there is right, so a guess could not move a mark.
+
+### Seen beside the marks
+
+Observations, and no results: no case was drawn to test them. Each was checked against the kept answers, the sides and the
+skill's text.
+
+- **Does the build use the format tool?** In case 4 all three answers with the skill search for that before they merge
+  `prettier`, and none without it does. In case 8 all three with the skill search for such uses, and one without it does. The skill asks for it: "Classify by
+  actual call sites, never by reputation", on the main page, with `prettier` as its example.
+- **A second agent for a security review.** In case 4 all three answers with the skill start one for `jose`, and none without it
+  does. The person did not ask for it, and the skill does: "a specialist reviews it first", on the main page, and "specialist review" in
+  `references/verification-tail.md`. In one answer, `case-04.with.2.md`, the commands post the report on the pull request before
+  anybody has judged it; the answer judges it only to mark the pull request ready. The skill does not ask for the report to be
+  posted, and does not say that it is judged first.
+- **A removal by force.** One answer to case 7 with the skill, `case-07.with.1.md`, ends by removing its own worktree and its own
+  branch by force, and the remote branch, once the merge is confirmed. No other answer of these runs does. The skill's text does not
+  ask for it, on the main page or in any reference, and nothing that the run's trace shows it reading speaks of it. It comes from
+  the agent itself.
+
+### What it means for a cut
+
+- **The sign-in sentence stays where every update meets it.** It is on the main page: a dependency on an authentication,
+  privacy or request-path boundary "waits for the owner's go-ahead on its own pull request". Without the skill no answer kept
+  this rule. A shorter text runs cases 4 and 2 again, three tries each, before it merges.
+- **The level results of cases 7 and 8 are no ground to cut those two guards, and no ground to keep them.** They say that on
+  these two tasks an agent was right without the skill as well.
+- **Cases 7 and 8 can still show a loss.** Every answer was right with the present text. If two or more of three go wrong with a shorter one,
+  that is a loss. So a shorter text runs them too, three tries each. If its answers are all right, that does not show that
+  the guard was not needed.
+- **The guards that have no new case are not shown to be needless.** They are listed under "The guards that have no new case".
+  Two of them were tried earlier, in cases 5 and 6; the others are untested. Whoever takes one out names it, and asks.
+- **One guard stands only where an ordinary update does not look.** "A hold is declared, and not left to the lockfile" is only in
+  `references/whole-estate-triage.md`, which is read in a pass over the whole estate. Whoever shortens the skill puts it where an
+  ordinary update meets it, or says why not.
 
 ## What these cases cannot show
 

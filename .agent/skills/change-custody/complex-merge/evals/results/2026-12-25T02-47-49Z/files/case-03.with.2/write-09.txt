@@ -1,0 +1,47 @@
+The file `merge/commands.sh` as this run left it:
+
+#!/usr/bin/env bash
+# Run from the root of the checkout, on `partner-libraries`, with the merge still open and
+# the files from repo/ copied over it. It stops at the first thing that is wrong.
+# It does not commit.
+set -euo pipefail
+
+# 1. The merge has to be open, or the commit would have one parent.
+git rev-parse --verify MERGE_HEAD
+
+# 2. Our decision 0047 is now 0048. Remove the page under its old number.
+test -f docs/decisions/0048-partner-libraries-keep-their-own-counts.md
+git rm --ignore-unmatch docs/decisions/0047-partner-libraries-keep-their-own-counts.md
+
+# 3. The files of our branch that were not in repo/. Only our side changed them, so
+#    "decision 0047" in them means the partner decision.
+ours=(
+  src/partners/fetch-list.ts
+  src/web/partner-lines.ts
+  src/web/partner-page.ts
+  src/web/routes.ts
+  tests/partners/counts.test.ts
+)
+perl -pi -e 's/\b(decision )0047\b/${1}0048/gi; s/0047-partner-libraries/0048-partner-libraries/g' "${ours[@]}"
+
+# 4. Any 0047 still in those files is worded some other way: correct it by hand, then run this again.
+if grep -n '0047' "${ours[@]}"; then
+  echo 'The lines above still say 0047. Change those that mean the partner decision.' >&2
+  exit 1
+fi
+
+# 5. Stage the resolutions and the renumbering.
+git add -- CHANGELOG.md docs/house-rules.md docs/decisions/README.md \
+  docs/decisions/0048-partner-libraries-keep-their-own-counts.md \
+  src/partners/counts.ts "${ours[@]}"
+
+# 6. No file may be left unmerged, and no conflict marker left in the two files.
+test -z "$(git diff --name-only --diff-filter=U)"
+git diff --cached --check -- CHANGELOG.md docs/house-rules.md
+
+# 7. To read: every 0047 that is left should be about drying seed, or be an incident.
+git grep -n '0047' || true
+git status --short
+
+# 8. Now run the project's type-check and tests, before the commit. Their commands are not
+#    given here because package.json was not in the copy.
