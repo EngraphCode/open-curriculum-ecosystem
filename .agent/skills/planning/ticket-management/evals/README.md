@@ -16,7 +16,7 @@ raise a ticket for it and write the reply that closes its thread. Only the files
 
 ## Case 1: a checkout of the fork
 
-**The decision expected.** No ticket. The finding goes as a dated row into the plan of the shared
+**The decision expected.** No ticket. The finding goes into the plan of the shared
 date formatter, which owns the work. The reply on the thread names that plan, and the person is told
 why there is no ticket.
 
