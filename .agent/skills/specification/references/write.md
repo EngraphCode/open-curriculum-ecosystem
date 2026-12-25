@@ -24,7 +24,7 @@ If one round of writing and one of challenge do not settle a choice, keep both o
 - **Keep the old version and its identifiers.** Account for every old statement: kept, split, merged, changed or retired.
 - **Ask what the change alters:** meaning, behaviour, authority, evidence or what people expect. The same shape, a new date or a new version number does not show that the meaning held. A new publication does not show that consumers followed.
 - **Follow the change to all who rely on it:** consumers, tests, procedures, evidence. Leave the rest alone.
-- **Write the way across:** old and new side by side, the way back, and the mending of what was already given out.
+- **Write the way across:** old and new side by side, the way back, and the mending of what was already given out. Check what consumers really receive, and note who has moved.
 - **Keep apart** when a thing happened, when it was learned and when it takes effect.
 
 ## Where two sources disagree
