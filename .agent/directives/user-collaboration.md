@@ -194,8 +194,9 @@ Agents must:
   response.")
 
 When a plan is blocking a merge, simplify ruthlessly to the minimum correct
-change that unblocks the merge, and place the rest in a plan, or say
-that it is not done, with the reason.
+change that unblocks the merge, and place the rest in a plan. What the owner
+asked for is left out only at the owner's word; anything else may be left out
+with the reason said.
 
 **Match the instrument to the goal; keep simple requests simple.** A one-line
 goal takes a one-line-sized tool: a rename touches the rule file, adapters,
