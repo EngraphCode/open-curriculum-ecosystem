@@ -10,6 +10,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
 5. **Is it upkeep at all?** Use the test in the next section.
 6. **Place it** by the table.
+
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | One repair, or the answer to one advisory          | A work plan that `restores`                                                        |
