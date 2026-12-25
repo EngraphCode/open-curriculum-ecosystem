@@ -9,9 +9,9 @@ import type { BlockedPatternEntry } from './types.js';
 
 /**
  * Whether a command line commits or pushes with git in a checkout whose hooks
- * are not installed, where git would run none of its checks. No commit is
- * excepted: the install reads the files on disk, so a mend of the install is
- * made there, the hooks are installed, and then it is committed.
+ * are not installed, where git would run none of its checks. What is staged
+ * makes no difference: the install reads the files on disk, so a mend of the
+ * install is made there, the hooks are installed, and then it is committed.
  *
  * @packageDocumentation
  */

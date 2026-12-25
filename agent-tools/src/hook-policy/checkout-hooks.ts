@@ -50,9 +50,11 @@ export function checkoutHooksOf({ git, exists, husky }: HooksSources): CheckoutH
   };
 }
 
-/** The time for one question: a line can ask one for each folder, and the guard has five seconds in all. */
+/**
+ * The time for one question: a line asks one for each folder it commits or pushes in, a refusal
+ * asks them again, and the guard has five seconds in all.
+ */
 const GIT_TIMEOUT_MS = 1000;
-const MAX_OUTPUT_BYTES = 64 * 1024 * 1024;
 
 /** Ask git in a folder; it takes no lock, and starts no program that the config names to watch the files. */
 function git(folder: string, ...args: readonly string[]): string | undefined {
@@ -62,7 +64,6 @@ function git(folder: string, ...args: readonly string[]): string | undefined {
     {
       encoding: 'utf8',
       timeout: GIT_TIMEOUT_MS,
-      maxBuffer: MAX_OUTPUT_BYTES,
     },
   );
   return status === 0 ? stdout : undefined;

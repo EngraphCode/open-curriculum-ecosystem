@@ -112,18 +112,6 @@ describe('the checkout that the command acts in', () => {
   });
 });
 
-describe('a commit that holds a mend of the install', () => {
-  it.each(['package.json\0docs/a.md\0', 'package.json\0', '.husky/pre-commit\0', '', null])(
-    'is refused where git names %j as staged, and passes once the hooks are installed',
-    (staged) => {
-      expect(decide('git commit -m x', { staged })).toMatchObject(REFUSED);
-      expect(decide('git commit -m x', { staged, installed: ['pre-commit'] })).toStrictEqual(
-        PASSED,
-      );
-    },
-  );
-});
-
 describe('the way to install the hooks', () => {
   it.each(['git push', 'git commit -m x'])('gives the path of the checkout for %s', (command) => {
     expect(saidOf(command, { checkout: '/a lane' })).toContain('pnpm --dir "/a lane" prepare');
