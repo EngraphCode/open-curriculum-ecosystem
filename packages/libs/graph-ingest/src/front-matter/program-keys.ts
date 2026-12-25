@@ -47,7 +47,7 @@ type AddedValue = string | number | string[] | { [key: string]: AddedValue };
 /** What the program found out about one file. */
 export interface FileFacts {
   readonly origin: PlanOrigin;
-  readonly page: PageFacts;
+  readonly page: Omit<PageFacts, 'forms'>;
   /** What changes when the text does, and when what it asks for does. */
   readonly marks: FileMarks;
   readonly frontMatterCharacters: number;

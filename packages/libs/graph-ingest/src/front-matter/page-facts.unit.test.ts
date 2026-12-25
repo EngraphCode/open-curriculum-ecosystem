@@ -359,6 +359,7 @@ describe('readPageFacts, on counts and faults', () => {
         heading: undefined,
         summary: '',
         sections: [],
+        forms: { title: '', summary: '', sections: [] },
         comments: 0,
         tickedBoxes: 0,
       },
@@ -431,5 +432,45 @@ describe('readPageFacts, on counts and faults', () => {
     const result = readPageFacts(pageText('## Job', '- ```', '  x', '```'), HEADINGS);
 
     expect(result.ok ? '' : result.error[0]?.message).toContain('at the indent of its item');
+  });
+});
+
+const formsOf = (...lines: readonly string[]): unknown => {
+  const result = readPageFacts(pageText(...lines), HEADINGS);
+  return result.ok ? result.value.forms : result.error;
+};
+
+describe('readPageFacts, on the form of what a reader sees', () => {
+  it('keeps apart the title, what stands under it, and each section with its heading', () => {
+    expect(formsOf('# T', '', 'a', '', '## Job', '', '- b')).toStrictEqual({
+      title: '[["heading_open","h1",[]],["text","T"],["heading_close","h1",[]]]',
+      summary: '[["paragraph_open","p",[]],["text","a"],["paragraph_close","p",[]]]',
+      sections: [
+        {
+          heading: 'Job',
+          form: JSON.stringify([
+            ['heading_open', 'h2', []],
+            ['text', 'Job'],
+            ['heading_close', 'h2', []],
+            ['bullet_list_open'],
+            ['item'],
+            ['paragraph_open', 'p', []],
+            ['text', 'b'],
+            ['paragraph_close', 'p', []],
+            ['list_item_close', 'li', []],
+            ['bullet_list_close'],
+          ]),
+        },
+      ],
+    });
+  });
+
+  it('says of a section in a quotation that it stands in one', () => {
+    expect(formsOf('> ## Job', '>', '> b')).not.toStrictEqual(formsOf('## Job', '', 'b'));
+  });
+
+  it('gives a heading that is not the title to what stands above the first section', () => {
+    expect(formsOf('a', '', '# T')).toMatchObject({ title: '' });
+    expect(formsOf('a', '', '# T')).not.toStrictEqual(formsOf('a', '', '# U'));
   });
 });

@@ -237,6 +237,117 @@ describe('what the marks of a plan leave out', () => {
   });
 });
 
+/** The plan with a page whose title and whose one section, `Who gains`, are given. */
+const withPage = (section: string, title = '# Write the terms'): string =>
+  PLAN_TEXT.slice(0, PLAN_TEXT.indexOf('# Write the terms')).concat(
+    `${title}\n\n## Who gains\n\n${section}\n`,
+  );
+
+/** Whether two texts have one mark, and an agreement to the one holds for the other. */
+async function areAlike(one: string, other: string): Promise<boolean> {
+  const [a, b] = [await markOf(one), await markOf(other)];
+  expect(a).toBeDefined();
+  expect(b).toBeDefined();
+  expect(a?.text === b?.text).toBe(a?.agreement[0] === b?.agreement[0]);
+  return a?.text === b?.text;
+}
+
+describe('the marks of two pages that a person reads differently', () => {
+  it.each([
+    [
+      'an exception that a blank line hides',
+      'We lend to all.\n[Except]: strangers',
+      'We lend to all.\n\n[Except]: strangers',
+    ],
+    ['an item that goes under another', '- a\n- b', '- a\n  - b'],
+    [
+      'a heading split into a heading and a text',
+      '### Never lend tools',
+      '### Never\n\nlend tools',
+    ],
+    ['the level of a heading', '### a', '#### a'],
+    ['the address of a link', '[a](https://a.test)', '[a](https://b.test)'],
+    ['the title of a link', '[a](b "c")', '[a](b "d")'],
+    ['where a link by name leads', '[a][b]\n\n[b]: c', '[a][b]\n\n[b]: d'],
+    ['a text that is struck out', 'We lend.', '~~We lend.~~'],
+    ['what is stressed', '*We* lend.', 'We *lend.*'],
+    ['stress and strong stress', '*a*', '**a**'],
+    ['code and text', '`a`', 'a'],
+    ['the spaces in code', '`a  b`', '`a b`'],
+    ['the language of a block of code', '```sh\na\n```', '```ts\na\n```'],
+    ['the lines of a block of code', '```\na\nb\n```', '```\na b\n```'],
+    ['the indent in a block of code', '```\na:\n  b\n```', '```\na:\nb\n```'],
+    ['the column of a cell', '| a | b |\n| - | - |\n| c | |', '| a | b |\n| - | - |\n| | c |'],
+    ['a table and its text', '| a |\n| - |', '\\| a | | - |'],
+    ['the number that a list starts from', '1. a\n2. b', '2. a\n3. b'],
+    ['a list with numbers and one without', '1. a', '- a'],
+    ['two paragraphs and one', 'a\n\nb', 'a\nb'],
+    ['a quotation and a text', '> a', 'a'],
+    ['a second paragraph in a quotation and after it', '> a\n>\n> b', '> a\n\nb'],
+    ['a line that is broken by hand', 'a\\\nb', 'a\nb'],
+    ['a line across the page', 'a\n\n***\n\nb', 'a\n\nb'],
+    ['a mark that is typed as text', String.raw`\*a\*`, '*a*'],
+    ['a box that is ticked', '- [ ] a', '- [x] a'],
+    ['a picture', '![a](b.png)', '![a](c.png)'],
+    ['a picture alone, and nothing', '![a](b.png)', ''],
+    ['how a column stands', '| a |\n| :- |', '| a |\n| -: |'],
+    ['a text after a list, and in its last item', '- a\n\nb', '- a\n\n  b'],
+    ['a comment, and one that is code', '`<!-- c -->` a', '<!-- c --> a'],
+    ['a list in a quotation, and a quotation in a list', '> - a', '- > a'],
+    ['two lists of numbers that both start at one', '1. a\n\n<!-- c -->\n\n1. b', '1. a\n2. b'],
+  ])('are two: %s', async (_what, one, other) => {
+    expect(await areAlike(withPage(one), withPage(other))).toBe(false);
+  });
+
+  it.each([
+    ['struck out', '# T', '# ~~T~~'],
+    ['a link to another place', '# [T](a.md)', '# [T](b.md)'],
+    ['below a text', '# T\n\na', 'a\n\n# T'],
+    ['with a text under it, which is a picture alone', '# T', '# T\n\n![a](b.png)'],
+    ['below a text, and another title there', 'a\n\n# T', 'a\n\n# U'],
+  ])('are two where the title is %s', async (_what, one, other) => {
+    expect(await areAlike(withPage('a', one), withPage('a', other))).toBe(false);
+  });
+
+  it('are two where the name of a section is struck out, or the sections change places', async () => {
+    const intent = '## Intent\n\nThey agree.\n';
+    const gains = '## Who gains\n\n- Each reader.\n';
+
+    expect(await areAlike(PLAN_TEXT, changed('## Who gains', '## ~~Who gains~~'))).toBe(false);
+    expect(await areAlike(PLAN_TEXT, changed(`${intent}\n${gains}`, `${gains}\n${intent}`))).toBe(
+      false,
+    );
+  });
+});
+
+describe('the marks of two pages that a person reads alike', () => {
+  it.each([
+    ['white space', 'a  b', ' a b  '],
+    ['a line that is wrapped', 'a b', 'a\nb'],
+    ['the sign before the items of a list', '- a\n- b', '* a\n* b'],
+    ['blank lines between items', '- a\n- b', '- a\n\n- b'],
+    ['the numbers of a list, which Markdown counts itself', '1. a\n2. b', '1. a\n1. b'],
+    ['a comment on a line of its own', 'a\n\nb', 'a\n\n<!-- c -->\n\nb'],
+    ['a comment in a line', 'a b', 'a <!-- c --> b'],
+    ['a comment that opens a line', 'a', '<!-- c --> a'],
+    ['a comment that ends a line', '*a*', '*a* <!-- c -->'],
+    ['a comment between two items', '- a\n- b', '- a\n\n<!-- c -->\n\n- b'],
+    ['a comment between two numbers', '1. a\n2. b', '1. a\n\n<!-- c -->\n\n2. b'],
+    ['a comment alone, and nothing', '<!-- c -->', ''],
+    ['the sign of stress', '*a* **b**', '_a_ __b__'],
+    ['how a table is laid out', '| a | b |\n| - | - |\n| c | d |', 'a|b\n---|---\nc | d'],
+    ['an address by name', '[a](b)', '[a][c]\n\n[c]: b'],
+    ['how a block of code is fenced', '```\na\n```', '~~~\na\n~~~'],
+    ['a letter typed as a code', 'a & b', 'a &amp; b'],
+    ['how a line is broken by hand', 'a\\\nb', 'a  \nb'],
+    ['a comment in the cell of a table', '| a |\n| - |', '| a <!-- c --> |\n| - |'],
+    ['a comment in a lower heading', '### a', '### a <!-- c --> ###'],
+    ['an address that nothing leads to', 'a', 'a\n\n[b]: c'],
+  ])('are one: %s', async (_what, one, other) => {
+    expect(await areAlike(withPage(one), withPage(other))).toBe(true);
+  });
+});
+
 describe('the mark of an outline', () => {
   const outline = `---
 id: ${WORK_PLAN}

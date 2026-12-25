@@ -37,6 +37,8 @@ export interface PageHeading {
 
 /** Each line is counted from 0. */
 export interface PageTokens {
+  /** All that the parser gives. */
+  readonly tokens: readonly Token[];
   readonly headings: readonly PageHeading[];
   /** The lines on which text starts that a reader sees, headings left out. */
   readonly shownOn: readonly number[];
@@ -73,7 +75,9 @@ interface Found extends PageTokens {
 
 /** Read a page of Markdown. */
 export function readPageTokens(page: string): PageTokens {
+  const tokens = MARKDOWN.parse(page, {});
   const found: Found = {
+    tokens,
     headings: [],
     shownOn: [],
     html: [],
@@ -84,7 +88,6 @@ export function readPageTokens(page: string): PageTokens {
     tickedBoxes: 0,
     readUpTo: { line: 0, column: 0 },
   };
-  const tokens = MARKDOWN.parse(page, {});
   // The cells of a table have no line of their own, and stand on that of their row.
   let line = 0;
   for (const [index, token] of tokens.entries()) {

@@ -2,9 +2,9 @@
  * The marks by which a changed plan is known, and a changed part of one.
  *
  * They are worked out from the statements that the loader makes of a plan, its page's sections
- * among them, and from nothing else. So the order and the layout in which the front matter was
- * typed make no difference, and nothing that a rule can read of the text is left out unless it is
- * named here.
+ * among them, and from the form that it gives of what a reader sees of the page. So the order and
+ * the layout in which the front matter was typed make no difference, and nor does how the page's
+ * Markdown was typed. Nothing else is left out unless it is named here.
  *
  * @packageDocumentation
  */
@@ -13,11 +13,11 @@ import { createHash } from 'node:crypto';
 
 import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
-import type { FrontMatterGraph } from '@oaknational/graph-ingest/front-matter';
+import type { FrontMatterGraph, PageForms } from '@oaknational/graph-ingest/front-matter';
 
 import { inOrder } from './in-order.js';
 import { partRelationships } from './run-facts.js';
-import { PLAN, PLANNING, RDF_TYPE, RDFS_SUB_PROPERTY_OF } from './vocabulary.js';
+import { PLAN, PLANNING, RDF_TYPE, RDFS_LABEL, RDFS_SUB_PROPERTY_OF } from './vocabulary.js';
 
 const DIGITS = 15;
 
@@ -38,6 +38,8 @@ const OF_THE_FILE = ofPlan(
 /** Which text this is, and who agreed to it. The plan's own id is left out too, as an address. */
 const OF_THE_TEXT = ofPlan('hasVersion', 'hasAgreement');
 const STATE = ofPlan('state');
+const TITLE = `${PLAN}pageHeading`;
+const SUMMARY = `${PLAN}summary`;
 /** What a plan that is only named may hold: its name, its parent, its place, its intent and the criteria that it advances. */
 const OUTLINE: ReadonlySet<string> = new Set([
   RDF_TYPE,
@@ -48,21 +50,26 @@ const OUTLINE: ReadonlySet<string> = new Set([
 export interface MarkTerms {
   /** The relationships by which a plan holds a part. */
   readonly holding: ReadonlySet<string>;
-  /** The properties whose value is text of the page, in which a formatter may change the white space. */
-  readonly ofThePage: ReadonlySet<string>;
+  /** The property of each section of the page, by the section's heading. */
+  readonly sections: ReadonlyMap<string, string>;
 }
 
 /** Read from the terms of the ontology what the marks are made by. */
 export function markTermsOf(terms: readonly Quad[]): MarkTerms {
-  const sections = terms
-    .filter(
-      ({ predicate, object }) =>
-        predicate.value === RDFS_SUB_PROPERTY_OF && object.value === `${PLAN}section`,
-    )
-    .map(({ subject }) => subject.value);
+  const sections = new Set(
+    terms
+      .filter(
+        ({ predicate, object }) =>
+          predicate.value === RDFS_SUB_PROPERTY_OF && object.value === `${PLAN}section`,
+      )
+      .map(({ subject }) => subject.value),
+  );
+  const labels = terms.filter(
+    ({ subject, predicate }) => predicate.value === RDFS_LABEL && sections.has(subject.value),
+  );
   return {
     holding: partRelationships(terms),
-    ofThePage: new Set([...sections, ...ofPlan('summary', 'pageHeading')]),
+    sections: new Map(labels.map(({ subject, object }) => [object.value, subject.value])),
   };
 }
 
@@ -84,21 +91,17 @@ export interface Marks {
 const digestOf = (said: unknown): string =>
   createHash('sha256').update(JSON.stringify(said), 'utf8').digest('hex').slice(0, DIGITS);
 
-/** The loader gives every plan a summary, and an empty one where its page has none. */
-const isNoSummary = ({ predicate, object }: Quad): boolean =>
-  predicate.value === `${PLAN}summary` && object.value === '';
-
-const withEvenSpace = (text: string): string => text.replaceAll(/\s+/gu, ' ').trim();
-
 /** Works out the marks of what the loader has made into statements. */
 class Marker {
   readonly #statements = new Map<string, Quad[]>();
   readonly #terms: MarkTerms;
+  readonly #pages: ReadonlyMap<string, PageForms>;
   /** The address of every plan and record, and of no part. */
   readonly wholes: ReadonlySet<string>;
 
-  constructor(quads: readonly Quad[], terms: MarkTerms) {
+  constructor({ quads, pages }: Pick<FrontMatterGraph, 'quads' | 'pages'>, terms: MarkTerms) {
     this.#terms = terms;
+    this.#pages = pages;
     this.wholes = new Set(
       quads
         .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)
@@ -122,10 +125,31 @@ class Marker {
 
   /** Give the mark of what is said of an address, in the statements that are wanted. */
   markOf(address: string, isWanted: (property: string) => boolean): string {
+    const page = this.#pageOf(address);
+    const ofThePage = new Set(page.map(([property]) => property));
     const own = this.#of(address).filter(
-      (one) => isWanted(one.predicate.value) && !isNoSummary(one),
+      ({ predicate: { value } }) => isWanted(value) && !ofThePage.has(value) && value !== SUMMARY,
     );
-    return digestOf(this.#said(own, address));
+    const shown = page.filter(([property]) => isWanted(property));
+    return digestOf([this.#said(own, address), shown]);
+  }
+
+  /** The form of each part of the page that has anything in it, by its property, in the order of the page. */
+  #pageOf(address: string): readonly (readonly [property: string, form: string])[] {
+    const page = this.#pages.get(address);
+    if (page === undefined) {
+      return [];
+    }
+    const { title, summary, sections } = page;
+    const known = sections.flatMap(({ heading, form }): readonly [string, string][] => {
+      const property = this.#terms.sections.get(heading);
+      return property === undefined ? [] : [[property, form]];
+    });
+    const above: readonly [string, string][] = [
+      [TITLE, title],
+      [SUMMARY, summary],
+    ];
+    return [...above.filter(([, form]) => form !== ''), ...known];
   }
 
   #of(address: string): readonly Quad[] {
@@ -140,8 +164,7 @@ class Marker {
     const { predicate, object } = statement;
     if (object.termType === 'Literal') {
       const { value, datatype, language } = object;
-      const said = this.#terms.ofThePage.has(predicate.value) ? withEvenSpace(value) : value;
-      return [predicate.value, said, datatype.value, language];
+      return [predicate.value, value, datatype.value, language];
     }
     if (object.termType === 'BlankNode') {
       // A nameless node, as in a list, has another name at each reading.
@@ -176,11 +199,13 @@ function marksOfWhole(address: string, marker: Marker): Marks {
  * plans of today and those of the main branch are both marked here, so that the marks compare.
  */
 export function marksOf(
-  { quads }: Pick<FrontMatterGraph, 'quads'>,
+  graph: Pick<FrontMatterGraph, 'quads' | 'pages'>,
   terms: MarkTerms,
 ): ReadonlyMap<string, Marks> {
-  const marker = new Marker(quads, terms);
-  const parts = quads.filter((one) => marker.isHolding(one)).map(({ object }) => object.value);
+  const marker = new Marker(graph, terms);
+  const parts = graph.quads
+    .filter((one) => marker.isHolding(one))
+    .map(({ object }) => object.value);
   return new Map([
     ...[...marker.wholes].map((address) => [address, marksOfWhole(address, marker)] as const),
     ...parts.map(

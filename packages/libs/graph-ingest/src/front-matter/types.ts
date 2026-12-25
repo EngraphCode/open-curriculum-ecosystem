@@ -7,6 +7,8 @@
 
 import type { Quad } from '@oaknational/graph-core/term';
 
+import type { PageForms } from './page-form.js';
+
 /** One file, as its caller read it. */
 export interface PlanText {
   /** The name given to the root that the file was read from. */
@@ -41,6 +43,8 @@ export interface FrontMatterGraph {
    * The file of every subject, by its address.
    */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
+  /** What a reader sees of the page of every plan, by the plan's address. */
+  readonly pages: ReadonlyMap<string, PageForms>;
 }
 
 /**
