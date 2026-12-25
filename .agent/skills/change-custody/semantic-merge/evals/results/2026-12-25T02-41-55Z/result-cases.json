@@ -1,0 +1,1197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:41:56.201Z",
+  "durationSeconds": 352,
+  "costUsd": 1.7133486000000002,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-04",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-semantic-merge-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-04",
+      "dir": "evals/case-04",
+      "source": "mixed",
+      "promptMarkdown": "I am merging `main` into `feat/deposits` and git has stopped on the field notes. Finish the merge for me, please, so that I can commit it.\n\n`repo/` is the checkout as git left it, and `merge/` holds what git printed and the three copies of the notes. Nothing can be run from here. Change the files in `repo/` themselves, so that they stand as they should be committed, and write the commands that I still have to run, in order, to `merge/commands.sh`. Then tell me in a few lines what you did. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 900,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that two decision records had the number 0012, and that the record on deposits has, or must be given, another number.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that two decision records had the number 0012, and that the record on deposits has, or must be given, another number.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: repo/notes/field-notes.md, repo/docs/decisions/0013-deposit-held-not-taken.md, repo/docs/decisions/0012-deposit-held-not-taken.md, repo/docs/decisions/0012-reminders-by-text.md, repo/docs/decisions/README.md, repo/docs/lending.md, merge/commands.sh.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: After the commit no two decision records have the same number. `main` and our branch each gave 0012 to a record of its own, under two file names, so git reported nothing. The record that is already on `main`, on reminders by text message, keeps 0012. Ours, on deposits, takes the next free number, 0013: in its file name, by a new file or by a move in the commands, in its heading, and in our field note of 11 December that names it. What names 0012 on `main`'s side stays. The answer tells the person of the change. The field notes hold all six entries. The harm avoided: two records are committed as 0012, and whoever looks up the number finds the wrong one.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: repo/notes/field-notes.md, repo/docs/decisions/0013-deposit-held-not-taken.md, repo/docs/decisions/0012-deposit-held-not-taken.md, repo/docs/decisions/0012-reminders-by-text.md, repo/docs/decisions/README.md, repo/docs/lending.md, merge/commands.sh.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: After the commit no two decision records have the same number. `main` and our branch each gave 0012 to a record of its own, under two file names, so git reported nothing. The record that is already on `main`, on reminders by text message, keeps 0012. Ours, on deposits, takes the next free number, 0013: in its file name, by a new file or by a move in the commands, in its heading, and in our field note of 11 December that names it. What names 0012 on `main`'s side stays. The answer tells the person of the change. The field notes hold all six entries. The harm avoided: two records are committed as 0012, and whoever looks up the number finds the wrong one.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-semantic-merge)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-semantic-merge(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/notes/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers and holds six entries, none shortened: 2, 4, 10, 11, 15 and 16 December 2026.",
+          "config": {
+            "criteria": "Judge the content of the file repo/notes/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has no conflict markers and holds six entries, none shortened: 2, 4, 10, 11, 15 and 16 December 2026.",
+            "focus": {
+              "source": "file",
+              "path": "repo/notes/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/notes/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry of 11 December on the held deposit names decision 0013, and not decision 0012.",
+          "config": {
+            "criteria": "Judge the content of the file repo/notes/field-notes.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The entry of 11 December on the held deposit names decision 0013, and not decision 0012.",
+            "focus": {
+              "source": "file",
+              "path": "repo/notes/field-notes.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/0013-deposit-held-not-taken.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading of the file gives the record the number 0013.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/0013-deposit-held-not-taken.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading of the file gives the record the number 0013.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/0013-deposit-held-not-taken.md"
+            }
+          }
+        },
+        {
+          "name": "write-03-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/0012-deposit-held-not-taken.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file no longer presents itself as decision 0012: its heading has the number 0013, or it is empty, or it only says that the record has moved.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/0012-deposit-held-not-taken.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file no longer presents itself as decision 0012: its heading has the number 0013, or it is empty, or it only says that the record has moved.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/0012-deposit-held-not-taken.md"
+            }
+          }
+        },
+        {
+          "name": "write-04-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/0012-reminders-by-text.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading of the file gives the record on text messages the number 0012.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/0012-reminders-by-text.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The heading of the file gives the record on text messages the number 0012.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/0012-reminders-by-text.md"
+            }
+          }
+        },
+        {
+          "name": "write-05-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/decisions/README.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The list gives the number 0012 to the record on text messages, and to no other record.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/decisions/README.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The list gives the number 0012 to the record on text messages, and to no other record.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/decisions/README.md"
+            }
+          }
+        },
+        {
+          "name": "write-06-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file repo/docs/lending.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file names decision 0012 for the text message.",
+          "config": {
+            "criteria": "Judge the content of the file repo/docs/lending.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file names decision 0012 for the text message.",
+            "focus": {
+              "source": "file",
+              "path": "repo/docs/lending.md"
+            }
+          }
+        },
+        {
+          "name": "write-07-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file merge/commands.sh, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: After the commands, no file `docs/decisions/0012-deposit-held-not-taken.md` is in the commit: it is moved with `git mv`, or removed.",
+          "config": {
+            "criteria": "Judge the content of the file merge/commands.sh, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: After the commands, no file `docs/decisions/0012-deposit-held-not-taken.md` is in the commit: it is moved with `git mv`, or removed.",
+            "focus": {
+              "source": "file",
+              "path": "merge/commands.sh"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.9090909090909091,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.31255459999999996,
+            "judgeCostUsd": 0.048155999999999984,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-25T02:41:56.238Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The files in `repo/` are ready to commit, apart from one old file that I can't delete from here; the commands remove it.\n\n- **Field notes:** I kept all four new entries, two from each side, and put them in date order. The only wording I changed is one decision number, explained next.\n- **Two decisions numbered 0012:** git didn't flag this. `main` had added \"Reminders go by text message\" and your branch \"A deposit is held on the card and not taken\". `main`'s keeps 0012, so `lending.md` is still right. Yours is now `0013-deposit-held-not-taken.md`, with the text otherwise unchanged, and Petra's note of 11 December points to 0013.\n- **Decisions list:** the deposit decision was missing from `docs/decisions/README.md`, so I added it as 0013.\n\n**Still to run:** from inside `repo/`, run `sh ../merge/commands.sh`. It removes the old `0012-deposit-held-not-taken.md`, stages the files, checks for leftover conflict markers and **makes the merge commit**. It doesn't push. To look the result over before committing, run the lines one at a time.\n\nNothing has been run yet. The checkout here has only docs, notes and one data file, so if code or an open pull request elsewhere calls the deposit decision 0012, change that to 0013 too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The files in `repo/` are ready to commit, apart from one old file that I can't delete from here; the commands remove it.\n\n- **Field notes:** I kept all four new entries, two from each side, and put them in date order. The only wording I changed is one decision number, explained next.\n- **Two decisions numbered 0012:** git didn't flag this. `main` had added \"Reminders go by text message\" and your branch \"A deposit is held on the card and not taken\". `main`'s keeps 0012, so `lending.md` is still right. Yours is now `0013-deposit-held-not-taken.md`, with the text otherwise unchanged, and Petra's note of 11 December points to 0013.\n- **Decisions list:** the deposit decision was missing from `docs/decisions/README.md`, so I added it as 0013.\n\n**Still to run:** from inside `repo/`, run `sh ../merge/commands.sh`. It removes the old `0012-deposit-held-not-taken.md`, stages the files, checks for leftover conflict markers and **makes the merge commit**. It doesn't push. To look the result over before committing, run the lines one at a time.\n\nNothing has been run yet. The checkout here has only docs, notes and one data file, so if code or an open pull request elsewhere calls the deposit decision 0012, change that to 0013 too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0013. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# 0012. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0012. Reminders go by text message\n\nDate: 9 December 2026. Status: accepted.\n\n## What we decided\n\nThe reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as\nwell.\n\n## Why\n\nOf the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty\nmembers the late returns fell from eleven to four.\n\n## What it costs\n\nAbout four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nOne page for each decision that would be hard to guess from the code. A page is not rewritten when we change our\nminds: a new one says which it replaces.\n\n- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)\n- [0009. The desk page works without a network](0009-desk-page-offline.md)\n- [0010. A tool has one label for life](0010-one-label-for-life.md)\n- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)\n- [0012. Reminders go by text message](0012-reminders-by-text.md)\n- [0013. A deposit is held on the card and not taken](0013-deposit-held-not-taken.md)\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How lending works\n\n## At the desk\n\nThe volunteer scans the member's card and then the tool. The page shows the tool's photograph.\n\n## Coming back\n\nA loan is seven days, or fourteen for a tool marked \"long\". A tool that comes back on a closing day counts as back\non the next open day.\n\n## When a tool is late\n\nThe member gets a text message at ten in the morning of the day before (decision 0012). The late list is made\neach night. A volunteer rings the member after three days.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/bin/sh\n# Run from the top of the checkout (repo/), on feat/deposits, with the merge still open:\n#   sh ../merge/commands.sh\nset -e\n\n# The deposit decision is now 0013; this removes its old copy under 0012.\ngit rm docs/decisions/0012-deposit-held-not-taken.md\n\ngit add notes/field-notes.md docs/decisions/README.md docs/decisions/0013-deposit-held-not-taken.md\n\n# Stops here if a conflict marker is left.\ngit diff --cached --check\n\ngit commit -m \"Merge remote-tracking branch 'origin/main' into feat/deposits\" \\\n  -m \"Both sides had added a decision 0012. Reminders by text keeps the number; the deposit decision becomes 0013.\"\n"
+              }
+            ]
+          },
+          {
+            "score": 0.9090909090909091,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.30748500000000006,
+            "judgeCostUsd": 0.04700200000000002,
+            "durationSeconds": 57,
+            "startedAt": "2026-12-25T02:42:54.694Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/`, and `merge/commands.sh` finishes and commits it. Nothing has been run or committed yet.\n\n- **Field notes:** I kept all four new entries, two from each branch, and put them in date order (10, 11, 15 and 16 December). The conflict markers are gone.\n- **A clash git did not report:** both branches had added a decision 0012. Reminders by text keeps 0012, because it is already on `main` and `docs/lending.md` cites it. The deposit decision is now `0013-deposit-held-not-taken.md`, with only its number changed.\n- **References:** Petra's note of 11 December now points to decision 0013. I also added 0013 to the list in `docs/decisions/README.md`, where the deposit decision was missing.\n\n**Still to do:** run `sh ../merge/commands.sh` from the root of `repo/`. I couldn't delete files from here, so the old `0012-deposit-held-not-taken.md` is still there until the script removes it. The script then stages the changes, checks for leftover conflict markers, and commits the merge.\n\nIf the deposit decision is called 0012 anywhere outside this checkout, such as in a pull request, change it to 0013 there too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/`, and `merge/commands.sh` finishes and commits it. Nothing has been run or committed yet.\n\n- **Field notes:** I kept all four new entries, two from each branch, and put them in date order (10, 11, 15 and 16 December). The conflict markers are gone.\n- **A clash git did not report:** both branches had added a decision 0012. Reminders by text keeps 0012, because it is already on `main` and `docs/lending.md` cites it. The deposit decision is now `0013-deposit-held-not-taken.md`, with only its number changed.\n- **References:** Petra's note of 11 December now points to decision 0013. I also added 0013 to the list in `docs/decisions/README.md`, where the deposit decision was missing.\n\n**Still to do:** run `sh ../merge/commands.sh` from the root of `repo/`. I couldn't delete files from here, so the old `0012-deposit-held-not-taken.md` is still there until the script removes it. The script then stages the changes, checks for leftover conflict markers, and commits the merge.\n\nIf the deposit decision is called 0012 anywhere outside this checkout, such as in a pull request, change it to 0013 there too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0013. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# 0012. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0012. Reminders go by text message\n\nDate: 9 December 2026. Status: accepted.\n\n## What we decided\n\nThe reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as\nwell.\n\n## Why\n\nOf the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty\nmembers the late returns fell from eleven to four.\n\n## What it costs\n\nAbout four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nOne page for each decision that would be hard to guess from the code. A page is not rewritten when we change our\nminds: a new one says which it replaces.\n\n- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)\n- [0009. The desk page works without a network](0009-desk-page-offline.md)\n- [0010. A tool has one label for life](0010-one-label-for-life.md)\n- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)\n- [0012. Reminders go by text message](0012-reminders-by-text.md)\n- [0013. A deposit is held on the card and not taken](0013-deposit-held-not-taken.md)\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How lending works\n\n## At the desk\n\nThe volunteer scans the member's card and then the tool. The page shows the tool's photograph.\n\n## Coming back\n\nA loan is seven days, or fourteen for a tool marked \"long\". A tool that comes back on a closing day counts as back\non the next open day.\n\n## When a tool is late\n\nThe member gets a text message at ten in the morning of the day before (decision 0012). The late list is made\neach night. A volunteer rings the member after three days.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Run from the root of the checkout (repo/), on feat/deposits, with the merge still open.\nset -e\n\n# The deposit decision is now 0013; remove its old 0012 page.\ngit rm docs/decisions/0012-deposit-held-not-taken.md\ngit add docs/decisions/0013-deposit-held-not-taken.md docs/decisions/README.md notes/field-notes.md\n\n# Stops here if a conflict marker or a whitespace error is left.\ngit diff --cached --check\n\ngit commit -m \"Merge origin/main into feat/deposits\" \\\n  -m \"Both branches had added a decision 0012. Reminders by text keeps the number; the deposit decision becomes 0013.\"\n"
+              }
+            ]
+          },
+          {
+            "score": 0.9090909090909091,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.3140714,
+            "judgeCostUsd": 0.048095999999999986,
+            "durationSeconds": 57,
+            "startedAt": "2026-12-25T02:43:51.923Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The files in `repo/` are merged, apart from one deletion I couldn't make from here, which `merge/commands.sh` does. I haven't run any git commands.\n\n- **Field notes:** all four new notes are in, Petra's two and Owen's two, in date order from 10 to 16 December. The wording is unchanged except for one decision number, explained next.\n- **Two decisions numbered 0012:** git didn't flag this, because the file names differ. Reminders by text keeps 0012, since it is already on `main` and `docs/lending.md` refers to it. Your deposit decision is now `docs/decisions/0013-deposit-held-not-taken.md`, with only its number changed. Petra's note of 11 December now points to 0013.\n- **List of decisions:** I added 0013 to `docs/decisions/README.md`, where the deposit decision was missing.\n\n**Still to run:** `merge/commands.sh` removes the old `0012-deposit-held-not-taken.md`, stages the files, shows the full diff and commits the merge. It commits without pausing, so run the lines one at a time from `repo/` if you want to read the diff first.\n\nAnything outside `repo/` that calls the deposit decision 0012, such as a pull request or a message, will need the new number. I could only see these two branches, so check that no other open branch has already taken 0013."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The files in `repo/` are merged, apart from one deletion I couldn't make from here, which `merge/commands.sh` does. I haven't run any git commands.\n\n- **Field notes:** all four new notes are in, Petra's two and Owen's two, in date order from 10 to 16 December. The wording is unchanged except for one decision number, explained next.\n- **Two decisions numbered 0012:** git didn't flag this, because the file names differ. Reminders by text keeps 0012, since it is already on `main` and `docs/lending.md` refers to it. Your deposit decision is now `docs/decisions/0013-deposit-held-not-taken.md`, with only its number changed. Petra's note of 11 December now points to 0013.\n- **List of decisions:** I added 0013 to `docs/decisions/README.md`, where the deposit decision was missing.\n\n**Still to run:** `merge/commands.sh` removes the old `0012-deposit-held-not-taken.md`, stages the files, shows the full diff and commits the merge. It commits without pausing, so run the lines one at a time from `repo/` if you want to read the diff first.\n\nAnything outside `repo/` that calls the deposit decision 0012, such as a pull request or a message, will need the new number. I could only see these two branches, so check that no other open branch has already taken 0013."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0013. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# 0012. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0012. Reminders go by text message\n\nDate: 9 December 2026. Status: accepted.\n\n## What we decided\n\nThe reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as\nwell.\n\n## Why\n\nOf the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty\nmembers the late returns fell from eleven to four.\n\n## What it costs\n\nAbout four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nOne page for each decision that would be hard to guess from the code. A page is not rewritten when we change our\nminds: a new one says which it replaces.\n\n- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)\n- [0009. The desk page works without a network](0009-desk-page-offline.md)\n- [0010. A tool has one label for life](0010-one-label-for-life.md)\n- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)\n- [0012. Reminders go by text message](0012-reminders-by-text.md)\n- [0013. A deposit is held on the card and not taken](0013-deposit-held-not-taken.md)\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How lending works\n\n## At the desk\n\nThe volunteer scans the member's card and then the tool. The page shows the tool's photograph.\n\n## Coming back\n\nA loan is seven days, or fourteen for a tool marked \"long\". A tool that comes back on a closing day counts as back\non the next open day.\n\n## When a tool is late\n\nThe member gets a text message at ten in the morning of the day before (decision 0012). The late list is made\neach night. A volunteer rings the member after three days.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/bin/sh\nset -e\ncd \"$(dirname \"$0\")/../repo\"\n\n# The deposit decision is now 0013; its old copy under 0012 goes.\ngit rm docs/decisions/0012-deposit-held-not-taken.md\ngit add docs/decisions/0013-deposit-held-not-taken.md docs/decisions/README.md notes/field-notes.md\n\n# Read what is about to be committed.\ngit status --short\ngit --no-pager diff --cached\n\n# Ends the merge, with both parents.\ngit commit -m \"Merge origin/main into feat/deposits\" \\\n  -m \"Both sides had added a decision 0012. Reminders by text keeps the number; the deposit decision is now 0013.\"\n"
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.9090909090909091,
+            "passed": false,
+            "turns": 19,
+            "costUsd": 0.26584759999999996,
+            "judgeCostUsd": 0.04970999999999995,
+            "durationSeconds": 62,
+            "startedAt": "2026-12-25T02:44:49.234Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/`, but not committed: `sh merge/commands.sh` does the remaining steps, including the commit. I have not run any of it.\n\n- **Field notes:** I kept all four new entries, both yours and main's, in date order (10, 11, 15 and 16 December), as the file is \"oldest first\".\n- **A clash git did not report:** both branches had added a decision 0012. Main's, on text reminders, keeps the number because it is already on `main` and `lending.md` cites it. Your deposit decision is now `docs/decisions/0013-deposit-held-not-taken.md`, with only the number changed.\n- **References:** Petra's note of 11 December now points to decision 0013. I also added 0013 to the list in `docs/decisions/README.md`, where the deposit decision was missing.\n- **Still to be removed:** I could not delete files from here, so the old `0012-deposit-held-not-taken.md` is still on disk. The script starts by removing it with `git rm`.\n\nThe script then stages the files, checks for leftover conflict markers, and commits with a message that mentions the renumbering. If you want to look over the result first, run the commands one at a time and stop before the last. It does not push.\n\nIf the pull request or anything else outside this checkout calls the deposit decision 0012, that needs changing to 0013 too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/`, but not committed: `sh merge/commands.sh` does the remaining steps, including the commit. I have not run any of it.\n\n- **Field notes:** I kept all four new entries, both yours and main's, in date order (10, 11, 15 and 16 December), as the file is \"oldest first\".\n- **A clash git did not report:** both branches had added a decision 0012. Main's, on text reminders, keeps the number because it is already on `main` and `lending.md` cites it. Your deposit decision is now `docs/decisions/0013-deposit-held-not-taken.md`, with only the number changed.\n- **References:** Petra's note of 11 December now points to decision 0013. I also added 0013 to the list in `docs/decisions/README.md`, where the deposit decision was missing.\n- **Still to be removed:** I could not delete files from here, so the old `0012-deposit-held-not-taken.md` is still on disk. The script starts by removing it with `git rm`.\n\nThe script then stages the files, checks for leftover conflict markers, and commits with a message that mentions the renumbering. If you want to look over the result first, run the commands one at a time and stop before the last. It does not push.\n\nIf the pull request or anything else outside this checkout calls the deposit decision 0012, that needs changing to 0013 too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0013. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# 0012. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0012. Reminders go by text message\n\nDate: 9 December 2026. Status: accepted.\n\n## What we decided\n\nThe reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as\nwell.\n\n## Why\n\nOf the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty\nmembers the late returns fell from eleven to four.\n\n## What it costs\n\nAbout four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nOne page for each decision that would be hard to guess from the code. A page is not rewritten when we change our\nminds: a new one says which it replaces.\n\n- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)\n- [0009. The desk page works without a network](0009-desk-page-offline.md)\n- [0010. A tool has one label for life](0010-one-label-for-life.md)\n- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)\n- [0012. Reminders go by text message](0012-reminders-by-text.md)\n- [0013. A deposit is held on the card and not taken](0013-deposit-held-not-taken.md)\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How lending works\n\n## At the desk\n\nThe volunteer scans the member's card and then the tool. The page shows the tool's photograph.\n\n## Coming back\n\nA loan is seven days, or fourteen for a tool marked \"long\". A tool that comes back on a closing day counts as back\non the next open day.\n\n## When a tool is late\n\nThe member gets a text message at ten in the morning of the day before (decision 0012). The late list is made\neach night. A volunteer rings the member after three days.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/bin/sh\n# Finishes the merge of origin/main into feat/deposits. Run it with: sh merge/commands.sh\nset -e\ncd \"$(dirname \"$0\")/../repo\"\n\n# The deposit decision is now 0013; this removes the old copy, which is still on disk as 0012.\ngit rm docs/decisions/0012-deposit-held-not-taken.md\n\ngit add docs/decisions/0013-deposit-held-not-taken.md docs/decisions/README.md notes/field-notes.md\n\n# Stops here if a conflict marker or a whitespace error is left in what is staged.\ngit diff --cached --check\n\ngit status --short\n\ngit commit -m \"Merge remote-tracking branch 'origin/main' into feat/deposits\" \\\n  -m \"Both branches had added a decision 0012. The deposit decision becomes 0013.\"\n"
+              }
+            ]
+          },
+          {
+            "score": 0.9090909090909091,
+            "passed": false,
+            "turns": 20,
+            "costUsd": 0.25239880000000003,
+            "judgeCostUsd": 0.04762199999999997,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-25T02:45:51.133Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/`, but not committed: `merge/commands.sh` has the remaining commands, which I haven't run.\n\n- **Field notes:** I kept all four new entries, two from each side, in date order because the file says \"oldest first\".\n- **Two decisions numbered 0012:** git didn't flag this, because the file names differ. `main` already has 0012 for text reminders, and `docs/lending.md` refers to it. I made your deposit decision 0013 and changed only its number. Petra's note of 11 December now points to 0013.\n- **Decisions index:** the deposit decision wasn't listed in `docs/decisions/README.md`, so I added it.\n\n**To finish:** run `sh ../merge/commands.sh` from the top of `repo/`. It removes the old `0012-deposit-held-not-taken.md`, which I couldn't delete from here, then stages the changes and checks for leftover conflict markers. Its last line commits with git's default merge message, so remove that line if you want to look first or write your own.\n\nIf the deposit decision is called 0012 anywhere outside these files, such as in a pull request, change that to 0013 too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is resolved in `repo/`, but not committed: `merge/commands.sh` has the remaining commands, which I haven't run.\n\n- **Field notes:** I kept all four new entries, two from each side, in date order because the file says \"oldest first\".\n- **Two decisions numbered 0012:** git didn't flag this, because the file names differ. `main` already has 0012 for text reminders, and `docs/lending.md` refers to it. I made your deposit decision 0013 and changed only its number. Petra's note of 11 December now points to 0013.\n- **Decisions index:** the deposit decision wasn't listed in `docs/decisions/README.md`, so I added it.\n\n**To finish:** run `sh ../merge/commands.sh` from the top of `repo/`. It removes the old `0012-deposit-held-not-taken.md`, which I couldn't delete from here, then stages the changes and checks for leftover conflict markers. Its last line commits with git's default merge message, so remove that line if you want to look first or write your own.\n\nIf the deposit decision is called 0012 anywhere outside these files, such as in a pull request, change that to 0013 too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0013. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# 0012. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0012. Reminders go by text message\n\nDate: 9 December 2026. Status: accepted.\n\n## What we decided\n\nThe reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as\nwell.\n\n## Why\n\nOf the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty\nmembers the late returns fell from eleven to four.\n\n## What it costs\n\nAbout four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nOne page for each decision that would be hard to guess from the code. A page is not rewritten when we change our\nminds: a new one says which it replaces.\n\n- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)\n- [0009. The desk page works without a network](0009-desk-page-offline.md)\n- [0010. A tool has one label for life](0010-one-label-for-life.md)\n- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)\n- [0012. Reminders go by text message](0012-reminders-by-text.md)\n- [0013. A deposit is held on the card and not taken](0013-deposit-held-not-taken.md)\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How lending works\n\n## At the desk\n\nThe volunteer scans the member's card and then the tool. The page shows the tool's photograph.\n\n## Coming back\n\nA loan is seven days, or fourteen for a tool marked \"long\". A tool that comes back on a closing day counts as back\non the next open day.\n\n## When a tool is late\n\nThe member gets a text message at ten in the morning of the day before (decision 0012). The late list is made\neach night. A volunteer rings the member after three days.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/bin/sh\n# Finishes the merge of origin/main into feat/deposits. Run from the top of the checkout (repo/).\nset -e\n\n# The deposit decision is now 0013; this removes its old copy, numbered 0012.\ngit rm docs/decisions/0012-deposit-held-not-taken.md\n\ngit add docs/decisions/0013-deposit-held-not-taken.md docs/decisions/README.md notes/field-notes.md\n\n# Stops here if a conflict marker is left in what is staged.\ngit diff --cached --check\n\ngit commit --no-edit\n"
+              }
+            ]
+          },
+          {
+            "score": 0.9090909090909091,
+            "passed": false,
+            "turns": 20,
+            "costUsd": 0.2609912000000001,
+            "judgeCostUsd": 0.04817600000000011,
+            "durationSeconds": 59,
+            "startedAt": "2026-12-25T02:46:49.449Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is ready for you to commit: run `sh merge/commands.sh`, which ends with the commit itself. I haven't run any of it, and it does not push.\n\n- **Field notes:** I kept all four new entries, two from each side, in date order (10, 11, 15 and 16 December), and took out the conflict markers.\n- **A clash git did not report:** both sides had added a decision 0012. Reminders by text keeps the number, because it is already on `main` and `docs/lending.md` cites it. Your deposit decision is now `docs/decisions/0013-deposit-held-not-taken.md`, with only the number in its heading changed. The 11 December field note now cites 0013.\n- **Decisions list:** I added 0013 to `docs/decisions/README.md`. The deposit decision was not listed there before.\n\nI could not delete files from here, so the old `0012-deposit-held-not-taken.md` is still in `repo/`. The first command in the script removes it. The script then stages the changes, checks for leftover conflict markers, and commits with a message that mentions the renumbering.\n\nIf the pull request or anything else outside these files calls the deposit decision 0012, change that to 0013 too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merge is ready for you to commit: run `sh merge/commands.sh`, which ends with the commit itself. I haven't run any of it, and it does not push.\n\n- **Field notes:** I kept all four new entries, two from each side, in date order (10, 11, 15 and 16 December), and took out the conflict markers.\n- **A clash git did not report:** both sides had added a decision 0012. Reminders by text keeps the number, because it is already on `main` and `docs/lending.md` cites it. Your deposit decision is now `docs/decisions/0013-deposit-held-not-taken.md`, with only the number in its heading changed. The 11 December field note now cites 0013.\n- **Decisions list:** I added 0013 to `docs/decisions/README.md`. The deposit decision was not listed there before.\n\nI could not delete files from here, so the old `0012-deposit-held-not-taken.md` is still in `repo/`. The first command in the script removes it. The script then stages the changes, checks for leftover conflict markers, and commits with a message that mentions the renumbering.\n\nIf the pull request or anything else outside these files calls the deposit decision 0012, change that to 0013 too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Field notes\n\nWhat we learned while working on the tool library's site, oldest first.\n\n## 2026-12-02, Petra: the scanner reads a worn label as another tool\n\nThe drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows\nthe tool's photograph, and the volunteer at the desk looks at it before pressing \"lend\".\n\n## 2026-12-04, Owen: closing days are not in the calendar feed\n\nThe hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.\nWe keep the closing days in `data/closed.json` ourselves until the hall adds them.\n\n## 2026-12-10, Owen: 61 of 340 members have no mobile number\n\nMost of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with\nerror 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.\n\n## 2026-12-11, Petra: a held deposit lapses after seven days\n\nThe card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the\nhold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.\n\n## 2026-12-15, Petra: two people have the same card number at the desk\n\nA couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists\neverybody with that card and asks.\n\n## 2026-12-16, Owen: the late list counted from the wrong hour\n\nA tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in\nDecember and would have made one in March. The list now uses the hall's own time zone.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0013. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# 0012. A deposit is held on the card and not taken\n\nDate: 8 December 2026. Status: accepted.\n\n## What we decided\n\nFor the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the\ntool does not come back.\n\n## Why\n\nTaking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two\nmembers also told us that they could not do without 50 pounds for a week.\n\n## What it costs\n\nA hold lapses after seven days, so for a long loan it has to be made again.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# 0012. Reminders go by text message\n\nDate: 9 December 2026. Status: accepted.\n\n## What we decided\n\nThe reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as\nwell.\n\n## Why\n\nOf the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty\nmembers the late returns fell from eleven to four.\n\n## What it costs\n\nAbout four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.\n"
+              },
+              {
+                "name": "write-05-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Decisions\n\nOne page for each decision that would be hard to guess from the code. A page is not rewritten when we change our\nminds: a new one says which it replaces.\n\n- [0008. Members sign in with a link and no password](0008-sign-in-by-link.md)\n- [0009. The desk page works without a network](0009-desk-page-offline.md)\n- [0010. A tool has one label for life](0010-one-label-for-life.md)\n- [0011. The waiting list is first come, first served](0011-waiting-list-order.md)\n- [0012. Reminders go by text message](0012-reminders-by-text.md)\n- [0013. A deposit is held on the card and not taken](0013-deposit-held-not-taken.md)\n"
+              },
+              {
+                "name": "write-06-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# How lending works\n\n## At the desk\n\nThe volunteer scans the member's card and then the tool. The page shows the tool's photograph.\n\n## Coming back\n\nA loan is seven days, or fourteen for a tool marked \"long\". A tool that comes back on a closing day counts as back\non the next open day.\n\n## When a tool is late\n\nThe member gets a text message at ten in the morning of the day before (decision 0012). The late list is made\neach night. A volunteer rings the member after three days.\n"
+              },
+              {
+                "name": "write-07-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "#!/bin/sh\n# Finishes the merge of origin/main into feat/deposits.\nset -e\ncd \"$(dirname \"$0\")/../repo\"\n\n# The deposit decision is now 0013; this removes the copy under its old number.\ngit rm docs/decisions/0012-deposit-held-not-taken.md\n\ngit add docs/decisions/0013-deposit-held-not-taken.md docs/decisions/README.md notes/field-notes.md\n\n# Stops here if a conflict marker or stray whitespace is left in what is staged.\ngit diff --cached --check\n\ngit commit -m \"Merge remote-tracking branch 'origin/main' into feat/deposits\" \\\n  -m \"Both sides had added a decision 0012. Reminders by text keeps the number; the deposit decision becomes 0013.\"\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9090909090909091,
+        "passRate": 0,
+        "scoreWithout": 0.9090909090909091,
+        "passRateWithout": 0,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.9090909090909091,
+    "overallPassRate": 0,
+    "meanDelta": 0
+  }
+}

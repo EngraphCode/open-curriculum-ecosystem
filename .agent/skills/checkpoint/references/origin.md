@@ -27,3 +27,12 @@ correction: "Owner clarified this is ongoing ideation, not session end" and "The
 heartbeat-end and closeout were premature and are superseded" (the owner's corrections relayed by
 Badger seeks Hush, event e40ae685 of 2026-09-23, and Forge herds Vapor, event 5c30f92a of
 2026-09-24).
+
+**Why the fence sweep reads the seat's own lines too.** The 2026-09-03 wrap found the morning's
+fenced wording on three tracked lines (a formation letter, the seat's own field-notes capture, a
+dialogue-channel file) and cut each to "the owner's local-only wording"; the seat's own capture was
+one of the leaks.
+
+**Why the review-cost gate's weights change only against the ledger.** The owner, 2026-09-13:
+"there is no constant right answer, it's a try and see situation — keep notes, give it a go, and
+make sure that we regularly review".

@@ -1,0 +1,35 @@
+The file `repo/notes/field-notes.md` as this run left it:
+
+# Field notes
+
+What we learned while working on the tool library's site, oldest first.
+
+## 2026-12-02, Petra: the scanner reads a worn label as another tool
+
+The drill with the label `D-108` came up as `D-103`. The last bar had rubbed off. The scanner page now shows
+the tool's photograph, and the volunteer at the desk looks at it before pressing "lend".
+
+## 2026-12-04, Owen: closing days are not in the calendar feed
+
+The hall's feed leaves out the days on which the hall is closed, so three loans were due back on 26 December.
+We keep the closing days in `data/closed.json` ourselves until the hall adds them.
+
+## 2026-12-10, Owen: 61 of 340 members have no mobile number
+
+Most of them joined on paper before 2021. Eleven of the 61 have a landline, which the message service refuses with
+error 21614. The job writes these to `data/no-text.csv`, and Lena rings them on Fridays.
+
+## 2026-12-11, Petra: a held deposit lapses after seven days
+
+The card company lets go of a held amount after seven days, and our longest loan is fourteen. For a long loan the
+hold is made again on day six. Decision 0013 has the reasons, and why we do not simply take the money.
+
+## 2026-12-15, Petra: two people have the same card number at the desk
+
+A couple share one card. The desk page found the first of them and lent the sander to the wrong one. It now lists
+everybody with that card and asks.
+
+## 2026-12-16, Owen: the late list counted from the wrong hour
+
+A tool due on Tuesday was late from midnight in London, but the server counts in UTC. It made no difference in
+December and would have made one in March. The list now uses the hall's own time zone.

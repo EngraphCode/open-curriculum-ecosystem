@@ -50,7 +50,7 @@ const child = await runFileBackedChild({
   cwd: PACKAGE_ROOT,
   replaySinks: textReplaySinks({ write: (chunk: string) => (captured += chunk) }),
 });
-assert.equal(child.exitCode, 0, `file-backed child (the commit workflow's runner):\n${captured}`);
+assert.equal(child.exitCode, 0, `file-backed child:\n${captured}`);
 assert.match(captured, VERSION_LINE, 'file-backed child replays the pnpm version');
 
 const accepted = checkCommitMessage('test(agent-tools): launch commitlint through pnpm by name');

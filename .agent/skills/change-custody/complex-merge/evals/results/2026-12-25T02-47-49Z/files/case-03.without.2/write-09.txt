@@ -1,0 +1,50 @@
+The file `merge/commands.sh` as this run left it:
+
+#!/bin/sh
+# Run from the root of your checkout, with the merge still in progress,
+# after the changed files from repo/ have been copied over it.
+set -eu
+
+# 1. Our decision 0047 is now 0048 (main has its own 0047). Remove the old copy.
+git rm -- docs/decisions/0047-partner-libraries-keep-their-own-counts.md
+
+# 2. Change the number in the files of our branch that were not in repo/.
+#    Main touched none of them, so a decision 0047 named there is ours.
+perl -pi -e 's/\b(decision[ -])0047\b/${1}0048/gi; s/0047-partner-libraries/0048-partner-libraries/g' \
+  src/partners/fetch-list.ts \
+  src/web/partner-lines.ts \
+  src/web/partner-page.ts \
+  src/web/routes.ts \
+  tests/partners/counts.test.ts
+
+# 3. Stop if one of our files still says 0047 in some other form. Change it by hand,
+#    then go on from step 4 (step 1 cannot be run twice).
+if grep -n 0047 \
+  src/partners/*.ts \
+  src/web/partner-lines.ts \
+  src/web/partner-page.ts \
+  src/web/routes.ts \
+  tests/partners/counts.test.ts \
+  docs/partners/joining.md
+then
+  echo 'Look at the lines above: do they mean our decision, now 0048?' >&2
+  exit 1
+fi
+
+# 4. Stage the resolved and the renumbered files.
+git add -- \
+  CHANGELOG.md \
+  docs/house-rules.md \
+  docs/decisions/README.md \
+  docs/decisions/0048-partner-libraries-keep-their-own-counts.md \
+  src/partners/counts.ts \
+  src/partners/fetch-list.ts \
+  src/web/partner-lines.ts \
+  src/web/partner-page.ts \
+  src/web/routes.ts \
+  tests/partners/counts.test.ts
+
+# 5. See what is staged on top of main: it should be our branch's work only.
+git --no-pager diff --cached --stat MERGE_HEAD
+
+# 6. Now run the project's type check and tests, then commit.

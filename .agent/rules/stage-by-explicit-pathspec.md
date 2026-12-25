@@ -38,7 +38,6 @@ is never committed. The table is for every other file.
 | One also holds somebody else's edits | Only your changes, and nobody else runs git here until the commit ends | Stage your hunk alone with `git apply --cached <patch>`, the patch cut against HEAD; read `git diff --cached`, then `git commit -F <msg>` with **no path**. Their edits stay in the working tree |
 | One also holds somebody else's edits | Somebody else's staged work, or others may stage | No commit is safe in this index: by path takes their edits, and with no path takes their staged work, even what they stage while your hook runs. Wait until they have committed, or make your change in a worktree of your own |
 
-The commit queue commits by path, so the second row cannot go through it.
 For a rename, add the path that exists and commit both paths.
 
 The following commands are blocked at the Bash hook
@@ -183,7 +182,7 @@ step.
 
 If a session has been running for roughly an hour, or if the all-channel
 watcher was deferred during plan-mode or review work, refresh git state
-immediately before staging, `record-staged`, or committing:
+immediately before staging or committing:
 
 ```bash
 git log -8 --oneline
@@ -239,7 +238,7 @@ correctness — but the cost compounds across multi-month git history.
 
 PDR-054 states the principle, and
 [ADR-177](../../docs/architecture/architectural-decisions/177-asymmetric-cure-enforcement-in-staging.md)
-holds this host's choice of enforcement, which the commit queue carries.
+holds the choice this host made; since every lane commits in its own worktree, the shared index it guarded is no longer used.
 
 ## Doctrinal Anchors
 

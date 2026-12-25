@@ -34,6 +34,7 @@ import {
   type Segments,
   type StatuslineParts,
 } from './statusline-segments.js';
+import { roomFor } from './statusline-width.js';
 
 export type { StatuslineParts } from './statusline-segments.js';
 
@@ -44,6 +45,10 @@ const LOGO_SEPARATOR_GLYPH = '_';
 
 /** Optional presentation controls for {@link renderStatusline}. */
 export interface StatuslineRenderOptions {
+  /** The line naming the sessions that need the human engineer, drawn above the rest in any layout. */
+  readonly needsYou?: string;
+  /** The window's width as the `COLUMNS` variable gives it. Without one, nothing is cut short. */
+  readonly columns?: string;
   /** The logo to draw in a column on the left. Without one, there is no column. */
   readonly logo?: Logo;
   /** The session's redraw count, which selects the logo's frame; defaults to 0. */
@@ -88,10 +93,16 @@ export function renderStatusline(
   parts: StatuslineParts,
   options: StatuslineRenderOptions = {},
 ): string {
-  const seg = buildSegments(parts);
-  return options.logo === undefined
-    ? renderNoLogo(seg)
-    : renderWithLogo(seg, options.logo, options);
+  const seg = buildSegments(parts, roomFor(options.columns) - logoColumnWidth(options));
+  const rows =
+    options.logo === undefined ? renderNoLogo(seg) : renderWithLogo(seg, options.logo, options);
+  return options.needsYou === undefined ? rows : `${options.needsYou}\n${rows}`;
+}
+
+/** The columns that the logo and its gap take from each row; none without a logo. */
+function logoColumnWidth({ logo, logoFrame }: StatuslineRenderOptions): number {
+  const firstRow = logo === undefined ? undefined : frameAt(logo, logoFrame ?? 0)[0];
+  return firstRow === undefined ? 0 : rowWidth(firstRow) + LOGO_GAP.length;
 }
 
 /**
@@ -100,7 +111,7 @@ export function renderStatusline(
  * lines (all their segments absent) are dropped so no blank row renders.
  */
 function renderNoLogo(seg: Segments): string {
-  const summaryLine = joinPresent([seg.identity, seg.indicators, seg.attention]);
+  const summaryLine = joinPresent([seg.identity, seg.marks, seg.indicators, seg.attention]);
   return [seg.error, summaryLine, modelRowWithUsage(seg), ...seg.locationRows]
     .filter((line): line is string => line !== undefined && line.length > 0)
     .join('\n');
@@ -124,7 +135,7 @@ function modelRowWithUsage(seg: Segments): string {
  */
 function renderWithLogo(seg: Segments, logo: Logo, options: StatuslineRenderOptions): string {
   const rowTexts = [
-    joinPresent([seg.identity, seg.indicators, seg.attention]),
+    joinPresent([seg.identity, seg.marks, seg.indicators, seg.attention]),
     modelRowWithUsage(seg),
     ...seg.locationRows,
   ];

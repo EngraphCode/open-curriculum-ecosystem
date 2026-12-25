@@ -4,10 +4,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { uuidV5Schema } from '../../src/collaboration-state/agent-id';
 import { runLockedClaimOpen } from '../../src/collaboration-state/cli-claim-open-gate';
-import { commitQueueDirForActivePath } from '../../src/collaboration-state/commit-queue-store';
 import { ACTIVE_CLAIMS_SCHEMA_VERSION } from '../../src/collaboration-state/types';
 import {
-  ensureDirectory,
   makeTempDirectory,
   readText,
   removeDirectory,
@@ -35,50 +33,43 @@ const PEER = {
 const OPENED_CLAIM = {
   claim_id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
   agent_id: SELF,
-  thread: 'queue-ephemera',
+  thread: 'locked-gate',
   areas: [{ kind: 'files' as const, patterns: ['agent-tools/**'] }],
   claimed_at: NOW,
   intent: 'Locked-gate fixture claim.',
 };
 
-// A live queue-only peer entry, as the locked store read returns it.
-const PEER_QUEUE_ENTRY = {
-  intent_id: '33333333-3333-4333-8333-333333333333',
+const PEER_CLAIM = {
+  ...OPENED_CLAIM,
   claim_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
   agent_id: PEER,
-  files: ['packages/core/result/src/index.ts'],
-  commit_subject: 'feat(core): peer entry',
-  queued_at: NOW,
-  updated_at: NOW,
-  expires_at: '2026-08-18T14:00:00.000Z',
-  phase: 'queued' as const,
-  queued_seq: 0,
+  intent: 'A live claim of another agent.',
 };
+
+function registryText(claims: readonly unknown[]): string {
+  return `${JSON.stringify({ schema_version: ACTIVE_CLAIMS_SCHEMA_VERSION, claims }, null, 2)}\n`;
+}
 
 describe('runLockedClaimOpen — the gates decide on what the locked window reads', () => {
   let root: string;
   let activePath: string;
-  let seededText: string;
 
   beforeEach(async () => {
     root = await makeTempDirectory('oak-claim-open-locked-gate-');
     activePath = join(root, 'active-claims.json');
-    seededText = `${JSON.stringify(
-      { schema_version: ACTIVE_CLAIMS_SCHEMA_VERSION, claims: [] },
-      null,
-      2,
-    )}\n`;
-    await writeText(activePath, seededText);
+    await writeText(activePath, registryText([]));
   });
 
   afterEach(async () => {
     await removeDirectory(root);
   });
 
-  it('refuses a blind open when the locked read returns a queue-only peer', async () => {
-    // The peer's entry exists only at the locked read — the caller resolved
-    // its inputs over a world with no peer, which is exactly the window the
-    // pre-lock snapshot used to leave open.
+  it('refuses a blind open when the locked read shows a live peer', async () => {
+    // The caller resolved its watcher verdict before the lock; the peer's
+    // claim is on disk by the time the locked window reads the file.
+    const withPeer = registryText([PEER_CLAIM]);
+    await writeText(activePath, withPeer);
+
     await expect(
       runLockedClaimOpen({
         activePath,
@@ -86,11 +77,27 @@ describe('runLockedClaimOpen — the gates decide on what the locked window read
         nowIso: NOW,
         identity: SELF,
         watcherVerdict: { kind: 'blind', reason: 'no watcher heartbeat found' },
-        readQueueEntries: () => Promise.resolve([PEER_QUEUE_ENTRY]),
       }),
     ).rejects.toThrow('refusing to open a claim while blind to comms');
 
-    expect(await readText(activePath)).toBe(seededText);
+    expect(await readText(activePath)).toBe(withPeer);
+  });
+
+  it('refuses an open whose identity route another live claim holds under a different model', async () => {
+    const withTwin = registryText([{ ...PEER_CLAIM, agent_id: { ...SELF, model: 'gpt-5.4' } }]);
+    await writeText(activePath, withTwin);
+
+    await expect(
+      runLockedClaimOpen({
+        activePath,
+        openedClaim: OPENED_CLAIM,
+        nowIso: NOW,
+        identity: SELF,
+        watcherVerdict: { kind: 'direct-messaging-declared' },
+      }),
+    ).rejects.toThrow('collides with live identity');
+
+    expect(await readText(activePath)).toBe(withTwin);
   });
 
   it('admits a blind open when the locked read shows no other live agent', async () => {
@@ -100,7 +107,6 @@ describe('runLockedClaimOpen — the gates decide on what the locked window read
       nowIso: NOW,
       identity: SELF,
       watcherVerdict: { kind: 'blind', reason: 'no watcher heartbeat found' },
-      readQueueEntries: () => Promise.resolve([]),
     });
 
     const written: unknown = JSON.parse(await readText(activePath));
@@ -108,28 +114,5 @@ describe('runLockedClaimOpen — the gates decide on what the locked window read
       schema_version: ACTIVE_CLAIMS_SCHEMA_VERSION,
       claims: [OPENED_CLAIM],
     });
-  });
-
-  it('reads the live store when no seam is injected, refusing on a real peer entry', async () => {
-    // Same state expressed through the real store: the peer's intent file on
-    // disk beside the claims file (the default read path), no seam.
-    const queueDir = commitQueueDirForActivePath(activePath);
-    await ensureDirectory(queueDir);
-    await writeText(
-      join(queueDir, `${PEER_QUEUE_ENTRY.intent_id}.json`),
-      `${JSON.stringify(PEER_QUEUE_ENTRY, null, 2)}\n`,
-    );
-
-    await expect(
-      runLockedClaimOpen({
-        activePath,
-        openedClaim: OPENED_CLAIM,
-        nowIso: NOW,
-        identity: SELF,
-        watcherVerdict: { kind: 'blind', reason: 'no watcher heartbeat found' },
-      }),
-    ).rejects.toThrow('refusing to open a claim while blind to comms');
-
-    expect(await readText(activePath)).toBe(seededText);
   });
 });

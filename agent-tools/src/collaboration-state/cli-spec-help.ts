@@ -158,11 +158,9 @@ export const commsDirectHelp =
   '--platform <platform> --model <model> ' +
   '--active <path> [--event-id <id>] [--now <iso>] [--in-response-to <id>] [--tag <tag>...] ' +
   '(--to-session-prefix is derived from the recipient’s fresh CLAIM row where --to-id ' +
-  'resolves in the live registry — claim identities are seed-derived; commit-queue identity ' +
-  'fields are operator-typed and are never a derivation source, though they still count in ' +
-  'the all-agree disagreement check; a supplied value is trimmed, must be non-empty, and ' +
+  'resolves in the live registry — claim identities are seed-derived; a supplied value is trimmed, must be non-empty, and ' +
   'must exactly match the prefix WHERE ONE IS DERIVED; while live rows disagree a supplied ' +
-  'value must match one of them (derivation stays skipped); on a queue-only or unresolvable ' +
+  'value must match one of them (derivation stays skipped); on an unresolvable ' +
   'id the flag is required and is written as-is — copy it from the recipient’s own record, ' +
   'never the rendered visual-disambiguator token; routing is by id alone; ' +
   '--body and --body-file are mutually exclusive; --body-file reads the file ' +

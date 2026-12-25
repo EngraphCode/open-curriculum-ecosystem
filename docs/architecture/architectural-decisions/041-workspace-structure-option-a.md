@@ -9,7 +9,9 @@ adjacent graph consumers (ADR-173 prerequisite); 2026-12-16 — `packages/founda
 tier added beneath `core` (ADR-230); 2026-12-18 — within the foundations a layer imports
 only from the layer directly below it, an element sits one level above the highest thing
 it imports, and the rule of what a source file reads is two rules, one for the language's
-names whose answer is not made from the arguments and one for every name the host gives.
+names whose answer is not made from the arguments and one for every name the host gives;
+2026-12-24 — the commit queue left the list of tools, since the queue is withdrawn
+(PDR-026, note of 2026-12-24); no decision changes.
 
 ## Context
 
@@ -63,7 +65,7 @@ Adopt Option A (conventional) with clear directories:
   yet; enforcement lands at need, mirroring the design-inventory leg (row
   added 2026-08-02 — the directory predates it).
 - `agent-tools/` – optional TypeScript implementation of Practice-
-  operational tooling (collaboration-state, commit-queue, agent-
+  operational tooling (collaboration-state, agent-
   identity, comms CLIs). The phenotype boundary is set by ADR-165;
   build isolation is governed by ADR-178. Consumed as built `dist/`
   artefacts only, never source-on-each-invocation.

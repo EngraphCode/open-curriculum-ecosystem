@@ -318,11 +318,6 @@ Director's landing record of 2026-09-06, event f05a54da).
   later staging call naming the deleted path refuses ("did not match any
   files") and aborts the WHOLE pathspec add; after a move, stage the live
   paths only (2026-09-03).
-- **A stale commit-queue intent blocks the next guard.** An intent that was
-  enqueued and never committed (a failed guard, an abandoned ceremony)
-  makes every later guard on overlapping files refuse with "multiple fresh
-  matching commit-queue intents" until `phase --intent-id … --phase
-  abandoned` (2026-09-03; 2026-09-06, frictions F-172).
 - **commitlint `subject-case` rejects an uppercase token right after the
   type**: a subject beginning "ADR-227 …" fails; lead with a lowercase word
   (2026-09-03).
@@ -738,7 +733,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   "unverified by probe" (2026-09-07).
 - **A harness classifier's error is transient, and its refusal is not**: an error retries once
   (2026-07-15); a refused act is refused for every session
-  (`.agent/rules/route-blocks-and-questions-to-director.md`).
+  (`.agent/rules/route-blocks-and-questions-to-coordinator.md`).
 - **After GitHub Code Quality is re-enabled, a head minted before it is refused at
   all-green** ("base branch policy prohibits"): update the branch to mint a fresh head
   (2026-07-20).

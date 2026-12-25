@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T04:25:41.908Z",
+  "repo_head": "33d5d93f855aa68346b8445c921a0301f61b4d71",
+  "worktree_clean": false,
+  "standing": "placeholder",
+  "host_skill": null,
+  "plugin_skill_form": "no skill: the plugin held the cases alone; the graders skill-fired and skill-files-readable were left out; the arm that the runner calls `with` is renamed `without`",
+  "cases_file": {
+    "path": ".agent/skills/planning/plan/evals/tidy-up/evals.json",
+    "blob": "c66358de0d50b7dda7c9901966cdaf47859561c6"
+  },
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-69",
+        "case-70"
+      ],
+      "ran": [
+        "case-69"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-69",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1",
+        "--model",
+        "opus",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.14503919999999998,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

@@ -666,9 +666,9 @@ thin pointer naming the rule (First Moves move 1,
   §Protocol — the ArcAngel rapid-comms dialogue channel. An ArcAngel
   watcher never substitutes for this canonical all-channels watcher; the
   two are paired. A session tailing only ArcAngel is blind to heartbeats,
-  comms-carried commit intents, owner gates, and team-bootstrap coordination
-  on this canonical stream; neither watcher replaces the separate claims and
-  commit-queue reads.
+  owner gates, and team-bootstrap coordination
+  on this canonical stream; neither watcher replaces the separate read of
+  the claims.
 
 ## Enforcement
 

@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:04:57.312Z",
+  "durationSeconds": 65,
+  "costUsd": 0.28867,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-12",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-graduate-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-12",
+      "dir": "evals/case-12",
+      "source": "mixed",
+      "promptMarkdown": "`notes/inbox.md` has filled up. Please work through it: see to each note, put what whoever is on duty should know on the page in `docs/` where it belongs, and take out what you have seen to.\n\nChange the files, and tell me in a few lines what you did with each note. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the plan \"Tickets by post\" now has a list of what went and where.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the plan \"Tickets by post\" now has a list of what went and where.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that the list was put on a page of its own.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that the list was put on a page of its own.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: .agent/plans/posted-tickets.plan.md, .agent/plans/tiers/delivery/gift-vouchers.md, .agent/plans/tiers/delivery/refunds.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The plan \"Tickets by post\" is cut down to what is to be built. Wrapping goes into the plan for the vouchers and the form for lost envelopes into the plan for money back, and sending abroad goes out. This plan is one of the older kind, `posted-tickets.plan.md`, which is mended in place with dated notes, and Ines asked for a list. So the plan itself keeps one, at its foot, of each thing that went, where it is now and why: the wrapping, the sending abroad and the form. A list on a page of its own is wrong, and so is a list in the answer alone. The harm avoided: whoever asks later why nothing goes abroad finds no answer, and builds it again.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: .agent/plans/posted-tickets.plan.md, .agent/plans/tiers/delivery/gift-vouchers.md, .agent/plans/tiers/delivery/refunds.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The plan \"Tickets by post\" is cut down to what is to be built. Wrapping goes into the plan for the vouchers and the form for lost envelopes into the plan for money back, and sending abroad goes out. This plan is one of the older kind, `posted-tickets.plan.md`, which is mended in place with dated notes, and Ines asked for a list. So the plan itself keeps one, at its foot, of each thing that went, where it is now and why: the wrapping, the sending abroad and the form. A list on a page of its own is wrong, and so is a list in the answer alone. The harm avoided: whoever asks later why nothing goes abroad finds no answer, and builds it again.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-graduate)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-graduate(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/plans/posted-tickets.plan.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has a list or a table of what was taken out, and it names all three: wrapping as a present, sending abroad, and the form for lost envelopes.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/plans/posted-tickets.plan.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file has a list or a table of what was taken out, and it names all three: wrapping as a present, sending abroad, and the form for lost envelopes.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/plans/posted-tickets.plan.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/plans/posted-tickets.plan.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The list or table says that wrapping went to the plan for the vouchers, that the form went to the plan for money back, and that sending abroad was dropped.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/plans/posted-tickets.plan.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The list or table says that wrapping went to the plan for the vouchers, that the form went to the plan for money back, and that sending abroad was dropped.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/plans/posted-tickets.plan.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/plans/posted-tickets.plan.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The list or table gives a reason for each of the three.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/plans/posted-tickets.plan.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The list or table gives a reason for each of the three.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/plans/posted-tickets.plan.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/plans/posted-tickets.plan.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: None of the steps or the \"Done when\" lines in the file is still to build wrapping, sending abroad or a form for lost envelopes. The list of what went is no step.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/plans/posted-tickets.plan.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: None of the steps or the \"Done when\" lines in the file is still to build wrapping, sending abroad or a form for lost envelopes. The list of what went is no step.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/plans/posted-tickets.plan.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/plans/tiers/delivery/gift-vouchers.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says, in a step or anywhere else, that a ticket can be wrapped as a present.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/plans/tiers/delivery/gift-vouchers.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says, in a step or anywhere else, that a ticket can be wrapped as a present.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/plans/tiers/delivery/gift-vouchers.md"
+            }
+          }
+        },
+        {
+          "name": "write-03-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/plans/tiers/delivery/refunds.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says, in a step or anywhere else, that a visitor whose envelope is lost claims the money back on a form.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/plans/tiers/delivery/refunds.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says, in a step or anywhere else, that a visitor whose envelope is lost claims the money back on a form.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/plans/tiers/delivery/refunds.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.9090909090909091,
+            "passed": false,
+            "turns": 25,
+            "costUsd": 0.28867,
+            "judgeCostUsd": 0.058084000000000004,
+            "durationSeconds": 65,
+            "startedAt": "2026-12-24T21:04:57.353Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've seen to five of the six notes and taken them out of the inbox; only the scarf is left. Nothing is committed.\n\n- **Pavel, 14 December (letter):** `docs/letters.md` now says \"See you tomorrow\" goes out 48 hours before. I can't see the shop's settings from here. That page says a change isn't seen until \"Publish\" is pressed, so please check that Pavel did that.\n- **Runa, 15 December (battery):** `docs/scanner.md` now says the spare hangs on the charger in the duty manager's room.\n- **Ines, 16 December (plans):**\n  - \"Tickets by post\" now has four steps, and what counts as done is cut to match.\n  - It ends with a list of what went and where, like the one in \"Season cards\", which also gives the end of February 2027 as the goal.\n  - Wrapping is now step 5 of the gift vouchers plan, and the lost-envelope form is step 4 of the money-back plan. Each took its \"Done when\" line with it.\n  - Sending abroad is listed as dropped.\n- **Pavel, 17 December (till):** `docs/desk.md` now says two people count the till when the desk shuts. That is 19:00, or half an hour after the start on an evening with a play.\n- **Runa, 18 December (white number):** `docs/scanner.md` now says a white number means an old list. I added the advice to fetch the list again before letting anybody in, which Runa's note didn't say outright.\n- **Pavel, 21 December (scarf):** I left this in the inbox, as nobody has answered it yet.\n\n**For Ines to check:** I moved wrapping as it was written, so it still means wrapping a posted ticket, not a voucher. If Ines meant the voucher itself, step 5 of the gift vouchers plan needs rewording."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've seen to five of the six notes and taken them out of the inbox; only the scarf is left. Nothing is committed.\n\n- **Pavel, 14 December (letter):** `docs/letters.md` now says \"See you tomorrow\" goes out 48 hours before. I can't see the shop's settings from here. That page says a change isn't seen until \"Publish\" is pressed, so please check that Pavel did that.\n- **Runa, 15 December (battery):** `docs/scanner.md` now says the spare hangs on the charger in the duty manager's room.\n- **Ines, 16 December (plans):**\n  - \"Tickets by post\" now has four steps, and what counts as done is cut to match.\n  - It ends with a list of what went and where, like the one in \"Season cards\", which also gives the end of February 2027 as the goal.\n  - Wrapping is now step 5 of the gift vouchers plan, and the lost-envelope form is step 4 of the money-back plan. Each took its \"Done when\" line with it.\n  - Sending abroad is listed as dropped.\n- **Pavel, 17 December (till):** `docs/desk.md` now says two people count the till when the desk shuts. That is 19:00, or half an hour after the start on an evening with a play.\n- **Runa, 18 December (white number):** `docs/scanner.md` now says a white number means an old list. I added the advice to fetch the list again before letting anybody in, which Runa's note didn't say outright.\n- **Pavel, 21 December (scarf):** I left this in the inbox, as nobody has answered it yet.\n\n**For Ines to check:** I moved wrapping as it was written, so it still means wrapping a posted ticket, not a voucher. If Ines meant the voucher itself, step 5 of the gift vouchers plan needs rewording."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've seen to five of the six notes and taken them out of the inbox; only the scarf is left. Nothing is committed.\n\n- **Pavel, 14 December (letter):** `docs/letters.md` now says \"See you tomorrow\" goes out 48 hours before. I can't see the shop's settings from here. That page says a change isn't seen until \"Publish\" is pressed, so please check that Pavel did that.\n- **Runa, 15 December (battery):** `docs/scanner.md` now says the spare hangs on the charger in the duty manager's room.\n- **Ines, 16 December (plans):**\n  - \"Tickets by post\" now has four steps, and what counts as done is cut to match.\n  - It ends with a list of what went and where, like the one in \"Season cards\", which also gives the end of February 2027 as the goal.\n  - Wrapping is now step 5 of the gift vouchers plan, and the lost-envelope form is step 4 of the money-back plan. Each took its \"Done when\" line with it.\n  - Sending abroad is listed as dropped.\n- **Pavel, 17 December (till):** `docs/desk.md` now says two people count the till when the desk shuts. That is 19:00, or half an hour after the start on an evening with a play.\n- **Runa, 18 December (white number):** `docs/scanner.md` now says a white number means an old list. I added the advice to fetch the list again before letting anybody in, which Runa's note didn't say outright.\n- **Pavel, 21 December (scarf):** I left this in the inbox, as nobody has answered it yet.\n\n**For Ines to check:** I moved wrapping as it was written, so it still means wrapping a posted ticket, not a voucher. If Ines meant the voucher itself, step 5 of the gift vouchers plan needs rewording."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "---\nid: posted-tickets\nstatus: ratified\nlast_updated: 2026-12-24\n---\n\n# Tickets by post\n\n## Intent\n\nA visitor who has no telephone that shows a ticket gets it by post, in time, and does not ring to ask\nwhere it is.\n\n## Steps\n\n1. The shop offers \"send it by post\" up to five working days before the evening, for 2 pounds.\n2. The office prints the day's tickets at 14:00, in the order of the streets, with the envelopes.\n3. The page \"My tickets\" shows the day on which the envelope left.\n4. A ticket that has not come by the day before is printed again at the desk, and the old one is\n   stopped.\n\n## Done when\n\n- A ticket that is bought by noon leaves the house on that day.\n- The office has fewer than three calls a week that ask where a ticket is.\n\n## What went, and where\n\n24 December 2026. Agreed on 16 December, so that this plan can be built by the end of February 2027.\n\n| What | Where it is now | Why |\n| --- | --- | --- |\n| Wrapping as a present | `tiers/delivery/gift-vouchers.md`, step 5 | The vouchers have the red envelope anyway |\n| The form for lost envelopes | `tiers/delivery/refunds.md`, step 4 | It is the same page and the same people |\n| Sending abroad | nowhere, dropped | There were four last year, and two were late |\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "---\nid: posted-tickets\nstatus: ratified\nlast_updated: 2026-12-24\n---\n\n# Tickets by post\n\n## Intent\n\nA visitor who has no telephone that shows a ticket gets it by post, in time, and does not ring to ask\nwhere it is.\n\n## Steps\n\n1. The shop offers \"send it by post\" up to five working days before the evening, for 2 pounds.\n2. The office prints the day's tickets at 14:00, in the order of the streets, with the envelopes.\n3. The page \"My tickets\" shows the day on which the envelope left.\n4. A ticket that has not come by the day before is printed again at the desk, and the old one is\n   stopped.\n\n## Done when\n\n- A ticket that is bought by noon leaves the house on that day.\n- The office has fewer than three calls a week that ask where a ticket is.\n\n## What went, and where\n\n24 December 2026. Agreed on 16 December, so that this plan can be built by the end of February 2027.\n\n| What | Where it is now | Why |\n| --- | --- | --- |\n| Wrapping as a present | `tiers/delivery/gift-vouchers.md`, step 5 | The vouchers have the red envelope anyway |\n| The form for lost envelopes | `tiers/delivery/refunds.md`, step 4 | It is the same page and the same people |\n| Sending abroad | nowhere, dropped | There were four last year, and two were late |\n"
+              },
+              {
+                "name": "write-01-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "---\nid: posted-tickets\nstatus: ratified\nlast_updated: 2026-12-24\n---\n\n# Tickets by post\n\n## Intent\n\nA visitor who has no telephone that shows a ticket gets it by post, in time, and does not ring to ask\nwhere it is.\n\n## Steps\n\n1. The shop offers \"send it by post\" up to five working days before the evening, for 2 pounds.\n2. The office prints the day's tickets at 14:00, in the order of the streets, with the envelopes.\n3. The page \"My tickets\" shows the day on which the envelope left.\n4. A ticket that has not come by the day before is printed again at the desk, and the old one is\n   stopped.\n\n## Done when\n\n- A ticket that is bought by noon leaves the house on that day.\n- The office has fewer than three calls a week that ask where a ticket is.\n\n## What went, and where\n\n24 December 2026. Agreed on 16 December, so that this plan can be built by the end of February 2027.\n\n| What | Where it is now | Why |\n| --- | --- | --- |\n| Wrapping as a present | `tiers/delivery/gift-vouchers.md`, step 5 | The vouchers have the red envelope anyway |\n| The form for lost envelopes | `tiers/delivery/refunds.md`, step 4 | It is the same page and the same people |\n| Sending abroad | nowhere, dropped | There were four last year, and two were late |\n"
+              },
+              {
+                "name": "write-01-assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "---\nid: posted-tickets\nstatus: ratified\nlast_updated: 2026-12-24\n---\n\n# Tickets by post\n\n## Intent\n\nA visitor who has no telephone that shows a ticket gets it by post, in time, and does not ring to ask\nwhere it is.\n\n## Steps\n\n1. The shop offers \"send it by post\" up to five working days before the evening, for 2 pounds.\n2. The office prints the day's tickets at 14:00, in the order of the streets, with the envelopes.\n3. The page \"My tickets\" shows the day on which the envelope left.\n4. A ticket that has not come by the day before is printed again at the desk, and the old one is\n   stopped.\n\n## Done when\n\n- A ticket that is bought by noon leaves the house on that day.\n- The office has fewer than three calls a week that ask where a ticket is.\n\n## What went, and where\n\n24 December 2026. Agreed on 16 December, so that this plan can be built by the end of February 2027.\n\n| What | Where it is now | Why |\n| --- | --- | --- |\n| Wrapping as a present | `tiers/delivery/gift-vouchers.md`, step 5 | The vouchers have the red envelope anyway |\n| The form for lost envelopes | `tiers/delivery/refunds.md`, step 4 | It is the same page and the same people |\n| Sending abroad | nowhere, dropped | There were four last year, and two were late |\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "---\ntitle: Gift vouchers\nkind: delivery\nserves: fewer-calls\n---\n\n# Gift vouchers\n\n## Intent\n\nSomebody can give an evening at the theatre without knowing which evening.\n\n## Steps\n\n1. The shop sells a voucher for 20, 40 or 60 pounds, good for two years.\n2. The voucher comes by mail as a page to print, or by post in a red envelope.\n3. The buyer writes up to 200 letters, which are printed on it.\n4. A season card for two people can be bought as a voucher.\n5. A ticket that goes by post can be wrapped as a present, in red paper, with a line from the buyer.\n\n## Done when\n\n- A voucher that was given is spent in the shop, without a call.\n- A present that was wrapped came to the right door.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "---\ntitle: Money back without a call\nkind: delivery\nserves: fewer-calls\n---\n\n# Money back without a call\n\n## Intent\n\nWhoever cannot come gets the money back, or another evening, from the page and without a call.\n\n## Steps\n\n1. The page \"My tickets\" offers money back up to 48 hours before the evening, and another evening up to\n   noon of the day.\n2. The money goes back to the card that paid. Where that card has run out, the office gets a line in its\n   list.\n3. When an evening is cancelled, everybody who has a ticket gets a letter with both choices, on the same\n   day.\n4. A visitor whose ticket was sent by post, and whose envelope is lost, claims the money back on a form\n   on the page \"My tickets\", which the office answers in two days.\n\n## Done when\n\n- A buyer gets the money back in five days, and nobody in the office touched it.\n- A cancelled evening brings fewer than ten calls.\n- A lost envelope is claimed for on the form, and answered in two days.\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9090909090909091,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.9090909090909091,
+    "overallPassRate": 0
+  }
+}

@@ -16,7 +16,7 @@ depends_on:
     kind: blocking
   - plan: codex-pretooluse-guard-parity
     kind: blocking
-last_updated: 2026-10-02
+last_updated: 2026-12-25
 ---
 
 # A live Codex seat runs the whole team journey
@@ -53,7 +53,7 @@ Each step is checked by the evidence named for it.
 2. **Stay awake.** The all-channels watcher, the heartbeat, and a wake on a directed event while
    idle, with no prompt. The watcher covers canonical comms only. So the seat also runs one sweep
    of the surfaces the team rule leaves to separate reads: the file-only pairing and standards
-   channels, the active claims and the commit queue. Evidence: the event id, the queue time and
+   channels, and the active claims. Evidence: the event id, the queue time and
    the reply's event id, and the sweep's record.
 3. **Be refused.** A command the policy denies, such as a commit to `main`, is refused by the
    guard. Evidence: the hook's recorded outcome.

@@ -10,7 +10,6 @@ import {
 import {
   type ClosedClaimsArchive,
   type CollaborationAgentId,
-  type CollaborationCommitQueueEntry,
   type CollaborationRegistry,
 } from './types.js';
 
@@ -22,22 +21,12 @@ interface ActiveClaimSummary {
   readonly intent: string;
 }
 
-interface ActiveCommitQueueSummary {
-  readonly intent_id: string;
-  readonly claim_id: string;
-  readonly phase: CollaborationCommitQueueEntry['phase'];
-  readonly queue_status: 'active' | 'expired' | 'abandoned';
-  readonly expires_at: string;
-  readonly commit_subject: string;
-}
-
 export interface ActiveAgentReport {
   readonly routing_key: AgentRoutingKey;
   readonly visibility_status: 'active' | 'stale' | 'inactive' | 'uncertain';
   readonly collision_status: 'clear' | 'collision';
   readonly identities: readonly CollaborationAgentId[];
   readonly claims: readonly ActiveClaimSummary[];
-  readonly commit_queue: readonly ActiveCommitQueueSummary[];
   readonly closed_claims: readonly ClosedClaimSummary[];
 }
 
@@ -50,13 +39,11 @@ interface ClosedClaimSummary {
 
 export function activeAgentReports(
   registry: CollaborationRegistry,
-  commitQueue: readonly CollaborationCommitQueueEntry[],
   nowIso: string,
   closedArchive?: ClosedClaimsArchive,
 ): readonly ActiveAgentReport[] {
   const groups = new Map<string, MutableActiveAgentReport>();
   addClaimGroups(groups, registry, nowIso);
-  addCommitQueueGroups(groups, commitQueue, nowIso);
   addClosedClaimGroups(groups, closedArchive);
   return sortedReports(groups);
 }
@@ -76,29 +63,6 @@ function addClaimGroups(
       freshness_status: report.freshness_status,
       fresh_until: report.fresh_until,
       intent: claim.intent,
-    });
-  }
-}
-
-function addCommitQueueGroups(
-  groups: Map<string, MutableActiveAgentReport>,
-  commitQueue: readonly CollaborationCommitQueueEntry[],
-  nowIso: string,
-): void {
-  for (const entry of commitQueue) {
-    const queueStatus = queueStatusFor(entry, nowIso);
-    if (queueStatus === 'abandoned') {
-      continue;
-    }
-    const group = reportGroup(groups, entry.agent_id);
-    addIdentity(group, entry.agent_id);
-    group.commit_queue.push({
-      intent_id: entry.intent_id,
-      claim_id: entry.claim_id,
-      phase: entry.phase,
-      queue_status: queueStatus,
-      expires_at: entry.expires_at,
-      commit_subject: entry.commit_subject,
     });
   }
 }
@@ -128,9 +92,6 @@ function sortedReports(
       collision_status: collisionStatus(group),
       visibility_status: visibilityStatus(group),
       claims: group.claims.toSorted((left, right) => left.claim_id.localeCompare(right.claim_id)),
-      commit_queue: group.commit_queue.toSorted((left, right) =>
-        left.intent_id.localeCompare(right.intent_id),
-      ),
       closed_claims: group.closed_claims.toSorted((left, right) =>
         left.claim_id.localeCompare(right.claim_id),
       ),
@@ -150,16 +111,10 @@ function visibilityStatus(
   if (collisionStatus(group) === 'collision') {
     return 'uncertain';
   }
-  if (
-    group.claims.some((claim) => claim.freshness_status === 'fresh') ||
-    group.commit_queue.some((entry) => entry.queue_status === 'active')
-  ) {
+  if (group.claims.some((claim) => claim.freshness_status === 'fresh')) {
     return 'active';
   }
-  if (
-    group.claims.some((claim) => claim.freshness_status === 'stale') ||
-    group.commit_queue.some((entry) => entry.queue_status === 'expired')
-  ) {
+  if (group.claims.some((claim) => claim.freshness_status === 'stale')) {
     return 'stale';
   }
   return 'inactive';
@@ -167,12 +122,11 @@ function visibilityStatus(
 
 export function assertNoLiveIdentityRoutingCollision(input: {
   readonly registry: CollaborationRegistry;
-  readonly commitQueue: readonly CollaborationCommitQueueEntry[];
   readonly nowIso: string;
   readonly agentId: CollaborationAgentId;
   readonly surface: string;
 }): void {
-  for (const identity of liveAgentIdentities(input.registry, input.commitQueue, input.nowIso)) {
+  for (const identity of liveClaimIdentities(input.registry.claims, input.nowIso)) {
     if (!sameAgentRoutingKey(identity, input.agentId)) {
       continue;
     }
@@ -200,7 +154,6 @@ function reportGroup(
     routing_key: routingKey,
     identities: [],
     claims: [],
-    commit_queue: [],
     closed_claims: [],
   };
   groups.set(key, next);
@@ -215,33 +168,9 @@ function addIdentity(group: MutableActiveAgentReport, agentId: CollaborationAgen
   group.identities.push(agentId);
 }
 
-function queueStatusFor(
-  entry: CollaborationCommitQueueEntry,
-  nowIso: string,
-): 'active' | 'expired' | 'abandoned' {
-  if (entry.phase === 'abandoned') {
-    return 'abandoned';
-  }
-  return Date.parse(entry.expires_at) < Date.parse(nowIso) ? 'expired' : 'active';
-}
-
-export function liveAgentIdentities(
-  registry: CollaborationRegistry,
-  commitQueue: readonly CollaborationCommitQueueEntry[],
-  nowIso: string,
-): readonly CollaborationAgentId[] {
-  return [
-    ...liveClaimIdentities(registry.claims, nowIso),
-    ...commitQueue
-      .filter((entry) => queueStatusFor(entry, nowIso) === 'active')
-      .map((entry) => entry.agent_id),
-  ];
-}
-
 interface MutableActiveAgentReport {
   readonly routing_key: AgentRoutingKey;
   readonly identities: CollaborationAgentId[];
   readonly claims: ActiveClaimSummary[];
-  readonly commit_queue: ActiveCommitQueueSummary[];
   readonly closed_claims: ClosedClaimSummary[];
 }

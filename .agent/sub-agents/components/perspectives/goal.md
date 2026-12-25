@@ -1,3 +1,7 @@
+---
+node: perspective
+---
+
 # Perspective: Goal
 
 - **Question**: Is the goal right and well put? What does it leave unsaid? Does the work serve it?

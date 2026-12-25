@@ -2,9 +2,7 @@
 id: f685c833-8db2-4726-86de-4892b60b5ff4
 type: WorkPlan
 title: Take the exposed reader out of the packets
-number: 8
 restores: 64a5e430-2125-4d4c-84c5-9847f9ec7a36#c1
-takes_slot_of: 775b34a8-836c-4a8e-8536-da2eeefd235b
 kind: critical advisory
 upkeep:
   source: https://example.org/advisories/2

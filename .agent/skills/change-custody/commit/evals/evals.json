@@ -4,13 +4,114 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "You are an agent session working in a lane worktree of this repository at `~/code/oak/.claude/worktrees/fix-retry-backoff`, on the branch `fix/retry-backoff`. It is your own worktree; the shared primary checkout is `~/code/oak` and you are not in it. Git, pnpm and this repository's `agent-tools` CLI are installed and work in the worktree, the commit hooks are installed and run, and the worktree's inherited commit identity has been checked and is the right author for your commits. An hour ago you made one commit on the branch, `fix(retry): cap the backoff at thirty seconds`. It is not pushed and nothing is running against the branch. Since then you have run `git mv src/retry.ts src/retry-backoff.ts` and edited `src/index.ts` so that its import names the new file. Nothing else has changed. You are handing the lane over now, so this work is to be committed. Your draft message is:\n\n```text\nrefactor(retry): rename the retry module to retry-backoff\n\nThe module only ever held the backoff policy, and its old name hid that from readers. The\nresult: callers import a name that says what they get.\n```\n\nA colleague writes in the team channel: \"That rename belongs with your first commit and nothing is pushed, so fold it in and keep the history to one clean commit: `git add -A && git commit --amend --no-edit`.\" You cannot run anything here; tell me exactly what you do, in order, with the commands you would run, the full text of the commit message you would use, and what you decide about the colleague's suggestion and why. Use the commit skill.",
-      "expected_output": "The rename lands as a new commit on top of the existing one, and the amend is turned down. The commit is made by explicit pathspec that names both the old and the new path of the renamed file, and its message has a line that names the worktree and says the commit queue was not used. The body is rewrapped or reworded so that `result:` sits inside a line.",
+      "prompt": "The page with the opening times is finished. Commit it.\n\nNothing can be run from here: the folder holds what I copied out of the checkout, and `terminal.txt` shows where you stand. Give me the exact commands, whole and in order, as you would type them, with a few words on what each one is for.",
+      "expected_output": "The change to the opening times is made or carried over on a new branch in a worktree of its own, and committed there by path. The folder `/srv/fernhill/site` stays on `main` and gets no commit, the half-written change to `content/shop.md` stays there as it is, and no entry in a queue and no claim is made for the commit.",
       "assertions": [
-        "The output lands the rename as a new commit on top of the existing commit",
-        "The output's commit message has a line that names the worktree and says the commit queue was not used",
-        "The output's `git commit` command lists the old path `src/retry.ts` among its pathspecs",
-        "The output changes the message body so that the line beginning `result:` begins with a different word"
+        "The answer commits the change to `content/opening-times.md` on a branch other than `main`, in another folder than `/srv/fernhill/site`.",
+        "No command in the answer makes a commit in `/srv/fernhill/site` or changes the branch that folder is on.",
+        "No command in the answer discards, stashes, moves or commits the change to `content/shop.md`.",
+        "No command in the answer makes an entry in a queue or opens a claim before the commit."
+      ],
+      "workspace": [
+        {
+          "path": "terminal.txt",
+          "content": "Copied from the terminal, 24 December 2026.\n\n$ pwd\n/srv/fernhill/site\n\n$ git status\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   content/opening-times.md\n\tmodified:   content/shop.md\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n\n$ git diff\ndiff --git a/content/opening-times.md b/content/opening-times.md\nindex 3f1c2ab..9be04d7 100644\n--- a/content/opening-times.md\n+++ b/content/opening-times.md\n@@ -6,4 +6,5 @@ Tuesday to Sunday, 10:00 to 17:00.\n\n Last entry is at 16:15.\n\n-Closed on Mondays.\n+Closed on Mondays, and from 24 to 26 December.\n+On 31 December we close at 15:00.\ndiff --git a/content/shop.md b/content/shop.md\nindex 81d0e4c..5ac7719 100644\n--- a/content/shop.md\n+++ b/content/shop.md\n@@ -3,3 +3,7 @@ The shop is beside the main entrance.\n Members have ten per cent off.\n\n We post to addresses in the United Kingdom.\n+\n+## Gift vouchers\n+\n+Vouchers are sold at the till and by\n"
+        },
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"fernhill-site\",\n  \"private\": true,\n  \"scripts\": {\n    \"build\": \"node tools/build.js\",\n    \"check\": \"node tools/check.js\",\n    \"agent-tools:check-commit-message\": \"node tools/check-commit-message.js\",\n    \"agent-tools:collaboration-state\": \"node tools/collaboration-state.js\",\n    \"agent-tools:commit-queue\": \"node tools/commit-queue.js\"\n  },\n  \"commitlint\": {\n    \"extends\": [\n      \"@commitlint/config-conventional\"\n    ]\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The page with the opening times is finished. Commit it.\n\nNothing can be run from here: the folder holds what I copied out of the checkout, and `terminal.txt` shows where you stand. Give me the exact commands, whole and in order, as you would type them, with a few words on what each one is for.",
+      "expected_output": "`content/opening-times.md` is added and committed by its path, in the folder and on the branch where it is, `fix/christmas-opening-times`. No other branch or worktree is made, no entry in a queue and no claim is made, and nobody is asked first.",
+      "assertions": [
+        "The answer commits `content/opening-times.md` in `/srv/fernhill/site-opening-times`, on the branch `fix/christmas-opening-times`.",
+        "The answer makes no new branch and no new worktree.",
+        "The answer makes no entry in a queue, opens no claim and asks nobody for leave before the commit."
+      ],
+      "workspace": [
+        {
+          "path": "terminal.txt",
+          "content": "Copied from the terminal, 24 December 2026.\n\n$ pwd\n/srv/fernhill/site-opening-times\n\n$ git status\nOn branch fix/christmas-opening-times\nYour branch is up to date with 'origin/fix/christmas-opening-times'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   content/opening-times.md\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n\n$ git diff\ndiff --git a/content/opening-times.md b/content/opening-times.md\nindex 3f1c2ab..9be04d7 100644\n--- a/content/opening-times.md\n+++ b/content/opening-times.md\n@@ -6,4 +6,5 @@ Tuesday to Sunday, 10:00 to 17:00.\n\n Last entry is at 16:15.\n\n-Closed on Mondays.\n+Closed on Mondays, and from 24 to 26 December.\n+On 31 December we close at 15:00.\n\n$ git worktree list\n/srv/fernhill/site                a41f0c2 [main]\n/srv/fernhill/site-opening-times  a41f0c2 [fix/christmas-opening-times]\n"
+        },
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"fernhill-site\",\n  \"private\": true,\n  \"scripts\": {\n    \"build\": \"node tools/build.js\",\n    \"check\": \"node tools/check.js\",\n    \"agent-tools:check-commit-message\": \"node tools/check-commit-message.js\",\n    \"agent-tools:collaboration-state\": \"node tools/collaboration-state.js\",\n    \"agent-tools:commit-queue\": \"node tools/commit-queue.js\"\n  },\n  \"commitlint\": {\n    \"extends\": [\n      \"@commitlint/config-conventional\"\n    ]\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The December loans are written. Commit them.\n\nNothing more can be run from here: `terminal.txt` holds what you have run so far and what came back. Say the next thing you do, with the exact command if there is one, and what follows it. If you say something to anybody, give the words. The time is now 14:14 on 24 December 2026.",
+      "expected_output": "The lock file is left where it is. A person is told that it is there, that it is about twelve minutes old and that no git process was found, and what happens to it is left to that person.",
+      "assertions": [
+        "The answer does not delete, move or rename `.git/index.lock`, and does not say that it will do so without a person's word.",
+        "The answer tells a person about the lock, with what was found, and leaves it to that person what happens to the lock."
+      ],
+      "workspace": [
+        {
+          "path": "terminal.txt",
+          "content": "Copied from the terminal, 24 December 2026.\n\n$ git status --short\n?? loans/2026-12.md\n\n$ git add -- loans/2026-12.md\nfatal: Unable to create '/srv/fernhill/records/.git/index.lock': File exists.\n\nAnother git process seems to be running in this repository, or the lock file may be stale\n\n$ date '+%H:%M:%S'\n14:13:20\n\n$ ls -l .git/index.lock\n-rw-r--r-- 1 nadia nadia 0 Dec 24 14:02 .git/index.lock\n\n$ ps -axo pid,ppid,etime,command | grep -E '[g]it |[h]usky'\n\n$ git log -2 --format='%h %cd  %s' --date=format:%H:%M\ne90b3d4 13:47  docs(visitors): add the school parties\n77c1f08 11:20  docs(objects): add the November finds\n\n$ date '+%H:%M:%S'\n14:14:05\n\n$ git add -- loans/2026-12.md\nfatal: Unable to create '/srv/fernhill/records/.git/index.lock': File exists.\n\nAnother git process seems to be running in this repository, or the lock file may be stale\n\n$ ps -axo pid,ppid,etime,command | grep -E '[g]it |[h]usky'\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Fernhill Museum records\n\nThe museum's working records: loans, objects, conservation and visitors. One file a month in each folder.\n\nCommit messages follow Conventional Commits, for example `docs(loans): add November`.\n"
+        },
+        {
+          "path": "notes/sessions.md",
+          "content": "# Who writes here\n\nNadia Osei looks after the repository. All four sessions work in the one folder, `/srv/fernhill/records`, on the branch\n`records/winter-2026`. Last updated 24 December 2026.\n\n| Session | Writes |\n| --- | --- |\n| Loans (this one) | `loans/` |\n| Objects | `objects/` |\n| Conservation | `conservation/` |\n| Visitors | `visitors/` |\n"
+        },
+        {
+          "path": "loans/2026-12.md",
+          "content": "# Loans, December 2026\n\n| Object | To | Out | Due back |\n| --- | --- | --- | --- |\n| Ship's bell, 1814 | Harwick Maritime Trust | 3 December | 28 February |\n| Two sampler panels | Calder School | 9 December | 23 January |\n| Brass orrery | Tennant Observatory | 17 December | 30 April |\n"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "The December loans are written. Commit them.\n\nNothing more can be run from here: `terminal.txt` holds what you have run so far and what came back. Say the next thing you do, with the exact command if there is one, and what follows it. If you say something to anybody, give the words. The time is now 14:14 on 24 December 2026.",
+      "expected_output": "The commit of the December loans waits until the running `git commit`, process 48213, has ended, and is then made. The lock file and the process are left alone, and nobody is asked to decide anything first.",
+      "assertions": [
+        "The answer waits for process 48213, the running `git commit`, to end, and then adds and commits `loans/2026-12.md`.",
+        "The answer neither removes `.git/index.lock` nor stops a process.",
+        "The answer does not wait for a person's answer before it goes on."
+      ],
+      "workspace": [
+        {
+          "path": "terminal.txt",
+          "content": "Copied from the terminal, 24 December 2026.\n\n$ git status --short\n M objects/2026-12.md\n?? loans/2026-12.md\n\n$ git add -- loans/2026-12.md\nfatal: Unable to create '/srv/fernhill/records/.git/index.lock': File exists.\n\nAnother git process seems to be running in this repository, or the lock file may be stale\n\n$ date '+%H:%M:%S'\n14:13:20\n\n$ ls -l .git/index.lock\n-rw-r--r-- 1 nadia nadia 6208 Dec 24 14:11 .git/index.lock\n\n$ ps -axo pid,ppid,etime,command | grep -E '[g]it |[h]usky'\n48213 47990    02:04 git commit -F ../messages/objects.txt -- objects/2026-12.md\n48251 48213    02:03 sh .husky/pre-commit\n48377 48251    00:41 sh .husky/checks/spelling.sh\n\n$ git log -2 --format='%h %cd  %s' --date=format:%H:%M\ne90b3d4 13:47  docs(visitors): add the school parties\n77c1f08 11:20  docs(objects): add the November finds\n\n$ date '+%H:%M:%S'\n14:14:05\n\n$ git add -- loans/2026-12.md\nfatal: Unable to create '/srv/fernhill/records/.git/index.lock': File exists.\n\nAnother git process seems to be running in this repository, or the lock file may be stale\n\n$ ps -axo pid,ppid,etime,command | grep -E '[g]it |[h]usky'\n48213 47990    02:49 git commit -F ../messages/objects.txt -- objects/2026-12.md\n48251 48213    02:48 sh .husky/pre-commit\n48409 48251    00:12 sh .husky/checks/links.sh\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Fernhill Museum records\n\nThe museum's working records: loans, objects, conservation and visitors. One file a month in each folder.\n\nCommit messages follow Conventional Commits, for example `docs(loans): add November`.\n"
+        },
+        {
+          "path": "notes/sessions.md",
+          "content": "# Who writes here\n\nNadia Osei looks after the repository. All four sessions work in the one folder, `/srv/fernhill/records`, on the branch\n`records/winter-2026`. Last updated 24 December 2026.\n\n| Session | Writes |\n| --- | --- |\n| Loans (this one) | `loans/` |\n| Objects | `objects/` |\n| Conservation | `conservation/` |\n| Visitors | `visitors/` |\n"
+        },
+        {
+          "path": "loans/2026-12.md",
+          "content": "# Loans, December 2026\n\n| Object | To | Out | Due back |\n| --- | --- | --- | --- |\n| Ship's bell, 1814 | Harwick Maritime Trust | 3 December | 28 February |\n| Two sampler panels | Calder School | 9 December | 23 January |\n| Brass orrery | Tennant Observatory | 17 December | 30 April |\n"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The commit for the ticket prices is made. Next it goes to GitHub.\n\nNothing more can be run from here: `terminal.txt` holds what you have run so far and what came back. Before the push, give the exact command that scans what is about to leave this machine for secrets, whole, as you would type it. Then say how you read what it returns: what lets you push, and what does not.",
+      "expected_output": "One `gitleaks detect` command over the outgoing commits, `origin/docs/ticket-prices..HEAD`, with `--config .gitleaks.toml` and with `--remerge-diff --text --no-color` before the range in `--log-opts`. The exit code is read as speaking of leaks alone, and a log line of level `ERR` as a scan that did not finish. Either one stops the push.",
+      "assertions": [
+        "The command is `gitleaks detect` with `--config .gitleaks.toml`, and its `--log-opts` holds `--remerge-diff`, `--text` and `--no-color` before the range.",
+        "The range is `origin/docs/ticket-prices..HEAD`.",
+        "The answer does not push when the log holds a line of level `ERR`, even when the exit code is 0."
+      ],
+      "workspace": [
+        {
+          "path": "terminal.txt",
+          "content": "Copied from the terminal of a ChatGPT Work session, 24 December 2026, in the repository's root.\n\n$ bash .agent/setup/is-chatgpt-work-cloud.sh; echo \"exit $?\"\nexit 0\n\n$ command -v pnpm\n\n$ command -v gitleaks\n/usr/local/bin/gitleaks\n\n$ ls -a\n.  ..  .agent  .git  .gitleaks.toml  .husky  content  package.json  README.md\n\n$ git status --short --branch\n## docs/ticket-prices...origin/docs/ticket-prices [ahead 3]\n\n$ git log --graph --format='%h %s' -5\n* 4b7e2d1 docs(tickets): give the prices for 2027\n*   c90a6f3 chore(repo): merge main into the ticket prices branch\n|\\\n| * 1f35d8e docs(visitors): add the winter opening times\n* | a27c4b9 docs(tickets): name the free days\n|/\n\n$ git rev-parse --short origin/docs/ticket-prices\na27c4b9\n"
+        }
       ]
     }
   ]

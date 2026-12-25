@@ -19,6 +19,9 @@ reviews:
   - perspective: does it reach the goal
     reviewer: Reviewer (strong)
     moment: at the end
+agreed:
+  at: 2026-12-22T13:21:47Z
+  where: notes/third-meeting.md
 work_plan_reviews:
   - perspective: premise
     reviewer: Reviewer (strong)

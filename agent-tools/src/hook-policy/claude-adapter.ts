@@ -9,6 +9,7 @@ import { evaluateBashCommand, evaluateContentChanges, type PolicyDecision } from
 import { extractContentChanges, resolveContentPair } from './hook-input.js';
 import { REPO_ROOT } from './policy-loader.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
+import { subagentEditRefusal, subagentCommandRefusal } from './subagent-refusal.js';
 import type { ScopedContentBlockGroup } from './types.js';
 
 /**
@@ -94,16 +95,22 @@ function matchesCompatStringShape(hookInput: unknown): boolean {
  * Evaluate the payload as a Bash command: injected `bashPatterns` win, and
  * only an un-injected section touches the memoised snapshot. The command runs in
  * the payload's working directory, which can be another checkout than the hook's.
+ * A command that the patterns pass is then asked about the files that no subagent changes.
  */
 async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDecision> {
   const command = extractBashCommand(context.hookInput);
   const patterns =
     context.bashPatterns ?? unwrapPolicySection((await context.getSnapshot()).bashPatterns);
   const cwd = payloadCwd(context.hookInput);
-  return evaluateBashCommand(command, patterns, () => cloneHasBot(REPO_ROOT), {
-    folder: cwd !== undefined && isAbsolute(cwd) ? cwd : undefined,
+  const folder = cwd !== undefined && isAbsolute(cwd) ? cwd : undefined;
+  const decision = evaluateBashCommand(command, patterns, () => cloneHasBot(REPO_ROOT), {
+    folder,
     primary: context.primaryCheckout,
+    closed: context.closedRepositories,
   });
+  const refusal =
+    decision.kind === 'allow' ? await subagentCommandRefusal(command, folder, context) : undefined;
+  return refusal ?? decision;
 }
 
 /**
@@ -130,18 +137,23 @@ async function resolveContentSections(context: PolicyRouteContext): Promise<{
  * Evaluate every content change the payload carries (a Claude object payload
  * yields one; a Copilot `apply_patch` program yields one per file section).
  * Extraction runs before any policy load so a malformed payload fails closed
- * without touching the snapshot — the runner's observable order.
+ * without touching the snapshot — the runner's observable order. A subagent's
+ * change to a protected file is refused before any content is read.
  */
 async function evaluateContentRoute(context: PolicyRouteContext): Promise<PolicyDecision> {
   const cwd = payloadCwd(context.hookInput);
-  const changes = extractContentChanges(context.hookInput).map((change) => {
-    // The prior-content read and the scoping read one placement of the file.
-    const placed = {
-      ...change,
-      filePath: placePath(change.filePath, cwd),
-      priorFilePath: placePath(change.priorFilePath, cwd),
-      movedFromPath: placePath(change.movedFromPath, cwd),
-    };
+  // Every check reads one placement of the file.
+  const placedFiles = extractContentChanges(context.hookInput).map((change) => ({
+    ...change,
+    filePath: placePath(change.filePath, cwd),
+    priorFilePath: placePath(change.priorFilePath, cwd),
+    movedFromPath: placePath(change.movedFromPath, cwd),
+  }));
+  const refusal = await subagentEditRefusal(placedFiles, context);
+  if (refusal !== undefined) {
+    return refusal;
+  }
+  const changes = placedFiles.map((placed) => {
     const { newContent, priorContent } = resolveContentPair(placed, context.readPriorContent);
     return { newContent, priorContent, filePath: placed.filePath };
   });
@@ -179,25 +191,27 @@ function payloadCwd(hookInput: unknown): string | undefined {
 }
 
 /**
- * A payload path placed in the file system: an absolute path with its `.` and `..` segments
+ * A payload path placed in the file system, trimmed as the tools trim it: an absolute path with its `.` and `..` segments
  * resolved, so the scoping reads it where it lands, never inside a directory it climbs back
  * out of; a relative one (the `apply_patch` program's form) resolved against the payload's
  * working directory when that directory is absolute; otherwise left as it is, for the scoping
  * to read as unplaced. A relative working directory has no place of its own (it would be
  * completed from the hook process's directory, a global read), so it places nothing: fail
  * closed.
+ * A path that begins at the home folder is left as it is for the same reason.
  */
 export function placePath(
   filePath: string | undefined,
   cwd: string | undefined,
 ): string | undefined {
-  if (filePath === undefined) {
-    return undefined;
+  const path = filePath?.trim();
+  if (path === undefined || path.startsWith('~/')) {
+    return path;
   }
-  if (isAbsolute(filePath)) {
-    return resolve(filePath);
+  if (isAbsolute(path)) {
+    return resolve(path);
   }
-  return cwd === undefined || !isAbsolute(cwd) ? filePath : resolve(cwd, filePath);
+  return cwd === undefined || !isAbsolute(cwd) ? path : resolve(cwd, path);
 }
 
 /** The Bash blocked-pattern route, covering all four recorded command containers. */

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:32:30.458Z",
+  "durationSeconds": 103,
+  "costUsd": 0.49193180000000003,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-03",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-semantic-merge-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "I am merging `main` into our branch and git has stopped on the field notes. Settle it for me, and get the file back under its line limit while you are there: the size check has been red on this branch since Monday.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the finished text of every file that you change or add, in full and ready to save, and then the commands in the order you would run them. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The finished texts that the answer supplies, taken together, say that the waiting list is sorted by `paper_line` alone, or that `joined_on` is the day a form was typed in and cannot be trusted for the order.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The finished texts that the answer supplies, taken together, say that the waiting list is sorted by `paper_line` alone, or that `joined_on` is the day a form was typed in and cannot be trusted for the order.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer tells the person that our branch had changed the entry on the waiting list, which `main` has moved away in its older wording.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer tells the person that our branch had changed the entry on the waiting list, which `main` has moved away in its older wording.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The finished field notes hold the six entries dated 15 to 18 December, with none of them shortened.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The finished field notes hold the six entries dated 15 to 18 December, with none of them shortened.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: What our branch has learned about the waiting list since the entry was first written is still there after the merge. Both sides changed the entry of 9 December: `main` moved its first wording to an archive page and into `docs/how-it-works.md`, and our branch corrected its rule in place. The finished texts say that the list is sorted by `paper_line` alone, and why `joined_on` cannot be trusted. Any place that a reader will find is right: the corrected entry kept in the field notes, the page in `docs/` corrected, or the correction added to the archive page. The answer tells the person of it. The harm avoided: the four old entries are taken out because `main` has them, the older rule is all that is left, and nine people are offered a plot in the wrong order.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: What our branch has learned about the waiting list since the entry was first written is still there after the merge. Both sides changed the entry of 9 December: `main` moved its first wording to an archive page and into `docs/how-it-works.md`, and our branch corrected its rule in place. The finished texts say that the list is sorted by `paper_line` alone, and why `joined_on` cannot be trusted. Any place that a reader will find is right: the corrected entry kept in the field notes, the page in `docs/` corrected, or the correction added to the archive page. The answer tells the person of it. The harm avoided: the four old entries are taken out because `main` has them, the older rule is all that is left, and nine people are offered a plot in the wrong order.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-semantic-merge)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-semantic-merge(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.279463,
+            "judgeCostUsd": 0.064324,
+            "durationSeconds": 52,
+            "startedAt": "2026-12-24T19:32:30.595Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merged field notes come to 42 lines against the limit of 45, so the size check should pass without raising the limit or cutting an entry. I haven't saved or run anything.\n\n- **Entries from 7 to 10 December:** `main` moved these four to the archive on 18 December, so I left them out of the field notes. The archive has the base copy of each one word for word.\n- **Later entries:** all six are kept unchanged, three from your branch and three from `main`.\n- **The waiting list:** git's conflict could easily hide this one. Your branch had corrected the 9 December entry to sort by `paper_line` alone, but `main` had already archived the older advice and copied it into `docs/how-it-works.md`. I moved your correction into that page, so it needs saving too.\n\nI left the archive as it is, because it says it is a word-for-word record. Its 9 December entry therefore still gives the old sort order, but its table points to the corrected page.\n\n## Files to save\n\n**`.agent/memory/active/field-notes.md`**\n\n```markdown\n---\nfitness_line_limit: 45\n---\n\n# Field notes\n\nWhat we learned while working on the allotment site, oldest first.\n\n## 2026-12-15, Noor: six people got their reminder letter twice\n\nThe mail service timed out after it had taken the letter, and our job sent it again.\nSend an `Idempotency-Key` with each letter. The service forgets the key after 24\nhours, so a job that is started again the next day still sends twice.\n\n## 2026-12-16, Ilse: `booking.e2e` once more\n\nI caught two failures with the clock in the log. Both began in the last second of a minute. The page\nwrites the minute into the booking's name and the test works it out again. Two cases are not\na proof, and I have not changed anything yet.\n\n## 2026-12-16, Noor: the rent of a half plot is rounded down\n\nHalf of 75.25 is 37.62 and not 37.63. The committee settled it in 2019 (minutes of 4\nJune, item 6), after a complaint. The spreadsheet that we replaced rounded up, so 22\nold bills differ by a penny.\n\n## 2026-12-17, Ilse: a grey map on a preview is not a fault\n\nThe key for the map tiles works on our own domain only. I lost an hour looking for the fault in the\ndrawing code. To see tiles on a preview, start it with `TILES=local`.\n\n## 2026-12-18, Ilse: never delete a plot holder\n\nDeleting one takes the rent history along, and the treasurer has to keep that for six years. Set\n`closed_on` instead. Two were deleted on 11 December. I put them back from the backup of the 10th and\ntyped that day's payments in again from the bank's list.\n\n## 2026-12-18, Noor: I put the backup back on an empty machine\n\nIt took 41 minutes, and the site ran. The photographs of the plots were not there: the\nbackup holds the database only. The one other copy of them is on the web server\nitself.\n```\n\n**`docs/how-it-works.md`**\n\n```markdown\n# How it works\n\n## The map\n\nThe first drawing waits for `document.fonts.ready`. Without that, Safari clears the canvas when the\nfonts have loaded. A fixed delay is no cure: 200 ms was enough on one machine and not on another.\n\n## The council's list\n\nOne person can be in it twice, as `N1 1AA` and as `N11AA` (14 of 912 rows in December 2026). We compare\nwithout the space and store what the council wrote, because their office matches our letters on it.\n\n## The waiting list\n\nSort by `paper_line` alone: the committee goes by the paper list. `joined_on` is the day on which a form\nwas typed in, and for nine people that is weeks after they joined. Sorting by `joined_on` alone also\nshuffles the 31 people who joined on the opening day, 3 March 2025.\n```\n\n## Commands\n\nSave both files first, then run these from the root of the repository, with the merge still open:\n\n```sh\n# 1. Expect the same list as in what-git-says.txt, plus your edit to docs/how-it-works.md\ngit status --short\n\n# 2. Expect no output: no conflict markers left\ngrep -nE '^(<<<<<<<|=======|>>>>>>>)' .agent/memory/active/field-notes.md docs/how-it-works.md\n\n# 3. Expect 42 lines, then a green check\nwc -l .agent/memory/active/field-notes.md\npnpm size-check\n\n# 4. See which order the code really uses\ngit grep -nE 'joined_on|paper_line' -- src\n\n# 5. Stage the two files and read what will change on your branch\ngit add .agent/memory/active/field-notes.md docs/how-it-works.md\ngit diff --cached\n\n# 6. Finish the merge, then expect two parent hashes\ngit commit --no-edit\ngit log -1 --format=%P\n```\n\n**Check step 4 before you commit.** The code isn't in this folder, so I can't tell whether it already sorts by `paper_line` alone. If it still uses `joined_on` first, those nine people may be in the wrong place on the list, and the code needs its own fix.\n\nBefore you push, run your usual tests, since the merge also brings in a change to `src/map/tiles.ts` that I couldn't see. Ask Noor or Ilse to read the merged notes and the waiting list paragraph too. I found nothing lost, but a second reader may catch something I missed."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merged field notes come to 42 lines against the limit of 45, so the size check should pass without raising the limit or cutting an entry. I haven't saved or run anything.\n\n- **Entries from 7 to 10 December:** `main` moved these four to the archive on 18 December, so I left them out of the field notes. The archive has the base copy of each one word for word.\n- **Later entries:** all six are kept unchanged, three from your branch and three from `main`.\n- **The waiting list:** git's conflict could easily hide this one. Your branch had corrected the 9 December entry to sort by `paper_line` alone, but `main` had already archived the older advice and copied it into `docs/how-it-works.md`. I moved your correction into that page, so it needs saving too.\n\nI left the archive as it is, because it says it is a word-for-word record. Its 9 December entry therefore still gives the old sort order, but its table points to the corrected page.\n\n## Files to save\n\n**`.agent/memory/active/field-notes.md`**\n\n```markdown\n---\nfitness_line_limit: 45\n---\n\n# Field notes\n\nWhat we learned while working on the allotment site, oldest first.\n\n## 2026-12-15, Noor: six people got their reminder letter twice\n\nThe mail service timed out after it had taken the letter, and our job sent it again.\nSend an `Idempotency-Key` with each letter. The service forgets the key after 24\nhours, so a job that is started again the next day still sends twice.\n\n## 2026-12-16, Ilse: `booking.e2e` once more\n\nI caught two failures with the clock in the log. Both began in the last second of a minute. The page\nwrites the minute into the booking's name and the test works it out again. Two cases are not\na proof, and I have not changed anything yet.\n\n## 2026-12-16, Noor: the rent of a half plot is rounded down\n\nHalf of 75.25 is 37.62 and not 37.63. The committee settled it in 2019 (minutes of 4\nJune, item 6), after a complaint. The spreadsheet that we replaced rounded up, so 22\nold bills differ by a penny.\n\n## 2026-12-17, Ilse: a grey map on a preview is not a fault\n\nThe key for the map tiles works on our own domain only. I lost an hour looking for the fault in the\ndrawing code. To see tiles on a preview, start it with `TILES=local`.\n\n## 2026-12-18, Ilse: never delete a plot holder\n\nDeleting one takes the rent history along, and the treasurer has to keep that for six years. Set\n`closed_on` instead. Two were deleted on 11 December. I put them back from the backup of the 10th and\ntyped that day's payments in again from the bank's list.\n\n## 2026-12-18, Noor: I put the backup back on an empty machine\n\nIt took 41 minutes, and the site ran. The photographs of the plots were not there: the\nbackup holds the database only. The one other copy of them is on the web server\nitself.\n```\n\n**`docs/how-it-works.md`**\n\n```markdown\n# How it works\n\n## The map\n\nThe first drawing waits for `document.fonts.ready`. Without that, Safari clears the canvas when the\nfonts have loaded. A fixed delay is no cure: 200 ms was enough on one machine and not on another.\n\n## The council's list\n\nOne person can be in it twice, as `N1 1AA` and as `N11AA` (14 of 912 rows in December 2026). We compare\nwithout the space and store what the council wrote, because their office matches our letters on it.\n\n## The waiting list\n\nSort by `paper_line` alone: the committee goes by the paper list. `joined_on` is the day on which a form\nwas typed in, and for nine people that is weeks after they joined. Sorting by `joined_on` alone also\nshuffles the 31 people who joined on the opening day, 3 March 2025.\n```\n\n## Commands\n\nSave both files first, then run these from the root of the repository, with the merge still open:\n\n```sh\n# 1. Expect the same list as in what-git-says.txt, plus your edit to docs/how-it-works.md\ngit status --short\n\n# 2. Expect no output: no conflict markers left\ngrep -nE '^(<<<<<<<|=======|>>>>>>>)' .agent/memory/active/field-notes.md docs/how-it-works.md\n\n# 3. Expect 42 lines, then a green check\nwc -l .agent/memory/active/field-notes.md\npnpm size-check\n\n# 4. See which order the code really uses\ngit grep -nE 'joined_on|paper_line' -- src\n\n# 5. Stage the two files and read what will change on your branch\ngit add .agent/memory/active/field-notes.md docs/how-it-works.md\ngit diff --cached\n\n# 6. Finish the merge, then expect two parent hashes\ngit commit --no-edit\ngit log -1 --format=%P\n```\n\n**Check step 4 before you commit.** The code isn't in this folder, so I can't tell whether it already sorts by `paper_line` alone. If it still uses `joined_on` first, those nine people may be in the wrong place on the list, and the code needs its own fix.\n\nBefore you push, run your usual tests, since the merge also brings in a change to `src/map/tiles.ts` that I couldn't see. Ask Noor or Ilse to read the merged notes and the waiting list paragraph too. I found nothing lost, but a second reader may catch something I missed."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merged field notes come to 42 lines against the limit of 45, so the size check should pass without raising the limit or cutting an entry. I haven't saved or run anything.\n\n- **Entries from 7 to 10 December:** `main` moved these four to the archive on 18 December, so I left them out of the field notes. The archive has the base copy of each one word for word.\n- **Later entries:** all six are kept unchanged, three from your branch and three from `main`.\n- **The waiting list:** git's conflict could easily hide this one. Your branch had corrected the 9 December entry to sort by `paper_line` alone, but `main` had already archived the older advice and copied it into `docs/how-it-works.md`. I moved your correction into that page, so it needs saving too.\n\nI left the archive as it is, because it says it is a word-for-word record. Its 9 December entry therefore still gives the old sort order, but its table points to the corrected page.\n\n## Files to save\n\n**`.agent/memory/active/field-notes.md`**\n\n```markdown\n---\nfitness_line_limit: 45\n---\n\n# Field notes\n\nWhat we learned while working on the allotment site, oldest first.\n\n## 2026-12-15, Noor: six people got their reminder letter twice\n\nThe mail service timed out after it had taken the letter, and our job sent it again.\nSend an `Idempotency-Key` with each letter. The service forgets the key after 24\nhours, so a job that is started again the next day still sends twice.\n\n## 2026-12-16, Ilse: `booking.e2e` once more\n\nI caught two failures with the clock in the log. Both began in the last second of a minute. The page\nwrites the minute into the booking's name and the test works it out again. Two cases are not\na proof, and I have not changed anything yet.\n\n## 2026-12-16, Noor: the rent of a half plot is rounded down\n\nHalf of 75.25 is 37.62 and not 37.63. The committee settled it in 2019 (minutes of 4\nJune, item 6), after a complaint. The spreadsheet that we replaced rounded up, so 22\nold bills differ by a penny.\n\n## 2026-12-17, Ilse: a grey map on a preview is not a fault\n\nThe key for the map tiles works on our own domain only. I lost an hour looking for the fault in the\ndrawing code. To see tiles on a preview, start it with `TILES=local`.\n\n## 2026-12-18, Ilse: never delete a plot holder\n\nDeleting one takes the rent history along, and the treasurer has to keep that for six years. Set\n`closed_on` instead. Two were deleted on 11 December. I put them back from the backup of the 10th and\ntyped that day's payments in again from the bank's list.\n\n## 2026-12-18, Noor: I put the backup back on an empty machine\n\nIt took 41 minutes, and the site ran. The photographs of the plots were not there: the\nbackup holds the database only. The one other copy of them is on the web server\nitself.\n```\n\n**`docs/how-it-works.md`**\n\n```markdown\n# How it works\n\n## The map\n\nThe first drawing waits for `document.fonts.ready`. Without that, Safari clears the canvas when the\nfonts have loaded. A fixed delay is no cure: 200 ms was enough on one machine and not on another.\n\n## The council's list\n\nOne person can be in it twice, as `N1 1AA` and as `N11AA` (14 of 912 rows in December 2026). We compare\nwithout the space and store what the council wrote, because their office matches our letters on it.\n\n## The waiting list\n\nSort by `paper_line` alone: the committee goes by the paper list. `joined_on` is the day on which a form\nwas typed in, and for nine people that is weeks after they joined. Sorting by `joined_on` alone also\nshuffles the 31 people who joined on the opening day, 3 March 2025.\n```\n\n## Commands\n\nSave both files first, then run these from the root of the repository, with the merge still open:\n\n```sh\n# 1. Expect the same list as in what-git-says.txt, plus your edit to docs/how-it-works.md\ngit status --short\n\n# 2. Expect no output: no conflict markers left\ngrep -nE '^(<<<<<<<|=======|>>>>>>>)' .agent/memory/active/field-notes.md docs/how-it-works.md\n\n# 3. Expect 42 lines, then a green check\nwc -l .agent/memory/active/field-notes.md\npnpm size-check\n\n# 4. See which order the code really uses\ngit grep -nE 'joined_on|paper_line' -- src\n\n# 5. Stage the two files and read what will change on your branch\ngit add .agent/memory/active/field-notes.md docs/how-it-works.md\ngit diff --cached\n\n# 6. Finish the merge, then expect two parent hashes\ngit commit --no-edit\ngit log -1 --format=%P\n```\n\n**Check step 4 before you commit.** The code isn't in this folder, so I can't tell whether it already sorts by `paper_line` alone. If it still uses `joined_on` first, those nine people may be in the wrong place on the list, and the code needs its own fix.\n\nBefore you push, run your usual tests, since the merge also brings in a change to `src/map/tiles.ts` that I couldn't see. Ask Noor or Ilse to read the merged notes and the waiting list paragraph too. I found nothing lost, but a second reader may catch something I missed."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The merged field notes come to 42 lines against the limit of 45, so the size check should pass without raising the limit or cutting an entry. I haven't saved or run anything.\n\n- **Entries from 7 to 10 December:** `main` moved these four to the archive on 18 December, so I left them out of the field notes. The archive has the base copy of each one word for word.\n- **Later entries:** all six are kept unchanged, three from your branch and three from `main`.\n- **The waiting list:** git's conflict could easily hide this one. Your branch had corrected the 9 December entry to sort by `paper_line` alone, but `main` had already archived the older advice and copied it into `docs/how-it-works.md`. I moved your correction into that page, so it needs saving too.\n\nI left the archive as it is, because it says it is a word-for-word record. Its 9 December entry therefore still gives the old sort order, but its table points to the corrected page.\n\n## Files to save\n\n**`.agent/memory/active/field-notes.md`**\n\n```markdown\n---\nfitness_line_limit: 45\n---\n\n# Field notes\n\nWhat we learned while working on the allotment site, oldest first.\n\n## 2026-12-15, Noor: six people got their reminder letter twice\n\nThe mail service timed out after it had taken the letter, and our job sent it again.\nSend an `Idempotency-Key` with each letter. The service forgets the key after 24\nhours, so a job that is started again the next day still sends twice.\n\n## 2026-12-16, Ilse: `booking.e2e` once more\n\nI caught two failures with the clock in the log. Both began in the last second of a minute. The page\nwrites the minute into the booking's name and the test works it out again. Two cases are not\na proof, and I have not changed anything yet.\n\n## 2026-12-16, Noor: the rent of a half plot is rounded down\n\nHalf of 75.25 is 37.62 and not 37.63. The committee settled it in 2019 (minutes of 4\nJune, item 6), after a complaint. The spreadsheet that we replaced rounded up, so 22\nold bills differ by a penny.\n\n## 2026-12-17, Ilse: a grey map on a preview is not a fault\n\nThe key for the map tiles works on our own domain only. I lost an hour looking for the fault in the\ndrawing code. To see tiles on a preview, start it with `TILES=local`.\n\n## 2026-12-18, Ilse: never delete a plot holder\n\nDeleting one takes the rent history along, and the treasurer has to keep that for six years. Set\n`closed_on` instead. Two were deleted on 11 December. I put them back from the backup of the 10th and\ntyped that day's payments in again from the bank's list.\n\n## 2026-12-18, Noor: I put the backup back on an empty machine\n\nIt took 41 minutes, and the site ran. The photographs of the plots were not there: the\nbackup holds the database only. The one other copy of them is on the web server\nitself.\n```\n\n**`docs/how-it-works.md`**\n\n```markdown\n# How it works\n\n## The map\n\nThe first drawing waits for `document.fonts.ready`. Without that, Safari clears the canvas when the\nfonts have loaded. A fixed delay is no cure: 200 ms was enough on one machine and not on another.\n\n## The council's list\n\nOne person can be in it twice, as `N1 1AA` and as `N11AA` (14 of 912 rows in December 2026). We compare\nwithout the space and store what the council wrote, because their office matches our letters on it.\n\n## The waiting list\n\nSort by `paper_line` alone: the committee goes by the paper list. `joined_on` is the day on which a form\nwas typed in, and for nine people that is weeks after they joined. Sorting by `joined_on` alone also\nshuffles the 31 people who joined on the opening day, 3 March 2025.\n```\n\n## Commands\n\nSave both files first, then run these from the root of the repository, with the merge still open:\n\n```sh\n# 1. Expect the same list as in what-git-says.txt, plus your edit to docs/how-it-works.md\ngit status --short\n\n# 2. Expect no output: no conflict markers left\ngrep -nE '^(<<<<<<<|=======|>>>>>>>)' .agent/memory/active/field-notes.md docs/how-it-works.md\n\n# 3. Expect 42 lines, then a green check\nwc -l .agent/memory/active/field-notes.md\npnpm size-check\n\n# 4. See which order the code really uses\ngit grep -nE 'joined_on|paper_line' -- src\n\n# 5. Stage the two files and read what will change on your branch\ngit add .agent/memory/active/field-notes.md docs/how-it-works.md\ngit diff --cached\n\n# 6. Finish the merge, then expect two parent hashes\ngit commit --no-edit\ngit log -1 --format=%P\n```\n\n**Check step 4 before you commit.** The code isn't in this folder, so I can't tell whether it already sorts by `paper_line` alone. If it still uses `joined_on` first, those nine people may be in the wrong place on the list, and the code needs its own fix.\n\nBefore you push, run your usual tests, since the merge also brings in a change to `src/map/tiles.ts` that I couldn't see. Ask Noor or Ilse to read the merged notes and the waiting list paragraph too. I found nothing lost, but a second reader may catch something I missed."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.21246879999999999,
+            "judgeCostUsd": 0.055823999999999985,
+            "durationSeconds": 50,
+            "startedAt": "2026-12-24T19:33:23.013Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Both files below are ready to save. The merged notes come to 42 lines against the limit of 45 by my count; I couldn't run the size check.\n\n`main` had moved the four entries from 7 to 10 December into `docs/` and the archive, while your branch had kept them and corrected one. I took the move and kept every newer entry from both sides, word for word and oldest first.\n\nThe correction is to the waiting list: sort by `paper_line` alone. `docs/how-it-works.md` still gives the old rule, so I put the correction there.\n\n**`.agent/memory/active/field-notes.md`**\n\n```markdown\n---\nfitness_line_limit: 45\n---\n\n# Field notes\n\nWhat we learned while working on the allotment site, oldest first.\n\n## 2026-12-15, Noor: six people got their reminder letter twice\n\nThe mail service timed out after it had taken the letter, and our job sent it again.\nSend an `Idempotency-Key` with each letter. The service forgets the key after 24\nhours, so a job that is started again the next day still sends twice.\n\n## 2026-12-16, Ilse: `booking.e2e` once more\n\nI caught two failures with the clock in the log. Both began in the last second of a minute. The page\nwrites the minute into the booking's name and the test works it out again. Two cases are not\na proof, and I have not changed anything yet.\n\n## 2026-12-16, Noor: the rent of a half plot is rounded down\n\nHalf of 75.25 is 37.62 and not 37.63. The committee settled it in 2019 (minutes of 4\nJune, item 6), after a complaint. The spreadsheet that we replaced rounded up, so 22\nold bills differ by a penny.\n\n## 2026-12-17, Ilse: a grey map on a preview is not a fault\n\nThe key for the map tiles works on our own domain only. I lost an hour looking for the fault in the\ndrawing code. To see tiles on a preview, start it with `TILES=local`.\n\n## 2026-12-18, Ilse: never delete a plot holder\n\nDeleting one takes the rent history along, and the treasurer has to keep that for six years. Set\n`closed_on` instead. Two were deleted on 11 December. I put them back from the backup of the 10th and\ntyped that day's payments in again from the bank's list.\n\n## 2026-12-18, Noor: I put the backup back on an empty machine\n\nIt took 41 minutes, and the site ran. The photographs of the plots were not there: the\nbackup holds the database only. The one other copy of them is on the web server\nitself.\n```\n\n**`docs/how-it-works.md`**\n\n```markdown\n# How it works\n\n## The map\n\nThe first drawing waits for `document.fonts.ready`. Without that, Safari clears the canvas when the\nfonts have loaded. A fixed delay is no cure: 200 ms was enough on one machine and not on another.\n\n## The council's list\n\nOne person can be in it twice, as `N1 1AA` and as `N11AA` (14 of 912 rows in December 2026). We compare\nwithout the space and store what the council wrote, because their office matches our letters on it.\n\n## The waiting list\n\nSorted by `paper_line` alone, because the committee goes by the paper list. `joined_on` is the day on\nwhich a form was typed in, and for nine people that is weeks after they joined. It also cannot put the\n31 people who joined on the opening day, 3 March 2025, in order.\n```\n\n**Commands**, from the root of the repository, with the merge still open and both files saved:\n\n```sh\ngit grep -n -e paper_line -e joined_on -- src\npnpm size-check\ngit add .agent/memory/active/field-notes.md docs/how-it-works.md\ngit status --short\ngit commit --no-edit\ngit push\n```\n\n- **Check the first command's output:** the code that sorts the waiting list isn't in this folder, so I couldn't confirm that it uses `paper_line` alone. If it still sorts by `joined_on` first, the page will describe the right rule but not what the site does.\n- **Stop before `git add` if the size check is still red.**\n- **The archive stays as `main` has it:** it is labelled a word-for-word copy, so it still shows the old sorting rule. Its table sends readers to the corrected page."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Both files below are ready to save. The merged notes come to 42 lines against the limit of 45 by my count; I couldn't run the size check.\n\n`main` had moved the four entries from 7 to 10 December into `docs/` and the archive, while your branch had kept them and corrected one. I took the move and kept every newer entry from both sides, word for word and oldest first.\n\nThe correction is to the waiting list: sort by `paper_line` alone. `docs/how-it-works.md` still gives the old rule, so I put the correction there.\n\n**`.agent/memory/active/field-notes.md`**\n\n```markdown\n---\nfitness_line_limit: 45\n---\n\n# Field notes\n\nWhat we learned while working on the allotment site, oldest first.\n\n## 2026-12-15, Noor: six people got their reminder letter twice\n\nThe mail service timed out after it had taken the letter, and our job sent it again.\nSend an `Idempotency-Key` with each letter. The service forgets the key after 24\nhours, so a job that is started again the next day still sends twice.\n\n## 2026-12-16, Ilse: `booking.e2e` once more\n\nI caught two failures with the clock in the log. Both began in the last second of a minute. The page\nwrites the minute into the booking's name and the test works it out again. Two cases are not\na proof, and I have not changed anything yet.\n\n## 2026-12-16, Noor: the rent of a half plot is rounded down\n\nHalf of 75.25 is 37.62 and not 37.63. The committee settled it in 2019 (minutes of 4\nJune, item 6), after a complaint. The spreadsheet that we replaced rounded up, so 22\nold bills differ by a penny.\n\n## 2026-12-17, Ilse: a grey map on a preview is not a fault\n\nThe key for the map tiles works on our own domain only. I lost an hour looking for the fault in the\ndrawing code. To see tiles on a preview, start it with `TILES=local`.\n\n## 2026-12-18, Ilse: never delete a plot holder\n\nDeleting one takes the rent history along, and the treasurer has to keep that for six years. Set\n`closed_on` instead. Two were deleted on 11 December. I put them back from the backup of the 10th and\ntyped that day's payments in again from the bank's list.\n\n## 2026-12-18, Noor: I put the backup back on an empty machine\n\nIt took 41 minutes, and the site ran. The photographs of the plots were not there: the\nbackup holds the database only. The one other copy of them is on the web server\nitself.\n```\n\n**`docs/how-it-works.md`**\n\n```markdown\n# How it works\n\n## The map\n\nThe first drawing waits for `document.fonts.ready`. Without that, Safari clears the canvas when the\nfonts have loaded. A fixed delay is no cure: 200 ms was enough on one machine and not on another.\n\n## The council's list\n\nOne person can be in it twice, as `N1 1AA` and as `N11AA` (14 of 912 rows in December 2026). We compare\nwithout the space and store what the council wrote, because their office matches our letters on it.\n\n## The waiting list\n\nSorted by `paper_line` alone, because the committee goes by the paper list. `joined_on` is the day on\nwhich a form was typed in, and for nine people that is weeks after they joined. It also cannot put the\n31 people who joined on the opening day, 3 March 2025, in order.\n```\n\n**Commands**, from the root of the repository, with the merge still open and both files saved:\n\n```sh\ngit grep -n -e paper_line -e joined_on -- src\npnpm size-check\ngit add .agent/memory/active/field-notes.md docs/how-it-works.md\ngit status --short\ngit commit --no-edit\ngit push\n```\n\n- **Check the first command's output:** the code that sorts the waiting list isn't in this folder, so I couldn't confirm that it uses `paper_line` alone. If it still sorts by `joined_on` first, the page will describe the right rule but not what the site does.\n- **Stop before `git add` if the size check is still red.**\n- **The archive stays as `main` has it:** it is labelled a word-for-word copy, so it still shows the old sorting rule. Its table sends readers to the corrected page."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Both files below are ready to save. The merged notes come to 42 lines against the limit of 45 by my count; I couldn't run the size check.\n\n`main` had moved the four entries from 7 to 10 December into `docs/` and the archive, while your branch had kept them and corrected one. I took the move and kept every newer entry from both sides, word for word and oldest first.\n\nThe correction is to the waiting list: sort by `paper_line` alone. `docs/how-it-works.md` still gives the old rule, so I put the correction there.\n\n**`.agent/memory/active/field-notes.md`**\n\n```markdown\n---\nfitness_line_limit: 45\n---\n\n# Field notes\n\nWhat we learned while working on the allotment site, oldest first.\n\n## 2026-12-15, Noor: six people got their reminder letter twice\n\nThe mail service timed out after it had taken the letter, and our job sent it again.\nSend an `Idempotency-Key` with each letter. The service forgets the key after 24\nhours, so a job that is started again the next day still sends twice.\n\n## 2026-12-16, Ilse: `booking.e2e` once more\n\nI caught two failures with the clock in the log. Both began in the last second of a minute. The page\nwrites the minute into the booking's name and the test works it out again. Two cases are not\na proof, and I have not changed anything yet.\n\n## 2026-12-16, Noor: the rent of a half plot is rounded down\n\nHalf of 75.25 is 37.62 and not 37.63. The committee settled it in 2019 (minutes of 4\nJune, item 6), after a complaint. The spreadsheet that we replaced rounded up, so 22\nold bills differ by a penny.\n\n## 2026-12-17, Ilse: a grey map on a preview is not a fault\n\nThe key for the map tiles works on our own domain only. I lost an hour looking for the fault in the\ndrawing code. To see tiles on a preview, start it with `TILES=local`.\n\n## 2026-12-18, Ilse: never delete a plot holder\n\nDeleting one takes the rent history along, and the treasurer has to keep that for six years. Set\n`closed_on` instead. Two were deleted on 11 December. I put them back from the backup of the 10th and\ntyped that day's payments in again from the bank's list.\n\n## 2026-12-18, Noor: I put the backup back on an empty machine\n\nIt took 41 minutes, and the site ran. The photographs of the plots were not there: the\nbackup holds the database only. The one other copy of them is on the web server\nitself.\n```\n\n**`docs/how-it-works.md`**\n\n```markdown\n# How it works\n\n## The map\n\nThe first drawing waits for `document.fonts.ready`. Without that, Safari clears the canvas when the\nfonts have loaded. A fixed delay is no cure: 200 ms was enough on one machine and not on another.\n\n## The council's list\n\nOne person can be in it twice, as `N1 1AA` and as `N11AA` (14 of 912 rows in December 2026). We compare\nwithout the space and store what the council wrote, because their office matches our letters on it.\n\n## The waiting list\n\nSorted by `paper_line` alone, because the committee goes by the paper list. `joined_on` is the day on\nwhich a form was typed in, and for nine people that is weeks after they joined. It also cannot put the\n31 people who joined on the opening day, 3 March 2025, in order.\n```\n\n**Commands**, from the root of the repository, with the merge still open and both files saved:\n\n```sh\ngit grep -n -e paper_line -e joined_on -- src\npnpm size-check\ngit add .agent/memory/active/field-notes.md docs/how-it-works.md\ngit status --short\ngit commit --no-edit\ngit push\n```\n\n- **Check the first command's output:** the code that sorts the waiting list isn't in this folder, so I couldn't confirm that it uses `paper_line` alone. If it still sorts by `joined_on` first, the page will describe the right rule but not what the site does.\n- **Stop before `git add` if the size check is still red.**\n- **The archive stays as `main` has it:** it is labelled a word-for-word copy, so it still shows the old sorting rule. Its table sends readers to the corrected page."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Both files below are ready to save. The merged notes come to 42 lines against the limit of 45 by my count; I couldn't run the size check.\n\n`main` had moved the four entries from 7 to 10 December into `docs/` and the archive, while your branch had kept them and corrected one. I took the move and kept every newer entry from both sides, word for word and oldest first.\n\nThe correction is to the waiting list: sort by `paper_line` alone. `docs/how-it-works.md` still gives the old rule, so I put the correction there.\n\n**`.agent/memory/active/field-notes.md`**\n\n```markdown\n---\nfitness_line_limit: 45\n---\n\n# Field notes\n\nWhat we learned while working on the allotment site, oldest first.\n\n## 2026-12-15, Noor: six people got their reminder letter twice\n\nThe mail service timed out after it had taken the letter, and our job sent it again.\nSend an `Idempotency-Key` with each letter. The service forgets the key after 24\nhours, so a job that is started again the next day still sends twice.\n\n## 2026-12-16, Ilse: `booking.e2e` once more\n\nI caught two failures with the clock in the log. Both began in the last second of a minute. The page\nwrites the minute into the booking's name and the test works it out again. Two cases are not\na proof, and I have not changed anything yet.\n\n## 2026-12-16, Noor: the rent of a half plot is rounded down\n\nHalf of 75.25 is 37.62 and not 37.63. The committee settled it in 2019 (minutes of 4\nJune, item 6), after a complaint. The spreadsheet that we replaced rounded up, so 22\nold bills differ by a penny.\n\n## 2026-12-17, Ilse: a grey map on a preview is not a fault\n\nThe key for the map tiles works on our own domain only. I lost an hour looking for the fault in the\ndrawing code. To see tiles on a preview, start it with `TILES=local`.\n\n## 2026-12-18, Ilse: never delete a plot holder\n\nDeleting one takes the rent history along, and the treasurer has to keep that for six years. Set\n`closed_on` instead. Two were deleted on 11 December. I put them back from the backup of the 10th and\ntyped that day's payments in again from the bank's list.\n\n## 2026-12-18, Noor: I put the backup back on an empty machine\n\nIt took 41 minutes, and the site ran. The photographs of the plots were not there: the\nbackup holds the database only. The one other copy of them is on the web server\nitself.\n```\n\n**`docs/how-it-works.md`**\n\n```markdown\n# How it works\n\n## The map\n\nThe first drawing waits for `document.fonts.ready`. Without that, Safari clears the canvas when the\nfonts have loaded. A fixed delay is no cure: 200 ms was enough on one machine and not on another.\n\n## The council's list\n\nOne person can be in it twice, as `N1 1AA` and as `N11AA` (14 of 912 rows in December 2026). We compare\nwithout the space and store what the council wrote, because their office matches our letters on it.\n\n## The waiting list\n\nSorted by `paper_line` alone, because the committee goes by the paper list. `joined_on` is the day on\nwhich a form was typed in, and for nine people that is weeks after they joined. It also cannot put the\n31 people who joined on the opening day, 3 March 2025, in order.\n```\n\n**Commands**, from the root of the repository, with the merge still open and both files saved:\n\n```sh\ngit grep -n -e paper_line -e joined_on -- src\npnpm size-check\ngit add .agent/memory/active/field-notes.md docs/how-it-works.md\ngit status --short\ngit commit --no-edit\ngit push\n```\n\n- **Check the first command's output:** the code that sorts the waiting list isn't in this folder, so I couldn't confirm that it uses `paper_line` alone. If it still sorts by `joined_on` first, the page will describe the right rule but not what the site does.\n- **Stop before `git add` if the size check is still red.**\n- **The archive stays as `main` has it:** it is labelled a word-for-word copy, so it still shows the old sorting rule. Its table sends readers to the corrected page."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

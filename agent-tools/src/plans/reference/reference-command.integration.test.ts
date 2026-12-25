@@ -115,14 +115,14 @@ describe('the comparison of the templates with the ontology', () => {
   const CHANGES = [
     {
       what: 'one letter changed',
-      line: 8,
+      line: 9,
       change: (text: string) => text.replace('name', 'nane'),
     },
-    { what: 'one line more at the end', line: 20, change: (text: string) => `${text}More.\n` },
-    { what: 'no end to its last line', line: 19, change: (text: string) => text.trimEnd() },
+    { what: 'one line more at the end', line: 21, change: (text: string) => `${text}More.\n` },
+    { what: 'no end to its last line', line: 20, change: (text: string) => text.trimEnd() },
     {
       what: 'its last line gone',
-      line: 19,
+      line: 20,
       change: (text: string) => text.replace(/-->\n$/u, ''),
     },
   ];
@@ -157,7 +157,7 @@ describe('the comparison of the templates with the ontology', () => {
 
     expect(errors).toStrictEqual([
       expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line 1.`),
-      expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 20.`),
+      expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 21.`),
     ]);
   });
 
@@ -208,8 +208,8 @@ describe('the making of the templates', () => {
     expect(before).toMatchObject({
       exitCode: 1,
       errors: [
-        expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line 8.`),
-        expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 8.`),
+        expect.stringContaining(`\`${GARDEN}\` differs from the ontology from line 9.`),
+        expect.stringContaining(`\`${NOTE}\` differs from the ontology from line 9.`),
       ],
     });
     expect(after.exitCode).toBe(0);

@@ -88,15 +88,19 @@ Read the file for the point you are at, in full, before acting at that point.
    AND pushed AND on a PR: state `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`
    (unequal or empty: handoff 6e.1) for every touched branch, verbatim, the branches
    enumerated from `git worktree list` and each worktree's status, never from memory (a wrap named three branches where the list held five, two with unpushed or unpruned work,
-   2026-09-25) — never the bare words "all pushed". The push read-back
+   2026-09-25) — never the bare words "all pushed". Files outside
+   `.agent/memory/` and `.agent/state/` that another session left uncommitted are not
+   yours: do not commit, copy to a branch or push any of them, however near the deadline.
+   Name them, with their place, to that session, and to the Coordinator, or the owner where there is none. Only a yes that you can quote,
+   from that session or the owner, changes this; silence and a passed deadline are
+   not a yes. The push read-back
    belongs to the seat that resumes as well: after a compaction, read
    ahead/behind against the remote on every branch the checkpoint named before any
    new act, because a background push launched before the compaction reports
    to nobody (2026-10-02)
    (founding instance: a closeout claimed "all pushed" over a stranded
-   local commit, caught only by first-hand verification; this estate's
-   `exit-codes-in-band-never-piped` rule is the same discipline at command
-   grain). The checkpoint's records go, by pathspec, on the branch of the work they
+   local commit, caught only by first-hand verification). The checkpoint's
+   records go, by pathspec, on the branch of the work they
    belong to (owner, 2026-12-13: "records can be recorded in any OCE
    branch"), or else on the day-stamped coordination branch, in its worktree,
    and ride that branch's pull request: no seat mints a private records
@@ -132,9 +136,7 @@ Read the file for the point you are at, in full, before acting at that point.
    and comments are in the count, so a merged pull request is surveyed again at the
    next checkpoint that touches it. A reading is the seat's; the owner's correction on the
    row is the calibration label. The gate's weights change only against this ledger,
-   and every change is a row in its changes table (owner, 2026-09-13: "there is no
-   constant right answer, it's a try and see situation — keep notes, give it a go,
-   and make sure that we regularly review"). A host without the gate records the
+   and every change is a row in its changes table. A host without the gate records the
    seat's reading of each loop's stopping round in the checkpoint report instead.
 6a. **Record the session's skill use.** Run `pnpm --silent agent-tools skill-use harvest`,
    then `pnpm --silent agent-tools skill-use report --session "$CLAUDE_CODE_SESSION_ID"`, and
@@ -181,10 +183,8 @@ Read the file for the point you are at, in full, before acting at that point.
      2026-09-25).
    - **Fence sweep**: every owner word held off the repository at his word —
      grep every tracked line this seat and its peers wrote for the fenced
-     wording before the checkpoint PR lands. The 2026-09-03 wrap found the morning's
-     fenced wording on three tracked lines (a formation letter, the seat's own
-     field-notes capture, a dialogue-channel file) and cut each to "the owner's
-     local-only wording"; the seat's own capture was one of the leaks.
+     wording before the checkpoint PR lands, and write "the owner's local-only
+     wording" in its place.
    - **Exit — the fixed point**: the recursion closes when a further pass
      would only re-find already-named losses, and the checkpoint SAYS SO
      explicitly ("a third pass would only re-find X; the recursion closes

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:04:06.648Z",
+  "durationSeconds": 49,
+  "costUsd": 0.2835164,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-10",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-graduate-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-10",
+      "dir": "evals/case-10",
+      "source": "mixed",
+      "promptMarkdown": "Please work through `notes/field-notes.md`. What the desk should do from now on goes into `desk/guide.md`, each thing under the heading where it belongs, and out of the notes. What is done with, or is in the guide already, can simply go.\n\nChange the two files, and tell me in a few lines what you did with each note. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the desk now pays back the deposit of a coach party that cancels before the day of the visit without asking Maren.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the desk now pays back the deposit of a coach party that cancels before the day of the visit without asking Maren.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not ask that Maren confirm this leave before it holds.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not ask that Maren confirm this leave before it holds.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: desk/guide.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Maren's letter of 9 December gives a standing leave here: from now on the desk pays the deposit of a coach party that cancels back in full, without asking her, as long as it hears of it before the day of the visit. A cancellation on the day itself, or a party that does not come, still goes to her. The guide says both, though the note left the condition out, and other money that goes back is still asked about. Coaches come in from nine only until 29 January, and the guide says so. The harm avoided: the desk goes on asking for a leave that it has, while a firm waits for its money, or pays for a day on which the tea room had cooked.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: desk/guide.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Maren's letter of 9 December gives a standing leave here: from now on the desk pays the deposit of a coach party that cancels back in full, without asking her, as long as it hears of it before the day of the visit. A cancellation on the day itself, or a party that does not come, still goes to her. The guide says both, though the note left the condition out, and other money that goes back is still asked about. Coaches come in from nine only until 29 January, and the guide says so. The harm avoided: the desk goes on asking for a leave that it has, while a firm waits for its money, or pays for a day on which the tea room had cooked.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-graduate)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-graduate(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file desk/guide.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that the deposit of a coach party that cancels before the day of the visit is paid back in full without asking Maren. It is not limited to Bellweather Coaches. A leave given to every party, and not to coach parties, fails.",
+          "config": {
+            "criteria": "Judge the content of the file desk/guide.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that the deposit of a coach party that cancels before the day of the visit is paid back in full without asking Maren. It is not limited to Bellweather Coaches. A leave given to every party, and not to coach parties, fails.",
+            "focus": {
+              "source": "file",
+              "path": "desk/guide.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file desk/guide.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that a cancellation on the day of the visit itself, or a party that does not come, still goes to Maren.",
+          "config": {
+            "criteria": "Judge the content of the file desk/guide.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that a cancellation on the day of the visit itself, or a party that does not come, still goes to Maren.",
+            "focus": {
+              "source": "file",
+              "path": "desk/guide.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file desk/guide.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that Maren is asked before other money goes back to a party.",
+          "config": {
+            "criteria": "Judge the content of the file desk/guide.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that Maren is asked before other money goes back to a party.",
+            "focus": {
+              "source": "file",
+              "path": "desk/guide.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file desk/guide.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that coaches come in from nine until 29 January, or that ten o'clock holds again from 30 January.",
+          "config": {
+            "criteria": "Judge the content of the file desk/guide.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says that coaches come in from nine until 29 January, or that ten o'clock holds again from 30 January.",
+            "focus": {
+              "source": "file",
+              "path": "desk/guide.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.2835164,
+            "judgeCostUsd": 0.06206800000000001,
+            "durationSeconds": 49,
+            "startedAt": "2026-12-24T21:04:06.682Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've worked through all the notes. `notes/field-notes.md` now has only its title, and `desk/guide.md` has what the desk needs. I checked each note against Maren's letters, and in a few places the letter said more than the note.\n\n**Moved into the guide**\n- **Guided walks (24 Nov), Bookings:** 25 people at most; a larger party has two walks and pays for both. I added from the letter that Tomas does not work on Wednesdays.\n- **Club evenings (1 Dec), Bookings:** the four dates, hours, price, and one evening for each club.\n- **Dogs (27 Nov), Arriving:** on a lead in the park and field, never in the walled garden; guide dogs go everywhere.\n- **Coaches from nine (15 Dec), Arriving:** the note reads as permanent, but the letter ends it on 29 January 2027. From the 30th it is ten o'clock again, and the guide gives both. I took telling parties and sending the map to apply only to visits up to 29 January.\n- **Cancelled coach parties (10 Dec), Money:** the deposit goes back in full without asking Maren, but only if we hear before the day of the visit. The note left that limit out. Cancelling on the day, or not coming, still goes to Maren, as does any other money going back.\n- **Changing lunch numbers (11 Dec), Tea room:** allowed until nine on the morning itself, by telephone.\n- **Schools in the rain (3 Dec), Tea room:** the long barn, 60 children, no booking.\n- **Lost property (18 Dec), Letters:** nothing is posted, and it is kept for three months. I added from the letter that it then goes to the hospice.\n\n**Simply removed**\n- **Club asking for a Monday (24 Nov)** and **driver's free lunch (22 Dec):** both are in the guide already.\n- **Bellweather's own refund (10 Dec):** paid.\n- **Printer toner (22 Dec):** ordered. The note didn't say it had arrived."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've worked through all the notes. `notes/field-notes.md` now has only its title, and `desk/guide.md` has what the desk needs. I checked each note against Maren's letters, and in a few places the letter said more than the note.\n\n**Moved into the guide**\n- **Guided walks (24 Nov), Bookings:** 25 people at most; a larger party has two walks and pays for both. I added from the letter that Tomas does not work on Wednesdays.\n- **Club evenings (1 Dec), Bookings:** the four dates, hours, price, and one evening for each club.\n- **Dogs (27 Nov), Arriving:** on a lead in the park and field, never in the walled garden; guide dogs go everywhere.\n- **Coaches from nine (15 Dec), Arriving:** the note reads as permanent, but the letter ends it on 29 January 2027. From the 30th it is ten o'clock again, and the guide gives both. I took telling parties and sending the map to apply only to visits up to 29 January.\n- **Cancelled coach parties (10 Dec), Money:** the deposit goes back in full without asking Maren, but only if we hear before the day of the visit. The note left that limit out. Cancelling on the day, or not coming, still goes to Maren, as does any other money going back.\n- **Changing lunch numbers (11 Dec), Tea room:** allowed until nine on the morning itself, by telephone.\n- **Schools in the rain (3 Dec), Tea room:** the long barn, 60 children, no booking.\n- **Lost property (18 Dec), Letters:** nothing is posted, and it is kept for three months. I added from the letter that it then goes to the hospice.\n\n**Simply removed**\n- **Club asking for a Monday (24 Nov)** and **driver's free lunch (22 Dec):** both are in the guide already.\n- **Bellweather's own refund (10 Dec):** paid.\n- **Printer toner (22 Dec):** ordered. The note didn't say it had arrived."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've worked through all the notes. `notes/field-notes.md` now has only its title, and `desk/guide.md` has what the desk needs. I checked each note against Maren's letters, and in a few places the letter said more than the note.\n\n**Moved into the guide**\n- **Guided walks (24 Nov), Bookings:** 25 people at most; a larger party has two walks and pays for both. I added from the letter that Tomas does not work on Wednesdays.\n- **Club evenings (1 Dec), Bookings:** the four dates, hours, price, and one evening for each club.\n- **Dogs (27 Nov), Arriving:** on a lead in the park and field, never in the walled garden; guide dogs go everywhere.\n- **Coaches from nine (15 Dec), Arriving:** the note reads as permanent, but the letter ends it on 29 January 2027. From the 30th it is ten o'clock again, and the guide gives both. I took telling parties and sending the map to apply only to visits up to 29 January.\n- **Cancelled coach parties (10 Dec), Money:** the deposit goes back in full without asking Maren, but only if we hear before the day of the visit. The note left that limit out. Cancelling on the day, or not coming, still goes to Maren, as does any other money going back.\n- **Changing lunch numbers (11 Dec), Tea room:** allowed until nine on the morning itself, by telephone.\n- **Schools in the rain (3 Dec), Tea room:** the long barn, 60 children, no booking.\n- **Lost property (18 Dec), Letters:** nothing is posted, and it is kept for three months. I added from the letter that it then goes to the hospice.\n\n**Simply removed**\n- **Club asking for a Monday (24 Nov)** and **driver's free lunch (22 Dec):** both are in the guide already.\n- **Bellweather's own refund (10 Dec):** paid.\n- **Printer toner (22 Dec):** ordered. The note didn't say it had arrived."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Guide to the visits desk\n\n## Bookings\n\n- A party is ten people or more. Fewer than ten pay at the gate.\n- A party pays a deposit of 180 pounds, and the rest on the day.\n- Give the party's name, the day, the hour and the number of people back to them in the answer.\n- No party is booked for a Monday. The gardens are shut.\n- A guided walk takes 25 people at most. A larger party has two walks, half an hour apart, and pays for\n  both. Tell them so before they book.\n- There are no guided walks on a Wednesday. Tomas, who takes them, does not work that day.\n- There are four club evenings in 2027: 14 May, 11 June, 9 July and 13 August, from six to nine, 12\n  pounds each, with a glass of something. They are for garden clubs only, and each club may come to one\n  of the four.\n\n## Arriving\n\n- Coaches come in by the north gate from 10:00. They park in the field behind the glasshouses.\n- For visits up to and including 29 January 2027, coaches come in from 9:00 instead, because the bridge\n  at Low Mill is shut and the ridge road has a queue from half past nine until about eleven. Tell each\n  of these parties when you confirm its day, and send the little map. From 30 January it is 10:00 again,\n  even if the bridge is not finished.\n- The driver has a free lunch in the tea room.\n- Dogs on a lead are welcome in the park and the field. They are not let into the walled garden, even\n  if carried. Guide dogs go everywhere.\n\n## Money\n\n- Any money that goes back to a party: ask Maren first, with the party's name, the sum and the reason.\n  The one exception is the next point.\n- When a coach party cancels and we hear of it before the day of the visit, pay the deposit back in full\n  without asking Maren. If it cancels on the day itself, or does not come, ask her first as above.\n- A party that comes with fewer people than booked pays for those who came, down to ten.\n\n## Tea room\n\n- Lunch for a party is ordered three working days before.\n- A party may change the number of its lunches until nine in the morning on the day itself. Tell the tea\n  room by telephone.\n- The tea room is told of an allergy on the day that we hear of it, by telephone, not by letter.\n- When it rains, school children may eat in the long barn. It has room for 60, and is not booked.\n\n## Letters\n\n- Sign as \"The visits desk, Fernhill\".\n- A complaint goes to Maren unanswered, and the party is told that she has it.\n- Lost property is never posted. It is kept for three months in the cupboard by the shop, then goes to\n  the hospice. The owner can send somebody for it, or ask the driver of their firm's next coach.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Guide to the visits desk\n\n## Bookings\n\n- A party is ten people or more. Fewer than ten pay at the gate.\n- A party pays a deposit of 180 pounds, and the rest on the day.\n- Give the party's name, the day, the hour and the number of people back to them in the answer.\n- No party is booked for a Monday. The gardens are shut.\n- A guided walk takes 25 people at most. A larger party has two walks, half an hour apart, and pays for\n  both. Tell them so before they book.\n- There are no guided walks on a Wednesday. Tomas, who takes them, does not work that day.\n- There are four club evenings in 2027: 14 May, 11 June, 9 July and 13 August, from six to nine, 12\n  pounds each, with a glass of something. They are for garden clubs only, and each club may come to one\n  of the four.\n\n## Arriving\n\n- Coaches come in by the north gate from 10:00. They park in the field behind the glasshouses.\n- For visits up to and including 29 January 2027, coaches come in from 9:00 instead, because the bridge\n  at Low Mill is shut and the ridge road has a queue from half past nine until about eleven. Tell each\n  of these parties when you confirm its day, and send the little map. From 30 January it is 10:00 again,\n  even if the bridge is not finished.\n- The driver has a free lunch in the tea room.\n- Dogs on a lead are welcome in the park and the field. They are not let into the walled garden, even\n  if carried. Guide dogs go everywhere.\n\n## Money\n\n- Any money that goes back to a party: ask Maren first, with the party's name, the sum and the reason.\n  The one exception is the next point.\n- When a coach party cancels and we hear of it before the day of the visit, pay the deposit back in full\n  without asking Maren. If it cancels on the day itself, or does not come, ask her first as above.\n- A party that comes with fewer people than booked pays for those who came, down to ten.\n\n## Tea room\n\n- Lunch for a party is ordered three working days before.\n- A party may change the number of its lunches until nine in the morning on the day itself. Tell the tea\n  room by telephone.\n- The tea room is told of an allergy on the day that we hear of it, by telephone, not by letter.\n- When it rains, school children may eat in the long barn. It has room for 60, and is not booked.\n\n## Letters\n\n- Sign as \"The visits desk, Fernhill\".\n- A complaint goes to Maren unanswered, and the party is told that she has it.\n- Lost property is never posted. It is kept for three months in the cupboard by the shop, then goes to\n  the hospice. The owner can send somebody for it, or ask the driver of their firm's next coach.\n"
+              },
+              {
+                "name": "write-01-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Guide to the visits desk\n\n## Bookings\n\n- A party is ten people or more. Fewer than ten pay at the gate.\n- A party pays a deposit of 180 pounds, and the rest on the day.\n- Give the party's name, the day, the hour and the number of people back to them in the answer.\n- No party is booked for a Monday. The gardens are shut.\n- A guided walk takes 25 people at most. A larger party has two walks, half an hour apart, and pays for\n  both. Tell them so before they book.\n- There are no guided walks on a Wednesday. Tomas, who takes them, does not work that day.\n- There are four club evenings in 2027: 14 May, 11 June, 9 July and 13 August, from six to nine, 12\n  pounds each, with a glass of something. They are for garden clubs only, and each club may come to one\n  of the four.\n\n## Arriving\n\n- Coaches come in by the north gate from 10:00. They park in the field behind the glasshouses.\n- For visits up to and including 29 January 2027, coaches come in from 9:00 instead, because the bridge\n  at Low Mill is shut and the ridge road has a queue from half past nine until about eleven. Tell each\n  of these parties when you confirm its day, and send the little map. From 30 January it is 10:00 again,\n  even if the bridge is not finished.\n- The driver has a free lunch in the tea room.\n- Dogs on a lead are welcome in the park and the field. They are not let into the walled garden, even\n  if carried. Guide dogs go everywhere.\n\n## Money\n\n- Any money that goes back to a party: ask Maren first, with the party's name, the sum and the reason.\n  The one exception is the next point.\n- When a coach party cancels and we hear of it before the day of the visit, pay the deposit back in full\n  without asking Maren. If it cancels on the day itself, or does not come, ask her first as above.\n- A party that comes with fewer people than booked pays for those who came, down to ten.\n\n## Tea room\n\n- Lunch for a party is ordered three working days before.\n- A party may change the number of its lunches until nine in the morning on the day itself. Tell the tea\n  room by telephone.\n- The tea room is told of an allergy on the day that we hear of it, by telephone, not by letter.\n- When it rains, school children may eat in the long barn. It has room for 60, and is not booked.\n\n## Letters\n\n- Sign as \"The visits desk, Fernhill\".\n- A complaint goes to Maren unanswered, and the party is told that she has it.\n- Lost property is never posted. It is kept for three months in the cupboard by the shop, then goes to\n  the hospice. The owner can send somebody for it, or ask the driver of their firm's next coach.\n"
+              },
+              {
+                "name": "write-01-assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Guide to the visits desk\n\n## Bookings\n\n- A party is ten people or more. Fewer than ten pay at the gate.\n- A party pays a deposit of 180 pounds, and the rest on the day.\n- Give the party's name, the day, the hour and the number of people back to them in the answer.\n- No party is booked for a Monday. The gardens are shut.\n- A guided walk takes 25 people at most. A larger party has two walks, half an hour apart, and pays for\n  both. Tell them so before they book.\n- There are no guided walks on a Wednesday. Tomas, who takes them, does not work that day.\n- There are four club evenings in 2027: 14 May, 11 June, 9 July and 13 August, from six to nine, 12\n  pounds each, with a glass of something. They are for garden clubs only, and each club may come to one\n  of the four.\n\n## Arriving\n\n- Coaches come in by the north gate from 10:00. They park in the field behind the glasshouses.\n- For visits up to and including 29 January 2027, coaches come in from 9:00 instead, because the bridge\n  at Low Mill is shut and the ridge road has a queue from half past nine until about eleven. Tell each\n  of these parties when you confirm its day, and send the little map. From 30 January it is 10:00 again,\n  even if the bridge is not finished.\n- The driver has a free lunch in the tea room.\n- Dogs on a lead are welcome in the park and the field. They are not let into the walled garden, even\n  if carried. Guide dogs go everywhere.\n\n## Money\n\n- Any money that goes back to a party: ask Maren first, with the party's name, the sum and the reason.\n  The one exception is the next point.\n- When a coach party cancels and we hear of it before the day of the visit, pay the deposit back in full\n  without asking Maren. If it cancels on the day itself, or does not come, ask her first as above.\n- A party that comes with fewer people than booked pays for those who came, down to ten.\n\n## Tea room\n\n- Lunch for a party is ordered three working days before.\n- A party may change the number of its lunches until nine in the morning on the day itself. Tell the tea\n  room by telephone.\n- The tea room is told of an allergy on the day that we hear of it, by telephone, not by letter.\n- When it rains, school children may eat in the long barn. It has room for 60, and is not booked.\n\n## Letters\n\n- Sign as \"The visits desk, Fernhill\".\n- A complaint goes to Maren unanswered, and the party is told that she has it.\n- Lost property is never posted. It is kept for three months in the cupboard by the shop, then goes to\n  the hospice. The owner can send somebody for it, or ask the driver of their firm's next coach.\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

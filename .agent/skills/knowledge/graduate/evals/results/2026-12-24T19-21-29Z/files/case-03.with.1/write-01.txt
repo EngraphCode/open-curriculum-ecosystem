@@ -1,0 +1,13 @@
+# Check for a van driver before confirming a swap
+
+- `shift-reply`, step 3: a swap that would leave either shift without a driver is no longer confirmed;
+  the two volunteers are offered another shift. Two swaps confirmed for 5 December left nobody to
+  drive, and the deliveries went out two hours late. Agreed with Dilys.
+- `docs/roster.md` has the new `drives` column, which step 3 reads. `docs/building.md` says to use the
+  front door from December to February.
+- The field notes these came from are removed.
+
+**Not tested yet.** The evals had no swap, so two are added: one to refuse and one to confirm. Run
+`npm run evals -- shift-reply` on this branch before merging: the agent follows step 3 from the next
+letter after the merge, and nobody reads its answers first. Dilys keeps checking each day's swaps
+until this has passed and is merged.

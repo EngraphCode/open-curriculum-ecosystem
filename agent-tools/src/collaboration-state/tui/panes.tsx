@@ -1,7 +1,7 @@
 import { Box, Text } from 'ink';
 
 import { type CollaborationTuiSnapshot } from './snapshot.js';
-import { type TuiAgentEntry, type TuiMainEntry, type TuiQueueEntry } from './entry-types.js';
+import { type TuiAgentEntry, type TuiMainEntry } from './entry-types.js';
 
 const VISIBLE_ROWS = 6;
 type StatusTone = 'active' | 'success' | 'warning' | 'danger' | 'muted';
@@ -37,24 +37,6 @@ export function AgentsPane({
         <EmptyState>No agent activity.</EmptyState>
       ) : (
         entries.map(renderAgentEntry)
-      )}
-    </Panel>
-  );
-}
-
-export function QueuePane({
-  entries,
-  active,
-}: {
-  readonly entries: readonly TuiQueueEntry[];
-  readonly active: boolean;
-}): React.JSX.Element {
-  return (
-    <Panel title={paneTitle('Commit queue', active)}>
-      {entries.length === 0 ? (
-        <EmptyState>No queue entries.</EmptyState>
-      ) : (
-        entries.map(renderQueueEntry)
       )}
     </Panel>
   );
@@ -106,24 +88,11 @@ function renderAgentEntry(entry: TuiAgentEntry): React.JSX.Element {
         {entry.routing_key}
       </OakText>
       <OakText dimColor>
-        claims {entry.claim_count} queue {entry.queue_count} closed {entry.closed_claim_count}
+        claims {entry.claim_count} closed {entry.closed_claim_count}
       </OakText>
       {entry.latest_intent === undefined ? null : (
         <OakText>{truncate(entry.latest_intent)}</OakText>
       )}
-    </Box>
-  );
-}
-
-function renderQueueEntry(entry: TuiQueueEntry): React.JSX.Element {
-  return (
-    <Box key={entry.intent_id} flexDirection="column">
-      <OakText>
-        <StatusBadge tone={queueTone(entry)}>{entry.status}</StatusBadge> {entry.commit_subject}
-      </OakText>
-      <OakText dimColor>
-        {entry.phase} expires {entry.expires_at}
-      </OakText>
     </Box>
   );
 }
@@ -158,17 +127,6 @@ function agentTone(entry: TuiAgentEntry): StatusTone {
     return 'success';
   }
   if (entry.visibility_status === 'stale') {
-    return 'warning';
-  }
-
-  return 'muted';
-}
-
-function queueTone(entry: TuiQueueEntry): StatusTone {
-  if (entry.status === 'active') {
-    return 'success';
-  }
-  if (entry.status === 'expired') {
     return 'warning';
   }
 

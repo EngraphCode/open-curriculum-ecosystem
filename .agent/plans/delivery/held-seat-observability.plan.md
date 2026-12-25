@@ -1,7 +1,7 @@
 ---
 id: held-seat-observability
 node_type: delivery
-name: "The statusline shows whether the human engineer is here, and which sessions need them"
+name: 'The statusline shows whether the human engineer is here, and which sessions need them'
 overview: >-
   One command says whether the human engineer is at the computer, and every
   session's statusline shows that answer and names the sessions that need them.
@@ -54,7 +54,7 @@ Typed by them the same day, and relayed:
 - "if you try and get my attention and I don't respond, then after say ten
   minutes assume I am not present".
 
-The six rules below are ours, made from those words. The Lead's mark and
+The five rules below are ours, made from those words. The Lead's mark and
 "finished" are in
 [`seat-register-liveness-separation`](seat-register-liveness-separation.plan.md).
 
@@ -81,8 +81,9 @@ when they are here.
 Claude Code keeps one small file for each running session, `<pid>.json` in its
 `sessions` folder. Each reader opens those files itself, about ten of them. No
 program is started while nobody waits, no window asks for the others, and
-nothing is shared or locked. The fields used are `pid`, `procStart`, `sessionId`, `name`,
-`status`, `statusUpdatedAt`, `waitingFor` and `promptedAt`.
+nothing is shared or locked. The fields used are `pid`, `procStart`,
+`sessionId`, `name`, `status`, `statusUpdatedAt`, `waitingFor`, `startedAt` and
+`promptedAt`.
 
 **What was observed on 2026-12-24.** For ten sessions read at one moment, the
 files and `claude agents --json` gave the same status and the same reason, one
@@ -92,7 +93,10 @@ such a prompt shows on the session that started the agent, and
 sessions that had a `promptedAt`, it was within ten seconds of the last message
 typed there. The other three had had, since they started, only messages from
 other sessions and reports from their own tasks. So `promptedAt` says when a
-person last wrote to a session.
+person last wrote to a session. Later that day, under Claude Code 2.1.358, two
+sessions had the status `shell`, each with a shell command that it had started in
+the background still running after its turn had ended, so `shell` is a known
+status that waits for nobody, as `busy` and `idle` are.
 
 **A file's age is not a fault.** `updatedAt` changes with the status, not on a
 timer: one session had been `busy` for over three hours with a file as old as
@@ -106,78 +110,95 @@ facts, at about 0.14 s a call, with one window asking for the rest.
 **A process number can be used again.** A window that dies while it waits may
 leave its file, and another program may get its number. So a file counts only if
 the process with that number is the one that wrote it: its start, as
-`ps -o lstart=` prints it, is the file's `procStart`. The two were the same, to
-the letter, for the five sessions compared. They were compared when local time
-was UTC, so which of the two the file uses is not known, and a match in either
-counts. This is looked up only for a session about to be named, or counted by
-rule 4. It took about 0.01 s, and costs nothing while nobody waits.
+`ps -o lstart=` prints it in UTC, is the file's `procStart`. The two were the
+same, to the letter, for the eight sessions compared, and a session started with
+another time zone wrote UTC too. This is looked up only for a session about to
+be named, or counted by rule 3. It took about 0.01 s, and costs nothing while
+nobody waits.
 
 **When it cannot be told.** A file whose process has ended is ignored. The
 answer is "cannot tell" if the folder cannot be read; if the reading session's
 own file is not in it; if a start has to be looked up and cannot be; or if the
 file of a running process cannot be parsed, or holds a status or a reason that
-the code does not know. A file that fails to parse is read once more first,
-since it may be half written. "Cannot tell" is always shown, and never shown as
-nobody waiting.
+the code does not know. A session that has just started has no status in its
+file yet: that is no fault for a minute, and "cannot tell" after it. A
+`claude -p` run was watched for 69 seconds: its status came 56 ms after its file
+and stayed. No session of another kind was running to be looked at. A file that
+fails to parse is read once more first, since it may be half written. "Cannot
+tell" is always shown, and never shown as nobody waiting.
 
 ### Step 1a: which sessions need them
 
-`needs you:` and the names of the sessions that are `waiting` for
-`input needed` or `permission prompt`, on a line of its own above the rest, in
-every window. `dialog open` is not named, since it may be a menu that they
-opened themselves. A name ends at its first bracket; a session with no name
-shows the first six characters of its id; control characters are removed,
-since names reach the terminal. All sessions on the computer count, not only
-this repository's. With nobody waiting there is no line. When it cannot be told,
-the line says `needs you: ?`.
+`needs you:` and the names of the sessions that are `waiting` for a person, with
+the reason `input needed`, `permission prompt`, `sandbox request` or
+`worker request`, on a line of its own above the rest, in every window.
+`dialog open` is not named, since it may be a menu that they opened themselves.
+A name ends at its first bracket; a session with no name shows the first six
+characters of its id; control characters are removed, since names reach the
+terminal. All sessions on the computer count, not only this repository's. With
+nobody waiting there is no line. When it cannot be told, the line says
+`needs you: ?`, with the names that are known after it. Claude Code cuts a line
+that is too long for the window, so names that do not fit are counted:
+`needs you: Kestrel +3`.
 
 ### Step 1b: whether the human engineer is here
 
-A new command, `presence`, prints `here`, `away` or `unknown`, and the reason.
+A new command, `pnpm agent-tools:presence`, prints `here`, `away` or `unknown`,
+and the reason.
 The first rule that matches decides:
 
 1. They said "I'm away", and have not said "I'm back" since: away.
-2. The screen is locked, or the display is asleep: away.
-3. Their latest message came by Remote Control, and no key or mouse has been
-   used here since: away. **Only if that can be told**; otherwise this rule is
-   left out, and rule 6 gives the answer after 15 minutes.
-4. Something asked for their attention more than ten minutes ago, and they have
+2. The screen is locked: away.
+3. Something asked for their attention more than ten minutes ago, and they have
    not responded: away.
-5. A key or the mouse was used here in the last 15 minutes: here.
-6. Otherwise, or if it cannot be read: away.
+4. A key or the mouse was used here in the last 15 minutes: here.
+5. Otherwise, or if it cannot be read: away.
 
 "I'm back" goes back to measuring. It does not fix "here", since that would
 lose their alerts the next time they leave.
 
-**Rules 1, 2 and 5.** `presence away` and `presence back`, run by whichever
+**Rules 1, 2 and 4.** `presence away` and `presence back`, run by whichever
 session they tell, write and remove one small file in the user's state
 directory, resolved as `resolveFrameStateDir` in `statusline-frame-store.ts`
 does. The idle time and the lock are read with `ioreg`, which needs no special
 right; one reading of each took about 0.02 s.
 
-**Rule 4** uses step 1a's reader. It takes the session that has been `waiting`
-longest for `input needed` or `permission prompt`. It matches when that wait
-began more than ten minutes ago and no session has a `promptedAt` later than
-its beginning. So it stops matching when that question is answered, when its
-window closes, or when they type to any session. No hook writes or clears
-anything. One limit is accepted, since the answer is a best guess: if they
-answer a newer card and leave the old one standing, the files do not show it,
-and the answer is `away` until they type or deal with the old one. If the files
-cannot be told, rule 4 is passed over.
+**Rule 3** uses step 1a's reader. It takes the session that has been `waiting`
+longest for a person, by the four reasons that step 1a names. It matches when
+that wait began more than ten minutes ago and no session has a `promptedAt`
+later than its beginning. So it stops matching when that question is answered,
+when its window closes, or when they type to any session. No hook writes or
+clears anything. One limit is accepted, since the answer is a best guess: if
+they answer a newer card and leave the old one standing, the files do not show
+it, and the answer is `away` until they type or deal with the old one. If the
+files cannot be told, or a `promptedAt` cannot, rule 3 is passed over. A call
+from a plain terminal has no session file of its own: for this rule, that is no
+fault.
 
-**Rule 3** may come from the same field: a `promptedAt` later than the last use
-of a key or the mouse here means that the message was typed somewhere else. It
-is built only if a message sent by Remote Control is seen to set `promptedAt`,
-and a message that waited in the queue is not mistaken for one.
+**A message by Remote Control has no rule.** In the session logs of two weeks,
+no field was found that tells such a message from one typed here. When they
+write from elsewhere, rule 4 stops matching 15 minutes after a key or the mouse
+was last used here.
 
-**On a computer that is not a Mac** the answer is `unknown`: no icon and no
-sound. `unknown` means only that. A Mac whose reading fails is `away`, by
-rule 6.
+**A sleeping display has no rule either.** Nobody has seen how it reads, and
+rule 4 stops matching after the same 15 minutes.
+
+**On a computer that is not a Mac** the answer is `unknown`, unless
+they said that they are away: no icon and no sound. `unknown` means only that.
+A Mac whose reading fails is `away`, by rule 5.
 
 **Who asks it:** the hook that plays the sound, in the local settings file; and
 every session before it opens a question card.
 
-### Step 1c: the icon and the phone
+**The sound** is one hook, on Claude Code's `Notification` event of the type
+`permission_prompt`. Tried on 2026-12-24, it fired once for a question card and
+once for a permission prompt, about six seconds after each opened, and for a
+prompt inside an agent too. It did not fire for what a rule or auto mode
+settled. It runs beside the session, so it holds nothing up. The human engineer
+puts it into their settings with `pnpm agent-tools:local-settings`, which shows
+the exact lines and asks before it writes them.
+
+### Step 1c: the icon
 
 **The icon.** `💻` for here and `🚶` for away, in the place of the team icon and
 beside the feather. If either fails in the human engineer's terminal, the words
@@ -188,12 +209,10 @@ session's own role and the registry read that only they use are deleted, with
 their tests. What is left of `statusline-session-shape.ts` is whether a rapid
 channel is live.
 
-**The phone.** Claude Code skips its push notifications for permission prompts
-and questions while the file named by `CLAUDE_CLIENT_PRESENCE_FILE` exists; its
-documentation says to create that file on arriving and delete it on leaving. At
-each redraw the statusline creates it when the answer is `here`, and removes it
-when it is not. The local settings file gains the line that names it; without
-that line, nothing is written.
+**The phone needs nothing built.** Claude Code can hold back its push
+notifications while a file says that the person is here. That file is not used:
+without it, their phone gets an alert for each card and prompt, as it did
+before, so nothing they do not hear is missed.
 
 ## What this change makes untrue
 
@@ -208,8 +227,8 @@ With step 1b:
 
 - `owner-attention-at-action-moments.md`: "presence is evidenced, never
   inferred", and the sentences under it on when to treat the owner as present.
-  They contradict the command. The edit is a Coordinator's.
-- `start-right`, the item "If they are away": it names the command.
+  They contradict the command. The edit is a Coordinator's. `start-right` is
+  left as it is, since the rule says when to ask.
 
 With step 1c:
 
@@ -234,9 +253,9 @@ After, by the holder of the roles: `start-right`'s `claims-and-identity.md` and
 Step 1a:
 
 1. **A session that waits is named.** `repo-safe`: of sessions that are `busy`,
-   `idle`, `waiting` for each of the two reasons and `waiting` for `dialog
-   open`, the line names two. A session whose process has ended is not named,
-   nor is one whose number now belongs to a process with another start. A name
+   `idle`, `shell`, `waiting` for each of the four reasons and `waiting` for
+   `dialog open`, the line names four. A session whose process has ended is not
+   named, nor is one whose number now belongs to a process with another start. A name
    with an escape character renders without it. With nobody waiting, no start is
    looked up.
 2. **Not knowing is shown.** `repo-safe`: each case under "When it cannot be
@@ -244,15 +263,17 @@ Step 1a:
 3. **It is right in use.** `owner-held`: a card opened in one session is named in
    another's statusline within 20 seconds, and gone within 20 seconds of the
    answer. The times are read from the clock and recorded on the pull request.
+   Seen on 2026-12-24 with the built statusline, under a time zone 5.5 hours from
+   UTC: two made waiting sessions, each with the start of a real process, were
+   both named, and no longer once those processes had ended.
 
 Step 1b:
 
-4. **The first matching rule decides.** `repo-safe`: unit tests of rules 1, 2, 4,
-   5 and 6, each alone, and of three pairs where the earlier must win: "I'm
+4. **The first matching rule decides.** `repo-safe`: unit tests of the five rules,
+   each alone, and of three pairs where the earlier must win: "I'm
    away" with a key just used; a locked screen with a key just used; a question
-   eleven minutes old with a key just used. Rule 3 has its test only if it is
-   built. A failed reading is `away`; another kind of computer is `unknown`.
-5. **A response ends rule 4.** `repo-safe`: with a question eleven minutes old, a
+   eleven minutes old with a key just used. A failed reading is `away`; another kind of computer is `unknown`.
+5. **A response ends rule 3.** `repo-safe`: with a question eleven minutes old, a
    `promptedAt` after its beginning gives `here`; so does the end of the wait,
    and so does the end of that session's process.
 6. **A long approved command leaves them here.** `owner-held`: a command that
@@ -269,32 +290,21 @@ Step 1c:
    render tests for here, away and unknown, in which the feather and the bell
    still render. `owner-held`: the human engineer reads both icons in their
    terminal.
-9. **The phone follows the answer.** `repo-safe`: the file is created on `here`,
-   removed on `away` and on `unknown`, and never touched without the setting.
-   `owner-held`: with the screen locked, a question reaches their phone; while
-   they are here, it does not. Recorded on the pull request.
 
 ## Todos
 
 Each is one pull request, with a budget of two review rounds.
 
-| Step | What the human engineer then sees | It waits for |
-| --- | --- | --- |
-| 1a. The "needs you" line | The names of the sessions that need them, in every window | Nothing |
-| 1b. The command, and the sound that asks it | The sound plays only when they are here, and no card is raised while they are away | 1a, for its reader of the session files; and the observations below |
-| 1c. The icon, the phone, and the five icons gone | `💻` or `🚶` in every window; alerts on the phone when away | 1b |
+| Step                                        | What the human engineer then sees                                                  | It waits for                            |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------- |
+| 1a. The "needs you" line                    | The names of the sessions that need them, in every window                          | Nothing                                 |
+| 1b. The command, and the sound that asks it | The sound plays only when they are here, and no card is raised while they are away | 1a, for its reader of the session files |
+| 1c. The icon, and the five icons gone       | `💻` or `🚶` in every window                                                       | 1b                                      |
 
-**To observe before 1b is built:**
-
-- **That `waiting` ends when a prompt is approved, and not when the approved
-  command ends.** The prompts tried so far were for commands that ended at once,
-  so they cannot tell the two apart. If it ends only with the command, rule 4
-  as written would call them away while they work, and must be changed first.
-- **That `waiting` ends when a prompt is refused.** A window that closed while
-  it waited did leave the list.
-- **How the display's sleep reads**, by reading it once while asleep.
-- **Whether a message by Remote Control sets `promptedAt`.** This decides only
-  whether rule 3 is built, and holds up nothing else.
+**Observed for 1b on 2026-12-24.** `waiting` ended within a second of a prompt's
+approval, while the approved command ran for a minute more, and within two
+seconds of a prompt's refusal and of a card's dismissal. Typing into a session
+through `tmux` or `expect` did not count as the use of a key.
 
 **Fit with work under way in the same code.** Changes to the statusline's code
 land in this order: the mend of the index lock, the logos, step 1a, step 1c. The
@@ -313,10 +323,10 @@ Spend by component, summed over every turn, for one builder and two readers.
 Plain input is under 1,000 tokens a step and is left out.
 
 | Step | Turns | Cache creation | Cache read | Output | List price |
-| --- | --- | --- | --- | --- | --- |
-| 1a | 75 | 1.3M | 11.3M | 74k | $10.24 |
-| 1b | 80 | 1.35M | 12.3M | 81k | $10.83 |
-| 1c | 75 | 1.3M | 11.3M | 74k | $10.24 |
+| ---- | ----- | -------------- | ---------- | ------ | ---------- |
+| 1a   | 75    | 1.3M           | 11.3M      | 74k    | $10.24     |
+| 1b   | 80    | 1.35M          | 12.3M      | 81k    | $10.83     |
+| 1c   | 75    | 1.3M           | 11.3M      | 74k    | $10.24     |
 
 **The price** is Anthropic's list price for Claude Opus 5.6, read on 2026-12-24
 from [its pricing page](https://platform.claude.com/docs/en/about-claude/pricing):
@@ -352,11 +362,10 @@ third review round.
   has yet read what a session's file says during either. The first session to
   see a real limit records it here; it may need little or no code.
 - **A mark for a stuck session.** By decision: it would be a guess.
-- **Which events play the sound.** That is being tested in local settings and
-  needs no plan. Step 1b gives it its answer.
-- **Key presses made by our own tools.** If they count as use of the computer,
-  the answer can be `here` too long while a session drives the screen. Rules 1,
-  2 and 4 still give `away`.
+- **Key presses made by our own tools.** Whether those of computer use and of a
+  driven browser count as use of the computer is not known. If they do, the
+  answer can be `here` too long while a session drives the screen. Rules 1, 2
+  and 3 still give `away`.
 - **A question written in ordinary text.** Nothing can detect it; sessions ask
   with a card, as the rules require.
 
@@ -364,7 +373,7 @@ third review round.
 
 - 2026-12-24, a reader of this plan, before any pull request: the hooks that
   wrote and cleared each ask would have called the human engineer away during a
-  long approved command. Taken: rule 4 reads the session files, and criterion 6
+  long approved command. Taken: rule 3 reads the session files, and criterion 6
   tests it.
 - 2026-12-24, the same reader: a process number can be used again, so a dead
   window could be named. Taken: the start is compared, and criterion 1 tests it.

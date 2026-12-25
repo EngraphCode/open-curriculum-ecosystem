@@ -103,9 +103,7 @@ See [docs/operations/sentry-cli-usage.md](../operations/sentry-cli-usage.md)
 for the full CLI usage matrix, `.sentryclirc` composition rules, auth-token
 and region gotchas, and day-to-day troubleshooting.
 
-Planned future adoptions (e.g. the Clerk CLI —
-`.agent/plans/architecture-and-infrastructure/future/clerk-cli-adoption.plan.md`)
-follow this same checklist.
+A later adoption follows this same checklist.
 
 ## Why this exists
 

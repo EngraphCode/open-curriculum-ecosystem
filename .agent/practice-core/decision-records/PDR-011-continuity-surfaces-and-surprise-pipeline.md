@@ -248,8 +248,8 @@ unit).
   ruling that every session close enters through it are unchanged. In the origin estate
   `session-handoff` is now a reference of that skill and not a skill of its own; it remains
   the programme's required continuity component. §Mid-session re-grounding no longer gives
-  the re-grounding workflow a name: the origin estate holds its `go` skill as research, at
-  the owner's word of the same date.
+  the re-grounding workflow a name: the origin estate set its `go` skill aside at the owner's
+  word of the same date, and deleted it on 2026-12-24.
 - **2026-12-24 — session-handoff commits and pushes the session's own records.** At the yes of
   the origin estate's owner, of this date, and corrected in place in §The split-loop workflow,
   which said that session-handoff must not trigger a commit or a push. The owner's words behind

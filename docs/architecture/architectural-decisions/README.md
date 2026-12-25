@@ -226,11 +226,11 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   Accepted 2026-05-10)
 - [ADR-176: Commit-Skill Advisory Orchestrator Naming](176-commit-skill-advisory-orchestrator-naming.md)
   (commit-skill remains advisory, stages by explicit pathspec, and treats
-  commit queue / index facts as coordination signals; Accepted 2026-05-11)
+  index facts as coordination signals; Accepted 2026-05-11)
 - [ADR-177: Asymmetric-Cure Enforcement for Staging](177-asymmetric-cure-enforcement-in-staging.md)
   (`git commit -- <pathspec>` may cure unstaged noise outside the intended
   bundle, but must not hide defects inside the staged boundary; Accepted
-  2026-05-11)
+  2026-05-11; superseded in part 2026-12-24, its check withdrawn with the commit queue)
 - [ADR-178: Agent-Tools Build Isolation](178-agent-tools-build-isolation.md)
   (`agent-tools` is consumed as built `dist/`, not via hidden source-on-each-
   invocation runtime compilation; Accepted 2026-05-11)
@@ -423,14 +423,16 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   §Source Format in part; Claude Design is a first-class team surface with a bidirectional
   design-sync discipline; class-library-first consumption; Base UI default for new hard
   widgets with React Aria scoped to date/locale and Ark UI for non-React; an owned React
-  component tier in a separate downstream binding package seeded from studio-source, the
-  second-consumer trigger governing app-widget graduation into it; staged atomic
+  component tier in a separate downstream binding package seeded from studio-source. App
+  widgets may graduate into it on their design merits, and a second app that needs one
+  makes that due; staged atomic
   token-source convergence;
   per-file-class licensing manifest for Oak marks; Proposed 2026-07-19; amended 2026-07-19
   §2 — overlay completeness model and colour-value grammar, evidence-driven; Accepted
   2026-07-20 by owner in-session ratification, with Stage A and the PR3 validation layer
   merged; amended 2026-07-23 §3/§4 — the owned component tier, and §4's graph corrected
-  to ADR-041's sibling-inputs shape)
+  to ADR-041's sibling-inputs shape; amended 2026-12-24 §3 — when an app widget moves to
+  the shared home)
 - [ADR-214: ARC-colour statusline infrastructure](214-arc-colour-statusline-infrastructure.md)
   (the ARC channel grammar is the canonical schema authority for the shared rapid-comms
   corpus; feather colour is a projection of recorded channel content; grammar obligations

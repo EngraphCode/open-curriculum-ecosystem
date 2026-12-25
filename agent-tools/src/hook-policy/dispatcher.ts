@@ -1,3 +1,4 @@
+import { closedRepositoriesOf, type ClosedRepositories } from './closed-repositories.js';
 import type { PolicyDecision } from './evaluate.js';
 import { parseHookInput, readStreamText } from './hook-input.js';
 import { POLICY_URL, REPO_ROOT } from './policy-loader.js';
@@ -8,6 +9,7 @@ import {
   REQUEST_READ_BUDGET,
 } from './prior-content-read.js';
 import { primaryCheckoutOf, type PrimaryCheckout } from './primary-checkout.js';
+import { protectedFileTest, type FindProtected } from './protected-files.js';
 import { otherRepositoryTest } from './repository-identity.js';
 import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
 
@@ -29,8 +31,8 @@ import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
  * Per-request context handed to the matched route's evaluation: the parsed
  * payload, the injected policy sections (which win over the snapshot), the
  * memoised snapshot accessor for un-injected sections, the prior-content
- * reader for Write payloads, the test for a file in another repository, and the
- * clone's primary checkout.
+ * reader for Write payloads, the tests for a file in another repository and for one
+ * that no subagent changes, the clone's primary checkout, and the repositories it closes for writes.
  */
 export interface PolicyRouteContext {
   /** The parsed hook stdin payload. */
@@ -47,8 +49,12 @@ export interface PolicyRouteContext {
   readonly readPriorContent: (filePath: string) => string | null;
   /** Whether an absolute path lies in a git repository other than the session's (disk by default). */
   readonly isInOtherRepository: (filePath: string) => boolean;
+  /** What the list of files that no subagent changes holds against an act (disk by default). */
+  readonly findProtected: FindProtected;
   /** The clone's primary checkout, whose branch the bash route keeps (disk by default). */
   readonly primaryCheckout: PrimaryCheckout;
+  /** The repositories that the clone closes for writes (disk by default). */
+  readonly closedRepositories: ClosedRepositories;
 }
 
 /**
@@ -97,7 +103,9 @@ export interface RunPreToolUseDispatchOptions {
   readonly scopedBlocks?: readonly ScopedContentBlockGroup[];
   readonly readPriorContent?: (filePath: string) => string | null;
   readonly isInOtherRepository?: (filePath: string) => boolean;
+  readonly findProtected?: FindProtected;
   readonly primaryCheckout?: PrimaryCheckout;
+  readonly closedRepositories?: ClosedRepositories;
   readonly loadSnapshot?: (policyUrl: URL) => Promise<PolicySnapshot>;
 }
 
@@ -123,7 +131,9 @@ function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
     readPriorContent:
       options.readPriorContent ?? priorContentReader(diskPriorReadEdge, REQUEST_READ_BUDGET),
     isInOtherRepository: options.isInOtherRepository ?? otherRepositoryTest(REPO_ROOT),
+    findProtected: options.findProtected ?? protectedFileTest(REPO_ROOT),
     primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
+    closedRepositories: options.closedRepositories ?? closedRepositoriesOf(REPO_ROOT),
     loadSnapshot: options.loadSnapshot ?? loadPolicySnapshot,
   };
 }
@@ -200,7 +210,9 @@ export async function dispatchPreToolUse(
       scopedBlocks: seams.scopedBlocks,
       readPriorContent: seams.readPriorContent,
       isInOtherRepository: seams.isInOtherRepository,
+      findProtected: seams.findProtected,
       primaryCheckout: seams.primaryCheckout,
+      closedRepositories: seams.closedRepositories,
     });
     render(decision, seams.stdout, seams.stderr);
     return { exitCode: 0 };

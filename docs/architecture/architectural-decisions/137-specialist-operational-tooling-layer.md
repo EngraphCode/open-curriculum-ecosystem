@@ -1,7 +1,10 @@
 # ADR-137: Specialist Operational Tooling Layer
 
 **Status**: Accepted. Amended 2026-05-10 to align with the unified
-`*-expert` model from ADR-129.
+`*-expert` model from ADR-129. Amended 2026-12-24, as the human engineer
+approved on that date: the reference to ADR-129 no longer names the retired
+triplet. On the same date, on our own reading, design principle 5 names the
+expert template, and a skill only where there is one.
 **Date**: 2026-03-13
 **Related**: [ADR-129 (Domain Specialist Capability Pattern)](129-domain-specialist-capability-pattern.md), [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md)
 
@@ -44,7 +47,7 @@ review alone.
 2. **Read-safe by default**: Inspection commands should be safe to run without confirmation. Mutation commands require explicit confirmation or dry-run modes.
 3. **Reviewer-compatible output**: Suggestion and audit commands should produce findings in a format compatible with the reviewer's output template (violations, gaps, opportunities, observations).
 4. **Build or adopt**: For each domain, evaluate whether an official CLI exists (and covers the needed operations) before building custom tooling. Prefer adoption when coverage is sufficient; supplement with custom tooling where gaps exist.
-5. **Discoverable**: Operational tooling should be referenced from the specialist's skill and reviewer templates so agents know it exists.
+5. **Discoverable**: Operational tooling should be referenced from the specialist's expert template, and skill where there is one, so agents know it exists.
 
 ### Current Domain Applicability
 
@@ -94,7 +97,7 @@ Agents parse structured data far more reliably than human-readable text. JSON ou
 
 ## References
 
-- [ADR-129: Domain Specialist Capability Pattern](129-domain-specialist-capability-pattern.md) — the triplet this extends
+- [ADR-129: Domain Specialist Capability Pattern](129-domain-specialist-capability-pattern.md) — the pattern this extends
 - `apps/oak-search-cli` — existing Elasticsearch operational tooling (partial)
 - `https://github.com/clerk/cli` — official Clerk CLI (in development)
 - `@clerk/backend` — Clerk Backend SDK for custom tooling

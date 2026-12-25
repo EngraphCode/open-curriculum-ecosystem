@@ -98,7 +98,6 @@ editing canonical continuity surfaces, collect or reread:
 - team-member closeout syntheses;
 - recent shared comms and directed messages;
 - active claims and closed-claim residue;
-- active commit queue state;
 - git status and recent log;
 - the relevant active plan.
 
@@ -145,7 +144,7 @@ Team member closeout:
 - Handoff needed:
 ```
 
-Then clean up any claims, queue entries, or comms obligations you own, except the
+Then clean up any claims or comms obligations you own, except the
 claim of an open pull request that another session has taken on, which `start-right` §Closeout
 Contract (`references/closeout.md`) retains. Stop there unless the owner or closeout
 owner gives a further assignment.
@@ -193,10 +192,10 @@ shared worktree changes hands,
    `PDR-026` (`.agent/practice-core/decision-records/PDR-026-per-session-landing-commitment.md`).
    If the target landed:
 
-   > Landed: `<outcome>` — `<evidence link>` (commit SHA, test,
-   > artefact path).
+   > Landed: `<outcome>` — `<evidence link>` (merged pull request
+   > with its merge commit, test, artefact path).
 
-   If the target did not land:
+   If the target did not land, as when its pull request is still open:
 
    > `<what was attempted>` — `<what prevented>` — `<what next
    > session re-attempts>`.
@@ -215,8 +214,8 @@ shared worktree changes hands,
 
    If the session was a declared exception (deep consolidation,
    Core-trinity refinement, or root-cause investigation), record the
-   exception's shape-specific artefact (consolidation commit,
-   trinity diff, investigation report).
+   exception's shape-specific artefact (merged consolidation,
+   merged trinity change, investigation report).
 
    An unlanded case MUST propagate to step 2's `Next safe step` so
    the commitment persists across the session boundary.
@@ -623,7 +622,7 @@ shared worktree changes hands,
      `git ls-remote origin` still lists, give it a branch in that worktree first
      (`git switch -c <branch>`).
 
-   An uncommitted change is in none of these ids: commit it first. Work at risk on
+   An uncommitted change of your own is in none of these ids: commit it first. Work at risk on
    your own branch is pushed at once, with its draft pull request if it has none, as
    `worktree-hygiene` (`.agent/rules/worktree-hygiene.md`) §1 orders, by the route in
    `pr-lifecycle` (`references/phase-1-before-opening.md`) and

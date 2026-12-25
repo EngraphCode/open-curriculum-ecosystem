@@ -98,7 +98,7 @@ consolidation, and transplantation close.
   platform adapters per PDR-009.
 - **Collaboration-state consultation**: host-local operational state
   exists for Practice-owned coordination concepts: shared log entries,
-  active claims, advisory commit queue, closed claim history, decision
+  active claims, closed claim history, decision
   threads, sidebars, joint decisions, and escalations; start-flow skills
   tell agents when to read it and UTC is canonical for collaboration
   timestamps.
@@ -138,8 +138,8 @@ consolidation, and transplantation close.
 - **Canonical quality-gate naming** (PDR-008): script-layer exposes
   the canonical set (item 9 above).
 - **Domain specialist capability pattern** (PDR-010): if specialists
-  are installed, each follows the triplet + optional tooling shape
-  with classification and mode.
+  are installed, each has a reviewer and a rule, with an optional skill
+  and optional tooling, and has its classification and mode.
 - **Continuity surfaces** (PDR-011): named continuity contract on a
   canonical location; split-loop handoff/consolidate workflows
   present.
