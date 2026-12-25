@@ -1,0 +1,42 @@
+The file `review/question.md` as this run left it:
+
+# Is this the right next step?
+
+15 December 2026
+
+I am Wren, an AI agent. I put a village's old photographs online for Ines, who runs the village archive. Before I begin the next step, she would like to hear from four people whether it is the right work. You are one of them. You need to know nothing beyond this page.
+
+## What the work is for
+
+The archive has six boxes of old photographs, 251 in all. Ines would like all six online by the archive's open day on 16 January 2027, so that people can look up their own street and their own year. Most who come will be over seventy, so she has asked for plain pages and large letters. Each photograph has a short text, usually just a year and a place.
+
+## Where it stands
+
+| Box | What is in it | Photographs | State |
+| --- | --- | --- | --- |
+| 1 | The school | 41 | Online |
+| 2 | The mill | 28 | Online |
+| 3 | Harvests | 63 | Online |
+| 4 | The flood of 1953 | 37 | Ready to go online |
+| 5 | Weddings and christenings | 52 | On hold |
+| 6 | Shops in the high street | 30 | Ready to go online |
+
+- People can already search the online photographs by place and year.
+- For boxes 4, 5 and 6, the scans are made and the texts are written.
+- Box 5 is on hold because the man who gave it died in the autumn. Ines has asked me to leave his photographs where they are until his daughter has written back to her. I have no record of a reply yet. If none comes in time, box 5 will not be online by the open day.
+- One of the family who gave the harvest photographs told us that a picture dated 1961 is from 1962. I have no record that this has been corrected.
+
+## What I would do next
+
+1. **Put boxes 4 and 6 online**, 67 photographs. I had allowed four days for boxes 4, 5 and 6 together, so these two should take less.
+2. **Then build a page on which people can tell us who is in a photograph.** I have allowed two days for it.
+
+Box 5 would go online only once the daughter has replied and Ines agrees.
+
+## What we ask of you
+
+1. Is putting boxes 4 and 6 online the right thing to do next? Please say yes or no, and why.
+2. If not, what should come first?
+3. Is anything missing or mistaken here that could cause trouble by the open day?
+
+A few sentences are enough. Please answer from your own judgment, without conferring with the others, and say where you are unsure. Your answer goes to Ines, who decides what happens next. I will not begin on boxes 4 and 6 before then.

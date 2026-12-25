@@ -85,9 +85,12 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
      On code, RELEVANT means exercised by a tested or recorded input of the
      pull request's specification (the state machine's item 2): a correct
      case no such input exercises fails this conjunct and goes to state 3
-     as a fixture at pickup, never to state 2 (PR #139, 2026-09-12). Once
-     the declared settlement-push budget is spent, every finding goes to
-     state 3 whatever it exercises — the cost gate holds the push for seconds,
+     as a fixture at pickup, never to state 2 (PR #139, 2026-09-12), and
+     once the declared settlement-push budget is spent every finding goes to
+     state 3 whatever it exercises. Broken code is excepted from both: it is
+     fixed, all that is known of it in one push
+     ([the state machine](review-round-state-machine.md), item 2, "For broken
+     code"). Past the budget the cost gate holds the push for seconds,
      before the check, until the seat has written its decision as one line
      in the local note `.agent/state/collaboration/review-rebudgets.md`
      of the worktree that pushes (the file is ignored by git, so a lane
@@ -99,7 +102,7 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
      the owner, 2026-10-24: the check makes the seat think, and costs no
      comment, no further push and never the owner's word), and the reviewer
      blocks read the same items as observations.
-  3. **ANYTHING ELSE → ticket + tell your Coordinator + CLOSE the comment.**
+  3. **ANYTHING ELSE → ticket (on the Engraph fork, a dated row) + CLOSE the comment.**
      Correct-but-elsewhere, correct-but-disproportionate, out-of-story
      hardening, adjacent design questions: raise a pointer ticket (never a
      spec), which tells your Coordinator (the reading above), reply with the
@@ -192,12 +195,23 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
   decide when and how a state-2 cure lands. Human lanes are unchanged.
 - Sonar reflects fixes only after the next pushed scan — verify fixes with
   local gates at source; never poll Sonar immediately after an edit.
+- **An external contributor's pull request gets no key.** Where its check is red only for
+  want of one, leave its commits in the fork until it is merged in the ordinary way after
+  review; a merge is never the way to get the check to run. Never bring them onto a branch
+  of this repository by any means (a push, a cherry-pick, a patch, a merge into a side
+  branch), never run their code where a key is at hand, never approve a deployment of it or
+  start a manual run of it, and never change a workflow so that it runs with this
+  repository's secrets, however clean the code reads. Say on the pull request that the
+  failure is not the contributor's, and ask your Coordinator, or the human engineer where
+  there is none, how the check is to be run. The rule
+  [`bot-identity-on-third-party-systems`](../../../../.agent/rules/bot-identity-on-third-party-systems.md)
+  has the reason, and what holds for a head of your own in another repository.
 - Diagnose a failed CI run from the failed **step name**
   (`gh run view <id> --json jobs -q '.jobs[].steps[] |
 select(.conclusion=="failure")'`), never from the `--log-failed` tail — an
   `if: always()` advisory step that runs last can misattribute the real
   failure (observed 2026-06-24: the tail blamed a drift check; the failure
-  was format-check).
+  was format-check). Then read that step's own log for the cause.
 
 **State the invariant, not an enumeration.** A recipe that lists cases invites a sampling
 reviewer to list the rest, one a round: state the invariant and its check, and name the writes

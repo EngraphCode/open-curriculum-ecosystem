@@ -126,12 +126,11 @@ barrier:
   (MD018), so re-wrap until the number sits mid-line and grep `^#[0-9]` before committing (one
   first fix moved the wrong word); deleting a file's last block also deletes its final newline
   (MD047); a backticked sha inside an inline-bracket register line nests code spans (MD038); a
-  list needs a blank line before it (MD032). A refused commit abandons its queue intent, so the
-  re-run opens a fresh window claim and intent.
+  list needs a blank line before it (MD032).
 - **A pathspec comes from `git ls-files`, never from memory**: on the case-insensitive
   filesystem `.github/pull_request_template.md` edited the tracked
-  `.github/PULL_REQUEST_TEMPLATE.md` while `git add` staged nothing, and the commit queue's
-  staged-set check refused (2026-09-17).
+  `.github/PULL_REQUEST_TEMPLATE.md` while `git add` staged nothing
+  (2026-09-17).
 - **Never type a `--now` timestamp by hand**: `claims open`, `claims heartbeat` and `claims close`
   default `--now` to the current time, so leave the flag out; a command that still requires it is
   given what `date -u` prints. Two hand-typed values in one context landed 36

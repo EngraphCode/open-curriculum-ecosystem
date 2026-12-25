@@ -16,7 +16,7 @@ Structured workflow for merging significantly diverged branches. Use when either
 
 ## Goal
 
-Load `.agent/skills/change-custody/complex-merge/shared/complex-merge.md` and enforce its
+Load [`references/complex-merge.md`](../../../.agent/skills/change-custody/complex-merge/references/complex-merge.md) and enforce its
 7-phase process in the current session.
 
 ## When to Use
@@ -29,7 +29,7 @@ Load `.agent/skills/change-custody/complex-merge/shared/complex-merge.md` and en
 
 ## Workflow
 
-1. Read `.agent/skills/change-custody/complex-merge/shared/complex-merge.md`.
+1. Read [`references/complex-merge.md`](../../../.agent/skills/change-custody/complex-merge/references/complex-merge.md).
 2. Resolve and read the referenced documents:
    - `.agent/rules/pre-merge-divergence-analysis.md`
    - `.agent/reference/pre-merge-analysis.md`
@@ -58,8 +58,8 @@ Load `.agent/skills/change-custody/complex-merge/shared/complex-merge.md` and en
 
 ## Failure Handling
 
-If type-check fails after merge, do not proceed to further phases. Diagnose
-the break using the gap analysis findings. If the break was not predicted by
+If the commit hook or the push's check refuses the merge, cure that before
+anything else is built on it. Diagnose the break using the gap analysis findings. If the break was not predicted by
 gap analysis, add it to the session field notes as a process improvement.
 
 ## Handoff-Safe Abort

@@ -62,6 +62,11 @@ commit queue plus the ratification trail leading into it.
 
 ## Decision
 
+> **Note, 2026-12-24.** The commit queue and the commit window in this record are for a host whose agents share one git index. Where each
+> agent commits in a worktree of its own, there is nothing for them to put in order, and they are not used. Where a worktree is
+> shared, one seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by
+> the human engineer's word. The marshal is then the one seat that runs git in the shared worktree.
+
 Recognise the **Commit Marshal** as a distinct cycle-discipline role
 within the practice framework, separable from but composable with the
 Director and implementer roles. The Commit Marshal owns the boundary

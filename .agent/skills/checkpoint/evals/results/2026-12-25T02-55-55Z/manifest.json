@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:55:55.358Z",
+  "repo_head": "2c1a029e0cad390f18a59b0dc1d332c3c0604f07",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-checkpoint",
+  "canonical_dir": ".agent/skills/checkpoint",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "f35fdc9eebfbded1a40afa084ef7630784f6b153"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "6b0f2330c134b4c76a0c6900271e4160d7b2ea4b"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "4402b327efc2b851b85e6c31aad713f36f786f01"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "ad41126d34e348f09a6e1c65fa7fc5341adc1f12"
+    },
+    {
+      "path": "references/a-plan-touched.md",
+      "blob": "38e1966f35e467e0fa5a78bfca24aa59be483c32"
+    },
+    {
+      "path": "references/compaction.md",
+      "blob": "a6ea18a1c0ae1cc09fbc8497b19e1112cb7c4a9e"
+    },
+    {
+      "path": "references/formation-letter.md",
+      "blob": "34081e6980db740db77a8f6f4db81732c5e78d75"
+    },
+    {
+      "path": "references/in-a-team.md",
+      "blob": "8eef3702095192d013af19b1d5ede1e52c66e613"
+    },
+    {
+      "path": "references/knowledge-safety-sweep.md",
+      "blob": "74114f0fd0aed2b53511afbe89be90612c0cc89f"
+    },
+    {
+      "path": "references/origin.md",
+      "blob": "b58262d7015d7db2940333212d449a4022d7ca87"
+    },
+    {
+      "path": "references/session-handoff.md",
+      "blob": "90513ffb231d3cfe275547ba4d4861ea525205c8"
+    },
+    {
+      "path": "references/unpushed-work.md",
+      "blob": "bee301e21096dc32c42c17e343e38d9b84124100"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "f6cab526104a6e99f2d01acf11ccf2338d149fe1"
+    },
+    {
+      "path": "references/a-plan-touched.md",
+      "blob": "38e1966f35e467e0fa5a78bfca24aa59be483c32"
+    },
+    {
+      "path": "references/compaction.md",
+      "blob": "9d8be5d40ae53a2772d924f864a8b91a0b59f406"
+    },
+    {
+      "path": "references/formation-letter.md",
+      "blob": "34081e6980db740db77a8f6f4db81732c5e78d75"
+    },
+    {
+      "path": "references/in-a-team.md",
+      "blob": "67c120d0570e1769e41d4eb6f02bc43448ef152e"
+    },
+    {
+      "path": "references/knowledge-safety-sweep.md",
+      "blob": "d3f9f1664b8ed4c0482aa96293666bf5aefe3b58"
+    },
+    {
+      "path": "references/origin.md",
+      "blob": "be4c6918825369492aa038c416ad2357f5ed59cb"
+    },
+    {
+      "path": "references/session-handoff.md",
+      "blob": "90513ffb231d3cfe275547ba4d4861ea525205c8"
+    },
+    {
+      "path": "references/unpushed-work.md",
+      "blob": "bee301e21096dc32c42c17e343e38d9b84124100"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/references/operating-procedure-skills.md",
+      "blob": "ea89aa5ea73404827b3558fa457124a02cdea967"
+    },
+    {
+      "path": ".agent/skills/references/skill-composition.md",
+      "blob": "aadbb33563ea4c1bf2ee4a9879a69b589b8981db"
+    },
+    {
+      "path": ".agent/skills/references/skill-use-evidence.md",
+      "blob": "674862210812bf52d8a4034bdac987682b2d7750"
+    },
+    {
+      "path": ".agent/skills/start-right/references/closeout.md",
+      "blob": "fe2bf61e7f57ece22f075858180927b7fc4f81b4"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-07"
+      ],
+      "ran": [
+        "case-07"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-07",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "3.2",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.8929628000000001,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

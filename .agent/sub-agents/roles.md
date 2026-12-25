@@ -83,8 +83,9 @@ Every role is written with the fields below, in this order, so that roles compar
 
 - **For**: the human the work is for.
 - **Owns**: intent and outcomes; ratification of plans and doctrine; the decisions that are
-  constitutively the owner's (product and feature scope, risk acceptance, spend, policy,
-  destructive operations, held items).
+  constitutively the owner's (product and feature scope, risk acceptance, spend that reaches the
+  project's own limit for asking, or any spend where no limit is written, policy, destructive
+  operations, held items).
 - **Does not**: carry out work.
 - **Starts**: each Coordinator, or any seat directly.
 - **Checks**: a method review in the challenge stance after each arc, with the learning loop.
@@ -161,8 +162,9 @@ Lead or, where there is none, the one Coordinator that the others have agreed on
 - **Hands back**: the plan, with its checks' verdicts dispositioned, to its starter.
 - **Handoff**: §Handoff.
 - **Held when unstaffed**: by the Implementer started for the work, never by the Coordinator.
-- **Craft**: `.agent/skills/planning/plan/SKILL-CANONICAL.md`, and the planning ontology (§Terms,
-  Job), read whole before a tier is chosen: the framework a plan is held to, though still a draft.
+- **Craft**: `.agent/skills/planning/plan/SKILL-CANONICAL.md`, read whole before a tier is chosen,
+  and, where the framework is new to the seat, the first part of the planning ontology's page
+  (§Terms, Job): the framework a plan is held to, though still a draft.
 - **Tier**: `strong` (the owner, 2026-12-19: "Strong is appropriate for planner, implemented,
   coordinator"); its checks run on the tiers §Reviewer gives them.
 

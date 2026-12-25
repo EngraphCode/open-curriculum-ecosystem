@@ -56,6 +56,7 @@ export interface Timer {
 /**
  * Start a new timer to measure operation duration
  *
+ * @param now - Clock in milliseconds; defaults to `performance.now()`
  * @returns Timer instance with elapsed() and end() methods
  *
  * @example
@@ -70,13 +71,13 @@ export interface Timer {
  * console.log(duration.formatted); // "1.23s"
  * ```
  */
-export function startTimer(): Timer {
-  const startTime = performance.now();
+export function startTimer(now: () => number = () => performance.now()): Timer {
+  const startTime = now();
 
   return {
-    elapsed: () => performance.now() - startTime,
+    elapsed: () => now() - startTime,
     end: () => {
-      const ms = performance.now() - startTime;
+      const ms = now() - startTime;
       return {
         ms,
         formatted: formatDuration(ms),
@@ -146,6 +147,7 @@ export interface PhasedTimer {
 /**
  * Create a timer capable of capturing sequential phase durations for long-lived async operations
  *
+ * @param now - Clock in milliseconds; defaults to `performance.now()`
  * @returns {@link PhasedTimer} instance controlling the measurement lifecycle.
  *
  * @example
@@ -159,8 +161,8 @@ export interface PhasedTimer {
  * const total = timer.end();
  * ```
  */
-export function createPhasedTimer(): PhasedTimer {
-  const totalTimer = startTimer();
+export function createPhasedTimer(now: () => number = () => performance.now()): PhasedTimer {
+  const totalTimer = startTimer(now);
   let activePhase: InternalPhaseHandle | undefined;
 
   return {
@@ -169,7 +171,7 @@ export function createPhasedTimer(): PhasedTimer {
         throw new Error(`Phase "${activePhase.name}" is still in progress`);
       }
 
-      const handle: InternalPhaseHandle = createPhaseHandle(name, () => {
+      const handle: InternalPhaseHandle = createPhaseHandle(name, now, () => {
         activePhase = undefined;
       });
       activePhase = handle;
@@ -196,8 +198,12 @@ interface InternalPhaseHandle extends PhaseHandle {
   readonly name: string;
 }
 
-function createPhaseHandle(name: string, onComplete: () => void): InternalPhaseHandle {
-  const startTime = performance.now();
+function createPhaseHandle(
+  name: string,
+  now: () => number,
+  onComplete: () => void,
+): InternalPhaseHandle {
+  const startTime = now();
   let completedDuration: Duration | undefined;
 
   return {
@@ -206,13 +212,13 @@ function createPhaseHandle(name: string, onComplete: () => void): InternalPhaseH
       if (completedDuration !== undefined) {
         return completedDuration.ms;
       }
-      return performance.now() - startTime;
+      return now() - startTime;
     },
     end: () => {
       if (completedDuration !== undefined) {
         throw new Error(`Phase "${name}" has already ended`);
       }
-      const ms = performance.now() - startTime;
+      const ms = now() - startTime;
       completedDuration = {
         ms,
         formatted: formatDuration(ms),

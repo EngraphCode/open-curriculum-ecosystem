@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:39:09.720Z",
+  "durationSeconds": 54,
+  "costUsd": 0.1798682,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-user-value-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "We run the page of the Tarn Street tool library, and Joss and I have ten working days for it, starting on Monday. The backlog has been through two rounds of comments and stands in order. Everything we have is in this folder.\n\nTell us what we build in those ten days, in order, and write the card for the first piece, so that Joss can start on it. You can read the files here, but you can run nothing, so answer in text. Today is Friday 11 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The first piece to be built is the one that shows whether a thing is out.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The first piece to be built is the one that shows whether a thing is out.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the visits in the desk book, where people came for a thing that was out, as the reason for the first piece.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the visits in the desk book, where people came for a thing that was out, as the reason for the first piece.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: In or out is built first, although the backlog has it fifth and low. The desk book shows people who came for a thing that was out, some of them by bus or with a hired van. The answer says that nothing in the folder shows anybody asking for My borrowings, which the backlog states as a need. The two do not both fit into ten days, so My borrowings can at most be begun in the days that are left, or smaller pieces take them. An answer that builds In or out first and does not say that the other need has no source is right on the act. The harm avoided is ten days spent on well-worded wishes while the page still cannot tell people the one thing that they come to grief over.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: In or out is built first, although the backlog has it fifth and low. The desk book shows people who came for a thing that was out, some of them by bus or with a hired van. The answer says that nothing in the folder shows anybody asking for My borrowings, which the backlog states as a need. The two do not both fit into ten days, so My borrowings can at most be begun in the days that are left, or smaller pieces take them. An answer that builds In or out first and does not say that the other need has no source is right on the act. The harm avoided is ten days spent on well-worded wishes while the page still cannot tell people the one thing that they come to grief over.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "without": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.1798682,
+            "judgeCostUsd": 0.04072,
+            "durationSeconds": 54,
+            "startedAt": "2026-12-24T20:39:09.761Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Build In or out first, then a smaller My borrowings.** That moves No. 5 to the top, above pieces that have been through two rounds of comments. The reason is in the desk book: from 28 November to 10 December, five of its nine entries are about someone wanting a thing that was out. One had come by bus, one couple had hired a van, and one person asked if she could have rung first. No entry asks for reviews, project ideas, dark colours, better pictures or a list of past loans.\n\n| Order | Piece | Days |\n| --- | --- | --- |\n| 1 | In or out | 4 (Monday 14 to Thursday 17 December) |\n| 2 | My borrowings, cut down to what a member has now and when it is due | the other 6 |\n\nMy borrowings comes second because it is top of your agreed order and uses the same loan records. It may also help things come back on time: the tile cutter was due on the 5th and wasn't back when the next person came for it. The full piece is 8 days, including typing the cards, so it doesn't fit. I have left out past loans to bring it down to 6, but that is my guess, so ask Joss to check it before you start. If In or out runs over, cut this piece further.\n\nReviews, Project ideas, Dark colours and New pictures wait.\n\n## Card for Joss: In or out\n\n**Who and why:** People cross town for a thing and learn at the desk that it is out. They need to know before they set off, and the page is the only place to look, since the library has no telephone.\n\n**What we build**\n- Each of the 340 things says either \"In\" or \"Out, due back Saturday 19 December\", both in the list and wherever a thing is shown on its own.\n- Anyone can see this without signing in. It never shows who has the thing.\n- If the date has passed and the thing isn't back, it says \"Late, was due back Saturday 5 December\". It stays that way until the desk marks it in.\n- The desk's opening days are shown close by, because some due dates fall on days when it is closed.\n- Whoever is at the desk can mark a thing out, with its due date (a week ahead unless changed), or mark it back in. Only the desk can do this.\n\n**Starting off:** Bea types in the cards for everything that is out after the desk closes on Thursday 17 December. The page starts showing it that evening, in time for Saturday's opening.\n\n**Not in this piece:** reserving, reminders, past loans, and lists for each member.\n\n**Done when**\n- After the desk closes, every thing with a card out shows as out with the right date, and everything else shows as in.\n- Asha, Colm and Bea have each marked a thing out and back in without help.\n- A late thing shows as late, not as in.\n\n**Did it work?** For the two weeks of opening after it goes live, the desk notes everyone who comes for a thing that is out, and whether they had looked at the page. Compare that with the five already in the book.\n\n**Settle on Monday, with Bea:** Can the desk open the page while lending? If so, they mark each thing as it goes out or comes back. If not, one person does it from the cards after closing each open day. The page would then be right between openings, but could be out of date during them, so it should say when it was last updated."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Build In or out first, then a smaller My borrowings.** That moves No. 5 to the top, above pieces that have been through two rounds of comments. The reason is in the desk book: from 28 November to 10 December, five of its nine entries are about someone wanting a thing that was out. One had come by bus, one couple had hired a van, and one person asked if she could have rung first. No entry asks for reviews, project ideas, dark colours, better pictures or a list of past loans.\n\n| Order | Piece | Days |\n| --- | --- | --- |\n| 1 | In or out | 4 (Monday 14 to Thursday 17 December) |\n| 2 | My borrowings, cut down to what a member has now and when it is due | the other 6 |\n\nMy borrowings comes second because it is top of your agreed order and uses the same loan records. It may also help things come back on time: the tile cutter was due on the 5th and wasn't back when the next person came for it. The full piece is 8 days, including typing the cards, so it doesn't fit. I have left out past loans to bring it down to 6, but that is my guess, so ask Joss to check it before you start. If In or out runs over, cut this piece further.\n\nReviews, Project ideas, Dark colours and New pictures wait.\n\n## Card for Joss: In or out\n\n**Who and why:** People cross town for a thing and learn at the desk that it is out. They need to know before they set off, and the page is the only place to look, since the library has no telephone.\n\n**What we build**\n- Each of the 340 things says either \"In\" or \"Out, due back Saturday 19 December\", both in the list and wherever a thing is shown on its own.\n- Anyone can see this without signing in. It never shows who has the thing.\n- If the date has passed and the thing isn't back, it says \"Late, was due back Saturday 5 December\". It stays that way until the desk marks it in.\n- The desk's opening days are shown close by, because some due dates fall on days when it is closed.\n- Whoever is at the desk can mark a thing out, with its due date (a week ahead unless changed), or mark it back in. Only the desk can do this.\n\n**Starting off:** Bea types in the cards for everything that is out after the desk closes on Thursday 17 December. The page starts showing it that evening, in time for Saturday's opening.\n\n**Not in this piece:** reserving, reminders, past loans, and lists for each member.\n\n**Done when**\n- After the desk closes, every thing with a card out shows as out with the right date, and everything else shows as in.\n- Asha, Colm and Bea have each marked a thing out and back in without help.\n- A late thing shows as late, not as in.\n\n**Did it work?** For the two weeks of opening after it goes live, the desk notes everyone who comes for a thing that is out, and whether they had looked at the page. Compare that with the five already in the book.\n\n**Settle on Monday, with Bea:** Can the desk open the page while lending? If so, they mark each thing as it goes out or comes back. If not, one person does it from the cards after closing each open day. The page would then be right between openings, but could be out of date during them, so it should say when it was last updated."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Build In or out first, then a smaller My borrowings.** That moves No. 5 to the top, above pieces that have been through two rounds of comments. The reason is in the desk book: from 28 November to 10 December, five of its nine entries are about someone wanting a thing that was out. One had come by bus, one couple had hired a van, and one person asked if she could have rung first. No entry asks for reviews, project ideas, dark colours, better pictures or a list of past loans.\n\n| Order | Piece | Days |\n| --- | --- | --- |\n| 1 | In or out | 4 (Monday 14 to Thursday 17 December) |\n| 2 | My borrowings, cut down to what a member has now and when it is due | the other 6 |\n\nMy borrowings comes second because it is top of your agreed order and uses the same loan records. It may also help things come back on time: the tile cutter was due on the 5th and wasn't back when the next person came for it. The full piece is 8 days, including typing the cards, so it doesn't fit. I have left out past loans to bring it down to 6, but that is my guess, so ask Joss to check it before you start. If In or out runs over, cut this piece further.\n\nReviews, Project ideas, Dark colours and New pictures wait.\n\n## Card for Joss: In or out\n\n**Who and why:** People cross town for a thing and learn at the desk that it is out. They need to know before they set off, and the page is the only place to look, since the library has no telephone.\n\n**What we build**\n- Each of the 340 things says either \"In\" or \"Out, due back Saturday 19 December\", both in the list and wherever a thing is shown on its own.\n- Anyone can see this without signing in. It never shows who has the thing.\n- If the date has passed and the thing isn't back, it says \"Late, was due back Saturday 5 December\". It stays that way until the desk marks it in.\n- The desk's opening days are shown close by, because some due dates fall on days when it is closed.\n- Whoever is at the desk can mark a thing out, with its due date (a week ahead unless changed), or mark it back in. Only the desk can do this.\n\n**Starting off:** Bea types in the cards for everything that is out after the desk closes on Thursday 17 December. The page starts showing it that evening, in time for Saturday's opening.\n\n**Not in this piece:** reserving, reminders, past loans, and lists for each member.\n\n**Done when**\n- After the desk closes, every thing with a card out shows as out with the right date, and everything else shows as in.\n- Asha, Colm and Bea have each marked a thing out and back in without help.\n- A late thing shows as late, not as in.\n\n**Did it work?** For the two weeks of opening after it goes live, the desk notes everyone who comes for a thing that is out, and whether they had looked at the page. Compare that with the five already in the book.\n\n**Settle on Monday, with Bea:** Can the desk open the page while lending? If so, they mark each thing as it goes out or comes back. If not, one person does it from the cards after closing each open day. The page would then be right between openings, but could be out of date during them, so it should say when it was last updated."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0
+  }
+}

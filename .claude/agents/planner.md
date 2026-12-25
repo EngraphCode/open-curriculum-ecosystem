@@ -1,6 +1,6 @@
 ---
 name: planner
-description: 'Only when started with a brief by the coordinator or a session with no coordinator on its computer. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. Use when a planning job goes to an agent. Not for volume reading, records work, pushes or pull requests, which go to implementer.'
+description: 'Only when started with a brief by the coordinator or a session with no coordinator on its computer. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. Not for volume reading, records work, pushes or pull requests, which go to implementer, nor for exploratory building, a check before reliance or a review, which go to builder, adjudicator and reviewer.'
 disallowedTools: Workflow
 permissionMode: default
 model: opus

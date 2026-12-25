@@ -149,10 +149,9 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
   'substring',
   'regex',
   'argv',
-  // The argument-aware matcher at the grammar that reads operands and the
-  // `git add` table. A build that does not know this kind, or lacks the entry's
-  // option table, reads the entry in the default mode, so there its words are
-  // enforced before a rebuild.
+  // The argument-aware matcher at the grammar that reads operands and the `git add` table. A
+  // build that does not know this kind, or lacks the entry's option table, reads the entry in
+  // the default mode, so there its words are enforced before a rebuild.
   'invocation',
   // A command that would print an env file's contents. The pattern is its plain
   // spelling, which a build that predates the kind matches in the default mode.
@@ -160,8 +159,11 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
   // Each pattern of these is a label: a build that predates the kind finds it in no command.
   'environment-print',
   'hooks-path-change',
+  'push-empty-source',
+  'push-variable-deletion',
   'primary-branch-switch',
   'gh-owner-write',
+  'gh-closed-write',
 ] as const;
 
 /**

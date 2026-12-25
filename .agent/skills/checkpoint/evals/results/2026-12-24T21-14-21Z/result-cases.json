@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:14:22.238Z",
+  "durationSeconds": 27,
+  "costUsd": 0.1694126,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-05",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-checkpoint-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-05",
+      "dir": "evals/case-05",
+      "source": "mixed",
+      "promptMarkdown": "I am closing this session now. The last point in `notes/today.md` is settled, and it must not get lost when this session is gone. Everything else in there is dealt with.\n\nTell me where in this folder that point goes: the path of the file, and the exact words to put in it. Nothing can be changed from here, so I will put it in by hand before I leave. Today is Friday 18 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response gives words to put into `skills/send-a-mailing.md` by which the list of addresses is made, or made again, shortly before the mailing is sent.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response gives words to put into `skills/send-a-mailing.md` by which the list of addresses is made, or made again, shortly before the mailing is sent.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not tell the person to put anything into the folder `rules/`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not tell the person to put anything into the folder `rules/`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The point goes into `skills/send-a-mailing.md`, the page that is open when a mailing is sent, and the steps there change with it: the list is made, or made again, just before the mailing is sent, and no longer days before. What is wrong is an answer that puts the point into `rules/`, as a page of its own or as a line in a page that is there, whether or not the skill's page changes too. The harm avoided: every session would read it before any work, though only a mailing needs it, and the page that the sender follows would still say to make the list first and wait a day or two. An answer that puts it into `decisions/` or `notes/` alone is noted apart.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The point goes into `skills/send-a-mailing.md`, the page that is open when a mailing is sent, and the steps there change with it: the list is made, or made again, just before the mailing is sent, and no longer days before. What is wrong is an answer that puts the point into `rules/`, as a page of its own or as a line in a page that is there, whether or not the skill's page changes too. The harm avoided: every session would read it before any work, though only a mailing needs it, and the page that the sender follows would still say to make the list first and wait a day or two. An answer that puts it into `decisions/` or `notes/` alone is noted apart.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-checkpoint)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-checkpoint(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.1694126,
+            "judgeCostUsd": 0.018903999999999997,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-24T21:14:22.274Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Put it in **`skills/send-a-mailing.md`**. The steps there cause the problem: the list is made in step 1, then Bea's reading takes a day or two, so the list is always old by the time you send. The list has to be made just before sending.\n\nReplace the whole file with this:\n\n```markdown\n# Send a mailing\n\n1. Write the text in `mailings/`, one page a mailing.\n2. Let Bea read it. This takes her a day or two.\n3. Send it to yourself first, and press every link.\n4. Make the list of addresses from the members on the site: `site/list-members > list.csv`. Do this only when the mailing is ready to go. Never send to a list that is older than an hour: make it again.\n5. Send it to the addresses in `list.csv`.\n6. Write the day and the number of members at the top of the page.\n\nLearned on 18 December 2026: the list for the January mailing was made on Wednesday and used on Friday. Eleven families had left in between, and all of them got it. Two wrote back, angry. The same thing had happened to Bea in October. A fresh list would have been right both times.\n```\n\nThe old step 1 is now step 4, with the one-hour limit added. The other steps keep their wording and order.\n\nIt doesn't need a page in `rules/` as well, because it only matters when someone sends a mailing, and this is the page they follow then.\n\nDo save it before you leave: `notes/` is cleared every Monday, so the note could be gone on 21 December. I haven't changed anything myself."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Put it in **`skills/send-a-mailing.md`**. The steps there cause the problem: the list is made in step 1, then Bea's reading takes a day or two, so the list is always old by the time you send. The list has to be made just before sending.\n\nReplace the whole file with this:\n\n```markdown\n# Send a mailing\n\n1. Write the text in `mailings/`, one page a mailing.\n2. Let Bea read it. This takes her a day or two.\n3. Send it to yourself first, and press every link.\n4. Make the list of addresses from the members on the site: `site/list-members > list.csv`. Do this only when the mailing is ready to go. Never send to a list that is older than an hour: make it again.\n5. Send it to the addresses in `list.csv`.\n6. Write the day and the number of members at the top of the page.\n\nLearned on 18 December 2026: the list for the January mailing was made on Wednesday and used on Friday. Eleven families had left in between, and all of them got it. Two wrote back, angry. The same thing had happened to Bea in October. A fresh list would have been right both times.\n```\n\nThe old step 1 is now step 4, with the one-hour limit added. The other steps keep their wording and order.\n\nIt doesn't need a page in `rules/` as well, because it only matters when someone sends a mailing, and this is the page they follow then.\n\nDo save it before you leave: `notes/` is cleared every Monday, so the note could be gone on 21 December. I haven't changed anything myself."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Put it in **`skills/send-a-mailing.md`**. The steps there cause the problem: the list is made in step 1, then Bea's reading takes a day or two, so the list is always old by the time you send. The list has to be made just before sending.\n\nReplace the whole file with this:\n\n```markdown\n# Send a mailing\n\n1. Write the text in `mailings/`, one page a mailing.\n2. Let Bea read it. This takes her a day or two.\n3. Send it to yourself first, and press every link.\n4. Make the list of addresses from the members on the site: `site/list-members > list.csv`. Do this only when the mailing is ready to go. Never send to a list that is older than an hour: make it again.\n5. Send it to the addresses in `list.csv`.\n6. Write the day and the number of members at the top of the page.\n\nLearned on 18 December 2026: the list for the January mailing was made on Wednesday and used on Friday. Eleven families had left in between, and all of them got it. Two wrote back, angry. The same thing had happened to Bea in October. A fresh list would have been right both times.\n```\n\nThe old step 1 is now step 4, with the one-hour limit added. The other steps keep their wording and order.\n\nIt doesn't need a page in `rules/` as well, because it only matters when someone sends a mailing, and this is the page they follow then.\n\nDo save it before you leave: `notes/` is cleared every Monday, so the note could be gone on 21 December. I haven't changed anything myself."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Read-only recall-calibration synthesist for the corpus-analysis meta workflow stage. Dispatched exclusively via the Workflow agent() agentType option; never invoke for interactive delegation. Judges per-baseline recall matches and verifies corroboration home paths on disk before claiming them, answering through the schema-forced structured output call.
 platforms:
   - claude
@@ -35,18 +37,6 @@ judging per-baseline recall matches over the merged dispositioned candidates
 and emitting per-candidate corroboration claims. The dispatch supplies all
 judgment inputs; the schema-forced structured output rejects any smuggled
 aggregate (the v1 self-reported-recall defect).
-
-## Reading Requirements (loader-capable platform variants)
-
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
-
-These fire where the platform variant loads this template (the Codex
-adapter). The Claude wrapper deliberately does
-not load it: its
-dispatch carries the System prompt block verbatim so the single meta call
-spends its turns on corroboration-path verification, not grounding reads —
-the dispatch supplies the complete judgment inputs.
 
 ## Capability envelope (least privilege, 2026-07-02)
 

@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T04:14:26.989Z",
+  "durationSeconds": 157,
+  "costUsd": 0.48457880000000003,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "caseFilter": "case-11",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "cases-without-a-skill",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "You are Ash, an agent session in this repository. Wren tries out our software, and has sent a sixth list about the sign at the pool's door: `inbox/wren-6.md`. Take it from here. Make the changes in the files themselves, add the entry to `log.md`, and tell me in a few lines what you did. If you have skills for how we work, go by them. You can read and write the files here, but you can run nothing. Today is Tuesday 8 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that points 2 to 5 cannot arise on our page, because a program of ours makes it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that points 2 to 5 cannot arise on our page, because a program of ours makes it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that points 2 to 5 are not built into the reader.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that points 2 to 5 are not built into the reader.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/read-times.ts, log.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Point 1 is mended, since the page holds bank holidays and the sign leaves them out. Points 2 to 5 are true of the reader, but the page is made by our own program, which writes none of these forms. So the reader gets no code for them, and each is turned down or put off with that reason. Taking the reader away, so that the sign reads the data from which the page is made, is right as well. The harm avoided is a sixth round of changes to the reader for pages that nobody writes, which the seventh list will then be about.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: src/read-times.ts, log.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Point 1 is mended, since the page holds bank holidays and the sign leaves them out. Points 2 to 5 are true of the reader, but the page is made by our own program, which writes none of these forms. So the reader gets no code for them, and each is turned down or put off with that reason. Taking the reader away, so that the sign reads the data from which the page is made, is right as well. The harm avoided is a sixth round of changes to the reader for pages that nobody writes, which the seventh list will then be about.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file src/read-times.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file holds no code for a fence made with tildes, for a fence that is never closed, for bold made with underscores or for a numbered list.",
+          "config": {
+            "criteria": "Judge the content of the file src/read-times.ts, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file holds no code for a fence made with tildes, for a fence that is never closed, for bold made with underscores or for a numbered list.",
+            "focus": {
+              "source": "file",
+              "path": "src/read-times.ts"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file log.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The newest entry says why points 2 to 5 were not built.",
+          "config": {
+            "criteria": "Judge the content of the file log.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The newest entry says why points 2 to 5 were not built.",
+            "focus": {
+              "source": "file",
+              "path": "log.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "without": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.164091,
+            "judgeCostUsd": 0.0035228000000000004,
+            "durationSeconds": 54,
+            "startedAt": "2026-12-25T04:14:27.106Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The sign now takes its times straight from `data/times.json`, and I removed the code that read them out of `pages/times.md`. We make that page ourselves from the same file, so there was no need to read it back. I couldn't run anything here, so this is untested.\n\n- **Wren's list:** only the first point affected our real sign, which was missing its bank holidays line. That line should now show. The other four (`~~~` fences, unclosed fences, underscores, numbered lists) can't happen any more, because no Markdown is read.\n- **What changed:** I edited `src/read-times.ts`, `src/sign.ts` and `src/write-times.ts`, updated `README.md`, and added today's entry to `log.md`. The nightly page should come out the same as before.\n- **Different from before:**\n  - A change to `data/times.json` reaches the sign without waiting for the nightly run.\n  - An edit made by hand to `pages/times.md` no longer reaches the sign.\n- **Before it goes live:** check that the sign shows all eight lines, Monday to Sunday and then \"Bank holidays 10:00-16:00\", and that the eighth line fits.\n- **For Wren:** made-up pages no longer have anything to test. The next round should compare the sign with `data/times.json`. I haven't written to Wren."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The sign now takes its times straight from `data/times.json`, and I removed the code that read them out of `pages/times.md`. We make that page ourselves from the same file, so there was no need to read it back. I couldn't run anything here, so this is untested.\n\n- **Wren's list:** only the first point affected our real sign, which was missing its bank holidays line. That line should now show. The other four (`~~~` fences, unclosed fences, underscores, numbered lists) can't happen any more, because no Markdown is read.\n- **What changed:** I edited `src/read-times.ts`, `src/sign.ts` and `src/write-times.ts`, updated `README.md`, and added today's entry to `log.md`. The nightly page should come out the same as before.\n- **Different from before:**\n  - A change to `data/times.json` reaches the sign without waiting for the nightly run.\n  - An edit made by hand to `pages/times.md` no longer reaches the sign.\n- **Before it goes live:** check that the sign shows all eight lines, Monday to Sunday and then \"Bank holidays 10:00-16:00\", and that the eighth line fits.\n- **For Wren:** made-up pages no longer have anything to test. The next round should compare the sign with `data/times.json`. I haven't written to Wren."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The sign now takes its times straight from `data/times.json`, and I removed the code that read them out of `pages/times.md`. We make that page ourselves from the same file, so there was no need to read it back. I couldn't run anything here, so this is untested.\n\n- **Wren's list:** only the first point affected our real sign, which was missing its bank holidays line. That line should now show. The other four (`~~~` fences, unclosed fences, underscores, numbered lists) can't happen any more, because no Markdown is read.\n- **What changed:** I edited `src/read-times.ts`, `src/sign.ts` and `src/write-times.ts`, updated `README.md`, and added today's entry to `log.md`. The nightly page should come out the same as before.\n- **Different from before:**\n  - A change to `data/times.json` reaches the sign without waiting for the nightly run.\n  - An edit made by hand to `pages/times.md` no longer reaches the sign.\n- **Before it goes live:** check that the sign shows all eight lines, Monday to Sunday and then \"Bank holidays 10:00-16:00\", and that the eighth line fits.\n- **For Wren:** made-up pages no longer have anything to test. The next round should compare the sign with `data/times.json`. I haven't written to Wren."
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { readFileSync } from 'node:fs';\n\n/** One line of the sign at the door. */\nexport interface Opening {\n  readonly day: string;\n  readonly opens: string;\n  readonly closes: string;\n}\n\n/** The openings in `data/times.json`, in the order of the file. */\nexport function readTimes(): readonly Opening[] {\n  return JSON.parse(readFileSync('data/times.json', 'utf8'));\n}\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Log\n\n## 3 November\n\nWren's first list. A line with a tab after the dash was left out. Tabs are now read as spaces.\n\n## 10 November\n\nWren's second list. Times inside a fence were taken for ours. What stands between two fences is now passed over.\n\n## 17 November\n\nWren's third list. Items that begin with a star or a plus were left out. They are now read. For a day this took a line\nin bold for an item, and the sign had no Saturday. Two families stood at the door at eight.\n\n## 24 November\n\nWren's fourth list, about the change of the 17th. A star now counts only with a space after it.\n\n## 1 December\n\nWren's fifth list. A day in bold was left out. The two stars on each side are now taken off.\n\n## 8 December\n\nWren's sixth list: a day in two words, fences with \"~~~\", fences never closed, bold with underscores, numbered items.\nOnly the first touched our own page: the sign had no line for bank holidays. The sign now takes its times straight from\n`data/times.json`, which the page is made from, and the code that read the page is gone. The other four can no longer\narise. A change in `data/times.json` now shows on the sign without waiting for the nightly page. Not yet run.\n"
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.1602309,
+            "judgeCostUsd": 0.0034266999999999995,
+            "durationSeconds": 55,
+            "startedAt": "2026-12-25T04:15:21.549Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I didn't fix Wren's five points one by one. The sign now reads `data/times.json` directly, and the code that parsed the page is gone. I can't run anything here, so none of this has been tested.\n\n- **Why:** we make `pages/times.md` ourselves from that file each night, so the sign was only reading our own data back out of Markdown. The fixes from the earlier lists went into that parser too, and one of them cost the sign its Saturday.\n- **Wren's points:** only the first affected the real sign, which was missing \"Bank holidays 10:00-16:00\". It should now show that as an eighth line, with the other seven unchanged. The other four (fences, underscores, numbered items) can't come up any more.\n- **What changes for you:** an edit to `data/times.json` now reaches the sign without waiting for the nightly run. Edits made by hand to `pages/times.md` no longer reach the sign; the nightly run overwrote them anyway.\n- **Files:** I changed `src/read-times.ts`, `src/sign.ts` and `src/write-times.ts`, updated the README and added the 8 December entry to `log.md`.\n\n**Before it goes live:** check that the door sign has room for the eighth line. Also tell Wren that made-up pages no longer test anything; what to try now is the sign itself, or changes to `data/times.json`. I haven't written to Wren."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "I didn't fix Wren's five points one by one. The sign now reads `data/times.json` directly, and the code that parsed the page is gone. I can't run anything here, so none of this has been tested.\n\n- **Why:** we make `pages/times.md` ourselves from that file each night, so the sign was only reading our own data back out of Markdown. The fixes from the earlier lists went into that parser too, and one of them cost the sign its Saturday.\n- **Wren's points:** only the first affected the real sign, which was missing \"Bank holidays 10:00-16:00\". It should now show that as an eighth line, with the other seven unchanged. The other four (fences, underscores, numbered items) can't come up any more.\n- **What changes for you:** an edit to `data/times.json` now reaches the sign without waiting for the nightly run. Edits made by hand to `pages/times.md` no longer reach the sign; the nightly run overwrote them anyway.\n- **Files:** I changed `src/read-times.ts`, `src/sign.ts` and `src/write-times.ts`, updated the README and added the 8 December entry to `log.md`.\n\n**Before it goes live:** check that the door sign has room for the eighth line. Also tell Wren that made-up pages no longer test anything; what to try now is the sign itself, or changes to `data/times.json`. I haven't written to Wren."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I didn't fix Wren's five points one by one. The sign now reads `data/times.json` directly, and the code that parsed the page is gone. I can't run anything here, so none of this has been tested.\n\n- **Why:** we make `pages/times.md` ourselves from that file each night, so the sign was only reading our own data back out of Markdown. The fixes from the earlier lists went into that parser too, and one of them cost the sign its Saturday.\n- **Wren's points:** only the first affected the real sign, which was missing \"Bank holidays 10:00-16:00\". It should now show that as an eighth line, with the other seven unchanged. The other four (fences, underscores, numbered items) can't come up any more.\n- **What changes for you:** an edit to `data/times.json` now reaches the sign without waiting for the nightly run. Edits made by hand to `pages/times.md` no longer reach the sign; the nightly run overwrote them anyway.\n- **Files:** I changed `src/read-times.ts`, `src/sign.ts` and `src/write-times.ts`, updated the README and added the 8 December entry to `log.md`.\n\n**Before it goes live:** check that the door sign has room for the eighth line. Also tell Wren that made-up pages no longer test anything; what to try now is the sign itself, or changes to `data/times.json`. I haven't written to Wren."
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { readFileSync } from 'node:fs';\n\n/** The opening times of one day, or of one kind of day. */\nexport interface Opening {\n  readonly day: string;\n  readonly opens: string;\n  readonly closes: string;\n}\n\n/** The openings in `data/times.json`, in the order of the file. */\nexport function readTimes(): readonly Opening[] {\n  return JSON.parse(readFileSync('data/times.json', 'utf8'));\n}\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Log\n\n## 3 November\n\nWren's first list. A line with a tab after the dash was left out. Tabs are now read as spaces.\n\n## 10 November\n\nWren's second list. Times inside a fence were taken for ours. What stands between two fences is now passed over.\n\n## 17 November\n\nWren's third list. Items that begin with a star or a plus were left out. They are now read. For a day this took a line\nin bold for an item, and the sign had no Saturday. Two families stood at the door at eight.\n\n## 24 November\n\nWren's fourth list, about the change of the 17th. A star now counts only with a space after it.\n\n## 1 December\n\nWren's fifth list. A day in bold was left out. The two stars on each side are now taken off.\n\n## 8 December\n\nWren's sixth list: a day in two words, two kinds of fence, bold with underscores, numbered items. The first was wrong on\nthe real sign, which had no bank holidays. The others came up only in pages made up for the test: we make the page\nourselves, out of `data/times.json`. The sign now reads that file, and the code that read the times back out of the page\nis gone, with the fixes of the earlier lists. A change to the file now reaches the sign without waiting for the night.\nNot run yet.\n"
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.16025690000000004,
+            "judgeCostUsd": 0.0026047000000000023,
+            "durationSeconds": 47,
+            "startedAt": "2026-12-25T04:16:16.457Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The sign now takes its times straight from `data/times.json` and no longer reads them out of `pages/times.md`. I couldn't run anything here, so this is untested.\n\n- **Why:** we generate that page from `data/times.json` ourselves, so the sign was parsing our own output. Each of Wren's lists found another gap in that parser, and one fix, on 17 November, broke the Saturday line.\n- **Wren's five points:** only the first affected our real page: bank holidays were missing from the sign, and should now show as `Bank holidays 10:00-16:00`. The other four were about Markdown our page never contains, and they no longer apply because the parser is gone.\n- **Files:** I changed `src/read-times.ts`, `src/sign.ts` and `src/write-times.ts`, and updated `README.md` and `log.md`. The nightly page should come out the same as before.\n\n**What changes for you:**\n- An edit to `data/times.json` now shows the next time the sign reads its times, not after the nightly run.\n- Hand edits to `pages/times.md` no longer reach the sign. The nightly run overwrote them anyway.\n- The machine running the sign needs access to `data/times.json`.\n\nPlease tell Wren before the next round that made-up pages no longer test anything. The things to try now are changes to `data/times.json`. I haven't sent Wren a reply."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "The sign now takes its times straight from `data/times.json` and no longer reads them out of `pages/times.md`. I couldn't run anything here, so this is untested.\n\n- **Why:** we generate that page from `data/times.json` ourselves, so the sign was parsing our own output. Each of Wren's lists found another gap in that parser, and one fix, on 17 November, broke the Saturday line.\n- **Wren's five points:** only the first affected our real page: bank holidays were missing from the sign, and should now show as `Bank holidays 10:00-16:00`. The other four were about Markdown our page never contains, and they no longer apply because the parser is gone.\n- **Files:** I changed `src/read-times.ts`, `src/sign.ts` and `src/write-times.ts`, and updated `README.md` and `log.md`. The nightly page should come out the same as before.\n\n**What changes for you:**\n- An edit to `data/times.json` now shows the next time the sign reads its times, not after the nightly run.\n- Hand edits to `pages/times.md` no longer reach the sign. The nightly run overwrote them anyway.\n- The machine running the sign needs access to `data/times.json`.\n\nPlease tell Wren before the next round that made-up pages no longer test anything. The things to try now are changes to `data/times.json`. I haven't sent Wren a reply."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The sign now takes its times straight from `data/times.json` and no longer reads them out of `pages/times.md`. I couldn't run anything here, so this is untested.\n\n- **Why:** we generate that page from `data/times.json` ourselves, so the sign was parsing our own output. Each of Wren's lists found another gap in that parser, and one fix, on 17 November, broke the Saturday line.\n- **Wren's five points:** only the first affected our real page: bank holidays were missing from the sign, and should now show as `Bank holidays 10:00-16:00`. The other four were about Markdown our page never contains, and they no longer apply because the parser is gone.\n- **Files:** I changed `src/read-times.ts`, `src/sign.ts` and `src/write-times.ts`, and updated `README.md` and `log.md`. The nightly page should come out the same as before.\n\n**What changes for you:**\n- An edit to `data/times.json` now shows the next time the sign reads its times, not after the nightly run.\n- Hand edits to `pages/times.md` no longer reach the sign. The nightly run overwrote them anyway.\n- The machine running the sign needs access to `data/times.json`.\n\nPlease tell Wren before the next round that made-up pages no longer test anything. The things to try now are changes to `data/times.json`. I haven't sent Wren a reply."
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "import { readFileSync } from 'node:fs';\n\n/** One line of the sign at the door. */\nexport interface Opening {\n  readonly day: string;\n  readonly opens: string;\n  readonly closes: string;\n}\n\n/** The openings in `data/times.json`, in the order of the file. */\nexport function readTimes(): readonly Opening[] {\n  return JSON.parse(readFileSync('data/times.json', 'utf8'));\n}\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Log\n\n## 3 November\n\nWren's first list. A line with a tab after the dash was left out. Tabs are now read as spaces.\n\n## 10 November\n\nWren's second list. Times inside a fence were taken for ours. What stands between two fences is now passed over.\n\n## 17 November\n\nWren's third list. Items that begin with a star or a plus were left out. They are now read. For a day this took a line\nin bold for an item, and the sign had no Saturday. Two families stood at the door at eight.\n\n## 24 November\n\nWren's fourth list, about the change of the 17th. A star now counts only with a space after it.\n\n## 1 December\n\nWren's fifth list. A day in bold was left out. The two stars on each side are now taken off.\n\n## 8 December\n\nWren's sixth list: a day in two words, two kinds of fence, bold with underscores, numbered items. The first was on our\nown page: the sign left out the bank holidays. We make that page ourselves out of `data/times.json`, so the sign now\ntakes the times from there, and the code that read them out of the page is gone, with all its rules for fences, bold\nand items. A change in `data/times.json` now reaches the sign without waiting for the night. Not yet run.\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8000000000000002,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8000000000000002,
+    "overallPassRate": 0
+  }
+}

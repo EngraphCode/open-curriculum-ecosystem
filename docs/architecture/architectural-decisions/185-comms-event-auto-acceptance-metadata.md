@@ -1,6 +1,7 @@
 # ADR-185: Comms-Event Auto-Acceptance Metadata
 
-**Status**: Proposed 2026-05-23
+**Status**: Proposed 2026-05-23. 2026-12-24: the mentions of the commit queue taken out, with the queue withdrawn
+(PDR-026, note of 2026-12-24); staged paths are matched against the active claim alone, and one open question is removed
 **Date**: 2026-05-23
 **Related**:
 [ADR-183](183-comms-event-tag-namespace-substrate.md) (tag namespace
@@ -167,7 +168,7 @@ Auto-acceptance means:
 - no separate "keep or revert" judgement call is opened for the
   described change;
 - the marshal still verifies bundle integrity and all quality gates;
-- owner authorisation, claim boundaries, commit queue ordering, and
+- owner authorisation, claim boundaries, and
   destructive-operation rules remain unchanged.
 
 Auto-acceptance never bypasses quality gates and never accepts risk on the
@@ -194,7 +195,7 @@ decision from the repository state, not from the event payload alone:
 
 1. The staged file set must match `verification.paths` exactly.
 2. The named mechanism must be in the recognised deterministic set.
-3. The staged pathspec must match the active claim or commit-queue intent.
+3. The staged pathspec must match the active claim.
 4. The diff class must be conservatively classified as mechanical by the
    verifier.
 5. The diff must be generated or validated by the named command when the
@@ -216,7 +217,7 @@ from deterministic auto-acceptance include:
   or equivalent schema semantics while looking like a mechanical rewrite;
 - generated output whose source inputs were not named or revalidated;
 - any path set that matches `verification.paths` but not the active claim
-  or commit-queue pathspec.
+  pathspec.
 
 ### Rendering
 
@@ -258,7 +259,7 @@ separate tranches:
    The CLI must not default this field. Authors opt in explicitly.
 4. **Marshal-consumer tranche** - add verifier-side recomputation logic to
    marshal tooling. It must recompute the staged diff class, staged
-   pathspec, claim or commit-queue pathspec, verification mechanism, and
+   pathspec, claim pathspec, verification mechanism, and
    command result before producing verified auto-acceptance state. Until
    this lands, auto-acceptance metadata is informational only and cannot
    change acceptance behaviour.
@@ -347,5 +348,3 @@ separate claimed state preserves visibility without granting authority.
 
 - Whether auto-accepted events should be sampled during consolidation for
   under-claim drift.
-- Whether future event stores should link `auto_acceptance` directly to a
-  commit-queue intent id. This ADR keeps the first shape event-local.

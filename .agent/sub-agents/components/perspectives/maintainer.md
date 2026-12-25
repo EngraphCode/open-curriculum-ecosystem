@@ -1,3 +1,7 @@
+---
+node: perspective
+---
+
 # Perspective: Maintainer
 
 - **Question**: You maintain this a year from now. What will you not understand, what will have

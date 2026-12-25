@@ -11,10 +11,33 @@ import {
   classifyGitOutcome,
   coordinationToParts,
   countWorktrees,
-  parsePrimaryWorktreeRoot,
+  linkedWorktreeName,
   selectCoordinationBranch,
   toGitExit,
 } from '../../src/claude/statusline-git-location';
+
+describe('linkedWorktreeName', () => {
+  it('names no worktree in the main working tree, whose git folder is the common one', () => {
+    expect(linkedWorktreeName('.git\n.git\n/repo')).toBeUndefined();
+  });
+
+  it('names a linked worktree by its folder', () => {
+    expect(
+      linkedWorktreeName('/repo/.git/worktrees/lane\n/repo/.git\n/repo/.claude/worktrees/lane'),
+    ).toBe('lane');
+  });
+
+  it('reads answers that end their lines as Windows does', () => {
+    expect(linkedWorktreeName('C:/repo/.git/worktrees/lane\r\nC:/repo/.git\r\nC:/lanes/lane')).toBe(
+      'lane',
+    );
+  });
+
+  it('names no worktree when git gave no answer, or not all three', () => {
+    expect(linkedWorktreeName(undefined)).toBeUndefined();
+    expect(linkedWorktreeName('/repo/.git/worktrees/lane\n/repo/.git')).toBeUndefined();
+  });
+});
 
 describe('classifyGitOutcome', () => {
   it('returns the trimmed value on a clean exit with output', () => {
@@ -265,28 +288,5 @@ describe('coordinationToParts', () => {
       coordinationPlace: undefined,
       error: undefined,
     });
-  });
-});
-
-describe('parsePrimaryWorktreeRoot', () => {
-  it('returns the first worktree path from porcelain output', () => {
-    const porcelain = [
-      'worktree /pretend-absolute/path',
-      'HEAD 5bbda2fa900000000000000000000000000000000',
-      'branch refs/heads/main',
-      '',
-      'worktree /pretend/absolute/pathoak-sonar-p1',
-      'HEAD ac2901fe100000000000000000000000000000000',
-      'branch refs/heads/fix/sonar-s8707-cli-path-injection',
-      '',
-    ].join('\n');
-
-    expect(parsePrimaryWorktreeRoot(porcelain)).toBe('/pretend-absolute/path');
-  });
-
-  it('returns undefined for unrecognised output', () => {
-    expect(parsePrimaryWorktreeRoot('')).toBeUndefined();
-    expect(parsePrimaryWorktreeRoot('fatal: not a git repository')).toBeUndefined();
-    expect(parsePrimaryWorktreeRoot('worktree ')).toBeUndefined();
   });
 });

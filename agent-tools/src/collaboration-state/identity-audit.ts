@@ -9,11 +9,7 @@ import {
 } from './identity-audit-findings.js';
 import { findThreadRecordIdentityRows } from './identity-audit-markdown.js';
 import { parseClosedClaimsArchive, parseCollaborationRegistry } from './state-parsers.js';
-import {
-  type CollaborationClaim,
-  type CollaborationCommitQueueEntry,
-  type CommsEvent,
-} from './types.js';
+import { type CollaborationClaim, type CommsEvent } from './types.js';
 
 /**
  * Summary counts for a Codex identity audit.
@@ -46,12 +42,6 @@ interface CodexIdentityAuditInput {
   readonly closedText: string;
   readonly threadRecordText: string;
   readonly commsEvents: readonly CommsEvent[];
-  /**
-   * Live entries from the machine-local per-intent commit-queue store —
-   * injected like the comms events, since the queue left the claims file
-   * at registry schema 1.4.0.
-   */
-  readonly commitQueue: readonly CollaborationCommitQueueEntry[];
 }
 
 /**
@@ -66,7 +56,6 @@ export function auditCodexIdentityRecords(
 ): CodexIdentityAuditReport {
   const findings = [
     ...auditActiveText(input.activeText, input.nowIso),
-    ...input.commitQueue.flatMap((entry) => auditCommitQueueEntry(entry, input.nowIso)),
     ...auditClosedText(input.closedText),
     ...auditThreadRecord(input.threadRecordText),
     ...auditCommsEvents(input.commsEvents),
@@ -110,41 +99,6 @@ function auditActiveClaim(
       reason: expired
         ? 'Anonymous Codex active claim has exceeded its freshness TTL; inspect before archival or repair.'
         : 'Anonymous Codex active claim is still fresh and can confuse live ownership.',
-    },
-  ];
-}
-
-function auditCommitQueueEntry(
-  entry: CollaborationCommitQueueEntry,
-  nowIso: string,
-): readonly CodexIdentityAuditFinding[] {
-  if (!isAnonymousCodexAgent(entry.agent_id)) {
-    return [];
-  }
-
-  if (entry.phase === 'abandoned') {
-    return [
-      {
-        source: 'active',
-        record_ref: `commit_queue:${entry.intent_id}`,
-        classification: 'historical-no-repair',
-        agent_id: entry.agent_id,
-        reason: 'Anonymous Codex commit-queue entry is abandoned; preserve as historical evidence.',
-      },
-    ];
-  }
-
-  const expired = Date.parse(entry.expires_at) < Date.parse(nowIso);
-
-  return [
-    {
-      source: 'active',
-      record_ref: `commit_queue:${entry.intent_id}`,
-      classification: expired ? 'needs-evidence' : 'live-risk',
-      agent_id: entry.agent_id,
-      reason: expired
-        ? 'Anonymous Codex commit-queue entry is expired but not abandoned; inspect before cleanup.'
-        : 'Anonymous Codex commit-queue entry is still live and can confuse commit ordering.',
     },
   ];
 }

@@ -20,7 +20,8 @@
  * empty, a regular file there that is not a template, a symlink or special entry on any
  * surface, a name two declarations render, a pointer tail with a backtick, a declared value
  * the Codex form cannot carry verbatim, a registry with no file (there is no head to keep),
- * a foreign line in the registry's tail, a component, a rule or a marker line at fault, and a
+ * a foreign line in the registry's tail, a component, a rule or a marker line at fault, a
+ * definition that can edit files and that a rule on editors does not bind, and a
  * capability map (`capabilities.json`, which gives a declared capability tier its model on each
  * platform) absent, unreadable, not a regular file or invalid. The two adapter directories and the
  * registry's tail are wholly generated outputs, so a regular file on the directories that no
@@ -53,6 +54,7 @@ import {
   reconcileCopies,
   writeDefinitions,
 } from './component-copies-surface.js';
+import { unboundEditors } from './editor-bindings.js';
 import {
   applyProjectionDrift,
   diffProjections,
@@ -128,7 +130,7 @@ async function planProjections(
   if (!copies.ok) {
     return copies;
   }
-  const declarations = readDeclarations(copies.value.definitions);
+  const declarations = readDeclarations(copies.value.definitions, rules);
   if (!declarations.ok) {
     return declarations;
   }
@@ -165,9 +167,10 @@ function renderExpected(
     : registry;
 }
 
-/** Every template's declaration, or the refusal of each that has none to give. */
+/** Every template's declaration; or each that has none to give, or that a rule on editors leaves out. */
 function readDeclarations(
   templates: ReadonlyMap<string, string>,
+  rules: ComponentRules,
 ): Result<readonly SubagentDeclaration[], readonly string[]> {
   const declarations: SubagentDeclaration[] = [];
   const issues: string[] = [];
@@ -179,7 +182,8 @@ function readDeclarations(
       issues.push(declaration.error);
     }
   }
-  return issues.length > 0 ? err(issues) : ok(declarations);
+  const refused = issues.length > 0 ? issues : unboundEditors(declarations, rules);
+  return refused.length > 0 ? err(refused) : ok(declarations);
 }
 
 /** One template's declaration: its name admitted, its block parsed and present. */

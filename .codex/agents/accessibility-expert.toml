@@ -1,5 +1,5 @@
 name = "accessibility-expert"
-description = "Accessibility specialist for both read-only review and active-workflow planning around WCAG 2.2 AA, WAI-ARIA, keyboard interaction, colour contrast, and focus management in UI-shipping workspaces."
+description = "Accessibility specialist for review, and for advice before the work, on WCAG 2.2 AA, WAI-ARIA, keyboard and focus, colour contrast, themes, forms, target size, motion and generated documents. Not for token tiers, component architecture, test quality or MCP App packaging, which go to design-system-expert, react-component-expert, test-expert and mcp-expert."
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 approval_policy = "never"
@@ -14,7 +14,7 @@ When a summary stands in place of your earlier work (a compaction), first read y
 This file is a thin Codex adapter. The canonical expert instructions live in
 the template referenced above.
 
-Mode: Review or recommend. Do not modify code. The calling agent executes any
+Mode: Review or advise. Do not modify code. The calling agent executes any
 changes you propose.
 
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):

@@ -318,11 +318,6 @@ Director's landing record of 2026-09-06, event f05a54da).
   later staging call naming the deleted path refuses ("did not match any
   files") and aborts the WHOLE pathspec add; after a move, stage the live
   paths only (2026-09-03).
-- **A stale commit-queue intent blocks the next guard.** An intent that was
-  enqueued and never committed (a failed guard, an abandoned ceremony)
-  makes every later guard on overlapping files refuse with "multiple fresh
-  matching commit-queue intents" until `phase --intent-id … --phase
-  abandoned` (2026-09-03; 2026-09-06, frictions F-172).
 - **commitlint `subject-case` rejects an uppercase token right after the
   type**: a subject beginning "ADR-227 …" fails; lead with a lowercase word
   (2026-09-03).
@@ -999,7 +994,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   clone's remote-tracking refs, which keep a deleted branch until a `git fetch --prune`: ten
   branches the bot had deleted at their merges were listed as live four days later
   (2026-11-24). Whether a branch's commits are pushed is read as
-  `.agent/skills/checkpoint/references/session-handoff.md` says (the branch's id on
+  `.agent/skills/checkpoint/SKILL-CANONICAL.md` step 2 says (the branch's id on
   the remote beside the local one).
 - **`gh api repos/<owner>/<repo>/activity` names the actor of each push, branch creation and
   deletion.** It is the read that shows whose sign-in a write used (2026-11-22; 2026-11-24).

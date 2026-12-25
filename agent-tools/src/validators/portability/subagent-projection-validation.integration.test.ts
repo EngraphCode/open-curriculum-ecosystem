@@ -349,9 +349,20 @@ describe('validateSubagentProjections', () => {
   });
 });
 
+const ALPHA_FILE = `${TEMPLATES}/alpha.md`;
+const CARE_FILE = '.agent/sub-agents/components/rules/care.md';
+
 /** The alpha template with a copy in it, and text of its own on each side of the copy. */
 function carrying(copy: string): string {
   return `${ALPHA}\n${copy}\n\n## After\n\nKept.\n`;
+}
+
+/** The bare repository with the component in it, and this text as the alpha template. */
+function repoWith(alpha: string, refusals?: ReadonlySet<string>): FakeProjectionRepo {
+  const files = new Map(bareRepo().files);
+  files.set(CARE_FILE, 'Take care.\n');
+  files.set(ALPHA_FILE, alpha);
+  return fakeProjectionRepo(files, new Map(), new Map(), refusals);
 }
 
 /**
@@ -360,22 +371,13 @@ function carrying(copy: string): string {
  * refusal leaves every file as it was.
  */
 describe('validateSubagentProjections, over copied components', () => {
-  const ALPHA_FILE = `${TEMPLATES}/alpha.md`;
   const CRICKET_FILE = `${TEMPLATES}/cricket-judgement.md`;
-  const CARE_FILE = '.agent/sub-agents/components/rules/care.md';
   const BINDINGS = 'agent-tools/src/validators/portability/component-bindings.ts';
   const OPEN = '<!-- component: rules/care -->';
   const CLOSE = '<!-- /component -->';
   const RULES: ComponentRules = { 'rules/care': { carriedBy: 'only', definitions: ['alpha'] } };
   const RIGHT = carrying(`${OPEN}\n\nTake care.\n\n${CLOSE}`);
   const STALE = carrying(`${OPEN}\n\nTake less care.\n\n${CLOSE}`);
-
-  function repoWith(alpha: string, refusals?: ReadonlySet<string>): FakeProjectionRepo {
-    const files = new Map(bareRepo().files);
-    files.set(CARE_FILE, 'Take care.\n');
-    files.set(ALPHA_FILE, alpha);
-    return fakeProjectionRepo(files, new Map(), new Map(), refusals);
-  }
 
   it('names a changed copy, its component and the cure; the repair writes it right and the check then finds nothing', async () => {
     const repo = repoWith(RIGHT);
@@ -408,6 +410,25 @@ describe('validateSubagentProjections, over copied components', () => {
     expect(fix.removed).toEqual([]);
     expect(repo.files.get(ALPHA_FILE)).toBe(RIGHT);
     expect(repo.files.get(CRICKET_FILE)).toBe(CRICKET);
+  });
+
+  it("leaves a component's front matter out of its copies, and the empty line after it", async () => {
+    const repo = repoWith(carrying(`${OPEN}\n${CLOSE}`));
+    repo.files.set(CARE_FILE, '---\nnode: component\n---\n\nTake care.\n');
+
+    expect((await validateSubagentProjections(true, repo, RULES)).issues).toEqual([]);
+    expect(repo.files.get(ALPHA_FILE)).toBe(RIGHT);
+    expect((await validateSubagentProjections(false, repo, RULES)).issues).toEqual([]);
+  });
+
+  it('refuses a component that is front matter alone as empty', async () => {
+    const repo = repoWith(RIGHT);
+    repo.files.set(CARE_FILE, '---\nnode: component\n---\n');
+
+    expect((await validateSubagentProjections(true, repo, RULES)).issues).toEqual([
+      `${CARE_FILE}: cannot be copied, because it is empty`,
+    ]);
+    expect(repo.files.get(ALPHA_FILE)).toBe(RIGHT);
   });
 
   it.each([
@@ -449,6 +470,64 @@ describe('validateSubagentProjections, over copied components', () => {
     expect(fix.issues).toEqual([`${ALPHA_FILE}: ${issue}`]);
     expect(fix.written).toEqual([]);
     expect(repo.files).toStrictEqual(before);
+  });
+
+  /** Alpha is bound to nothing here, so what decides is whether its declared tools let it edit. */
+  const EDITORS: ComponentRules = {
+    'rules/care': { carriedBy: 'only', definitions: [], everyEditorBut: ['cricket-judgement'] },
+  };
+  function declaring(...claude: readonly string[]): string {
+    const block = claude.length === 0 ? [] : ['claude:', ...claude.map((field) => `  ${field}`)];
+    return ALPHA.replace('---\n\n', () => [...block, '---', '', ''].join('\n'));
+  }
+
+  it.each([
+    {
+      tools: 'a list that names Edit',
+      alpha: declaring('tools: Read, Edit', 'disallowedTools: Workflow'),
+    },
+    {
+      tools: 'a list that names Write',
+      alpha: declaring('tools: Read, Write', 'disallowedTools: Workflow'),
+    },
+    {
+      tools: 'every tool, less one that edits',
+      alpha: declaring('tools: inherit', 'disallowedTools: Edit'),
+    },
+  ])(
+    'refuses a definition given $tools that the rule on editors does not bind, and writes nothing',
+    async ({ alpha }) => {
+      const repo = repoWith(alpha);
+      const before = new Map(repo.files);
+      const fix = await validateSubagentProjections(true, repo, EDITORS);
+      expect(fix.issues).toEqual([
+        `${ALPHA_FILE}: can edit files, by the tools it declares, and the rule for rules/care does not bind it; name alpha in the rule's definitions, or in its everyEditorBut where it may go without (${BINDINGS})`,
+      ]);
+      expect(repo.files).toStrictEqual(before);
+    },
+  );
+
+  it.each([
+    { tools: 'the default tools', alpha: ALPHA, rules: EDITORS },
+    {
+      tools: 'every tool, less both that edit',
+      alpha: declaring('tools: inherit', 'disallowedTools: Write, Edit, NotebookEdit'),
+      rules: EDITORS,
+    },
+    {
+      tools: 'an editing tool, and named as going without',
+      alpha: declaring('tools: Edit', 'disallowedTools: Workflow'),
+      rules: {
+        'rules/care': {
+          carriedBy: 'only',
+          definitions: [],
+          everyEditorBut: ['alpha', 'cricket-judgement'],
+        },
+      } satisfies ComponentRules,
+    },
+  ])('accepts a definition given $tools', async ({ alpha, rules }) => {
+    const fix = await validateSubagentProjections(true, repoWith(alpha), rules);
+    expect(fix.issues).toEqual([]);
   });
 
   it('refuses a rule whose component has no file, and one it cannot read, and leaves every file as it was', async () => {

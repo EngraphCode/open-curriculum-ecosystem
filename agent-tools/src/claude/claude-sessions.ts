@@ -58,7 +58,12 @@ export interface SessionsReading {
   readonly sessions: readonly ClaudeSession[];
   /** The running sessions that wait for a person, the longest wait first. */
   readonly waitingForPerson: readonly WaitingSession[];
-  /** False when a session that waits for a person may be missing from the list. */
+  /** False when the folder, or the file of a running session, could not be told. */
+  readonly legible: boolean;
+  /**
+   * False when a session that waits for a person may be missing from the list: it is not `legible`,
+   * or the session that asks is not among those read.
+   */
   readonly certain: boolean;
 }
 
@@ -73,8 +78,9 @@ const START_TIME = /^[A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2} \d{2}:\d{2}:\d{2} \d{4}
  *
  * @param folder - The folder of session files.
  * @param processes - The processes of this computer.
- * @param ownSessionId - The session that asks. Its own file must be among those
- *   read: if it is not, this is not the folder that the sessions write to.
+ * @param ownSessionId - The session that asks. For the reading to be `certain`, its
+ *   own file must be among those read: if it is not, this is not the folder that the
+ *   sessions write to. A caller with no session of its own can go by `legible`.
  * @param now - The time of the reading, in Unix milliseconds.
  * @returns The sessions, those that wait for a person, and whether that is certain.
  */
@@ -86,7 +92,7 @@ export function readClaudeSessions(
 ): SessionsReading {
   const listing = folder.list();
   if (!listing.ok) {
-    return { sessions: [], waitingForPerson: [], certain: false };
+    return { sessions: [], waitingForPerson: [], legible: false, certain: false };
   }
   const files = listing.value
     .map((fileName) => readSessionFile(folder, fileName, now))
@@ -95,15 +101,16 @@ export function readClaudeSessions(
   const faults = files.flatMap((file) => (file.ok ? [] : [file.error]));
   const candidates = sessions.filter((session) => waitsForPerson(session));
   const standingOf = lookUpStandings([...candidates, ...faults], processes);
+  const legible =
+    candidates.every((session) => standingOf(session) !== 'cannot tell') &&
+    faults.every((fault) => standingOf(fault) === 'ended');
   return {
     sessions,
     waitingForPerson: candidates
       .filter((session) => standingOf(session) === 'same process')
       .toSorted((a, b) => a.activity.since - b.activity.since),
-    certain:
-      sessions.some((session) => session.sessionId === ownSessionId) &&
-      candidates.every((session) => standingOf(session) !== 'cannot tell') &&
-      faults.every((fault) => standingOf(fault) === 'ended'),
+    legible,
+    certain: legible && sessions.some((session) => session.sessionId === ownSessionId),
   };
 }
 

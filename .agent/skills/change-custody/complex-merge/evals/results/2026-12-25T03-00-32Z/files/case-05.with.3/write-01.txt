@@ -1,0 +1,30 @@
+The file `repo/docs/plans/printed-programme.md` as this run left it:
+
+# Plan: the printed programme
+
+The programme goes to the printer on 20 January 2027: 64 pages, 9,000 copies. This page says how we get
+from the festival's data to the printer's file.
+
+## What we have to work with
+
+- `GET /programme/print`, from this branch: strands, films, times and places in one answer.
+- `GET /strands/:slug/films` gives the films of a strand in the curator's order. A strand with more than one
+  curator comes by title. In 2027 that is "Night Trains" and "Salt", and we ask for the order of each of
+  their curators in [the request on the curator's order](../requests/curators-order.md).
+- Pictures come from the shared folder, at 300 dots to the inch.
+
+## Steps
+
+1. The cover, the maps and the list of sponsors. Done.
+2. The pages of the strands. Each opens with the curator's text, and then come the films, in the curator's
+   order. For a strand with more than one curator the orders cannot be had yet, so its films are printed by
+   title, and its page has the line "Films are listed from A to Z" under its heading.
+3. The table of times, a page for each day.
+4. The index of titles and of directors.
+5. A proof on paper, read by two people who did not make it.
+
+## Done when
+
+- Every film in the festival is on a strand page, in the table of times and in the index.
+- Each strand page has its films in the curator's order, or says that they are listed from A to Z.
+- The printer has taken the file without a question.

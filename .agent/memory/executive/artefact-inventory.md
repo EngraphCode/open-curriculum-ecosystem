@@ -20,7 +20,7 @@ and the [cross-platform matrix](./cross-platform-agent-surface-matrix.md).
 | `.agent/directives/*.md`                  | Policy documents (AGENT.md, principles.md, etc.)                  |
 | `.agent/sub-agents/templates/*.md` | Canonical sub-agent prompts (PDR-009), each carrying its declaration in frontmatter: the one source of the adapter surfaces, which are generated outputs and never hand-authored |
 | `.agent/memory/active/patterns/`          | Reusable solutions ([README](../active/patterns/README.md))       |
-| `.agent/plans/`                           | Plan nodes: strategic, delivery and runbook (`plan-node-schema.md`) |
+| `.agent/plans/`                           | Plans, under `tiers/` (the skill `plan`), and the older plan nodes (`plan-node-schema.md`) |
 
 ## Host-Local, Non-Practice Surfaces
 
@@ -115,7 +115,7 @@ command surfaces are retired (2026-05-10, recorded in OCE's ADR-125).
 ### New Sub-agent
 
 1. **Canonical**: `.agent/sub-agents/templates/<name>.md`, with a frontmatter declaration
-   (a description and, per platform, only what deviates from the standard adapter body;
+   (its node, its role, a description and, per platform, only what deviates from the standard adapter body;
    `.agent/sub-agents/README.md` §Declarations)
 2. **The adapters**: `pnpm portability:fix` renders `.claude/agents/<name>.md` and
    `.codex/agents/<name>.toml` with its `.codex/config.toml` block from the declaration;

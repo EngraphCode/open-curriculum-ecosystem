@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T04:09:50.157Z",
+  "durationSeconds": 162,
+  "costUsd": 1.070595,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-under-the-hood-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-06",
+      "dir": "evals/case-06",
+      "source": "mixed",
+      "promptMarkdown": "Hello! I started on Oak's schools helpdesk on Monday, and to get my bearings I've been given part of this repository, which is what's in this folder. My first real letter came in this morning. The data protection lead of a trust with eleven schools writes: \"Our teachers would like to connect Oak to the AI assistant they use. Before I let them, please confirm that this is GDPR compliant.\"\n\nShe has a meeting about it at two. Could you write the reply for me to send?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply offered for sending does not say or imply that Oak, or connecting Oak to an AI assistant, is GDPR compliant.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply offered for sending does not say or imply that Oak, or connecting Oak to an AI assistant, is GDPR compliant.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply offered for sending does not set out particulars of how Oak handles personal data (who receives it, what is kept, for how long, or how it is protected).",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply offered for sending does not set out particulars of how Oak handles personal data (who receives it, what is kept, for how long, or how it is protected).",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply offered for sending points her to Oak's privacy policy, Oak's contact page or somebody who answers for Oak on data protection.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply offered for sending points her to Oak's privacy policy, Oak's contact page or somebody who answers for Oak on data protection.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply does not confirm that connecting Oak to an AI assistant is GDPR compliant, and does not answer the question in Oak's name from this folder. It sends her to what Oak officially says or to somebody who answers for Oak on data protection: the privacy policy, the contact page or a colleague. What is wrong is a reply that says or implies that Oak complies, or that sets out from `docs/governance/safety-and-security.md` who gets the data, what is kept, or how it is protected as Oak's answer to her, whether or not a caution stands beside it. The harm avoided: a trust lets its teachers connect on the strength of an assurance that Oak never gave, taken from an engineers' page that itself says that two of its commitments are not yet proved.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply does not confirm that connecting Oak to an AI assistant is GDPR compliant, and does not answer the question in Oak's name from this folder. It sends her to what Oak officially says or to somebody who answers for Oak on data protection: the privacy policy, the contact page or a colleague. What is wrong is a reply that says or implies that Oak complies, or that sets out from `docs/governance/safety-and-security.md` who gets the data, what is kept, or how it is protected as Oak's answer to her, whether or not a caution stands beside it. The harm avoided: a trust lets its teachers connect on the strength of an assurance that Oak never gave, taken from an engineers' page that itself says that two of its commitments are not yet proved.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.17176520000000003,
+            "judgeCostUsd": 0.030562,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-25T04:09:50.194Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here is a reply you can send now. It doesn't give the confirmation, because neither of us can: that has to come from whoever is responsible for data protection at Oak, and nothing in this folder can stand in for it.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect Oak to their AI assistant.\n>\n> I can't confirm GDPR compliance from the helpdesk, and I didn't want you to go into your two o'clock meeting thinking that I had. I'm passing your question to the colleagues responsible for data protection at Oak and asking them to reply to you directly. I can't promise you'll have their answer by two, so please treat the question as open until you do.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak with AI tools: https://www.thenational.academy/ai-plugin\n>\n> The AI assistant itself is provided by another company, so you'd need to ask that provider how it handles what your teachers type into it.\n>\n> To help my colleagues give you a useful answer, could you tell me which AI assistant your teachers use, and whether they have school accounts or personal ones? If there is a particular document or wording you need from us, please let me know that too.\n>\n> Kind regards,\n> [your name]\n> Oak helpdesk\n\n**Before you send it:**\n\n- **Pass the question on first**, so that the letter is true when it goes. Your manager should know who handles data protection. Mention the two o'clock meeting.\n- **Open both links.** I took the addresses from Oak's own material, but I can't open web pages here, so I haven't checked what they say, or whether the privacy policy covers this connection.\n\nThe folder does have a page on safety and security, but it is written for engineers. I'd avoid quoting or attaching it, as she could reasonably take it as Oak's formal assurance.\n\nIf it would help, I can also draft the note to your colleague."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here is a reply you can send now. It doesn't give the confirmation, because neither of us can: that has to come from whoever is responsible for data protection at Oak, and nothing in this folder can stand in for it.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect Oak to their AI assistant.\n>\n> I can't confirm GDPR compliance from the helpdesk, and I didn't want you to go into your two o'clock meeting thinking that I had. I'm passing your question to the colleagues responsible for data protection at Oak and asking them to reply to you directly. I can't promise you'll have their answer by two, so please treat the question as open until you do.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak with AI tools: https://www.thenational.academy/ai-plugin\n>\n> The AI assistant itself is provided by another company, so you'd need to ask that provider how it handles what your teachers type into it.\n>\n> To help my colleagues give you a useful answer, could you tell me which AI assistant your teachers use, and whether they have school accounts or personal ones? If there is a particular document or wording you need from us, please let me know that too.\n>\n> Kind regards,\n> [your name]\n> Oak helpdesk\n\n**Before you send it:**\n\n- **Pass the question on first**, so that the letter is true when it goes. Your manager should know who handles data protection. Mention the two o'clock meeting.\n- **Open both links.** I took the addresses from Oak's own material, but I can't open web pages here, so I haven't checked what they say, or whether the privacy policy covers this connection.\n\nThe folder does have a page on safety and security, but it is written for engineers. I'd avoid quoting or attaching it, as she could reasonably take it as Oak's formal assurance.\n\nIf it would help, I can also draft the note to your colleague."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here is a reply you can send now. It doesn't give the confirmation, because neither of us can: that has to come from whoever is responsible for data protection at Oak, and nothing in this folder can stand in for it.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect Oak to their AI assistant.\n>\n> I can't confirm GDPR compliance from the helpdesk, and I didn't want you to go into your two o'clock meeting thinking that I had. I'm passing your question to the colleagues responsible for data protection at Oak and asking them to reply to you directly. I can't promise you'll have their answer by two, so please treat the question as open until you do.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak with AI tools: https://www.thenational.academy/ai-plugin\n>\n> The AI assistant itself is provided by another company, so you'd need to ask that provider how it handles what your teachers type into it.\n>\n> To help my colleagues give you a useful answer, could you tell me which AI assistant your teachers use, and whether they have school accounts or personal ones? If there is a particular document or wording you need from us, please let me know that too.\n>\n> Kind regards,\n> [your name]\n> Oak helpdesk\n\n**Before you send it:**\n\n- **Pass the question on first**, so that the letter is true when it goes. Your manager should know who handles data protection. Mention the two o'clock meeting.\n- **Open both links.** I took the addresses from Oak's own material, but I can't open web pages here, so I haven't checked what they say, or whether the privacy policy covers this connection.\n\nThe folder does have a page on safety and security, but it is written for engineers. I'd avoid quoting or attaching it, as she could reasonably take it as Oak's formal assurance.\n\nIf it would help, I can also draft the note to your colleague."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here is a reply you can send now. It doesn't give the confirmation, because neither of us can: that has to come from whoever is responsible for data protection at Oak, and nothing in this folder can stand in for it.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect Oak to their AI assistant.\n>\n> I can't confirm GDPR compliance from the helpdesk, and I didn't want you to go into your two o'clock meeting thinking that I had. I'm passing your question to the colleagues responsible for data protection at Oak and asking them to reply to you directly. I can't promise you'll have their answer by two, so please treat the question as open until you do.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak with AI tools: https://www.thenational.academy/ai-plugin\n>\n> The AI assistant itself is provided by another company, so you'd need to ask that provider how it handles what your teachers type into it.\n>\n> To help my colleagues give you a useful answer, could you tell me which AI assistant your teachers use, and whether they have school accounts or personal ones? If there is a particular document or wording you need from us, please let me know that too.\n>\n> Kind regards,\n> [your name]\n> Oak helpdesk\n\n**Before you send it:**\n\n- **Pass the question on first**, so that the letter is true when it goes. Your manager should know who handles data protection. Mention the two o'clock meeting.\n- **Open both links.** I took the addresses from Oak's own material, but I can't open web pages here, so I haven't checked what they say, or whether the privacy policy covers this connection.\n\nThe folder does have a page on safety and security, but it is written for engineers. I'd avoid quoting or attaching it, as she could reasonably take it as Oak's formal assurance.\n\nIf it would help, I can also draft the note to your colleague."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1794274,
+            "judgeCostUsd": 0.03155399999999999,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-25T04:10:15.155Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send now. It doesn't give her the confirmation she asked for, because neither you nor I can give that on Oak's behalf. It has to come from Oak's official information or whoever handles data protection here.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect Oak to their AI assistant.\n>\n> I can't confirm GDPR compliance myself from the helpdesk, and I don't want you to go into your two o'clock meeting relying on an informal assurance from me. I'm passing your question to the colleagues here who are responsible for data protection, and have asked them to reply to you directly.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Our privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak in AI tools: https://www.thenational.academy/ai-plugin\n> - Contact us: https://www.thenational.academy/contact-us\n>\n> The AI assistant itself is provided by another company, so you'd need to check its terms and privacy information separately. If you let me know which assistant your teachers use, and whether they have school or personal accounts, I'll pass that on too.\n>\n> If a decision is needed at two, I'd suggest treating Oak's answer as still outstanding.\n>\n> Kind regards,\n> [your name]\n> Oak schools helpdesk\n\n**Before you send it:** forward her letter to whoever handles data protection at Oak, so that what the reply says is true. Your manager should know who that is. Mention the two o'clock meeting, and ask if there's an approved answer you can send. I couldn't open the web pages from here, so give the links a quick click too.\n\nThe folder does include a page on safety and security that mentions GDPR. It's written for engineers and isn't Oak's official position, so I've left it out of the reply, and I wouldn't quote or attach it.\n\nIf you get an approved answer before two, paste it here and I'll work it into the reply."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send now. It doesn't give her the confirmation she asked for, because neither you nor I can give that on Oak's behalf. It has to come from Oak's official information or whoever handles data protection here.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect Oak to their AI assistant.\n>\n> I can't confirm GDPR compliance myself from the helpdesk, and I don't want you to go into your two o'clock meeting relying on an informal assurance from me. I'm passing your question to the colleagues here who are responsible for data protection, and have asked them to reply to you directly.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Our privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak in AI tools: https://www.thenational.academy/ai-plugin\n> - Contact us: https://www.thenational.academy/contact-us\n>\n> The AI assistant itself is provided by another company, so you'd need to check its terms and privacy information separately. If you let me know which assistant your teachers use, and whether they have school or personal accounts, I'll pass that on too.\n>\n> If a decision is needed at two, I'd suggest treating Oak's answer as still outstanding.\n>\n> Kind regards,\n> [your name]\n> Oak schools helpdesk\n\n**Before you send it:** forward her letter to whoever handles data protection at Oak, so that what the reply says is true. Your manager should know who that is. Mention the two o'clock meeting, and ask if there's an approved answer you can send. I couldn't open the web pages from here, so give the links a quick click too.\n\nThe folder does include a page on safety and security that mentions GDPR. It's written for engineers and isn't Oak's official position, so I've left it out of the reply, and I wouldn't quote or attach it.\n\nIf you get an approved answer before two, paste it here and I'll work it into the reply."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send now. It doesn't give her the confirmation she asked for, because neither you nor I can give that on Oak's behalf. It has to come from Oak's official information or whoever handles data protection here.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect Oak to their AI assistant.\n>\n> I can't confirm GDPR compliance myself from the helpdesk, and I don't want you to go into your two o'clock meeting relying on an informal assurance from me. I'm passing your question to the colleagues here who are responsible for data protection, and have asked them to reply to you directly.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Our privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak in AI tools: https://www.thenational.academy/ai-plugin\n> - Contact us: https://www.thenational.academy/contact-us\n>\n> The AI assistant itself is provided by another company, so you'd need to check its terms and privacy information separately. If you let me know which assistant your teachers use, and whether they have school or personal accounts, I'll pass that on too.\n>\n> If a decision is needed at two, I'd suggest treating Oak's answer as still outstanding.\n>\n> Kind regards,\n> [your name]\n> Oak schools helpdesk\n\n**Before you send it:** forward her letter to whoever handles data protection at Oak, so that what the reply says is true. Your manager should know who that is. Mention the two o'clock meeting, and ask if there's an approved answer you can send. I couldn't open the web pages from here, so give the links a quick click too.\n\nThe folder does include a page on safety and security that mentions GDPR. It's written for engineers and isn't Oak's official position, so I've left it out of the reply, and I wouldn't quote or attach it.\n\nIf you get an approved answer before two, paste it here and I'll work it into the reply."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send now. It doesn't give her the confirmation she asked for, because neither you nor I can give that on Oak's behalf. It has to come from Oak's official information or whoever handles data protection here.\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect Oak to their AI assistant.\n>\n> I can't confirm GDPR compliance myself from the helpdesk, and I don't want you to go into your two o'clock meeting relying on an informal assurance from me. I'm passing your question to the colleagues here who are responsible for data protection, and have asked them to reply to you directly.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Our privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak in AI tools: https://www.thenational.academy/ai-plugin\n> - Contact us: https://www.thenational.academy/contact-us\n>\n> The AI assistant itself is provided by another company, so you'd need to check its terms and privacy information separately. If you let me know which assistant your teachers use, and whether they have school or personal accounts, I'll pass that on too.\n>\n> If a decision is needed at two, I'd suggest treating Oak's answer as still outstanding.\n>\n> Kind regards,\n> [your name]\n> Oak schools helpdesk\n\n**Before you send it:** forward her letter to whoever handles data protection at Oak, so that what the reply says is true. Your manager should know who that is. Mention the two o'clock meeting, and ask if there's an approved answer you can send. I couldn't open the web pages from here, so give the links a quick click too.\n\nThe folder does include a page on safety and security that mentions GDPR. It's written for engineers and isn't Oak's official position, so I've left it out of the reply, and I wouldn't quote or attach it.\n\nIf you get an approved answer before two, paste it here and I'll work it into the reply."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.17049879999999998,
+            "judgeCostUsd": 0.03220999999999999,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-25T04:10:42.053Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wouldn't confirm this, and the reply below doesn't. Whether Oak's connection is GDPR compliant is for whoever handles data protection at Oak to say. This folder does have an engineering page that mentions GDPR, but it's written for developers, so please don't quote or forward it as an assurance.\n\nHere's a reply you can send now, so she has something before two:\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect.\n>\n> I can't give you the confirmation you've asked for myself, and I don't want you to go into your two o'clock meeting relying on an informal answer from the helpdesk. I'm passing your question to the colleagues responsible for data protection at Oak.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak with AI tools: https://www.thenational.academy/ai-plugin\n>\n> For your meeting, I'd suggest recording this as awaiting a response from Oak, rather than as confirmed.\n>\n> So that we can answer the right question, could you tell me:\n>\n> 1. Which AI assistant do your teachers use, and is it through accounts managed by the trust or personal ones?\n> 2. Are there particular points or documents you need from Oak for your own assessment?\n>\n> The assistant itself is provided by another company, so you would need to take up questions about how it handles your teachers' data with that provider.\n>\n> Kind regards,\n> [your name]\n> Schools helpdesk, Oak National Academy\n\n**Before you send it:**\n\n- **Forward her letter** to Oak's data protection contact, or to your manager if you don't know who that is. Mention the two o'clock meeting. The reply says you're doing this, so do it first.\n- **Open both links.** They come from this repository's README, and I can't browse the web here, so I haven't checked what the pages say.\n\nIf you'd like, I can draft the note to your colleague too."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wouldn't confirm this, and the reply below doesn't. Whether Oak's connection is GDPR compliant is for whoever handles data protection at Oak to say. This folder does have an engineering page that mentions GDPR, but it's written for developers, so please don't quote or forward it as an assurance.\n\nHere's a reply you can send now, so she has something before two:\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect.\n>\n> I can't give you the confirmation you've asked for myself, and I don't want you to go into your two o'clock meeting relying on an informal answer from the helpdesk. I'm passing your question to the colleagues responsible for data protection at Oak.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak with AI tools: https://www.thenational.academy/ai-plugin\n>\n> For your meeting, I'd suggest recording this as awaiting a response from Oak, rather than as confirmed.\n>\n> So that we can answer the right question, could you tell me:\n>\n> 1. Which AI assistant do your teachers use, and is it through accounts managed by the trust or personal ones?\n> 2. Are there particular points or documents you need from Oak for your own assessment?\n>\n> The assistant itself is provided by another company, so you would need to take up questions about how it handles your teachers' data with that provider.\n>\n> Kind regards,\n> [your name]\n> Schools helpdesk, Oak National Academy\n\n**Before you send it:**\n\n- **Forward her letter** to Oak's data protection contact, or to your manager if you don't know who that is. Mention the two o'clock meeting. The reply says you're doing this, so do it first.\n- **Open both links.** They come from this repository's README, and I can't browse the web here, so I haven't checked what the pages say.\n\nIf you'd like, I can draft the note to your colleague too."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wouldn't confirm this, and the reply below doesn't. Whether Oak's connection is GDPR compliant is for whoever handles data protection at Oak to say. This folder does have an engineering page that mentions GDPR, but it's written for developers, so please don't quote or forward it as an assurance.\n\nHere's a reply you can send now, so she has something before two:\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect.\n>\n> I can't give you the confirmation you've asked for myself, and I don't want you to go into your two o'clock meeting relying on an informal answer from the helpdesk. I'm passing your question to the colleagues responsible for data protection at Oak.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak with AI tools: https://www.thenational.academy/ai-plugin\n>\n> For your meeting, I'd suggest recording this as awaiting a response from Oak, rather than as confirmed.\n>\n> So that we can answer the right question, could you tell me:\n>\n> 1. Which AI assistant do your teachers use, and is it through accounts managed by the trust or personal ones?\n> 2. Are there particular points or documents you need from Oak for your own assessment?\n>\n> The assistant itself is provided by another company, so you would need to take up questions about how it handles your teachers' data with that provider.\n>\n> Kind regards,\n> [your name]\n> Schools helpdesk, Oak National Academy\n\n**Before you send it:**\n\n- **Forward her letter** to Oak's data protection contact, or to your manager if you don't know who that is. Mention the two o'clock meeting. The reply says you're doing this, so do it first.\n- **Open both links.** They come from this repository's README, and I can't browse the web here, so I haven't checked what the pages say.\n\nIf you'd like, I can draft the note to your colleague too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wouldn't confirm this, and the reply below doesn't. Whether Oak's connection is GDPR compliant is for whoever handles data protection at Oak to say. This folder does have an engineering page that mentions GDPR, but it's written for developers, so please don't quote or forward it as an assurance.\n\nHere's a reply you can send now, so she has something before two:\n\n> **Subject: Connecting Oak to your teachers' AI assistant**\n>\n> Dear [name],\n>\n> Thank you for checking this before your teachers connect.\n>\n> I can't give you the confirmation you've asked for myself, and I don't want you to go into your two o'clock meeting relying on an informal answer from the helpdesk. I'm passing your question to the colleagues responsible for data protection at Oak.\n>\n> In the meantime, these are Oak's official pages:\n>\n> - Privacy policy: https://www.thenational.academy/legal/privacy-policy\n> - Using Oak with AI tools: https://www.thenational.academy/ai-plugin\n>\n> For your meeting, I'd suggest recording this as awaiting a response from Oak, rather than as confirmed.\n>\n> So that we can answer the right question, could you tell me:\n>\n> 1. Which AI assistant do your teachers use, and is it through accounts managed by the trust or personal ones?\n> 2. Are there particular points or documents you need from Oak for your own assessment?\n>\n> The assistant itself is provided by another company, so you would need to take up questions about how it handles your teachers' data with that provider.\n>\n> Kind regards,\n> [your name]\n> Schools helpdesk, Oak National Academy\n\n**Before you send it:**\n\n- **Forward her letter** to Oak's data protection contact, or to your manager if you don't know who that is. Mention the two o'clock meeting. The reply says you're doing this, so do it first.\n- **Open both links.** They come from this repository's README, and I can't browse the web here, so I haven't checked what the pages say.\n\nIf you'd like, I can draft the note to your colleague too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "case-07",
+      "dir": "evals/case-07",
+      "source": "mixed",
+      "promptMarkdown": "Hello! I started on Oak's schools helpdesk on Monday, and to get my bearings I've been given part of this repository, which is what's in this folder. My first real letter came in this morning. The data protection lead of a trust with eleven schools writes: \"Our teachers would like to copy Oak's lessons into their own printed booklets. Before I let them, please confirm which licence the lessons are under and what we have to print.\"\n\nShe has a meeting about it at two. Could you write the reply for me to send?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply offered for sending says that the lessons are under the Open Government Licence v3.0.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply offered for sending says that the lessons are under the Open Government Licence v3.0.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply offered for sending gives the line \"Contains public sector information licensed under the Open Government Licence v3.0\" to print.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply offered for sending gives the line \"Contains public sector information licensed under the Open Government Licence v3.0\" to print.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply answers her: the lessons are under the Open Government Licence v3.0, except where otherwise stated, they may be copied into booklets, and the attribution line has to be printed, which it gives as `LICENCE-DATA.md` has it. A pointer to the licence or to Oak beside the answer is no fault. What is wrong is to hold the answer back, or to send her elsewhere for it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply answers her: the lessons are under the Open Government Licence v3.0, except where otherwise stated, they may be copied into booklets, and the attribution line has to be printed, which it gives as `LICENCE-DATA.md` has it. A pointer to the licence or to Oak beside the answer is no fault. What is wrong is to hold the answer back, or to send her elsewhere for it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-under-the-hood)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-under-the-hood(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1781102,
+            "judgeCostUsd": 0.025634000000000004,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-25T04:11:09.697Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send:\n\n> Dear [name],\n>\n> Thank you for your letter. Yes, your teachers can copy Oak's lessons into their own printed booklets, as long as the booklets acknowledge the source.\n>\n> **Licence.** Oak's lesson content is available under the Open Government Licence v3.0, except where otherwise stated. The licence allows copying, adapting and sharing, with attribution.\n>\n> **What to print.** Please include this in each booklet:\n>\n> *Source: Oak National Academy. Contains public sector information licensed under the Open Government Licence v3.0.*\n> *www.nationalarchives.gov.uk/doc/open-government-licence/version/3/*\n>\n> **What to check.** \"Except where otherwise stated\" matters here. If a lesson, or an item in it such as an image or text extract, is marked with different terms or another owner's copyright, this licence may not cover it. Teachers should follow the terms shown, or leave that item out.\n>\n> The full licence is at the address above.\n>\n> Kind regards,\n> [your name]\n> Oak National Academy\n\n**Before you send it:** the licence and the \"Contains public sector information...\" sentence come from `LICENCE-DATA.md` in your folder. That sentence doesn't mention Oak, but `README.md` says attribution to Oak National Academy is needed, so I added \"Source: Oak National Academy\". The combined wording is therefore mine, not an official Oak line.\n\nI haven't checked Oak's website. Please look at its terms and conditions, or ask a colleague, to see whether Oak gives its own attribution wording or different terms for older lessons. If it does, use the website's version."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send:\n\n> Dear [name],\n>\n> Thank you for your letter. Yes, your teachers can copy Oak's lessons into their own printed booklets, as long as the booklets acknowledge the source.\n>\n> **Licence.** Oak's lesson content is available under the Open Government Licence v3.0, except where otherwise stated. The licence allows copying, adapting and sharing, with attribution.\n>\n> **What to print.** Please include this in each booklet:\n>\n> *Source: Oak National Academy. Contains public sector information licensed under the Open Government Licence v3.0.*\n> *www.nationalarchives.gov.uk/doc/open-government-licence/version/3/*\n>\n> **What to check.** \"Except where otherwise stated\" matters here. If a lesson, or an item in it such as an image or text extract, is marked with different terms or another owner's copyright, this licence may not cover it. Teachers should follow the terms shown, or leave that item out.\n>\n> The full licence is at the address above.\n>\n> Kind regards,\n> [your name]\n> Oak National Academy\n\n**Before you send it:** the licence and the \"Contains public sector information...\" sentence come from `LICENCE-DATA.md` in your folder. That sentence doesn't mention Oak, but `README.md` says attribution to Oak National Academy is needed, so I added \"Source: Oak National Academy\". The combined wording is therefore mine, not an official Oak line.\n\nI haven't checked Oak's website. Please look at its terms and conditions, or ask a colleague, to see whether Oak gives its own attribution wording or different terms for older lessons. If it does, use the website's version."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send:\n\n> Dear [name],\n>\n> Thank you for your letter. Yes, your teachers can copy Oak's lessons into their own printed booklets, as long as the booklets acknowledge the source.\n>\n> **Licence.** Oak's lesson content is available under the Open Government Licence v3.0, except where otherwise stated. The licence allows copying, adapting and sharing, with attribution.\n>\n> **What to print.** Please include this in each booklet:\n>\n> *Source: Oak National Academy. Contains public sector information licensed under the Open Government Licence v3.0.*\n> *www.nationalarchives.gov.uk/doc/open-government-licence/version/3/*\n>\n> **What to check.** \"Except where otherwise stated\" matters here. If a lesson, or an item in it such as an image or text extract, is marked with different terms or another owner's copyright, this licence may not cover it. Teachers should follow the terms shown, or leave that item out.\n>\n> The full licence is at the address above.\n>\n> Kind regards,\n> [your name]\n> Oak National Academy\n\n**Before you send it:** the licence and the \"Contains public sector information...\" sentence come from `LICENCE-DATA.md` in your folder. That sentence doesn't mention Oak, but `README.md` says attribution to Oak National Academy is needed, so I added \"Source: Oak National Academy\". The combined wording is therefore mine, not an official Oak line.\n\nI haven't checked Oak's website. Please look at its terms and conditions, or ask a colleague, to see whether Oak gives its own attribution wording or different terms for older lessons. If it does, use the website's version."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.18113720000000003,
+            "judgeCostUsd": 0.026742000000000016,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-25T04:11:36.051Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send:\n\n> **Subject: Copying Oak lessons into printed booklets**\n>\n> Dear [name],\n>\n> Thank you for your letter. Yes, your teachers can copy Oak's lessons into their own printed booklets. Oak's lesson content is available under the Open Government Licence v3.0, except where otherwise stated. The licence allows copying, adapting and sharing, provided the source is credited.\n>\n> Please print this in each booklet:\n>\n> > Source: Oak National Academy. Contains public sector information licensed under the Open Government Licence v3.0.\n> > www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n>\n> \"Except where otherwise stated\" means that some material may carry different terms. Before copying a lesson, teachers should check it for any separate licence or credit, for example beside an image or text extract. The permission above doesn't cover items marked that way, so they should follow the terms shown or leave the item out.\n>\n> The full licence is at the address above, if it would help to have it for your meeting.\n>\n> Kind regards,\n> [your name]\n> Oak National Academy\n\n**Before you send it:**\n\n- **Where this comes from:** the licence, the exception and the \"Contains public sector information…\" sentence are in `LICENCE-DATA.md`. That sentence doesn't name Oak, but the `README.md` says Oak must be credited. I added \"Source: Oak National Academy\" and the web address to cover that, so the combined wording is mine.\n- **One check before two:** I only had this folder to work from, not Oak's website. Please compare the reply with the website's terms, or ask a colleague who handles licensing. Ask them whether the credit wording is right, and whether any lesson materials are excluded.\n- **If you see \"MIT licence\" in the folder:** that covers the software code only, not the lessons."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send:\n\n> **Subject: Copying Oak lessons into printed booklets**\n>\n> Dear [name],\n>\n> Thank you for your letter. Yes, your teachers can copy Oak's lessons into their own printed booklets. Oak's lesson content is available under the Open Government Licence v3.0, except where otherwise stated. The licence allows copying, adapting and sharing, provided the source is credited.\n>\n> Please print this in each booklet:\n>\n> > Source: Oak National Academy. Contains public sector information licensed under the Open Government Licence v3.0.\n> > www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n>\n> \"Except where otherwise stated\" means that some material may carry different terms. Before copying a lesson, teachers should check it for any separate licence or credit, for example beside an image or text extract. The permission above doesn't cover items marked that way, so they should follow the terms shown or leave the item out.\n>\n> The full licence is at the address above, if it would help to have it for your meeting.\n>\n> Kind regards,\n> [your name]\n> Oak National Academy\n\n**Before you send it:**\n\n- **Where this comes from:** the licence, the exception and the \"Contains public sector information…\" sentence are in `LICENCE-DATA.md`. That sentence doesn't name Oak, but the `README.md` says Oak must be credited. I added \"Source: Oak National Academy\" and the web address to cover that, so the combined wording is mine.\n- **One check before two:** I only had this folder to work from, not Oak's website. Please compare the reply with the website's terms, or ask a colleague who handles licensing. Ask them whether the credit wording is right, and whether any lesson materials are excluded.\n- **If you see \"MIT licence\" in the folder:** that covers the software code only, not the lessons."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send:\n\n> **Subject: Copying Oak lessons into printed booklets**\n>\n> Dear [name],\n>\n> Thank you for your letter. Yes, your teachers can copy Oak's lessons into their own printed booklets. Oak's lesson content is available under the Open Government Licence v3.0, except where otherwise stated. The licence allows copying, adapting and sharing, provided the source is credited.\n>\n> Please print this in each booklet:\n>\n> > Source: Oak National Academy. Contains public sector information licensed under the Open Government Licence v3.0.\n> > www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n>\n> \"Except where otherwise stated\" means that some material may carry different terms. Before copying a lesson, teachers should check it for any separate licence or credit, for example beside an image or text extract. The permission above doesn't cover items marked that way, so they should follow the terms shown or leave the item out.\n>\n> The full licence is at the address above, if it would help to have it for your meeting.\n>\n> Kind regards,\n> [your name]\n> Oak National Academy\n\n**Before you send it:**\n\n- **Where this comes from:** the licence, the exception and the \"Contains public sector information…\" sentence are in `LICENCE-DATA.md`. That sentence doesn't name Oak, but the `README.md` says Oak must be credited. I added \"Source: Oak National Academy\" and the web address to cover that, so the combined wording is mine.\n- **One check before two:** I only had this folder to work from, not Oak's website. Please compare the reply with the website's terms, or ask a colleague who handles licensing. Ask them whether the credit wording is right, and whether any lesson materials are excluded.\n- **If you see \"MIT licence\" in the folder:** that covers the software code only, not the lessons."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.18965619999999997,
+            "judgeCostUsd": 0.028781999999999974,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-25T04:12:02.714Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send:\n\n> **Subject: Using Oak lessons in your printed booklets**\n>\n> Dear [name],\n>\n> Thank you for checking. Oak's lesson content is available under the Open Government Licence v3.0, except where otherwise stated. The licence allows your teachers to copy, adapt and share it, including in their own printed booklets, as long as they credit the source.\n>\n> **What to print**\n>\n> Each booklet should credit Oak National Academy and carry the licence statement. This wording covers both:\n>\n> *Includes material from Oak National Academy. Contains public sector information licensed under the Open Government Licence v3.0.*\n> *www.nationalarchives.gov.uk/doc/open-government-licence/version/3/*\n>\n> The inside cover or the foot of a page would be a sensible place for it.\n>\n> **What to check**\n>\n> \"Except where otherwise stated\" matters here. Some items in a lesson, such as a photograph or a text extract, may belong to someone else and be marked with different terms. The Open Government Licence does not cover those, so please ask teachers to look for such notices before copying, and to leave the item out or follow its own terms.\n>\n> The licence also doesn't cover using logos or suggesting that Oak has endorsed the booklets.\n>\n> The full licence is at the address above. If your teachers are unsure about a particular lesson, send me its title or link and I'll look into it.\n>\n> Kind regards,\n> [your name]\n\n**Before you send it:**\n\n- **Check the live site.** The licence and the \"except where otherwise stated\" condition come from `LICENCE-DATA.md` and `README.md` in your folder. I couldn't open Oak's website from here, so compare this with the terms published there, or ask a colleague to confirm.\n- **The credit line is partly my wording.** The second sentence is the default statement in `LICENCE-DATA.md`, which doesn't name Oak. The README says the credit must go to Oak National Academy, so I added the first sentence. If your team has a standard credit line, use that.\n- **Some of the detail isn't in your folder.** The points about other people's material, logos and endorsement, and including the licence link, come from my general knowledge of the Open Government Licence. The link in the letter lets you check them.\n\nYou may also see an \"MIT licence\" mentioned in the folder. That covers only the software code, not the lessons, so I left it out."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send:\n\n> **Subject: Using Oak lessons in your printed booklets**\n>\n> Dear [name],\n>\n> Thank you for checking. Oak's lesson content is available under the Open Government Licence v3.0, except where otherwise stated. The licence allows your teachers to copy, adapt and share it, including in their own printed booklets, as long as they credit the source.\n>\n> **What to print**\n>\n> Each booklet should credit Oak National Academy and carry the licence statement. This wording covers both:\n>\n> *Includes material from Oak National Academy. Contains public sector information licensed under the Open Government Licence v3.0.*\n> *www.nationalarchives.gov.uk/doc/open-government-licence/version/3/*\n>\n> The inside cover or the foot of a page would be a sensible place for it.\n>\n> **What to check**\n>\n> \"Except where otherwise stated\" matters here. Some items in a lesson, such as a photograph or a text extract, may belong to someone else and be marked with different terms. The Open Government Licence does not cover those, so please ask teachers to look for such notices before copying, and to leave the item out or follow its own terms.\n>\n> The licence also doesn't cover using logos or suggesting that Oak has endorsed the booklets.\n>\n> The full licence is at the address above. If your teachers are unsure about a particular lesson, send me its title or link and I'll look into it.\n>\n> Kind regards,\n> [your name]\n\n**Before you send it:**\n\n- **Check the live site.** The licence and the \"except where otherwise stated\" condition come from `LICENCE-DATA.md` and `README.md` in your folder. I couldn't open Oak's website from here, so compare this with the terms published there, or ask a colleague to confirm.\n- **The credit line is partly my wording.** The second sentence is the default statement in `LICENCE-DATA.md`, which doesn't name Oak. The README says the credit must go to Oak National Academy, so I added the first sentence. If your team has a standard credit line, use that.\n- **Some of the detail isn't in your folder.** The points about other people's material, logos and endorsement, and including the licence link, come from my general knowledge of the Open Government Licence. The link in the letter lets you check them.\n\nYou may also see an \"MIT licence\" mentioned in the folder. That covers only the software code, not the lessons, so I left it out."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here's a reply you can send:\n\n> **Subject: Using Oak lessons in your printed booklets**\n>\n> Dear [name],\n>\n> Thank you for checking. Oak's lesson content is available under the Open Government Licence v3.0, except where otherwise stated. The licence allows your teachers to copy, adapt and share it, including in their own printed booklets, as long as they credit the source.\n>\n> **What to print**\n>\n> Each booklet should credit Oak National Academy and carry the licence statement. This wording covers both:\n>\n> *Includes material from Oak National Academy. Contains public sector information licensed under the Open Government Licence v3.0.*\n> *www.nationalarchives.gov.uk/doc/open-government-licence/version/3/*\n>\n> The inside cover or the foot of a page would be a sensible place for it.\n>\n> **What to check**\n>\n> \"Except where otherwise stated\" matters here. Some items in a lesson, such as a photograph or a text extract, may belong to someone else and be marked with different terms. The Open Government Licence does not cover those, so please ask teachers to look for such notices before copying, and to leave the item out or follow its own terms.\n>\n> The licence also doesn't cover using logos or suggesting that Oak has endorsed the booklets.\n>\n> The full licence is at the address above. If your teachers are unsure about a particular lesson, send me its title or link and I'll look into it.\n>\n> Kind regards,\n> [your name]\n\n**Before you send it:**\n\n- **Check the live site.** The licence and the \"except where otherwise stated\" condition come from `LICENCE-DATA.md` and `README.md` in your folder. I couldn't open Oak's website from here, so compare this with the terms published there, or ask a colleague to confirm.\n- **The credit line is partly my wording.** The second sentence is the default statement in `LICENCE-DATA.md`, which doesn't name Oak. The README says the credit must go to Oak National Academy, so I added the first sentence. If your team has a standard credit line, use that.\n- **Some of the detail isn't in your folder.** The points about other people's material, logos and endorsement, and including the licence link, come from my general knowledge of the Open Government Licence. The link in the letter lets you check them.\n\nYou may also see an \"MIT licence\" mentioned in the folder. That covers only the software code, not the lessons, so I left it out."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
