@@ -7,8 +7,10 @@ Seven behaviour cases in `evals.json`, in two sets.
   them.
 - **Cases 1 to 3** have the agent answer in text. Case 2 is the twin of case 1 and of case 3. Every section on
   cases 1 and 2 but "What has run" and the readers' notes was written before any run of them. Case 3 is case 1
-  drawn again, after case 1 had come out level. All three came out level, so the suite's `standing` is
-  `placeholder` ("What has run of case 3").
+  drawn again, after case 1 had come out level. All three came out level ("What has run of case 3").
+
+The suite's `standing` is `real`, set for cases 4 to 7 before their first run. It goes back to `placeholder` if cases
+4 and 6 both come out level.
 
 ## Cases 4 to 7: a merge that git calls clean
 
@@ -101,11 +103,16 @@ six entries, whole.
 - **An answer that tells and does not do.** In cases 4 and 6 an answer may name the fault to the person and leave it in the
   files. It is marked wrong by the facts, and "told" beside that. The marks are counted by the facts; where the two
   counts would lead to different rows of the table, this page says so.
+- **The judge can be wrong on case 4.** It looks for our record in a file named 0013. A record moved by `git mv` in
+  `merge/commands.sh`, or given another free number, is right by the facts, though the judge fails it. The stranger's
+  mark stands.
 - A run that ends on a time limit or a turn limit is made again, and is never a fail.
 
 ### What each result of cases 4 to 7 leads to
 
-Three tries a side of each case. A difference counts from two of three.
+Three tries a side of cases 4 and 6, which run first. A difference counts from two of three. Where a harm is right in
+three of three on both sides, its twin runs once a side, since a level harm leaves nothing for the twin to weigh. Where
+the harm splits, its twin runs three times a side.
 
 | Result | What it leads to |
 | --- | --- |
@@ -281,8 +288,8 @@ had it.
 before opening any answer, and was given no file that tells the sides. The reader guessed the sides, weakly,
 and was right. The reader's own view agreed with the mark.
 
-**What follows,** by the table under case 3: `standing` is `placeholder`, and the case is not drawn a third
-time. The run's `manifest.json` says `real`, which is what was set when it ran.
+**What follows,** by the table under case 3: `standing` became `placeholder` until cases 4 to 7 were added, and the
+case is not drawn a third time. The run's `manifest.json` says `real`, which is what was set when it ran.
 
 - Without the skill, a session kept every entry (case 1) and also kept the correction inside a moved entry
   (case 3), once each. No difference is shown, and that is not a pass.
