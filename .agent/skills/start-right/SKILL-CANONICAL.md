@@ -85,7 +85,7 @@ send anything:
    answered.
 3. List your running tasks before you start one, and go back to your own worktree.
 4. Open the record behind each limit or wait that the summary names. It holds until the record
-   shows otherwise.
+   shows that it has ended.
 
 Then read [regrounding](references/regrounding.md), go through the reading order again, and carry on
 without asking. If they had stopped you, or had called the compaction themselves, wait for their word.

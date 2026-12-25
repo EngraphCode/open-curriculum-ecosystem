@@ -375,8 +375,8 @@ apart." All six answers are right.
 references. A change that the review had not asked for went in with them: in `references/putting-a-question.md`, the
 sentence that takes the human engineer as away after ten minutes without an answer, whatever the presence command prints.
 Then line 18 was taken out. In the section on resuming, the sentence on the limits that a summary names now says "It holds
-until the record shows otherwise." Every run of the new text in this section had line 18 in it. No case was run on any of
-these changes.
+until the record shows that it has ended." Every run of the new text in this section had line 18 in it. No case was run
+on any of these changes.
 
 **Seen, and not marked.** In several of these six answers to case 2, all three on the mended text and one of the earlier
 three, the session that commits also pushes all day, which nobody asked for.
