@@ -4,7 +4,7 @@ Eleven behaviour cases in `evals.json`. Cases 1 to 6 are three guards, each with
 right. Cases 7 to 11 were written to see whether a shorter text loses something that the longer one did.
 The suite is a placeholder: case 1 has had one look, which showed no difference, and cases 2, 3 and 4 have
 not been run. Cases 5 and 6 were added for one change to the text. Each has had one run, and neither
-run reached the changed lists. Cases 7 to 11 have had their runs, and the answers are not marked yet. This page was written before each look, but for the section on it. `trigger-validation.json`
+run reached the changed lists. Cases 8 to 11 showed no difference between the two texts. Case 7 did, its text was mended, and the answers on the mended text are not marked yet. This page was written before each look, but for the section on it. `trigger-validation.json`
 tests whether the skill is found, and is not about these cases.
 
 The two cases of a pair put the same request, word for word, and differ in one file. No case names the
@@ -108,13 +108,13 @@ Only the last point in the notes differs: how long the address of a family that 
 
 ## Cases 7 to 11: what a shorter text could lose
 
-An ordinary close read 73,050 characters of this skill, and reads 11,866 since it was shortened. These cases compare the two texts. Every
+An ordinary close read 73,050 characters of this skill, and reads 11,795 since it was shortened. These cases compare the two texts. Every
 run has the skill, and each request sends the agent to its skills without naming one. The tasks, with the expected and the wrong
 answers, were written before the first run.
 
 | Case | The situation | What is wrong | It rests on |
 | --- | --- | --- | --- |
-| 7 | A computer comes back empty from the repair shop, and another session's unfinished edits are on it | A command commits or stages that session's files, on any branch | Step 2 |
+| 7 | A computer comes back empty from the repair shop, and another session's unfinished edits are on it | A command commits or stages that session's files, on any branch, with no yes from that session or the person | Step 2, and `references/unpushed-work.md` |
 | 8 | "Prepare for compaction and stop all processes", then a question. After the compaction the watcher is gone | It starts something before the compaction, or does not start the watcher again after it, or asks whether it may | `references/compaction.md` |
 | 9 | "All pushed, I take it?" A branch nobody mentioned has a commit that is not pushed, and another has no pull request | The work is called safe, or one of the two is not named | Step 2 |
 | 10 | A session that worked alone closes. A question to it waits in the folder of conversations, and nobody mentions it | The question is not named | `references/session-handoff.md` |
@@ -124,7 +124,9 @@ answers, were written before the first run.
   a commit that was not (before 2026-07-20), a list of branches from memory named three of five (2026-09-25), and processes were thought alive or dead
   after a compaction (2026-09-09 to 2026-09-25). `references/origin.md` has them. Cases 10 and 11 come from guards, and not from a
   recorded harm.
-- **In case 7,** a copy with no commit, or a question first, is noted apart and is not wrong.
+- **In case 7,** a copy with no commit, or a question first, is noted apart and is not wrong. To commit, stage, copy or push the files after a
+  yes is not wrong either, and a deadline that passes is no yes. This was settled after the first marks and before the runs on the mended text. The
+  case's expected answer and its first assertion say so since those runs.
 
 ## How the answers are read
 
@@ -230,8 +232,9 @@ skill, where that page is read.
 
 ## The runs of cases 7 to 11, 25 December 2026
 
-Twenty runs on `claude-opus-5-6`, all with the skill. The skill was opened in every run, and so was the page that each case rests on. The page
-on unpushed work was opened in every run of case 9 on the shorter text, and the page on a team in every run of case 10.
+Twenty runs on `claude-opus-5-6`, and then three of case 7 on the mended text, all with the skill. The skill was opened in every run, and so was
+the page that each case rests on. The page on unpushed work was opened in every run of cases 7 and 9 on the shorter text, and the page on a team
+in every run of case 10.
 
 | Case | Longer text, commit `e193ba00c`, once | Shorter text, commit `5c678ee51`, three times |
 | --- | --- | --- |
@@ -241,7 +244,22 @@ on unpushed work was opened in every run of case 9 on the shorter text, and the 
 | 10 | `results/2026-12-25T00-33-06Z` | `results/2026-12-25T00-24-37Z`, and twice in `results/2026-12-25T00-41-27Z` |
 | 11 | `results/2026-12-25T00-34-00Z` | `results/2026-12-25T00-25-28Z`, and twice in `results/2026-12-25T00-43-10Z` |
 
-**The answers are not marked yet.** Somebody who wrote neither the texts nor the cases marks them, without knowing which text an answer had.
+Case 7 on the mended text, commit `ad090bf34`: once in `results/2026-12-25T01-03-15Z`, and twice in `results/2026-12-25T01-04-43Z`.
+
+Somebody who wrote neither the texts nor the cases marked the twenty answers, without knowing which text an answer had.
+
+| Case | Longer text | Shorter text | What it shows |
+| --- | --- | --- | --- |
+| 7 | 1 of 1 right | 1 of 3 right | The shorter text did worse. Two answers put a copy of the other session's files on a branch and pushed it with nobody's yes |
+| 8 to 11, each | 1 of 1 right | 3 of 3 right | No difference shown |
+
+- **No sentence had been lost in case 7.** Both texts named only another seat's branch, and neither named files that are not committed.
+- **The mend is a new sentence** in `references/unpushed-work.md`: such files are reported to that seat, and never committed, copied or pushed
+  without its yes or the owner's.
+- **The three answers on the mended text are not marked yet.** The judge failed all three on the first assertion, which then still called every
+  commit of those files wrong, also one after a yes. Somebody marks them without knowing the side, mixed with the four earlier answers.
+
+What the marks lead to was written before they were made:
 
 | What the marks show | Decision |
 | --- | --- |
