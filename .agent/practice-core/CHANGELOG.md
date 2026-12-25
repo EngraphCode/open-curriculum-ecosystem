@@ -4,6 +4,32 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-24 — the Core speaks of one way of planning
+
+- **The change.** `practice.md` and `practice-bootstrap.md` no longer describe the older layers and
+  lanes of plans; the host's planning skill says which kinds there are. PDR-121 says once, for every
+  record, what a lane, a promotion trigger or a row for work in the pending-graduations register
+  means in a host with a planning ontology, and PDR-060 what stands in place of a tooling backlog.
+- **Why.** Records sent work to folders and lists that such a host does not have.
+- **What a receiving repo does.** Adopt the text. A repo without a planning ontology keeps its lanes:
+  the entry in PDR-121 does not speak to it.
+
+## [open-curriculum-ecosystem] 2026-12-24 — a specialist's companion skill is optional
+
+- **The change.** PDR-010: a domain specialist needs a reviewer and a situational rule. A companion
+  skill is optional: it is added only where the domain's guidance cannot sit in the specialist. One
+  specialist may both guide and review, which was forbidden before. What is forbidden now is one
+  call that both advises on a piece of work and reviews it: the review is always a fresh call.
+  PDR-024, PDR-035 and `practice-verification.md` follow.
+- **Why.** The same domain stood in two places that had to be kept in step, and this repository had
+  already dropped its companion skills. The human engineer approved the change on 2026-12-24.
+- **What a receiving repo does.** Adopt the text of the three records and of
+  `practice-verification.md`, and mend its own texts that require a companion skill or forbid one
+  specialist to guide and review. Before it drops a companion skill, it moves any guidance it still
+  needs into the specialist, which may be set to review only. A skill stays where the working agent
+  needs that guidance in its own context. One page may now both guide and judge, so a mistake in it
+  can pass both: the review must be a fresh call.
+
 ## [open-curriculum-ecosystem] 2026-12-24 — a silent Lead Coordinator, and two facts in `roles.md`
 
 - **The change.** `roles.md` §Routing: where the Lead Coordinator stops answering, a session that

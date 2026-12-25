@@ -416,6 +416,10 @@ Then create a Pull Request on GitHub.
 
 ### Linear Issue and PR Title
 
+This section holds in Oak's repository. The Engraph fork uses no Linear issue: a
+pull request there says which plan it serves, or that it needs none, and its
+title starts with the conventional-commit type.
+
 For ordinary contributor-authored work, select or create the Linear issue before
 opening a pull request. Start the PR title with the exact, uppercase issue ID,
 then add a conventional-commit-style summary:

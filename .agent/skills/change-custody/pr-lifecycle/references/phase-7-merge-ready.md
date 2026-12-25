@@ -452,7 +452,9 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     tip is the first cure lane (the Director's ruling of that hour).
   - **Review rounds per pull request never go up** (owner, 2026-09-14): after
     round two every remaining finding is dispositioned in the last push's slot
-    turn, cured or rejected with its reason, and the pull request settles;
+    turn, cured or rejected with its reason, and the pull request settles,
+    though broken code found later is still fixed
+    ([the state machine](review-round-state-machine.md), item 2, "For broken code");
     about eight claims per slice is the size that settles in two rounds.
 - **CI runs the test-merge with CURRENT main.** A mid-round main landing
   that moves a mirrored asset (a kit file vs a tracked copy under

@@ -6,6 +6,10 @@ pdr_kind: pattern
 
 **Status**: Accepted
 **Date**: 2026-05-14
+**Amended**: 2026-12-24 — In a host with a planning ontology there is no tooling backlog:
+friction that asks for work is done now, placed in a plan, or not done, with the reason. The
+other homes named below stand, and so does the rule that friction is never left only in chat.
+The owner's words are quoted as he said them, and this entry claims no ruling of his.
 **Related**:
 [PDR-011](PDR-011-continuity-surfaces-and-surprise-pipeline.md)
 (surprise pipeline — the capture mechanism this PDR's substance flows

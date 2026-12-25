@@ -49,7 +49,7 @@ source of volatile truth.
    current branch, controlling plan, next safe step, live acceptance bar, and
    any thread-specific team expectation.
 3. Recompute current facts from live grounding surfaces before acting:
-   identity preflight, active claims, shared comms, active commit queue, active
+   identity preflight, active claims, shared comms, active
    plans, and git status/log.
 4. Treat any team shape in the continuation record as a hint unless it is an
    owner instruction or live coordination has already assigned it. Solo work is

@@ -10,63 +10,90 @@ import { fileURLToPath } from 'node:url';
  * tool call at once. The smoke proves the built artefact starts, reads a
  * benign Bash payload from stdin, and passes it: exit 0 and stdout empty. It must
  * also have written its pass sign on stderr; the renderer's test holds the words.
+ *
+ * It then asks about an edit of this checkout's own `AGENTS.md`, over the real
+ * disk and the real policy: refused to a subagent, passed for a main session that
+ * has an agent type. The guard only answers, so the file is not touched.
  */
 
 const smokeDir = fileURLToPath(new URL('.', import.meta.url));
 const repoRoot = resolve(smokeDir, '..', '..');
 const artefactPath = resolve(repoRoot, 'agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js');
 
-const BENIGN_PAYLOAD = `${JSON.stringify({
-  tool_name: 'Bash',
-  tool_input: { command: 'echo smoke' },
-})}\n`;
-
-const child = spawn(process.execPath, [artefactPath], {
+const BENIGN = JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'echo smoke' } });
+const PROTECTED_EDIT = {
   cwd: repoRoot,
-  stdio: ['pipe', 'pipe', 'pipe'],
-});
+  tool_name: 'Edit',
+  tool_input: { file_path: resolve(repoRoot, 'AGENTS.md'), old_string: 'a', new_string: 'b' },
+  agent_type: 'smoke',
+};
 
-let stdout = '';
-let stderr = '';
+/** Ask the built guard about one payload; it must end cleanly in time. */
+function ask(payload: string): Promise<{ readonly stdout: string; readonly stderr: string }> {
+  return new Promise((answer) => {
+    const child = spawn(process.execPath, [artefactPath], {
+      cwd: repoRoot,
+      // The policy judged is this checkout's, whatever session runs the smoke.
+      env: { ...process.env, CLAUDE_PROJECT_DIR: repoRoot },
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
 
-const timeout = setTimeout(() => {
-  child.kill('SIGTERM');
-  fail('pre-tool-use-dispatch smoke timed out before the built artefact finished');
-}, 10_000);
+    let stdout = '';
+    let stderr = '';
 
-child.stdout.setEncoding('utf8');
-child.stdout.on('data', (chunk: string) => {
-  stdout += chunk;
-});
+    const timeout = setTimeout(() => {
+      child.kill('SIGTERM');
+      fail('pre-tool-use-dispatch smoke timed out before the built artefact finished');
+    }, 10_000);
 
-child.stderr.setEncoding('utf8');
-child.stderr.on('data', (chunk: string) => {
-  stderr += chunk;
-});
+    child.stdout.setEncoding('utf8');
+    child.stdout.on('data', (chunk: string) => {
+      stdout += chunk;
+    });
 
-child.on('error', (error) => {
-  clearTimeout(timeout);
-  fail(`pre-tool-use-dispatch smoke could not start the built artefact: ${error.message}`);
-});
+    child.stderr.setEncoding('utf8');
+    child.stderr.on('data', (chunk: string) => {
+      stderr += chunk;
+    });
 
-child.on('close', (code) => {
-  clearTimeout(timeout);
-  if (code !== 0) {
-    fail(`pre-tool-use-dispatch smoke exited ${code ?? 'without a code'}\n${stderr}`);
-  }
+    child.on('error', (error) => {
+      clearTimeout(timeout);
+      fail(`pre-tool-use-dispatch smoke could not start the built artefact: ${error.message}`);
+    });
+
+    child.on('close', (code) => {
+      clearTimeout(timeout);
+      if (code !== 0) {
+        fail(`pre-tool-use-dispatch smoke exited ${code ?? 'without a code'}\n${stderr}`);
+      }
+      answer({ stdout, stderr });
+    });
+
+    child.stdin.write(`${payload}\n`);
+    child.stdin.end();
+  });
+}
+
+/** Ask about a payload that the guard must pass: empty stdout, and its sign on stderr. */
+async function expectPass(name: string, payload: string): Promise<void> {
+  const { stdout, stderr } = await ask(payload);
   if (stdout !== '') {
-    fail(
-      `pre-tool-use-dispatch smoke expected empty stdout for the benign payload, got:\n${stdout}`,
-    );
+    fail(`pre-tool-use-dispatch smoke expected empty stdout for ${name}, got:\n${stdout}`);
   }
   if (stderr === '') {
-    fail(`pre-tool-use-dispatch smoke expected the pass sign on stderr, got none`);
+    fail(`pre-tool-use-dispatch smoke expected the pass sign on stderr for ${name}, got none`);
   }
-  process.stdout.write('pre-tool-use-dispatch smoke OK: empty stdout, pass sign, exit 0\n');
-});
+}
 
-child.stdin.write(BENIGN_PAYLOAD);
-child.stdin.end();
+await expectPass('the benign payload', BENIGN);
+await expectPass("a main session's edit of a protected file", JSON.stringify(PROTECTED_EDIT));
+const refusal = await ask(JSON.stringify({ ...PROTECTED_EDIT, agent_id: 'smoke' }));
+if (!refusal.stdout.includes('"permissionDecision":"deny"')) {
+  fail(
+    `pre-tool-use-dispatch smoke expected a refusal of a subagent's edit of a protected file, got:\n${refusal.stdout}`,
+  );
+}
+process.stdout.write('pre-tool-use-dispatch smoke OK: two passes and one refusal, exit 0\n');
 
 function fail(message: string): never {
   process.stderr.write(`${message}\n`);

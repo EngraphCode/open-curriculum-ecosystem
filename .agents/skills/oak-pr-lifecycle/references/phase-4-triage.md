@@ -85,9 +85,12 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
      On code, RELEVANT means exercised by a tested or recorded input of the
      pull request's specification (the state machine's item 2): a correct
      case no such input exercises fails this conjunct and goes to state 3
-     as a fixture at pickup, never to state 2 (PR #139, 2026-09-12). Once
-     the declared settlement-push budget is spent, every finding goes to
-     state 3 whatever it exercises — the cost gate holds the push for seconds,
+     as a fixture at pickup, never to state 2 (PR #139, 2026-09-12), and
+     once the declared settlement-push budget is spent every finding goes to
+     state 3 whatever it exercises. Broken code is excepted from both: it is
+     fixed, all that is known of it in one push
+     ([the state machine](review-round-state-machine.md), item 2, "For broken
+     code"). Past the budget the cost gate holds the push for seconds,
      before the check, until the seat has written its decision as one line
      in the local note `.agent/state/collaboration/review-rebudgets.md`
      of the worktree that pushes (the file is ignored by git, so a lane
@@ -192,6 +195,12 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
   decide when and how a state-2 cure lands. Human lanes are unchanged.
 - Sonar reflects fixes only after the next pushed scan — verify fixes with
   local gates at source; never poll Sonar immediately after an edit.
+- **A pull request from outside gets no key.** Where its check is red only for want of
+  one, leave its commits in the fork. Never copy them to a branch of this repository, by a
+  push or a cherry-pick, never run their code where a key is at hand, and never change a
+  workflow so that it runs with this repository's secrets, however clean the code reads.
+  Say on the pull request that the failure is not the contributor's, and ask your
+  Coordinator, or the human engineer where there is none, how the check is to be run.
 - Diagnose a failed CI run from the failed **step name**
   (`gh run view <id> --json jobs -q '.jobs[].steps[] |
 select(.conclusion=="failure")'`), never from the `--log-failed` tail — an

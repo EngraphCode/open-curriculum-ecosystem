@@ -43,10 +43,8 @@ add its `Practice-Generalisation:` trailer beside `Co-Authored-By`.
 Create a well-formed commit for the current changes. This skill converts
 commitlint from a post-hoc rejection surface (the `commit-msg` hook fires
 *after* a full message has been drafted) into an **active, pre-draft tripwire**:
-the constraints are enumerated inline before drafting, the message is
-validated by `pnpm agent-tools:check-commit-message` before `git commit` is invoked,
-and, in the shared primary checkout only, the shared git index/head window is
-claimed briefly before staging or committing.
+the constraints are enumerated inline before drafting, and the message is
+validated by `pnpm agent-tools:check-commit-message` before `git commit` is invoked.
 
 **Always-on** — every commit, every session, no trigger required.
 
