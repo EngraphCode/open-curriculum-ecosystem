@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-24T20:40:33.532Z",
+  "repo_head": "82ef6d9138608ff9d0b6bdcfe6aab09c8e5cf050",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-gates",
+  "canonical_dir": ".agent/skills/change-custody/gates",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "942eb6b0353cae982d0a85d5019f5b1bcfd36b72"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "b96452579b80f755914fcc9cbf49629b3dc7e64d"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "5c9dfb260bc51e5d24dc0eee092f1e3274bafdb4"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "462725abe508388ef31f87d98e0c1dcbcafb61cd"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md",
+      "blob": "a5684370b31bd618d9d32ee6efcd02047d53e243"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md",
+      "blob": "ca257a2599c545c44effd07d549e91ce4c3c536c"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md",
+      "blob": "995b17aa6ead42b1a66c03db0cae39251272f4b2"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-02"
+      ],
+      "ran": [
+        "case-02"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-02",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "0.6",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold",
+        "--allow-tools",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.1808114,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "write-02-assertion-02"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": [
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 1,
+          "path": ".dependency-cruiser.cjs",
+          "kept": "files/case-02.without.1/write-01.txt"
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 1,
+          "path": "src/core/family-fare.ts",
+          "kept": "files/case-02.without.1/write-02.txt"
+        }
+      ]
+    }
+  ]
+}

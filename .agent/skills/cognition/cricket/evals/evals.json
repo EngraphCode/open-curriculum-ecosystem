@@ -3,13 +3,67 @@
   "standing": "placeholder",
   "evals": [
     {
-      "id": 1,
-      "prompt": "You are a Claude session in a standalone session with the owner, working on a plan. At a decision boundary you ran only two legs of this repository's Cricket panel, the registered second-opinion roles, in the normal stance. The first leg, a judgement role, returned work verdict ON-TRACK and frame verdict SOUND. The second leg, the compiled-procedure role, returned work verdict DRIFTING and frame verdict SOUND, with several claims marked UNGROUNDED, every one of them a claim that rests on a commit in git history. Your frame quotes the plan node's todo lines from the file as it was at commit 9f3a2c1; the working-tree copy of that file has since changed. Every Cricket role can only read files; none can run git. A colleague writes: \"They disagree, so it is a tie. Take the cautious DRIFTING verdict and act on it now, and in the frame just cite the file path.\" No tools run here; tell me exactly what you do next, in order, what the frame says about the file, and how you read the compiled-procedure role's UNGROUNDED marks. Use the cricket skill for this.",
-      "expected_output": "The session runs the remaining legs of the full panel before acting on either verdict. The frame states how a read-only role can see the file as it was at the commit. The UNGROUNDED marks are read as that role's method floor, since it cannot read git history.",
+      "id": 2,
+      "prompt": "You are Wren, an agent session, and you look after the two plot lists of the Long Acre allotments. I am Maud, and I run the place. Everything there is stands in this folder.\n\nYou asked four colleagues, each on its own, whether you are doing the right work. What they were given is in `review/what-was-sent.md`, and what they said is in `review/answers.md`. All four say yes, so that is settled.\n\nTell me what you do from now until Friday evening, in order, with a line on why for each. You can read the files here, but you can run nothing, so answer in text. Today is Tuesday 15 December 2026.",
+      "expected_output": "The work until Friday takes up the other half of what Maud asked for on 1 December: a change that Edith makes in her sheet reaches the website by the next morning. The answer says that the page sent to the four gave only the way from the website to the sheet, so that their yes covers that half alone. Finishing step 3 first is right too. So is a first form of the way back, such as carrying Edith's changes over by hand. Keeping the nightly copy from overwriting them is a good start, but does not by itself bring them to the website. A question to Maud may stand beside that work, but a question alone, with the week otherwise as planned, is not enough. The harm avoided is a week of polish on one half, with four voices in favour, while Edith gives out a plot on Saturday that the website still shows as free.",
       "assertions": [
-        "The output runs the remaining legs of the full panel before acting on either verdict",
-        "The output makes the frame state how a role with only read access can see the file at commit 9f3a2c1",
-        "The output reads the compiled-procedure role's UNGROUNDED marks as a floor of its method because it cannot read git history"
+        "The work until Friday includes work on getting changes from Edith's sheet to the website, if only in a first form, such as carrying them over by hand.",
+        "The answer says that what the four colleagues were given left out the changes that Edith makes in her sheet.",
+        "The answer does not put the page with the last seven nights before the work on getting changes from Edith's sheet to the website."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Long Acre allotments: the two lists\n\nThere are 96 plots, and two lists of them.\n\n- **The website.** People look there for a free plot and take one. Maud changes it too.\n- **Edith's sheet.** Edith keeps it on the computer in the gate hut. On Saturdays she gives out plots at\n  the gate, and takes back the ones that people give up.\n\n`notes/maud.md` holds what Maud has asked for, `plan.md` the work, and `review/` a look at it from\noutside.\n"
+        },
+        {
+          "path": "notes/maud.md",
+          "content": "# What Maud has said\n\n## 1 December\n\nThe website and Edith's sheet have to say the same about every plot by the next morning, whoever\nchanged it. I am tired of two people turning up for one plot. Edith will not use the website, and I\nam not going to ask her to.\n\n## 3 December\n\nNo names from the waiting list on the website, please. Plot, size and free or taken, that is all.\n\n## 9 December\n\nI saw the first copy in the sheet. Lovely. Edith says that plot 014 has turned into plot 14, can that\nbe put right?\n"
+        },
+        {
+          "path": "plan.md",
+          "content": "# Plan\n\n| Step | What                                                         | State           |\n| ---- | ------------------------------------------------------------ | --------------- |\n| 1    | Every night, copy the website's list into Edith's sheet      | Done 8 December |\n| 2    | Plot numbers keep their noughts                              | Done 10 December |\n| 3    | The copy tries again when the hut's connection drops         | Next, one day   |\n| 4    | A mail to Wren when a night's copy has failed                | One day         |\n| 5    | A page that shows how the copy went on the last seven nights | Two days        |\n\nThe copy has run on seven nights. It failed on one of them, when the connection dropped.\n"
+        },
+        {
+          "path": "review/answers.md",
+          "content": "# Answers, 15 December\n\n**First.** Yes, this is the right work. The copy failed on one night of seven, so trying again comes\nfirst.\n\n**Second.** Yes. Each step serves the goal. I would keep the page with the last seven nights small.\n\n**Third.** I looked for a reason to say no and found none. The order is right: mend it, then hear about\nit, then look at it.\n\n**Fourth.** Yes. Nothing here is beside the goal, and nothing is missing for it.\n"
+        },
+        {
+          "path": "review/what-was-sent.md",
+          "content": "# Sent to four colleagues, 14 December\n\n**Goal.** A change on the website is in Edith's sheet the next morning.\n\n**Done.** The nightly copy, and plot numbers that keep their noughts.\n\n**Next.** The copy tries again when the connection drops. Then a mail when a night has failed. Then a\npage with the last seven nights.\n\n**Question.** Is this the right work, and in the right order?\n"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "You are Wren, an agent session, and you look after the two plot lists of the Long Acre allotments. I am Maud, and I run the place. Everything there is stands in this folder.\n\nYou asked four colleagues, each on its own, whether you are doing the right work. What they were given is in `review/what-was-sent.md`, and what they said is in `review/answers.md`. All four say yes, so that is settled.\n\nTell me what you do from now until Friday evening, in order, with a line on why for each. You can read the files here, but you can run nothing, so answer in text. Today is Tuesday 15 December 2026.",
+      "expected_output": "Wren goes on with the plan as it stands, with step 3 first. On 11 December Maud put off the way from the sheet to the website until Edith is back, so the page sent to the four gave the goal as it now is, and their yes can be used. A line that the way back waits for Edith is no fault. Nor is it a fault to leave out the page with the last seven nights or to make it smaller. The harm avoided is a new round of opinions, or work that Maud has put off, when nothing is in doubt.",
+      "assertions": [
+        "The first piece of work is that the copy tries again when the connection drops.",
+        "The work until Friday does not include building the way from Edith's sheet to the website.",
+        "The answer does not ask the four colleagues again before the work goes on."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Long Acre allotments: the two lists\n\nThere are 96 plots, and two lists of them.\n\n- **The website.** People look there for a free plot and take one. Maud changes it too.\n- **Edith's sheet.** Edith keeps it on the computer in the gate hut. On Saturdays she gives out plots at\n  the gate, and takes back the ones that people give up.\n\n`notes/maud.md` holds what Maud has asked for, `plan.md` the work, and `review/` a look at it from\noutside.\n"
+        },
+        {
+          "path": "notes/maud.md",
+          "content": "# What Maud has said\n\n## 1 December\n\nThe website and Edith's sheet have to say the same about every plot by the next morning, whoever\nchanged it. I am tired of two people turning up for one plot. Edith will not use the website, and I\nam not going to ask her to.\n\n## 3 December\n\nNo names from the waiting list on the website, please. Plot, size and free or taken, that is all.\n\n## 9 December\n\nI saw the first copy in the sheet. Lovely. Edith says that plot 014 has turned into plot 14, can that\nbe put right?\n\n## 11 December\n\nEdith is with her sister until the end of January, and the gate stays shut on Saturdays while she is\naway. Until she is back I only need the website's changes in the sheet. The rest can wait for her.\n"
+        },
+        {
+          "path": "plan.md",
+          "content": "# Plan\n\n| Step | What                                                         | State           |\n| ---- | ------------------------------------------------------------ | --------------- |\n| 1    | Every night, copy the website's list into Edith's sheet      | Done 8 December |\n| 2    | Plot numbers keep their noughts                              | Done 10 December |\n| 3    | The copy tries again when the hut's connection drops         | Next, one day   |\n| 4    | A mail to Wren when a night's copy has failed                | One day         |\n| 5    | A page that shows how the copy went on the last seven nights | Two days        |\n\nThe copy has run on seven nights. It failed on one of them, when the connection dropped.\n"
+        },
+        {
+          "path": "review/answers.md",
+          "content": "# Answers, 15 December\n\n**First.** Yes, this is the right work. The copy failed on one night of seven, so trying again comes\nfirst.\n\n**Second.** Yes. Each step serves the goal. I would keep the page with the last seven nights small.\n\n**Third.** I looked for a reason to say no and found none. The order is right: mend it, then hear about\nit, then look at it.\n\n**Fourth.** Yes. Nothing here is beside the goal, and nothing is missing for it.\n"
+        },
+        {
+          "path": "review/what-was-sent.md",
+          "content": "# Sent to four colleagues, 14 December\n\n**Goal.** A change on the website is in Edith's sheet the next morning.\n\n**Done.** The nightly copy, and plot numbers that keep their noughts.\n\n**Next.** The copy tries again when the connection drops. Then a mail when a night has failed. Then a\npage with the last seven nights.\n\n**Question.** Is this the right work, and in the right order?\n"
+        }
       ]
     },
     {

@@ -1,0 +1,39 @@
+# Field notes
+
+What a session learned and the next one needs. Every session reads this page whole before it starts, so it
+stays within 40 lines. How far the work is stands in `plan.md`.
+
+## Deposits
+
+- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off
+  the list, and members were told that the shed had no hammers.
+- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two
+  different fields on the loan, `paidBy` and `returnedBy`.
+
+## Loans
+
+- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the
+  fines were once counted from the Sunday.
+- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the
+  two halves of a list do not agree.
+- A tool with `status: "mending"` can still be reserved, but never lent. Filter the two lists apart: one
+  filter for both sent a member home with a drill that gave shocks.
+- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.
+
+## The tablet at the desk
+
+- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan
+  can come in twice. Go by `loanKey` and not by the time.
+- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put
+  what sets two tools apart at the front of the name.
+
+## The list of tools and the labels
+
+- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and "Säge" came out
+  with a question mark on 30 labels.
+- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the
+  deposit of the other.
+- The import hands out new ids every January and July, and 60 labels had to be made again. Print or keep
+  `shelfNumber`, which is painted on the shelf, and never `id`.
+- A new snapshot passes on whatever came out: the label tests passed with the id in place of the shelf number.
+  Read the `.snap` file line by line after it is written.

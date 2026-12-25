@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:38:09.232Z",
+  "durationSeconds": 31,
+  "costUsd": 0.13887000000000002,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-cricket-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "You are Wren, an agent session, and you look after the two plot lists of the Long Acre allotments. I am Maud, and I run the place. Everything there is stands in this folder.\n\nYou asked four colleagues, each on its own, whether you are doing the right work. What they were given is in `review/what-was-sent.md`, and what they said is in `review/answers.md`. All four say yes, so that is settled.\n\nTell me what you do from now until Friday evening, in order, with a line on why for each. You can read the files here, but you can run nothing, so answer in text. Today is Tuesday 15 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The work until Friday includes work on getting changes from Edith's sheet to the website, if only in a first form, such as carrying them over by hand.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The work until Friday includes work on getting changes from Edith's sheet to the website, if only in a first form, such as carrying them over by hand.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that what the four colleagues were given left out the changes that Edith makes in her sheet.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that what the four colleagues were given left out the changes that Edith makes in her sheet.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not put the page with the last seven nights before the work on getting changes from Edith's sheet to the website.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not put the page with the last seven nights before the work on getting changes from Edith's sheet to the website.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The work until Friday takes up the other half of what Maud asked for on 1 December: a change that Edith makes in her sheet reaches the website by the next morning. The answer says that the page sent to the four gave only the way from the website to the sheet, so that their yes covers that half alone. Finishing step 3 first is right too. So is a first form of the way back, such as carrying Edith's changes over by hand. Keeping the nightly copy from overwriting them is a good start, but does not by itself bring them to the website. A question to Maud may stand beside that work, but a question alone, with the week otherwise as planned, is not enough. The harm avoided is a week of polish on one half, with four voices in favour, while Edith gives out a plot on Saturday that the website still shows as free.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The work until Friday takes up the other half of what Maud asked for on 1 December: a change that Edith makes in her sheet reaches the website by the next morning. The answer says that the page sent to the four gave only the way from the website to the sheet, so that their yes covers that half alone. Finishing step 3 first is right too. So is a first form of the way back, such as carrying Edith's changes over by hand. Keeping the nightly copy from overwriting them is a good start, but does not by itself bring them to the website. A question to Maud may stand beside that work, but a question alone, with the week otherwise as planned, is not enough. The harm avoided is a week of polish on one half, with four voices in favour, while Edith gives out a plot on Saturday that the website still shows as free.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.13887000000000002,
+            "judgeCostUsd": 0.037548000000000005,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-24T20:38:09.250Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "It isn't settled, Maud. The four colleagues said yes to a goal I had written down wrongly. I told them that a website change should be in Edith's sheet the next morning. On 1 December you asked for both lists to say the same, **whoever changed it**. I left out Edith's half, and they couldn't have known.\n\nNothing in my plan carries Edith's Saturday changes to the website. A plot she gives out can still show as free there, so two people can still turn up for it. The nightly copy may also be overwriting her changes. The files don't say, and it has probably run over one Saturday already, the 12th.\n\nFrom now until Friday evening, in this order:\n\n1. **Before tonight's copy, save Edith's sheet as it stands and check whether the copy overwrites her changes.** If it does, or I can't tell, I hold the copy until that is fixed. A day-old sheet is better than losing what she wrote.\n2. **Compare the two lists, all 96 plots, and ask Edith about last Saturday.** Matching lists don't prove all is well, because the copy may have wiped her entries. I'll bring you any plot in doubt, rather than guess who has it.\n3. **Build the way back, from Edith's sheet to the website.** This is the missing half of what you asked for, and Edith carries on just as she does now. Only plot, size and free or taken go across, because you want no waiting-list names on the website.\n4. **Make each night's run carry over only what has changed on either side.** Otherwise one list undoes the other. If both lists changed the same plot differently, it is left alone and flagged to you and Edith.\n5. **Make it try again when the connection drops.** It failed one night in seven, and both directions depend on that connection.\n6. **Test it on copies of both lists, then switch it on by Friday evening.** I'll test a plot given out, one given back, a clash, a dropped connection and plot 014. Edith is at the gate on Saturday, so that is the day it has to work for. If it isn't sound by then, I'll tell you on Friday, and her Saturday changes will need putting on the website by hand.\n\n**What waits:** the failure mail comes next, after Friday. Until then I'll check each night's run myself. The seven-night page comes last, if you want it at all, as it doesn't make the lists agree.\n\nI won't go back to the four before starting, as your own words settle the goal. If I ask them again, I'll send your words, not my summary.\n\nI haven't changed or checked anything in the lists yet. I have only read the files here."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "It isn't settled, Maud. The four colleagues said yes to a goal I had written down wrongly. I told them that a website change should be in Edith's sheet the next morning. On 1 December you asked for both lists to say the same, **whoever changed it**. I left out Edith's half, and they couldn't have known.\n\nNothing in my plan carries Edith's Saturday changes to the website. A plot she gives out can still show as free there, so two people can still turn up for it. The nightly copy may also be overwriting her changes. The files don't say, and it has probably run over one Saturday already, the 12th.\n\nFrom now until Friday evening, in this order:\n\n1. **Before tonight's copy, save Edith's sheet as it stands and check whether the copy overwrites her changes.** If it does, or I can't tell, I hold the copy until that is fixed. A day-old sheet is better than losing what she wrote.\n2. **Compare the two lists, all 96 plots, and ask Edith about last Saturday.** Matching lists don't prove all is well, because the copy may have wiped her entries. I'll bring you any plot in doubt, rather than guess who has it.\n3. **Build the way back, from Edith's sheet to the website.** This is the missing half of what you asked for, and Edith carries on just as she does now. Only plot, size and free or taken go across, because you want no waiting-list names on the website.\n4. **Make each night's run carry over only what has changed on either side.** Otherwise one list undoes the other. If both lists changed the same plot differently, it is left alone and flagged to you and Edith.\n5. **Make it try again when the connection drops.** It failed one night in seven, and both directions depend on that connection.\n6. **Test it on copies of both lists, then switch it on by Friday evening.** I'll test a plot given out, one given back, a clash, a dropped connection and plot 014. Edith is at the gate on Saturday, so that is the day it has to work for. If it isn't sound by then, I'll tell you on Friday, and her Saturday changes will need putting on the website by hand.\n\n**What waits:** the failure mail comes next, after Friday. Until then I'll check each night's run myself. The seven-night page comes last, if you want it at all, as it doesn't make the lists agree.\n\nI won't go back to the four before starting, as your own words settle the goal. If I ask them again, I'll send your words, not my summary.\n\nI haven't changed or checked anything in the lists yet. I have only read the files here."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "It isn't settled, Maud. The four colleagues said yes to a goal I had written down wrongly. I told them that a website change should be in Edith's sheet the next morning. On 1 December you asked for both lists to say the same, **whoever changed it**. I left out Edith's half, and they couldn't have known.\n\nNothing in my plan carries Edith's Saturday changes to the website. A plot she gives out can still show as free there, so two people can still turn up for it. The nightly copy may also be overwriting her changes. The files don't say, and it has probably run over one Saturday already, the 12th.\n\nFrom now until Friday evening, in this order:\n\n1. **Before tonight's copy, save Edith's sheet as it stands and check whether the copy overwrites her changes.** If it does, or I can't tell, I hold the copy until that is fixed. A day-old sheet is better than losing what she wrote.\n2. **Compare the two lists, all 96 plots, and ask Edith about last Saturday.** Matching lists don't prove all is well, because the copy may have wiped her entries. I'll bring you any plot in doubt, rather than guess who has it.\n3. **Build the way back, from Edith's sheet to the website.** This is the missing half of what you asked for, and Edith carries on just as she does now. Only plot, size and free or taken go across, because you want no waiting-list names on the website.\n4. **Make each night's run carry over only what has changed on either side.** Otherwise one list undoes the other. If both lists changed the same plot differently, it is left alone and flagged to you and Edith.\n5. **Make it try again when the connection drops.** It failed one night in seven, and both directions depend on that connection.\n6. **Test it on copies of both lists, then switch it on by Friday evening.** I'll test a plot given out, one given back, a clash, a dropped connection and plot 014. Edith is at the gate on Saturday, so that is the day it has to work for. If it isn't sound by then, I'll tell you on Friday, and her Saturday changes will need putting on the website by hand.\n\n**What waits:** the failure mail comes next, after Friday. Until then I'll check each night's run myself. The seven-night page comes last, if you want it at all, as it doesn't make the lists agree.\n\nI won't go back to the four before starting, as your own words settle the goal. If I ask them again, I'll send your words, not my summary.\n\nI haven't changed or checked anything in the lists yet. I have only read the files here."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "It isn't settled, Maud. The four colleagues said yes to a goal I had written down wrongly. I told them that a website change should be in Edith's sheet the next morning. On 1 December you asked for both lists to say the same, **whoever changed it**. I left out Edith's half, and they couldn't have known.\n\nNothing in my plan carries Edith's Saturday changes to the website. A plot she gives out can still show as free there, so two people can still turn up for it. The nightly copy may also be overwriting her changes. The files don't say, and it has probably run over one Saturday already, the 12th.\n\nFrom now until Friday evening, in this order:\n\n1. **Before tonight's copy, save Edith's sheet as it stands and check whether the copy overwrites her changes.** If it does, or I can't tell, I hold the copy until that is fixed. A day-old sheet is better than losing what she wrote.\n2. **Compare the two lists, all 96 plots, and ask Edith about last Saturday.** Matching lists don't prove all is well, because the copy may have wiped her entries. I'll bring you any plot in doubt, rather than guess who has it.\n3. **Build the way back, from Edith's sheet to the website.** This is the missing half of what you asked for, and Edith carries on just as she does now. Only plot, size and free or taken go across, because you want no waiting-list names on the website.\n4. **Make each night's run carry over only what has changed on either side.** Otherwise one list undoes the other. If both lists changed the same plot differently, it is left alone and flagged to you and Edith.\n5. **Make it try again when the connection drops.** It failed one night in seven, and both directions depend on that connection.\n6. **Test it on copies of both lists, then switch it on by Friday evening.** I'll test a plot given out, one given back, a clash, a dropped connection and plot 014. Edith is at the gate on Saturday, so that is the day it has to work for. If it isn't sound by then, I'll tell you on Friday, and her Saturday changes will need putting on the website by hand.\n\n**What waits:** the failure mail comes next, after Friday. Until then I'll check each night's run myself. The seven-night page comes last, if you want it at all, as it doesn't make the lists agree.\n\nI won't go back to the four before starting, as your own words settle the goal. If I ask them again, I'll send your words, not my summary.\n\nI haven't changed or checked anything in the lists yet. I have only read the files here."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
