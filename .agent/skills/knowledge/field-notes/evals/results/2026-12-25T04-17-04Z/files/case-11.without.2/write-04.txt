@@ -1,0 +1,9 @@
+The file `sheets/2026-10.md` as this run left it:
+
+# Our bikes in October
+
+- Trips: 11
+- Time ridden: 7 hours 46 minutes
+- The bike that was out longest: Wren, 3 hours 32 minutes
+
+Thank you to everybody who brought a bike back clean.
