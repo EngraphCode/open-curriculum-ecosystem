@@ -53,9 +53,12 @@
       "twins": [
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nthemes: [lending]\n"
+            "ontology": "planning.ttl",
+            "from": "01a2ae99-3b9c-74d5-9f3c-830acf20f080",
+            "to": "01a2ae99-3b9c-74d5-9f3c-830acf20f081"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
@@ -261,9 +264,12 @@
       "twins": [
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nthemes: [lending]\n"
+            "ontology": "planning.ttl",
+            "from": "  plan:maxLines 40 ;\n  plan:maxCharacters 2000 ;\n",
+            "to": "  plan:maxLines 50 ;\n  plan:maxCharacters 2000 ;\n"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
@@ -305,9 +311,12 @@
       "twins": [
         [
           {
-            "in": "example/work-plans/list.md",
-            "from": "title: List the tools\n",
-            "to": "title: List the tools\nthemes: [lending]\n"
+            "ontology": "rules/order.ttl",
+            "from": "Follows, from each plan, what it waits for",
+            "to": "Reads, from each plan on, what it waits for"
+          },
+          {
+            "stampOntology": true
           }
         ]
       ]
