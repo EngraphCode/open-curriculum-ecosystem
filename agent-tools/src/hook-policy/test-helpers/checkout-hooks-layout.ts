@@ -22,7 +22,7 @@ const INSTALLED = '/installed';
 export function placeIn(given: Told): CommandPlace {
   const told = { checkout: '/lane', kept: ['pre-commit'], installed: [], staged: '', ...given };
   const files = new Set([
-    ...told.kept.map((hook) => `${told.checkout}/.husky/${hook}`),
+    ...told.kept.map((hook) => `${posixPath(told.checkout)}/.husky/${hook}`),
     ...told.installed.map((hook) => `${INSTALLED}/${hook}`),
   ]);
   return {
@@ -30,7 +30,7 @@ export function placeIn(given: Told): CommandPlace {
     primary: { holds: () => false, defaultBranch: () => 'main' },
     hooks: checkoutHooksOf({
       git: (folder, subcommand) => {
-        if (posixPath(folder) !== told.checkout) {
+        if (posixPath(folder) !== posixPath(told.checkout)) {
           return undefined;
         }
         return subcommand === 'diff'

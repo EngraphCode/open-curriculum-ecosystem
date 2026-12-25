@@ -155,18 +155,25 @@ describe('the way to install the hooks', () => {
     );
   });
 
-  describe.each(['/a"b', '/a$b', '/a`b', '/a!b', '/a\nb', '/a\u001Bb'])(
-    'for the path %j',
-    (checkout) => {
-      it.each([
-        ['refusal', 'git push', {}],
-        ['note', 'git commit -m x', MEND],
-      ])('leaves it out of the %s', (_, command, told) => {
-        const said = saidOf(command, { ...told, checkout });
+  describe.each([
+    '/a"b',
+    '/a$b',
+    '/a`b',
+    '/a!b',
+    String.raw`/a\b`,
+    '/a\nb',
+    '/a\u001Bb',
+    '/a\u202Eb',
+    '/a\u2028b',
+  ])('for the path %j', (checkout) => {
+    it.each([
+      ['refusal', 'git push', {}],
+      ['note', 'git commit -m x', MEND],
+    ])('leaves it out of the %s', (_, command, told) => {
+      const said = saidOf(command, { ...told, checkout });
 
-        expect(said).toContain('`pnpm prepare` at the top of that checkout');
-        expect(said).not.toContain(checkout);
-      });
-    },
-  );
+      expect(said).toContain('`pnpm prepare` at the top of that checkout');
+      expect(said).not.toContain(checkout);
+    });
+  });
 });

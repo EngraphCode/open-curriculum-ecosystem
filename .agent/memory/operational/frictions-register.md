@@ -1953,7 +1953,7 @@ commit SHA and the closing plan reference.
   cure — the contract is local-gates-bind.
 - **Status**: cured. Cure (a) is a step of `set-up-worktree-lane` (its `.husky/_` check). Cure
   (b) is the Bash guard's kind `hooks-cannot-run` (`.agent/hooks/README.md`): it reads the hooks
-  of the checkout at each `git commit`, `merge`, `cherry-pick`, `revert` and `push` that an agent
+  of the checkout at a `git commit`, `merge`, `cherry-pick`, `revert` and `push` that an agent
   runs, and refuses the command where they are not installed. After an install with
   `--ignore-scripts`, a plain `pnpm install` finds the packages up to date and leaves the hooks
   out (pnpm 12.17.0); `pnpm --dir <path> prepare` installs them.

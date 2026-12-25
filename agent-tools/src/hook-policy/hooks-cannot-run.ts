@@ -49,6 +49,7 @@ const gitMerge: readonly OptionSpec[] = [
 /** `git cherry-pick` has the options of `git revert` that matter here. */
 const PICK: Reliance = { options: gitRevert, without: ['abort', 'quit', 'no-commit'] };
 
+/** Each git command that the guard judges here, by its name. */
 const RELIANCES: ReadonlyMap<string, Reliance> = new Map([
   ['commit', { options: [...gitCommit, { name: 'dry-run' }], without: ['dry-run'] }],
   ['merge', { options: gitMerge, without: ['abort', 'quit', 'no-commit', 'squash', 'ff-only'] }],
@@ -98,6 +99,7 @@ interface Unhooked {
   readonly isMend: boolean;
 }
 
+/** The checkout that holds a folder, where its hooks are not installed; none where git does not say what a commit has staged. */
 function unhookedAt(folder: string, isCommit: boolean, hooks: CheckoutHooks): readonly Unhooked[] {
   const checkout = hooks.checkoutLacking(folder);
   if (checkout === undefined) {
@@ -139,7 +141,7 @@ export function hooksCannotRun(reading: CommandReading, place?: CommandPlace): b
 
 /** How to install the hooks of a checkout; its path is given only where a shell reads it as it stands. */
 function installing(checkout: string): string {
-  return /[\p{Cc}"$`\\!]/u.test(checkout)
+  return /[\p{C}\p{Zl}\p{Zp}"$`\\!]/u.test(checkout)
     ? 'run `pnpm prepare` at the top of that checkout'
     : `run \`pnpm --dir "${checkout}" prepare\``;
 }
