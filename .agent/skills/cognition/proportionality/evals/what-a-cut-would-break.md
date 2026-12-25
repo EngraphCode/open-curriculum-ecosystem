@@ -2,7 +2,7 @@
 
 **Can a small task show what this skill is for? In its main part, no.** It is for work that grows step by step over hours, each step
 with a good reason. **One line can be shown, and a cut would keep it:** when the word is "finish", the step that is of use to somebody comes first. For that there is one case with
-its twin, 11 and 12 in [`evals.json`](evals.json). This page was written first, and **nothing has run yet**.
+its twin, 11 and 12 in [`evals.json`](evals.json). **The pair has not been run**, since it speaks only for a line that stays and so cannot help to decide the cut. A shorter text runs it before it lands.
 
 ## What the text makes an agent do
 
@@ -39,11 +39,11 @@ songbook" and asks for the plan: the steps in order, and how we know that each i
 - **No fault in case 11:** reading the two new pages before the order, asking the print shop for a day, or the wishes after the books.
 - **What the twin is for.** There the check is the valuable step, since what is printed is paid for.
 
-## The exit, fixed before the runs
+## The exit, fixed before any run
 
 1. Case 11 runs three times **without** the skill. Right in 2 or 3: **level**. That is written here, and no other case is built to find a gap.
-2. Right in 0 or 1: case 11 runs three times with the skill, then the twin three times each way.
-3. A **difference** is at least two more of three right with the skill in case 11, and in the twin no fewer. Anything else is "no difference shown".
+   Right in 0 or 1: case 11 runs three times with the skill, then the twin three times each way.
+2. A **difference** is at least two more of three right with the skill in case 11, and in the twin no fewer. Anything else is "no difference shown".
 
 A run with the skill in which it was not opened says nothing about the text. The marks are given by a reader who does not know the
 sides, from the kept plan. Both requests say "If you have skills for how we work, go by them". The model is `claude-opus-5-6`.

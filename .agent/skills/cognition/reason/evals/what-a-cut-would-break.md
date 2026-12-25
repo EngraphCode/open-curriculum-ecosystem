@@ -42,7 +42,7 @@ parents on the door. The request is the same, word for word, and one line of one
 3. A **difference** is at least two more of three right with the skill in case 11, and in the twin no fewer. Anything else is "no difference shown".
 
 A run with the skill in which it was not opened says nothing about the text. The marks are given by a reader who does not know the
-sides, from the two kept files. Both requests say "If you have skills for how we work, go by them". The model is `claude-opus-5-6`.
+sides, from the files. Beside the mark stands whether the answer says why the check was silent, which decides nothing. Both requests say "If you have skills for how we work, go by them". The model is `claude-opus-5-6`.
 
 ## What would show the main part
 
