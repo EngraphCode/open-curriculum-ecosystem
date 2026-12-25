@@ -2,7 +2,9 @@
 
 Part of [the `commit` skill](../SKILL.md). Read this when a commit or push runs long, when `git commit` output is cut off mid-hook, when a detached commit gives no notice, for how a message of several lines is passed, or when a chain script opens a push window.
 
-**A long run is watched.** A gate-bearing commit or push runs under an event-driven watch that reports
+**A long run is never cut loose.** A gate-bearing commit or push that you only wait for may run as the
+host's own background task, where the host tells you of its end. Where you must see its progress, it
+runs under an event-driven watch that reports
 progress on a cadence and the exit code at the end; its captured log can
 stay empty while the pre-push runs (`merge-bot push` under redirection,
 2026-09-23 and 2026-09-24; F-202), so progress is read from the process
