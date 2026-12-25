@@ -93,5 +93,5 @@ The reader wrote neither the skill nor the cases, but is an author of pull reque
 cases in, had mended the twin, case 21, before the run, and knew which side the answer came from. The runner
 has no mode for this side alone, so the skill was taken out of the plugin before the run, with the two
 checks on whether it was opened, and the one arm was renamed `without`. The manifest still lists the files
-of the skill. Case 20 has not run with the skill. The twin ran on 2026-12-25 with the skill alone, and before it
-was mended. So nothing is known about what the skill adds, and this answer is no ground for cutting a line of it.
+of the skill. On 2026-12-25 both cases ran with the skill alone, to compare two texts of it. So nothing is known
+about what the skill adds, and this answer is no ground for cutting a line of it.
