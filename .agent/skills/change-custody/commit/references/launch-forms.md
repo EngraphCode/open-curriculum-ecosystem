@@ -1,6 +1,6 @@
 # Commit: how the commit command is launched
 
-Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when a commit or push runs long, when `git commit` output is cut off mid-hook, for how a message of several lines is passed, or when a chain script opens a push window.
+Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when a commit or push runs long, when `git commit` output is cut off mid-hook, when a detached commit gives no notice, for how a message of several lines is passed, or when a chain script opens a push window.
 
 **A long run is watched.** A gate-bearing commit or push runs under an event-driven watch that reports
 progress on a cadence and the exit code at the end; its captured log can
@@ -21,6 +21,10 @@ git commit -F <message-file> -- <paths> > <scratch>/commit.log 2>&1
 
 Read the exit code that the tool reports, then the whole log, then
 `git log -1 --format=%h`, each in a call of its own.
+
+**After a shell-level detach** (`& disown`) no completion notification arrives, since the hook chain is
+cut off from all tracking (F-131). Backgrounding properly is the rule; an until-loop wake on HEAD
+movement is only the recovery shape after a detach has already happened.
 
 **Falsifiability**: keep the file-output workaround only while the
 streamed `git commit` path is genuinely unreliable in the harness's

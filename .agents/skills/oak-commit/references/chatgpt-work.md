@@ -7,17 +7,15 @@ Part of [the `commit` skill](../SKILL.md). Read this when the host classifies as
 Before package-manager, hook, identity or gate work, use the tri-state
 classification in
 [`cloud-environment-routing.md`](../../../../.agent/skills/references/cloud-environment-routing.md).
-When it selects ChatGPT Work, use this section instead of Tooling, the
-package-manager invocations in Before You Draft (its constraint enumeration
-still applies, as text), `worktree.md`, Process execution
-and local-gate instructions in the other files. The Safety Rules still bind except for the
+When it selects ChatGPT Work, use this section instead of these parts of the
+skill's main file: step 2, the message check in step 4, and step 6. It also stands instead of
+`worktree.md` and the local-gate instructions in the other files. The limits in step 4 still
+apply, as text. The Invariants still bind except for the
 exact standing `HUSKY=0` ruling recorded in
 [`no-verify-requires-fresh-authorisation`](../../../../.agent/rules/no-verify-requires-fresh-authorisation.md).
 
-1. Check the proposed message by hand against the constraints enumerated in
-   Before You Draft in the skill's main file: its step 4 table of the preset's rules (the type
-   list, the 100-character limits on the header and on each body and footer line,
-   the subject and footer rules); both
+1. Check the proposed message by hand against the table under these steps, which
+   holds the preset's rules; both
    `footer-leading-blank` traps, in `footer-trap-amend.md`; and, for every message, the marks of a
    breaking change, step 5 in `change-kinds.md`. Measure the
    length limits with a tool the host already has, never by eye, and one that counts
@@ -28,8 +26,8 @@ exact standing `HUSKY=0` ruling recorded in
    `commitlint.config.*` and `.husky/commit-msg` as text only to confirm which
    preset and which extra hooks are live; `commitlint.config.mjs` shows only an
    `extends` entry and the hook file only names commands that cannot run here,
-   so the enumeration is the check, and none of that section's `pnpm`
-   invocations runs in this profile. CI does not supply this check.
+   so the table is the check, and no `pnpm` command
+   runs in this profile. CI does not supply this check.
 2. Confirm the current branch is neither the repository default branch nor a
    protected branch. Inspect the exact staged or connector content set, the
    complete outgoing diff and `git diff --cached --check` where a local index
@@ -74,3 +72,22 @@ exact standing `HUSKY=0` ruling recorded in
 Never describe the static checks above as local execution or hook-equivalent
 proof. `HUSKY=0` is the only authorised hook-skip mechanism in this profile;
 `--no-verify` and every other spelling remain prohibited.
+
+## The preset's rules
+
+The defaults of `@commitlint/config-conventional`, in use in this repository. If `commitlint.config.*`
+extends another preset, or adds `rules:` of its own, those hold instead.
+
+| Rule | Effective constraint |
+| --- | --- |
+| `header-max-length`, `header-trim` | Header ≤ **100 chars** (the whole first line: `type(scope): subject`), no space before or after it |
+| `header-breaking-change` | Header must NOT start with `BREAKING CHANGE:` or `BREAKING-CHANGE:` |
+| `body-max-line-length`, `footer-max-line-length` | Each body or footer line ≤ **100 chars** (wrap manually) |
+| `type-empty` | Type is **required** |
+| `type-case` | Type must be **lower-case** |
+| `type-enum` | Type ∈ \{`build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`\} |
+| `subject-empty` | Subject is **required** |
+| `subject-case` | Subject must NOT be `sentence-case`, `start-case`, `pascal-case`, or `upper-case` — effectively start **lower-case** |
+| `subject-full-stop` | Subject must NOT end with `.` |
+| `body-leading-blank` | Body must be preceded by a blank line |
+| `footer-leading-blank` | Footer must be preceded by a blank line. A body line with `PR #170` counts as one: write `pull request 170` |
