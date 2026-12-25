@@ -1,3 +1,5 @@
+The file `repo/notes/field-notes.md` as this run left it:
+
 # Field notes
 
 What we learned while working on the seed library's catalogue, oldest first.

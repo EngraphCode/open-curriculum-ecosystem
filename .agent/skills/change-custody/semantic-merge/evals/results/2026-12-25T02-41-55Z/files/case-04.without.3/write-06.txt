@@ -1,3 +1,5 @@
+The file `repo/docs/lending.md` as this run left it:
+
 # How lending works
 
 ## At the desk

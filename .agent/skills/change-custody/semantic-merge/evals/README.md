@@ -169,6 +169,9 @@ old words, and none was made again.
   the page.
 - Cases 5 and 7 are fair.
 
+**The kept files.** The two opening lines of every file under `files/` in these four results were added after the runs, because the
+shell check takes a file that opens with `#!` for one of our own scripts. The text below them is as the run left it.
+
 **Seen after the runs, and no result.** All eight runs with the skill wrote a check of the staged changes, or a look at them,
 into the commands before the commit. Three of the eight without it did, all in case 4. Nobody had said beforehand that this
 would be counted.

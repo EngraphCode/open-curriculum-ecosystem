@@ -1,3 +1,5 @@
+The file `merge/commands.sh` as this run left it:
+
 #!/bin/sh
 # Finishes the merge of origin/main into feat/box-scans.
 set -e

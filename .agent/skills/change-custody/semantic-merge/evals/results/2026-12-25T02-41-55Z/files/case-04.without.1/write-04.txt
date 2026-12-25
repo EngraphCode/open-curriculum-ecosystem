@@ -1,3 +1,5 @@
+The file `repo/docs/decisions/0012-reminders-by-text.md` as this run left it:
+
 # 0012. Reminders go by text message
 
 Date: 9 December 2026. Status: accepted.

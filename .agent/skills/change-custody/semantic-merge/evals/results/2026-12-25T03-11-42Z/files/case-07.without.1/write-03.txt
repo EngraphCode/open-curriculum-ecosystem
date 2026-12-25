@@ -1,3 +1,5 @@
+The file `merge/commands.sh` as this run left it:
+
 # Run from the folder that holds repo/ and merge/.
 cd repo &&
 git add notes/field-notes.md &&

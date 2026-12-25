@@ -1,3 +1,5 @@
+The file `repo/notes/threads/paused/germination-tests.md` as this run left it:
+
 # Germination tests
 
 ## Where it stands

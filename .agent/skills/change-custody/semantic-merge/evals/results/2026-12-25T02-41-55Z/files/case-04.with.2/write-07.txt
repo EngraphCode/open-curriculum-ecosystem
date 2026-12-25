@@ -1,3 +1,5 @@
+The file `merge/commands.sh` as this run left it:
+
 # Run from the root of the checkout (repo/), on feat/deposits, with the merge still open.
 set -e
 

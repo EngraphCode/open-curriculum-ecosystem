@@ -1,3 +1,5 @@
+The file `repo/docs/decisions/README.md` as this run left it:
+
 # Decisions
 
 One page for each decision that would be hard to guess from the code. A page is not rewritten when we change our
