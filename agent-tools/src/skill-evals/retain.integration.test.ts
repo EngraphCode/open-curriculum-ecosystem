@@ -48,10 +48,10 @@ describe('retainEvidence', () => {
     expect(removed).toEqual([]);
   });
 
-  it('keeps a script the agent wrote as plain text: its path first, then the script, scrubbed and otherwise unchanged', () => {
+  it('keeps a script the agent wrote as plain text: its path as declared, then the script, scrubbed and otherwise unchanged', () => {
     const kept = new Map<string, string>();
-    const script = '#!/bin/sh\nset -e\ncd /work/plugin\n';
-    const path = 'src/home/page/commands.sh';
+    const script = '#!/bin/sh\nset -e\ncd plugin-folder\n';
+    const path = 'plugin-folder/commands.sh';
     const seams: SkillEvalsSeams = {
       ...refusingSeams(),
       readText: (from) => ok(from.endsWith('.jsonl') ? TRACE : script),
@@ -68,7 +68,7 @@ describe('retainEvidence', () => {
         {
           seams,
           outDir: 'evidence',
-          replacements: [{ from: '/work/plugin', to: '<plugin>' }],
+          replacements: [{ from: 'plugin-folder', to: '<plugin>' }],
           writes: new Map([['case-01', [path]]]),
         },
         {
