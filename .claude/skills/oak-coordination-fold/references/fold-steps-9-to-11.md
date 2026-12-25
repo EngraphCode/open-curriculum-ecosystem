@@ -15,7 +15,9 @@ push. When a foreign index lock appears in the coordination worktree, read
    ([`fold-steps-4-to-6.md`](fold-steps-4-to-6.md)) and fetch it
    (`git fetch origin "<default>:refs/remotes/origin/<default>"`), and detach that
    worktree: `git switch --detach origin/<default>`, run in it. Every other live seat is told
-   first, and the detach is made when none has said it is mid-commit there. It carries
+   first, and the detach is made once each has answered that it is not mid-commit there.
+   Silence is no answer, nor is a deadline that has passed; for a session that has closed,
+   whoever `worktree-hygiene` §5 names answers. The detach carries
    uncommitted files across, and refuses rather than overwrite one. Then run
    `pnpm agent-tools merge-bot retire --branch <folded branch>` in it: it deletes
    the remote branch as the bot, reads it back absent, and then deletes the local one
