@@ -24,6 +24,7 @@ import {
   type SessionsReading,
 } from './claude-sessions.js';
 import { BOLD, RESET, YELLOW } from './statusline-ansi.js';
+import { printable } from './statusline-printable.js';
 import { cutTo, roomFor, widthOf } from './statusline-width.js';
 
 const LABEL = 'needs you:';
@@ -31,8 +32,6 @@ const LABEL = 'needs you:';
 const CANNOT_TELL = '?';
 /** As many characters of a session's id as the identity segment shows. */
 const ID_PREFIX_LENGTH = 6;
-/** Control and invisible formatting characters: a name reaches the terminal. */
-const UNPRINTABLE = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu;
 
 /** What the line is made from. */
 export interface NeedsYouInputs {
@@ -102,8 +101,4 @@ function shortName({ name, sessionId }: ClaudeSession): string {
   const [beforeBracket = ''] = printable(name ?? '').split('(');
   const short = beforeBracket.trim();
   return short.length > 0 ? short : printable(sessionId).slice(0, ID_PREFIX_LENGTH);
-}
-
-function printable(text: string): string {
-  return text.replaceAll(UNPRINTABLE, '');
 }

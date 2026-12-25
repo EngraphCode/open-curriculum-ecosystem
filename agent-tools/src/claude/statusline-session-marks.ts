@@ -25,6 +25,7 @@
  */
 
 import { BOLD, CYAN, GREEN, HORIZONTAL_SEPARATOR, RESET } from './statusline-ansi.js';
+import { printable } from './statusline-printable.js';
 import { cutTo, widthOf } from './statusline-width.js';
 
 /** What the file says of one session. */
@@ -37,9 +38,6 @@ export interface SessionMarks {
 const LEAD_LINE = /^lead: (\S{6}) \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 const FINISHED_LINE = /^finished: (\S{6}) (\S.*)$/;
 
-/** What could move the cursor, colour the terminal, break the line or turn its text round. */
-const UNPRINTABLE = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u;
-
 /**
  * Read what the file says of one session.
  *
@@ -50,7 +48,7 @@ export function parseSessionMarks(content: string, ownPrefix: string): SessionMa
   const lines = content
     .split('\n')
     .map((line) => line.trim())
-    .filter((line) => !UNPRINTABLE.test(line));
+    .filter((line) => printable(line) === line);
   const leads = lines.flatMap((line) => LEAD_LINE.exec(line)?.[1] ?? []);
   const ownJobs = lines
     .map((line) => FINISHED_LINE.exec(line))

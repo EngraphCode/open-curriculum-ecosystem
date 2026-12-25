@@ -173,8 +173,8 @@ its id goes, so that the mark is still seen.
 
 The marks stay until the file is changed, however old it is. The file shows who
 the Lead is, and never decides it. Apart from spaces at either end, a line of any
-other form shows nothing, and so does one with a control or other invisible
-character in it.
+other form shows nothing, and so does one with a control character in it, or one
+that changes the direction of writing or breaks the line.
 
 #### Why a segment may be absent
 

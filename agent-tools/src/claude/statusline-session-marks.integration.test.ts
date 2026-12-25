@@ -1,23 +1,25 @@
 /**
  * Proves the source, in process: from the text of `lead.txt` to the statusline
- * that a session sees, with the reading of a file injected. That real files
+ * that a session sees, with the reading of the disk injected. That real files
  * are read is not proved here.
  */
-import { join, resolve } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
 
 import { describe, expect, it } from 'vitest';
 
+import { type RepositoryProbe } from '../hook-policy/repository-probe.js';
+import { posixPath } from '../hook-policy/test-helpers/posix-path.js';
 import { type Logo } from './logo.js';
-import { gatherSessionMarks, type ReadText } from './statusline-session-marks-io.js';
+import { gatherSessionMarks } from './statusline-session-marks-io.js';
 import {
   renderStatusline,
   type StatuslineParts,
   type StatuslineRenderOptions,
 } from './statusline-render.js';
 
-const LEAD_FILE = `lead: a1b2c3 2026-12-24T16:30:00Z
-finished: d4e5f6 the new names of the roles
-`;
+const LEAD = 'lead: a1b2c3 2026-12-24T16:30:00Z\n';
+const JOB = 'finished: a1b2c3 the new names of the roles\n';
+const LEAD_FILE = `${LEAD}finished: d4e5f6 the new names of the roles\n`;
 
 const PARTS: Omit<StatuslineParts, 'identityPrefix' | 'sessionMarks'> = {
   identity: 'Forge rides Brimstone',
@@ -42,41 +44,65 @@ const PARTS: Omit<StatuslineParts, 'identityPrefix' | 'sessionMarks'> = {
 
 const COLOUR = new RegExp(String.raw`${String.fromCodePoint(27)}\[[0-9;]*m`, 'g');
 
-const PRIMARY = resolve('/srv/primary');
-const LANE = resolve('/srv/lane');
-const LEAD_PATH = join(PRIMARY, '.agent/state/collaboration/lead.txt');
+const PRIMARY = '/srv/primary';
+const LANE = '/srv/lane';
+const LEAD_PATH = `${PRIMARY}/.agent/state/collaboration/lead.txt`;
 
-/** A computer with these files and no others. */
-const computerOf = (...files: readonly (readonly [string, string])[]): ReadText => {
-  const texts = new Map(files);
-  return (path) => texts.get(path);
+/** What git keeps for the linked worktree, with this in its `.git` file. */
+const laneOf = (gitFile: string): Readonly<Record<string, string>> => ({
+  [`${LANE}/.git`]: gitFile,
+  [`${PRIMARY}/.git/worktrees/lane/commondir`]: '../..\n',
+});
+
+/** A computer with these files, a primary checkout, and a linked worktree of it. */
+const computerOf = (files: Readonly<Record<string, string>>): RepositoryProbe => {
+  const texts = new Map(Object.entries(files));
+  const gitEntries = new Map([
+    [PRIMARY, 'directory' as const],
+    [LANE, 'file' as const],
+  ]);
+  return {
+    gitEntry: (directory) => gitEntries.get(posixPath(directory)) ?? 'absent',
+    readText: (filePath) => {
+      const text = texts.get(posixPath(filePath));
+      return text === undefined ? { kind: 'absent' } : { kind: 'text', text };
+    },
+    entryExists: (filePath) => texts.has(posixPath(filePath)),
+    realPath: (filePath) => filePath,
+    sharedFile: () => false,
+    identity: (directory) => directory,
+    searchableDirectory: () => true,
+  };
 };
 
-/** A computer whose one `lead.txt` is in the primary checkout that the linked worktree belongs to. */
-const computerWith = (leadFile: string): ReadText =>
-  computerOf(
-    [LEAD_PATH, leadFile],
-    [join(LANE, '.git'), `gitdir: ${join(PRIMARY, '.git/worktrees/lane')}\n`],
-  );
+/** A computer whose one `lead.txt` is in the primary checkout. */
+const computerWith = (leadFile: string): RepositoryProbe =>
+  computerOf({ ...laneOf(`gitdir: ${PRIMARY}/.git/worktrees/lane\n`), [LEAD_PATH]: leadFile });
 
 /** The whole statusline that a session sees, without its colours. */
 const statuslineOf = (
   sessionPrefix: string | undefined,
-  readText: ReadText,
+  probe: RepositoryProbe,
   projectDir = LANE,
 ): string =>
   renderStatusline({
     ...PARTS,
     identityPrefix: sessionPrefix,
-    sessionMarks: gatherSessionMarks(projectDir, sessionPrefix, readText),
+    sessionMarks: gatherSessionMarks(projectDir, sessionPrefix, probe),
   }).replaceAll(COLOUR, '');
 
 /** The rendered top row of a session in a window of so many columns. */
-const topRow = (file: string, options: StatuslineRenderOptions): string => {
+const topRow = (file: string, options: StatuslineRenderOptions, ownerJobsLink?: string): string => {
   const sessionMarks = gatherSessionMarks(LANE, 'a1b2c3', computerWith(file));
-  const parts = { ...PARTS, identityPrefix: 'a1b2c3', sessionMarks, ownerJobsOpen: 5 };
+  const parts = {
+    ...PARTS,
+    identityPrefix: 'a1b2c3',
+    sessionMarks,
+    ownerJobsOpen: 5,
+    ownerJobsLink,
+  };
   const [row = ''] = renderStatusline(parts, options).split('\n');
-  return row.replaceAll(COLOUR, '');
+  return stripVTControlCharacters(row);
 };
 
 /** The statusline of a session that has no mark. */
@@ -119,8 +145,6 @@ describe('the marks for the Lead and for a finished job', () => {
   });
 
   describe('the name of a long job', () => {
-    const LEAD = 'lead: a1b2c3 2026-12-24T16:30:00Z\n';
-    const JOB = 'finished: a1b2c3 the new names of the roles\n';
     const LOGO: Logo = { name: 'wide', frames: [[[{ text: 'aaaa', ink: 'green' }]]] };
 
     // Each row that is cut, or just fits, takes the columns less four; the bell takes two.
@@ -138,6 +162,12 @@ describe('the marks for the Lead and for a finished job', () => {
       );
     });
 
+    it('is cut no shorter where the bell is a link', () => {
+      expect(topRow(JOB, { columns: '60' }, 'https://example.com/jobs')).toBe(
+        'Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}5',
+      );
+    });
+
     it('leaves room for a logo', () => {
       expect(topRow(JOB, { columns: '66', logo: LOGO })).toBe(
         'aaaa  Forge rides Brimstone (a1b2c3) · finished: the ne… · \u{1F514}5',
@@ -150,9 +180,6 @@ describe('the marks for the Lead and for a finished job', () => {
   });
 
   describe('in a window too narrow for the whole name', () => {
-    const LEAD = 'lead: a1b2c3 2026-12-24T16:30:00Z\n';
-    const JOB = 'finished: a1b2c3 the new names of the roles\n';
-
     // The name with its mark takes the columns less four; what follows the mark is cut off first.
     it.each([
       ['41', LEAD, 'Forge rides Brimstone (a1b2c3) · Lead'],
@@ -206,32 +233,34 @@ describe('the marks for the Lead and for a finished job', () => {
   });
 
   it('finds the file from a worktree that git linked by a relative path', () => {
-    const computer = computerOf(
-      [LEAD_PATH, LEAD_FILE],
-      [join(LANE, '.git'), 'gitdir: ../primary/.git/worktrees/lane\n'],
-    );
+    const computer = computerOf({
+      ...laneOf('gitdir: ../primary/.git/worktrees/lane\n'),
+      [LEAD_PATH]: LEAD_FILE,
+    });
     expect(statuslineOf('a1b2c3', computer)).toContain('· Lead');
   });
 
   it('shows no mark when there is no file', () => {
-    expect(statuslineOf('a1b2c3', computerOf())).toBe(unmarked('a1b2c3'));
+    expect(
+      statuslineOf('a1b2c3', computerOf(laneOf(`gitdir: ${PRIMARY}/.git/worktrees/lane\n`))),
+    ).toBe(unmarked('a1b2c3'));
   });
 
   it('shows no mark in a checkout that is no worktree of the primary one, as a submodule', () => {
-    const computer = computerOf(
-      [LEAD_PATH, LEAD_FILE],
-      [join(LANE, '.git'), 'gitdir: ../primary/.git/modules/lane\n'],
-    );
+    const computer = computerOf({
+      ...laneOf('gitdir: ../primary/.git/modules/lane\n'),
+      [LEAD_PATH]: LEAD_FILE,
+    });
     expect(statuslineOf('a1b2c3', computer)).toBe(unmarked('a1b2c3'));
   });
 
   it('shows no mark when a session has no project folder, or no id', () => {
     const parts = { ...PARTS, identityPrefix: 'a1b2c3' };
-    const readText = computerWith(LEAD_FILE);
+    const probe = computerWith(LEAD_FILE);
     const plain = renderStatusline({ ...parts, sessionMarks: undefined });
     for (const sessionMarks of [
-      gatherSessionMarks(undefined, 'a1b2c3', readText),
-      gatherSessionMarks(LANE, undefined, readText),
+      gatherSessionMarks(undefined, 'a1b2c3', probe),
+      gatherSessionMarks(LANE, undefined, probe),
     ]) {
       expect(renderStatusline({ ...parts, sessionMarks })).toBe(plain);
     }
