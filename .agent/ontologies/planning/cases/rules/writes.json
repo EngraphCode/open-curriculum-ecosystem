@@ -1,0 +1,183 @@
+{
+  "cases": [
+    {
+      "rule": "one-relation-each",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nconflicts_with:\n  - id: {new1}\n    plan: {label}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/sign.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\nshares_interface_with:\n  - id: {new1}\n    plan: {sign}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "title: Put up the sign\n",
+            "to": "title: Put up the sign\nconflicts_with:\n  - id: {new1}\n    plan: {label}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "writes-together",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/sign.md",
+              "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": "conflicts_with:\n  - id: {sign-w}\n    plan: {list}\n"
+          }
+        ],
+        [
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "waits_for:\n  - id: {sign-w}\n    plan: {list}\n",
+            "to": "shares_interface_with:\n  - id: {sign-w}\n    plan: {list}\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "  - example/docs/guide.md\n",
+            "to": "  - example/docs/sign.md\n"
+          },
+          {
+            "in": "example/work-plans/sign.md",
+            "from": "{sign-u}\n    path: example/docs/guide.md",
+            "to": "{sign-u}\n    path: example/docs/sign.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "update-after-within",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "{list-u}\n    path: example/docs/guide.md",
+              "to": "{list-u}\n    path: example/tests/page.test.ts"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "  - example/docs/guide.md\n",
+            "to": "  - example/docs/\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "{list-u}\n    path: example/docs/guide.md",
+            "to": "{list-u}\n    path: example/docs/names.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "card-writes-within",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/labels.md\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "cards-write-apart",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "estimate_minutes: 2\n",
+              "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+            },
+            {
+              "copy": "example/job-cards/which-names.md",
+              "to": "example/job-cards/other.md",
+              "title": "Find which tools are lost"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/job-cards/which-names.md",
+            "from": "estimate_minutes: 2\n",
+            "to": "estimate_minutes: 2\nwrites:\n  - example/shelf/list.md\n"
+          },
+          {
+            "copy": "example/job-cards/which-names.md",
+            "to": "example/job-cards/other.md",
+            "title": "Find which tools are lost"
+          },
+          {
+            "in": "example/job-cards/other.md",
+            "from": "  - example/shelf/list.md",
+            "to": "  - example/docs/guide.md"
+          }
+        ]
+      ]
+    }
+  ]
+}

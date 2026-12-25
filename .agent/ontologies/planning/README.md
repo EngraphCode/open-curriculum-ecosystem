@@ -18,7 +18,9 @@ anything here, follow
 
 ## The families of rules
 
-Each rule that is a query is in one family: what is said of it is in `rules/<family>.ttl`.
+Each rule that is a query is in one family: what is said of it is in `rules/<family>.ttl`, and its
+cases are in `cases/rules/<family>.json`. The other files there hold the cases of the rules that are shapes, and of
+the reading of a page.
 
 | Family     | What its rules speak of                                              |
 | ---------- | -------------------------------------------------------------------- |

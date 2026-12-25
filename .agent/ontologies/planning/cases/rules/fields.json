@@ -1,0 +1,395 @@
+{
+  "cases": [
+    {
+      "rule": "known-level",
+      "refused": [
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "type: JobCard\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "type: JobCard\n",
+              "to": "type: Plan\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "type: JobCard\n",
+              "to": "type: Task\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "type: Initiative\n",
+              "to": "type: [Initiative, Plan]\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "copy": "example/work-plans/label.md",
+            "to": "example/work-plans/other.md",
+            "title": "Label the drawer"
+          },
+          {
+            "remove": "example/work-plans/other.md"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "page-title",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "# List the tools\n",
+              "to": "# List some tools\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "# List the tools\n\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List each tool\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "# List the tools\n",
+            "to": "# List each tool\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "ticked-box",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "Write the page from the list of tools, by name.",
+              "to": "Write the page from the list of tools:\n\n- [x] by name\n- [ ] by size"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "It is made from the list of tools.",
+              "to": "It is made from the list of tools.\n\n* [X] The list is there."
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "Write the page from the list of tools, by name.",
+            "to": "Write the page from the list of tools:\n\n- [ ] by name\n- [ ] by size"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "field-datatype",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    question: In which order do the tools stand?\n",
+              "to": "    question: 7\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/first-loans.md"
+          ],
+          "changes": [
+            {
+              "in": "example/strategic-plans/first-loans.md",
+              "from": "place: 1\n",
+              "to": "place: \"1\"\n"
+            }
+          ],
+          "also": [
+            "strategic-plan-place at example/strategic-plans/first-loans.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    answer: By name.\n",
+              "to": "    answer: true\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    question: In which order do the tools stand?\n",
+            "to": "    question: \"7\"\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "relationship-range",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    proof: {list-p}\n",
+              "to": "    proof: {list-c}\n"
+            }
+          ],
+          "also": [
+            "proof-first-own at example/work-plans/list.md"
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "title: List the tools\n",
+              "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {shelf}\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/delivery-plans/shelf.md"
+          ],
+          "changes": [
+            {
+              "in": "example/delivery-plans/shelf.md",
+              "from": "    criterion: {strat-c}\n",
+              "to": "    criterion: {strat-p}\n"
+            }
+          ],
+          "also": [
+            "advances-parent at example/delivery-plans/shelf.md"
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "title: List the tools\n",
+            "to": "title: List the tools\ndecision_records:\n  - id: {new1}\n    record: {record}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "proof-first-own",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "    proof: {list-p}\n",
+              "to": "    proof: {label-p}\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "    proof: {list-p}\n",
+            "to": "    proof: {list-p}\n  - id: {new1}\n    proof: {list-p}\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "proof-names-run",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        kind: test\n",
+              "to": "        kind: observation\n"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/initiatives/borrowing.md"
+          ],
+          "changes": [
+            {
+              "in": "example/initiatives/borrowing.md",
+              "from": "        shows: The loans book names more than half of the households.\n",
+              "to": "        shows: The loans book names more than half of the households.\n        runs: example/tests/page.test.ts\n"
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        kind: test\n",
+            "to": "        kind: observation\n"
+          },
+          {
+            "in": "example/work-plans/list.md",
+            "from": "        runs: example/tests/page.test.ts\n",
+            "to": ""
+          }
+        ],
+        [
+          {
+            "in": "example/initiatives/borrowing.md",
+            "from": "        kind: observation\n",
+            "to": "        kind: tool\n"
+          }
+        ]
+      ]
+    },
+    {
+      "rule": "human-proof-below",
+      "refused": [
+        {
+          "at": [
+            "example/work-plans/list.md"
+          ],
+          "changes": [
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        kind: test\n",
+              "to": "        kind: human judgement\n"
+            },
+            {
+              "in": "example/work-plans/list.md",
+              "from": "        runs: example/tests/page.test.ts\n",
+              "to": ""
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/job-cards/which-names.md"
+          ],
+          "changes": [
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        kind: tool\n",
+              "to": "        kind: human judgement\n"
+            },
+            {
+              "in": "example/job-cards/which-names.md",
+              "from": "        runs: example/scripts/pairs.ts\n",
+              "to": ""
+            }
+          ]
+        }
+      ],
+      "twins": [
+        [
+          {
+            "in": "example/delivery-plans/shelf.md",
+            "from": "        kind: observation\n",
+            "to": "        kind: human judgement\n"
+          }
+        ]
+      ]
+    }
+  ]
+}
