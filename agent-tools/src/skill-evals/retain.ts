@@ -39,10 +39,10 @@ function scaffoldRootOf(tracePath: string): string | undefined {
     : undefined;
 }
 
-/** Write one text into the evidence directory, scrubbed. */
-function keep(input: Retention, target: string, text: string): Result<void, Error> {
+/** Write one text into the evidence directory, scrubbed, after an `opening` of our own, if any. */
+function keep(input: Retention, target: string, text: string, opening = ''): Result<void, Error> {
   const scrubbed = scrubMachinePaths(text, input.replacements);
-  return input.seams.writeText(posix.join(input.outDir, target), scrubbed, false);
+  return input.seams.writeText(posix.join(input.outDir, target), `${opening}${scrubbed}`, false);
 }
 
 /** Keep one run's trace and final answer. */
@@ -67,13 +67,25 @@ interface DeclaredFile {
 /**
  * The declared files with the names they are kept under. A copy never takes
  * its declared path, which an ignore rule or a check that goes by the file's
- * name could match: it is named as its judges are, and is plain text.
+ * name could match: it is named as its judges are, and is plain text (its
+ * first line too: see {@link openingOf}).
  */
 function declaredFiles(copy: EvidenceCopy, paths: readonly string[]): readonly DeclaredFile[] {
   return paths.map((path, index) => ({
     path,
     target: posix.join(copy.filesTarget, `${writtenFileName(index + 1)}.txt`),
   }));
+}
+
+/**
+ * The two lines a kept copy opens with: the path the case declares, and an
+ * empty line. They say what the copy is, and they keep a script's shebang off
+ * the first line, by which a check would take an agent's answer for one of
+ * the repository's own scripts. The judges read the agent's own file, never
+ * this copy.
+ */
+function openingOf(path: string): string {
+  return `The file \`${path}\` as this run left it:\n\n`;
 }
 
 /** Keep one declared file when the agent left it, and say where; a file it did not leave is recorded as not kept. */
@@ -92,7 +104,7 @@ function retainFile(
   if (text.value === undefined) {
     return ok({ ...place, kept: null });
   }
-  const kept = keep(input, target, text.value);
+  const kept = keep(input, target, text.value, openingOf(path));
   return kept.ok ? ok({ ...place, kept: target }) : kept;
 }
 
