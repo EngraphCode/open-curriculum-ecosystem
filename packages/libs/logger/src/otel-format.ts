@@ -43,6 +43,8 @@ interface FormatOtelLogRecordOptions {
   readonly resourceAttributes: ResourceAttributes;
   /** Active span context captured by the logger composition root. */
   readonly activeSpanContext: ActiveSpanContextSnapshot | undefined;
+  /** Clock read for the record's timestamps. Defaults to the system clock. */
+  readonly now?: () => Date;
 }
 
 /**
@@ -154,9 +156,9 @@ function resolveTraceFields(
  */
 export function formatOtelLogRecord(options: FormatOtelLogRecordOptions): OtelLogRecord {
   const { level, message, error, context, resourceAttributes, activeSpanContext } = options;
+  const { now = () => new Date() } = options;
 
-  const now = new Date();
-  const timestamp = now.toISOString();
+  const timestamp = now().toISOString();
 
   // Build attributes by combining context with error info if present
   const attributes: LogContext =
