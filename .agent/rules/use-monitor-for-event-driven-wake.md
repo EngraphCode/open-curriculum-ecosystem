@@ -39,7 +39,8 @@ to the stream, because five scratch scripts failed silently in four days
 
 On 2026-12-25 the owner was asked: "When an agent waits for one command to end,
 may Claude Code tell it, with no monitor?" The answer chosen was "Yes, for one
-command that ends". So an agent that waits only for one command to end, such as
+command that ends", an option whose note read: "No script does the watching.
+Whatever changes while watched stays on monitors." So an agent that waits only for one command to end, such as
 a long commit or the one merge command, may run it as the host's own background
 task, where the host itself tells the agent when it ends. The agent then reads
 the output and the exit code. It is an exception for that one case:
@@ -48,7 +49,9 @@ the output and the exit code. It is an exception for that one case:
   shell (`&`, `disown`), whose end nobody would announce.
 - A command whose lines must be watched while it runs stays on a Monitor.
 - So does a command that only waits on something else that changes, such as
-  `gh run watch`, though it ends too.
+  `gh run watch`, though it ends too. The merge command is not one of these: it
+  reads the checks, but it does the merge itself, and the agent waits only for
+  its end.
 
 On a host that announces no end, the wait takes the host's own proven
 notification path, never a poll. On Codex that path is the relay, which reaches
@@ -62,8 +65,9 @@ the wait (a reviewer's reading, 2026-10-02).
 
 Bash `run_in_background` writes stdout to a file and **notifies of no
 line** — it can tell the agent only that the command has ended, so the
-agent must poll the file to discover new lines. This is wasteful (the agent burns cycles polling) and
-unreliable (the agent's next turn may not include a poll).
+agent must poll the file to discover new lines. This is wasteful (the
+agent burns cycles polling) and unreliable (the agent's next turn may
+not include a poll).
 
 Monitor streams each stdout line as a
 `<task-notification>` that wakes the loop immediately. The agent

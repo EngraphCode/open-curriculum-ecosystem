@@ -7,10 +7,10 @@ Practice Core package.
 ## [open-curriculum-ecosystem] 2026-12-25 — a wait for one command, no count as a trigger, and whose words a closeout holds
 
 - **The change.** The rule `use-monitor-for-event-driven-wake`: an agent that waits only for one
-  command to end may let its host tell it, with no monitor. PDR-036, PDR-038, PDR-081 and the rule
-  `executive-memory-drift-capture`: a pending lesson no longer waits for a second instance. PDR-064
-  and `roles.md`: the text on closing a lane says which words are the owner's and which are ours.
-- **Why.** The first is the owner's answer of 2026-12-25. The second brings four texts into line with
+  command to end may let its host tell it, with no monitor. The rule
+  `executive-memory-drift-capture`: a pending lesson no longer waits for a second instance.
+  `roles.md`: the text on closing a lane says which words are the owner's and which are ours.
+- **Why.** The first is the owner's answer of 2026-12-25. The second brings the text into line with
   the rule `one-instance-is-an-observation`, as PDR-014 already is. The third changes no duty: a
   method of ours stood as if it were the owner's ruling.
 - **What a receiving repo does.** Adopt the text. Whatever changes while it is watched stays on a

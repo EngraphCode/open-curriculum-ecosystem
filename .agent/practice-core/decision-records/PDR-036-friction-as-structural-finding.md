@@ -104,9 +104,7 @@ change is not yet obvious, capture the friction itself as a
 candidate in the Pending-Graduations Register with explicit framing
 (e.g. *"axis A1 in collection C wants justification — investigate
 whether C has a missing axis"*). The candidate trigger is owner
-direction OR a clear answer from the decision lenses; a count of
-instances alone never decides (amended 2026-12-25, to agree with the
-`one-instance-is-an-observation` rule).
+direction OR second instance of the same friction.
 
 ## Compliance Triggers
 

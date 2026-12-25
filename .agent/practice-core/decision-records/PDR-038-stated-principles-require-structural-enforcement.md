@@ -88,11 +88,9 @@ The discipline has three concrete moves:
 3. **Record the deferral honestly.** When closing the gap is
    genuinely out of scope for the current arc, record the principle
    as a `pending` candidate in the Pending-Graduations Register with
-   `trigger: clear answer from the decision lenses OR owner direction`,
-   the candidate enforcement surface named, and the principle text
-   quoted so the register entry is self-contained. A count of
-   instances alone never decides (amended 2026-12-25, to agree with
-   the `one-instance-is-an-observation` rule).
+   `trigger: second instance OR owner direction`, the candidate
+   enforcement surface named, and the principle text quoted so the
+   register entry is self-contained.
 
 ## Consequences
 
@@ -110,8 +108,8 @@ The discipline has three concrete moves:
   index so the enforcement surface is discoverable.
 - **Pending register entries get a stricter shape.** Bare "PDR
   candidate" entries are not self-contained — the candidate
-  enforcement surface must be named (e.g. "trigger: clear answer from
-  the decision lenses; surface: a host-local rule file under the host's canonical rules
+  enforcement surface must be named (e.g. "trigger: second instance;
+  surface: a host-local rule file under the host's canonical rules
   path").
 
 ## Implementation Notes

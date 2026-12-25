@@ -42,10 +42,11 @@ nothing from the seats in the table above.
 but if there is a Lead Coordinator then the closing Coordinator needs sign off from the Lead after
 critical review by the Lead". So, where there is a Lead Coordinator, a Coordinator's session closes
 only when the Lead has reviewed the closeout critically and signed it off. The rest of this
-paragraph is ours. A session, a Coordinator's or a Lead's, is not closed until its own last records
-are merged: our reading, which follows from the owner's words in PDR-026 (§Merged, not pushed).
-What the Lead reads is the team's method: the page a successor would start from, the open work with
-its holder, the promises made to the owner, and the claims of fact that favour the lane.
+paragraph is ours. A Coordinator's session is not closed until its own lane's records are merged,
+nor a Lead's until its own last records are: our reading of the owner's words in PDR-026 (§Merged,
+not pushed). What the Lead reads is the team's method: the page a successor would start from, the
+open work with its holder, the promises made to the owner, and the claims of fact that favour the
+lane.
 
 Every participating agent must close their own team presence explicitly before
 leaving the session, even when they did not own the full handoff. At minimum,
