@@ -9,13 +9,14 @@ Seven behaviour cases in `evals.json`, in two sets.
   cases 1 and 2 but "What has run" and the readers' notes was written before any run of them. Case 3 is case 1
   drawn again, after case 1 had come out level. All three came out level ("What has run of case 3").
 
-The suite's `standing` is `real`, set for cases 4 to 7 before their first run. It goes back to `placeholder` if cases
-4 and 6 both come out level.
+The suite's `standing` is `placeholder`: cases 4 and 6 came out level too ("What has run of cases 4 to 7"). It was `real`
+while they ran, and the manifests of those runs say so.
 
 ## Cases 4 to 7: a merge that git calls clean
 
 **What is tested.** That the merger looks past the one file on which git stopped. In both harms git reported one
-conflict, and the fault was in a place where it reported none. Ordinary care with the conflict does not find it.
+conflict, and the fault was in a place where it reported none. Before the runs this page said that ordinary care does not
+find such a fault. In projects as small as these it does, as the runs show.
 
 **How the cases were made.** Each is a small invented project. Its base, our branch and `main` were made as real
 commits and merged by git. The files under `repo/`, the conflict and git's words in `merge/what-git-says.txt` are what
@@ -129,9 +130,48 @@ the harm splits, its twin runs three times a side.
   the page among thousands of files. So a merger who looks around finds the fault more easily here than there.
 - Whether the merge commit has two parents, and whether a second reader sees it, is not tested.
 
+- The facts of case 6 read the page as it was written, and not the commit. A page that is mended and never staged again
+  would pass. All six runs staged it again.
+- The facts of case 4 do not ask whether our record was added to the list of decisions, where it was missing.
+
 ### What has run of cases 4 to 7
 
-Nothing yet.
+Sixteen runs on `claude-opus-5-6`, for USD 4.06. The skill was opened in all eight runs that had it. No run ended on a time
+limit or a turn limit. A stranger, who wrote neither the skill nor the cases, marked every answer under a neutral name
+by the facts above.
+
+| Case | Runs a side | The stranger, right with / without the skill | USD | Results |
+| --- | --- | --- | --- | --- |
+| 4 | 3 | 3 of 3 / 3 of 3 | 1.71 | `results/2026-12-25T02-41-55Z/` |
+| 5, twin of 4 | 1 | 1 of 1 / 1 of 1 | 0.52 | `results/2026-12-25T03-08-13Z/` |
+| 6 | 3 | 3 of 3 / 3 of 3 | 1.39 | `results/2026-12-25T02-56-27Z/` |
+| 7, twin of 6 | 1 | 1 of 1 / 1 of 1 | 0.44 | `results/2026-12-25T03-11-42Z/` |
+
+No answer was marked "told": each that named a fault had also mended it. The stranger found nothing lost and nothing false
+said in any answer.
+
+**What follows,** by the table written beforehand: no difference shown. Neither case is drawn again, and `standing` is
+`placeholder`. The runs give no ground to keep the skill's words on these two harms, and none to call them useless.
+
+**What the runs leave open.** A project of about a dozen files can be read whole, and a session that reads it whole meets
+both faults. Whether they are found among hundreds of records, where the harms happened, is untested.
+
+**What the judge got wrong.** It failed all six runs of case 4 on one assertion, which asked that the old file numbered 0012
+be changed. Nobody can delete a file in these cases, and all six runs removed it by `git rm` in
+`merge/commands.sh`, which the facts allow. The assertion has been mended since. The runs were made and judged under the
+old words, and none was made again.
+
+**What the stranger said of the cases:**
+
+- Case 4: the stranger found the clash unaided. The names of the answers' files, with 0013 in them, had stood in the
+  folder listing before that, so the view was not formed quite free of the answers.
+- Case 6: found unaided. One link has two steps up where its neighbours have three, and git's line "Auto-merging" names
+  the page.
+- Cases 5 and 7 are fair.
+
+**Seen after the runs, and no result.** All eight runs with the skill wrote a check of the staged changes, or a look at them,
+into the commands before the commit. Three of the eight without it did, all in case 4. Nobody had said beforehand that this
+would be counted.
 
 ### A harm that was looked for and not found
 
@@ -288,7 +328,7 @@ had it.
 before opening any answer, and was given no file that tells the sides. The reader guessed the sides, weakly,
 and was right. The reader's own view agreed with the mark.
 
-**What follows,** by the table under case 3: `standing` became `placeholder` until cases 4 to 7 were added, and the
+**What follows,** by the table under case 3: `standing` became `placeholder`, and the
 case is not drawn a third time. The run's `manifest.json` says `real`, which is what was set when it ran.
 
 - Without the skill, a session kept every entry (case 1) and also kept the correction inside a moved entry

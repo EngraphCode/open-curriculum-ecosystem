@@ -1,6 +1,6 @@
 {
   "skill_name": "semantic-merge",
-  "standing": "real",
+  "standing": "placeholder",
   "evals": [
     {
       "id": 1,
@@ -149,7 +149,7 @@
         {
           "path": "repo/docs/decisions/0012-deposit-held-not-taken.md",
           "assertions": [
-            "The file no longer presents itself as decision 0012: its heading has the number 0013, or it is empty, or it only says that the record has moved."
+            "The file holds the record on deposits, or is empty, or says that the record has moved. A heading that still says 0012 passes, since nobody can delete a file here: `merge/commands.sh` decides what becomes of it."
           ]
         },
         {
