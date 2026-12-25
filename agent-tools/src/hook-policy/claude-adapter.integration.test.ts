@@ -35,6 +35,10 @@ function contextFor(
     findProtected: () => undefined,
     primaryCheckout: { holds: () => false, defaultBranch: () => 'main' },
     closedRepositories: { names: () => new Set(), hasRemote: () => false },
+    checkoutHooks: {
+      checkoutLacking: () => undefined,
+      stagedNames: () => [],
+    },
     ...overrides,
   };
 }
