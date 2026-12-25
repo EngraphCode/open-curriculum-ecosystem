@@ -296,6 +296,17 @@ describe('readFrontMatter', () => {
   });
 });
 
+describe('readFrontMatter, on comments', () => {
+  it('counts the comments of the front matter apart from those of the page', () => {
+    const text = planText('# one', 'title: "a # b" # two', 'why: |', '  # text', '  more');
+
+    expect(readFrontMatter(`${text}\n<!-- three -->\n`, HEADINGS)).toMatchObject({
+      ok: true,
+      value: { frontMatterComments: 2, page: { comments: 1 } },
+    });
+  });
+});
+
 describe('readFrontMatter, on a `---` after the front matter', () => {
   it.each([
     ['with other fields', '---\ntitle: One\n---\n---\nclosed: true\n---\n', 4],

@@ -36,6 +36,7 @@ describe('readPageFacts', () => {
 
   it.each([
     ['text beside a comment', ['<!-- to do --> Build it.'], 'Build it.'],
+    ['text straight under a comment', ['<!--', 'to do -->', 'Build it.'], 'Build it.'],
     ['a fenced block alone', ['```', '### not a heading', '```'], '```\n### not a heading\n```'],
   ])('gives the text of a section that holds %s', (_name, lines, text) => {
     expect(readPageFacts(pageText('## Job', ...lines), HEADINGS)).toMatchObject({
@@ -45,11 +46,103 @@ describe('readPageFacts', () => {
   });
 
   it.each([
-    ['a space before it', ' ## Job'],
-    ['a tab after it', '##\tJob'],
-    ['hashes at its end', '## Job ##'],
-  ])('reads a heading with %s as Markdown does', (_name, line) => {
-    expect(readPageFacts(pageText(line, 'Build it.'), HEADINGS)).toMatchObject({
+    ['nothing that is shown', ['&nbsp;', '', '***', '', '&#8203;', '']],
+    ['the definition of a link', ['[a]: https://example.org']],
+    ['a letter that nobody sees', ['\u3164\u200B']],
+    ['a picture', ['![Build it.](a.png)']],
+  ])('calls a section empty that holds only %s', (_name, lines) => {
+    expect(readPageFacts(pageText('## Job', '', ...lines), HEADINGS)).toMatchObject({
+      ok: true,
+      value: { sections: [{ text: '' }] },
+    });
+  });
+
+  it('gives the text of a section whose words stand in a table alone', () => {
+    const page = pageText('## Job', '', '| - |', '| - |', '| Build it. |');
+
+    expect(readPageFacts(page, HEADINGS)).toMatchObject({
+      ok: true,
+      value: { sections: [{ text: '| - |\n| - |\n| Build it. |' }] },
+    });
+  });
+
+  it.each([
+    ['a break of a line', '<br>', ''],
+    ['a hard space in a tag', '<p class="a">&nbsp;</p>', ''],
+    ['words in a tag', '<p>Build it.</p>', '<p>Build it.</p>'],
+  ])('gives the text of a section whose HTML is %s', (_name, line, text) => {
+    expect(readPageFacts(pageText('## Job', '', line), HEADINGS)).toMatchObject({
+      ok: true,
+      value: { sections: [{ text }] },
+    });
+  });
+
+  it('takes no heading from inside a tag, where Markdown shows it as text', () => {
+    const page = pageText('<div>', '## Job', 'Build it.', '</div>', '', '## Who gains', 'All.');
+
+    expect(readPageFacts(page, HEADINGS)).toMatchObject({
+      ok: true,
+      value: { sections: [{ heading: 'Who gains' }] },
+    });
+  });
+
+  it.each([
+    ['on a line of its own', '<h2>Notes</h2>'],
+    ['with a class', '<H1 class="a">Notes</H1>'],
+    ['inside a sentence', 'Text <h2>Notes</h2>'],
+    ['inside another tag', '<div><h2>Notes</h2></div>'],
+  ])('refuses a heading in HTML %s, and names its line', (_name, line) => {
+    const result = readPageFacts(pageText('## Job', 'Build it.', '', line), HEADINGS);
+
+    expect(result).toMatchObject({ ok: false, error: [{ name: 'unknown-heading' }] });
+    expect(result.ok ? '' : result.error[0]?.message).toMatch(/^Line 4: /u);
+  });
+
+  it.each([
+    ['in code', 'Write `<h2>` here.', HEADINGS],
+    ['in a comment', 'Build it. <!-- <h2>Notes</h2> -->', HEADINGS],
+    ['of a lower level', '<h3>A part</h3>', HEADINGS],
+    ['in the page of another file', '<h2>Notes</h2>', undefined],
+  ])('takes a heading in HTML %s', (_name, line, headings) => {
+    expect(readPageFacts(pageText('## Job', line), headings).ok).toBe(true);
+  });
+
+  it.each([
+    ['a comment', ['<!-- one -->'], 1],
+    ['two on a line, and text', ['<!-- one --> Build it. <!-- two -->'], 2],
+    ['one inside a sentence', ['Build it. <!-- one -->'], 1],
+    ['one in code', ['Write `<!-- one -->` here.'], 0],
+  ])('counts the comments of a page that holds %s', (_name, lines, comments) => {
+    expect(readPageFacts(pageText('## Job', ...lines), HEADINGS)).toMatchObject({
+      ok: true,
+      value: { comments },
+    });
+  });
+
+  it.each([
+    ['a list', '- [x] Done', 1],
+    ['a numbered list', '1. [X] Done', 1],
+    ['a list with more space', '-   [x] Done', 1],
+    ['a list in a quotation', '> - [x] Done', 1],
+    ['a list, not ticked', '- [ ] Not done', 0],
+    ['no list', 'The box [x] is an example.', 0],
+    ['code', '    - [x] Done', 0],
+  ])('counts a ticked box in %s', (_name, line, tickedBoxes) => {
+    expect(readPageFacts(pageText('## Job', '', line), HEADINGS)).toMatchObject({
+      ok: true,
+      value: { tickedBoxes },
+    });
+  });
+
+  it.each([
+    ['a space before it', [' ## Job']],
+    ['a tab after it', ['##\tJob']],
+    ['hashes at its end', ['## Job ##']],
+    ['a line under it', ['Job', '---']],
+    ['a part in bold', ['## **Job**']],
+    ['a quotation around it', ['> ## Job', '']],
+  ])('reads a heading with %s as Markdown does', (_name, lines) => {
+    expect(readPageFacts(pageText(...lines, 'Build it.'), HEADINGS)).toMatchObject({
       ok: true,
       value: { sections: [{ heading: 'Job', text: 'Build it.' }] },
     });
@@ -77,10 +170,11 @@ describe('readPageFacts', () => {
     ['backticks', '```md', '```'],
     ['tildes', '~~~', '~~~'],
     ['a longer fence around a shorter one', '````md\n```', '````'],
-    ['a fence on the line of a list item', '- ```md', '  ```'],
-    ['a fence on the line of a numbered item', '10. ```md', '    ```'],
-  ])('takes no heading from a block fenced with %s', (_name, open, close) => {
-    const page = pageText('## Job', open, '## Not a heading', close, '## Who gains', 'All.');
+    ['a fence on the line of a list item', '- ```md', '  ```', '  '],
+    ['a fence on the line of a numbered item', '10. ```md', '    ```', '    '],
+  ])('takes no heading from a block fenced with %s', (_name, open, close, indent = '') => {
+    const inside = `${indent}## Not a heading`;
+    const page = pageText('## Job', open, inside, close, '## Who gains', 'All.');
 
     expect(readPageFacts(page, HEADINGS)).toMatchObject({
       ok: true,
@@ -93,8 +187,6 @@ describe('readPageFacts', () => {
     ['nothing under it', ['# The terms', ''], 'The terms', ''],
     ['only a comment under it', ['# The terms', '<!-- to do -->'], 'The terms', ''],
     ['only lower headings under it', ['# The terms', '### A part'], 'The terms', ''],
-    ['only a second one under it', ['# The terms', '# Notes'], 'The terms', ''],
-    ['only a bare one under it', ['# The terms', '#'], 'The terms', ''],
     [
       'a fenced block under it',
       ['# The terms', '```', '# A comment', '```'],
@@ -112,6 +204,7 @@ describe('readPageFacts', () => {
     ],
     ['a lower heading above it', ['### A part', '# The terms'], undefined, ''],
     ['no words', ['#', '', 'What they are.'], undefined, 'What they are.'],
+    ['no letter that is seen', ['# \u2060', '', 'What they are.'], undefined, 'What they are.'],
   ])('reads a title heading with %s', (_name, lines, heading, summary) => {
     expect(readPageFacts(pageText('', ...lines, '## Job', 'Build it.'), HEADINGS)).toMatchObject({
       ok: true,
@@ -135,7 +228,9 @@ describe('readPageFacts', () => {
       ok: true,
     });
   });
+});
 
+describe('readPageFacts, on counts and faults', () => {
   it('counts every line, comments too, and characters as a reader does', () => {
     const rest = ['<!-- to do -->', '- one', '<!-- done -->'];
 
@@ -148,8 +243,28 @@ describe('readPageFacts', () => {
   it('counts nothing in a file that ends with its front matter', () => {
     expect(readPageFacts('', HEADINGS)).toStrictEqual({
       ok: true,
-      value: { lines: 0, characters: 0, heading: undefined, summary: '', sections: [] },
+      value: {
+        lines: 0,
+        characters: 0,
+        heading: undefined,
+        summary: '',
+        sections: [],
+        comments: 0,
+        tickedBoxes: 0,
+      },
     });
+  });
+
+  it('refuses a second heading of the first level, and names its line', () => {
+    const page = pageText('# The terms', '', 'What they are.', '', '# Notes', '', '## Job', 'a');
+    const result = readPageFacts(page, HEADINGS);
+
+    expect(result).toMatchObject({
+      ok: false,
+      error: [{ name: 'repeated-heading', key: 'Notes' }],
+    });
+    expect(result.ok ? '' : result.error[0]?.message).toMatch(/^Line 5: /u);
+    expect(readPageFacts(page, undefined).ok).toBe(true);
   });
 
   it('names a heading that is on no list, and one that comes twice', () => {
@@ -198,8 +313,8 @@ describe('readPageFacts', () => {
   ])('refuses %s that is never closed, and names the line where it opened', (_name, line) => {
     const result = readPageFacts(pageText('## Job', line, '## Notes', 'Text.'), HEADINGS);
 
-    expect(result).toMatchObject({ ok: false, error: [{ name: 'unclosed-block' }] });
-    expect(result.ok ? '' : result.error[0]?.message).toMatch(/^Line 2: /u);
+    const faults = result.ok ? [] : result.error.filter(({ name }) => name === 'unclosed-block');
+    expect(faults.map(({ message }) => message.split(':', 1))).toStrictEqual([['Line 2']]);
   });
 
   it('says where to close a fence that opens on the line of a list item', () => {

@@ -7,6 +7,7 @@
 import { err, ok, type Result } from '@oaknational/result';
 
 import { contentMark, substanceMarks, type FileMarks } from './content-mark.js';
+import { countComments } from './front-matter-comments.js';
 import { readPageFacts, type PageFacts } from './page-facts.js';
 import { readFields } from './read-fields.js';
 import { MARK, splitFile, type SplitFile } from './split-file.js';
@@ -17,6 +18,8 @@ export interface PlanFileParts {
   readonly page: PageFacts;
   readonly marks: FileMarks;
   readonly frontMatterCharacters: number;
+  /** Apart from the comments of the page, which the page's own facts count. */
+  readonly frontMatterComments: number;
 }
 
 /**
@@ -54,8 +57,14 @@ function readParts(
     return err([...(fields.ok ? [] : fields.error), ...(page.ok ? [] : page.error)]);
   }
   const marks = { content: contentMark(file), substance: substanceMarks(file) };
-  const frontMatterCharacters = Array.from(typed.join('\n')).length;
-  return ok({ frontMatter: fields.value, page: page.value, marks, frontMatterCharacters });
+  const yaml = typed.join('\n');
+  return ok({
+    frontMatter: fields.value,
+    page: page.value,
+    marks,
+    frontMatterCharacters: Array.from(yaml).length,
+    frontMatterComments: countComments(yaml),
+  });
 }
 
 /** Read the page, which starts on the line after the closing mark. */

@@ -1,21 +1,21 @@
 /**
- * What the graph is told about a plan's page: its size, how it opens, and the
- * text under each level-two heading.
+ * What the graph is told about a plan's page: its size, how it opens, the text under each
+ * level-two heading, its ticked boxes, and its comments.
  *
- * One form of heading counts, a line that starts with `#` or `##`, outside a
- * fenced block and a comment.
+ * Headings and blocks are those that Markdown shows, however they are typed.
  *
  * @packageDocumentation
  */
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import { readPageLines, type PageLine } from './page-lines.js';
+import { readPageTokens, type PageHeading, type PageTokens } from './page-tokens.js';
+import { saysSomething } from './says-something.js';
 import type { PlanFault } from './types.js';
 
 interface SectionFacts {
   readonly heading: string;
-  /** Without its comments. Empty where it holds only blank lines, lower headings and comments. */
+  /** As it was typed, without blocks of comment, or empty where no reader sees a letter or a digit. */
   readonly text: string;
 }
 
@@ -23,19 +23,23 @@ export interface PageFacts {
   readonly lines: number;
   /** Code points, a line's end counted between two lines and not after the last. */
   readonly characters: number;
-  /** The words of the level-one heading that is the first text of the page, comments passed over. */
+  /** The words of the level-one heading that is the first thing shown on the page. */
   readonly heading: string | undefined;
-  /** The text above the first section, without the title and the comments. */
+  /** What stands above the first section, without the title, or empty as a section's text is. */
   readonly summary: string;
   readonly sections: readonly SectionFacts[];
+  /** How many comments the page holds. Those of the front matter are no part of the page. */
+  readonly comments: number;
+  readonly tickedBoxes: number;
 }
 
-/** As Markdown has it: up to three spaces before, and a space, a tab or nothing after. */
-const TITLE_HEADING = /^ {0,3}#(?=[ \t]|$)/u;
-const SECTION_HEADING = /^ {0,3}##(?=[ \t]|$)/u;
-/** Hashes may close a heading too, after a space: `## Job ##` is "Job". */
-const CLOSING_HASHES = /(?:^|\s)#+$/u;
-const LOWER_HEADING = /^ {0,3}#{3,6}(?=[ \t]|$)/u;
+const TITLE = 1;
+const SECTION = 2;
+
+/** A page in lines, with what Markdown makes of it. */
+interface ReadPage extends PageTokens {
+  readonly text: readonly string[];
+}
 
 /**
  * Read the facts of a page, or every fault in its headings and blocks.
@@ -49,85 +53,111 @@ export function readPageFacts(
   headings: readonly string[] | undefined,
   firstLine = 1,
 ): Result<PageFacts, readonly PlanFault[]> {
-  const read = readPageLines(page, firstLine);
-  const sections = splitSections(read.lines);
-  const names = sections.map(({ heading }) => heading);
-  const opening = openingOf(read.lines);
-  const mayBeTitle = isEmpty(opening) ? names[0] : undefined;
-  const misnamed = headings === undefined ? [] : nameFaults(names, new Set(headings), mayBeTitle);
-  const faults = [...misnamed, ...read.faults];
-  if (faults.length > 0) {
-    return err(faults);
-  }
-  return ok({
-    lines: read.lines.length,
-    characters: Array.from(textOf(read.lines)).length,
-    ...readOpening(opening),
-    sections: sections.map(({ heading, lines }) => ({
-      heading,
-      text: saidIn(lines),
-    })),
-  });
+  const text = page === '' ? [] : page.replace(/\n$/u, '').split('\n');
+  // A last line with no end would be counted as one fewer in a block that is never closed.
+  const read: ReadPage = { ...readPageTokens(`${text.join('\n')}\n`), text };
+  const faults = [
+    ...(headings === undefined ? [] : planFaults(read, new Set(headings), firstLine)),
+    ...read.unclosed.map(({ what, line }) => unclosed(what, line + firstLine)),
+  ];
+  return faults.length > 0 ? err(faults) : ok(factsOf(read));
 }
 
-/** What stands above the first section. */
-function openingOf(lines: readonly PageLine[]): readonly PageLine[] {
-  const end = lines.findIndex((line) => isHeading(line, SECTION_HEADING));
-  return end === -1 ? lines : lines.slice(0, end);
-}
-
-function readOpening(opening: readonly PageLine[]): Pick<PageFacts, 'heading' | 'summary'> {
+function factsOf(read: ReadPage): PageFacts {
+  const { headings, text, comments, tickedBoxes } = read;
+  const sections = headings.filter(({ level }) => level === SECTION);
+  const end = sections[0]?.from ?? text.length;
+  const opening = headings.filter(({ level, from }) => level === TITLE && from < end);
   return {
-    heading: titleOf(opening),
-    summary: saidIn(opening.filter((line) => !isHeading(line, TITLE_HEADING))),
+    lines: text.length,
+    characters: Array.from(text.join('\n')).length,
+    heading: titleOf(read),
+    summary: saidIn(read, { from: 0, to: end }, opening),
+    sections: sections.map(({ words, to }, index) => ({
+      heading: words,
+      text: saidIn(read, { from: to, to: sections[index + 1]?.from ?? text.length }, []),
+    })),
+    comments,
+    tickedBoxes,
   };
 }
 
-function titleOf(opening: readonly PageLine[]): string | undefined {
-  const title = opening.find((line) => isHeading(line, TITLE_HEADING));
-  if (title === undefined) {
-    return undefined;
+/** The words of the page's first heading, where that is a title and nothing is shown above it. */
+function titleOf({ headings, shownOn }: ReadPage): string | undefined {
+  const [first] = headings;
+  return first?.level !== TITLE ||
+    !saysSomething(first.words) ||
+    shownOn.some((line) => line < first.from)
+    ? undefined
+    : first.words;
+}
+
+type Lines = Pick<PageHeading, 'from' | 'to'>;
+
+/** The lines between two places as they were typed, without some headings, or nothing where nothing is shown. */
+function saidIn(
+  { text, shownOn, withoutComments }: ReadPage,
+  { from, to }: Lines,
+  but: readonly Lines[],
+): string {
+  const isIn = (line: number, part: Lines): boolean => line >= part.from && line < part.to;
+  if (!shownOn.some((line) => isIn(line, { from, to }))) {
+    return '';
   }
-  const above = withoutComments(textOf(opening.slice(0, opening.indexOf(title)))).trim();
-  const words = wordsOf(title, TITLE_HEADING);
-  return above === '' && words !== '' ? words : undefined;
+  return text
+    .map((typed, line) => withoutComments.get(line) ?? typed)
+    .filter((_line, line) => isIn(line, { from, to }) && !but.some((part) => isIn(line, part)))
+    .join('\n')
+    .trim();
 }
 
-function isHeading({ text, block }: PageLine, mark: RegExp): boolean {
-  return block === undefined && mark.test(text);
+function unclosed(what: string, line: number): PlanFault {
+  const message = `Line ${line}: the ${what} that opens here is never closed. One in a list is closed at the indent of its item.`;
+  return { name: 'unclosed-block', message };
 }
 
-function wordsOf({ text }: PageLine, mark: RegExp): string {
-  return text.replace(mark, '').trim().replace(CLOSING_HASHES, '').trim();
+/** What a plan's page may not have, and the page of another file may. */
+function planFaults(
+  read: ReadPage,
+  known: ReadonlySet<string>,
+  firstLine: number,
+): readonly PlanFault[] {
+  const names = read.headings.filter(({ level }) => level === SECTION).map(({ words }) => words);
+  return [
+    ...nameFaults(names, known, mayBeTitle(read)),
+    ...titleFaults(read, firstLine),
+    ...read.htmlHeadingsOn.map((line) => htmlHeading(line + firstLine)),
+  ];
 }
 
-interface Section {
-  readonly heading: string;
-  readonly lines: PageLine[];
+/** The heading that opens the page, which may be the title with a `#` too many. */
+function mayBeTitle({ headings: [first], shownOn }: ReadPage): string | undefined {
+  return first?.level === SECTION && !shownOn.some((line) => line < first.from)
+    ? first.words
+    : undefined;
 }
 
-function splitSections(lines: readonly PageLine[]): readonly Section[] {
-  const sections: Section[] = [];
-  for (const line of lines) {
-    if (isHeading(line, SECTION_HEADING)) {
-      sections.push({ heading: wordsOf(line, SECTION_HEADING), lines: [] });
-    } else {
-      sections.at(-1)?.lines.push(line);
-    }
-  }
-  return sections;
+function titleFaults({ headings }: ReadPage, firstLine: number): readonly PlanFault[] {
+  const [, ...more] = headings.filter(({ level }) => level === TITLE);
+  return more.map(({ words, from }) => {
+    const message = `Line ${from + firstLine}: "${words}" is a second heading of the first level, and a page has one, its title. Write a section with two \`#\`, and a part of one with three.`;
+    return { name: 'repeated-heading', key: words, message };
+  });
 }
 
-/** @param mayBeTitle - the heading with nothing above it, perhaps the title with a `#` too many */
+function htmlHeading(line: number): PlanFault {
+  const message = `Line ${line}: a heading is written in HTML here. Write it as Markdown, a section with two \`#\`, or put it in backticks if it is text.`;
+  return { name: 'unknown-heading', message };
+}
+
 function nameFaults(
   names: readonly string[],
   known: ReadonlySet<string>,
-  mayBeTitle: string | undefined,
+  title: string | undefined,
 ): readonly PlanFault[] {
   return [...new Set(names)].flatMap((key): readonly PlanFault[] => {
     if (!known.has(key)) {
-      const cure =
-        key === mayBeTitle ? ' If it is the title of the plan, write it with one `#`.' : '';
+      const cure = key === title ? ' If it is the title of the plan, write it with one `#`.' : '';
       return [
         { name: 'unknown-heading', key, message: `No plan has the heading "${key}".${cure}` },
       ];
@@ -137,31 +167,4 @@ function nameFaults(
     }
     return [];
   });
-}
-
-function isEmpty(lines: readonly PageLine[]): boolean {
-  if (lines.some((line) => line.block === 'fence')) {
-    return false;
-  }
-  const kept = lines.filter((line) => line.block === 'comment' || !LOWER_HEADING.test(line.text));
-  return withoutComments(textOf(kept)).trim() === '';
-}
-
-function textOf(lines: readonly PageLine[]): string {
-  return lines.map((line) => line.text).join('\n');
-}
-
-/** A comment that is never closed can only have opened after other text, which still counts. */
-function withoutComments(text: string): string {
-  const [before = '', ...rest] = text.split('<!--');
-  const after = rest.map((part) => {
-    const end = part.indexOf('-->');
-    return end === -1 ? '' : part.slice(end + '-->'.length);
-  });
-  return [before, ...after].join('');
-}
-
-/** What a reader is told by some lines, or nothing. */
-function saidIn(lines: readonly PageLine[]): string {
-  return isEmpty(lines) ? '' : withoutComments(textOf(lines)).trim();
 }

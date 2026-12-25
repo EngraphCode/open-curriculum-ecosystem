@@ -31,6 +31,8 @@ export async function readContext(
     heading: 'none',
     summary: '',
     sections: options.headings.map((heading) => ({ heading, text: 'none' })),
+    comments: 0,
+    tickedBoxes: 0,
   };
   const added = addedByProgram({
     origin: { repository: 'none', path: 'none' },

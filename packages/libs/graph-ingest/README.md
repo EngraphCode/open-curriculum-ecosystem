@@ -46,15 +46,17 @@ address given as a context is refused.
   the front matter is refused, as `second-front-matter`, since the fields after it
   would be lost. So a page cannot begin with a line across it, written as `---`. A
   second block that comes after some text is not looked for.
-- **Headings.** One form counts: a line that starts with `##`, as Markdown reads
-  one, outside a fenced block and an HTML comment. **Text underlined with `---` is
-  not seen as a heading**, and nor is a heading in `<h2>` tags, on the line of a list
-  item or in a quotation. So one of these that is on no list is not refused, and its
-  text is counted in the page's size. A fenced block or a comment that is never closed is
-  refused, as `unclosed-block`, since it would hide every heading after it.
+- **Headings.** A page is read by a Markdown parser, and a heading is what Markdown shows as
+  one: with `##`, underlined with `---`, on the line of a list item or in a quotation. In a
+  plan, these are refused: a second heading of the first level, as `repeated-heading`, and a
+  heading in `<h1>` or `<h2>` tags, as `unknown-heading`. Inside another HTML tag, `## Job` is
+  text and no heading. A fenced block or a comment that is never closed is refused, as
+  `unclosed-block`, since it would hide every heading after it.
+- **Empty text.** A section or a summary that shows no letter and no digit is empty: one that
+  holds only a comment, a line across the page, a hard space, a picture or lower headings.
+- **Counts.** The page's facts count its ticked boxes and its comments, and the comments of the
+  front matter are counted apart from them. The graph is not told these counts.
 - **Text before the first heading** is in the page's size, and in no section.
-- **A limit.** Under a numbered item, a fence that opens and closes at different
-  indents can be misread.
 - **Groups.** A field that the context gives fields of its own, by a scoped
   `@context` and no `@type`, takes those fields. A text, a number, `true`,
   `false` or an empty map in its place, or in a list of such groups, is refused.
