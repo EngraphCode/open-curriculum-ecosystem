@@ -137,10 +137,10 @@ Note: ADR-162 records a target migration from `SENTRY_MODE` to
 still uses `SENTRY_MODE` in its app env schema and server wiring. Update this
 snippet only when the code migration lands.
 
-`createApp` remains async because startup includes OAuth metadata work and MCP
-factory/readiness setup. `src/server.ts` keeps that async work behind a
-default-exported function so the built deploy artefact stays importable for the
-contract gate. `src/index.ts` still owns the explicit local listener.
+`createApp` remains async because startup includes OAuth metadata work.
+`src/server.ts` keeps that async work behind a default-exported function so the
+built deploy artefact stays importable for the contract gate. `src/index.ts`
+still owns the explicit local listener.
 
 ### What This Repo Guarantees
 
@@ -325,23 +325,25 @@ TypeScript source file.
 The application uses an async factory pattern (ADR-112: per-request MCP transport):
 
 ```typescript
-// From src/application.ts
+// From src/application.ts (simplified)
 export async function createApp(options: CreateAppOptions): Promise<ExpressWithAppId> {
   const app = express();
-  // ... setup middleware phases 1-3 ...
+  // ... phases 1 and 2: base and security middleware ...
 
   // Phase 2.5: OAuth metadata fetch (async — fetches upstream AS metadata)
-  await setupOAuthAndCaching(app, runtimeConfig, log, ...);
+  await setupOAuthAndCaching({ app, runtimeConfig, log, ... });
+
+  // ... phase 3: global auth context ...
 
   // Phase 4: MCP factory creates a fresh McpServer + transport per request
-  const { mcpFactory, ready } = initializeCoreEndpoints(app, options, runtimeConfig, log);
+  const { mcpFactory } = initializeCoreEndpoints(app, options, log);
 
-  // Phase 6: Readiness middleware waits for factory initialisation
-  app.use('/mcp', createEnsureMcpAcceptHeader(log), createMcpReadinessMiddleware(ready, log));
+  // ... phases 5 and 6: static assets, /mcp Accept header check ...
 
-  // Phase 7: Auth routes use mcpFactory for per-request transport
-  setupAuthRoutes(app, mcpFactory, runtimeConfig, log, allowedHosts);
+  // Phase 7: MCP routes use mcpFactory for per-request transport
+  setupAuthRoutes({ app, mcpFactory, runtimeConfig, log, allowedHosts, ... });
 
+  // ... phase 8: not-found refusal and error handlers ...
   return app;
 }
 ```
@@ -349,8 +351,8 @@ export async function createApp(options: CreateAppOptions): Promise<ExpressWithA
 This pattern ensures:
 
 - **Per-request isolation** — each MCP request gets a fresh transport (no shared state)
-- **Cold starts** — readiness middleware holds requests until the factory is initialised
-- **Warm starts** — readiness promise already resolved, requests pass through immediately
+- **Cold starts** — the deployed handler awaits `createApp` before it passes on the first request; the local listener starts to listen only after `createApp` has finished
+- **Warm starts** — the deployed handler keeps the created app, so later requests pass through immediately
 - **Serverless safety** — stateless design, no cross-request state leakage
 
 ## Middleware Chain
@@ -362,65 +364,77 @@ The application uses a carefully ordered middleware chain that is **critical for
 ```text
 ┌─────────────────────────────────────────────────────────────┐
 │ Phase 1: Base Middleware                                    │
-│  • Request Entry Logging                                    │
 │  • JSON Body Parser                                         │
 │  • Correlation ID Assignment                                │
 │  • Request Logger (debug only)                              │
-│  • Error Logger                                             │
 └─────────────────────────────────────────────────────────────┘
                            ↓
 ┌─────────────────────────────────────────────────────────────┐
 │ Phase 2: Security                                           │
-│  • DNS Rebinding Protection (Host header validation)       │
-│  • CORS (with WWW-Authenticate exposed)                    │
-│  • Security Headers (CSP, X-Content-Type-Options)          │
+│  • CORS (with WWW-Authenticate exposed)                     │
+│  • Security Headers (CSP, X-Content-Type-Options)           │
 └─────────────────────────────────────────────────────────────┘
                            ↓
 ┌─────────────────────────────────────────────────────────────┐
-│ Phase 2.5: OAuth Metadata & Caching (async)                │
-│  • OAuth Metadata Endpoints (/.well-known/*)               │
-│  • OAuth Proxy Routes (before auth — per RFC 9728)         │
+│ Phases 2.5 and 2.6: Public Routes & Caching (async)         │
+│  • OpenAI challenge and robots.txt (every auth mode)        │
+│  • OAuth Metadata Endpoints (if auth is enabled)            │
+│  • OAuth Proxy Routes (if auth is enabled)                  │
 │  • No-Cache Error Response Headers                          │
 └─────────────────────────────────────────────────────────────┘
                            ↓
 ┌─────────────────────────────────────────────────────────────┐
-│ Phase 3: Global Auth Context (CRITICAL!)                   │
-│  • clerkMiddleware (provides auth context to ALL routes)   │
+│ Phase 3: Global Auth Context (CRITICAL!)                    │
+│  • Canonical Forwarded Headers (if CANONICAL_HOST is set)   │
+│  • clerkMiddleware (public paths skip it)                   │
+│  Neither is installed if DANGEROUSLY_DISABLE_AUTH=true      │
 └─────────────────────────────────────────────────────────────┘
                            ↓
 ┌─────────────────────────────────────────────────────────────┐
 │ Phase 4: Core Endpoints                                     │
-│  • MCP Factory (per-request transport — ADR-112)           │
+│  • Asset Download Route (/assets/download/*)                │
+│  • MCP Factory (per-request transport — ADR-112)            │
 │  • Health Check Handlers (/healthz, /mcp/healthz)           │
 └─────────────────────────────────────────────────────────────┘
                            ↓
 ┌─────────────────────────────────────────────────────────────┐
-│ Phase 5: Static Assets                                      │
-│  • Static File Serving (/public)                           │
+│ Phase 5: Response Headers and Static Assets                 │
+│  • App Version and Link response headers                    │
+│  • Static File Serving (/public, at / and at /mcp)          │
 └─────────────────────────────────────────────────────────────┘
                            ↓
 ┌─────────────────────────────────────────────────────────────┐
-│ Phase 6: Path-Specific /mcp Middleware                     │
-│  • Accept Header Validation (text/event-stream required)   │
-│  • MCP Readiness Check (waits up to 5s)                    │
+│ Phase 6: Path-Specific /mcp Middleware                      │
+│  • Accept Header Validation (text/event-stream required)    │
 └─────────────────────────────────────────────────────────────┘
                            ↓
 ┌─────────────────────────────────────────────────────────────┐
-│ Phase 7: Auth Routes                                        │
-│  • Protected MCP route (POST /mcp with mcpAuthClerk)       │
-│  • GET /mcp: identity-independent 405 refusal (MCP-545)    │
-│  OR Unprotected POST (if DANGEROUSLY_DISABLE_AUTH=true)    │
+│ Phase 7: MCP Routes                                         │
+│  • Protected MCP route (POST /mcp with mcpAuthClerk)        │
+│  • GET /mcp: identity-independent 405 refusal (MCP-545)     │
+│  OR Unprotected POST (if DANGEROUSLY_DISABLE_AUTH=true)     │
+└─────────────────────────────────────────────────────────────┘
+                           ↓
+┌─────────────────────────────────────────────────────────────┐
+│ Phase 8: Finalisation                                       │
+│  • Not-Found Refusal (404 JSON)                             │
+│  • Error Handlers (Sentry, then the error logger)           │
 └─────────────────────────────────────────────────────────────┘
 ```
 
+No middleware validates the Host header of every request; only when auth is enabled and `CANONICAL_HOST` is not set do the OAuth metadata endpoints, and `POST /mcp` except for public resource reads, answer 403 to a missing, malformed or unlisted Host. The DNS
+rebinding guard, `dnsRebindingProtection` in `src/security.ts`, is mounted on no
+route. The detail is in
+[middleware-chain.md](./middleware-chain.md#host-header-validation).
+
 ### Critical Ordering: clerkMiddleware MUST Run Early
 
-Per [Clerk's best practices](https://clerk.com/docs/expressjs/guides/development/mcp/build-mcp-server), `clerkMiddleware()` must be registered globally **before any path-specific middleware**:
+Per [Clerk's best practices](https://clerk.com/docs/expressjs/guides/development/mcp/build-mcp-server), `clerkMiddleware()` must be registered globally **before the `/mcp` middleware and routes**:
 
 ```typescript
 // ✅ CORRECT - clerkMiddleware registered globally first
 app.use(clerkMiddleware()); // Phase 3 - Provides auth context
-app.use('/mcp', acceptHeaderCheck); // Phase 6 - Uses auth context
+app.use('/mcp', acceptHeaderCheck); // Phase 6 - Checks the Accept header
 app.post('/mcp', mcpAuthClerk, handler); // Phase 7 - Validates OAuth token
 
 // ❌ INCORRECT - Scoped to path, auth context unavailable elsewhere
@@ -430,42 +444,48 @@ app.post('/mcp', mcpAuthClerk, handler); // mcpAuthClerk will fail
 
 **Why this matters**:
 
-- `clerkMiddleware` provides authentication context without blocking requests
+- `clerkMiddleware` provides authentication context; it does not enforce authentication
 - `mcpAuthClerk` later validates OAuth tokens **using the auth context**
 - If `clerkMiddleware` runs too late, `mcpAuthClerk` cannot access auth state
 - Result: All authenticated requests fail with 401, even with valid tokens
 
 ### Implementation in Code
 
-The middleware registration happens in `src/application.ts`:
+The middleware registration starts in `src/application.ts`. Simplified, with the helper functions written in line:
 
 ```typescript
 export async function createApp(options: CreateAppOptions): Promise<ExpressWithAppId> {
   const app = express();
 
   // Phase 1: Base middleware
-  setupBaseMiddleware(app, log);
+  setupBaseMiddleware(app, log, ...);
 
-  // Phase 2: Security (CORS, DNS rebinding, security headers)
-  const { allowedHosts } = setupSecurityMiddleware(app, runtimeConfig, log, ...);
+  // Phase 2: Security (CORS, then security headers)
+  const { allowedHosts, canonicalOrigin } = setupSecurityMiddleware(app, runtimeConfig, log, ...);
 
-  // Phase 2.5: OAuth metadata + proxy routes (async — fetches upstream metadata)
-  await setupOAuthAndCaching(app, runtimeConfig, log, ..., allowedHosts, ...);
+  // Phases 2.5 and 2.6: public routes, OAuth metadata and proxy (async — fetches
+  // upstream metadata), then no-cache headers on error responses
+  await setupOAuthAndCaching({ app, runtimeConfig, log, allowedHosts, canonicalOrigin, ... });
 
-  // Phase 3: Global auth context (CRITICAL - runs before path-specific middleware)
-  setupGlobalAuthContext(app, runtimeConfig, log);
+  // Phase 3: Global auth context (CRITICAL - runs before the /mcp middleware)
+  setupGlobalAuthContext(app, runtimeConfig, log, ...);
 
-  // Phase 4: Core endpoints (MCP factory, health checks)
-  const { mcpFactory, ready } = initializeCoreEndpoints(app, options, runtimeConfig, log);
+  // Phase 4: Core endpoints (asset downloads, MCP factory, health checks)
+  const { mcpFactory } = initializeCoreEndpoints(app, options, log);
 
-  // Phase 5: Static assets (`/` has no route)
+  // Phase 5: Response headers and static assets (`/` has no route)
+  mountAppVersionHeader(app, runtimeConfig.version);
+  mountAgentDiscoveryLinkHeader(app);
   mountStaticContentRoutes(app, log, { staticRoot: options.staticRoot });
 
   // Phase 6: Path-specific /mcp middleware
-  app.use('/mcp', createEnsureMcpAcceptHeader(log), createMcpReadinessMiddleware(ready, log));
+  app.use('/mcp', createEnsureMcpAcceptHeader(log));
 
-  // Phase 7: Auth routes (uses mcpFactory for per-request transport)
-  setupAuthRoutes(app, mcpFactory, runtimeConfig, log, allowedHosts);
+  // Phase 7: MCP routes (use mcpFactory for per-request transport)
+  setupAuthRoutes({ app, mcpFactory, runtimeConfig, log, allowedHosts, canonicalOrigin, ... });
+
+  // Phase 8: Diagnostic route (if enabled), not-found refusal, error handlers
+  finalizeApp({ app, options, log, ... });
 
   return app;
 }
@@ -538,9 +558,8 @@ pnpm start
 - Port conflicts are handled explicitly in `src/server-runtime.ts` via the
   `http.createServer(...).listen(...)` error path, which produces a concrete
   `EADDRINUSE` message.
-- Async bootstrap happens before the server is marked ready; MCP readiness
-  middleware then guards request handling until the per-request MCP factory is
-  initialised.
+- Async bootstrap finishes before any request reaches the Express app: the
+  deployed handler awaits it, and the local listener starts after it.
 
 ## Summary
 
