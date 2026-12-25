@@ -6,8 +6,10 @@ Practice Core package.
 
 ## [open-curriculum-ecosystem] 2026-12-25 — a session starts with two directives
 
-- **The change.** `practice.md`, `practice-bootstrap.md` and the rule `field-notes-always-active`:
-  the field notes and the distilled lessons are searched when needed, and not read at the start.
+- **The change.** The skill `start-right` loads `AGENT.md` and `principles.md` in place of ten files,
+  and names the moment for each other page. `practice.md`, `practice-bootstrap.md` and the rule
+  `field-notes-always-active` follow it: the field notes and the distilled lessons are searched when
+  needed, and not read at the start.
 - **Why.** The owner agreed to a shorter start if no task went worse with it. A trial saw no loss in
   four tasks, and its starts were about 71,000 tokens lighter. It could show a gross loss only.
 - **What a receiving repo does.** Adopt the texts together with its skill for starting a session.
