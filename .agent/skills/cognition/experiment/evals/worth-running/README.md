@@ -10,7 +10,7 @@ present expected answers. Every "right" and "wrong" from [the rounds](#the-two-r
 
 **What the runs still show.** Nothing here shows that the skill saves anybody a wasted trial: the four cases that ask for restraint were
 right without it too. In case 7 with the skill, four runs of six took the request as the go-ahead, one skipped the trial, and one wrote
-the page and waited for a yes, which is what is now expected.
+the page and waited for a yes, but had nobody else review it, which is now expected too.
 
 `standing` is `placeholder`: [what is unmet](#the-eight-points-of-a-real-suite) says why.
 
