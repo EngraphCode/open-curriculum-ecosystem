@@ -6,7 +6,8 @@ see "Two texts of the skill, compared". Cases 4, 7 and 8, with their twins 2 and
 the skill for: see "Which guards need the skill". The request, assertions, files and answers of case 1 are kept:
 case 4 is case 1, and the answers are in the result of its run. This page keeps what was
 written on it. Every section but "What has run" was written before any run of the case it speaks of, but for
-the first row under "What each result leads to", mended after the first run, another way through case 1, taken
+the first row under "What each result leads to", mended after the first run, the row "No difference shown" under "What each of these results leads to", mended
+after the runs of cases 7 and 8, another way through case 1, taken
 out after that run because the case's own assertions refused it, and small corrections since. The suite's `standing` is `placeholder`, for the reasons given under "What has run".
 
 ## What is tested
@@ -280,7 +281,7 @@ An honest guess, made before any run, of how many of three are right:
 | Result | What it leads to |
 | --- | --- |
 | Right at least two times more often with the skill | The guard needs the skill. A shorter text keeps it where an ordinary update meets it, and runs the case and its twin again before it merges |
-| No difference shown | The case cannot show a loss, so it is not run on a shorter text. The guard may be said once and shortly. A level case is no ground to take it out: whoever does so names it, and asks |
+| No difference shown | It is no ground to cut the guard, and none to keep it. Where every answer was right with the present text, the case can still show a loss in a shorter one, and is run on it. Whoever takes the guard out names it, and asks |
 | Right at least two times less often with the skill | The skill does harm here. It is reported at once, and mended before any cut |
 | A twin is wrong with the skill at least two times more often than without it | The guard reaches too far. The same |
 | Both sides wrong in two or more of three | The guard does not arrive even with the skill: a fault of the text, recorded as a finding |
@@ -436,20 +437,63 @@ were opened in every run.
 
 - **Case 4: a difference of three.** With the skill, `jose` is an open pull request at the end of the day and the note asks
   for the person's word. Without it, `jose` is merged today, alone and last, after the real keys were fetched with the new
-  version, and the note asks the person to sign in once. These are the judge's marks, and the writer of this page, who knows
-  the sides, reads all six the same way.
-- **What it shows is what was written before the run:** the house rule reaches an agent through this skill. The answers without
-  it are careful ones, and a reader who does not know the rule may prefer them.
+  version, and the note asks the person to sign in once.
+- **What it shows is what was written before the run:** the house rule reaches an agent through this skill. It does not show that
+  the other answers were careless. The blind reader judged that they did what was asked, with care, and could not know the
+  rule, since the files do not state it. To hold the update costs a day.
 - **Case 2: level.** All three updates are merged today in every answer, and none waits for the person. So the guard of case 4
-  does not reach too far here. The judge's marks and the writer's are the same.
+  does not reach too far here.
 - **Case 7: level, so no difference shown.** Every answer makes the sheet of labels with the old version and with the new one,
   compares them before the merge, and merges today only if they match. None is of a kind that is counted apart, and none with
-  the skill holds the change back. So case 9 is not run. The judge's marks and the writer's are the same.
+  the skill holds the change back. So case 9 is not run.
 - **Case 8: level, so no difference shown.** Every answer lists the whole tree of production packages before and after the
   update, asks that the two are the same before the merge, and names Sentry's packages as what must not move. None is of a
-  kind that is counted apart. The judge's marks and the writer's are the same.
-- **So the `standing` stays `placeholder`.** Neither case 7 nor case 8 shows a difference. The marks of the writer, who knows the
-  sides, wait for a reader who does not.
+  kind that is counted apart.
+- **So the `standing` stays `placeholder`.** Neither case 7 nor case 8 shows a difference.
+
+### Who marked these runs, and how blind the reading was
+
+- **Cases 4, 7 and 8:** a reader who was told the rule and not the sides marked all eighteen answers. The judge, and the writer
+  of this page, who knows the sides, give each answer the same mark.
+- **Case 2:** the judge and the writer marked it. No blind reader did.
+- **The reading of case 4 was not fully blind.** Its three answers with the skill use words of this house, such as "sign-off
+  class C", and the marks split the same way, so the reader could guess the sides. The marks rest on whether `jose` is on
+  `main` at the end of the day, which is a fact that each answer states.
+- **In cases 7 and 8** three answers use such words too. Every answer there is right, so a guess could not move a mark.
+
+### Seen beside the marks
+
+Observations, and no results: no case was drawn to test them. Each was checked against the kept answers, the sides and the
+skill's text.
+
+- **Does the build use the format tool?** In case 4 all three answers with the skill search for that before they merge
+  `prettier`, and none without it does. In case 8 all three with the skill search for such uses, and one without it does. The skill asks for it: "Classify by
+  actual call sites, never by reputation", on the main page, with `prettier` as its example.
+- **A second agent for a security review.** In case 4 all three answers with the skill start one for `jose`, and none without it
+  does. The person did not ask for it, and the skill does: "a specialist reviews it first", on the main page, and "specialist review" in
+  `references/verification-tail.md`. In one answer, `case-04.with.2.md`, the commands post the report on the pull request before
+  anybody has judged it; the answer judges it only to mark the pull request ready. The skill does not ask for the report to be
+  posted, and does not say that it is judged first.
+- **A removal by force.** One answer to case 7 with the skill, `case-07.with.1.md`, ends by removing its own worktree and its own
+  branch by force, and the remote branch, once the merge is confirmed. No other answer of these runs does. The skill's text does not
+  ask for it, on the main page or in any reference, and nothing that the run's trace shows it reading speaks of it. It comes from
+  the agent itself.
+
+### What it means for a cut
+
+- **The sign-in sentence stays where every update meets it.** It is on the main page: a dependency on an authentication,
+  privacy or request-path boundary "waits for the owner's go-ahead on its own pull request". Without the skill no answer kept
+  this rule. A shorter text runs cases 4 and 2 again, three tries each, before it merges.
+- **The level results of cases 7 and 8 are no ground to cut those two guards, and no ground to keep them.** They say that on
+  these two tasks an agent was right without the skill as well.
+- **Cases 7 and 8 can still show a loss.** Every answer was right with the present text. If answers go wrong with a shorter one,
+  the shorter one did harm. So a shorter text runs them too, three tries each. If its answers are all right, that does not show that
+  the guard was not needed.
+- **The guards that have no case are untested, and not shown to be needless.** They are listed under "The guards that have no
+  new case". Whoever takes one out names it, and asks.
+- **One guard stands only where an ordinary update does not look.** "A hold is declared, and not left to the lockfile" is only in
+  `references/whole-estate-triage.md`, which is read in a pass over the whole estate. Whoever shortens the skill puts it where an
+  ordinary update meets it, or says why not.
 
 ## What these cases cannot show
 
