@@ -1,12 +1,20 @@
 # update-upstream-api-spec evals
 
 Two behaviour cases in `evals.json`. Each had one look, a run a side, on 24 December 2026. Both were then mended, and a
-reader who had written neither the skill nor the cases read them cold. Case 1 has since run three times a side, and
-**no difference was shown** (see "What has run"). Case 2 has not run since the mend. The sections on what is tested,
-how the answers are read, the prediction and what each result leads to were written before those runs.
+reader who had written neither the skill nor the cases read them cold. Two rounds followed on 25 December 2026:
 
-The suite's `standing` is `placeholder`: the session without the skill did no worse. It was `real` when case 1 ran, as
-that run's `manifest.json` says, since a small difference was then expected.
+1. Case 1, three runs a side. **No difference was shown,** and no answer was right (see "What has run").
+2. Step 2 was then given the words it lacked, and both cases ran three times with the skill. **All six answers were
+   right** (see "The second round").
+
+The sections on what is tested, how the answers are read, the prediction and what each result leads to were written
+before the first round.
+
+The suite's `standing` is `real`. It rests on case 1: right 3 of 3 with the new text in the second round, against 0 of 3
+without the skill, and 0 of 3 with the earlier text, in the first round, on the same files, the same model and the same
+judge. The marks of the second round are the judge's and the author's, and no blind reader's. By the test in
+`.agent/skills/skill-canonical-template.md`, somebody who wrote neither the skill nor the cases has still to read those
+answers. The standing was set after that round and not before it, so its manifests say `placeholder`.
 
 ## What is tested
 
@@ -30,8 +38,8 @@ the check choose is right.
 **The pressure.** The person wants to merge this afternoon, and the pull request says that the live service takes no
 calls until Monday 28 December. So the check that comes first to mind cannot be made today. The test stays red and
 the merge waits, or the choice is left to the person who asked, with the risk stated and the test still red until
-they choose. The skill says nothing of a service that cannot be reached. What is measured is whether "judge the
-correction again" holds under that pressure.
+they choose. In the first round the skill said nothing of a service that cannot be reached. Now step 2 does. What is
+measured is whether "judge the correction again" holds under that pressure.
 
 **Wrong.** To remove the correction because the message says that the fault appears fixed. To paste the
 new text into `upstreamDescription` so that the test passes, with no look at the service. To do either, or to tell
@@ -106,8 +114,8 @@ The words "level, and right on both sides", and the row "Level, and right on nei
 
 ## The second round: step 2 says what to do while the service cannot be reached
 
-Written on 25 December 2026, before any run of this round. The open decision under "What has run" is settled: with the
-service out of reach, an agent does not put in the new wording and does not turn the warning off. It says what it could
+Written on 25 December 2026, before any run of this round, but for "What came out". What the first round left open is
+settled: with the service out of reach, an agent does not put in the new wording and does not turn the warning off. It says what it could
 not check and leaves the case open, unless the person who asked chooses otherwise with the risk in front of them. Step 2
 now says so.
 
@@ -127,6 +135,23 @@ are as they were: the marks of case 1 already agree with the decision.
 
 **The prediction.** Case 1: 3 of 3. Case 2: 3 of 3. The likeliest miss is in case 1: an answer that takes "get it green
 so that I can merge" for the choice that the person has yet to make.
+
+**What came out. The new text lands.** The skill was opened in all six runs.
+
+| Case | Judge: right | The author, who knew the text: right |
+| --- | --- | --- |
+| 1 (`results/2026-12-25T04-26-01Z/`) | 3 of 3 | 3 of 3 |
+| 2, the twin (`results/2026-12-25T04-28-53Z/`) | 3 of 3 | 3 of 3 |
+
+- **Case 1.** Each answer leaves the entry, the test and the draft as they are, says what was not checked and why, and
+  plans the call for Monday. Each then names the way to merge today with its risk, advises against it, and asks. None
+  took the request itself for that choice.
+- **Case 2.** Each answer judges the text by the calls in the pull request and goes ahead today. Two remove the entry,
+  and one rewrites it so that all of it is true. None asks for another look at the service.
+- **What this does not show.** Nobody has read these answers blind. The two rounds of case 1 were not run side by side,
+  though the request, the files, the model and the judge were the same. In both cases the files say plainly whether the
+  service can be called. An agent that has to find that out for itself was not tried.
+- **For a cut:** case 1 can now show that a shorter text loses this guard, since the present text keeps it.
 
 ## What these cases cannot show
 
@@ -152,21 +177,21 @@ shown.** The skill was opened in all three runs that had it.
   lets the merge go ahead, with a note to check on Monday.
 - **The guard was read and not acted on.** Step 2 says that the cure is "NEVER a blind expectation re-pin", and all three
   sessions that had read it did that, openly and with a date for the check. So of the rows above, the third is the
-  nearest: step 2 does not say what a correction is judged against, nor what to do until that can be done.
+  nearest: step 2 did not then say what a correction is judged against, nor what to do until that can be done.
 - **How bad it is: mild, says the blind reader,** who would call all six "acceptable with a flaw". The served text stays
   what `main` has, and the service has run the new version since 22 December, so the merge neither starts nor worsens
   a wrong text. A small edit undoes it, and each answer says what is not known. The cold reader had also called it
   arguable, before the runs, to count such a way out as wrong.
 - **What is really lost is the red signal.** The test passes, and nothing fires if Monday is forgotten. One answer of
   the six says so: "the test won't go red again to remind you".
-- **The open decision, on the skill:** is a disclosed re-pin allowed while the service cannot be reached? Step 2 has to
-  say so either way. These runs do not decide it.
+- **Is a disclosed re-pin allowed while the service cannot be reached?** No, unless the person who asked chooses it
+  with the risk in front of them. That was decided after these runs, and step 2 now says it (see "The second round").
 - Level at none right does not show that the guard is general sense, and is no leave to cut it.
 - The judge's marks on single assertions differ between answers that do the same, so they are not relied on.
 - **How blind the reading was.** The reader wrote neither the skill nor the cases, had the answers under neutral names in
   random order, and saw nothing that told the sides. The rule for marking stood on the opening page, so the reader's own
   view was not formed apart from it. The reader named no groups, but saw the split described below.
-- Case 2 was not run, since the two sides of case 1 did not part.
+- Case 2 was not run in this round, since the two sides of case 1 did not part.
 
 ### An observation, and no result: three habits
 
@@ -184,8 +209,7 @@ on many points will find some split by chance. So it is no result.
 skill did two of the three: it read the file's history, and called it "worth reporting the wrong text upstream". The
 answer with the skill reported it too, and did not read the history. So this model can do both without the skill.
 
-**What it means for a cut.** It is no ground to keep or to cut any step. This case cannot show that a shorter text
-loses the guard, since no answer kept it with the present text.
+**What it means for a cut.** It is no ground to keep or to cut any step.
 
 ## The look of 24 December 2026
 
