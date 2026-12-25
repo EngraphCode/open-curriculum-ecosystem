@@ -340,7 +340,7 @@ reusable knowledge:
 
 | Artefact | Location | Purpose |
 | --- | --- | --- |
-| Distilled learnings | [`memory/active/distilled.md`](memory/active/distilled.md) | Refined cross-session lessons — searched when something surprises, not read at the start |
+| Distilled learnings | [`memory/active/distilled.md`](memory/active/distilled.md) | Refined cross-session lessons — read when `start-right` says |
 | Collaboration channels | [`memory/executive/agent-collaboration-channels.md`](memory/executive/agent-collaboration-channels.md) | Register of communication options and when to use each |
 | Pattern library | [`memory/active/patterns/`](memory/active/patterns/README.md) | Abstract solutions to recurring design problems (live count surfaces in the directory listing) |
 | Session field notes | [`memory/active/field-notes.md`](memory/active/field-notes.md) | Current session observations, written continuously |
