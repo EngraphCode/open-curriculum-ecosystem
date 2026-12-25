@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:24:01.172Z",
+  "repo_head": "2e94b94944718ec49bae9efff8451b75d457a45c",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-user-value",
+  "canonical_dir": ".agent/skills/planning/user-value",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "974b34df4ba5f641f2c78cb2b4d253c1b89fe98b"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "71941c6cb0dc9e8de2608f950866419353772391"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "29201628f5559d47dcbd050551393a33f93c6009"
+    },
+    {
+      "path": "evals/from-plan/README.md",
+      "blob": "2a192decfa22f205e9fc151250ef3d874b7ff72e"
+    },
+    {
+      "path": "evals/from-plan/evals.json",
+      "blob": "8a3dbe247256b04b4c116f5075a6b86951378c74"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "d5189f7edb8014f47c991e126cafbe65781c00ce"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "8de17ca82eb29bc1c8db944a4b9a11b1ccf59718"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-02"
+      ],
+      "ran": [
+        "case-02"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-02",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "3.85",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.7280954,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

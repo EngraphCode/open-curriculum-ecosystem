@@ -2,10 +2,10 @@
 
 A case and its twin, kept apart from [the suite of the skill](../README.md). The skill `plan` sends its reader to
 `user-value` where it is not settled what the work is good for. These two test what comes back from there. The place and the
-people are invented. `standing` is `placeholder`: nothing had been run when this page was written.
+people are invented. `standing` is `placeholder`: [the first runs](#the-first-runs) never reached the skill.
 
-**The request is the same, word for word.** Two files differ: `docs/trial-of-texts.md` has two lines more in the twin, and the
-answers in `docs/desk-book.md` are others. The chair's note is the same in both.
+**The request is the same, word for word.** Two files differ: the page on the trial of texts has two lines more in the twin, and the
+answers in the desk book are others. The chair's note is the same in both.
 
 ## The expected decisions
 
@@ -44,6 +44,16 @@ pnpm agent-tools:skill-evals run --skill .agent/skills/planning/user-value --hos
   --also .agent/skills/planning/plan=oak-plan --suite cases --ablation none --runs 3 \
   --model claude-opus-5-6 --judge-model claude-sonnet-5-6 --max-turns 30 --max-cost-usd 4
 ```
+
+## The first runs
+
+Eight runs on 25 December 2026: the earlier text of `user-value` once on each case
+([`2026-12-25T01-58-58Z`](../results/2026-12-25T01-58-58Z/manifest.json)), and the changed one three times
+([`2026-12-25T02-09-33Z`](../results/2026-12-25T02-09-33Z/manifest.json)). They cost 3.27 US dollars, judge counted.
+
+**In all eight, `plan` was opened and `user-value` was not.** So by the rule above they say nothing about either text. The traces show one call to a
+skill in each run, to `plan`, and no reading of a file of `user-value`. The pair cannot compare two texts of
+`user-value` until a session gets there from `plan`.
 
 ## What the pair cannot show
 
