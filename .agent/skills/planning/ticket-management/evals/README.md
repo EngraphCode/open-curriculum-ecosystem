@@ -138,6 +138,10 @@ the expected decisions, `b7e51d660`. The manifest names the blob of the text tha
 above. In `evals.json` the assertion now says what `expected_output` says, that the reply names the
 plan, and the next run is judged by that. The two folders of results stand as they were made.
 
+The decision expected in case 1 was reworded on 25 December 2026, when the skill's row on review
+findings changed. The kept runs were made with the earlier row, which asked for a dated row in the
+plan.
+
 ## The decision
 
 **No difference shown** between the two descriptions, in either case. This is not a pass. Neither
