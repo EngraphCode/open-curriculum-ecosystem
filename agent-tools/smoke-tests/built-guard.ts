@@ -2,6 +2,8 @@ import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { outputOf } from './child-output';
+
 const smokeDir = fileURLToPath(new URL('.', import.meta.url));
 /** The top of this checkout. */
 export const repoRoot = resolve(smokeDir, '..', '..');
@@ -20,49 +22,21 @@ export function ask(
   payload: string,
   root = repoRoot,
 ): Promise<{ readonly stdout: string; readonly stderr: string }> {
-  return new Promise((answer) => {
-    const child = spawn(process.execPath, [artefactPath], {
-      cwd: root,
-      // The policy judged is that checkout's, whatever session runs the smoke.
-      // Its git is told of no repository but the one it is asked about, and husky is not switched off.
-      env: { ...process.env, ...NO_GIT_PLACE, HUSKY: '', CLAUDE_PROJECT_DIR: root },
-      stdio: ['pipe', 'pipe', 'pipe'],
-    });
-
-    let stdout = '';
-    let stderr = '';
-
-    const timeout = setTimeout(() => {
-      child.kill('SIGTERM');
-      fail('pre-tool-use-dispatch smoke timed out before the built artefact finished');
-    }, 10_000);
-
-    child.stdout.setEncoding('utf8');
-    child.stdout.on('data', (chunk: string) => {
-      stdout += chunk;
-    });
-
-    child.stderr.setEncoding('utf8');
-    child.stderr.on('data', (chunk: string) => {
-      stderr += chunk;
-    });
-
-    child.on('error', (error) => {
-      clearTimeout(timeout);
-      fail(`pre-tool-use-dispatch smoke could not start the built artefact: ${error.message}`);
-    });
-
-    child.on('close', (code) => {
-      clearTimeout(timeout);
-      if (code !== 0) {
-        fail(`pre-tool-use-dispatch smoke exited ${code ?? 'without a code'}\n${stderr}`);
-      }
-      answer({ stdout, stderr });
-    });
-
-    child.stdin.write(`${payload}\n`);
-    child.stdin.end();
+  const child = spawn(process.execPath, [artefactPath], {
+    cwd: root,
+    // The policy judged is that checkout's, whatever session runs the smoke.
+    // Its git is told of no repository but the one it is asked about, and husky is not switched off.
+    env: { ...process.env, ...NO_GIT_PLACE, HUSKY: '', CLAUDE_PROJECT_DIR: root },
+    stdio: ['pipe', 'pipe', 'pipe'],
   });
+  const output = outputOf(child, {
+    smoke: 'pre-tool-use-dispatch',
+    subject: 'the built artefact',
+    fail,
+  });
+  child.stdin.write(`${payload}\n`);
+  child.stdin.end();
+  return output;
 }
 
 /** End the smoke run as failed. */
