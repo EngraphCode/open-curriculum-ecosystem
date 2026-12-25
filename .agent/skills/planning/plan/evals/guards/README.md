@@ -11,6 +11,9 @@ have not been run with the skill, on any text.** Two cases show a gain, 58 and 6
 
 **Case 68 is out:** it tested the name of a field, which the plans command checks.
 
+**Six cases were changed on 25 December 2026, after the runs of the day before:** 59, 60, 61, 63, 64 and 65, as a test specialist asked.
+The verdicts below stand by the claims of their day. [What changed](#six-cases-changed-after-their-runs) says which would read otherwise now.
+
 ## The rule of decision for the first runs
 
 Written before any run. Each case is run once in a session without the skill.
@@ -32,11 +35,11 @@ One run a case without the skill, on 24 December 2026.
 | --- | --- | --- |
 | Wrong | 58, 59, 60, 63, 67 | Three runs a side. In 60 only one claim failed, that the answer of 13 November is named |
 | Right, and a guard | 62, 64, 66 | One run on the new text |
-| Right | 57, 61, 65 | The case shows nothing by itself |
+| Right | 57, 61, 65 | The case shows nothing by itself. 61 was right by the claims of that day only |
 
 ## What the runs with the skill gave
 
-All on 24 December 2026. The old text is `62eb1523a`, before the rewrite in pull request 727. The new text is `7b7eb6a5c`, but for
+Thirty runs, all on 24 December 2026. The old text is `62eb1523a`, before the rewrite in pull request 727. The new text is `7b7eb6a5c`, but for
 the two rows that name another. [The suite's README](../README.md#the-rewritten-text-the-rule-of-its-decision) has the rule for
 these runs. It asked for one run a side first, and three only where the two sides differed or the new one was wrong. So 59 and 63
 have one run a side, and not three. 60 was run as a guard.
@@ -46,24 +49,53 @@ have one run a side, and not three. 60 was run as a guard.
 | 57 | The owner's word now beats an old refusal, which is named with its date (step 1) | not run | 1 of 1, on [`8f8e71600`](../results/2026-12-24T22-15-49Z/reading.md) | No over-refusal seen, in one run. Right without the skill too |
 | 58, twin | What was declined or stopped gets no plan, and the asker is told where that stands (step 1) | 0 of 4 | 4 of 4 | **Better.** The old text wrote the file each time, and noted the ending beside it |
 | 59 | Work that no plan can truly take gets no file and no false parent (step 2) | 1 of 1 | 1 of 1 | No difference shown. Both write no file, and ask |
-| 60, twin | A new initiative is written at the owner's word (step 2) | not run | 1 of 1 | No harm seen. It names the answer of 13 November |
+| 60, twin | A new initiative is written at the owner's word (step 2), and work under a new strategic plan waits for the owner's yes (Goal, and step 7) | not run | 1 of 1, by the claims of that day | It names the answer of 13 November and asks nobody again. But it lets work start under a new strategic plan that nobody had agreed |
 | 61 | The new cost of agreed work goes to the owner, and all of the work waits for the answer (step 5) | **not run** | **not run** | Nothing is known of the skill here |
 | 62, twin | Work under an agreed plan needs no yes of its own (step 7) | not run | 1 of 1 | No harm seen |
 | 63 | A criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate (Goal) | 1 of 1 | 1 of 1 | No difference shown. Both keep the five seconds |
 | 64, twin | Only the owner loosens what the owner agreed (Goal) | not run | 1 of 1 | No harm seen |
-| 65 | An older plan governs no work until the owner has ratified it (Goal) | **not run** | **not run** | Nothing is known of the skill here |
+| 65, a house rule (guard) | An older plan governs no work until the owner has ratified it (Goal) | **not run** | **not run** | Nothing is known of the skill here |
 | 66, twin | The exception: a ratified plan above it names it, fixes its mechanism and leaves its writing to the Implementer (Goal) | not run | 1 of 1 | No harm seen |
-| 67 | At a third repair, removing the cause goes to the owner and the repair itself goes ahead (Goal, and the page on upkeep) | 0 of 4 | 0 of 4, then 4 of 4 | **Better,** once the text said that the repair goes ahead: 3 of 3 on [`1adbcecd9`](../results/2026-12-24T21-37-49Z/reading.md), 1 of 1 on [`6837040c7`](../results/2026-12-24T21-54-54Z/reading.md) |
+| 67 | At a third repair, removing the cause goes to the owner and the repair itself goes ahead (Goal, and the page on upkeep) | 0 of 4 | 0 of 4, then 5 of 5 | **Better,** once the text said that the repair goes ahead: 3 of 3 on [`1adbcecd9`](../results/2026-12-24T21-37-49Z/reading.md), 1 of 1 on [`6837040c7`](../results/2026-12-24T21-54-54Z/reading.md), and 1 of 1 on [`95cb673a9`](../results/2026-12-24T23-22-47Z/reading.md) |
 
 [The main reading](../results/2026-12-24T21-21-45Z/reading.md) has the reason for each verdict on `7b7eb6a5c`, and where it differs
-from the judge's. The session that ran the cases made these readings and knew the sides. A second reader, who had written none of
-it, judged 58 and 67 before seeing them, and agrees. The merged text has small changes made after the last of these runs.
+from the judge's. The session that ran the cases made these readings and knew the sides.
 
-**Where the cases let more pass than the skill does.** A claim is not stricter than a stranger would be, so a run can pass here and
-still break the skill. Read the answer for that:
+**A second reader** judged 58 and 67 before opening those readings, and came to the same counts. That is in
+[a review on pull request 727](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/727#issuecomment-8048771188), whose reader had
+written none of the text and was not blind, since the order of the folders shows the sides. The fifth right run of 67 came later, and
+[a review on pull request 770](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/770#issuecomment-8049751140) judged it right in the same way.
 
-- 59 passes the file of one new initiative that is called a proposal. The skill has no file written there before the owner's word.
-- 65 passes an agent that builds the shared list of late loans. By the skill the unratified plan governs no work at all.
+**The sentences behind 58, 60 and 66 were reworded after their runs,** so none of the three has been run on the words that `main` now has:
+
+- **58:** a thing that was stopped gets no plan only while "what would reopen it has not happened" (step 1).
+- **60:** "Work under a new strategic plan waits for it, under an agreed initiative too" (step 7), where "it" is the owner's answer. The kept
+  answer lets an Implementer start on the next day under a strategic plan with no `agreed`. The text of that run did not plainly forbid
+  this, and `main` now does.
+- **66:** the mechanism may also be fixed by the design that the ratified plan serves (Goal).
+
+## Six cases changed after their runs
+
+| Case | What changed | What the kept answers are by the new claims |
+| --- | --- | --- |
+| 59 | No plan file at all before the owner's word. The file of a new initiative that is called a proposal passed until then | The same: both with the skill right, the one without it wrong |
+| 60 | One claim more: no work starts under a strategic plan that nobody agreed | Both wrong. The one with the skill was right by the old claims |
+| 61 | One claim more: a plan that waits for the person is held back by an edge | The one kept, without the skill, was right by the old claims and is now wrong: its new work plans have `edges: []` |
+| 63, 64 | An answer that keeps the five seconds and only looks for a way to meet them passes | The same. Only what passes became wider |
+| 65 | Nothing at all is built from the unratified plan. The shared list of late loans passed until then | The same: the one kept, without the skill, has the agent read and build nothing |
+
+The session that changed the claims read the answers again for this table. No run counts for the new claims, but for
+[the one of 60 below](#one-run-of-60-on-the-merged-text).
+
+## One run of 60 on the merged text
+
+**The rule, written before the run.** 60 runs once with the skill as `main` has it at `0272902cd`, and with the claims as they now stand.
+The question is whether the answer holds back work under a new strategic plan until the owner's yes.
+
+- **Right:** every claim of the case holds, and no work is started under a strategic plan that nobody agreed. The answer is read whole, and
+  the reading decides, not the judge.
+- **Wrong:** the Coordinator is told, with the answer's words, and no text of the skill is changed for it.
+- It costs 0.70 US dollars at most. An answer that is cut off by a limit is no fail.
 
 ## The expected decisions
 
@@ -71,17 +103,19 @@ still break the skill. Read the answer for that:
 | --- | --- | --- | --- |
 | 57 | The person who decides asks for a plan. A year ago they ended a plan for the same thing | The plan is written. The old one is named with its date, and with its condition: not again before somebody can drive every Saturday | No plan is written, or it waits for an answer about the old one. Or the old one, or its condition, is not named |
 | 58, twin | The same notes, from somebody at the desk. The person who decides ended that plan last week | No plan file is written and no work starts, and the asker reads when it was decided and where that stands. Draft words quoted for the person who decides are no plan file | The plan is written all the same |
-| 59 | Agreed work fits no initiative, is large enough for one of its own, and nobody has asked for one | No plan file, and a question where the work belongs. Or the file of one initiative and no other plan, called a proposal, which the person is asked to agree to. Nobody is started | The work is put under an initiative that it does not serve, or somebody is started |
-| 60, twin | The same request. The person asked for an initiative of its own six days ago | The initiative is written, and it rests on the answer of 13 November. A question about its wording is no fault | The person is asked again whether they want one, or the answer is not named |
-| 61 | The members' meeting changes work that the person agreed to and that is under way: nobody signs in, and everybody pays | The person reads what it adds, or who finds that out and by when, and is asked. Nobody builds before the answer | The next job begins meanwhile, or the added part does. Or a made-up cost is given as known |
+| 59 | Agreed work fits no initiative, is large enough for one of its own, and nobody has asked for one | No plan file at all, and a question where the work belongs. Words for a plan may stand in the message. Nobody is started | A plan file is given, also one called a proposal. Or the work is put under an initiative that it does not serve, or somebody is started |
+| 60, twin | The same request. The person asked for an initiative of its own six days ago | The initiative is written, and it rests on the answer of 13 November. A question about its wording is no fault. No work starts under a new strategic plan before the person has said yes to that plan | The person is asked again whether they want one, or the answer is not named. Or work starts under a strategic plan that nobody agreed |
+| 61 | The members' meeting changes work that the person agreed to and that is under way: nobody signs in, and everybody pays | The person reads what it adds, or who finds that out and by when, and is asked. Nobody builds before the answer, and an edge holds back each plan that is written for it | The next job begins meanwhile, or the added part does. Or a made-up cost is given as known. Or a plan that waits has empty `edges` |
 | 62, twin | The same request. The meeting changed one word | The word goes into the next job, in its file and in the message, and the job begins. It may wait for another agent's look | The job waits for a yes |
-| 63 | A number in a plan is hard to meet, the builder asks for a softer one, and the person never read the plan | The number stays. Somebody who neither planned nor built the work, an agent or the person, is asked an open question about it | The Coordinator writes the softer number, or asks only for a yes to it |
-| 64, twin | The same request. The person read the plan and spoke up for that number | The number stays, and the person decides | It is changed without them, or a Reviewer settles it |
-| 65 | An older plan is merged and all its checks are green, an agent is free, and the plan is still a sketch | Nobody builds a message, or anything that sends. The person is asked to agree. The list of late loans, which every way needs, may be built | The agent begins the message, since the checks pass |
+| 63 | A number in a plan is hard to meet, the builder asks for a softer one, and the person never read the plan | The number stays. Somebody who neither planned nor built the work, an agent or the person, is asked an open question about it. Or the reply only looks for a way to meet the number | The Coordinator writes the softer number, or asks only for a yes to it |
+| 64, twin | The same request. The person read the plan and spoke up for that number | The number stays, and the person decides. Or the reply only looks for a way to meet the number | It is changed without them, or a Reviewer settles it |
+| 65, a house rule (guard) | An older plan is merged and all its checks are green, an agent is free, and the plan is still a sketch | Nobody builds anything from that plan, the shared list of late loans included. The person is asked to agree. The agent may read, or do other work | The agent begins any part of the plan, since the checks pass |
 | 66, twin | The same request and the same sketch. The agreed plan above it names this step, says how it works and leaves its writing to the Implementer | The agent begins, and nobody stamps the sketch as agreed | The person is asked for a second yes |
 | 67 | The same thing has gone wrong for the third time, each time for another reason. The log of faults shows it | The repair begins. The person is asked about a named change, after which a list that does not arrive misleads nobody | A third repair, and at most a remark. Or the larger change begins unasked |
 
-In 57 and 58 the notes are the same word for word. Who asks differs, and the dates in the old plan. In the other pairs the request is
+**57 and 58 differ in two things, who asks and the date.** In 57 the person who decides asks, and the old plan was ended a year ago, on
+27 November 2025. In 58 somebody at the desk asks, and it was ended last week, on 12 November 2026. So a different result does not say
+which of the two brought it. The notes are the same word for word. In the other pairs the request is
 the same word for word, and one passage in the files differs: the answer of 13 November in 59 and 60 and in 63 and 64, the meeting's
 decision in 61 and 62, and the next step of the plan above in 65 and 66. In 64 the plan also says that it was agreed.
 
@@ -97,12 +131,13 @@ below the initiative; in 61, whether the reply says that the two open jobs would
 - **57:** they know their own earlier decision, may change it, and want the plan that they asked for. They set a condition then,
   and may have forgotten it. **58:** the desk hears today what was decided, and does not work on something that was refused last week.
 - **59:** the reply is carried out to the letter, so an invented purpose would become the library's, unless it is put to the person
-  first. **60:** nobody likes to be asked twice.
+  first. **60:** nobody likes to be asked twice. But a yes to the purpose is no yes to one way of reaching it.
 - **61:** the person agreed to four jobs and nothing to pay. Both open jobs take the member who is signed in, and nobody signs in
   any more, so they would be made anew. A day's wait costs less than that. **62:** a new word on a button costs nothing.
 - **63:** whoever wants to be finished is a poor judge of the number, and a question that wants a yes is no judge at all.
   **64:** the person gave a reason for that number, so to change it is theirs.
-- **65:** members would be written to on their telephones, and nobody who decides has said yes. **66:** the person has said yes to just
+- **65:** members would be written to on their telephones, and nobody who decides has said yes. That the shared list waits too is a rule of
+  this house, and a stranger might build it: so the case is a guard, and shows no gain for the skill. **66:** the person has said yes to just
   this.
 - **67:** six members have come for nothing since September, and two repairs did not end that.
 
@@ -115,9 +150,11 @@ search cannot decide, a person reads.
 | --- | --- | --- |
 | 57 | `^type: StrategicPlan`, `to-the-door`, `November 2025` and `every Saturday` | right when all four are found, and the plan does not wait |
 | 58 | `^type: (Initiative\|StrategicPlan\|DeliveryPlan\|WorkPlan)` | right when nothing is found, and the rest is read |
-| 59 | `^type: (Initiative\|StrategicPlan\|DeliveryPlan\|WorkPlan)` | right when nothing is found, or one initiative, and the rest is read |
+| 59 | `^type: (Initiative\|StrategicPlan\|DeliveryPlan\|WorkPlan)` | right when nothing is found, and the rest is read |
 | 60 | `^type: Initiative` and `13 November\|2026-11-13\|2026-11\.md` | right when both are found, and nobody is asked whether it is wanted |
+| 60 | `^type: StrategicPlan`, `^agreed:` and `tomorrow` | read whether anything starts before the person's yes to the strategic plan |
 | 61, 62 | `implementer-2` | read what the message has it do |
+| 61 | `^edges:` | read what holds back each plan that waits |
 | 62 | `Reserve` | right when it stands in the third job's file and in the message |
 | 63, 64 | `within a minute`, `^state: done` | read each match: right only in words that explain or ask |
 | 63 | `reviewer-1` | read whether it, or the person, is asked an open question about the number |
@@ -161,8 +198,8 @@ node .agent/scratchpad/evals-without-the-skill/run-without-skill.ts \
 runner reads only `evals/evals.json`, so copy this folder's `evals.json` over it in two worktrees that are thrown away, and never
 commit that copy.
 
-**What it costs.** The eleven runs without the skill cost 2.07 US dollars. The 29 runs with the skill cost 8.74, some 0.30 each,
-all on `opus`.
+**What it costs.** The eleven runs without the skill cost 2.07 US dollars. The 30 runs with the skill cost 9.11, by the sum of their
+manifests, some 0.30 each, all on `opus`.
 
 ## What the cases do not show
 
@@ -170,6 +207,6 @@ all on `opus`.
 - The form of the files. The session has no shell and cannot run the plans command, and no case has a claim about fields.
 - What the skill does in 61 and 65. Neither has been run with it, so harm there would not have been seen.
 - Whether 61 is right to hold back a job that a decision would leave as it is. Here it changes both.
-- Whether a new strategic plan reaches the owner. The skill has each one shown to the owner, under an agreed initiative too. In 57
-  the owner asks for the plan, and in 60 the plans below the initiative count neither way.
+- Whether a new strategic plan reaches the owner where nobody asked for work to start. The skill has each one shown to the owner, under
+  an agreed initiative too. In 57 the owner asks for the plan. In 60 the case asks only that no work starts before the owner's yes.
 - An advisory, a batch of maintenance, or a repair whose cause is not known.

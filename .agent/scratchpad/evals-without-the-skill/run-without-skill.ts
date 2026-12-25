@@ -28,6 +28,16 @@ if (casesFile === undefined || resultsFolder === undefined || maxCostUsd === und
   console.error('needs: <evals.json> <results folder> <runs> <ceiling in US dollars> [case glob]');
   process.exit(2);
 }
+const runCount = Number(runs);
+if (!Number.isInteger(runCount) || runCount < 1) {
+  console.error(`the run count must be a whole number from 1 up, and it is "${runs}"`);
+  process.exit(2);
+}
+const ceilingUsd = Number(maxCostUsd);
+if (!Number.isFinite(ceilingUsd) || ceilingUsd <= 0) {
+  console.error(`the ceiling in US dollars must be a number above 0, and it is "${maxCostUsd}"`);
+  process.exit(2);
+}
 const repoRoot = resolve(import.meta.dirname, '../../..');
 
 type Outcome<T> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: Error };
@@ -111,8 +121,8 @@ const suite = must(
   executeSuite({
     options: {
       ablation: 'none',
-      runs: Number(runs),
-      maxCostUsd: Number(maxCostUsd),
+      runs: runCount,
+      maxCostUsd: ceilingUsd,
       judgeModel: undefined,
       model,
       caseGlob,
