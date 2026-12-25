@@ -8,171 +8,69 @@ description: "State, implement and assess what a service, product, API or compon
 
 ## Applicability
 
-Express, implement and assess the use value of a service, product, tool, API or component: who uses it, to accomplish what, under which conditions, with what evidence. Use when a backlog, user stories, journeys, acceptance criteria or user research leave the usefulness, or its contribution across levels, unclear. Good: connect a consumer's purpose to a bounded guarantee and appropriate evidence. Bad: rename features as needs, or treat local correctness as proven wider benefit. Not for implementing a settled contract (engineering methods), experiment design (the experiment stages of structured-inquiry) or scheduling (plan).
+- **Use when**: it is not settled who a service, product, tool, API or component is useful to, or for what; or a backlog, stories, journeys or research leave that unclear.
+- **Not for**: building what is already settled; what a thing must do or can promise (`specification`); the order of the work (`plan`); the design of research or an experiment (`structured-inquiry`).
+- **Right looks like**: a named user, a bounded use, and evidence that fits the claim.
+- **Wrong looks like**: features renamed as needs; correct parts taken as proof of benefit; papers that change no decision.
 
-Use value is what a person or consuming system can use a provision (a service,
-product, tool, API or component) to accomplish, under stated conditions, costs
-and limits. Use value is the concept; the user-value model is the artefact this
-skill produces. Use this for a new definition or an audit and repair of existing
-material. Preserve useful work and stable identifiers. Do not produce a
-mandatory stack of documents or force every kind of use into a human-service
-journey. The three references are views of one method, not separate required
-outputs: [the value model](references/value-model.md) (kinds, links, status
-dimensions, a worked example), [journeys and stories](references/journeys-and-stories.md)
-and [levels and implementation](references/levels-and-implementation.md); each
-section below names the one it uses.
+## Goal
 
-## 1. Establish purpose and authority
+Say what the thing is good for: **who uses it, to do what, under which conditions, with what costs and limits, and how you know.** The user is a person or a system. Do only what changes a decision, a test or somebody's duty. Steps 1 to 3 answer what a piece of work is good for: if `plan` sent you, take that answer back. Step 4 is for stories and backlogs.
 
-Name the intended person or consumer, situation, desired change, boundary,
-owner direction and intended use of the output. Separate the whole service or
-system from the part this team can change. Read governing sources before relying
-on them; an index only points to a source, it is not one. Preserve existing
-scope and contrary evidence.
+## Workflow
 
-Distinguish:
+### 1. Sort what you have
 
-- the owner's purpose or required constraint;
-- a need supported by research in a stated population and context;
-- an assumed need or opportunity being explored;
-- a proposed response and the value it might offer;
-- observed delivery, experienced value and demonstrated impact.
+Read the sources themselves. Mark each statement as one of these:
 
-Innovation can offer value people have not previously requested. Describe that
-as a proposition to explore, with an honest claim boundary. Do not invent
-research to legitimise it or reject it merely for lacking a pre-existing need.
+- what the owner wants or requires;
+- a need that evidence shows, and for whom;
+- a need that is only stated or assumed;
+- a proposed answer, such as a feature;
+- something observed: a delivery, an experience or an effect.
 
-## 2. Inspect before structuring
+**A stated need is not a proven one,** however polished the backlog or firm the owner's wish. An offer that nobody asked for may still be worth trying: call it a proposal. Never invent research, quotes, feelings or numbers to support it.
 
-For existing work, identify each item's current role and source: need, journey,
-story, capability, contract, implementation, enabling task, constraint, outcome
-claim or evidence. Record whether it is retained, refined, split, merged or
-retired, with correspondence from old IDs to new ones (the accounting form is in
-[journeys and stories](references/journeys-and-stories.md), §Slicing and
-migration). Do not discard substantive exceptions or reclassify uncertainty as
-fact during a rewrite.
+Then ask what is missing: order, evidence, agreement on what is of value, or a better answer. A tidier backlog mends only the first.
 
-Ask whether the problem is missing structure, missing evidence, a contested
-value, or an unsuitable response. A polished backlog cannot answer all
-four. Use `concept-exploration` for an unformed concept, the `frame` stage of
-`structured-inquiry` for materially contested boundaries or perspectives, and `metacognition` at a
-point where the inherited shape may be doing the thinking.
+### 2. Name the use
 
-## 3. Define needs, offered value and commitments
+- **Write each need as the user's goal and reason,** with no solution in it. Give its source, and what would change it. An organisation's target is not a person's need.
+- **Where a system is the user, name that system** and what it relies on. Make up no person for it. A use further on that nobody knows stays unknown.
+- **Name who provides and supports it, who cannot get in, who stops without success, and who bears the costs and harms.** Keep conflicts in sight: no single score settles them.
+- **Say what the provider controls,** and what it can only influence.
+- **Map a journey only where a person's experience over time matters.** Mark each stage observed or proposed. Keep routes apart that really differ. A dependency on the map is no permission to change it.
 
-Select the relevant views and levels first, from the tables in
-[the value model](references/value-model.md) and
-[levels and implementation](references/levels-and-implementation.md). Purpose,
-experience, capability, contract and implementation are different questions, not
-mandatory rungs in a single hierarchy. Work down from purpose to needed
-provision, and back up from an existing capability to its actual consumers and
-possible uses. At each material boundary name who uses what, to accomplish what,
-under which conditions, and how that usefulness could be observed. Unknown
-downstream use remains unknown.
+### 3. Keep the claims apart
 
-For human use, identify people who use, provide, support or cannot access the
-provision. Keep their needs distinct from organisational targets. Express each
-material need
-as the person's goal and reason in context, without prematurely selecting a
-channel or implementation. Record source, scope, evidence status and what
-would revise it. Never fabricate participant words, emotions or prevalence.
+These are six claims, and none proves the next: it passes its tests; the service works; people can use it; a person got what they came for; an outcome was measured; the cause is proven. Say which you have evidence for. Say why the use could lead to the outcome, what else could explain it, and what would disprove it.
 
-State the bounded value proposition: for whom, what useful difference,
-under which conditions and limits, with what responsibility. Separate what the
-provider or component controls from a longer-term outcome it aims to influence. Name
-material costs, burdens, rights and adverse effects, including who bears them.
-Keep value conflicts visible; a single aggregate metric cannot settle them.
+**Check where the parts meet.** Correct parts can still fail together. Can the user really use what the part guarantees, and do what the part asks in return? Say what each link means: this builds that, relies on it, is evidence for it, or may contribute to it.
 
-## 4. Map experience across boundaries
+### 4. Shape the work
 
-Use a journey where a person's experience over time is consequential (the map's
-minimum fields are in [journeys and stories](references/journeys-and-stories.md)).
-For a technical consumer, use a usage scenario, interaction or composition view
-with inputs, state, results, failures and caller obligations (see
-[levels and implementation](references/levels-and-implementation.md),
-§Composition and conflict). Preserve its relationship to human experience when
-known; these views are not interchangeable.
+- **Account for every old item, by its old name:** kept, refined, split, merged or dropped, and why. Keep its exceptions.
+- **Cut by a useful result that somebody can observe,** and not by technical layer. Enabling work names its own consumer and guarantee.
+- **Fill in a card for each piece,** in the project's own words for its states:
 
-For human journeys, map the person's trigger, before/during/after activity,
-meaningful ending, channels, other people, waiting, decisions, help and
-recovery. Mark the map as observed, proposed or mixed; on a mixed map label the
-status at each material stage. Keep proposed improvements distinct from
-reported experience.
+```text
+ID and state (candidate, ready, built, accepted):
+Who, and in what situation:
+The change, and what it is for:
+Needs or purposes it serves:
+Evidence, and what is unknown:
+What will be true when it is accepted, and how that is checked:
+What happens when it fails:
+Depends on, and whose permission:
+Open questions; next action:
+```
 
-Attach needs to the stages where they arise, including exclusion before entry,
-unsuccessful endings and effects on support providers. Do not mistake a mode,
-screen flow or technical call sequence for the whole journey.
+- **It is ready only when** the user, scope, owner, permission, dependencies and check are settled. A well-written card is not a ready one.
+- **A check proves no more than it touched.** A simulated partner proves nothing about the real one, and one good answer from a model does not show that it is reliable. Only real people show whether people understand. Invent no sample size or threshold.
 
-## 5. Derive bounded delivery work
+## Done When
 
-Choose changes that let a named actor or consumer accomplish something valuable
-in the journey stage or usage scenario mapped in §4. Use stories, capability
-slices or enabling tasks. State actor, change and purpose; the familiar "As a /
-I need / so that" form is optional. Link each story to needs and journey stages,
-or state the enabling or opportunity rationale when no direct user-need link
-exists.
-
-Slice by independently observable useful outcomes, preserving a coherent
-experience. Do not slice merely by database, API and UI layers when delivering
-a human experience. A reusable component can itself be a useful delivery unit
-when it has a real consuming role, coherent guarantee and independent acceptance.
-Record supporting technical/operational contracts as dependencies or enabling work,
-with their own consumers and guarantees. A tiny algorithm does not require an
-invented citizen persona or a direct causal promise about national outcomes.
-
-For each candidate fill the story card in
-[journeys and stories](references/journeys-and-stories.md), §Minimum useful
-story card. Distinguish candidate, ready, implemented and accepted (the value
-model's delivery dimension); a better-written story is not automatically ready
-or accepted. Use the existing project's vocabulary where it already makes these
-distinctions.
-
-## 6. Connect delivery with outcomes without claiming the bridge
-
-Link implementations to the contracts they realise, contracts to the
-capabilities they enable, and capabilities to their uses. This correspondence
-may be many-to-many, conditional or partly unknown. Check composition at the
-boundary: correct parts can still leave the consuming workflow unusable.
-Do not turn an expression, realisation or enablement link into a causal claim.
-
-Explain why the proposed provision could produce useful outcomes, under which
-assumptions and alternatives. A passing conformance test, a working service, a
-usable interface, a person who got what they came for, a measured outcome and a
-proven cause are six different claims; never let one stand in for the next. For
-a consequential bridge, name its scope, mechanism, uncertainty, possible
-defeater and suitable evidence.
-
-Trace in both directions: from delivery work to its value rationale, and from
-each important need or commitment to coverage or an explicit gap. Type every
-link with the relationship table in [the value model](references/value-model.md);
-a bare "supports" edge says nothing. Several needs can occur in one journey and
-several stories can address one need. Traceability is neither a causal proof
-nor permission to read or change a linked record.
-
-Route to `structured-inquiry`, by stage: unresolved evidence-method design to
-the `design-inquiry` stage, controlled experiments to its two experiment stages, and
-reconciliation of conflicting evidence to the `synthesise` stage. Do not invent a sample size, success threshold
-or statistical design just to complete a story card.
-
-## 7. Review and return
-
-Challenge the model from the person or consumer, provider and delivery
-perspectives with the review questions in
-[journeys and stories](references/journeys-and-stories.md), §Review questions
-that can change the result. Use the `audit` stage of `structured-inquiry` when consequential reliance
-warrants a separate challenge; label same-context review honestly.
-
-Stop when the requested scope has coherent definitions, material relationships,
-explicit gaps and a usable next action. Do not force every uncertainty closed
-or expand the task into implementation or research recruitment. Return:
-
-1. The user-value model, selected levels and authority/evidence limits.
-2. Relevant journeys, usage scenarios, capabilities, contracts or story candidates.
-3. Traceability, migration decisions and uncovered needs.
-4. Acceptance observations, outcome hypotheses and discriminating next research.
-5. Review performed, limitations and reopening conditions.
-
-Update the owning documents and affected navigation once. Hand selected ready
-slices to `plan`; preserve unresolved research and authority questions. Reopen
-the model when use evidence, a material dependency, the consumer context or
-an outcome claim changes.
+- Each important need has an answer or a named gap, and each piece of work has a reason.
+- You have asked: could this pass while the user still fails? Could the need be met another way, or without software?
+- You have given the answer, its evidence, its gaps and what would reopen it. A review of your own work is called that.
+- What is open stays open: start no building and no research. Ready pieces go to `plan`, an idea with no shape yet to `concept-exploration`, and disputed or missing evidence to `structured-inquiry`.
