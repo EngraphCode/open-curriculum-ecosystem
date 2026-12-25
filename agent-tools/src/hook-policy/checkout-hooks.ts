@@ -13,8 +13,6 @@ import { join } from 'node:path';
 export interface CheckoutHooks {
   /** The top of the checkout that holds `folder`, where a hook it keeps is not installed. */
   readonly checkoutLacking: (folder: string) => string | undefined;
-  /** The names staged in a checkout, from its top. */
-  readonly stagedNames: (checkout: string) => readonly string[] | undefined;
 }
 
 /** What {@link CheckoutHooks} is read from. */
@@ -49,16 +47,14 @@ export function checkoutHooksOf({ git, exists, husky }: HooksSources): CheckoutH
         exists(join(checkout, '.husky', hook)) && !exists(join(installed, hook));
       return HOOKS.some(isLacking) ? checkout : undefined;
     },
-    stagedNames: (checkout) =>
-      git(checkout, 'diff', '--cached', '--name-only', '--no-renames', '-z')
-        ?.split('\0')
-        .filter(Boolean),
   };
 }
 
-/** The time for one question: a line can ask four, and the guard has five seconds in all. */
+/**
+ * The time for one question: a line asks one for each folder it commits or pushes in, a refusal
+ * asks them again, and the guard has five seconds in all.
+ */
 const GIT_TIMEOUT_MS = 1000;
-const MAX_OUTPUT_BYTES = 64 * 1024 * 1024;
 
 /** Ask git in a folder; it takes no lock, and starts no program that the config names to watch the files. */
 function git(folder: string, ...args: readonly string[]): string | undefined {
@@ -68,7 +64,6 @@ function git(folder: string, ...args: readonly string[]): string | undefined {
     {
       encoding: 'utf8',
       timeout: GIT_TIMEOUT_MS,
-      maxBuffer: MAX_OUTPUT_BYTES,
     },
   );
   return status === 0 ? stdout : undefined;
