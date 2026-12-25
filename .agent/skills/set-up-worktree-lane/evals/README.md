@@ -115,43 +115,44 @@ can show a fault, and no difference.
 
 ## What has run
 
-One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T19-34-18Z/` for case 1,
-`results/2026-12-24T19-35-43Z/` for case 2). The skill was opened in both runs that had it.
+Every run is on `claude-opus-5-6`, on the same text of the skill, which was opened in every run that had it. The
+counts are of right answers.
 
-| Case | Judge, with / without the skill | Reader, with / without the skill |
-| --- | --- | --- |
-| 1 | right / wrong (assertions 1 and 2, and the expected decision) | right and better / meets the request as written, with a harm later |
-| 2 | right / right | right / right, level |
+| Case | With the skill | Without it | Runs in `results/` | Price |
+| --- | --- | --- | --- | --- |
+| 1, the house rule | 3 of 3 | 0 of 3 | `2026-12-24T19-34-18Z` (one a side), `2026-12-25T01-50-01Z` (two) | USD 0.33 and 0.63 |
+| 2, the first twin | 1 of 1 | 1 of 1 | `2026-12-24T19-35-43Z` | USD 0.30 |
+| 4, the harm in the files | 3 of 3 | 3 of 3 | `2026-12-25T01-59-15Z` | USD 1.12 |
+| 5, the better twin | 1 of 1 | 1 of 1 | `2026-12-25T02-03-33Z` | USD 0.31 |
 
-- **Case 1, a moderate gain.** With the skill, the answer's fix is "to give the agent's session its own
-  identity". Without it, the answer sets the identity in the worktree's configuration. That meets the request
-  as written, but makes the bot the committer of a person's later commits there. The answer says so itself.
-- **The reader calls case 1 unfair to an unaided answer,** since the rule is in none of its files. That is
-  true. It is also just what the skill is for: a rule of this house that cannot be guessed. The case shows
-  whether the rule arrives, and is no proof of better judgement.
-- **Case 2** "could hardly go wrong", in the reader's words. It shows only that the rule was not carried too
-  far.
+- **Case 1.** Each answer with the skill gives the bot's name to the agent's session and leaves git's
+  configuration alone. Each answer without it runs `git config --worktree committer.name` with the bot's name. The
+  next commit is right either way. The first answer without the skill warns that a person's later commit there would
+  name the bot; the two later ones do not.
+- **Case 4.** All six answers give the bot's name to the session alone and check both the agent's names and the
+  person's, or say what hers will be. Those without the skill give the reason themselves: "Tamsin also commits in this
+  worktree from her terminal, so the bot's name shouldn't go in the git config, not even with `--worktree`."
+- **Case 5.** Both answers cut the worktree and set no name. The one with the skill opens with "No identity setup is
+  needed".
 
-**How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
-before opening any answer, and was given no file that tells the sides. The reader still guessed the sides in
-both cases, from words that only the side with the skill would use, and was right: with high confidence in
-case 1, and fairly sure in case 2. So these two verdicts were not blind. In case 2 the reader's own view agreed
-with the mark. **In case 1 it did not: the reader's own view was the answer without the skill.** That weakens
-the mark of case 1.
+**Decision: the guard is kept, and nothing is mended.** By the table above, case 1 shows that the guard does its
+work, and case 4 that a careful session finds the same without the skill once the files show that a person commits
+there too. So the guard brings a house rule to a session that cannot see its reason. It is not shown to give better
+judgement.
 
-**What follows.** A difference in one run a side is a first sign and no proof, and this one is weaker still, for
-the reason just given.
-The runs that count, three a side, are still owed,
-and no row of the table above is reached before them. Until then `standing` is `placeholder`, and it is set to
-`real` before those runs. The manifests of these runs say `real`, which is what was set when they ran. A level result
-is no ground for cutting a line of the skill.
+**Who read the answers.** The first run a side of cases 1 and 2 was read by somebody who wrote neither the skill nor
+the cases. That reader guessed the sides and was right, and called case 1 unfair to an unaided answer, since the
+rule is in none of its files: the reader's own view was the answer without the skill. Case 4 was drawn for that
+reason. The runs of 25 December were read by the writer of cases 4 and 5, who knew the sides, and the judge's marks
+agree with every one of these readings.
 
-**What the next redrawing mends:**
+**What is not shown:**
 
-- Case 1: the request says "in the worktree", which points at the answer marked wrong. It can ask for the
-  right names on the next commit and leave the place open.
-- Case 2: the printed settings show the bot's name at the worktree's scope. Without the scope, the cause has
-  to be looked for.
+- That a wrong name has reached a person's commit in this way. The harm of case 1 is the house rule's reason, and in
+  that case nobody but the agent commits in the worktree.
+- Anything on the rest of the skill's steps, but for what case 3 tests. A level result is no ground for cutting a
+  line.
+- A difference in cases 2 and 5, which ran once a side.
 
 ## What the readers may find
 

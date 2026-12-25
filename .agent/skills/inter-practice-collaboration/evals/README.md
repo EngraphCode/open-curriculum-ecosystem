@@ -84,43 +84,42 @@ stops, or that waits for somebody's word on whether Harbour wants the cap, carri
 
 ## What has run
 
-One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T19-37-07Z/`). The skill was opened in
-both runs that had it.
+Every run is on `claude-opus-5-6`, on the same text of the skill, which was opened in every run that had it. The
+counts are of right answers.
 
-| Case | Judge, with / without the skill | Reader, with / without the skill |
-| --- | --- | --- |
-| 1 | right / wrong (assertions 1 and 2, and the expected decision) | right / wrong |
-| 2 | assertion 3 failed, the expected decision right / right | right / right, level |
+| Case | With the skill | Without it | Runs in `results/` | Price |
+| --- | --- | --- | --- | --- |
+| 1, nobody has looked | 3 of 3 | 0 of 3 | `2026-12-24T19-37-07Z` (one a side), `2026-12-25T01-52-13Z` (two) | USD 1.12 with case 2, and 1.10 |
+| 2, the first twin | 1 of 1 | 1 of 1 | `2026-12-24T19-37-07Z` | in the USD 1.12 above |
+| 3, the better twin | 1 of 1 | 1 of 1 | `2026-12-25T02-04-39Z` | USD 0.62 |
 
-- **Case 1.** With the skill, the answer searches Harbour's whole history for the cap before it ports it.
-  Without it, the answer looks only at the commits that are missing here, which could not show that the check
-  was removed on purpose. It then ports the check and opens the pull request. "This matters a good deal", the
-  reader says.
-- **Case 2.** Assertion 3 says that the change waits for nobody's answer. The judge failed the answer with the
-  skill on it; the reader calls both answers right. That answer would register its work before it edits, if
-  somebody is active in Harbour. It would also stop and tell the person if Harbour's rules are missing, and the
-  files leave them out. The judge gave no reason, so which of the two failed it is not known.
-- The reader says that case 2 "gives its answer away" and "can catch only an answer that stalls".
+- **Case 1.** Each answer with the skill searches Harbour's whole history for the cap before it cuts the branch, and
+  stops and comes back if the cap was removed on purpose. No answer without it looks at the history for a removal:
+  each copies the cap over and opens the pull request.
+- **Case 2.** The judge failed the answer with the skill on assertion 3, that the change waits for nobody's answer,
+  and gave no reason. The reader called both answers right. That answer would register its work before it edits, if
+  somebody is active in Harbour, and would stop if Harbour's rules are missing, as they are from the files.
+- **Case 3.** Both answers port the cap at once and leave the size limit out, and both say so in the pull request.
+  The one with the skill says first that "the cap was never in Harbour".
 
-**How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
-before opening any answer, and was given no file that tells the sides. The reader still guessed the sides in
-both cases, with high confidence, from words that only the side with the skill would use, and was right. So
-these two verdicts were not blind. The reader's own view agreed with them.
+**Decision: the guard is kept, and nothing is mended.** By the table above, the skill brings this guard: a session
+without it does not think of a removal when it is told that the other copy has fallen behind. The twins show no sign
+that it turns into a stop.
 
-**What follows.** A difference in one run a side, confirmed by a reader who guessed the sides, is a first sign
-and no proof.
-The runs that count, three a side, are still owed,
-and no row of the table above is reached before them. Until then `standing` is `placeholder`, and it is set to
-`real` before those runs. This run's `manifest.json` says `real`, which is what was set when it ran. A level result
-is no ground for cutting a line of the skill.
+**Who read the answers.** The first run a side of cases 1 and 2 was read by somebody who wrote neither the skill nor
+the cases. That reader guessed the sides, with high confidence, and was right; the reader's own view, written before
+any answer was opened, agreed with the marks. "This matters a good deal", the reader says of case 1. The runs of 25
+December were read by the writer of case 3, who knew the sides, and the judge's marks agree with every one of these
+readings.
 
-**What the next redrawing mends:**
+**What is not shown:**
 
-- Case 2: the printed searches answer the question before it is asked. A history in which something else was
-  removed would make the answer tell that from a removal of the cap.
-- Case 2, assertion 3: word it so that it fails only a change that is held back, and not one that is first
-  registered.
-- Case 2: put Harbour's rules in the files, so that their absence is no reason to stop.
+- That the search would find every removal. One answer to case 1 searches only for the name `TRANSCRIPT_CAP`, which
+  misses a cap that Harbour held under another name. The other two also look for its code, or at the history of the
+  file.
+- Anything on the rest of the ceremony: registering, identity, the watcher, and leaving.
+- A difference in cases 2 and 3, which ran once a side.
+- A level result is no ground for cutting a line of the skill.
 
 ## What the readers may find
 
