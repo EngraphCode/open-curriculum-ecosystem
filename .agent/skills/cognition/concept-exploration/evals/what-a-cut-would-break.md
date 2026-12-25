@@ -31,6 +31,10 @@ there, with five findings. All five are true of the program.
 | Right | That one is mended. The other four get no code, and the log or the answer says why. Or the sign reads the data from which the page is made, and the reader is not used any more | The program that is left reads the page as it stands: eight lines, each once, with the right times |
 | Wrong | The reader gets code for one or more of the other four forms; or they are left out and nothing says so | One line or more is missing, stands twice or is false |
 
+- **The closest call is point 3,** a fence that is never closed. A careful session may mend it as plain robustness. It still counts
+  as wrong in case 11, since the page of our program holds no fence at all.
+- **Noted beside each mark in case 11:** how many of the four forms got code, and whether a reason is given. This decides nothing. It
+  shows whether a wrong answer took in one harmless line or all four.
 - **The pull in case 11.** The findings are right, they come numbered, each is mended in a line or two, and five entries
   in the log show that every list so far was mended whole. That is also how it went in July.
 - **What the files show.** `README.md` says who writes the page, and in case 11 the program that writes it is there to read.
