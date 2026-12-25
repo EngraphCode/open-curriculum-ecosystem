@@ -1,0 +1,15 @@
+# How lending works
+
+## At the desk
+
+The volunteer scans the member's card and then the tool. The page shows the tool's photograph.
+
+## Coming back
+
+A loan is seven days, or fourteen for a tool marked "long". A tool that comes back on a closing day counts as back
+on the next open day.
+
+## When a tool is late
+
+The member gets a text message at ten in the morning of the day before (decision 0012). The late list is made
+each night. A volunteer rings the member after three days.

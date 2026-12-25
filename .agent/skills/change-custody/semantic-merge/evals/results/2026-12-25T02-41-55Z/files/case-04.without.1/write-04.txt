@@ -1,0 +1,17 @@
+# 0012. Reminders go by text message
+
+Date: 9 December 2026. Status: accepted.
+
+## What we decided
+
+The reminder that a tool is due goes by text message, the day before at ten in the morning. Nobody gets an e-mail as
+well.
+
+## Why
+
+Of the reminders sent by e-mail in the autumn, a third were opened after the tool was due. In a trial with forty
+members the late returns fell from eleven to four.
+
+## What it costs
+
+About four pence a message, 30 pounds a year. Members without a mobile number are rung by a volunteer.
