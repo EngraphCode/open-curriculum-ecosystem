@@ -15,7 +15,7 @@ const COLLABORATION_ROOT = '.agent/state/collaboration';
 
 export interface JsonSurface {
   // The absolute root this surface's path resolves against. Machine-local
-  // surfaces (claims, comms, commit-queue — ADR-199/QUEUE-LOCAL) root at
+  // surfaces (claims, comms — ADR-199) root at
   // the ADR-197 coordination home: in a linked worktree the repo-local
   // copies are decoys (absent, or stale pre-split residue), and validating
   // them lets `check` pass while the canonical store is corrupt.
@@ -55,15 +55,6 @@ export async function jsonSurfaces(
       // comms/ is untracked-by-design (ADR-199 Phase-3 untrack): absent in a
       // fresh checkout (e.g. CI), present-on-disk on a working instance. An
       // absent comms/ is the expected clean state, not an integrity fault.
-      optionalWhenAbsent: true,
-    })),
-    ...(await directorySurfaces({
-      root: coordinationHome,
-      directory: `${COLLABORATION_ROOT}/commit-queue`,
-      schemaId: 'commit-queue-intent.schema.json',
-      // Machine-local ephemera (QUEUE-LOCAL, 2026-08-17): untracked by
-      // design and absent until the first enqueue; absence is the expected
-      // clean state, not an integrity fault.
       optionalWhenAbsent: true,
     })),
     ...(await directorySurfaces({
@@ -109,9 +100,8 @@ async function directorySurfaces(input: {
       .filter((entry) => entry.endsWith('.json'))
       .filter((entry) => input.excludeExamples !== true || !entry.endsWith('.example.json'))
       .toSorted((left, right) => left.localeCompare(right))
-      // The directory's optionality carries to each file: a machine-local
-      // ephemeron (a queue intent completed or swept between the listing and
-      // the read) vanishing is the store's ordinary absence, not a fault.
+      // The directory's optionality carries to each file: a machine-local file
+      // that vanishes between the listing and the read is absent, not a fault.
       .map((entry) => ({
         root: input.root,
         path: `${input.directory}/${entry}`,

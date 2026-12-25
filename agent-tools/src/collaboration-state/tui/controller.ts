@@ -16,7 +16,7 @@ import {
 } from './reduce-refresh-state.js';
 import { type CollaborationTuiSnapshot } from './snapshot.js';
 
-export type CollaborationTuiPane = 'main' | 'agents' | 'queue' | 'directed';
+export type CollaborationTuiPane = 'main' | 'agents' | 'directed';
 
 export interface CollaborationTuiController {
   readonly activePane: CollaborationTuiPane;
@@ -35,7 +35,7 @@ interface CollaborationTuiControllerInput {
   readonly updateSource?: CollaborationTuiUpdateSource;
 }
 
-const panes: readonly CollaborationTuiPane[] = ['main', 'agents', 'queue', 'directed'];
+const panes: readonly CollaborationTuiPane[] = ['main', 'agents', 'directed'];
 const visibleRows = 6;
 
 export function useCollaborationTuiController({
@@ -175,7 +175,6 @@ function initialOffsets(): Readonly<Record<CollaborationTuiPane, number>> {
   return {
     main: 0,
     agents: 0,
-    queue: 0,
     directed: 0,
   };
 }
@@ -205,7 +204,6 @@ function clampOffsets(
   return {
     main: Math.min(offsets.main, maxOffset(snapshot, 'main')),
     agents: Math.min(offsets.agents, maxOffset(snapshot, 'agents')),
-    queue: Math.min(offsets.queue, maxOffset(snapshot, 'queue')),
     directed: Math.min(offsets.directed, maxOffset(snapshot, 'directed')),
   };
 }

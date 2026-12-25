@@ -10,7 +10,6 @@ import {
   ACTIVE_CLAIMS_SCHEMA_VERSION,
   CLOSED_CLAIMS_SCHEMA_VERSION,
   type ClosedClaimsArchive,
-  type CollaborationCommitQueueEntry,
   type CollaborationRegistry,
   type CommsEvent,
   type DirectedCommsMessage,
@@ -30,8 +29,6 @@ const emptyClosedClaims: ClosedClaimsArchive = {
 
 interface FakeCollaborationRuntimeInput {
   readonly activeClaims?: CollaborationRegistry;
-  /** Live entries the fake per-intent commit-queue store serves. */
-  readonly commitQueue?: readonly CollaborationCommitQueueEntry[];
   readonly closedClaims?: ClosedClaimsArchive;
   readonly comms?: Readonly<Record<string, readonly CommsEvent[]>>;
   readonly worktrees?: readonly GitWorktree[];
@@ -61,7 +58,6 @@ interface FakeRuntimeState {
   readonly seenByFile: Map<string, string[]>;
   readonly textByPath: Map<string, string>;
   readonly activeClaims: CollaborationRegistry;
-  readonly commitQueue: readonly CollaborationCommitQueueEntry[];
   readonly activeClaimsPaths: string[];
   readonly closedClaims: ClosedClaimsArchive;
   readonly worktrees: readonly GitWorktree[];
@@ -105,7 +101,6 @@ function initialFakeRuntimeState(input: FakeCollaborationRuntimeInput): FakeRunt
     seenByFile: new Map(),
     textByPath: new Map(),
     activeClaims: input.activeClaims ?? emptyActiveClaims,
-    commitQueue: input.commitQueue ?? [],
     activeClaimsPaths: [],
     closedClaims: input.closedClaims ?? emptyClosedClaims,
     worktrees: input.worktrees ?? [],
@@ -120,7 +115,6 @@ function createFakeIo(state: FakeRuntimeState): CollaborationStateCliIo {
       return ok(state.activeClaims);
     },
     readClosedClaimsFile: async () => ok(state.closedClaims),
-    readCommitQueueEntries: async () => state.commitQueue,
     writeCommsEvent: async ({ commsDir, event, nowIso }) => {
       writeCommsEvent(
         state,

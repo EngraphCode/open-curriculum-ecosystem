@@ -9,7 +9,6 @@
  * - another live agent present + an absent/aged watcher throws (the founding
  *   failure: a blind claim into a populated registry);
  * - a same-routing-key (own duplicate) claim does NOT count as "other";
- * - an active commit-queue entry from another agent DOES count as "other";
  * - a `--direct-messaging` declaration passes with another live agent present,
  *   and the refusal without it names the flag.
  */
@@ -25,7 +24,6 @@ import { parseOptions } from '../../src/collaboration-state/cli-options';
 import {
   type CollaborationAgentId,
   type CollaborationClaim,
-  type CollaborationCommitQueueEntry,
   type CollaborationRegistry,
 } from '../../src/collaboration-state/types';
 import { type WatcherStalenessIo } from '../../src/collaboration-state/watcher-staleness';
@@ -66,22 +64,10 @@ function claimOf(agent: CollaborationAgentId, claimId: string): CollaborationCla
   };
 }
 
-interface GateState {
-  readonly registry: CollaborationRegistry;
-  readonly commitQueue: readonly CollaborationCommitQueueEntry[];
-}
-
 function registry(input: {
   readonly claims?: readonly CollaborationClaim[];
-  readonly queue?: readonly CollaborationCommitQueueEntry[];
-}): GateState {
-  return {
-    registry: {
-      schema_version: '1.4.0',
-      claims: input.claims ?? [],
-    },
-    commitQueue: input.queue ?? [],
-  };
+}): CollaborationRegistry {
+  return { schema_version: '1.4.0', claims: input.claims ?? [] };
 }
 
 function heartbeatText(lastEmitAt: string | null, watchedCommsDir = expectedCommsDir): string {
@@ -109,7 +95,7 @@ function io(mtime: number | 'missing', text = heartbeatText(nowIso)): WatcherSta
 // Compose both gate steps as `claims open` does: classify the watcher (IO,
 // outside the lock) then assert against the locked registry snapshot.
 async function run(input: {
-  readonly registry: GateState;
+  readonly registry: CollaborationRegistry;
   readonly io: WatcherStalenessIo;
 }): Promise<void> {
   const watcherVerdict = await resolveWatcherVerdict({
@@ -120,8 +106,7 @@ async function run(input: {
     io: input.io,
   });
   assertNotBlindWithOtherAgents({
-    registry: input.registry.registry,
-    commitQueue: input.registry.commitQueue,
+    registry: input.registry,
     nowIso,
     selfIdentity: self,
     watcherVerdict,
@@ -178,24 +163,6 @@ describe('claims-open watcher gate (resolve + assert)', () => {
     ).resolves.toBeUndefined();
   });
 
-  it('counts an active commit-queue entry from another agent as a live other agent', async () => {
-    const queueEntry: CollaborationCommitQueueEntry = {
-      intent_id: 'i-1',
-      claim_id: 'c-other',
-      agent_id: other,
-      files: ['agent-tools/x.ts'],
-      commit_subject: 'feat: x',
-      queued_at: nowIso,
-      updated_at: nowIso,
-      expires_at: '2026-06-25T12:00:00.000Z',
-      phase: 'queued',
-      queued_seq: 0,
-    };
-    await expect(
-      run({ registry: registry({ queue: [queueEntry] }), io: io('missing') }),
-    ).rejects.toThrow(/blind to comms/);
-  });
-
   it('passes on a --direct-messaging declaration when another agent is live', async () => {
     // An empty runtime: the declaration settles the verdict before any IO.
     const watcherVerdict = await resolveOpenClaimWatcherGate({
@@ -203,12 +170,10 @@ describe('claims-open watcher gate (resolve + assert)', () => {
       identity: self,
       runtime: {},
     });
-    const { registry: claims, commitQueue } = registry({ claims: [claimOf(other, 'c-other')] });
 
     expect(() => {
       assertNotBlindWithOtherAgents({
-        registry: claims,
-        commitQueue,
+        registry: registry({ claims: [claimOf(other, 'c-other')] }),
         nowIso,
         selfIdentity: self,
         watcherVerdict,

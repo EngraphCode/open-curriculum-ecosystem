@@ -3,7 +3,7 @@ import { Box, Text } from 'ink';
 import { type CollaborationTuiUpdateSource } from './controller.js';
 import { type CollaborationTuiSnapshot } from './snapshot.js';
 import { useCollaborationTuiController } from './controller.js';
-import { AgentsPane, DirectedPane, MainPane, QueuePane, visible } from './panes.js';
+import { AgentsPane, DirectedPane, MainPane, visible } from './panes.js';
 
 export interface CollaborationTuiAppProps {
   readonly initialSnapshot: CollaborationTuiSnapshot;
@@ -29,10 +29,6 @@ export function CollaborationTuiApp(props: CollaborationTuiAppProps): React.JSX.
         />
       </Box>
       <Box gap={1}>
-        <QueuePane
-          entries={visible(snapshot.queue, offsets.queue)}
-          active={activePane === 'queue'}
-        />
         <DirectedPane
           entries={visible(snapshot.directed, offsets.directed)}
           active={activePane === 'directed'}
