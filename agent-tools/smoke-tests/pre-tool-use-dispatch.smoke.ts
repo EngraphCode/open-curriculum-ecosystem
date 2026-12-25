@@ -1,5 +1,7 @@
 import { spawn } from 'node:child_process';
-import { resolve } from 'node:path';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
@@ -16,6 +18,9 @@ import { fileURLToPath } from 'node:url';
  * top finds: refused to a subagent, passed for a main session that has an agent type. A
  * subagent's move of a free file, and its edit of what a search in `docs/` finds, pass. The guard only
  * answers, so no file is touched.
+ *
+ * Last, it asks about `gh` writes in a checkout made for it, whose own list closes a made-up
+ * repository: refused there, passed anywhere else, and passed with a note once the list is malformed.
  */
 
 const smokeDir = fileURLToPath(new URL('.', import.meta.url));
@@ -40,13 +45,16 @@ const FOUND_EDIT = command("git grep -l old | xargs sed -i '' 's/old/new/'");
 const FREE_FOUND_EDIT = command("git grep -l old -- docs | xargs sed -i '' 's/old/new/'");
 const FREE_MOVE = command('git mv docs/a.md docs/b.md');
 
-/** Ask the built guard about one payload; it must end cleanly in time. */
-function ask(payload: string): Promise<{ readonly stdout: string; readonly stderr: string }> {
+/** Ask the built guard of a checkout about one payload; it must end cleanly in time. */
+function ask(
+  payload: string,
+  root = repoRoot,
+): Promise<{ readonly stdout: string; readonly stderr: string }> {
   return new Promise((answer) => {
     const child = spawn(process.execPath, [artefactPath], {
-      cwd: repoRoot,
-      // The policy judged is this checkout's, whatever session runs the smoke.
-      env: { ...process.env, CLAUDE_PROJECT_DIR: repoRoot },
+      cwd: root,
+      // The policy judged is that checkout's, whatever session runs the smoke.
+      env: { ...process.env, CLAUDE_PROJECT_DIR: root },
       stdio: ['pipe', 'pipe', 'pipe'],
     });
 
@@ -87,8 +95,8 @@ function ask(payload: string): Promise<{ readonly stdout: string; readonly stder
 }
 
 /** Ask about a payload that the guard must pass: empty stdout, and its sign on stderr. */
-async function expectPass(name: string, payload: string): Promise<void> {
-  const { stdout, stderr } = await ask(payload);
+async function expectPass(name: string, payload: string, root = repoRoot): Promise<void> {
+  const { stdout, stderr } = await ask(payload, root);
   if (stdout !== '') {
     fail(`pre-tool-use-dispatch smoke expected empty stdout for ${name}, got:\n${stdout}`);
   }
@@ -125,7 +133,43 @@ for (const [act, payload] of [
     );
   }
 }
-process.stdout.write('pre-tool-use-dispatch smoke OK: six passes and four refusals, exit 0\n');
+
+const made = mkdtempSync(join(tmpdir(), 'pre-tool-use-dispatch-smoke-'));
+process.on('exit', () => {
+  rmSync(made, { recursive: true, force: true });
+});
+const list = join(made, '.github/closed-repositories.json');
+mkdirSync(join(made, '.git'));
+mkdirSync(join(made, '.github'));
+mkdirSync(join(made, '.agent/hooks'), { recursive: true });
+writeFileSync(join(made, 'pnpm-workspace.yaml'), '');
+cpSync(resolve(repoRoot, '.agent/hooks/policy.json'), join(made, '.agent/hooks/policy.json'));
+writeFileSync(list, '{ "repositories": ["up/stream"] }');
+
+const inMade = (text: string): string => JSON.stringify({ ...command(text), cwd: made });
+const CLOSED_WRITES = [
+  'GH_TOKEN="$token" gh pr comment 1 --repo up/stream --body x',
+  'GH_TOKEN="$token" gh api repos/up/stream/issues -f title=x',
+  'pnpm agent-tools merge-bot gh --repo up/stream -- pr ready 1',
+] as const;
+for (const text of CLOSED_WRITES) {
+  const { stdout } = await ask(inMade(text), made);
+  if (!stdout.includes('closed-repository-write')) {
+    fail(`pre-tool-use-dispatch smoke expected a refusal of ${text}, got:\n${stdout}`);
+  }
+}
+for (const text of [
+  'gh pr view 1 --repo up/stream',
+  'GH_TOKEN="$token" gh pr comment 1 --repo own/fork --body up/stream',
+]) {
+  await expectPass(text, inMade(text), made);
+}
+writeFileSync(list, 'not JSON');
+const unread = await ask(inMade(CLOSED_WRITES[0]), made);
+if (!unread.stdout.includes('could not be read') || unread.stdout.includes('permissionDecision')) {
+  fail(`pre-tool-use-dispatch smoke expected a pass with a note, got:\n${unread.stdout}`);
+}
+process.stdout.write('pre-tool-use-dispatch smoke OK: nine passes and seven refusals, exit 0\n');
 
 function fail(message: string): never {
   process.stderr.write(`${message}\n`);

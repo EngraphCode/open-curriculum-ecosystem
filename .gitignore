@@ -41,6 +41,9 @@ ONBOARDING.md
 # Merge-bot identity is per-checkout (each clone names its own GitHub App) and
 # never tracked; the tracked template is .github/merge-bot.json.example.
 .github/merge-bot.json
+# The repositories a clone closes for writes are that clone's own list; the
+# tracked template is .github/closed-repositories.json.example.
+.github/closed-repositories.json
 # Local editor state the Practice does not track.
 /.cursor/
 /.gemini/
