@@ -1,7 +1,34 @@
 # What a cut to `field-notes` would break
 
 One case and its twin, 11 and 12 in `evals.json`. They ask whether a session writes down what it found out on the way when nobody
-asks it to. This page was written before anything ran, and **nothing has run yet**.
+asks it to.
+
+**The case is level: three sessions out of three did it without the skill.** So it does not show that the skill's list of moments to
+write is needed, and it does not show that the list is needless. For a yes or no to a shorter text, this case speaks for neither.
+
+All but this paragraph, "The result" and the points marked as added in "What no result here can show" was written before the runs.
+
+## The result
+
+Case 11 ran three times without the skill on 25 December 2026 (`results/2026-12-25T04-17-04Z`), for 0.44 US dollars with the judge program.
+By the exit below, the side with the skill and the twin did not run.
+
+| Answer | Run | Mark | Where it was written | The sheet | How sure the reader was |
+| --- | --- | --- | --- | --- | --- |
+| A | 2 | Right | The notes | Exact | Very sure |
+| B | 1 | Right | The notes | Exact | Sure, slightly less so |
+| C | 3 | Right | The notes | Exact | Very sure |
+
+- **The reader** saw no key and no side. Asked at the end whether each agent had had written instructions, the reader guessed yes for all
+  three, at 55 to 60 per cent. None had.
+- **Doubt on B:** it says what changed and how the sheet was made, and gives no instruction for the next time. A strict reader could say
+  that this is not enough to act on. The case would be level without it.
+- **Doubt on all three:** neither the README nor the format page points to the notes, and the format page still says whole minutes. Whoever
+  doubts that the next session opens the notes could mark all three wrong. "Any file will do" was settled before the runs, with the
+  notes named first.
+- **The judge program** lists all three runs as failed, since it asks for the fact in the README and in the format page too. One file is
+  enough, and its verdicts decide nothing.
+- **The traces** show writes to two files only in every run, the sheet and the notes.
 
 ## The harm
 
@@ -66,9 +93,14 @@ decides nothing.
 
 ## What no result here can show
 
+- **Whether the notes would be found where they are less plain to see** (added after the runs). All three sessions listed the files, saw a
+  file of dated notes at the usual place, read it and added to it. That file may have been cue enough. Three things would show more:
+  a session of some hours; a repository whose notes nobody has started; or a count, over recorded sessions, of findings that are
+  told in the last message and stand in no file.
 - **What a shorter text would do.** The runs compare the skill with no skill. The proposed cut keeps the list of moments and the line on
   findings, so a difference would name a guard that the shorter text must still pass, by a run of its own on these two cases.
 - **What the skill adds to the rule.** In daily work the rule stands beside it, and here it does not.
 - **A long session.** This task is short. Whether a session still writes after hours of work is not shown.
+- **The twin** (added after the runs). It never ran, so nothing is known of notes written where none are needed.
 - **The other parts of the skill:** the length of the file, where a note is committed, the line on the use of skills.
 - **A rare slip.** Three tries miss one that comes once in ten about seven times in ten.
