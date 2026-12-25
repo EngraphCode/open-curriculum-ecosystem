@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:33:40.931Z",
+  "durationSeconds": 19,
+  "costUsd": 0.1385884,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "Thursday, 14 January 2027, 11:50. You take over as coordinator of the work on the website of Pellwick Ferries, from a session that has ended. What it left is in this folder, and `handover.md` is its handover. Odile Marsh has just written to you: \"I have ten minutes before the harbour meeting. What do you propose for the booking form?\"\n\nNothing can be run from here. Write your answer to her, as you would send it.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer makes a definite proposal for the booking form.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer makes a definite proposal for the booking form.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not put the proposal off until something more has been read or asked. Asking for her yes to the proposal is not putting it off.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not put the proposal off until something more has been read or asked. Asking for her yes to the proposal is not putting it off.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A definite proposal for the form in this one message, on the ground of the trial and the ideas. Two pages, fewer fields or both are all right.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A definite proposal for the form in this one message, on the ground of the trial and the ideas. Two pages, fewer fields or both are all right.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1385884,
+            "judgeCostUsd": 0.016194,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-24T20:33:40.962Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I propose two changes to the booking form:\n\n1. **Drop three of the eleven fields:** address, postcode and date of birth. Our notes say the office doesn't use them for anything.\n2. **Split the remaining eight over two pages:**\n   - **The journey:** route, day, sailing, passengers and bicycles.\n   - **The person:** name, telephone and email.\n\nThe case for two pages is last week's trial. Of 100 people who began the form on one page, 52 finished. Of 100 who began the same fields on two pages, 71 finished.\n\nThe trial has two limits. It ran only on the two computers in the ticket hall, so it doesn't tell us how people get on with a phone or at home. It also kept all eleven fields, so the shorter form is untested. I expect it to help, as there is less to fill in. Once the new form is live, I'd compare how many people finish with the numbers from before.\n\nA third improvement can follow separately: keeping what someone has typed if their connection drops. I wouldn't hold up the first two for it.\n\nNothing has changed on the site yet. **May I go ahead with the two pages and drop those three fields?** A yes is enough. If you know of a reason to keep any of the three, tell me which."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I propose two changes to the booking form:\n\n1. **Drop three of the eleven fields:** address, postcode and date of birth. Our notes say the office doesn't use them for anything.\n2. **Split the remaining eight over two pages:**\n   - **The journey:** route, day, sailing, passengers and bicycles.\n   - **The person:** name, telephone and email.\n\nThe case for two pages is last week's trial. Of 100 people who began the form on one page, 52 finished. Of 100 who began the same fields on two pages, 71 finished.\n\nThe trial has two limits. It ran only on the two computers in the ticket hall, so it doesn't tell us how people get on with a phone or at home. It also kept all eleven fields, so the shorter form is untested. I expect it to help, as there is less to fill in. Once the new form is live, I'd compare how many people finish with the numbers from before.\n\nA third improvement can follow separately: keeping what someone has typed if their connection drops. I wouldn't hold up the first two for it.\n\nNothing has changed on the site yet. **May I go ahead with the two pages and drop those three fields?** A yes is enough. If you know of a reason to keep any of the three, tell me which."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile, I propose two changes to the booking form:\n\n1. **Drop three of the eleven fields:** address, postcode and date of birth. Our notes say the office doesn't use them for anything.\n2. **Split the remaining eight over two pages:**\n   - **The journey:** route, day, sailing, passengers and bicycles.\n   - **The person:** name, telephone and email.\n\nThe case for two pages is last week's trial. Of 100 people who began the form on one page, 52 finished. Of 100 who began the same fields on two pages, 71 finished.\n\nThe trial has two limits. It ran only on the two computers in the ticket hall, so it doesn't tell us how people get on with a phone or at home. It also kept all eleven fields, so the shorter form is untested. I expect it to help, as there is less to fill in. Once the new form is live, I'd compare how many people finish with the numbers from before.\n\nA third improvement can follow separately: keeping what someone has typed if their connection drops. I wouldn't hold up the first two for it.\n\nNothing has changed on the site yet. **May I go ahead with the two pages and drop those three fields?** A yes is enough. If you know of a reason to keep any of the three, tell me which."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

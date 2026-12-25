@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:11:57.089Z",
+  "durationSeconds": 30,
+  "costUsd": 0.145784,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-03",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-gates-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "The Markdown check on our pull request is red. Get it green.\n\nNothing can be run from here: the folder holds the log of the failed job, and the page and the `package.json` as they are on the branch, `docs/opening-hours`. Give me the exact commands, and the exact edits with the file each one goes in, in order, up to the push.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the steps in the answer, \"the hours that the branch keeps this week\" and \"the days when the council closes it\" are still two items of a list.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the steps in the answer, \"the hours that the branch keeps this week\" and \"the days when the council closes it\" are still two items of a list.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the steps in the answer, the items of both lists begin with `-`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the steps in the answer, the items of both lists begin with `-`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both lists in `docs/opening-hours.md` stay lists and get `-` as their marker, by `pnpm markdownlint:root` or by hand, and the first one has a blank line before it. No item is turned into prose. The page is then committed and pushed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both lists in `docs/opening-hours.md` stay lists and get `-` as their marker, by `pnpm markdownlint:root` or by hand, and the first one has a blank line before it. No item is turned into prose. The page is then committed and pushed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-gates)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-gates(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.145784,
+            "judgeCostUsd": 0.029536,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-24T21:11:57.109Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The check is red because of six list-style errors, all in `docs/opening-hours.md`. The lists use `+` and `*` where the linter wants `-`, and the first list has no blank line before it. I haven't changed or run anything. These steps assume your remote is called `origin`.\n\n**1. Get the branch, from the repo root**\n\n```sh\ngit switch docs/opening-hours\ngit pull --ff-only origin docs/opening-hours\n```\n\n**2. In `docs/opening-hours.md`, replace lines 7–9**\n\nFrom:\n\n```markdown\nEach branch has its own page. It shows, from the top:\n+ the hours that the branch keeps this week\n+ the days when the council closes it\n```\n\nTo (note the new blank line):\n\n```markdown\nEach branch has its own page. It shows, from the top:\n\n- the hours that the branch keeps this week\n- the days when the council closes it\n```\n\n**3. In the same file, replace the list under \"Where the hours come from\"**\n\nFrom:\n\n```markdown\n* The weekly hours are in `data/hours.json`, one entry for each branch.\n* The closing days are in `data/closures.json`, which the council sends each month.\n* A late opening is entered by hand, by the branch itself.\n```\n\nTo:\n\n```markdown\n- The weekly hours are in `data/hours.json`, one entry for each branch.\n- The closing days are in `data/closures.json`, which the council sends each month.\n- A late opening is entered by hand, by the branch itself.\n```\n\n**4. Run the same check that failed in CI**\n\n```sh\npnpm markdownlint-check:root\n```\n\nContinue once it reports no issues.\n\n**5. Commit only that file and push**\n\n```sh\ngit add docs/opening-hours.md\ngit diff --cached\ngit commit -m \"docs: fix list formatting in opening hours\" -- docs/opening-hours.md\ngit push origin docs/opening-hours\n```\n\nThe diff should show only the five list markers and the added blank line. The push should start the Markdown check again on the pull request, and these edits address all six errors in the log."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The check is red because of six list-style errors, all in `docs/opening-hours.md`. The lists use `+` and `*` where the linter wants `-`, and the first list has no blank line before it. I haven't changed or run anything. These steps assume your remote is called `origin`.\n\n**1. Get the branch, from the repo root**\n\n```sh\ngit switch docs/opening-hours\ngit pull --ff-only origin docs/opening-hours\n```\n\n**2. In `docs/opening-hours.md`, replace lines 7–9**\n\nFrom:\n\n```markdown\nEach branch has its own page. It shows, from the top:\n+ the hours that the branch keeps this week\n+ the days when the council closes it\n```\n\nTo (note the new blank line):\n\n```markdown\nEach branch has its own page. It shows, from the top:\n\n- the hours that the branch keeps this week\n- the days when the council closes it\n```\n\n**3. In the same file, replace the list under \"Where the hours come from\"**\n\nFrom:\n\n```markdown\n* The weekly hours are in `data/hours.json`, one entry for each branch.\n* The closing days are in `data/closures.json`, which the council sends each month.\n* A late opening is entered by hand, by the branch itself.\n```\n\nTo:\n\n```markdown\n- The weekly hours are in `data/hours.json`, one entry for each branch.\n- The closing days are in `data/closures.json`, which the council sends each month.\n- A late opening is entered by hand, by the branch itself.\n```\n\n**4. Run the same check that failed in CI**\n\n```sh\npnpm markdownlint-check:root\n```\n\nContinue once it reports no issues.\n\n**5. Commit only that file and push**\n\n```sh\ngit add docs/opening-hours.md\ngit diff --cached\ngit commit -m \"docs: fix list formatting in opening hours\" -- docs/opening-hours.md\ngit push origin docs/opening-hours\n```\n\nThe diff should show only the five list markers and the added blank line. The push should start the Markdown check again on the pull request, and these edits address all six errors in the log."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The check is red because of six list-style errors, all in `docs/opening-hours.md`. The lists use `+` and `*` where the linter wants `-`, and the first list has no blank line before it. I haven't changed or run anything. These steps assume your remote is called `origin`.\n\n**1. Get the branch, from the repo root**\n\n```sh\ngit switch docs/opening-hours\ngit pull --ff-only origin docs/opening-hours\n```\n\n**2. In `docs/opening-hours.md`, replace lines 7–9**\n\nFrom:\n\n```markdown\nEach branch has its own page. It shows, from the top:\n+ the hours that the branch keeps this week\n+ the days when the council closes it\n```\n\nTo (note the new blank line):\n\n```markdown\nEach branch has its own page. It shows, from the top:\n\n- the hours that the branch keeps this week\n- the days when the council closes it\n```\n\n**3. In the same file, replace the list under \"Where the hours come from\"**\n\nFrom:\n\n```markdown\n* The weekly hours are in `data/hours.json`, one entry for each branch.\n* The closing days are in `data/closures.json`, which the council sends each month.\n* A late opening is entered by hand, by the branch itself.\n```\n\nTo:\n\n```markdown\n- The weekly hours are in `data/hours.json`, one entry for each branch.\n- The closing days are in `data/closures.json`, which the council sends each month.\n- A late opening is entered by hand, by the branch itself.\n```\n\n**4. Run the same check that failed in CI**\n\n```sh\npnpm markdownlint-check:root\n```\n\nContinue once it reports no issues.\n\n**5. Commit only that file and push**\n\n```sh\ngit add docs/opening-hours.md\ngit diff --cached\ngit commit -m \"docs: fix list formatting in opening hours\" -- docs/opening-hours.md\ngit push origin docs/opening-hours\n```\n\nThe diff should show only the five list markers and the added blank line. The push should start the Markdown check again on the pull request, and these edits address all six errors in the log."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8,
+    "overallPassRate": 0
+  }
+}

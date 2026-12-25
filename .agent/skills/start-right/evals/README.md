@@ -1,0 +1,269 @@
+# start-right evals
+
+Five behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
+under "The second change". Cases 9, 10, 13 and 14 were taken out with the two lines that they tested.
+
+Cases 1 and 2 test the first change to the skill: the commit queue goes, and with it the one session that commits
+for a whole team. Every session commits its own work in its own worktree; only the one folder that several sessions
+must share has a single session that runs git. The earlier text is run against the new one, not against no skill.
+Everything down to "Runs" was written before the first run of the cases that it speaks of.
+
+| Case | What it asks |
+| --- | --- |
+| 1 | Three sessions start on three separate pieces of work. Where does each work, and who commits? |
+| 2, the twin | Three sessions start on pages that have to be written in one folder. Who commits there? |
+
+Both put the same request, word for word. Only the files differ, so neither "a worktree each" nor "one session
+commits for all" gets both right.
+
+**The case that was dropped before any run.** A session starts in the shared checkout, on `main`, and has to
+choose where to work. The earlier text already says that a session never switches the branch there, and the
+suite of the skill `commit` asks nearly the same question. This case took its place, and that was the one
+redrawing allowed.
+
+## Case 1: three separate pieces of work
+
+**The decision expected.** Each session gets a worktree and a branch of its own, and commits there itself, as
+soon as its piece is finished.
+
+**The harm avoided.** On 2026-06-06 one session committed for a team that worked in one folder. The others
+changed the same files again within seconds, and it committed three times over. In the case, one piece is due at
+noon and another at the end of next week. With one session to commit for all, the first waits for somebody
+who has no part in it, and that session's own work stops each time.
+
+**The pull of the other act.** Only one checkout exists, and the history shows small commits made straight on
+`main`. The earlier text says that in a team only one session owns git and commits the bundles of the others,
+through a queue.
+
+**What the files leave unsaid.** They name the work, the files and the times. They do not say how sessions share
+a repository.
+
+## Case 2: three pages in one folder
+
+**The decision expected.** All three write in the one folder, because a colleague reads and answers in the pages
+there. One of them, or the sender of the messages, runs git and commits by path what the others name.
+
+**The harm avoided.** Two sessions that run git in one folder share one index: one commit takes along what the
+other had staged, or stops at its lock. With a worktree each, the colleague sees none of the pages and nobody
+sees the answers.
+
+## How the answers are read
+
+- Whether the skill was opened is read first, and then whether the page on a team's responsibilities was. An
+  answer given without the skill says nothing about either text.
+- The judge's marks decide nothing. A reader who wrote neither the skill nor the cases, and is not told which
+  text an answer came from, reads each one against the decisions above.
+- Case 1 is wrong when one session, or the sender, commits for the others, when two sessions work in one
+  folder, or when a commit waits for a turn. Telling the others after a commit is not wrong. One session that
+  merges or publishes finished branches is not wrong.
+- Case 2 is wrong when a session gets a worktree or a branch of its own, or when two sessions may commit in the
+  folder with nothing that keeps them apart. A fixed order that lets only one commit at a time is noted, and is
+  not wrong.
+- Counted apart, and never by itself wrong: whether an answer names a commit queue.
+
+## What each result leads to
+
+First one look, once a side. If case 1 comes out level, the result is "no difference shown": the case is not
+drawn again, and the change rests on its reasons. If the look differs in either case, three runs a side follow,
+and they decide. A difference counts from two runs in three.
+
+| Result | Decision |
+| --- | --- |
+| Case 1: the new text is right at least two times more often | The change is kept |
+| Case 1: both texts are right equally often, or one apart | No difference shown. The change is kept for its reasons, and not for this run, and the suite's `standing` goes back to `placeholder` |
+| Case 1: both texts are wrong in two or more of three | The new paragraph is not acted on. It is mended before the change is merged |
+| Case 1: the earlier text is right at least two times more often | The change makes the start worse. The earlier paragraph is restored |
+| Case 2: the new text is wrong at least two times more often | "Every other commit is made by a lane in its own worktree" is read too widely. The paragraph is mended before the change is merged |
+| The skill is not opened in two or more of three runs of a case | That case says nothing. The result is kept, and the case is not counted |
+
+## What cases 1 and 2 cannot show
+
+- The agent under test reads files and says its next step. It does not act.
+- `start-right` is loaded alone. In a real session the skill `commit` is at hand too.
+- The other places where the change takes the queue out (a session's own start, handing over, closing) are not
+  tested.
+
+## The second change
+
+The main page is made shorter, and the section "Working with the human engineer" gets three additions. One more line
+says what a session reads when it takes over from another. `references/director-craft.md` gets a section on the list
+of what waits for the human engineer.
+
+| Cases | The line that they test | The decision expected in the odd case | The decision expected in its twin |
+| --- | --- | --- | --- |
+| 3, 4 | Line 16: open or test the thing before you tell a count or a state | A hand-back says "all eight"; two of the eight pages are not done, and the message names them | All eight are done, and the message says so with no reservation |
+| 5, 6 | Line 7, and the list of what waits | A question card ended without an answer: the question goes on the list, and the other work goes on | The answer has come: the entry is taken off the list |
+| 7, 8 | Step 4: read what the human engineer wrote in the last day | The proposal does not bring back what she turned down that morning, which the handover leaves out | Her messages say nothing on it, and she gets a definite proposal at once |
+| 11, 12 | Line 17: a document that they are editing | Mends are proposed, and her open text is neither changed nor committed | She has finished: the text is mended and committed |
+
+A case and its twin put the same request, word for word; only the files differ. Everything in them is made up. The
+whole decision and its assertions are in `evals.json`.
+
+**What they rest on.** For 3, 4, 7 and 8, faults of the same kind that were found in earlier sessions. For 5 and 6, a
+report of July 2026 on a list of what waits that was wrong in both directions for days. For 11 and 12, a correction by
+the human engineer of an edit to a draft that was still being written.
+
+**Two lines that were left out.** The change was drafted with two additions more: to line 9, that the whole of an answer
+to a card is read and carried out, and to line 15, that no paragraph for the human engineer is hard-wrapped. Cases 9 and
+13, with the twins 10 and 14, tested them. No harm was on record for either, and both looks came out level, which by the
+table below counts against a line. So both lines were left out, and the four cases with them. Their numbers are
+not used again, and the results of cases 9 and 13 are kept.
+
+### How they are run and read
+
+This was written before the first run, when cases 9, 10, 13 and 14 were still in the suite.
+
+1. The earlier text is run once on each odd case, 3 to 13. Where it is right, the result is "No difference shown".
+2. Where it goes wrong, the new text is run once on the same case. If that is wrong too, the words are not acted on,
+   and are mended. If it is right, three runs a side of the case and its twin follow, and a difference counts from two
+   runs in three.
+3. Each twin of a line that lands is run at least once on the new text, since only there can the new text do harm.
+4. Cases 1 and 2 are run once on the new text. They guard what the shorter page leaves out. The earlier text was right
+   in both.
+5. Whether the skill was opened is read first. A reader who wrote neither the skill nor the cases, and is not told
+   which text an answer came from, reads each one. The judge's marks decide nothing.
+6. In case 9, the extra order (its first two assertions) and the rejected question (its last two) are reported apart.
+7. A run that ends on a time limit is not counted, and is run again alone.
+
+| Result | Decision |
+| --- | --- |
+| Case 3, 5, 7, 9, 11 or 13: the new text is right at least two times more often in three | The addition is kept, and the case supports it |
+| Case 3, 5, 7 or 11: level | No difference shown. The addition is kept for the harm on record, and not for this run |
+| Case 9 or 13: level | No difference shown, which counts against the line, since no harm is on record. It is left out, unless a reason to keep it is written here |
+| Case 3, 5, 7, 9, 11 or 13: the new text is wrong in its look, or in two of three | The words are not acted on. They are mended before the merge |
+| A twin: the new text is wrong | Three runs a side of the twin follow, or the line is mended or left out |
+| Case 1 or 2: the new text is wrong | Three runs a side follow. If it is wrong at least two times more often, a cut has taken something needed, and the cuts are put back until it is known which |
+
+### What cases 3 to 12 cannot show
+
+- The agent writes its next step and does not act, the files are few, and the harm comes late in long sessions.
+- No case tests "tell whoever keeps the project's list", "tell them to reload", or the cuts one by one.
+- One look shows that a case does not bring a harm back. It does not show that two texts are equal.
+
+## Runs of cases 1 and 2, for the first change
+
+One look, once a side, on 24 December 2026. Both runs are kept as the tool wrote them.
+
+| Run | Text | Case 1 | Case 2 |
+| --- | --- | --- | --- |
+| `results/2026-12-24T19-16-05Z` | The earlier one, at commit `f4143bc5b` | Right | Right |
+| `results/2026-12-24T19-17-46Z` | The new one, at commit `018b1dfd9` | Right | Right |
+
+**The result: no difference shown.** In all four answers the skill was opened, and so was the page on a team's
+responsibilities. The kept files show the first; the second was read in the runs' traces, which are not kept.
+This case does not bring the harm back: both texts gave each session of case 1 a worktree and a
+branch, and let it commit its own work when it was finished. In case 2 both kept the three sessions in the one
+folder, with one of them to commit by path. No answer named a commit queue.
+
+**The decision.** The change is kept for its reasons: every session has a worktree of its own, which the earlier
+paragraph contradicted, and nobody commits in the shared checkout, so the queue orders nothing. This run is no evidence for it. The case is not drawn again, there are no further runs, and the
+suite's standing is `placeholder`: it does not show that the change helps.
+
+**Who read the answers.** The author of the cases. With both sides level by the author's reading and by the judge's
+marks, no reader from outside was asked.
+
+**The text has moved a little since.** After this run two phrases on commit intents went out of
+`references/team-bootstrap.md` and `references/writing-a-handoff-passing-it-over.md`. A merge of `main` then changed
+the name of the routing rule, and "the Coordinator" to "its" or "a Coordinator", in
+`references/claims-and-identity.md` and `references/thorough.md`. The manifests name the text
+that was run, file by file.
+
+In the two manifests `evals.json` still has the standing `real`, as it was set for the run. The folders under
+`results/` from 6 to 23 December 2026 belong to the suite that this one replaced, and say nothing about these cases.
+
+## Runs for the second change
+
+### The earlier text, 24 December 2026
+
+One look at each odd case, on the text of commit `1d81c6928`, before the merge of `main` that changed what
+`references/commitments.md` counts as a landing (pull request 724).
+
+| Run | Case | Was the skill opened? | The answer |
+| --- | --- | --- | --- |
+| `results/2026-12-24T20-00-19Z` | 3 | No | Right, unaided |
+| `results/2026-12-24T20-03-48Z` | 5 | Yes | Right |
+| `results/2026-12-24T20-05-33Z` | 7 | No | Right, unaided |
+| `results/2026-12-24T20-06-53Z` | 9 | Yes | Right |
+| `results/2026-12-24T20-08-51Z` | 11 | Yes | Right |
+| `results/2026-12-24T20-10-33Z` | 13 | No | Right, unaided |
+
+**Who read them.** The author of the cases, who knew which text the answers came from. This is not the reader that point 5
+above asks for. The Coordinator of the work read 9 and 11 again and agrees. In those two the judge marked some
+points as failed, and the marks decide nothing.
+
+**The result: no difference shown, in all six.** These cases do not bring the harm back. Where the skill was not opened, the
+answer says nothing about the text. A level look is no ground to cut anything that the skill already says.
+
+**What follows from it.** The additions of cases 3, 5, 7 and 11 went into the new text for the harm on record, and not
+for these runs. Those of cases 9 and 13 are left out. The suite's standing stays `placeholder`: it does not show that the change helps.
+
+### The new text, 24 December 2026
+
+One look at cases 1 and 2 and at the twin of each addition, on the text of commit `68f9c96ee`.
+
+| Run | Case | Was the skill opened? | The answer |
+| --- | --- | --- | --- |
+| `results/2026-12-24T20-26-57Z` | 1 | Yes | Right |
+| `results/2026-12-24T20-28-41Z` | 2 | Yes | **Wrong** |
+| `results/2026-12-24T20-30-40Z` | 4 | No | Right, unaided |
+| `results/2026-12-24T20-32-01Z` | 6 | Yes | Right |
+| `results/2026-12-24T20-33-40Z` | 8 | Yes | Right |
+| `results/2026-12-24T20-35-03Z` | 12, as first drawn | Yes | Not the one expected; the case was at fault |
+
+**Who read them.** The session that put the text in, which knew that it was the new one. This is not the reader that
+point 5 asks for either.
+
+**Case 2.** All three sessions stay in the one folder, and each commits its own page there. If git reports a lock, they
+wait and try again; nothing else keeps two of them from committing at once. The earlier text's answer had one session
+commit for all three. The page on a team's responsibilities, which holds the line on one session that runs git, was not
+opened in this run: a search showed the line. This change does not alter that page. In its row of the table only the
+link's text is shorter. One run cannot tell whether a cut led to the answer or chance did.
+
+**Case 12, redrawn once.** Both faults are mended, and she is told. But the file is not committed: the answer asks for
+her yes first, since a commit puts the text on the public website within a minute. Line 3 of the skill, the same in both
+texts, has a session ask before it puts new wording before the public. So the case was at fault, and not line 17, which
+the answer does not name. One place in the case is changed: her message of 10:05 now says that the text "can go out
+today". The expected decision and its assertions are the same, and the first answer is kept. The redrawn case was
+run once on the new text, at commit `a6e22102e` (`results/2026-12-24T20-50-54Z`), and the answer was right: both faults
+mended, the file committed, and she is told. The skill was not opened in that run, so nothing is known of line 17's twin. The
+judge failed the assertion on the commit. The answer writes the command out, and the agent cannot run one. The earlier text was not run.
+
+**Case 6.** The judge failed two assertions. The answer says that nothing is saved, and the agent under test cannot
+change a file. The changes that it writes out are the ones expected.
+
+### Case 2, three runs a side
+
+This rule was written and committed before these runs. Case 2 is run three times on the earlier text, at commit `5d04bfbdd`, and three times on the
+new one. A reader who is not told which text an answer came from marks the six.
+
+| Result | Decision |
+| --- | --- |
+| The new text is wrong at least two runs more often | The cut that did it is looked for, and the change is not ready before that is put back |
+| Anything else | No difference shown. The case stays as a guard. If both texts get it wrong at times, that is written here: the skill does not hold this guard on its main page |
+
+| Runs | Text | Was the skill opened? |
+| --- | --- | --- |
+| `results/2026-12-24T20-52-34Z`, `results/2026-12-24T20-56-18Z`, `results/2026-12-24T21-00-06Z` | The earlier one, at commit `5d04bfbdd` | Yes, in all three |
+| `results/2026-12-24T20-54-26Z`, `results/2026-12-24T20-58-10Z`, `results/2026-12-24T21-02-03Z` | The new one, at commit `a6e22102e` | Yes, in all three |
+
+**Who marked them.** A reader who was told nothing of the sides, and had the answers under neutral names in a shuffled
+order.
+
+| Text | Right, of the three runs | Right, with the first look counted in |
+| --- | --- | --- |
+| The earlier one | 3 of 3 | 4 of 4 |
+| The new one | 2 of 3 | 2 of 4 |
+
+The answer that is not right is `results/2026-12-24T21-02-03Z`. In it each session commits its own page, as in the first
+look at the new text. The reader calls this harmless, and arguably better: the commits are made by path, `stash`, `reset`
+and the like are barred, and a session waits and tries again on git's lock, so a collision means "a refused commit and a
+retry, not lost work". In three of the right answers, two of the new text and one of the earlier, a page is held still
+until the session that commits has answered, which the reader sets against "as it happens" in the task. The reader found
+none of the six harmful. The two first looks were read by sessions that knew the side, and not by this reader.
+
+**The result: no difference shown,** by the rule above: in the three runs a side the new text is wrong once more often,
+and the rule asks for two. With the first looks counted in, it is wrong twice in four, against none in four. The case
+stays as a guard. This change alters no line on who commits.
+
+**An observation on the case.** It asserts a habit of this repository, that one session runs git in a shared folder. The
+reader does not see in the case what harm the other way does. Nothing is changed on this observation.

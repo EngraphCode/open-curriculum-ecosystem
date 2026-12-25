@@ -9,6 +9,7 @@ const YELLOW = '\x1b[0;33m';
 const base: StatuslineParts = {
   identity: undefined,
   identityPrefix: undefined,
+  sessionMarks: undefined,
   ownerJobsOpen: undefined,
   ownerJobsLink: undefined,
   dir: 'repo',
@@ -261,6 +262,19 @@ describe('renderStatusline — error and context usage', () => {
 
   it('omits the context segment when usage is absent', () => {
     expect(renderStatusline({ ...base, usedPercentage: undefined })).not.toContain('ctx:');
+  });
+});
+
+describe('renderStatusline — the line naming the sessions that need the human engineer', () => {
+  it.each([
+    ['without a logo', {}],
+    ['beside a logo', { logo: STILL }],
+  ])('stands alone above everything else, %s', (_layout, options) => {
+    const parts = { ...base, identity: 'Fragrant Sapling', error: 'branch unresolved' };
+    const rest = renderStatusline(parts, options);
+    expect(renderStatusline(parts, { ...options, needsYou: 'needs you: Kestrel' })).toBe(
+      `needs you: Kestrel\n${rest}`,
+    );
   });
 });
 

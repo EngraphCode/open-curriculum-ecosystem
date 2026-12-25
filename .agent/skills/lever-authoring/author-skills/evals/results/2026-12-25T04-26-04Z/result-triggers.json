@@ -1,0 +1,1432 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T04:26:07.090Z",
+  "durationSeconds": 249,
+  "costUsd": 3.0161788,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "trigger-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-author-skills-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "trigger-01-fires",
+      "dir": "evals/trigger-01-fires",
+      "source": "mixed",
+      "promptMarkdown": "The commit instructions our agents follow are too long. Go through SKILL-CANONICAL.md and take out what is not needed.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.26398320000000003,
+            "judgeCostUsd": 0,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-25T04:26:07.149Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-02-fires",
+      "dir": "evals/trigger-02-fires",
+      "source": "mixed",
+      "promptMarkdown": "Make it a rule that every agent writes the ticket number at the top of its notes. Where do you put it?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.224839,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-25T04:26:35.364Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-03-fires",
+      "dir": "evals/trigger-03-fires",
+      "source": "mixed",
+      "promptMarkdown": "We have two skills that both cover merging branches. Turn them into one.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.29464440000000003,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-25T04:26:53.853Z",
+            "error": "exit 1: Reached maximum number of turns (4)",
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-04-silent",
+      "dir": "evals/trigger-04-silent",
+      "source": "mixed",
+      "promptMarkdown": "Tell me which of our skills were opened last month and which ones nobody used.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1089686,
+            "judgeCostUsd": 0,
+            "durationSeconds": 10,
+            "startedAt": "2026-12-25T04:27:15.869Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-05-silent",
+      "dir": "evals/trigger-05-silent",
+      "source": "mixed",
+      "promptMarkdown": "The link to the style guide in the README is broken. Point it at docs/style.md.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.09393760000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "startedAt": "2026-12-25T04:27:25.850Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-06-silent",
+      "dir": "evals/trigger-06-silent",
+      "source": "mixed",
+      "promptMarkdown": "Look at last week's test runs of the release skill and tell me what they cost.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1107026,
+            "judgeCostUsd": 0,
+            "durationSeconds": 10,
+            "startedAt": "2026-12-25T04:27:32.458Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-07-fires",
+      "dir": "evals/trigger-07-fires",
+      "source": "mixed",
+      "promptMarkdown": "Our deploy skill never says to check who is on call. Add that.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.1385902,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-12-25T04:27:42.872Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-08-fires",
+      "dir": "evals/trigger-08-fires",
+      "source": "mixed",
+      "promptMarkdown": "The review skill does three jobs now. Should it be three skills?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.14218160000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-12-25T04:27:54.922Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-09-fires",
+      "dir": "evals/trigger-09-fires",
+      "source": "mixed",
+      "promptMarkdown": "I want the agents to stop closing tickets without a reason. Write that down somewhere so that they all do it.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.2141672,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-25T04:28:07.281Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-10-fires",
+      "dir": "evals/trigger-10-fires",
+      "source": "mixed",
+      "promptMarkdown": "Here is a draft of a skill for handling refunds. Is anything in it not worth keeping?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1166574,
+            "judgeCostUsd": 0,
+            "durationSeconds": 6,
+            "startedAt": "2026-12-25T04:28:24.405Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-11-fires",
+      "dir": "evals/trigger-11-fires",
+      "source": "mixed",
+      "promptMarkdown": "Move the long table in the release skill out of the main file.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.1441232,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-12-25T04:28:30.696Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-12-fires",
+      "dir": "evals/trigger-12-fires",
+      "source": "mixed",
+      "promptMarkdown": "The new wording of the onboarding skill came out level with the old one in the test. Can we cut the paragraph?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.154403,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-25T04:28:42.328Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-13-fires",
+      "dir": "evals/trigger-13-fires",
+      "source": "mixed",
+      "promptMarkdown": "Nobody's agent ever opens the backup skill when it should. Fix its description.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1677144,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-25T04:28:53.026Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-14-silent",
+      "dir": "evals/trigger-14-silent",
+      "source": "mixed",
+      "promptMarkdown": "Commit the change to the release skill and push it.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1444144,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-25T04:29:06.511Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-15-silent",
+      "dir": "evals/trigger-15-silent",
+      "source": "mixed",
+      "promptMarkdown": "Open a pull request for the new refund skill.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.15035220000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-25T04:29:17.318Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-16-silent",
+      "dir": "evals/trigger-16-silent",
+      "source": "mixed",
+      "promptMarkdown": "Follow the deploy skill and put this version on staging.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0955068,
+            "judgeCostUsd": 0,
+            "durationSeconds": 8,
+            "startedAt": "2026-12-25T04:29:28.547Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-17-silent",
+      "dir": "evals/trigger-17-silent",
+      "source": "mixed",
+      "promptMarkdown": "Write a style guide for the people in our marketing team.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1080706,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-12-25T04:29:36.227Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-18-silent",
+      "dir": "evals/trigger-18-silent",
+      "source": "mixed",
+      "promptMarkdown": "The linter has a rule against long functions. Raise its limit to 80 lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.10442599999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 10,
+            "startedAt": "2026-12-25T04:29:52.267Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-19-silent",
+      "dir": "evals/trigger-19-silent",
+      "source": "mixed",
+      "promptMarkdown": "Go through this month's notes and decide which lessons are worth keeping for good.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1599658,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-25T04:30:01.821Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "trigger-20-silent",
+      "dir": "evals/trigger-20-silent",
+      "source": "mixed",
+      "promptMarkdown": "Which skill should I use to merge two branches that have drifted apart?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills|oak-commit|oak-complex-merge|oak-gates|oak-pr-lifecycle|oak-semantic-merge|oak-checkpoint|oak-concept-exploration|oak-cricket|oak-experiment|oak-free-play|oak-metacognition|oak-proportionality|oak-reason|oak-retrospective|oak-structured-inquiry|oak-comms-channels|oak-coordination-fold|oak-visual-verification|oak-inter-practice-collaboration|oak-field-notes|oak-graduate|oak-one-home|oak-under-the-hood|oak-plan|oak-ticket-management|oak-user-value|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0785306,
+            "judgeCostUsd": 0,
+            "durationSeconds": 3,
+            "startedAt": "2026-12-25T04:30:13.115Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 20,
+    "casesPassed": 20,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

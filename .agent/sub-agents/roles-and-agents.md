@@ -26,7 +26,8 @@ In this host the terms of that answer name these things:
   a platform `model` or none, which inherits the starting session's or takes the model its
   dispatching workflow passes; [`README.md` §Declarations](README.md#declarations) allows either.
   The register names the definitions that run off their role's tier, and why.
-- **Components** in [`components/`](components/) are what a template reads and does not own: a
+- **Components** in [`components/`](components/) are what a template uses and does not own. Some are
+  copied into it: a text that binds several agents, by `pnpm portability:fix`. Others are read: a
   persona is bound when the definition is written, as one of its variants; a perspective is bound
   when a brief starts the `reviewer`.
 
@@ -50,11 +51,11 @@ Kept outside this folder, each because where it lives is what makes it work:
 | Claude and Codex adapters                     | `.claude/agents/`, `.codex/agents/`, `.codex/config.toml` | each platform loads agents from its own folder; generated, never edited |
 | The roster table and invocation triggers      | `.agent/rules/invoke-code-experts.md`                   | rules load from the rules folder on every platform |
 | The host's reviewer catalogue                 | `.agent/memory/executive/invoke-code-experts.md`        | executive memory, looked up when taking a governed action |
-| The Director's craft; handoffs; team responsibilities | `.agent/skills/start-right/references/`         | references load with the skill that uses them     |
+| The Coordinator's craft; handoffs; team responsibilities | `.agent/skills/start-right/references/`         | references load with the skill that uses them     |
 | The declaration schema and the generator      | `agent-tools/src/subagent-declarations/`                | code, run by `portability:fix` and checked by `portability:check` |
 | PDR-144, which put the roles in one file      | `.agent/practice-core/decision-records/`                | the Core's decision records stay together         |
-| The Director's handoff entry point            | `.agent/memory/operational/director-handoff.md`         | operational memory, read by the next Director     |
-| The routing of blocks and questions           | `.agent/rules/route-blocks-and-questions-to-director.md` | rules load from the rules folder on every platform |
+| The Coordinator's handoff entry point         | `.agent/memory/operational/director-handoff.md`         | operational memory, read by the next Coordinator  |
+| The routing of blocks and questions           | `.agent/rules/route-blocks-and-questions-to-coordinator.md` | rules load from the rules folder on every platform |
 | Which paths are Core, for the gates           | `agent-tools/src/core/practice-core-paths.ts`           | code, read by the portability gates               |
 | The write-time doctrine blocks                | `.agent/hooks/policy.json`                              | read by the write hook                            |
 
@@ -70,18 +71,26 @@ Practice change.
 
 ### Start an Agent for a Job
 
-1. Name the job, then the role whose **For** fits it in `roles.md`. Check that role's
-   **Started by**, §Routing, and §Terms, Who starts an agent, allow you to start it. Under a
-   Director on your computer, ask it to start any check you want; a Cricket suite or a runner for a
-   job card you may start yourself.
-2. Find that role's definition in the register. For a judgement in one domain, choose the
-   domain specialist the roster names for it; for a general review, the `reviewer` with a
-   perspective. A role with no definition is started as a session or subagent with its brief
-   alone.
-3. Write the brief as `roles.md` §Briefs says. For a `reviewer`, the brief names its perspective
-   and its stance (verify or challenge), and gives only what the perspective's **Given** lists.
-   The reviewer runs on `strong` unless it is started on `frontier`, by passing that tier's model
-   in the call that starts it (`roles.md` §Reviewer; the coordinator template's §Checks).
+1. Name the job, then the role whose **For** fits it in `roles.md`. Check that its **Started by**,
+   §Routing and §Terms allow it.
+2. Find its definition in the register: the roster's specialist for one domain, the `reviewer` for a
+   general review. A role with none starts with its brief.
+3. Write the brief by `roles.md` §Briefs, with each limit in words, not a rule's name: what it may
+   not touch or may only read, whose name it writes under. A limit set by the owner, the repository
+   or a refusal binds it too; the limits of your own role do not. Name a change by an exact verb. A
+   `reviewer` gets its perspective, its stance and only what the perspective's **Given** lists; this
+   host has no table of review sizes.
+4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
+   others rely on first says the job back and changes nothing: open its brief with that. Before you
+   answer, a fresh `reviewer` from the `goal` perspective checks it, given the say-back and the
+   owner's words, not your brief. A Runner says nothing back; a planner, a reviewer or an
+   adjudicator only where its brief asks. Where nobody can answer, the brief says to go on without
+   waiting for that answer, that this approves nothing and that every other order to stop still
+   holds, and you start the reviews it then owes (`nobody-can-answer` and `sweeps-when-unreviewed`,
+   in `components/behaviours/`).
+5. For the model to pass, what the brief says if it proves wrong, reading what comes back, and
+   removing anything on an agent's word, follow "How a Job Is Delegated" in
+   `templates/coordinator.md`, with yourself as the starter.
 
 ### Add or Change a Role
 
@@ -93,11 +102,15 @@ Practice change.
    to what PDR-144 decides, that the roles are defined in one file, is made by amending PDR-144.
 3. Update the register, then every template that instantiates the role, so none contradicts it.
    A new role needs a template only where seats in it are started as agents; otherwise its brief
-   is enough.
+   is enough. Make the same change in `.agent/ontologies/usage-events/roles.ttl`; `pnpm subagents:check`
+   refuses a role that stands in one list alone. Change its word in `context.jsonld`, beside that
+   file, too: `pnpm repo-validators:check` refuses a word that stands in one of the two alone.
 
 ### Add or Change an Agent Definition
 
-1. Write or edit the template under `templates/`, opening with its declaration.
+1. Write or edit the template under `templates/`, opening with its declaration. The declaration
+   says `node: template` and, as `role`, the role that the register gives the definition (for a
+   new one, the role you will give it there in step 2), in small letters; `pnpm subagents:check` refuses a missing or a wrong one.
 2. Add or correct its line in the register and in the README §Roster. For a reviewer dispatched
    by trigger (a general reviewer or domain specialist of the Roster), add its line to the
    catalogue in `.agent/memory/executive/invoke-code-experts.md`, and, where both Practice
@@ -108,16 +121,15 @@ Practice change.
    `agent-tools/src/validators/subagents/agent-definition-listings.ts`, and every other one gets
    its catalogue line.
 3. Never edit an adapter: `portability:check` refuses one that has drifted from its template.
-
-### Size a Review
-
-1. This host keeps no table of review sizes, so a review set of work has the three perspectives
-   `roles.md` §Checks names (`impact`, `built`, `goal`), a plain fix apart.
+4. Bind the definition in `agent-tools/src/validators/portability/component-bindings.ts`, which says
+   which definition carries which shared text. A text between marker lines is a copy: edit it in its
+   component, never in the template.
 
 ### Add a Perspective
 
 1. Write it under `components/perspectives/` in the four fields (Question, Standpoint, Given,
-   Aimed at), and list it in that folder's README.
+   Aimed at), and list it in that folder's README. Front matter at its head says
+   `node: perspective`, and nothing else; `pnpm subagents:check` refuses a file without it.
 2. No new definition is needed: the `reviewer` reads any perspective its brief names.
 
 ### Change Which Model a Tier Uses
@@ -134,5 +146,6 @@ Practice change.
 ### Retire a Definition
 
 1. Move the template to `archive/`, and remove its line from every place step 2 of "Add or Change
-   an Agent Definition" adds one, and every other reference to it in live guidance. `portability:check` reports its adapters as stale until
+   an Agent Definition" adds one, and every other reference to it in live guidance, its name in
+   `agent-tools/src/validators/portability/component-bindings.ts` among them. `portability:check` reports its adapters as stale until
    `portability:fix` is run.

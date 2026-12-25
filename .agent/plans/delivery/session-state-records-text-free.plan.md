@@ -2,7 +2,7 @@
 id: session-state-records-text-free
 node_type: delivery
 name: "Session-state records with no free text, owned by a session"
-overview: "Make heartbeats, claims, commit-queue entries and watcher files pure typed state owned by a session, with the state of work derived from git and GitHub, a retention that ends with the session, and the role and events ontologies held as structured data in the Practice's folders."
+overview: "Make heartbeats, claims and watcher files pure typed state owned by a session, with the state of work derived from git and GitHub, a retention that ends with the session, and the role and events ontologies held as structured data in the Practice's folders."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-12-21
+last_updated: 2026-12-25
 ---
 
 # Session-state records with no free text, owned by a session

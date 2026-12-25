@@ -92,6 +92,8 @@ spins Lamplight, as the identity table records.
 
 ## Participating agent identities (PDR-027, additive)
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | Herring holds Jetty | claude | claude-opus-4-8[1m] | a79071 | director #1 | 2026-06-30 | 2026-07-01 |

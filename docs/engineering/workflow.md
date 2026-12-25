@@ -13,7 +13,7 @@ Branch → TDD → Local Gates → Commit → Push → PR → CI → Review (whe
 
 ## 1. Create a Feature Branch
 
-Use conventional branch naming:
+Use conventional branch naming. An agent's session makes the branch in a linked worktree (`.agent/skills/set-up-worktree-lane/SKILL-CANONICAL.md`), never in the clone's primary checkout; a person in a clone of their own may switch there:
 
 ```bash
 git switch -c feat/your-feature-name
@@ -94,8 +94,8 @@ git commit -m "refactor: extract validation helper from tool executor"
 Common prefixes: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
 
 The pre-commit hook is light. It refuses a commit on a default branch, scans
-what is staged for secrets, checks formatting and Markdown in the staged
-files, and lints the workspaces changed since `HEAD`. The commit-msg hook
+what is staged for secrets, with git showing every file as text, checks formatting
+and Markdown in the staged files, and lints the workspaces changed since `HEAD`. The commit-msg hook
 refuses a message marked as a breaking change, then runs commitlint on the
 message.
 
@@ -107,6 +107,7 @@ the rule. Take the value out, stage the file again and commit again. Without
 
 The pre-push hook is full. On a push that sends commits it runs `gitleaks detect` over
 those commits, each two-parent merge's own changes included, to scan for secrets, then the review cost gate, then `pnpm check`.
+It refuses a merge of three or more parents, and names it: merge the branches one at a time.
 
 Without gitleaks the push is refused too, with the same message as at the commit.
 
@@ -208,7 +209,7 @@ PRs are merged to `main` after:
 
 When a feature branch has diverged significantly from `main` (100+ files
 changed on either side, 10+ conflicts in a dry-run merge), follow the
-[Pre-Merge Divergence Analysis](./pre-merge-analysis.md) guide before
+[Pre-Merge Divergence Analysis](../../.agent/reference/pre-merge-analysis.md) guide before
 attempting the merge. Standard conflict resolution misses type-system breaks,
 deleted-file cascades, and signature mismatches in auto-merged files.
 

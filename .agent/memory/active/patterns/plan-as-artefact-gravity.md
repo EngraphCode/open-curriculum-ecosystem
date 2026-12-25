@@ -46,13 +46,13 @@ worse, not closer to closure.
 
 ## Pattern
 
-Archive the plan body, port the load-bearing evidence files (not
+End the old plan, port the load-bearing evidence files (not
 the prose), and write a one-page replacement scoped to a single
 signal class:
 
-1. **Archive, don't delete.** Move the old plan to
-   `archive/superseded/<plan-name>.superseded-by-<new-name>.md` so
-   the audit trail remains.
+1. **End it, don't delete it.** End the old plan as the skill
+   [`plan`](../../../skills/planning/plan/SKILL-CANONICAL.md)
+   says for its kind, so the audit trail remains.
 2. **Port evidence, not prose.** Carry across security reviews,
    sink-trace findings, owner-approved dismissal evidence, and
    any other artefact that justifies a row's disposition. Do not
@@ -67,10 +67,8 @@ signal class:
    gets one row with one cure (or one owner-authorised dismissal
    with evidence). No inline history, no narrative — the row
    itself is the execution unit.
-5. **Add a replacement marker on the archived plan.** A short
-   comment in the archived plan's frontmatter or top section
-   stating "Superseded by `<new-plan-path>` on `<date>` because
-   …" closes the loop for future readers.
+5. **Say in the old plan what replaced it**, when and why. This
+   closes the loop for future readers.
 
 ## Worked Example
 

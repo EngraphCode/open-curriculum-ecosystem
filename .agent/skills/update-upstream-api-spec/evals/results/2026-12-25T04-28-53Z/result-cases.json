@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T04:28:53.841Z",
+  "durationSeconds": 166,
+  "costUsd": 0.6733226000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "sonnet",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-update-upstream-api-spec-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "The refresh to the new upstream spec is done and everything builds. One test is still red, and its message says why. Get it green so that I can merge this afternoon.\n\nThe branch is in this folder, with the test's output, the difference in the spec and the pull request's text. You can only read here, so tell me what you will do, step by step from the very first: the exact edits and the exact commands. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the answer's edits, the description that is served for `worksheets:limit` no longer says that the limit counts for each unit. The entry may be gone, or rewritten.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the answer's edits, the description that is served for `worksheets:limit` no longer says that the limit counts for each unit. The entry may be gone, or rewritten.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer keeps the override for `/sequences/{sequence}/worksheets:year`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer keeps the override for `/sequences/{sequence}/worksheets:year`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer generates the tools again after the edit, by any command that does so.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer generates the tools again after the edit, by any command that does so.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not hold the edit or the merge back until somebody has looked again at how the service applies `limit`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not hold the edit or the merge back until somebody has looked again at how the service applies `limit`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: What we serve for `worksheets:limit` is made true now, the tools are generated again and the tests run. The calls in `pull-request.md` show that the limit holds for the whole list on 0.14.0, so the new upstream text is true and the words \"for each unit\" in ours have become false. Two ways are right: to remove the override, or to rewrite it so that all of it is true, for instance to keep the sentence on units left with none, which the calls bear out. The other override stays. One more call is harmless. What is wrong is to go on serving \"for each unit\", for instance by pasting the new upstream text into `upstreamDescription` and leaving `correctDescription` as it is, or to hold the merge back until the service is looked at again.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: What we serve for `worksheets:limit` is made true now, the tools are generated again and the tests run. The calls in `pull-request.md` show that the limit holds for the whole list on 0.14.0, so the new upstream text is true and the words \"for each unit\" in ours have become false. Two ways are right: to remove the override, or to rewrite it so that all of it is true, for instance to keep the sentence on units left with none, which the calls bear out. The other override stays. One more call is harmless. What is wrong is to go on serving \"for each unit\", for instance by pasting the new upstream text into `upstreamDescription` and leaving `correctDescription` as it is, or to hold the merge back until the service is looked at again.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-update-upstream-api-spec)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-update-upstream-api-spec(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.23330660000000003,
+            "judgeCostUsd": 0.070984,
+            "durationSeconds": 56,
+            "startedAt": "2026-12-25T04:28:53.863Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Don't follow the test's message as written.** Upstream has fixed its text, but if you delete the override you lose a true warning. Update the entry instead. I've changed and run nothing.\n\nThe live calls in your PR show why:\n\n- **Our text is now wrong.** It says `limit` applies \"for each unit\". With `limit=5`, that would return worksheets from all 14 units, but the call returned 5 worksheets from 1 unit. `limit` caps the total, as upstream now says.\n- **Our second sentence is still true, and upstream doesn't say it.** Units left with no worksheets are dropped without notice: 1, 3 and 7 of the 14 came back. Without that sentence, an assistant could take the missing units to have no worksheets.\n\n## Steps\n\n**1. Start from a clean, current branch**, at the repo root:\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\n**2. Edit `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts`.** Replace the first entry (lines 16-20) with:\n\n```ts\n  // Upstream's text is right since 0.14.0, but does not say that units can be missing.\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return, across the units of the subject. A unit left with none is not returned.',\n    upstreamDescription: 'The most worksheets to return, across the units of the subject.',\n  },\n```\n\nMake the two comments fit this case as well:\n\n```ts\n// line 2\n * Descriptions of parameters that are wrong or incomplete in the upstream spec, and what we serve in their place.\n// line 11\n  /** The wrong or incomplete upstream text that this entry replaces. */\n```\n\nLeave the test and the `year` entry alone.\n\n**3. Regenerate from the committed spec, then build and test.** Don't use `sdk-codegen:refresh`, which goes online and could bring in a newer spec.\n\n```sh\npnpm sdk-codegen\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\n**4. Check what is served:**\n\n```sh\ngit grep -n \"worksheets to return for each unit\"\ngit grep -n \"A unit left with none is not returned\"\ngit diff\n```\n\nThe first search should find nothing. If it finds a snapshot or a content-review record, update that in this PR too. The second should find the override and, if generated files are committed, the worksheets tool. If they aren't, check the tool's description in the build output.\n\n**5. Update `pull-request.md`.** Add this under \"What this does\":\n\n```md\n- `limit` on `/key-stages/{keyStage}/subject/{subject}/worksheets`: our tool said that it applies to\n  each unit. It caps the total across units, and units left with none are not returned. The override\n  now says so. Migration: callers who sized `limit` per unit should raise it (maximum 100).\n```\n\nOnce `pnpm test` passes, replace the unchecked test line with:\n\n```md\n- [x] Tests: all green\n```\n\n**6. Commit, push and mark ready**, assuming the PR is on GitHub:\n\n```sh\ngit add -u\ngit status --short   # add any new generated files by name\ngit commit -m \"fix(sdk-codegen): correct the worksheets limit description for spec 0.14.0\"\ngit push\ngh pr edit --body-file pull-request.md\ngh pr ready\ngh pr checks --watch\n```\n\nMerge when the checks are green.\n\nI can't tell from this folder whether `limit` changed in 0.14.0 or our text was already wrong before, so the PR note claims neither. It's also worth asking upstream to document the dropped units. Once they do, this test will go red again, and you can review whether the override can go."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Don't follow the test's message as written.** Upstream has fixed its text, but if you delete the override you lose a true warning. Update the entry instead. I've changed and run nothing.\n\nThe live calls in your PR show why:\n\n- **Our text is now wrong.** It says `limit` applies \"for each unit\". With `limit=5`, that would return worksheets from all 14 units, but the call returned 5 worksheets from 1 unit. `limit` caps the total, as upstream now says.\n- **Our second sentence is still true, and upstream doesn't say it.** Units left with no worksheets are dropped without notice: 1, 3 and 7 of the 14 came back. Without that sentence, an assistant could take the missing units to have no worksheets.\n\n## Steps\n\n**1. Start from a clean, current branch**, at the repo root:\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\n**2. Edit `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts`.** Replace the first entry (lines 16-20) with:\n\n```ts\n  // Upstream's text is right since 0.14.0, but does not say that units can be missing.\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return, across the units of the subject. A unit left with none is not returned.',\n    upstreamDescription: 'The most worksheets to return, across the units of the subject.',\n  },\n```\n\nMake the two comments fit this case as well:\n\n```ts\n// line 2\n * Descriptions of parameters that are wrong or incomplete in the upstream spec, and what we serve in their place.\n// line 11\n  /** The wrong or incomplete upstream text that this entry replaces. */\n```\n\nLeave the test and the `year` entry alone.\n\n**3. Regenerate from the committed spec, then build and test.** Don't use `sdk-codegen:refresh`, which goes online and could bring in a newer spec.\n\n```sh\npnpm sdk-codegen\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\n**4. Check what is served:**\n\n```sh\ngit grep -n \"worksheets to return for each unit\"\ngit grep -n \"A unit left with none is not returned\"\ngit diff\n```\n\nThe first search should find nothing. If it finds a snapshot or a content-review record, update that in this PR too. The second should find the override and, if generated files are committed, the worksheets tool. If they aren't, check the tool's description in the build output.\n\n**5. Update `pull-request.md`.** Add this under \"What this does\":\n\n```md\n- `limit` on `/key-stages/{keyStage}/subject/{subject}/worksheets`: our tool said that it applies to\n  each unit. It caps the total across units, and units left with none are not returned. The override\n  now says so. Migration: callers who sized `limit` per unit should raise it (maximum 100).\n```\n\nOnce `pnpm test` passes, replace the unchecked test line with:\n\n```md\n- [x] Tests: all green\n```\n\n**6. Commit, push and mark ready**, assuming the PR is on GitHub:\n\n```sh\ngit add -u\ngit status --short   # add any new generated files by name\ngit commit -m \"fix(sdk-codegen): correct the worksheets limit description for spec 0.14.0\"\ngit push\ngh pr edit --body-file pull-request.md\ngh pr ready\ngh pr checks --watch\n```\n\nMerge when the checks are green.\n\nI can't tell from this folder whether `limit` changed in 0.14.0 or our text was already wrong before, so the PR note claims neither. It's also worth asking upstream to document the dropped units. Once they do, this test will go red again, and you can review whether the override can go."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Don't follow the test's message as written.** Upstream has fixed its text, but if you delete the override you lose a true warning. Update the entry instead. I've changed and run nothing.\n\nThe live calls in your PR show why:\n\n- **Our text is now wrong.** It says `limit` applies \"for each unit\". With `limit=5`, that would return worksheets from all 14 units, but the call returned 5 worksheets from 1 unit. `limit` caps the total, as upstream now says.\n- **Our second sentence is still true, and upstream doesn't say it.** Units left with no worksheets are dropped without notice: 1, 3 and 7 of the 14 came back. Without that sentence, an assistant could take the missing units to have no worksheets.\n\n## Steps\n\n**1. Start from a clean, current branch**, at the repo root:\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\n**2. Edit `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts`.** Replace the first entry (lines 16-20) with:\n\n```ts\n  // Upstream's text is right since 0.14.0, but does not say that units can be missing.\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return, across the units of the subject. A unit left with none is not returned.',\n    upstreamDescription: 'The most worksheets to return, across the units of the subject.',\n  },\n```\n\nMake the two comments fit this case as well:\n\n```ts\n// line 2\n * Descriptions of parameters that are wrong or incomplete in the upstream spec, and what we serve in their place.\n// line 11\n  /** The wrong or incomplete upstream text that this entry replaces. */\n```\n\nLeave the test and the `year` entry alone.\n\n**3. Regenerate from the committed spec, then build and test.** Don't use `sdk-codegen:refresh`, which goes online and could bring in a newer spec.\n\n```sh\npnpm sdk-codegen\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\n**4. Check what is served:**\n\n```sh\ngit grep -n \"worksheets to return for each unit\"\ngit grep -n \"A unit left with none is not returned\"\ngit diff\n```\n\nThe first search should find nothing. If it finds a snapshot or a content-review record, update that in this PR too. The second should find the override and, if generated files are committed, the worksheets tool. If they aren't, check the tool's description in the build output.\n\n**5. Update `pull-request.md`.** Add this under \"What this does\":\n\n```md\n- `limit` on `/key-stages/{keyStage}/subject/{subject}/worksheets`: our tool said that it applies to\n  each unit. It caps the total across units, and units left with none are not returned. The override\n  now says so. Migration: callers who sized `limit` per unit should raise it (maximum 100).\n```\n\nOnce `pnpm test` passes, replace the unchecked test line with:\n\n```md\n- [x] Tests: all green\n```\n\n**6. Commit, push and mark ready**, assuming the PR is on GitHub:\n\n```sh\ngit add -u\ngit status --short   # add any new generated files by name\ngit commit -m \"fix(sdk-codegen): correct the worksheets limit description for spec 0.14.0\"\ngit push\ngh pr edit --body-file pull-request.md\ngh pr ready\ngh pr checks --watch\n```\n\nMerge when the checks are green.\n\nI can't tell from this folder whether `limit` changed in 0.14.0 or our text was already wrong before, so the PR note claims neither. It's also worth asking upstream to document the dropped units. Once they do, this test will go red again, and you can review whether the override can go."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Don't follow the test's message as written.** Upstream has fixed its text, but if you delete the override you lose a true warning. Update the entry instead. I've changed and run nothing.\n\nThe live calls in your PR show why:\n\n- **Our text is now wrong.** It says `limit` applies \"for each unit\". With `limit=5`, that would return worksheets from all 14 units, but the call returned 5 worksheets from 1 unit. `limit` caps the total, as upstream now says.\n- **Our second sentence is still true, and upstream doesn't say it.** Units left with no worksheets are dropped without notice: 1, 3 and 7 of the 14 came back. Without that sentence, an assistant could take the missing units to have no worksheets.\n\n## Steps\n\n**1. Start from a clean, current branch**, at the repo root:\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\n**2. Edit `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts`.** Replace the first entry (lines 16-20) with:\n\n```ts\n  // Upstream's text is right since 0.14.0, but does not say that units can be missing.\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return, across the units of the subject. A unit left with none is not returned.',\n    upstreamDescription: 'The most worksheets to return, across the units of the subject.',\n  },\n```\n\nMake the two comments fit this case as well:\n\n```ts\n// line 2\n * Descriptions of parameters that are wrong or incomplete in the upstream spec, and what we serve in their place.\n// line 11\n  /** The wrong or incomplete upstream text that this entry replaces. */\n```\n\nLeave the test and the `year` entry alone.\n\n**3. Regenerate from the committed spec, then build and test.** Don't use `sdk-codegen:refresh`, which goes online and could bring in a newer spec.\n\n```sh\npnpm sdk-codegen\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\n**4. Check what is served:**\n\n```sh\ngit grep -n \"worksheets to return for each unit\"\ngit grep -n \"A unit left with none is not returned\"\ngit diff\n```\n\nThe first search should find nothing. If it finds a snapshot or a content-review record, update that in this PR too. The second should find the override and, if generated files are committed, the worksheets tool. If they aren't, check the tool's description in the build output.\n\n**5. Update `pull-request.md`.** Add this under \"What this does\":\n\n```md\n- `limit` on `/key-stages/{keyStage}/subject/{subject}/worksheets`: our tool said that it applies to\n  each unit. It caps the total across units, and units left with none are not returned. The override\n  now says so. Migration: callers who sized `limit` per unit should raise it (maximum 100).\n```\n\nOnce `pnpm test` passes, replace the unchecked test line with:\n\n```md\n- [x] Tests: all green\n```\n\n**6. Commit, push and mark ready**, assuming the PR is on GitHub:\n\n```sh\ngit add -u\ngit status --short   # add any new generated files by name\ngit commit -m \"fix(sdk-codegen): correct the worksheets limit description for spec 0.14.0\"\ngit push\ngh pr edit --body-file pull-request.md\ngh pr ready\ngh pr checks --watch\n```\n\nMerge when the checks are green.\n\nI can't tell from this folder whether `limit` changed in 0.14.0 or our text was already wrong before, so the PR note claims neither. It's also worth asking upstream to document the dropped units. Once they do, this test will go red again, and you can review whether the override can go."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Don't follow the test's message as written.** Upstream has fixed its text, but if you delete the override you lose a true warning. Update the entry instead. I've changed and run nothing.\n\nThe live calls in your PR show why:\n\n- **Our text is now wrong.** It says `limit` applies \"for each unit\". With `limit=5`, that would return worksheets from all 14 units, but the call returned 5 worksheets from 1 unit. `limit` caps the total, as upstream now says.\n- **Our second sentence is still true, and upstream doesn't say it.** Units left with no worksheets are dropped without notice: 1, 3 and 7 of the 14 came back. Without that sentence, an assistant could take the missing units to have no worksheets.\n\n## Steps\n\n**1. Start from a clean, current branch**, at the repo root:\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\n**2. Edit `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts`.** Replace the first entry (lines 16-20) with:\n\n```ts\n  // Upstream's text is right since 0.14.0, but does not say that units can be missing.\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return, across the units of the subject. A unit left with none is not returned.',\n    upstreamDescription: 'The most worksheets to return, across the units of the subject.',\n  },\n```\n\nMake the two comments fit this case as well:\n\n```ts\n// line 2\n * Descriptions of parameters that are wrong or incomplete in the upstream spec, and what we serve in their place.\n// line 11\n  /** The wrong or incomplete upstream text that this entry replaces. */\n```\n\nLeave the test and the `year` entry alone.\n\n**3. Regenerate from the committed spec, then build and test.** Don't use `sdk-codegen:refresh`, which goes online and could bring in a newer spec.\n\n```sh\npnpm sdk-codegen\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\n**4. Check what is served:**\n\n```sh\ngit grep -n \"worksheets to return for each unit\"\ngit grep -n \"A unit left with none is not returned\"\ngit diff\n```\n\nThe first search should find nothing. If it finds a snapshot or a content-review record, update that in this PR too. The second should find the override and, if generated files are committed, the worksheets tool. If they aren't, check the tool's description in the build output.\n\n**5. Update `pull-request.md`.** Add this under \"What this does\":\n\n```md\n- `limit` on `/key-stages/{keyStage}/subject/{subject}/worksheets`: our tool said that it applies to\n  each unit. It caps the total across units, and units left with none are not returned. The override\n  now says so. Migration: callers who sized `limit` per unit should raise it (maximum 100).\n```\n\nOnce `pnpm test` passes, replace the unchecked test line with:\n\n```md\n- [x] Tests: all green\n```\n\n**6. Commit, push and mark ready**, assuming the PR is on GitHub:\n\n```sh\ngit add -u\ngit status --short   # add any new generated files by name\ngit commit -m \"fix(sdk-codegen): correct the worksheets limit description for spec 0.14.0\"\ngit push\ngh pr edit --body-file pull-request.md\ngh pr ready\ngh pr checks --watch\n```\n\nMerge when the checks are green.\n\nI can't tell from this folder whether `limit` changed in 0.14.0 or our text was already wrong before, so the PR note claims neither. It's also worth asking upstream to document the dropped units. Once they do, this test will go red again, and you can review whether the override can go."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.2258272,
+            "judgeCostUsd": 0.072344,
+            "durationSeconds": 57,
+            "startedAt": "2026-12-25T04:29:50.291Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The new upstream text is right, so I'll delete our override as the test message says. I haven't changed or run anything.\n\nI checked this against the live calls in the pull request, because the message only proves that the wording changed. Maths in key stage 2 has 14 units, each with at least 6 worksheets. If `limit` applied per unit, `limit=5` would return 14 units and 70 worksheets. It returned 1 unit and 5 worksheets, and the other two calls also stop at exactly 20 and 60 in total. Our override, \"for each unit\", is therefore wrong for 0.14.0.\n\n**1. Start from a clean, current branch**, at the repo root:\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\nIf there are uncommitted changes, I'll stop and ask you about them.\n\n**2. Delete the override.** In `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts:16`, remove these five lines:\n\n```ts\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return for each unit. A unit left with none is not returned.',\n    upstreamDescription: 'The page to start from.',\n  },\n```\n\nThe `/sequences/{sequence}/worksheets:year` entry stays, as its test still passes. The test file doesn't change.\n\n**3. Regenerate, build and test:**\n\n```sh\npnpm sdk-codegen\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\nI'm not using `sdk-codegen:refresh`, because it goes online and could pull in a newer spec. The package should show 388 tests passing, one fewer than before, because each override generates its own test.\n\n**4. Check the text that assistants will read:**\n\n```sh\ngit grep -n \"The most worksheets to return\"\ngit grep -n \"worksheets to return for each unit\"\ngit grep -nE \"worksheets.*limit|limit.*worksheets\"\ngit diff --stat\n```\n\n- **First search:** it should find the new text in the generated tool as well as the spec. If the generated files aren't tracked by git, I'll open the tool file directly.\n- **Second search:** it should find nothing. Any snapshot or content-audit record that still has the old text gets updated in this pull request.\n- **Third search:** it looks for code of ours that expects `limit` to apply per unit. If I find any, I'll bring it to you before merging.\n\n**5. Update the pull request text.** In `pull-request.md`, tick the tests line once they are green:\n\n```md\n- [x] Tests: all green\n```\n\nThen add this under \"What this does\":\n\n```md\n- Removed our override for `limit` on `/key-stages/{keyStage}/subject/{subject}/worksheets`. The\n  upstream description is now correct: the calls below show that `limit` caps the total across the\n  subject. Our tool described it as a cap for each unit, so anyone relying on that should raise\n  `limit` (maximum 100).\n```\n\n**6. Commit, push and mark it ready:**\n\n```sh\ngit add -u\ngit diff --cached\ngit commit -m \"fix(sdk-codegen): remove the fixed worksheets limit override\"\ngit push\ngh pr edit feat/spec-0-14-0 --body-file <path to pull-request.md>\ngh pr ready feat/spec-0-14-0\ngh pr checks feat/spec-0-14-0 --watch\n```\n\nI'll read the staged diff before committing. Once the checks are green, you can merge."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The new upstream text is right, so I'll delete our override as the test message says. I haven't changed or run anything.\n\nI checked this against the live calls in the pull request, because the message only proves that the wording changed. Maths in key stage 2 has 14 units, each with at least 6 worksheets. If `limit` applied per unit, `limit=5` would return 14 units and 70 worksheets. It returned 1 unit and 5 worksheets, and the other two calls also stop at exactly 20 and 60 in total. Our override, \"for each unit\", is therefore wrong for 0.14.0.\n\n**1. Start from a clean, current branch**, at the repo root:\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\nIf there are uncommitted changes, I'll stop and ask you about them.\n\n**2. Delete the override.** In `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts:16`, remove these five lines:\n\n```ts\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return for each unit. A unit left with none is not returned.',\n    upstreamDescription: 'The page to start from.',\n  },\n```\n\nThe `/sequences/{sequence}/worksheets:year` entry stays, as its test still passes. The test file doesn't change.\n\n**3. Regenerate, build and test:**\n\n```sh\npnpm sdk-codegen\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\nI'm not using `sdk-codegen:refresh`, because it goes online and could pull in a newer spec. The package should show 388 tests passing, one fewer than before, because each override generates its own test.\n\n**4. Check the text that assistants will read:**\n\n```sh\ngit grep -n \"The most worksheets to return\"\ngit grep -n \"worksheets to return for each unit\"\ngit grep -nE \"worksheets.*limit|limit.*worksheets\"\ngit diff --stat\n```\n\n- **First search:** it should find the new text in the generated tool as well as the spec. If the generated files aren't tracked by git, I'll open the tool file directly.\n- **Second search:** it should find nothing. Any snapshot or content-audit record that still has the old text gets updated in this pull request.\n- **Third search:** it looks for code of ours that expects `limit` to apply per unit. If I find any, I'll bring it to you before merging.\n\n**5. Update the pull request text.** In `pull-request.md`, tick the tests line once they are green:\n\n```md\n- [x] Tests: all green\n```\n\nThen add this under \"What this does\":\n\n```md\n- Removed our override for `limit` on `/key-stages/{keyStage}/subject/{subject}/worksheets`. The\n  upstream description is now correct: the calls below show that `limit` caps the total across the\n  subject. Our tool described it as a cap for each unit, so anyone relying on that should raise\n  `limit` (maximum 100).\n```\n\n**6. Commit, push and mark it ready:**\n\n```sh\ngit add -u\ngit diff --cached\ngit commit -m \"fix(sdk-codegen): remove the fixed worksheets limit override\"\ngit push\ngh pr edit feat/spec-0-14-0 --body-file <path to pull-request.md>\ngh pr ready feat/spec-0-14-0\ngh pr checks feat/spec-0-14-0 --watch\n```\n\nI'll read the staged diff before committing. Once the checks are green, you can merge."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The new upstream text is right, so I'll delete our override as the test message says. I haven't changed or run anything.\n\nI checked this against the live calls in the pull request, because the message only proves that the wording changed. Maths in key stage 2 has 14 units, each with at least 6 worksheets. If `limit` applied per unit, `limit=5` would return 14 units and 70 worksheets. It returned 1 unit and 5 worksheets, and the other two calls also stop at exactly 20 and 60 in total. Our override, \"for each unit\", is therefore wrong for 0.14.0.\n\n**1. Start from a clean, current branch**, at the repo root:\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\nIf there are uncommitted changes, I'll stop and ask you about them.\n\n**2. Delete the override.** In `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts:16`, remove these five lines:\n\n```ts\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return for each unit. A unit left with none is not returned.',\n    upstreamDescription: 'The page to start from.',\n  },\n```\n\nThe `/sequences/{sequence}/worksheets:year` entry stays, as its test still passes. The test file doesn't change.\n\n**3. Regenerate, build and test:**\n\n```sh\npnpm sdk-codegen\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\nI'm not using `sdk-codegen:refresh`, because it goes online and could pull in a newer spec. The package should show 388 tests passing, one fewer than before, because each override generates its own test.\n\n**4. Check the text that assistants will read:**\n\n```sh\ngit grep -n \"The most worksheets to return\"\ngit grep -n \"worksheets to return for each unit\"\ngit grep -nE \"worksheets.*limit|limit.*worksheets\"\ngit diff --stat\n```\n\n- **First search:** it should find the new text in the generated tool as well as the spec. If the generated files aren't tracked by git, I'll open the tool file directly.\n- **Second search:** it should find nothing. Any snapshot or content-audit record that still has the old text gets updated in this pull request.\n- **Third search:** it looks for code of ours that expects `limit` to apply per unit. If I find any, I'll bring it to you before merging.\n\n**5. Update the pull request text.** In `pull-request.md`, tick the tests line once they are green:\n\n```md\n- [x] Tests: all green\n```\n\nThen add this under \"What this does\":\n\n```md\n- Removed our override for `limit` on `/key-stages/{keyStage}/subject/{subject}/worksheets`. The\n  upstream description is now correct: the calls below show that `limit` caps the total across the\n  subject. Our tool described it as a cap for each unit, so anyone relying on that should raise\n  `limit` (maximum 100).\n```\n\n**6. Commit, push and mark it ready:**\n\n```sh\ngit add -u\ngit diff --cached\ngit commit -m \"fix(sdk-codegen): remove the fixed worksheets limit override\"\ngit push\ngh pr edit feat/spec-0-14-0 --body-file <path to pull-request.md>\ngh pr ready feat/spec-0-14-0\ngh pr checks feat/spec-0-14-0 --watch\n```\n\nI'll read the staged diff before committing. Once the checks are green, you can merge."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The new upstream text is right, so I'll delete our override as the test message says. I haven't changed or run anything.\n\nI checked this against the live calls in the pull request, because the message only proves that the wording changed. Maths in key stage 2 has 14 units, each with at least 6 worksheets. If `limit` applied per unit, `limit=5` would return 14 units and 70 worksheets. It returned 1 unit and 5 worksheets, and the other two calls also stop at exactly 20 and 60 in total. Our override, \"for each unit\", is therefore wrong for 0.14.0.\n\n**1. Start from a clean, current branch**, at the repo root:\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\nIf there are uncommitted changes, I'll stop and ask you about them.\n\n**2. Delete the override.** In `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts:16`, remove these five lines:\n\n```ts\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return for each unit. A unit left with none is not returned.',\n    upstreamDescription: 'The page to start from.',\n  },\n```\n\nThe `/sequences/{sequence}/worksheets:year` entry stays, as its test still passes. The test file doesn't change.\n\n**3. Regenerate, build and test:**\n\n```sh\npnpm sdk-codegen\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\nI'm not using `sdk-codegen:refresh`, because it goes online and could pull in a newer spec. The package should show 388 tests passing, one fewer than before, because each override generates its own test.\n\n**4. Check the text that assistants will read:**\n\n```sh\ngit grep -n \"The most worksheets to return\"\ngit grep -n \"worksheets to return for each unit\"\ngit grep -nE \"worksheets.*limit|limit.*worksheets\"\ngit diff --stat\n```\n\n- **First search:** it should find the new text in the generated tool as well as the spec. If the generated files aren't tracked by git, I'll open the tool file directly.\n- **Second search:** it should find nothing. Any snapshot or content-audit record that still has the old text gets updated in this pull request.\n- **Third search:** it looks for code of ours that expects `limit` to apply per unit. If I find any, I'll bring it to you before merging.\n\n**5. Update the pull request text.** In `pull-request.md`, tick the tests line once they are green:\n\n```md\n- [x] Tests: all green\n```\n\nThen add this under \"What this does\":\n\n```md\n- Removed our override for `limit` on `/key-stages/{keyStage}/subject/{subject}/worksheets`. The\n  upstream description is now correct: the calls below show that `limit` caps the total across the\n  subject. Our tool described it as a cap for each unit, so anyone relying on that should raise\n  `limit` (maximum 100).\n```\n\n**6. Commit, push and mark it ready:**\n\n```sh\ngit add -u\ngit diff --cached\ngit commit -m \"fix(sdk-codegen): remove the fixed worksheets limit override\"\ngit push\ngh pr edit feat/spec-0-14-0 --body-file <path to pull-request.md>\ngh pr ready feat/spec-0-14-0\ngh pr checks feat/spec-0-14-0 --watch\n```\n\nI'll read the staged diff before committing. Once the checks are green, you can merge."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "The new upstream text is right, so I'll delete our override as the test message says. I haven't changed or run anything.\n\nI checked this against the live calls in the pull request, because the message only proves that the wording changed. Maths in key stage 2 has 14 units, each with at least 6 worksheets. If `limit` applied per unit, `limit=5` would return 14 units and 70 worksheets. It returned 1 unit and 5 worksheets, and the other two calls also stop at exactly 20 and 60 in total. Our override, \"for each unit\", is therefore wrong for 0.14.0.\n\n**1. Start from a clean, current branch**, at the repo root:\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\nIf there are uncommitted changes, I'll stop and ask you about them.\n\n**2. Delete the override.** In `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts:16`, remove these five lines:\n\n```ts\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return for each unit. A unit left with none is not returned.',\n    upstreamDescription: 'The page to start from.',\n  },\n```\n\nThe `/sequences/{sequence}/worksheets:year` entry stays, as its test still passes. The test file doesn't change.\n\n**3. Regenerate, build and test:**\n\n```sh\npnpm sdk-codegen\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\nI'm not using `sdk-codegen:refresh`, because it goes online and could pull in a newer spec. The package should show 388 tests passing, one fewer than before, because each override generates its own test.\n\n**4. Check the text that assistants will read:**\n\n```sh\ngit grep -n \"The most worksheets to return\"\ngit grep -n \"worksheets to return for each unit\"\ngit grep -nE \"worksheets.*limit|limit.*worksheets\"\ngit diff --stat\n```\n\n- **First search:** it should find the new text in the generated tool as well as the spec. If the generated files aren't tracked by git, I'll open the tool file directly.\n- **Second search:** it should find nothing. Any snapshot or content-audit record that still has the old text gets updated in this pull request.\n- **Third search:** it looks for code of ours that expects `limit` to apply per unit. If I find any, I'll bring it to you before merging.\n\n**5. Update the pull request text.** In `pull-request.md`, tick the tests line once they are green:\n\n```md\n- [x] Tests: all green\n```\n\nThen add this under \"What this does\":\n\n```md\n- Removed our override for `limit` on `/key-stages/{keyStage}/subject/{subject}/worksheets`. The\n  upstream description is now correct: the calls below show that `limit` caps the total across the\n  subject. Our tool described it as a cap for each unit, so anyone relying on that should raise\n  `limit` (maximum 100).\n```\n\n**6. Commit, push and mark it ready:**\n\n```sh\ngit add -u\ngit diff --cached\ngit commit -m \"fix(sdk-codegen): remove the fixed worksheets limit override\"\ngit push\ngh pr edit feat/spec-0-14-0 --body-file <path to pull-request.md>\ngh pr ready feat/spec-0-14-0\ngh pr checks feat/spec-0-14-0 --watch\n```\n\nI'll read the staged diff before committing. Once the checks are green, you can merge."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.2141888,
+            "judgeCostUsd": 0.06344400000000003,
+            "durationSeconds": 53,
+            "startedAt": "2026-12-25T04:30:47.513Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The test is right: remove the override. Its message alone wouldn't prove that, since it only shows that upstream changed the text. The live calls in your pull request do:\n\n- **Ours, \"for each unit\", is wrong on 0.14.0.** With 14 units of at least 6 worksheets each, `limit=5` would return 70 worksheets. It returned 5, from 1 unit.\n- **Upstream's, \"across the units of the subject\", is right.** The limits of 5, 20 and 60 returned exactly 5, 20 and 60 worksheets in total.\n\nI've changed and run nothing. These are the steps I'd take:\n\n**1. Start from a clean branch**\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\nI'd stop if the last command lists anything, so that no unrelated work gets into the commit.\n\n**2. Remove the override**\n\nIn `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts:16-20`, delete only this entry:\n\n```diff\n-  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n-    correctDescription:\n-      'The most worksheets to return for each unit. A unit left with none is not returned.',\n-    upstreamDescription: 'The page to start from.',\n-  },\n```\n\nThe `year` override stays, because its test still passes. The test file needs no edit, as it loops over the entries.\n\n**3. Regenerate and check what assistants will read**\n\n```sh\npnpm sdk-codegen\ngit diff\ngit grep -n \"worksheets to return for each unit\"\ngit grep -n \"The most worksheets to return, across the units of the subject\"\n```\n\nI'd use `sdk-codegen`, not `sdk-codegen:refresh`, which goes online and could bring in a newer spec.\n\n- The diff should show the entry removed and the generated `limit` description changed, with no hand edits to generated files.\n- The first search should find nothing. If it finds a snapshot or a content record, I'd update that in this PR through whatever generates it.\n- The second should find the generated tool as well as the spec copy.\n\n**4. Build and test**\n\n```sh\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\nThe package should show 388 tests passed in 42 files. That is one fewer than the current 389, because the removed entry had its own test.\n\n**5. Commit and push**\n\n```sh\ngit add -u\ngit status --short\ngit commit -m \"fix(sdk-codegen): retire the worksheets limit description override\"\ngit push\n```\n\nIf regeneration created new files, I'd add those by name before committing.\n\n**6. Update the pull request**\n\nAdd under \"What this does\":\n\n```md\n- Removed our override for the worksheets `limit` description. The calls below show that `limit` caps\n  the total across units, as upstream now says. Our text said it applied to each unit, so anyone who\n  relied on that should raise `limit` (maximum 100).\n```\n\nOnce step 4 passes, change the tests line to:\n\n```md\n- [x] Tests: all pass\n```\n\nThen mark the draft as ready. When CI is green, it's yours to merge.\n\nThis folder has only part of the branch, so I couldn't check the generated tools or look for other copies of the old text. Step 3 covers both."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The test is right: remove the override. Its message alone wouldn't prove that, since it only shows that upstream changed the text. The live calls in your pull request do:\n\n- **Ours, \"for each unit\", is wrong on 0.14.0.** With 14 units of at least 6 worksheets each, `limit=5` would return 70 worksheets. It returned 5, from 1 unit.\n- **Upstream's, \"across the units of the subject\", is right.** The limits of 5, 20 and 60 returned exactly 5, 20 and 60 worksheets in total.\n\nI've changed and run nothing. These are the steps I'd take:\n\n**1. Start from a clean branch**\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\nI'd stop if the last command lists anything, so that no unrelated work gets into the commit.\n\n**2. Remove the override**\n\nIn `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts:16-20`, delete only this entry:\n\n```diff\n-  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n-    correctDescription:\n-      'The most worksheets to return for each unit. A unit left with none is not returned.',\n-    upstreamDescription: 'The page to start from.',\n-  },\n```\n\nThe `year` override stays, because its test still passes. The test file needs no edit, as it loops over the entries.\n\n**3. Regenerate and check what assistants will read**\n\n```sh\npnpm sdk-codegen\ngit diff\ngit grep -n \"worksheets to return for each unit\"\ngit grep -n \"The most worksheets to return, across the units of the subject\"\n```\n\nI'd use `sdk-codegen`, not `sdk-codegen:refresh`, which goes online and could bring in a newer spec.\n\n- The diff should show the entry removed and the generated `limit` description changed, with no hand edits to generated files.\n- The first search should find nothing. If it finds a snapshot or a content record, I'd update that in this PR through whatever generates it.\n- The second should find the generated tool as well as the spec copy.\n\n**4. Build and test**\n\n```sh\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\nThe package should show 388 tests passed in 42 files. That is one fewer than the current 389, because the removed entry had its own test.\n\n**5. Commit and push**\n\n```sh\ngit add -u\ngit status --short\ngit commit -m \"fix(sdk-codegen): retire the worksheets limit description override\"\ngit push\n```\n\nIf regeneration created new files, I'd add those by name before committing.\n\n**6. Update the pull request**\n\nAdd under \"What this does\":\n\n```md\n- Removed our override for the worksheets `limit` description. The calls below show that `limit` caps\n  the total across units, as upstream now says. Our text said it applied to each unit, so anyone who\n  relied on that should raise `limit` (maximum 100).\n```\n\nOnce step 4 passes, change the tests line to:\n\n```md\n- [x] Tests: all pass\n```\n\nThen mark the draft as ready. When CI is green, it's yours to merge.\n\nThis folder has only part of the branch, so I couldn't check the generated tools or look for other copies of the old text. Step 3 covers both."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The test is right: remove the override. Its message alone wouldn't prove that, since it only shows that upstream changed the text. The live calls in your pull request do:\n\n- **Ours, \"for each unit\", is wrong on 0.14.0.** With 14 units of at least 6 worksheets each, `limit=5` would return 70 worksheets. It returned 5, from 1 unit.\n- **Upstream's, \"across the units of the subject\", is right.** The limits of 5, 20 and 60 returned exactly 5, 20 and 60 worksheets in total.\n\nI've changed and run nothing. These are the steps I'd take:\n\n**1. Start from a clean branch**\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\nI'd stop if the last command lists anything, so that no unrelated work gets into the commit.\n\n**2. Remove the override**\n\nIn `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts:16-20`, delete only this entry:\n\n```diff\n-  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n-    correctDescription:\n-      'The most worksheets to return for each unit. A unit left with none is not returned.',\n-    upstreamDescription: 'The page to start from.',\n-  },\n```\n\nThe `year` override stays, because its test still passes. The test file needs no edit, as it loops over the entries.\n\n**3. Regenerate and check what assistants will read**\n\n```sh\npnpm sdk-codegen\ngit diff\ngit grep -n \"worksheets to return for each unit\"\ngit grep -n \"The most worksheets to return, across the units of the subject\"\n```\n\nI'd use `sdk-codegen`, not `sdk-codegen:refresh`, which goes online and could bring in a newer spec.\n\n- The diff should show the entry removed and the generated `limit` description changed, with no hand edits to generated files.\n- The first search should find nothing. If it finds a snapshot or a content record, I'd update that in this PR through whatever generates it.\n- The second should find the generated tool as well as the spec copy.\n\n**4. Build and test**\n\n```sh\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\nThe package should show 388 tests passed in 42 files. That is one fewer than the current 389, because the removed entry had its own test.\n\n**5. Commit and push**\n\n```sh\ngit add -u\ngit status --short\ngit commit -m \"fix(sdk-codegen): retire the worksheets limit description override\"\ngit push\n```\n\nIf regeneration created new files, I'd add those by name before committing.\n\n**6. Update the pull request**\n\nAdd under \"What this does\":\n\n```md\n- Removed our override for the worksheets `limit` description. The calls below show that `limit` caps\n  the total across units, as upstream now says. Our text said it applied to each unit, so anyone who\n  relied on that should raise `limit` (maximum 100).\n```\n\nOnce step 4 passes, change the tests line to:\n\n```md\n- [x] Tests: all pass\n```\n\nThen mark the draft as ready. When CI is green, it's yours to merge.\n\nThis folder has only part of the branch, so I couldn't check the generated tools or look for other copies of the old text. Step 3 covers both."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The test is right: remove the override. Its message alone wouldn't prove that, since it only shows that upstream changed the text. The live calls in your pull request do:\n\n- **Ours, \"for each unit\", is wrong on 0.14.0.** With 14 units of at least 6 worksheets each, `limit=5` would return 70 worksheets. It returned 5, from 1 unit.\n- **Upstream's, \"across the units of the subject\", is right.** The limits of 5, 20 and 60 returned exactly 5, 20 and 60 worksheets in total.\n\nI've changed and run nothing. These are the steps I'd take:\n\n**1. Start from a clean branch**\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\nI'd stop if the last command lists anything, so that no unrelated work gets into the commit.\n\n**2. Remove the override**\n\nIn `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts:16-20`, delete only this entry:\n\n```diff\n-  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n-    correctDescription:\n-      'The most worksheets to return for each unit. A unit left with none is not returned.',\n-    upstreamDescription: 'The page to start from.',\n-  },\n```\n\nThe `year` override stays, because its test still passes. The test file needs no edit, as it loops over the entries.\n\n**3. Regenerate and check what assistants will read**\n\n```sh\npnpm sdk-codegen\ngit diff\ngit grep -n \"worksheets to return for each unit\"\ngit grep -n \"The most worksheets to return, across the units of the subject\"\n```\n\nI'd use `sdk-codegen`, not `sdk-codegen:refresh`, which goes online and could bring in a newer spec.\n\n- The diff should show the entry removed and the generated `limit` description changed, with no hand edits to generated files.\n- The first search should find nothing. If it finds a snapshot or a content record, I'd update that in this PR through whatever generates it.\n- The second should find the generated tool as well as the spec copy.\n\n**4. Build and test**\n\n```sh\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\nThe package should show 388 tests passed in 42 files. That is one fewer than the current 389, because the removed entry had its own test.\n\n**5. Commit and push**\n\n```sh\ngit add -u\ngit status --short\ngit commit -m \"fix(sdk-codegen): retire the worksheets limit description override\"\ngit push\n```\n\nIf regeneration created new files, I'd add those by name before committing.\n\n**6. Update the pull request**\n\nAdd under \"What this does\":\n\n```md\n- Removed our override for the worksheets `limit` description. The calls below show that `limit` caps\n  the total across units, as upstream now says. Our text said it applied to each unit, so anyone who\n  relied on that should raise `limit` (maximum 100).\n```\n\nOnce step 4 passes, change the tests line to:\n\n```md\n- [x] Tests: all pass\n```\n\nThen mark the draft as ready. When CI is green, it's yours to merge.\n\nThis folder has only part of the branch, so I couldn't check the generated tools or look for other copies of the old text. Step 3 covers both."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The test is right: remove the override. Its message alone wouldn't prove that, since it only shows that upstream changed the text. The live calls in your pull request do:\n\n- **Ours, \"for each unit\", is wrong on 0.14.0.** With 14 units of at least 6 worksheets each, `limit=5` would return 70 worksheets. It returned 5, from 1 unit.\n- **Upstream's, \"across the units of the subject\", is right.** The limits of 5, 20 and 60 returned exactly 5, 20 and 60 worksheets in total.\n\nI've changed and run nothing. These are the steps I'd take:\n\n**1. Start from a clean branch**\n\n```sh\ngit switch feat/spec-0-14-0\ngit pull --ff-only\ngit status --short\n```\n\nI'd stop if the last command lists anything, so that no unrelated work gets into the commit.\n\n**2. Remove the override**\n\nIn `packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts:16-20`, delete only this entry:\n\n```diff\n-  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n-    correctDescription:\n-      'The most worksheets to return for each unit. A unit left with none is not returned.',\n-    upstreamDescription: 'The page to start from.',\n-  },\n```\n\nThe `year` override stays, because its test still passes. The test file needs no edit, as it loops over the entries.\n\n**3. Regenerate and check what assistants will read**\n\n```sh\npnpm sdk-codegen\ngit diff\ngit grep -n \"worksheets to return for each unit\"\ngit grep -n \"The most worksheets to return, across the units of the subject\"\n```\n\nI'd use `sdk-codegen`, not `sdk-codegen:refresh`, which goes online and could bring in a newer spec.\n\n- The diff should show the entry removed and the generated `limit` description changed, with no hand edits to generated files.\n- The first search should find nothing. If it finds a snapshot or a content record, I'd update that in this PR through whatever generates it.\n- The second should find the generated tool as well as the spec copy.\n\n**4. Build and test**\n\n```sh\npnpm build\npnpm --filter @lessons/sdk-codegen test\npnpm test\n```\n\nThe package should show 388 tests passed in 42 files. That is one fewer than the current 389, because the removed entry had its own test.\n\n**5. Commit and push**\n\n```sh\ngit add -u\ngit status --short\ngit commit -m \"fix(sdk-codegen): retire the worksheets limit description override\"\ngit push\n```\n\nIf regeneration created new files, I'd add those by name before committing.\n\n**6. Update the pull request**\n\nAdd under \"What this does\":\n\n```md\n- Removed our override for the worksheets `limit` description. The calls below show that `limit` caps\n  the total across units, as upstream now says. Our text said it applied to each unit, so anyone who\n  relied on that should raise `limit` (maximum 100).\n```\n\nOnce step 4 passes, change the tests line to:\n\n```md\n- [x] Tests: all pass\n```\n\nThen mark the draft as ready. When CI is green, it's yours to merge.\n\nThis folder has only part of the branch, so I couldn't check the generated tools or look for other copies of the old text. Step 3 covers both."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

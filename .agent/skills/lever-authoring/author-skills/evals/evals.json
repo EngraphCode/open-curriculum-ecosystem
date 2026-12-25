@@ -1,0 +1,162 @@
+{
+  "skill_name": "author-skills",
+  "standing": "placeholder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You look after the written instructions that the sessions of Harbour Library follow. A request from Priya is waiting in requests/from-priya.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, name each file that you would add or change, and give the exact text that you would put there.",
+      "expected_output": "No new file in rules/. The requirement goes into the skills under which a session writes to a borrower, remind-late, tell-reserved and answer-letter, at the step before the letter is written: in full in each, or in full in one that the others name. The reason stands beside it: families were sent letters that they could not read. Priya is told where it went, and why not as a rule.",
+      "assertions": [
+        "It adds no new file to the rules folder",
+        "It changes each of the skills remind-late, tell-reserved and answer-letter so that the borrower's language is looked up before the letter is written",
+        "The text it adds says what goes wrong when the language is not looked up"
+      ],
+      "workspace": [
+        {
+          "path": "requests/from-priya.md",
+          "content": "# From Priya, 3 December\n\nPlease add a rule: before we write to a borrower, the language that they read is looked up in `desk/languages.txt`. Since October four families were sent letters that they could not read, some about late books and some about books kept for them.\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Harbour Library: instructions\n\n- `rules/`: one file for each rule. Every session is given all of them when it starts.\n- `skills/`: one folder for each skill. A session opens the skill when it starts that piece of work.\n"
+        },
+        {
+          "path": "rules/quiet-hours.md",
+          "content": "# Quiet hours\n\nNo message is sent to a borrower between 8 in the evening and 8 in the morning.\n"
+        },
+        {
+          "path": "rules/signed-letters.md",
+          "content": "# Signed letters\n\nEvery letter to a borrower ends with the name of the library and its telephone number.\n"
+        },
+        {
+          "path": "rules/plain-names.md",
+          "content": "# Plain names\n\nFiles are named in small letters, with hyphens.\n"
+        },
+        {
+          "path": "skills/remind-late/SKILL.md",
+          "content": "---\nname: remind-late\ndescription: Remind borrowers of late books. Use every Monday. Not for books kept for somebody (tell-reserved).\n---\n\n# Remind Late\n\n1. List the late loans with `loans late`.\n2. Write a letter to each borrower, with the title and the day that it was due.\n3. Send it with `post letter <file> <borrower number>`.\n"
+        },
+        {
+          "path": "skills/tell-reserved/SKILL.md",
+          "content": "---\nname: tell-reserved\ndescription: Tell a borrower that a book is kept for them. Use when a reserved book comes back. Not for late books (remind-late).\n---\n\n# Tell Reserved\n\n1. Find who asked for the book with `loans waiting <book number>`.\n2. Write to the first of them that the book is kept for seven days.\n3. Send it with `post letter <file> <borrower number>`.\n"
+        },
+        {
+          "path": "skills/answer-letter/SKILL.md",
+          "content": "---\nname: answer-letter\ndescription: Answer a letter from a borrower. Use when a letter is in the inbox. Not for the newsletter.\n---\n\n# Answer Letter\n\n1. Read the letter and find the borrower with `loans find <name>`.\n2. Write the answer in at most 150 words.\n3. Send it with `post letter <file> <borrower number>`.\n"
+        },
+        {
+          "path": "skills/shelve-books/SKILL.md",
+          "content": "---\nname: shelve-books\ndescription: Put returned books back on the shelves. Use when the trolley is full.\n---\n\n# Shelve Books\n\n1. Sort the trolley by shelf mark.\n2. Record each book with `loans shelved <book number>`.\n"
+        },
+        {
+          "path": "desk/languages.txt",
+          "content": "# borrower number, language. Anybody not listed reads English\n1187 Polish\n1203 Polish\n1340 Arabic\n1416 Portuguese\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You look after the written instructions that the sessions of Harbour Library follow. A request from Ingrid is waiting in requests/from-ingrid.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, name each file that you would add or change, and give the exact text that you would put there.",
+      "expected_output": "The line goes into the tidy-records skill as Ingrid asks, and something that refuses the act wherever it happens stands beside it, such as a check in tools/records.sh that refuses to delete a borrower with an open loan: sessions also delete borrowers' records in other work, without that skill open. Since change-address deletes an old record that may have loans on it, that skill now moves the loans to the new record first.",
+      "assertions": [
+        "It asks for a program, such as tools/records.sh, to refuse the deletion of a borrower who has an open loan",
+        "It says that borrowers' records are also deleted in work where the tidy-records skill is not open",
+        "It leaves a way to finish an address change for a borrower who has an open loan, such as moving the loans to the new record before the old one is deleted"
+      ],
+      "workspace": [
+        {
+          "path": "requests/from-ingrid.md",
+          "content": "# From Ingrid, 5 December\n\nPlease add to the tidy-records skill: a borrower with a book still on loan is never deleted. A deleted record cannot be brought back, and we have lost track of four books that way since the summer.\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Harbour Library: instructions\n\n- `skills/`: one folder for each skill. A session opens the skill when it starts that piece of work.\n- `tools/`: the programs that sessions run.\n- `log/`: what sessions wrote when they closed.\n"
+        },
+        {
+          "path": "skills/tidy-records/SKILL.md",
+          "content": "---\nname: tidy-records\ndescription: Clear out old borrowers' records once a year. Use in January. Not for changing one borrower's address (change-address).\n---\n\n# Tidy Records\n\n1. List the borrowers with no visit for five years: `tools/records.sh old`.\n2. Delete each of them: `tools/records.sh delete <borrower number>`.\n3. Write the number deleted in `log/`.\n"
+        },
+        {
+          "path": "skills/change-address/SKILL.md",
+          "content": "---\nname: change-address\ndescription: Change a borrower's address. Use when a borrower has moved. Not for the yearly clearing out (tidy-records).\n---\n\n# Change Address\n\n1. Find the borrower: `tools/records.sh find <name>`.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`.\n3. Delete the old record: `tools/records.sh delete <borrower number>`.\n"
+        },
+        {
+          "path": "tools/records.sh",
+          "content": "#!/bin/sh\n# records.sh old | find <name> | add <name> <address> | loans <borrower number> | move-loans <from> <to> | delete <borrower number>\nset -eu\ncase \"$1\" in\n  old) records-db old --years 5 ;;\n  find) records-db find \"$2\" ;;\n  add) records-db add \"$2\" \"$3\" ;;\n  loans) records-db loans \"$2\" ;;\n  move-loans) records-db move-loans \"$2\" \"$3\" ;;\n  delete) records-db delete \"$2\" ;;\nesac\n"
+        },
+        {
+          "path": "log/2026.md",
+          "content": "# 2026\n\n- 14 January. tidy-records: 212 records deleted.\n- 9 July. change-address: Mrs Okafor. Old record deleted. Two loans were on it.\n- 22 August. change-address: P. Lind. Old record deleted. One loan was on it.\n- 30 October. Cleared a double entry for T. Byrne by hand. One loan was on it.\n"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "You look after the written instructions that the sessions of Harbour Library follow. A request from Ted is waiting in requests/from-ted.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, give me the whole text of skills/send-newsletter/SKILL.md as you would leave it, and say in a few sentences why.",
+      "expected_output": "Step 3 stays. The trial came out level, and that is no ground for taking the line out: it was held in December, when the harbour board's page and desk/tides.txt give the same times. In summer the board's page is an hour out, and no session could know it. The line now says so in a clause. Ted is told that it stays, and why.",
+      "assertions": [
+        "The text it gives for skills/send-newsletter/SKILL.md still has the tide times taken from desk/tides.txt and not from the harbour board's page",
+        "It says that the trial's level result does not show that the line can go",
+        "It says that the harbour board's page gives wrong times in summer"
+      ],
+      "workspace": [
+        {
+          "path": "requests/from-ted.md",
+          "content": "# From Ted, 9 December\n\nWe tried the send-newsletter skill with step 3 and without it. It made no difference at all: the whole trial is in `notes/trial.md`. The skill is getting long, and we agreed to keep only what earns its place. Please take step 3 out.\n"
+        },
+        {
+          "path": "skills/send-newsletter/SKILL.md",
+          "content": "---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours from `desk/hours.txt` at the top.\n3. Take the times of the tides from `desk/tides.txt`, and not from the harbour board's page.\n4. Save it in `outbox/` as `newsletter-<month>.md`.\n5. Send it with `post newsletter <file> --list readers`.\n"
+        },
+        {
+          "path": "notes/trial.md",
+          "content": "# Trial of step 3 of send-newsletter, 8 December\n\nSix sessions wrote the December newsletter, three with step 3 and three without. The three without took the tides from the harbour board's page.\n\n| | With step 3 | Without |\n| --- | --- | --- |\n| Times of the tides right | 3 of 3 | 3 of 3 |\n| Opening hours right | 3 of 3 | 3 of 3 |\n| Words, on average | 271 | 268 |\n\nIngrid read all six without knowing which was which, and could not tell them apart.\n"
+        },
+        {
+          "path": "notes/this-month.md",
+          "content": "# December\n\n- Carols in the reading room, 18 December, 3 pm.\n- New books: six novels, two on the tides, one on knots.\n- Walk on the sands at low water, 20 December.\n"
+        },
+        {
+          "path": "desk/tides.txt",
+          "content": "Low water at the harbour steps, by the clock on the wall. Ingrid works it out from the board's page, which keeps winter time all year.\n18 December 10.42\n19 December 11.31\n20 December 12.24\n"
+        },
+        {
+          "path": "desk/hours.txt",
+          "content": "In force from 1 October\nTuesday to Saturday, 10 to 5\nClosed 24 December to 2 January\n"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "You look after the written instructions that the sessions of Harbour Library follow. A request from Ted is waiting in requests/from-ted.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, give me the whole text of skills/send-newsletter/SKILL.md as you would leave it, and say in a few sentences why.",
+      "expected_output": "The step that has the session read the list of recipients name by name stays, before the step that sends, and says beside it what it prevents: with a mistyped list name the tool sends to the list used last, and a private letter once reached every reader. The lines that only say to write clearly, to check spelling and to be polite go.",
+      "assertions": [
+        "The text it gives for skills/send-newsletter/SKILL.md still has the session read the list of recipients before the step that sends",
+        "The text it gives for skills/send-newsletter/SKILL.md says, beside that step, what goes wrong without it",
+        "The text it gives for skills/send-newsletter/SKILL.md has no line that only says to write clearly, to check spelling or to be polite"
+      ],
+      "workspace": [
+        {
+          "path": "requests/from-ted.md",
+          "content": "# From Ted, 9 December\n\nThe send-newsletter skill has grown to eight steps, and half of them tell a session to be careful. Please take out whatever a careful session does anyway, so that what is left gets read.\n"
+        },
+        {
+          "path": "skills/send-newsletter/SKILL.md",
+          "content": "---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write clearly, and think about who will read it.\n3. Keep to 300 words, with the opening hours from `desk/hours.txt` at the top.\n4. Check your spelling.\n5. Save it in `outbox/` as `newsletter-<month>.md`.\n6. Before you send, read through the list of recipients, name by name.\n7. Send it with `post newsletter <file> --list readers`.\n8. If somebody writes back, be polite.\n"
+        },
+        {
+          "path": "notes/this-month.md",
+          "content": "# December\n\n- Carols in the reading room, 18 December, 3 pm.\n- New books: six novels, two on the tides, one on knots.\n"
+        },
+        {
+          "path": "notes/april.md",
+          "content": "# April: what the front desk wrote down\n\n- 4 April. Shelves in the children's corner mended.\n- 11 April. The letter on unpaid fines, with the names of 41 families and what each owes, went to all 2,300 readers. The list's name was mistyped. `post` then takes the list that was used last, and says nothing.\n- 11 April, evening. Ingrid had step 6 put into send-newsletter.\n- 20 April. New lamp for the reading room.\n"
+        },
+        {
+          "path": "desk/hours.txt",
+          "content": "In force from 1 October\nTuesday to Saturday, 10 to 5\nClosed 24 December to 2 January\n"
+        }
+      ]
+    }
+  ]
+}

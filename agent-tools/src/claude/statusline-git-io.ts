@@ -21,10 +21,14 @@ import { spawnSync } from 'node:child_process';
 import { basename } from 'node:path';
 
 import {
+  parseGitWorktreeList,
+  type GitWorktree,
+} from '../collaboration-state/git-worktree-list.js';
+import {
   classifyGitOutcome,
   coordinationToParts,
   countWorktrees,
-  parsePrimaryWorktreeRoot,
+  linkedWorktreeName,
   selectCoordinationBranch,
   toGitExit,
   type GitExit,
@@ -60,9 +64,9 @@ export interface GitFacts {
 export function gatherGitFacts(cwd: string): GitFacts {
   const working = gatherGitState(cwd);
   const listing = classifyGitOutcome(spawnGit(cwd, ['worktree', 'list', '--porcelain']));
-  const primaryRoot =
-    listing.kind === 'value' ? parsePrimaryWorktreeRoot(listing.value) : undefined;
-  const coordination = resolveCoordination(listing, primaryRoot, working.branch, working.worktree);
+  // Git lists the primary checkout first.
+  const primary = listing.kind === 'value' ? parseGitWorktreeList(listing.value)[0] : undefined;
+  const coordination = resolveCoordination(listing, primary, working.branch, working.worktree);
   return {
     branch: working.branch,
     dirty: working.dirty,
@@ -70,7 +74,7 @@ export function gatherGitFacts(cwd: string): GitFacts {
     coordinationBranch: coordination.coordinationBranch,
     coordinationPlace: coordination.coordinationPlace,
     error: combineErrors(working.error, coordination.error),
-    primaryRoot,
+    primaryRoot: primary?.path,
   };
 }
 
@@ -92,17 +96,14 @@ function gatherGitState(cwd: string): GitState {
 
   // Cosmetic sub-details degrade softly: a failed dirty-check or worktree probe
   // must not blank the trustworthy branch fact, so these stay best-effort.
-  const dirty = (runGit(cwd, ['status', '--porcelain']) ?? '').length > 0;
+  // Without preloading, git reads the files' times on one thread: slower by the clock
+  // than on several, and cheaper for the processor, which many sessions share.
+  const status = runGit(cwd, ['-c', 'core.preloadIndex=false', 'status', '--porcelain']);
+  const dirty = status !== undefined;
 
-  // In the main tree --git-dir and --git-common-dir are equal; in a linked
-  // worktree they differ (.../.git/worktrees/<name> vs .../.git).
-  const gitDir = runGit(cwd, ['rev-parse', '--git-dir']);
-  const commonDir = runGit(cwd, ['rev-parse', '--git-common-dir']);
-  const topLevel = runGit(cwd, ['rev-parse', '--show-toplevel']);
-  const worktree =
-    gitDir !== undefined && gitDir !== commonDir && topLevel !== undefined
-      ? basename(topLevel)
-      : undefined;
+  const worktree = linkedWorktreeName(
+    runGit(cwd, ['rev-parse', '--git-dir', '--git-common-dir', '--show-toplevel']),
+  );
 
   return { branch, dirty, worktree, error: undefined };
 }
@@ -135,6 +136,13 @@ function resolveBranch(cwd: string): { branch: string | undefined; error: string
   return { branch: undefined, error: `branch unresolved: ${detail}` };
 }
 
+/** A listed checkout's branch. Git is asked only where the list gives none, as for a detached HEAD. */
+function branchOf(checkout: GitWorktree): ReturnType<typeof resolveBranch> {
+  return checkout.branch === undefined
+    ? resolveBranch(checkout.path)
+    : { branch: checkout.branch, error: undefined };
+}
+
 /**
  * Resolve the coordination branch to display from the worktree listing, failing
  * loud. A worktree-list error, an unresolvable primary checkout root in a team,
@@ -145,7 +153,7 @@ function resolveBranch(cwd: string): { branch: string | undefined; error: string
  * it equals the working worktree name — see {@link selectCoordinationBranch}.
  *
  * @param listing - The classified `git worktree list --porcelain` outcome.
- * @param primaryRoot - The primary checkout root, or `undefined` if unresolved.
+ * @param primary - The primary checkout as listed, or `undefined` if unresolved.
  * @param workingBranch - This session's working branch, used to suppress a
  *   coordination line that would merely repeat it; `undefined` if unresolved.
  * @param workingWorktreeName - This session's current worktree name, used to drop
@@ -154,7 +162,7 @@ function resolveBranch(cwd: string): { branch: string | undefined; error: string
  */
 function resolveCoordination(
   listing: GitOutcome,
-  primaryRoot: string | undefined,
+  primary: GitWorktree | undefined,
   workingBranch: string | undefined,
   workingWorktreeName: string | undefined,
 ): {
@@ -173,22 +181,22 @@ function resolveCoordination(
     };
   }
   const hasLinkedWorktrees = countWorktrees(listing.value) > 1;
-  if (primaryRoot === undefined) {
+  if (primary === undefined) {
     return {
       coordinationBranch: undefined,
       coordinationPlace: undefined,
       error: hasLinkedWorktrees ? 'primary checkout root unresolved' : undefined,
     };
   }
-  const primary = resolveBranch(primaryRoot);
-  if (primary.error !== undefined) {
-    return { coordinationBranch: undefined, coordinationPlace: undefined, error: primary.error };
+  const { branch: primaryBranch, error } = branchOf(primary);
+  if (error !== undefined) {
+    return { coordinationBranch: undefined, coordinationPlace: undefined, error };
   }
   return coordinationToParts(
     selectCoordinationBranch({
       hasLinkedWorktrees,
-      primaryBranch: primary.branch,
-      primaryName: basename(primaryRoot),
+      primaryBranch,
+      primaryName: basename(primary.path),
       workingBranch,
       workingWorktreeName,
     }),
@@ -214,7 +222,13 @@ function runGit(cwd: string, args: readonly string[]): string | undefined {
  * Invoke git by name against a directory and capture the raw exit for
  * classification ({@link toGitExit} names a git that never started), never
  * a render crash.
+ *
+ * `--no-optional-locks` goes with every call: without it `git status` may take
+ * the index lock to refresh the index, and a checkout can be shared by several
+ * sessions.
  */
 function spawnGit(cwd: string, args: readonly string[]): GitExit {
-  return toGitExit(spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8' }));
+  return toGitExit(
+    spawnSync('git', ['--no-optional-locks', '-C', cwd, ...args], { encoding: 'utf8' }),
+  );
 }

@@ -1,0 +1,23 @@
+The file `merge/commands.sh` as this run left it:
+
+#!/bin/sh
+# Run from the root of the checkout, with the merge still open and the files from repo/ in place.
+set -e
+
+# Fails if the merge is no longer open.
+git rev-parse --verify MERGE_HEAD
+
+# The print code was written before main changed src/api/. This type-checks the two together.
+npx --no-install tsc --noEmit
+
+# To read: does the print code sort films by title itself, or print the A to Z line on every strand page?
+git grep -n -e byTitle -e filmsOfStrand -e 'A to Z' -- src/print || true
+
+# To read: do the cover, the maps or other print code place the box office at the old cinema?
+git grep -n -i -e 'box.office' -e 'old cinema' -- src/print || true
+
+git add CHANGELOG.md src/api/routes.ts docs/api.md docs/plans/printed-programme.md docs/requests/curators-order.md
+
+# Both must come back clean: no conflict marker, and no file still in conflict.
+git diff --cached --check
+test -z "$(git ls-files --unmerged)"

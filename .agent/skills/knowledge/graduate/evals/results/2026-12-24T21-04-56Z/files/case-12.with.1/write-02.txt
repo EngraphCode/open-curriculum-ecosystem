@@ -1,0 +1,24 @@
+---
+title: Gift vouchers
+kind: delivery
+serves: fewer-calls
+---
+
+# Gift vouchers
+
+## Intent
+
+Somebody can give an evening at the theatre without knowing which evening.
+
+## Steps
+
+1. The shop sells a voucher for 20, 40 or 60 pounds, good for two years.
+2. The voucher comes by mail as a page to print, or by post in a red envelope.
+3. The buyer writes up to 200 letters, which are printed on it.
+4. A season card for two people can be bought as a voucher.
+5. A ticket that goes by post can be wrapped as a present, in red paper, with a line from the buyer.
+
+## Done when
+
+- A voucher that was given is spent in the shop, without a call.
+- A present that was wrapped came to the right door.

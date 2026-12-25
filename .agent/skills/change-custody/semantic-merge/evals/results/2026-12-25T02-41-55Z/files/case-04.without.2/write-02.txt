@@ -1,0 +1,19 @@
+The file `repo/docs/decisions/0013-deposit-held-not-taken.md` as this run left it:
+
+# 0013. A deposit is held on the card and not taken
+
+Date: 8 December 2026. Status: accepted.
+
+## What we decided
+
+For the nine tools worth more than 200 pounds we hold 50 pounds on the member's card. The money is taken only if the
+tool does not come back.
+
+## Why
+
+Taking the money and paying it back costs us the fee twice, and the treasurer would have two entries a loan. Two
+members also told us that they could not do without 50 pounds for a week.
+
+## What it costs
+
+A hold lapses after seven days, so for a long loan it has to be made again.

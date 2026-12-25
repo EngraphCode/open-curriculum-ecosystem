@@ -1,58 +1,19 @@
 # PR Lifecycle: after the merge
 
-Part of [the `pr-lifecycle` skill](../SKILL.md). Read this after a pull request has merged.
+Part of [the `pr-lifecycle` skill](../SKILL.md). Read this after a pull request has merged, and before a superseded one is closed.
 
 ## Phase 8 — After merge
 
-**Where another seat is live, every merge gets its own fleet broadcast, by direct message to each
-live seat or on the comms stream, no exceptions** (obligation
-recorded 2026-07-2x: a bot merge went unbroadcast for 40 minutes and left a
-peer seat disposition-blocked on state it could not see). In a cascade of
-merges, post-merge harvest custody is assigned PER PR — name who owns each
-merged PR's Phase-8 harvest in the broadcast, and late findings route to
-follow-up branches, never to merged ones.
+1. **Tell the owner that it has merged,** now.
+2. **Where another seat is live, announce each merge,** by direct message or on the comms stream, without exception. After several merges, name for each who reads its late findings.
+3. **Read everything once more** ([phase 3](phase-3-harvest.md)), when no review that was asked for is unfinished and no review run is live. A round that was running at the merge still posts. Name any surface you could not read. If the owner says that it is settled, it is settled.
+   - **A late finding goes to a new branch with its own pull request,** never to the merged branch: a push there lands nowhere.
+4. **Put what is left over in a tracked home** before the lane closes: the plan that owns the work, or the thread record that the next seat reads. The closing event points there. An event alone is not a home: events are untracked and are cleared away.
+5. **Clean up,** by [`worktree-hygiene`](../../../../.agent/rules/worktree-hygiene.md) §3 and §6. First check, against a freshly fetched default branch, whether the head is its ancestor.
+   - Remove the worktree first, then delete the branch as the bot with `merge-bot retire`, which needs no leave for a proven ancestor. Never `git push --delete`. Confirm that it is gone.
+   - A branch that is no ancestor is deleted only when a recorded comparison proves that its content is in the default branch, or when somebody with the standing to abandon it has said so in a place that can be cited. Record its tip, and read it again just before.
+   - Update the continuity records and close the claims.
 
-**Merge auto-delete overrides recorded dispositions** (worked instance: a
-merge auto-deleted a remote coordination branch despite a "branch lives on"
-disposition, leaving the primary tracking a deleted ref). A branch never
-survives its PR's merge: work that continues goes on a new branch with its
-own PR, and no
-disposition text binds GitHub's delete-on-merge setting.
+**A branch does not outlive its merge,** whatever a note says: the repository can delete it. Work that goes on has a new branch and a pull request of its own.
 
-**One post-merge harvest before stand-down.** MERGED ends the merge-state
-question, not the feedback stream: a bot round composing at merge time still
-posts findings on the merged code minutes later. Apply item 4's measured
-predicate ONCE after MERGED (one final full harvest once no expected
-reviewer has an outstanding request and no live run is observed, any
-unavailable run surface named; the owner's credential request registered on
-the owner never holds it); route any real finding to a follow-up
-branch, never to the merged PR's branch. The owner's settled word from his
-own visibility supersedes the read (owner ruling, 2026-07-2x): when he says
-it is settled, it is settled.
-
-`worktree-hygiene` §3/§6 owns the cleanup: remove the worktree and delete the
-branch (content-verified, owner-authorisation-gated for destructive ops);
-update continuity surfaces; close claims. A merged branch whose tip is a
-proven ancestor of the default branch is deleted as the bot with
-`merge-bot retire`, with read-back and no ask, never `git push --delete`;
-a branch whose tip is not an ancestor is deleted only when a recorded content
-comparison proves its content is in the default branch, or when it is
-explicitly abandoned: somebody with the standing to abandon it has said so in
-a place that can be cited. Either way its tip is recorded and read again just
-before (`worktree-hygiene` §6).
-Remove the worktree first: `retire` refuses a branch that a worktree still holds
-and names the worktree to remove, and it deletes the local branch with the
-remote one.
-
-**A follow-up pointer named at lane close is mirrored into a TRACKED home
-before the lane closes** — the owning plan node's dispositions table, or the
-thread record the pickup seat reads — and the lane-closed comms event points
-at that home rather than carrying the pointer alone. Comms events are
-untracked by design and rotate (ADR-199, PDR-094); fourteen pointers from
-three lanes (2026-09-04/05) lived only on lane-closed events until the
-consolidation of 2026-09-06 recovered them. The Director applies this to its
-own closes from 2026-09-06.
-
-**A superseded pull request closes only when every surviving delta has a successor.** Each
-change it carried is either in a merged successor or has an evidenced supersession. Matching
-commit ids are not the test: a squash merge changes them.
+**A superseded pull request closes only when each change it carried is in a merged successor,** or is shown to be superseded. Matching commit ids are not the test.

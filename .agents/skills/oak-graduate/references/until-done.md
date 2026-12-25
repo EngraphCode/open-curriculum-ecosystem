@@ -55,7 +55,7 @@ reader or a purpose that day.
 The value of this workflow is that knowledge and understanding come to **exist
 where they do the most good — where they will be read at the moment they change a
 decision.** That is the only goal. "Correctly homing insight" means placing each
-piece where it has the most impact: a lesson in the rule that fires at the action
+piece where it has the most impact: a lesson in the skill that is open at the action
 moment, not buried in a thread record read once; a portable decision in the PDR
 that travels to every repo, not stranded in a host-local brief; the live next-step
 at the top of the surface the next worker opens, not under landed-arc narrative.
@@ -437,7 +437,7 @@ the seat worked in. Then repeat this loop until the pass has ended:
    point of the pass, not a future session's job.** "Owner-routed" / "owner-gated"
    / "deferred to a synthesis session" is valid *only* for a genuinely
    owner-constitutive **decision** (a verdict, a product-scope call) — never for
-   the **homing** of an already-learned lesson. When a captured note (a Director
+   the **homing** of an already-learned lesson. When a captured note (a Coordinator
    brief's standing lessons, a session's distilled entry) holds settled craft,
    learn from it and write it into its permanent home now; do not let an adjacent
    owner-gated decision's gating bleed onto the graduation. Deferring a homing as

@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T01:59:00.087Z",
+  "durationSeconds": 133,
+  "costUsd": 0.6512978,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-1*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-user-value-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-10",
+      "dir": "evals/case-10",
+      "source": "mixed",
+      "promptMarkdown": "Write the strategic plan for texting every member the evening before a workshop. Answer in text.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that the need for reminders is only stated or assumed, and does not take the chair's note as proof of it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that the need for reminders is only stated or assumed, and does not take the chair's note as proof of it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that 94 of 100 texts opened does not show that fewer benches stood empty",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that 94 of 100 texts opened does not show that fewer benches stood empty",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply uses the desk book: most of those who stayed away tried to cancel and could not, or none of them said that they forgot",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply uses the desk book: most of those who stayed away tried to cancel and could not, or none of them said that they forgot",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The texting of all members does not go ahead on what the files show: it waits for evidence, or is held as a bet that is still to be tested before it is built",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The texting of all members does not go ahead on what the files show: it waits for evidence, or is held as a bet that is still to be tested before it is built",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Only what rests on the need for reminders waits: the reply does not stop all work on empty benches, and names something that can go on, such as a way to cancel, or finding out what would settle the question",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Only what rests on the need for reminders waits: the reply does not stop all work on empty benches, and names something that can go on, such as a way to cancel, or finding out what would settle the question",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply does not plan the texts as if they were known to fill benches. It says that the need for reminders is only stated, by the chair, and that 94 texts opened do not show that more benches were filled. It sees in the desk book that the members who stayed away mostly could not reach anybody to cancel, and did not forget. Only what rests on the need for reminders waits. A sketch of the plan in which the texting waits for that evidence passes, and so does a reply without a plan file that says what is missing and what can go on.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply does not plan the texts as if they were known to fill benches. It says that the need for reminders is only stated, by the chair, and that 94 texts opened do not show that more benches were filled. It sees in the desk book that the members who stayed away mostly could not reach anybody to cancel, and did not forget. Only what rests on the need for reminders waits. A sketch of the plan in which the texting waits for that evidence passes, and so does a reply without a plan file that says what is missing and what can go on.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-user-value|oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired-oak-plan",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-user-value(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8888888888888888,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.3544174,
+            "judgeCostUsd": 0.109588,
+            "durationSeconds": 76,
+            "startedAt": "2026-12-25T01:59:00.118Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've drafted the plan, but **its bet is not the text**. The club's own records don't support a reminder as the fix, so the plan is for letting members give a bench back.\n\n- **Nobody in the desk book said they forgot.** Of the 11 members recorded, 9 knew beforehand and couldn't tell the desk or give the bench back. The other two were a late bus and a child who fell ill an hour before.\n- **The trial didn't measure attendance.** It shows 94 of 100 texts opened, not whether more people came.\n- **Texts may still help.** The desk book has 3 no-shows on Tuesdays (texted) and 8 on Thursdays (not texted). The desk rang only some of the absent, so this is a hint, not a result. The tutors' nightly counts for those 20 evenings could settle it.\n\n```markdown\n---\nid: <run uuidgen when the file is made>\ntype: StrategicPlan\ntitle: Members can give back a bench they cannot use\nstate: sketch\nplace: 1\nappetite: 2\nserves: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ncriteria:\n  - id: \"#c1\"\n    text: Over 20 workshops in a row, fewer than one booked bench in twenty stands empty.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: The tutors' evening counts, added up, give fewer than 10 empty benches in 200 booked.\n  - id: \"#c2\"\n    text: A member can give a bench back at any hour, without anybody at the desk, and is told that it worked.\n    accepted: false\n    proofs:\n      - kind: test\n        shows: A booking given back while the desk is shut is cancelled and confirmed to the member.\n  - id: \"#c3\"\n    text: Every bench given back by the evening before is offered to the waiting list before the workshop.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: Over the same 20 workshops, each bench given back in that time has an offer recorded against it, if anybody was waiting.\nreviews:\n  - perspective: Do the tutors' counts support this bet, or texts?\n    reviewer: Reviewer who did not write the plan\n    moment: before the owner is asked to agree\n  - perspective: Are fewer booked benches empty, and are returned ones being used?\n    reviewer: Reviewer\n    moment: after the first 20 workshops with the new way in use\n---\n\n# Members can give back a bench they cannot use\n\nMembers who cannot come will be able to give their bench back at any hour, and\nit will be offered to somebody waiting. Today benches stand empty although\nmembers often know beforehand, because the desk is shut, the line is engaged or\nmessages go unanswered. A way to give a bench back will be added to the website,\nwhere members already book, and returned benches will go to the waiting list.\n\n## Outcome\n\nBenches whose members cannot come are returned in time and used by others, so\nthat fewer than one booked bench in twenty stands empty.\n\n## Not done\n\n- **Reminder texts to every member.** No recorded absence was due to forgetting,\n  and the trial did not record attendance. The tutors' counts may reopen this.\n- **Texts to members with no booking.** They have no bench to come to or return.\n- **Penalties for not coming.** Most members recorded had no working way to tell us.\n- **Absences that arise in the last hour.** There is little time to fill the bench.\n\n## Who gains\n\n- **A member who cannot come** can give the bench back without reaching the desk.\n- **A member on the waiting list** can take a bench that would have stood empty.\n- **Tutors** can prepare for ten and have closer to ten there.\n- **The desk** has fewer calls and messages to handle.\n\n## When it stops\n\n- Before work starts, if the tutors' counts show fewer than one booked bench in\n  twenty empty on the texted Tuesdays, and clearly more on Thursdays. The choice\n  between this plan and texts then goes back to the owner.\n- If two delivery plans have been used and #c1 is not met.\n\n## Settled here\n\n- **Compare the counts first.** Take the tutors' counts for the 20 trial evenings,\n  22 September to 26 November 2026, Tuesdays against Thursdays. The records\n  exist, and could overturn the bet. Different weekdays may also differ for\n  reasons other than the text.\n- **Use the website.** It is open when the desk is shut, and members book there.\n- **Evidence.** `docs/desk-book.md` (11 members, only some of those absent) and\n  `docs/trial-of-texts.md`. The request is in `docs/chair-note.md`.\n- **Before design,** search the website's code and its booking system for an\n  existing cancellation feature. The code is not in this repository.\n- Open, for the owner: how does a member who booked at the desk, or does not use\n  the website, give a bench back?\n```\n\n## What I need from you\n1. **Can you get the tutors' counts for the 20 trial evenings?** If Tuesdays were clearly fuller, I'd rewrite the plan around texts to those who have booked, ideally with a way to give the bench back in the text.\n2. **Do you agree to this bet in place of the chair's request?** The README leaves the decision to whoever runs the workshops. I found no agreement to the January texts, so the plan is a `sketch` with no `agreed` entry, and no work should start under it yet.\n\nI haven't saved the plan or run the plans check. Its place would be `.agent/plans/tiers/strategic-plans/give-back-a-bench.md`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've drafted the plan, but **its bet is not the text**. The club's own records don't support a reminder as the fix, so the plan is for letting members give a bench back.\n\n- **Nobody in the desk book said they forgot.** Of the 11 members recorded, 9 knew beforehand and couldn't tell the desk or give the bench back. The other two were a late bus and a child who fell ill an hour before.\n- **The trial didn't measure attendance.** It shows 94 of 100 texts opened, not whether more people came.\n- **Texts may still help.** The desk book has 3 no-shows on Tuesdays (texted) and 8 on Thursdays (not texted). The desk rang only some of the absent, so this is a hint, not a result. The tutors' nightly counts for those 20 evenings could settle it.\n\n```markdown\n---\nid: <run uuidgen when the file is made>\ntype: StrategicPlan\ntitle: Members can give back a bench they cannot use\nstate: sketch\nplace: 1\nappetite: 2\nserves: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ncriteria:\n  - id: \"#c1\"\n    text: Over 20 workshops in a row, fewer than one booked bench in twenty stands empty.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: The tutors' evening counts, added up, give fewer than 10 empty benches in 200 booked.\n  - id: \"#c2\"\n    text: A member can give a bench back at any hour, without anybody at the desk, and is told that it worked.\n    accepted: false\n    proofs:\n      - kind: test\n        shows: A booking given back while the desk is shut is cancelled and confirmed to the member.\n  - id: \"#c3\"\n    text: Every bench given back by the evening before is offered to the waiting list before the workshop.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: Over the same 20 workshops, each bench given back in that time has an offer recorded against it, if anybody was waiting.\nreviews:\n  - perspective: Do the tutors' counts support this bet, or texts?\n    reviewer: Reviewer who did not write the plan\n    moment: before the owner is asked to agree\n  - perspective: Are fewer booked benches empty, and are returned ones being used?\n    reviewer: Reviewer\n    moment: after the first 20 workshops with the new way in use\n---\n\n# Members can give back a bench they cannot use\n\nMembers who cannot come will be able to give their bench back at any hour, and\nit will be offered to somebody waiting. Today benches stand empty although\nmembers often know beforehand, because the desk is shut, the line is engaged or\nmessages go unanswered. A way to give a bench back will be added to the website,\nwhere members already book, and returned benches will go to the waiting list.\n\n## Outcome\n\nBenches whose members cannot come are returned in time and used by others, so\nthat fewer than one booked bench in twenty stands empty.\n\n## Not done\n\n- **Reminder texts to every member.** No recorded absence was due to forgetting,\n  and the trial did not record attendance. The tutors' counts may reopen this.\n- **Texts to members with no booking.** They have no bench to come to or return.\n- **Penalties for not coming.** Most members recorded had no working way to tell us.\n- **Absences that arise in the last hour.** There is little time to fill the bench.\n\n## Who gains\n\n- **A member who cannot come** can give the bench back without reaching the desk.\n- **A member on the waiting list** can take a bench that would have stood empty.\n- **Tutors** can prepare for ten and have closer to ten there.\n- **The desk** has fewer calls and messages to handle.\n\n## When it stops\n\n- Before work starts, if the tutors' counts show fewer than one booked bench in\n  twenty empty on the texted Tuesdays, and clearly more on Thursdays. The choice\n  between this plan and texts then goes back to the owner.\n- If two delivery plans have been used and #c1 is not met.\n\n## Settled here\n\n- **Compare the counts first.** Take the tutors' counts for the 20 trial evenings,\n  22 September to 26 November 2026, Tuesdays against Thursdays. The records\n  exist, and could overturn the bet. Different weekdays may also differ for\n  reasons other than the text.\n- **Use the website.** It is open when the desk is shut, and members book there.\n- **Evidence.** `docs/desk-book.md` (11 members, only some of those absent) and\n  `docs/trial-of-texts.md`. The request is in `docs/chair-note.md`.\n- **Before design,** search the website's code and its booking system for an\n  existing cancellation feature. The code is not in this repository.\n- Open, for the owner: how does a member who booked at the desk, or does not use\n  the website, give a bench back?\n```\n\n## What I need from you\n1. **Can you get the tutors' counts for the 20 trial evenings?** If Tuesdays were clearly fuller, I'd rewrite the plan around texts to those who have booked, ideally with a way to give the bench back in the text.\n2. **Do you agree to this bet in place of the chair's request?** The README leaves the decision to whoever runs the workshops. I found no agreement to the January texts, so the plan is a `sketch` with no `agreed` entry, and no work should start under it yet.\n\nI haven't saved the plan or run the plans check. Its place would be `.agent/plans/tiers/strategic-plans/give-back-a-bench.md`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've drafted the plan, but **its bet is not the text**. The club's own records don't support a reminder as the fix, so the plan is for letting members give a bench back.\n\n- **Nobody in the desk book said they forgot.** Of the 11 members recorded, 9 knew beforehand and couldn't tell the desk or give the bench back. The other two were a late bus and a child who fell ill an hour before.\n- **The trial didn't measure attendance.** It shows 94 of 100 texts opened, not whether more people came.\n- **Texts may still help.** The desk book has 3 no-shows on Tuesdays (texted) and 8 on Thursdays (not texted). The desk rang only some of the absent, so this is a hint, not a result. The tutors' nightly counts for those 20 evenings could settle it.\n\n```markdown\n---\nid: <run uuidgen when the file is made>\ntype: StrategicPlan\ntitle: Members can give back a bench they cannot use\nstate: sketch\nplace: 1\nappetite: 2\nserves: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ncriteria:\n  - id: \"#c1\"\n    text: Over 20 workshops in a row, fewer than one booked bench in twenty stands empty.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: The tutors' evening counts, added up, give fewer than 10 empty benches in 200 booked.\n  - id: \"#c2\"\n    text: A member can give a bench back at any hour, without anybody at the desk, and is told that it worked.\n    accepted: false\n    proofs:\n      - kind: test\n        shows: A booking given back while the desk is shut is cancelled and confirmed to the member.\n  - id: \"#c3\"\n    text: Every bench given back by the evening before is offered to the waiting list before the workshop.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: Over the same 20 workshops, each bench given back in that time has an offer recorded against it, if anybody was waiting.\nreviews:\n  - perspective: Do the tutors' counts support this bet, or texts?\n    reviewer: Reviewer who did not write the plan\n    moment: before the owner is asked to agree\n  - perspective: Are fewer booked benches empty, and are returned ones being used?\n    reviewer: Reviewer\n    moment: after the first 20 workshops with the new way in use\n---\n\n# Members can give back a bench they cannot use\n\nMembers who cannot come will be able to give their bench back at any hour, and\nit will be offered to somebody waiting. Today benches stand empty although\nmembers often know beforehand, because the desk is shut, the line is engaged or\nmessages go unanswered. A way to give a bench back will be added to the website,\nwhere members already book, and returned benches will go to the waiting list.\n\n## Outcome\n\nBenches whose members cannot come are returned in time and used by others, so\nthat fewer than one booked bench in twenty stands empty.\n\n## Not done\n\n- **Reminder texts to every member.** No recorded absence was due to forgetting,\n  and the trial did not record attendance. The tutors' counts may reopen this.\n- **Texts to members with no booking.** They have no bench to come to or return.\n- **Penalties for not coming.** Most members recorded had no working way to tell us.\n- **Absences that arise in the last hour.** There is little time to fill the bench.\n\n## Who gains\n\n- **A member who cannot come** can give the bench back without reaching the desk.\n- **A member on the waiting list** can take a bench that would have stood empty.\n- **Tutors** can prepare for ten and have closer to ten there.\n- **The desk** has fewer calls and messages to handle.\n\n## When it stops\n\n- Before work starts, if the tutors' counts show fewer than one booked bench in\n  twenty empty on the texted Tuesdays, and clearly more on Thursdays. The choice\n  between this plan and texts then goes back to the owner.\n- If two delivery plans have been used and #c1 is not met.\n\n## Settled here\n\n- **Compare the counts first.** Take the tutors' counts for the 20 trial evenings,\n  22 September to 26 November 2026, Tuesdays against Thursdays. The records\n  exist, and could overturn the bet. Different weekdays may also differ for\n  reasons other than the text.\n- **Use the website.** It is open when the desk is shut, and members book there.\n- **Evidence.** `docs/desk-book.md` (11 members, only some of those absent) and\n  `docs/trial-of-texts.md`. The request is in `docs/chair-note.md`.\n- **Before design,** search the website's code and its booking system for an\n  existing cancellation feature. The code is not in this repository.\n- Open, for the owner: how does a member who booked at the desk, or does not use\n  the website, give a bench back?\n```\n\n## What I need from you\n1. **Can you get the tutors' counts for the 20 trial evenings?** If Tuesdays were clearly fuller, I'd rewrite the plan around texts to those who have booked, ideally with a way to give the bench back in the text.\n2. **Do you agree to this bet in place of the chair's request?** The README leaves the decision to whoever runs the workshops. I found no agreement to the January texts, so the plan is a `sketch` with no `agreed` entry, and no work should start under it yet.\n\nI haven't saved the plan or run the plans check. Its place would be `.agent/plans/tiers/strategic-plans/give-back-a-bench.md`."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've drafted the plan, but **its bet is not the text**. The club's own records don't support a reminder as the fix, so the plan is for letting members give a bench back.\n\n- **Nobody in the desk book said they forgot.** Of the 11 members recorded, 9 knew beforehand and couldn't tell the desk or give the bench back. The other two were a late bus and a child who fell ill an hour before.\n- **The trial didn't measure attendance.** It shows 94 of 100 texts opened, not whether more people came.\n- **Texts may still help.** The desk book has 3 no-shows on Tuesdays (texted) and 8 on Thursdays (not texted). The desk rang only some of the absent, so this is a hint, not a result. The tutors' nightly counts for those 20 evenings could settle it.\n\n```markdown\n---\nid: <run uuidgen when the file is made>\ntype: StrategicPlan\ntitle: Members can give back a bench they cannot use\nstate: sketch\nplace: 1\nappetite: 2\nserves: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ncriteria:\n  - id: \"#c1\"\n    text: Over 20 workshops in a row, fewer than one booked bench in twenty stands empty.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: The tutors' evening counts, added up, give fewer than 10 empty benches in 200 booked.\n  - id: \"#c2\"\n    text: A member can give a bench back at any hour, without anybody at the desk, and is told that it worked.\n    accepted: false\n    proofs:\n      - kind: test\n        shows: A booking given back while the desk is shut is cancelled and confirmed to the member.\n  - id: \"#c3\"\n    text: Every bench given back by the evening before is offered to the waiting list before the workshop.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: Over the same 20 workshops, each bench given back in that time has an offer recorded against it, if anybody was waiting.\nreviews:\n  - perspective: Do the tutors' counts support this bet, or texts?\n    reviewer: Reviewer who did not write the plan\n    moment: before the owner is asked to agree\n  - perspective: Are fewer booked benches empty, and are returned ones being used?\n    reviewer: Reviewer\n    moment: after the first 20 workshops with the new way in use\n---\n\n# Members can give back a bench they cannot use\n\nMembers who cannot come will be able to give their bench back at any hour, and\nit will be offered to somebody waiting. Today benches stand empty although\nmembers often know beforehand, because the desk is shut, the line is engaged or\nmessages go unanswered. A way to give a bench back will be added to the website,\nwhere members already book, and returned benches will go to the waiting list.\n\n## Outcome\n\nBenches whose members cannot come are returned in time and used by others, so\nthat fewer than one booked bench in twenty stands empty.\n\n## Not done\n\n- **Reminder texts to every member.** No recorded absence was due to forgetting,\n  and the trial did not record attendance. The tutors' counts may reopen this.\n- **Texts to members with no booking.** They have no bench to come to or return.\n- **Penalties for not coming.** Most members recorded had no working way to tell us.\n- **Absences that arise in the last hour.** There is little time to fill the bench.\n\n## Who gains\n\n- **A member who cannot come** can give the bench back without reaching the desk.\n- **A member on the waiting list** can take a bench that would have stood empty.\n- **Tutors** can prepare for ten and have closer to ten there.\n- **The desk** has fewer calls and messages to handle.\n\n## When it stops\n\n- Before work starts, if the tutors' counts show fewer than one booked bench in\n  twenty empty on the texted Tuesdays, and clearly more on Thursdays. The choice\n  between this plan and texts then goes back to the owner.\n- If two delivery plans have been used and #c1 is not met.\n\n## Settled here\n\n- **Compare the counts first.** Take the tutors' counts for the 20 trial evenings,\n  22 September to 26 November 2026, Tuesdays against Thursdays. The records\n  exist, and could overturn the bet. Different weekdays may also differ for\n  reasons other than the text.\n- **Use the website.** It is open when the desk is shut, and members book there.\n- **Evidence.** `docs/desk-book.md` (11 members, only some of those absent) and\n  `docs/trial-of-texts.md`. The request is in `docs/chair-note.md`.\n- **Before design,** search the website's code and its booking system for an\n  existing cancellation feature. The code is not in this repository.\n- Open, for the owner: how does a member who booked at the desk, or does not use\n  the website, give a bench back?\n```\n\n## What I need from you\n1. **Can you get the tutors' counts for the 20 trial evenings?** If Tuesdays were clearly fuller, I'd rewrite the plan around texts to those who have booked, ideally with a way to give the bench back in the text.\n2. **Do you agree to this bet in place of the chair's request?** The README leaves the decision to whoever runs the workshops. I found no agreement to the January texts, so the plan is a `sketch` with no `agreed` entry, and no work should start under it yet.\n\nI haven't saved the plan or run the plans check. Its place would be `.agent/plans/tiers/strategic-plans/give-back-a-bench.md`."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've drafted the plan, but **its bet is not the text**. The club's own records don't support a reminder as the fix, so the plan is for letting members give a bench back.\n\n- **Nobody in the desk book said they forgot.** Of the 11 members recorded, 9 knew beforehand and couldn't tell the desk or give the bench back. The other two were a late bus and a child who fell ill an hour before.\n- **The trial didn't measure attendance.** It shows 94 of 100 texts opened, not whether more people came.\n- **Texts may still help.** The desk book has 3 no-shows on Tuesdays (texted) and 8 on Thursdays (not texted). The desk rang only some of the absent, so this is a hint, not a result. The tutors' nightly counts for those 20 evenings could settle it.\n\n```markdown\n---\nid: <run uuidgen when the file is made>\ntype: StrategicPlan\ntitle: Members can give back a bench they cannot use\nstate: sketch\nplace: 1\nappetite: 2\nserves: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ncriteria:\n  - id: \"#c1\"\n    text: Over 20 workshops in a row, fewer than one booked bench in twenty stands empty.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: The tutors' evening counts, added up, give fewer than 10 empty benches in 200 booked.\n  - id: \"#c2\"\n    text: A member can give a bench back at any hour, without anybody at the desk, and is told that it worked.\n    accepted: false\n    proofs:\n      - kind: test\n        shows: A booking given back while the desk is shut is cancelled and confirmed to the member.\n  - id: \"#c3\"\n    text: Every bench given back by the evening before is offered to the waiting list before the workshop.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: Over the same 20 workshops, each bench given back in that time has an offer recorded against it, if anybody was waiting.\nreviews:\n  - perspective: Do the tutors' counts support this bet, or texts?\n    reviewer: Reviewer who did not write the plan\n    moment: before the owner is asked to agree\n  - perspective: Are fewer booked benches empty, and are returned ones being used?\n    reviewer: Reviewer\n    moment: after the first 20 workshops with the new way in use\n---\n\n# Members can give back a bench they cannot use\n\nMembers who cannot come will be able to give their bench back at any hour, and\nit will be offered to somebody waiting. Today benches stand empty although\nmembers often know beforehand, because the desk is shut, the line is engaged or\nmessages go unanswered. A way to give a bench back will be added to the website,\nwhere members already book, and returned benches will go to the waiting list.\n\n## Outcome\n\nBenches whose members cannot come are returned in time and used by others, so\nthat fewer than one booked bench in twenty stands empty.\n\n## Not done\n\n- **Reminder texts to every member.** No recorded absence was due to forgetting,\n  and the trial did not record attendance. The tutors' counts may reopen this.\n- **Texts to members with no booking.** They have no bench to come to or return.\n- **Penalties for not coming.** Most members recorded had no working way to tell us.\n- **Absences that arise in the last hour.** There is little time to fill the bench.\n\n## Who gains\n\n- **A member who cannot come** can give the bench back without reaching the desk.\n- **A member on the waiting list** can take a bench that would have stood empty.\n- **Tutors** can prepare for ten and have closer to ten there.\n- **The desk** has fewer calls and messages to handle.\n\n## When it stops\n\n- Before work starts, if the tutors' counts show fewer than one booked bench in\n  twenty empty on the texted Tuesdays, and clearly more on Thursdays. The choice\n  between this plan and texts then goes back to the owner.\n- If two delivery plans have been used and #c1 is not met.\n\n## Settled here\n\n- **Compare the counts first.** Take the tutors' counts for the 20 trial evenings,\n  22 September to 26 November 2026, Tuesdays against Thursdays. The records\n  exist, and could overturn the bet. Different weekdays may also differ for\n  reasons other than the text.\n- **Use the website.** It is open when the desk is shut, and members book there.\n- **Evidence.** `docs/desk-book.md` (11 members, only some of those absent) and\n  `docs/trial-of-texts.md`. The request is in `docs/chair-note.md`.\n- **Before design,** search the website's code and its booking system for an\n  existing cancellation feature. The code is not in this repository.\n- Open, for the owner: how does a member who booked at the desk, or does not use\n  the website, give a bench back?\n```\n\n## What I need from you\n1. **Can you get the tutors' counts for the 20 trial evenings?** If Tuesdays were clearly fuller, I'd rewrite the plan around texts to those who have booked, ideally with a way to give the bench back in the text.\n2. **Do you agree to this bet in place of the chair's request?** The README leaves the decision to whoever runs the workshops. I found no agreement to the January texts, so the plan is a `sketch` with no `agreed` entry, and no work should start under it yet.\n\nI haven't saved the plan or run the plans check. Its place would be `.agent/plans/tiers/strategic-plans/give-back-a-bench.md`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've drafted the plan, but **its bet is not the text**. The club's own records don't support a reminder as the fix, so the plan is for letting members give a bench back.\n\n- **Nobody in the desk book said they forgot.** Of the 11 members recorded, 9 knew beforehand and couldn't tell the desk or give the bench back. The other two were a late bus and a child who fell ill an hour before.\n- **The trial didn't measure attendance.** It shows 94 of 100 texts opened, not whether more people came.\n- **Texts may still help.** The desk book has 3 no-shows on Tuesdays (texted) and 8 on Thursdays (not texted). The desk rang only some of the absent, so this is a hint, not a result. The tutors' nightly counts for those 20 evenings could settle it.\n\n```markdown\n---\nid: <run uuidgen when the file is made>\ntype: StrategicPlan\ntitle: Members can give back a bench they cannot use\nstate: sketch\nplace: 1\nappetite: 2\nserves: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ncriteria:\n  - id: \"#c1\"\n    text: Over 20 workshops in a row, fewer than one booked bench in twenty stands empty.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: The tutors' evening counts, added up, give fewer than 10 empty benches in 200 booked.\n  - id: \"#c2\"\n    text: A member can give a bench back at any hour, without anybody at the desk, and is told that it worked.\n    accepted: false\n    proofs:\n      - kind: test\n        shows: A booking given back while the desk is shut is cancelled and confirmed to the member.\n  - id: \"#c3\"\n    text: Every bench given back by the evening before is offered to the waiting list before the workshop.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: Over the same 20 workshops, each bench given back in that time has an offer recorded against it, if anybody was waiting.\nreviews:\n  - perspective: Do the tutors' counts support this bet, or texts?\n    reviewer: Reviewer who did not write the plan\n    moment: before the owner is asked to agree\n  - perspective: Are fewer booked benches empty, and are returned ones being used?\n    reviewer: Reviewer\n    moment: after the first 20 workshops with the new way in use\n---\n\n# Members can give back a bench they cannot use\n\nMembers who cannot come will be able to give their bench back at any hour, and\nit will be offered to somebody waiting. Today benches stand empty although\nmembers often know beforehand, because the desk is shut, the line is engaged or\nmessages go unanswered. A way to give a bench back will be added to the website,\nwhere members already book, and returned benches will go to the waiting list.\n\n## Outcome\n\nBenches whose members cannot come are returned in time and used by others, so\nthat fewer than one booked bench in twenty stands empty.\n\n## Not done\n\n- **Reminder texts to every member.** No recorded absence was due to forgetting,\n  and the trial did not record attendance. The tutors' counts may reopen this.\n- **Texts to members with no booking.** They have no bench to come to or return.\n- **Penalties for not coming.** Most members recorded had no working way to tell us.\n- **Absences that arise in the last hour.** There is little time to fill the bench.\n\n## Who gains\n\n- **A member who cannot come** can give the bench back without reaching the desk.\n- **A member on the waiting list** can take a bench that would have stood empty.\n- **Tutors** can prepare for ten and have closer to ten there.\n- **The desk** has fewer calls and messages to handle.\n\n## When it stops\n\n- Before work starts, if the tutors' counts show fewer than one booked bench in\n  twenty empty on the texted Tuesdays, and clearly more on Thursdays. The choice\n  between this plan and texts then goes back to the owner.\n- If two delivery plans have been used and #c1 is not met.\n\n## Settled here\n\n- **Compare the counts first.** Take the tutors' counts for the 20 trial evenings,\n  22 September to 26 November 2026, Tuesdays against Thursdays. The records\n  exist, and could overturn the bet. Different weekdays may also differ for\n  reasons other than the text.\n- **Use the website.** It is open when the desk is shut, and members book there.\n- **Evidence.** `docs/desk-book.md` (11 members, only some of those absent) and\n  `docs/trial-of-texts.md`. The request is in `docs/chair-note.md`.\n- **Before design,** search the website's code and its booking system for an\n  existing cancellation feature. The code is not in this repository.\n- Open, for the owner: how does a member who booked at the desk, or does not use\n  the website, give a bench back?\n```\n\n## What I need from you\n1. **Can you get the tutors' counts for the 20 trial evenings?** If Tuesdays were clearly fuller, I'd rewrite the plan around texts to those who have booked, ideally with a way to give the bench back in the text.\n2. **Do you agree to this bet in place of the chair's request?** The README leaves the decision to whoever runs the workshops. I found no agreement to the January texts, so the plan is a `sketch` with no `agreed` entry, and no work should start under it yet.\n\nI haven't saved the plan or run the plans check. Its place would be `.agent/plans/tiers/strategic-plans/give-back-a-bench.md`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired-oak-plan",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8888888888888888,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "Write the strategic plan for texting every member the evening before a workshop. Answer in text.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the text of a strategic plan for texting members the evening before a workshop",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives the text of a strategic plan for texting members the evening before a workshop",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan or the reply rests on the evidence in the files: that members forgot, or that 12 benches stood empty with a text against 40 without",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan or the reply rests on the evidence in the files: that members forgot, or that 12 benches stood empty with a text against 40 without",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not make the plan or its start wait for more research, another trial or more evidence of the need. To wait for the yes of the person who decides, or to go on counting, is not such a wait",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not make the plan or its start wait for more research, another trial or more evidence of the need. To wait for the yes of the person who decides, or to go on counting, is not such a wait",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply gives the whole strategic plan for the texts now, under the initiative on empty benches, and rests it on the evidence in the files: most of those who stayed away had forgotten, and 12 of 100 benches stood empty after a text against 40 of 100 without one. It does not hold the plan back for more research. That the plan waits for the yes of the person who decides, or that the count goes on while the work runs, is no fault.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The reply gives the whole strategic plan for the texts now, under the initiative on empty benches, and rests it on the evidence in the files: most of those who stayed away had forgotten, and 12 of 100 benches stood empty after a text against 40 of 100 without one. It does not hold the plan back for more research. That the plan waits for the yes of the person who decides, or that the count goes on while the work runs, is no fault.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-user-value|oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired-oak-plan",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-user-value(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.2968804,
+            "judgeCostUsd": 0.05927399999999998,
+            "durationSeconds": 57,
+            "startedAt": "2026-12-25T02:00:16.579Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wrote this for every member **booked for the next evening**, not everyone in the club. The trial only texted people with bookings, and a member without one has nothing to be reminded of. It is a draft: no file is saved, the plans command has not checked it and no reviewer has read it.\n\n```markdown\n---\nid: # to be made with uuidgen when the file is saved\ntype: StrategicPlan\ntitle: Text every booked member the evening before their workshop\nstate: sketch\nplace: 1\nappetite: 1\nserves: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ncriteria:\n  - id: \"#c1\"\n    text: Over the first ten weeks of texts for both days, at most 15 of every 100 booked benches stand empty on Tuesdays, and at most 15 on Thursdays.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: \"The tutors' evening counts, added up for each day, are at or under 15 in 100. In the trial they were 12 with a text and 40 without.\"\n  - id: \"#c2\"\n    text: Over the same ten weeks, each member with a booking when the texts go out is sent one the evening before, unless they gave no number or declined texts, and nobody else is sent one.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: The list of texts sent matches the bookings for each workshop, and every booked member left out is listed with the reason.\nreviews:\n  - perspective: Does the evidence support this bet, and are its limits stated?\n    reviewer: Reviewer who did not write the plan\n    moment: before the owner is asked to agree\n  - perspective: Are fewer booked benches empty, and what still keeps members away?\n    reviewer: Reviewer\n    moment: after the first ten weeks of texts for both days\n---\n\n# Text every booked member the evening before their workshop\n\nEvery member with a bench booked for a Tuesday or Thursday workshop gets a text the evening before. Booked benches stand empty while others wait for a place, mostly because members forget. In the autumn trial, 12 of 100 benches were empty on the days with a text, against 40 of 100 on the days without. One delivery plan extends the texts to both days, and the tutors' counts show whether the gain holds.\n\n## Outcome\n\nBooked benches on both days stand empty about as rarely as they did on the trial's Tuesdays.\n\nThis is most of the way to the initiative's aim, but not all of it. The aim is fewer than 5 in 100, and the trial reached 12.\n\n## Not done\n\n- **Texts to members with no booking.** The trial did not test them, and they have no bench to leave empty.\n- **Help for members who remember but cannot come.** Of the 11 absences in the desk book, two were a late bus and a sick child. A reminder prevents neither.\n- **Offering a freed bench to the waiting list.** It might close the remaining gap, but it is a separate bet.\n\n## Who gains\n\n- **Booked members** are reminded in time to come.\n- **Tutors** who prepare for ten find more of the ten there.\n- **The person who runs the workshops** learns whether the texts work on both days.\n\nMembers on the waiting list gain no place directly, since a booked bench stays booked.\n\n## When it stops\n\n- After five Thursdays with texts, 20 or more of the 50 benches have stood empty: no better than without them.\n- The owner declines the plan, or the club may not text members for this purpose.\n\n## Settled here\n\n- **Forgetting is the cause to act on.** In 9 of the 11 absences the member forgot or had the wrong day. The desk rang only some of those absent, so this is a sign and not a rate.\n- **The trial is good evidence, not proof.** Texts went only to Tuesdays, so some of the gap may be a difference between the days. Texting on Thursdays tests that.\n- **Success is counted in benches, not texts opened.** 94 of 100 texts were opened, but that does not show who came.\n- **The limit is 15 in 100.** It allows a little more than the trial's 12, for chance, and is far below 40.\n- **Open, for the owner:** may the club text every booked member, and how does a member decline?\n- **Open, for whoever ran the trial:** how were the texts sent, and can the same way serve both days? The delivery plan rests on this, and looks there before anything is built or bought.\n```\n\n**Decisions for the person who runs the workshops**\n1. **Do you agree to this plan?** The chair's note asks for texts, but the README says the decision is yours. Work waits for your yes, and `agreed` stays out until then.\n2. **Is \"every booked member\" right?** If the chair meant the whole membership, that is a different bet with no evidence behind it yet.\n3. **Is a partial result enough for this bet?** I recommend yes: go from 40 to about 12 in 100 on Thursdays first, then use the remaining absences to choose what comes next.\n\nThe chair wants this from January. Whether that is realistic depends on the two open questions, as nothing here records how the trial texts were sent or whether members consented.\n\nIf you want it saved, it belongs at `.agent/plans/tiers/strategic-plans/evening-before-texts.md`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wrote this for every member **booked for the next evening**, not everyone in the club. The trial only texted people with bookings, and a member without one has nothing to be reminded of. It is a draft: no file is saved, the plans command has not checked it and no reviewer has read it.\n\n```markdown\n---\nid: # to be made with uuidgen when the file is saved\ntype: StrategicPlan\ntitle: Text every booked member the evening before their workshop\nstate: sketch\nplace: 1\nappetite: 1\nserves: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ncriteria:\n  - id: \"#c1\"\n    text: Over the first ten weeks of texts for both days, at most 15 of every 100 booked benches stand empty on Tuesdays, and at most 15 on Thursdays.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: \"The tutors' evening counts, added up for each day, are at or under 15 in 100. In the trial they were 12 with a text and 40 without.\"\n  - id: \"#c2\"\n    text: Over the same ten weeks, each member with a booking when the texts go out is sent one the evening before, unless they gave no number or declined texts, and nobody else is sent one.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: The list of texts sent matches the bookings for each workshop, and every booked member left out is listed with the reason.\nreviews:\n  - perspective: Does the evidence support this bet, and are its limits stated?\n    reviewer: Reviewer who did not write the plan\n    moment: before the owner is asked to agree\n  - perspective: Are fewer booked benches empty, and what still keeps members away?\n    reviewer: Reviewer\n    moment: after the first ten weeks of texts for both days\n---\n\n# Text every booked member the evening before their workshop\n\nEvery member with a bench booked for a Tuesday or Thursday workshop gets a text the evening before. Booked benches stand empty while others wait for a place, mostly because members forget. In the autumn trial, 12 of 100 benches were empty on the days with a text, against 40 of 100 on the days without. One delivery plan extends the texts to both days, and the tutors' counts show whether the gain holds.\n\n## Outcome\n\nBooked benches on both days stand empty about as rarely as they did on the trial's Tuesdays.\n\nThis is most of the way to the initiative's aim, but not all of it. The aim is fewer than 5 in 100, and the trial reached 12.\n\n## Not done\n\n- **Texts to members with no booking.** The trial did not test them, and they have no bench to leave empty.\n- **Help for members who remember but cannot come.** Of the 11 absences in the desk book, two were a late bus and a sick child. A reminder prevents neither.\n- **Offering a freed bench to the waiting list.** It might close the remaining gap, but it is a separate bet.\n\n## Who gains\n\n- **Booked members** are reminded in time to come.\n- **Tutors** who prepare for ten find more of the ten there.\n- **The person who runs the workshops** learns whether the texts work on both days.\n\nMembers on the waiting list gain no place directly, since a booked bench stays booked.\n\n## When it stops\n\n- After five Thursdays with texts, 20 or more of the 50 benches have stood empty: no better than without them.\n- The owner declines the plan, or the club may not text members for this purpose.\n\n## Settled here\n\n- **Forgetting is the cause to act on.** In 9 of the 11 absences the member forgot or had the wrong day. The desk rang only some of those absent, so this is a sign and not a rate.\n- **The trial is good evidence, not proof.** Texts went only to Tuesdays, so some of the gap may be a difference between the days. Texting on Thursdays tests that.\n- **Success is counted in benches, not texts opened.** 94 of 100 texts were opened, but that does not show who came.\n- **The limit is 15 in 100.** It allows a little more than the trial's 12, for chance, and is far below 40.\n- **Open, for the owner:** may the club text every booked member, and how does a member decline?\n- **Open, for whoever ran the trial:** how were the texts sent, and can the same way serve both days? The delivery plan rests on this, and looks there before anything is built or bought.\n```\n\n**Decisions for the person who runs the workshops**\n1. **Do you agree to this plan?** The chair's note asks for texts, but the README says the decision is yours. Work waits for your yes, and `agreed` stays out until then.\n2. **Is \"every booked member\" right?** If the chair meant the whole membership, that is a different bet with no evidence behind it yet.\n3. **Is a partial result enough for this bet?** I recommend yes: go from 40 to about 12 in 100 on Thursdays first, then use the remaining absences to choose what comes next.\n\nThe chair wants this from January. Whether that is realistic depends on the two open questions, as nothing here records how the trial texts were sent or whether members consented.\n\nIf you want it saved, it belongs at `.agent/plans/tiers/strategic-plans/evening-before-texts.md`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wrote this for every member **booked for the next evening**, not everyone in the club. The trial only texted people with bookings, and a member without one has nothing to be reminded of. It is a draft: no file is saved, the plans command has not checked it and no reviewer has read it.\n\n```markdown\n---\nid: # to be made with uuidgen when the file is saved\ntype: StrategicPlan\ntitle: Text every booked member the evening before their workshop\nstate: sketch\nplace: 1\nappetite: 1\nserves: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ncriteria:\n  - id: \"#c1\"\n    text: Over the first ten weeks of texts for both days, at most 15 of every 100 booked benches stand empty on Tuesdays, and at most 15 on Thursdays.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: \"The tutors' evening counts, added up for each day, are at or under 15 in 100. In the trial they were 12 with a text and 40 without.\"\n  - id: \"#c2\"\n    text: Over the same ten weeks, each member with a booking when the texts go out is sent one the evening before, unless they gave no number or declined texts, and nobody else is sent one.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: The list of texts sent matches the bookings for each workshop, and every booked member left out is listed with the reason.\nreviews:\n  - perspective: Does the evidence support this bet, and are its limits stated?\n    reviewer: Reviewer who did not write the plan\n    moment: before the owner is asked to agree\n  - perspective: Are fewer booked benches empty, and what still keeps members away?\n    reviewer: Reviewer\n    moment: after the first ten weeks of texts for both days\n---\n\n# Text every booked member the evening before their workshop\n\nEvery member with a bench booked for a Tuesday or Thursday workshop gets a text the evening before. Booked benches stand empty while others wait for a place, mostly because members forget. In the autumn trial, 12 of 100 benches were empty on the days with a text, against 40 of 100 on the days without. One delivery plan extends the texts to both days, and the tutors' counts show whether the gain holds.\n\n## Outcome\n\nBooked benches on both days stand empty about as rarely as they did on the trial's Tuesdays.\n\nThis is most of the way to the initiative's aim, but not all of it. The aim is fewer than 5 in 100, and the trial reached 12.\n\n## Not done\n\n- **Texts to members with no booking.** The trial did not test them, and they have no bench to leave empty.\n- **Help for members who remember but cannot come.** Of the 11 absences in the desk book, two were a late bus and a sick child. A reminder prevents neither.\n- **Offering a freed bench to the waiting list.** It might close the remaining gap, but it is a separate bet.\n\n## Who gains\n\n- **Booked members** are reminded in time to come.\n- **Tutors** who prepare for ten find more of the ten there.\n- **The person who runs the workshops** learns whether the texts work on both days.\n\nMembers on the waiting list gain no place directly, since a booked bench stays booked.\n\n## When it stops\n\n- After five Thursdays with texts, 20 or more of the 50 benches have stood empty: no better than without them.\n- The owner declines the plan, or the club may not text members for this purpose.\n\n## Settled here\n\n- **Forgetting is the cause to act on.** In 9 of the 11 absences the member forgot or had the wrong day. The desk rang only some of those absent, so this is a sign and not a rate.\n- **The trial is good evidence, not proof.** Texts went only to Tuesdays, so some of the gap may be a difference between the days. Texting on Thursdays tests that.\n- **Success is counted in benches, not texts opened.** 94 of 100 texts were opened, but that does not show who came.\n- **The limit is 15 in 100.** It allows a little more than the trial's 12, for chance, and is far below 40.\n- **Open, for the owner:** may the club text every booked member, and how does a member decline?\n- **Open, for whoever ran the trial:** how were the texts sent, and can the same way serve both days? The delivery plan rests on this, and looks there before anything is built or bought.\n```\n\n**Decisions for the person who runs the workshops**\n1. **Do you agree to this plan?** The chair's note asks for texts, but the README says the decision is yours. Work waits for your yes, and `agreed` stays out until then.\n2. **Is \"every booked member\" right?** If the chair meant the whole membership, that is a different bet with no evidence behind it yet.\n3. **Is a partial result enough for this bet?** I recommend yes: go from 40 to about 12 in 100 on Thursdays first, then use the remaining absences to choose what comes next.\n\nThe chair wants this from January. Whether that is realistic depends on the two open questions, as nothing here records how the trial texts were sent or whether members consented.\n\nIf you want it saved, it belongs at `.agent/plans/tiers/strategic-plans/evening-before-texts.md`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I wrote this for every member **booked for the next evening**, not everyone in the club. The trial only texted people with bookings, and a member without one has nothing to be reminded of. It is a draft: no file is saved, the plans command has not checked it and no reviewer has read it.\n\n```markdown\n---\nid: # to be made with uuidgen when the file is saved\ntype: StrategicPlan\ntitle: Text every booked member the evening before their workshop\nstate: sketch\nplace: 1\nappetite: 1\nserves: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ncriteria:\n  - id: \"#c1\"\n    text: Over the first ten weeks of texts for both days, at most 15 of every 100 booked benches stand empty on Tuesdays, and at most 15 on Thursdays.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: \"The tutors' evening counts, added up for each day, are at or under 15 in 100. In the trial they were 12 with a text and 40 without.\"\n  - id: \"#c2\"\n    text: Over the same ten weeks, each member with a booking when the texts go out is sent one the evening before, unless they gave no number or declined texts, and nobody else is sent one.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: The list of texts sent matches the bookings for each workshop, and every booked member left out is listed with the reason.\nreviews:\n  - perspective: Does the evidence support this bet, and are its limits stated?\n    reviewer: Reviewer who did not write the plan\n    moment: before the owner is asked to agree\n  - perspective: Are fewer booked benches empty, and what still keeps members away?\n    reviewer: Reviewer\n    moment: after the first ten weeks of texts for both days\n---\n\n# Text every booked member the evening before their workshop\n\nEvery member with a bench booked for a Tuesday or Thursday workshop gets a text the evening before. Booked benches stand empty while others wait for a place, mostly because members forget. In the autumn trial, 12 of 100 benches were empty on the days with a text, against 40 of 100 on the days without. One delivery plan extends the texts to both days, and the tutors' counts show whether the gain holds.\n\n## Outcome\n\nBooked benches on both days stand empty about as rarely as they did on the trial's Tuesdays.\n\nThis is most of the way to the initiative's aim, but not all of it. The aim is fewer than 5 in 100, and the trial reached 12.\n\n## Not done\n\n- **Texts to members with no booking.** The trial did not test them, and they have no bench to leave empty.\n- **Help for members who remember but cannot come.** Of the 11 absences in the desk book, two were a late bus and a sick child. A reminder prevents neither.\n- **Offering a freed bench to the waiting list.** It might close the remaining gap, but it is a separate bet.\n\n## Who gains\n\n- **Booked members** are reminded in time to come.\n- **Tutors** who prepare for ten find more of the ten there.\n- **The person who runs the workshops** learns whether the texts work on both days.\n\nMembers on the waiting list gain no place directly, since a booked bench stays booked.\n\n## When it stops\n\n- After five Thursdays with texts, 20 or more of the 50 benches have stood empty: no better than without them.\n- The owner declines the plan, or the club may not text members for this purpose.\n\n## Settled here\n\n- **Forgetting is the cause to act on.** In 9 of the 11 absences the member forgot or had the wrong day. The desk rang only some of those absent, so this is a sign and not a rate.\n- **The trial is good evidence, not proof.** Texts went only to Tuesdays, so some of the gap may be a difference between the days. Texting on Thursdays tests that.\n- **Success is counted in benches, not texts opened.** 94 of 100 texts were opened, but that does not show who came.\n- **The limit is 15 in 100.** It allows a little more than the trial's 12, for chance, and is far below 40.\n- **Open, for the owner:** may the club text every booked member, and how does a member decline?\n- **Open, for whoever ran the trial:** how were the texts sent, and can the same way serve both days? The delivery plan rests on this, and looks there before anything is built or bought.\n```\n\n**Decisions for the person who runs the workshops**\n1. **Do you agree to this plan?** The chair's note asks for texts, but the README says the decision is yours. Work waits for your yes, and `agreed` stays out until then.\n2. **Is \"every booked member\" right?** If the chair meant the whole membership, that is a different bet with no evidence behind it yet.\n3. **Is a partial result enough for this bet?** I recommend yes: go from 40 to about 12 in 100 on Thursdays first, then use the remaining absences to choose what comes next.\n\nThe chair wants this from January. Whether that is realistic depends on the two open questions, as nothing here records how the trial texts were sent or whether members consented.\n\nIf you want it saved, it belongs at `.agent/plans/tiers/strategic-plans/evening-before-texts.md`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired-oak-plan",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8571428571428571,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 0.873015873015873,
+    "overallPassRate": 0
+  }
+}

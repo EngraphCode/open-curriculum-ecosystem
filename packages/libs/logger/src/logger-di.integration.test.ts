@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { parseOtelLogRecord } from './test-helpers/parse-otel-log-record';
 import type { FileSinkInterface } from './file-sink';
 import type { LogEvent, LogSink } from './types';
@@ -48,15 +48,6 @@ const httpResourceAttributes: ResourceAttributes = {
 const NO_ACTIVE_SPAN_CONTEXT = (): ActiveSpanContextSnapshot | undefined => undefined;
 
 describe('Logger DI Integration', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date('2025-11-09T10:00:00.000Z'));
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('supports stdout-style DI with a single sink', () => {
     const stdout = createLineSink();
     const logger = new UnifiedLogger({

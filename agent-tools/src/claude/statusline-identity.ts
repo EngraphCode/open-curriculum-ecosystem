@@ -14,10 +14,13 @@
  * decides, and the logos are data in `logos/`.
  * Setting `PRACTICE_STATUSLINE_LOG_FILE` to a `*.log` path appends each invocation's
  * raw stdin payload there for diagnosis (see `statusline-debug-log.ts`). The
- * agent-identity name (PDR-027) comes from the built `agent-identity` CLI. Git
- * facts come from {@link gatherGitFacts} against the working directory in the
- * payload; the session-shape glyphs from two cheap reads of the primary
- * checkout's coordination state.
+ * agent-identity name (PDR-027) comes from the function behind the
+ * `agent-identity` CLI, called in this process: a start of that program costs
+ * more than all the rest of a redraw. Git facts come from {@link gatherGitFacts}
+ * against the working directory in the payload; the session-shape glyphs from two
+ * cheap reads of the primary checkout's coordination state. The marks `Lead` and `finished:`
+ * come from `lead.txt`, in the primary checkout of the folder the session was
+ * started in (see `statusline-session-marks-io.ts`).
  *
  * Failure handling is split by segment. The **location facts** (working branch,
  * coordination branch) fail LOUD — an unexpected git error renders a visible
@@ -31,14 +34,20 @@
  * @packageDocumentation
  */
 
-import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { basename, dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { basename, join, relative } from 'node:path';
 
+import { agentIdentityCliEnvironmentFromProcessEnv } from '../bin/agent-identity-cli-environment.js';
+import { runAgentIdentityCli } from '../bin/agent-identity-cli.js';
 import { sessionIdPrefix } from '../collaboration-state/identity.js';
 import { parseCollaborationRegistry } from '../collaboration-state/state-parsers.js';
 import { type CollaborationRegistry } from '../collaboration-state/types.js';
+import {
+  createProcessTable,
+  createSessionFolder,
+  resolveSessionsDir,
+} from './claude-sessions-io.js';
 import { localCalendarDay } from './logo-choice.js';
 import { type Logo } from './logo.js';
 import { BUILT_IN_LOGOS } from './logos/index.js';
@@ -47,15 +56,15 @@ import { emitStatusline, type RenderInputs } from './statusline-emit.js';
 import { createFsFrameStore, LOGO_FRAME_STATE_DIR } from './statusline-frame-store.js';
 import { gatherGitFacts } from './statusline-git-io.js';
 import { redrawCount } from './statusline-logo-cycle.js';
+import { needsYouLine } from './statusline-needs-you.js';
 import { renderStatusline } from './statusline-render.js';
 import { gatherOwnerJobs } from './statusline-owner-jobs-io.js';
+import { gatherSessionMarks } from './statusline-session-marks-io.js';
 import {
   resolveSessionShape,
   type ExperimentsEntry,
   type SessionShape,
 } from './statusline-session-shape.js';
-
-const builtIdentityCliPath = resolveBuiltIdentityCliPath();
 
 let stdinBuffer = '';
 process.stdin.setEncoding('utf8');
@@ -82,13 +91,15 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
   const cwd = inputs.cwd ?? process.cwd();
   const identity = deriveIdentity(inputs.seed);
   const git = gatherGitFacts(cwd);
+  const identityPrefix = inputs.seed === undefined ? undefined : sessionIdPrefix(inputs.seed);
   return renderStatusline(
     {
       identity,
       // The PDR-027 cross-repo join key, derived by the one canonical helper.
       // Not folded into `identity`: the raw name below also feeds session-shape
       // registry matching, which matches on the bare agent_name.
-      identityPrefix: inputs.seed === undefined ? undefined : sessionIdPrefix(inputs.seed),
+      identityPrefix,
+      sessionMarks: gatherSessionMarks(process.env.CLAUDE_PROJECT_DIR, identityPrefix),
       dir: basename(cwd),
       branch: git.branch,
       dirty: git.dirty,
@@ -107,6 +118,8 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       effortLevel: inputs.effortLevel,
     },
     {
+      columns: process.env.COLUMNS,
+      needsYou: gatherNeedsYouLine(inputs.sessionId),
       logo,
       logoFrame: redrawCount(
         logo?.frames.length ?? 0,
@@ -116,6 +129,17 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       ),
     },
   );
+}
+
+/** The line naming the sessions that wait for the human engineer, from this computer's readings. */
+function gatherNeedsYouLine(ownSessionId: string | undefined): string | undefined {
+  return needsYouLine({
+    folder: createSessionFolder(resolveSessionsDir(process.env, homedir())),
+    processes: createProcessTable(),
+    ownSessionId,
+    now: Date.now(),
+    columns: process.env.COLUMNS,
+  });
 }
 
 /**
@@ -131,24 +155,16 @@ function secondsUntil(resetsAtEpochSeconds: number | undefined): number | undefi
 }
 
 function deriveIdentity(seed: string | undefined): string | undefined {
-  if (seed === undefined || !existsSync(builtIdentityCliPath)) {
+  if (seed === undefined) {
     return undefined;
   }
-  const result = spawnSync(
-    process.execPath,
-    [builtIdentityCliPath, '--seed', seed, '--format', 'display'],
-    { encoding: 'utf8' },
-  );
-  if (result.status !== 0) {
-    return undefined;
-  }
-  const name = result.stdout.trim();
+  // A refused seed or override prints nothing, which is no name.
+  const { stdout } = runAgentIdentityCli({
+    argv: ['--seed', seed, '--format', 'display'],
+    env: agentIdentityCliEnvironmentFromProcessEnv(process.env),
+  });
+  const name = stdout.trim();
   return name.length === 0 ? undefined : name;
-}
-
-function resolveBuiltIdentityCliPath(): string {
-  const moduleDir = dirname(fileURLToPath(import.meta.url));
-  return resolve(moduleDir, '..', 'bin', 'agent-identity.js');
 }
 
 /**

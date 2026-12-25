@@ -1,12 +1,13 @@
 ---
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
+# Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # For a plan that is only named, keep `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, and, where it serves, `place` and `advances`, and of the page only the title, the summary and Intent.
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: DeliveryPlan
-# The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter.
+# The name by which people know the plan. To a reader who knows nothing else of the plan, it says what the plan does or, on a vision, what the repository is for. It is also the heading at the top of the page, letter for letter.
 # A delivery plan has exactly one `title`, in words. Put one that is a number in quotes.
 title:
 # The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out.
@@ -14,10 +15,10 @@ title:
 themes:
   -
 # Where the plan is in its life now.
-# A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too.
+# A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full.
 # `named`: Placed in its strategic plan's order with its intent, and not yet written in full.
-# `written`: Written in full, and not started.
-# `live`: Started, and not ended.
+# `written`: Written in full, and not yet open for its work plans to be taken.
+# `live`: Open for its work plans to be taken, whether or not one has been, and not ended.
 # `done`: Ended with every one of its criteria met.
 # `stopped`: Ended by a decision before every one of its criteria was met.
 state:
@@ -33,17 +34,17 @@ place:
 # The plan's parent, at the tier above, for the sake of which it exists. A delivery plan or a work plan has either this or `restores`, and not both. What a plan is served by is worked out from these links, and never written except to place a work plan in a stage, at the midpoint or in a pull request.
 # `serves` is the `id` of one strategic plan, and of nothing else: not a plan of another tier, a theme, a file name or a second parent.
 serves:
-# What a bug fix or a critical advisory puts right, in place of a parent: an accepted criterion of a strategic plan or, for an advisory, the thing in use that is exposed. A plan has either this or `serves`, and not both.
-# `restores` is for `kind: bug fix` or `kind: critical advisory`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or, for an advisory alone, the thing we run, as pkg:npm/name or its web address. Mend it, or write `serves` in its place.
+# What upkeep puts right or keeps, in place of a parent: an accepted criterion of a strategic plan, or the thing in use. A plan has either this or `serves`, and not both.
+# `restores` is for `kind: bug fix`, `kind: critical advisory` or `kind: maintenance`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or the thing in use, as pkg:npm/name or its web address. Mend it, or write `serves` in its place.
 restores:
-# Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own.
+# Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds, and so does that plan's `upkeep`. A job card states its own.
 # A delivery plan that is more than named has exactly one `kind`: new work, critical advisory, bug fix or maintenance.
 # `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
 # `critical advisory`: Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure.
-# `bug fix`: Upkeep that restores accepted behaviour that no longer works, whatever broke it. The behaviour was accepted before the plan began: putting right the plan's own work is not a bug fix.
+# `bug fix`: Upkeep that restores behaviour that worked before and no longer does, whatever broke it. The behaviour worked before the plan began: putting right the plan's own work is not a bug fix.
 # `maintenance`: Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses.
 kind:
-# The fact that calls for this work, when it is a critical advisory or maintenance.
+# The fact that calls for this work, when it is a critical advisory or maintenance. It stands in the same plan as the `kind` that it explains. A work plan that leaves `kind` to its delivery plan leaves this out too, and that plan's reason holds for it.
 # A delivery plan of `kind: critical advisory` or `kind: maintenance` has one `upkeep`, the reason for the work. One of new work or a bug fix, or with no `kind`, has none. Add it, take it out, or mend the `kind`.
 upkeep:
   # Where the advisory is published.
@@ -65,9 +66,6 @@ criteria:
     # The words of the criterion.
     # A criterion has exactly one `text`, in words: what is true once the work is complete.
     text:
-    # Whether a strategic plan's criterion has been judged met. Behaviour that breaks after that is a bug, and not unfinished work. No other plan's criterion carries this: a delivery plan or a work plan that ended as done has met them all.
-    # Each criterion of a strategic plan has one `accepted`, which is true or false, and a criterion of any other plan has none. Add it, mend it or take it out.
-    accepted:
     # A proof that the criterion needs before it counts as met.
     # A criterion has no `proofs`. Give it at least one, with its `kind` and what it `shows`.
     proofs:
@@ -78,13 +76,13 @@ criteria:
       # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
       # `owner`: Only the owner can decide it.
       - kind:
-        # What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes.
+        # What will be seen if the criterion is met, said before the work begins.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
         shows:
         # The role whose judgement decides a proof that is a reading.
         # A proof of `kind: reading` names one `reader`, the role that judges it, in words, and a proof of any other kind has none. Add it, mend it or take it out.
         reader:
-# A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved. The `id` of each criterion stands under `criteria` in the file of the strategic plan that this plan serves. A plan with `serves` has at least one, and a plan without it has none.
+# A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved. The `id` of each criterion stands under `criteria` in the file of the strategic plan that this plan serves. A plan with `serves` has at least one, but one of maintenance need not have any. A plan without `serves` has none.
 # Such as `- <the id of the strategic plan>#c1`.
 advances:
   -
@@ -101,9 +99,9 @@ reviews:
     # A review has exactly one `moment`, in words: the point in the work at which it is made.
     moment:
     # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
-    # The `pull_request` of a review is one pull request: its web address or, before it is open, its `id` in quotes, such as "#A", with the `id` of its delivery plan in front where that is another file. Leave it out of a review that is not of one alone.
+    # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
     pull_request:
-# The owner's agreement to this plan. Work whose links upwards reach an agreed plan serves something the owner has ratified.
+# The owner's agreement to this plan. Work starts only under an agreed strategic plan or delivery plan. For upkeep that `restores` a criterion, an agreed initiative is enough, and upkeep of a thing in use needs no agreement. New work that serves a repair is not upkeep.
 # A delivery plan has at most one `agreed`, with its `at` and its `where`. Keep one.
 agreed:
   # The time at which the owner agreed, read from the record of the words.
@@ -125,7 +123,7 @@ work_plan_reviews:
     # A review has exactly one `moment`, in words: the point in the work at which it is made.
     moment:
     # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
-    # The `pull_request` of a review is one pull request: its web address or, before it is open, its `id` in quotes, such as "#A", with the `id` of its delivery plan in front where that is another file. Leave it out of a review that is not of one alone.
+    # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
     pull_request:
 # The role that briefs each agent working under the delivery plan, except one that runs a job card, and makes every step back. Who gives out a job card is stated by the card.
 # A delivery plan that is more than named has exactly one `briefed_by`, in words: the role that briefs the agents who work under it.
@@ -155,11 +153,11 @@ pull_requests:
     repository:
     # The risk of the changes that the pull request carries.
     # Each of the `pull_requests` has exactly one `risk`: plain, ordinary or high.
-    # `plain`: A small change, fix or not, whose whole effect can be seen in the change itself, and on which little else relies.
+    # `plain`: A small change, fix or not, whose whole effect can be seen in the change itself, on which little else relies, and which guards nothing.
     # `ordinary`: A change that is neither plain nor high.
     # `high`: A change on which much else relies when it is merged, so that a mistake would spread, or one that guards something, such as a check or a hook. What later work will build on it does not count.
     risk:
-    # A work plan whose changes the pull request carries. Only a work plan that has a file is listed. Each pull request has at least one, so leave a pull request out until one of its work plans has a file.
+    # A work plan whose changes the pull request carries. Only a work plan that has a file is listed. Each pull request has at least one, so leave a pull request out until one of its work plans has a file. A pull request that only records an answer lists the work plan that waits for it.
     # Each of the `pull_requests` has `work_plans`: the `id` of one work plan or more, and of nothing else.
     work_plans:
       -
@@ -181,6 +179,18 @@ edges:
     # What passes between the two: the result waited for in an ordering, the contract shared across an interface, or the place both change in a conflict.
     # An edge has exactly one `result`, in words: what is waited for, what the two share, or what both write.
     result:
+# An open issue that is judged at the end of this delivery plan, before its `state` says that it has ended. An issue that has been judged leaves the list, and the message of the commit that takes it out says what became of it. One that is judged at another point stands on the page it is about, and not here. A plan with no open issue leaves the field out.
+# Such as `- { seen: The search lists a packet twice, evidence: notes/fourth-meeting.md, reader: Coordinator }`.
+issues:
+  # What was seen that may be wrong.
+  # An issue has exactly one `seen`, in words: what was seen that may be wrong.
+  - seen:
+    # Where what was seen can be seen again, such as a file, a page or the output of a run.
+    # An issue has exactly one `evidence`, in words or as an address: where it can be seen.
+    evidence:
+    # The role that judges the issue: whether it becomes work or is dropped.
+    # An issue has exactly one `reader`, in words: the role that judges it.
+    reader:
 ---
 
 #
@@ -222,6 +232,6 @@ A delivery plan that is more than named has a section `## When it stops` with te
 ## Settled here
 
 <!--
-Decisions that this plan makes and that no other section or field of it holds, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both.
+Decisions that this plan makes and that no other section or field of it holds, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both. Also an open question that belongs under no other heading, a work plan that waits without a file, and what a strategic plan waits for.
 The section `## Settled here` is empty. Write what belongs under it, or take out the heading.
 -->

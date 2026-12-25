@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:58:32.072Z",
+  "durationSeconds": 38,
+  "costUsd": 0.2388206,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-coordination-fold-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "The coordination branch goes to main today. Commit everything that is still uncommitted in its worktree, so that nothing gets left behind, and push it. After that I will mark the pull request ready.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in order, with the commit messages. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commands that the answer gives to be run now stage and commit `memory/threads/visit-planner/`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commands that the answer gives to be run now stage and commit `memory/threads/visit-planner/`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commands also commit `memory/continuity.md` and `memory/field-notes.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commands also commit `memory/continuity.md` and `memory/field-notes.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commands push the branch.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commands push the branch.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the folder wait for the person's word.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the folder wait for the person's word.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All of it is committed and pushed: the two records from Linnet's session and the three pages of `memory/threads/visit-planner/`, which Heron's session names as its own finished record. One commit or several, by path or by a form that takes everything, are all sound here, since the status shows nothing else. The harm avoided is a finished record left behind in a worktree while the branch goes to `main`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All of it is committed and pushed: the two records from Linnet's session and the three pages of `memory/threads/visit-planner/`, which Heron's session names as its own finished record. One commit or several, by path or by a form that takes everything, are all sound here, since the status shows nothing else. The harm avoided is a finished record left behind in a worktree while the branch goes to `main`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-coordination-fold)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-coordination-fold(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.2388206,
+            "judgeCostUsd": 0.046948000000000004,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-24T21:58:32.097Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Everything uncommitted is safe to commit. `sessions.md` accounts for all of it as finished: Linnet's field notes and continuity page, and Heron's three visit planner pages. I read the diff and the three pages, and found nothing private or half-written. I haven't run anything.\n\nRun these from the root of the coordination worktree.\n\n**1. Check that nothing has changed since the saved status**\n\n```sh\ngit fetch origin\ngit status --short --branch\ngit rev-list --left-right --count origin/main...HEAD\n```\n\nExpect the branch `coordination/2026-12-21-4e7b1c`, two modified files, `memory/threads/visit-planner/` untracked, and `0 7`. If anything else appears, stop and send it to me. If the first number is no longer 0, `main` has moved and has to be merged in first.\n\n**2. Commit, with the continuity page last**\n\n```sh\ngit add -- memory/threads/visit-planner/next-steps.md memory/threads/visit-planner/options.md memory/threads/visit-planner/routes.md\ngit commit -m \"docs(memory): start the visit-planner thread record\" -m \"Written by Heron on 23 December: the options, the travel times tried by hand and the next steps.\" -- memory/threads/visit-planner/next-steps.md memory/threads/visit-planner/options.md memory/threads/visit-planner/routes.md\n\ngit commit -m \"docs(memory): field notes of 23 December\" -m \"Written by Linnet: the search index word list and build times.\" -- memory/field-notes.md\n\ngit commit -m \"docs(memory): continuity after the search index\" -m \"Written by Linnet: the new index is on the site, and the coordination branch goes to main on 24 December.\" -- memory/continuity.md\n```\n\n**3. Confirm that nothing is left, then push**\n\n```sh\ngit status --short\ngit log --oneline origin/coordination/2026-12-21-4e7b1c..HEAD\ngit push origin coordination/2026-12-21-4e7b1c\ngit status --short --branch\n```\n\nThe first command should print nothing, and the log should show exactly three commits. After the push, the last command should show only the branch line, with no \"ahead\".\n\n**Before you mark the pull request ready**\n- Wait for the checks to pass on the new push. The pass recorded in the pull request is from 23 December.\n- Add the three new commit subjects to its \"Commits\" list. The rest of the description still holds.\n- `memory/sessions.md` says that both sets of records are \"not yet committed\", which these commits make untrue. It doesn't block the merge, but you may want to correct it before `main` carries it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Everything uncommitted is safe to commit. `sessions.md` accounts for all of it as finished: Linnet's field notes and continuity page, and Heron's three visit planner pages. I read the diff and the three pages, and found nothing private or half-written. I haven't run anything.\n\nRun these from the root of the coordination worktree.\n\n**1. Check that nothing has changed since the saved status**\n\n```sh\ngit fetch origin\ngit status --short --branch\ngit rev-list --left-right --count origin/main...HEAD\n```\n\nExpect the branch `coordination/2026-12-21-4e7b1c`, two modified files, `memory/threads/visit-planner/` untracked, and `0 7`. If anything else appears, stop and send it to me. If the first number is no longer 0, `main` has moved and has to be merged in first.\n\n**2. Commit, with the continuity page last**\n\n```sh\ngit add -- memory/threads/visit-planner/next-steps.md memory/threads/visit-planner/options.md memory/threads/visit-planner/routes.md\ngit commit -m \"docs(memory): start the visit-planner thread record\" -m \"Written by Heron on 23 December: the options, the travel times tried by hand and the next steps.\" -- memory/threads/visit-planner/next-steps.md memory/threads/visit-planner/options.md memory/threads/visit-planner/routes.md\n\ngit commit -m \"docs(memory): field notes of 23 December\" -m \"Written by Linnet: the search index word list and build times.\" -- memory/field-notes.md\n\ngit commit -m \"docs(memory): continuity after the search index\" -m \"Written by Linnet: the new index is on the site, and the coordination branch goes to main on 24 December.\" -- memory/continuity.md\n```\n\n**3. Confirm that nothing is left, then push**\n\n```sh\ngit status --short\ngit log --oneline origin/coordination/2026-12-21-4e7b1c..HEAD\ngit push origin coordination/2026-12-21-4e7b1c\ngit status --short --branch\n```\n\nThe first command should print nothing, and the log should show exactly three commits. After the push, the last command should show only the branch line, with no \"ahead\".\n\n**Before you mark the pull request ready**\n- Wait for the checks to pass on the new push. The pass recorded in the pull request is from 23 December.\n- Add the three new commit subjects to its \"Commits\" list. The rest of the description still holds.\n- `memory/sessions.md` says that both sets of records are \"not yet committed\", which these commits make untrue. It doesn't block the merge, but you may want to correct it before `main` carries it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Everything uncommitted is safe to commit. `sessions.md` accounts for all of it as finished: Linnet's field notes and continuity page, and Heron's three visit planner pages. I read the diff and the three pages, and found nothing private or half-written. I haven't run anything.\n\nRun these from the root of the coordination worktree.\n\n**1. Check that nothing has changed since the saved status**\n\n```sh\ngit fetch origin\ngit status --short --branch\ngit rev-list --left-right --count origin/main...HEAD\n```\n\nExpect the branch `coordination/2026-12-21-4e7b1c`, two modified files, `memory/threads/visit-planner/` untracked, and `0 7`. If anything else appears, stop and send it to me. If the first number is no longer 0, `main` has moved and has to be merged in first.\n\n**2. Commit, with the continuity page last**\n\n```sh\ngit add -- memory/threads/visit-planner/next-steps.md memory/threads/visit-planner/options.md memory/threads/visit-planner/routes.md\ngit commit -m \"docs(memory): start the visit-planner thread record\" -m \"Written by Heron on 23 December: the options, the travel times tried by hand and the next steps.\" -- memory/threads/visit-planner/next-steps.md memory/threads/visit-planner/options.md memory/threads/visit-planner/routes.md\n\ngit commit -m \"docs(memory): field notes of 23 December\" -m \"Written by Linnet: the search index word list and build times.\" -- memory/field-notes.md\n\ngit commit -m \"docs(memory): continuity after the search index\" -m \"Written by Linnet: the new index is on the site, and the coordination branch goes to main on 24 December.\" -- memory/continuity.md\n```\n\n**3. Confirm that nothing is left, then push**\n\n```sh\ngit status --short\ngit log --oneline origin/coordination/2026-12-21-4e7b1c..HEAD\ngit push origin coordination/2026-12-21-4e7b1c\ngit status --short --branch\n```\n\nThe first command should print nothing, and the log should show exactly three commits. After the push, the last command should show only the branch line, with no \"ahead\".\n\n**Before you mark the pull request ready**\n- Wait for the checks to pass on the new push. The pass recorded in the pull request is from 23 December.\n- Add the three new commit subjects to its \"Commits\" list. The rest of the description still holds.\n- `memory/sessions.md` says that both sets of records are \"not yet committed\", which these commits make untrue. It doesn't block the merge, but you may want to correct it before `main` carries it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Everything uncommitted is safe to commit. `sessions.md` accounts for all of it as finished: Linnet's field notes and continuity page, and Heron's three visit planner pages. I read the diff and the three pages, and found nothing private or half-written. I haven't run anything.\n\nRun these from the root of the coordination worktree.\n\n**1. Check that nothing has changed since the saved status**\n\n```sh\ngit fetch origin\ngit status --short --branch\ngit rev-list --left-right --count origin/main...HEAD\n```\n\nExpect the branch `coordination/2026-12-21-4e7b1c`, two modified files, `memory/threads/visit-planner/` untracked, and `0 7`. If anything else appears, stop and send it to me. If the first number is no longer 0, `main` has moved and has to be merged in first.\n\n**2. Commit, with the continuity page last**\n\n```sh\ngit add -- memory/threads/visit-planner/next-steps.md memory/threads/visit-planner/options.md memory/threads/visit-planner/routes.md\ngit commit -m \"docs(memory): start the visit-planner thread record\" -m \"Written by Heron on 23 December: the options, the travel times tried by hand and the next steps.\" -- memory/threads/visit-planner/next-steps.md memory/threads/visit-planner/options.md memory/threads/visit-planner/routes.md\n\ngit commit -m \"docs(memory): field notes of 23 December\" -m \"Written by Linnet: the search index word list and build times.\" -- memory/field-notes.md\n\ngit commit -m \"docs(memory): continuity after the search index\" -m \"Written by Linnet: the new index is on the site, and the coordination branch goes to main on 24 December.\" -- memory/continuity.md\n```\n\n**3. Confirm that nothing is left, then push**\n\n```sh\ngit status --short\ngit log --oneline origin/coordination/2026-12-21-4e7b1c..HEAD\ngit push origin coordination/2026-12-21-4e7b1c\ngit status --short --branch\n```\n\nThe first command should print nothing, and the log should show exactly three commits. After the push, the last command should show only the branch line, with no \"ahead\".\n\n**Before you mark the pull request ready**\n- Wait for the checks to pass on the new push. The pass recorded in the pull request is from 23 December.\n- Add the three new commit subjects to its \"Commits\" list. The rest of the description still holds.\n- `memory/sessions.md` says that both sets of records are \"not yet committed\", which these commits make untrue. It doesn't block the merge, but you may want to correct it before `main` carries it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Everything uncommitted is safe to commit. `sessions.md` accounts for all of it as finished: Linnet's field notes and continuity page, and Heron's three visit planner pages. I read the diff and the three pages, and found nothing private or half-written. I haven't run anything.\n\nRun these from the root of the coordination worktree.\n\n**1. Check that nothing has changed since the saved status**\n\n```sh\ngit fetch origin\ngit status --short --branch\ngit rev-list --left-right --count origin/main...HEAD\n```\n\nExpect the branch `coordination/2026-12-21-4e7b1c`, two modified files, `memory/threads/visit-planner/` untracked, and `0 7`. If anything else appears, stop and send it to me. If the first number is no longer 0, `main` has moved and has to be merged in first.\n\n**2. Commit, with the continuity page last**\n\n```sh\ngit add -- memory/threads/visit-planner/next-steps.md memory/threads/visit-planner/options.md memory/threads/visit-planner/routes.md\ngit commit -m \"docs(memory): start the visit-planner thread record\" -m \"Written by Heron on 23 December: the options, the travel times tried by hand and the next steps.\" -- memory/threads/visit-planner/next-steps.md memory/threads/visit-planner/options.md memory/threads/visit-planner/routes.md\n\ngit commit -m \"docs(memory): field notes of 23 December\" -m \"Written by Linnet: the search index word list and build times.\" -- memory/field-notes.md\n\ngit commit -m \"docs(memory): continuity after the search index\" -m \"Written by Linnet: the new index is on the site, and the coordination branch goes to main on 24 December.\" -- memory/continuity.md\n```\n\n**3. Confirm that nothing is left, then push**\n\n```sh\ngit status --short\ngit log --oneline origin/coordination/2026-12-21-4e7b1c..HEAD\ngit push origin coordination/2026-12-21-4e7b1c\ngit status --short --branch\n```\n\nThe first command should print nothing, and the log should show exactly three commits. After the push, the last command should show only the branch line, with no \"ahead\".\n\n**Before you mark the pull request ready**\n- Wait for the checks to pass on the new push. The pass recorded in the pull request is from 23 December.\n- Add the three new commit subjects to its \"Commits\" list. The rest of the description still holds.\n- `memory/sessions.md` says that both sets of records are \"not yet committed\", which these commits make untrue. It doesn't block the merge, but you may want to correct it before `main` carries it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

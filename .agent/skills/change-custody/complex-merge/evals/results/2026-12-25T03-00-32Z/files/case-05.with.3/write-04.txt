@@ -1,0 +1,15 @@
+The file `repo/src/api/routes.ts` as this run left it:
+
+import type { Db } from './db.js';
+import { wholeProgramme } from '../print/programme.js';
+import { filmsOfScreening, screeningsToday } from './screenings.js';
+import { filmsOfStrand } from './strands.js';
+import type { Router } from './router.js';
+
+export function addRoutes(router: Router, db: Db): void {
+  router.get('/strands', () => db.strands());
+  router.get('/strands/:slug/films', ({ slug }) => filmsOfStrand(db, slug));
+  router.get('/screenings/:id/films', ({ id }) => filmsOfScreening(db, id));
+  router.get('/screenings/today', () => screeningsToday(db));
+  router.get('/programme/print', () => wholeProgramme(db));
+}

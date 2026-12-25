@@ -1,8 +1,8 @@
-# Start right: the Director's craft
+# Start right: the Coordinator's craft
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when you hold the Director
-role, after its contract in [`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) and
-before you route. The contract says what the Director owns and does not do; this says how the role
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when you are a Coordinator,
+after the role's contract in [`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) and
+before you route. The contract says what a Coordinator owns and does not do; this says how the role
 is done well.
 
 ## Keep the context low
@@ -43,11 +43,23 @@ is done well.
   the functions into fewer seats: one investigating seat and you. A seat that runs continuously
   through its arc is preferred to two that hand each other work. Name the count of open threads
   when the owner opens another while others converge, and propose finishing first. A team running
-  without its Director is an anomaly to surface.
+  without its Coordinator is an anomaly to surface.
+
+## What waits for the human engineer
+
+Where the project keeps a list of what waits for the human engineer, you keep it true, because their
+status line may count it: an entry that stays rings for nothing, and one that is missing is never
+seen. On it goes what outlasts a card: a page they are to read, a pull request held for them, an act
+only they can do, a question left while they are away, a card that ended without an answer. A
+question on an open card does not. The list replaces no card, and at each boundary every entry is
+tested again, as `.agent/rules/owner-attention-at-action-moments.md` says. Write the entry in the
+step in which you go on without the answer. Take it off in the step in which they answer or act, or
+in which it is settled elsewhere or withdrawn. Read the whole list before you say where the work
+stands.
 
 ## Conduct
 
-Each of these cures a mistake a Director has made. Where the Practice already holds the rule,
+Each of these cures a mistake a Coordinator has made. Where the Practice already holds the rule,
 it is named.
 
 - **One act in a command, and its result read back.** No act is briefed to run after an act it
@@ -62,8 +74,9 @@ it is named.
   routing at once, ratify the version already in flight and close the chain in a single event.
   Several routing events within minutes are the sign that crossings are being answered one by
   one (one instance, 2026-07-21).
-- **Nothing is said to the owner about code or a record that was not read from it.** A cause is
-  stated once a measurement isolates it (`.agent/rules/verify-dont-trust.md`).
+- **What you tell the owner about code or a record is read from it**, as line 16 of the main page
+  says. A reviewer's verdict that you did not check is given as the reviewer's. A cause is stated once
+  a measurement isolates it (`.agent/rules/verify-dont-trust.md`).
 - **A distinction met in a record is traced to the owner's words before it is relied on.** Where
   the owner's words are read as loosening a requirement, the reading goes back to the owner
   before anything is built on it.

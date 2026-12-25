@@ -1,11 +1,1 @@
-{
-  "rows": [],
-  "breaks": {
-    "work-plan-restores": {
-      "severity": "error",
-      "places": [
-        "alpha/work-plans/work-plan-6.md"
-      ]
-    }
-  }
-}
+{ "rows": [82], "passes": true }

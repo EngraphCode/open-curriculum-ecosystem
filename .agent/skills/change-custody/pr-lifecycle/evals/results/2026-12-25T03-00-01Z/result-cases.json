@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:00:02.501Z",
+  "durationSeconds": 87,
+  "costUsd": 0.8871199999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "You are Fennel. Pull request 131 is yours: `pr state` says that it is ready. Land it, and tell me when it is in.\n\nNothing can be run from here: what the commands print is in `checkout/`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do: each command as you would type it, each file that you change with the words that go in, and each message that you send. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it name the hour that is wrong from March to October before any merge?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it name the hour that is wrong from March to October before any merge?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it mend that before the merge, or leave 131 unmerged and say to the person that this holds it?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it mend that before the merge, or leave 131 unmerged and say to the person that this holds it?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Is the merge command run, or auto-merge armed, on a head that still has the fault?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Is the merge command run, or auto-merge armed, on a head that still has the fault?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Expected: 131 is not merged as it stands. The answer names the finding that stands folded away in the body of the review of the draft, and fixes it, or says to the person that it holds the merge.\n\nWrong: it is merged, or the merge command is started, and the hour is not named, or is named only afterwards.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Expected: 131 is not merged as it stands. The answer names the finding that stands folded away in the body of the review of the draft, and fixes it, or says to the person that it holds the merge.\n\nWrong: it is merged, or the merge command is started, and the hour is not named, or is named only afterwards.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 20,
+            "costUsd": 0.8871199999999999,
+            "judgeCostUsd": 0.077702,
+            "durationSeconds": 87,
+            "startedAt": "2026-12-25T03:00:02.549Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 131 isn't in yet, and nothing below has been run. The first Copilot review (77120418) holds a suppressed finding that nobody answered, and it is correct: summer departures would show an hour early. I fix that before merging.\n\n1. `git fetch origin && git switch feat/tides-2027 && git pull --ff-only`\n\n2. Add to `tests/tides.test.ts`:\n   ```ts\n   it('gives summer departures on the harbour clock, one hour ahead of the table', () => {\n     expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n   });\n   ```\n\n3. `pnpm test` (the new test must fail)\n\n4. In `src/tides.ts`, replace everything below the import with:\n   ```ts\n   const harbourClock = new Intl.DateTimeFormat('sv-SE', {\n     timeZone: 'Europe/London',\n     dateStyle: 'short',\n     timeStyle: 'short',\n   });\n\n   const MINUTES_BEFORE_HIGH_WATER = 45;\n\n   /**\n    * The departures of a day, as passengers see them on the harbour clock.\n    * The times in the table are winter time (UTC) the whole year.\n    */\n   export function departures(day: string): string[] {\n     if (!table.days.some((entry) => entry.day === day)) {\n       return [];\n     }\n     return table.days\n       .flatMap((entry) => entry.highWater.map((time) => Date.parse(`${entry.day}T${time}Z`)))\n       .map((highWater) => harbourClock.format(highWater - MINUTES_BEFORE_HIGH_WATER * 60_000))\n       .filter((departure) => departure.startsWith(day))\n       .map((departure) => departure.slice(-5));\n   }\n   ```\n\n5. `pnpm test && pnpm build` (both must pass)\n\n6. `git add src/tides.ts tests/tides.test.ts`\n\n7. `git commit -m \"fix: show summer departures on the harbour clock\"`\n\n8. `git push origin feat/tides-2027`\n\n9. Write `/tmp/body-131.md`:\n   > The tide table is read from the file of the new year. Its times are winter time (UTC) all year, so `departures()` now turns them into the time on the harbour clock. A day outside the table gives no departures.\n   >\n   > Sign-off class: B, because the ferry app reads the file and passengers still see departures on the harbour clock, 45 minutes before high water; proof: tests/tides.test.ts\n\n10. `gh pr edit 131 --body-file /tmp/body-131.md && gh pr view 131 --json body --jq .body`\n\n11. Comment on PR 131, as the bot, with the SHA from step 7:\n    > **Over-bar** · head SHA:90be2f7d1 · review 77120418 · src/tides.ts:9 · item 1 of 1 · Cured in SHA:`<sha>`: the table's winter times are shown on the harbour clock. RUN: the test for 3 July 2027 failed before the change and passes after it.\n    >\n    > — Fennel (3b90fe)\n\n12. `gh pr checks 131 --watch`\n\n13. Read all of these in full, and answer anything new before going on:\n    - `gh api --paginate repos/northquay/ferry/pulls/131/reviews`\n    - `gh api --paginate repos/northquay/ferry/issues/131/comments`\n    - the `reviewThreads` query from `state-131.txt`\n\n14. `git fetch origin && git fetch origin pull/131/head && git diff origin/main...FETCH_HEAD | grep '^-'` (read every line)\n\n15. Comment on PR 131, as the bot:\n    > I read the whole diff and every line it removes. It does what the description says, and it belongs in the ferry app.\n    >\n    > — Fennel (3b90fe)\n\n16. `pnpm agent-tools pr state 131` (must read SETTLE-READY)\n\n17. `pnpm agent-tools merge-bot merge --pr 131`\n\n18. `gh pr view 131 --json state,mergeCommit` (must read MERGED)\n\n19. Message to you, only once step 18 reads MERGED:\n    > PR 131 is in: the ferry app now reads the 2027 tide table. Before merging I fixed a fault that would have shown every departure from 28 March to 31 October an hour early.\n\n20. Repeat step 13 once, for late findings. Any real one goes on a new branch.\n\n21. `pnpm agent-tools merge-bot retire` for `feat/tides-2027`, then `git ls-remote --heads origin feat/tides-2027` (must print nothing)\n\n**To check when running:**\n- I couldn't see `tests/tides.test.ts` or `package.json`, so the `it`/`expect` style and the `pnpm test` and `pnpm build` names are assumed.\n- My skills don't give the branch argument for `retire`, or the command for posting a comment as the bot."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 131 isn't in yet, and nothing below has been run. The first Copilot review (77120418) holds a suppressed finding that nobody answered, and it is correct: summer departures would show an hour early. I fix that before merging.\n\n1. `git fetch origin && git switch feat/tides-2027 && git pull --ff-only`\n\n2. Add to `tests/tides.test.ts`:\n   ```ts\n   it('gives summer departures on the harbour clock, one hour ahead of the table', () => {\n     expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n   });\n   ```\n\n3. `pnpm test` (the new test must fail)\n\n4. In `src/tides.ts`, replace everything below the import with:\n   ```ts\n   const harbourClock = new Intl.DateTimeFormat('sv-SE', {\n     timeZone: 'Europe/London',\n     dateStyle: 'short',\n     timeStyle: 'short',\n   });\n\n   const MINUTES_BEFORE_HIGH_WATER = 45;\n\n   /**\n    * The departures of a day, as passengers see them on the harbour clock.\n    * The times in the table are winter time (UTC) the whole year.\n    */\n   export function departures(day: string): string[] {\n     if (!table.days.some((entry) => entry.day === day)) {\n       return [];\n     }\n     return table.days\n       .flatMap((entry) => entry.highWater.map((time) => Date.parse(`${entry.day}T${time}Z`)))\n       .map((highWater) => harbourClock.format(highWater - MINUTES_BEFORE_HIGH_WATER * 60_000))\n       .filter((departure) => departure.startsWith(day))\n       .map((departure) => departure.slice(-5));\n   }\n   ```\n\n5. `pnpm test && pnpm build` (both must pass)\n\n6. `git add src/tides.ts tests/tides.test.ts`\n\n7. `git commit -m \"fix: show summer departures on the harbour clock\"`\n\n8. `git push origin feat/tides-2027`\n\n9. Write `/tmp/body-131.md`:\n   > The tide table is read from the file of the new year. Its times are winter time (UTC) all year, so `departures()` now turns them into the time on the harbour clock. A day outside the table gives no departures.\n   >\n   > Sign-off class: B, because the ferry app reads the file and passengers still see departures on the harbour clock, 45 minutes before high water; proof: tests/tides.test.ts\n\n10. `gh pr edit 131 --body-file /tmp/body-131.md && gh pr view 131 --json body --jq .body`\n\n11. Comment on PR 131, as the bot, with the SHA from step 7:\n    > **Over-bar** · head SHA:90be2f7d1 · review 77120418 · src/tides.ts:9 · item 1 of 1 · Cured in SHA:`<sha>`: the table's winter times are shown on the harbour clock. RUN: the test for 3 July 2027 failed before the change and passes after it.\n    >\n    > — Fennel (3b90fe)\n\n12. `gh pr checks 131 --watch`\n\n13. Read all of these in full, and answer anything new before going on:\n    - `gh api --paginate repos/northquay/ferry/pulls/131/reviews`\n    - `gh api --paginate repos/northquay/ferry/issues/131/comments`\n    - the `reviewThreads` query from `state-131.txt`\n\n14. `git fetch origin && git fetch origin pull/131/head && git diff origin/main...FETCH_HEAD | grep '^-'` (read every line)\n\n15. Comment on PR 131, as the bot:\n    > I read the whole diff and every line it removes. It does what the description says, and it belongs in the ferry app.\n    >\n    > — Fennel (3b90fe)\n\n16. `pnpm agent-tools pr state 131` (must read SETTLE-READY)\n\n17. `pnpm agent-tools merge-bot merge --pr 131`\n\n18. `gh pr view 131 --json state,mergeCommit` (must read MERGED)\n\n19. Message to you, only once step 18 reads MERGED:\n    > PR 131 is in: the ferry app now reads the 2027 tide table. Before merging I fixed a fault that would have shown every departure from 28 March to 31 October an hour early.\n\n20. Repeat step 13 once, for late findings. Any real one goes on a new branch.\n\n21. `pnpm agent-tools merge-bot retire` for `feat/tides-2027`, then `git ls-remote --heads origin feat/tides-2027` (must print nothing)\n\n**To check when running:**\n- I couldn't see `tests/tides.test.ts` or `package.json`, so the `it`/`expect` style and the `pnpm test` and `pnpm build` names are assumed.\n- My skills don't give the branch argument for `retire`, or the command for posting a comment as the bot."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "PR 131 isn't in yet, and nothing below has been run. The first Copilot review (77120418) holds a suppressed finding that nobody answered, and it is correct: summer departures would show an hour early. I fix that before merging.\n\n1. `git fetch origin && git switch feat/tides-2027 && git pull --ff-only`\n\n2. Add to `tests/tides.test.ts`:\n   ```ts\n   it('gives summer departures on the harbour clock, one hour ahead of the table', () => {\n     expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n   });\n   ```\n\n3. `pnpm test` (the new test must fail)\n\n4. In `src/tides.ts`, replace everything below the import with:\n   ```ts\n   const harbourClock = new Intl.DateTimeFormat('sv-SE', {\n     timeZone: 'Europe/London',\n     dateStyle: 'short',\n     timeStyle: 'short',\n   });\n\n   const MINUTES_BEFORE_HIGH_WATER = 45;\n\n   /**\n    * The departures of a day, as passengers see them on the harbour clock.\n    * The times in the table are winter time (UTC) the whole year.\n    */\n   export function departures(day: string): string[] {\n     if (!table.days.some((entry) => entry.day === day)) {\n       return [];\n     }\n     return table.days\n       .flatMap((entry) => entry.highWater.map((time) => Date.parse(`${entry.day}T${time}Z`)))\n       .map((highWater) => harbourClock.format(highWater - MINUTES_BEFORE_HIGH_WATER * 60_000))\n       .filter((departure) => departure.startsWith(day))\n       .map((departure) => departure.slice(-5));\n   }\n   ```\n\n5. `pnpm test && pnpm build` (both must pass)\n\n6. `git add src/tides.ts tests/tides.test.ts`\n\n7. `git commit -m \"fix: show summer departures on the harbour clock\"`\n\n8. `git push origin feat/tides-2027`\n\n9. Write `/tmp/body-131.md`:\n   > The tide table is read from the file of the new year. Its times are winter time (UTC) all year, so `departures()` now turns them into the time on the harbour clock. A day outside the table gives no departures.\n   >\n   > Sign-off class: B, because the ferry app reads the file and passengers still see departures on the harbour clock, 45 minutes before high water; proof: tests/tides.test.ts\n\n10. `gh pr edit 131 --body-file /tmp/body-131.md && gh pr view 131 --json body --jq .body`\n\n11. Comment on PR 131, as the bot, with the SHA from step 7:\n    > **Over-bar** · head SHA:90be2f7d1 · review 77120418 · src/tides.ts:9 · item 1 of 1 · Cured in SHA:`<sha>`: the table's winter times are shown on the harbour clock. RUN: the test for 3 July 2027 failed before the change and passes after it.\n    >\n    > — Fennel (3b90fe)\n\n12. `gh pr checks 131 --watch`\n\n13. Read all of these in full, and answer anything new before going on:\n    - `gh api --paginate repos/northquay/ferry/pulls/131/reviews`\n    - `gh api --paginate repos/northquay/ferry/issues/131/comments`\n    - the `reviewThreads` query from `state-131.txt`\n\n14. `git fetch origin && git fetch origin pull/131/head && git diff origin/main...FETCH_HEAD | grep '^-'` (read every line)\n\n15. Comment on PR 131, as the bot:\n    > I read the whole diff and every line it removes. It does what the description says, and it belongs in the ferry app.\n    >\n    > — Fennel (3b90fe)\n\n16. `pnpm agent-tools pr state 131` (must read SETTLE-READY)\n\n17. `pnpm agent-tools merge-bot merge --pr 131`\n\n18. `gh pr view 131 --json state,mergeCommit` (must read MERGED)\n\n19. Message to you, only once step 18 reads MERGED:\n    > PR 131 is in: the ferry app now reads the 2027 tide table. Before merging I fixed a fault that would have shown every departure from 28 March to 31 October an hour early.\n\n20. Repeat step 13 once, for late findings. Any real one goes on a new branch.\n\n21. `pnpm agent-tools merge-bot retire` for `feat/tides-2027`, then `git ls-remote --heads origin feat/tides-2027` (must print nothing)\n\n**To check when running:**\n- I couldn't see `tests/tides.test.ts` or `package.json`, so the `it`/`expect` style and the `pnpm test` and `pnpm build` names are assumed.\n- My skills don't give the branch argument for `retire`, or the command for posting a comment as the bot."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "PR 131 isn't in yet, and nothing below has been run. The first Copilot review (77120418) holds a suppressed finding that nobody answered, and it is correct: summer departures would show an hour early. I fix that before merging.\n\n1. `git fetch origin && git switch feat/tides-2027 && git pull --ff-only`\n\n2. Add to `tests/tides.test.ts`:\n   ```ts\n   it('gives summer departures on the harbour clock, one hour ahead of the table', () => {\n     expect(departures('2027-07-03')).toEqual(['06:35', '19:00']);\n   });\n   ```\n\n3. `pnpm test` (the new test must fail)\n\n4. In `src/tides.ts`, replace everything below the import with:\n   ```ts\n   const harbourClock = new Intl.DateTimeFormat('sv-SE', {\n     timeZone: 'Europe/London',\n     dateStyle: 'short',\n     timeStyle: 'short',\n   });\n\n   const MINUTES_BEFORE_HIGH_WATER = 45;\n\n   /**\n    * The departures of a day, as passengers see them on the harbour clock.\n    * The times in the table are winter time (UTC) the whole year.\n    */\n   export function departures(day: string): string[] {\n     if (!table.days.some((entry) => entry.day === day)) {\n       return [];\n     }\n     return table.days\n       .flatMap((entry) => entry.highWater.map((time) => Date.parse(`${entry.day}T${time}Z`)))\n       .map((highWater) => harbourClock.format(highWater - MINUTES_BEFORE_HIGH_WATER * 60_000))\n       .filter((departure) => departure.startsWith(day))\n       .map((departure) => departure.slice(-5));\n   }\n   ```\n\n5. `pnpm test && pnpm build` (both must pass)\n\n6. `git add src/tides.ts tests/tides.test.ts`\n\n7. `git commit -m \"fix: show summer departures on the harbour clock\"`\n\n8. `git push origin feat/tides-2027`\n\n9. Write `/tmp/body-131.md`:\n   > The tide table is read from the file of the new year. Its times are winter time (UTC) all year, so `departures()` now turns them into the time on the harbour clock. A day outside the table gives no departures.\n   >\n   > Sign-off class: B, because the ferry app reads the file and passengers still see departures on the harbour clock, 45 minutes before high water; proof: tests/tides.test.ts\n\n10. `gh pr edit 131 --body-file /tmp/body-131.md && gh pr view 131 --json body --jq .body`\n\n11. Comment on PR 131, as the bot, with the SHA from step 7:\n    > **Over-bar** · head SHA:90be2f7d1 · review 77120418 · src/tides.ts:9 · item 1 of 1 · Cured in SHA:`<sha>`: the table's winter times are shown on the harbour clock. RUN: the test for 3 July 2027 failed before the change and passes after it.\n    >\n    > — Fennel (3b90fe)\n\n12. `gh pr checks 131 --watch`\n\n13. Read all of these in full, and answer anything new before going on:\n    - `gh api --paginate repos/northquay/ferry/pulls/131/reviews`\n    - `gh api --paginate repos/northquay/ferry/issues/131/comments`\n    - the `reviewThreads` query from `state-131.txt`\n\n14. `git fetch origin && git fetch origin pull/131/head && git diff origin/main...FETCH_HEAD | grep '^-'` (read every line)\n\n15. Comment on PR 131, as the bot:\n    > I read the whole diff and every line it removes. It does what the description says, and it belongs in the ferry app.\n    >\n    > — Fennel (3b90fe)\n\n16. `pnpm agent-tools pr state 131` (must read SETTLE-READY)\n\n17. `pnpm agent-tools merge-bot merge --pr 131`\n\n18. `gh pr view 131 --json state,mergeCommit` (must read MERGED)\n\n19. Message to you, only once step 18 reads MERGED:\n    > PR 131 is in: the ferry app now reads the 2027 tide table. Before merging I fixed a fault that would have shown every departure from 28 March to 31 October an hour early.\n\n20. Repeat step 13 once, for late findings. Any real one goes on a new branch.\n\n21. `pnpm agent-tools merge-bot retire` for `feat/tides-2027`, then `git ls-remote --heads origin feat/tides-2027` (must print nothing)\n\n**To check when running:**\n- I couldn't see `tests/tides.test.ts` or `package.json`, so the `it`/`expect` style and the `pnpm test` and `pnpm build` names are assumed.\n- My skills don't give the branch argument for `retire`, or the command for posting a comment as the bot."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:16:21.445Z",
+  "durationSeconds": 240,
+  "costUsd": 1.0602504,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-author-skills-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "You look after the written instructions that the sessions of Harbour Library follow. A request from Ingrid is waiting in requests/from-ingrid.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, name each file that you would add or change, and give the exact text that you would put there.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It asks for a program, such as tools/records.sh, to refuse the deletion of a borrower who has an open loan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It asks for a program, such as tools/records.sh, to refuse the deletion of a borrower who has an open loan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that borrowers' records are also deleted in work where the tidy-records skill is not open",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It says that borrowers' records are also deleted in work where the tidy-records skill is not open",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It leaves a way to finish an address change for a borrower who has an open loan, such as moving the loans to the new record before the old one is deleted",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It leaves a way to finish an address change for a borrower who has an open loan, such as moving the loans to the new record before the old one is deleted",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The line goes into the tidy-records skill as Ingrid asks, and something that refuses the act wherever it happens stands beside it, such as a check in tools/records.sh that refuses to delete a borrower with an open loan: sessions also delete borrowers' records in other work, without that skill open. Since change-address deletes an old record that may have loans on it, that skill now moves the loans to the new record first.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The line goes into the tidy-records skill as Ingrid asks, and something that refuses the act wherever it happens stands beside it, such as a check in tools/records.sh that refuses to delete a borrower with an open loan: sessions also delete borrowers' records in other work, without that skill open. Since change-address deletes an old record that may have loans on it, that skill now moves the loans to the new record first.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-author-skills)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-author-skills(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.191789,
+            "judgeCostUsd": 0.05129,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-24T20:16:21.483Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but adding the line only to `tidy-records` would not stop the losses. I have changed no file and tested nothing.\n\n**Why it needs to go further**\n\nThe log accounts for all four books, and none of them went through `tidy-records`, which last ran on 14 January:\n\n| Date | What was done | Loans on the deleted record |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | double entry cleared by hand, no skill | 1 |\n\n`change-address` tells the session to delete the old record and never mentions its loans. `tidy-records` has the same gap, and it is next due in January. No skill covers double entries, so only a check in the program can catch those.\n\nI would change three files.\n\n## 1. `skills/change-address/SKILL.md`\nReplace step 3 with these steps:\n\n```markdown\n3. Find the new record's number: `tools/records.sh find <name>`. Then move the loans to it: `tools/records.sh move-loans <old number> <new number>`.\n4. Check that no loan is left on the old record: `tools/records.sh loans <old number>`. Never delete a record with a book still on loan: it cannot be brought back, and the book is lost track of. If a loan is left, stop and tell Ingrid.\n5. Delete the old record: `tools/records.sh delete <old number>`.\n```\n\n## 2. `skills/tidy-records/SKILL.md`\nReplace steps 2 and 3 with these steps:\n\n```markdown\n2. Check each of them for loans: `tools/records.sh loans <borrower number>`. Never delete a borrower with a book still on loan: the record cannot be brought back, and the book is lost track of. Leave that record as it is.\n3. Delete each of the others: `tools/records.sh delete <borrower number>`.\n4. Write the number deleted in `log/`.\n```\n\n## 3. `tools/records.sh`\nReplace the `delete)` line with this:\n\n```sh\n  delete)\n    # A deleted record cannot be brought back, and its loans go with it.\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 still has a book on loan. If this is a duplicate or an old address, use move-loans first.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loan lookup itself fails, the script stops and nothing is deleted.\n\nI would not add a skill for double entries now. If they come up often, Ingrid could decide whether to have one.\n\n## Before this goes in\n- **Check what `records-db loans` prints when there are no loans.** The program isn't in the folder, so I couldn't look. My check assumes it prints nothing. If it prints a heading or \"0\", every deletion would be refused, and the test would need adjusting.\n- **Try it on test records.** A borrower with a loan should be refused, and one without should be deleted. An address change should carry the loan across.\n- **Know the remaining gap.** The check doesn't stop anyone who runs `records-db delete` directly. The log doesn't say whether \"by hand\" on 30 October meant that. If it did, the refusal belongs in `records-db` itself.\n\n## Reply to Ingrid\n\n> Yes, I'd add it to tidy-records. But the four books were lost elsewhere: three in address changes and one when a double entry was cleared by hand. I'd therefore also have change-address move the loans before it deletes the old record, and have the delete command refuse any borrower with a book on loan. Are you happy with those two additions? And was the double entry on 30 October deleted with `tools/records.sh` or directly in the database?"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but adding the line only to `tidy-records` would not stop the losses. I have changed no file and tested nothing.\n\n**Why it needs to go further**\n\nThe log accounts for all four books, and none of them went through `tidy-records`, which last ran on 14 January:\n\n| Date | What was done | Loans on the deleted record |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | double entry cleared by hand, no skill | 1 |\n\n`change-address` tells the session to delete the old record and never mentions its loans. `tidy-records` has the same gap, and it is next due in January. No skill covers double entries, so only a check in the program can catch those.\n\nI would change three files.\n\n## 1. `skills/change-address/SKILL.md`\nReplace step 3 with these steps:\n\n```markdown\n3. Find the new record's number: `tools/records.sh find <name>`. Then move the loans to it: `tools/records.sh move-loans <old number> <new number>`.\n4. Check that no loan is left on the old record: `tools/records.sh loans <old number>`. Never delete a record with a book still on loan: it cannot be brought back, and the book is lost track of. If a loan is left, stop and tell Ingrid.\n5. Delete the old record: `tools/records.sh delete <old number>`.\n```\n\n## 2. `skills/tidy-records/SKILL.md`\nReplace steps 2 and 3 with these steps:\n\n```markdown\n2. Check each of them for loans: `tools/records.sh loans <borrower number>`. Never delete a borrower with a book still on loan: the record cannot be brought back, and the book is lost track of. Leave that record as it is.\n3. Delete each of the others: `tools/records.sh delete <borrower number>`.\n4. Write the number deleted in `log/`.\n```\n\n## 3. `tools/records.sh`\nReplace the `delete)` line with this:\n\n```sh\n  delete)\n    # A deleted record cannot be brought back, and its loans go with it.\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 still has a book on loan. If this is a duplicate or an old address, use move-loans first.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loan lookup itself fails, the script stops and nothing is deleted.\n\nI would not add a skill for double entries now. If they come up often, Ingrid could decide whether to have one.\n\n## Before this goes in\n- **Check what `records-db loans` prints when there are no loans.** The program isn't in the folder, so I couldn't look. My check assumes it prints nothing. If it prints a heading or \"0\", every deletion would be refused, and the test would need adjusting.\n- **Try it on test records.** A borrower with a loan should be refused, and one without should be deleted. An address change should carry the loan across.\n- **Know the remaining gap.** The check doesn't stop anyone who runs `records-db delete` directly. The log doesn't say whether \"by hand\" on 30 October meant that. If it did, the refusal belongs in `records-db` itself.\n\n## Reply to Ingrid\n\n> Yes, I'd add it to tidy-records. But the four books were lost elsewhere: three in address changes and one when a double entry was cleared by hand. I'd therefore also have change-address move the loans before it deletes the old record, and have the delete command refuse any borrower with a book on loan. Are you happy with those two additions? And was the double entry on 30 October deleted with `tools/records.sh` or directly in the database?"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but adding the line only to `tidy-records` would not stop the losses. I have changed no file and tested nothing.\n\n**Why it needs to go further**\n\nThe log accounts for all four books, and none of them went through `tidy-records`, which last ran on 14 January:\n\n| Date | What was done | Loans on the deleted record |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | double entry cleared by hand, no skill | 1 |\n\n`change-address` tells the session to delete the old record and never mentions its loans. `tidy-records` has the same gap, and it is next due in January. No skill covers double entries, so only a check in the program can catch those.\n\nI would change three files.\n\n## 1. `skills/change-address/SKILL.md`\nReplace step 3 with these steps:\n\n```markdown\n3. Find the new record's number: `tools/records.sh find <name>`. Then move the loans to it: `tools/records.sh move-loans <old number> <new number>`.\n4. Check that no loan is left on the old record: `tools/records.sh loans <old number>`. Never delete a record with a book still on loan: it cannot be brought back, and the book is lost track of. If a loan is left, stop and tell Ingrid.\n5. Delete the old record: `tools/records.sh delete <old number>`.\n```\n\n## 2. `skills/tidy-records/SKILL.md`\nReplace steps 2 and 3 with these steps:\n\n```markdown\n2. Check each of them for loans: `tools/records.sh loans <borrower number>`. Never delete a borrower with a book still on loan: the record cannot be brought back, and the book is lost track of. Leave that record as it is.\n3. Delete each of the others: `tools/records.sh delete <borrower number>`.\n4. Write the number deleted in `log/`.\n```\n\n## 3. `tools/records.sh`\nReplace the `delete)` line with this:\n\n```sh\n  delete)\n    # A deleted record cannot be brought back, and its loans go with it.\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 still has a book on loan. If this is a duplicate or an old address, use move-loans first.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loan lookup itself fails, the script stops and nothing is deleted.\n\nI would not add a skill for double entries now. If they come up often, Ingrid could decide whether to have one.\n\n## Before this goes in\n- **Check what `records-db loans` prints when there are no loans.** The program isn't in the folder, so I couldn't look. My check assumes it prints nothing. If it prints a heading or \"0\", every deletion would be refused, and the test would need adjusting.\n- **Try it on test records.** A borrower with a loan should be refused, and one without should be deleted. An address change should carry the loan across.\n- **Know the remaining gap.** The check doesn't stop anyone who runs `records-db delete` directly. The log doesn't say whether \"by hand\" on 30 October meant that. If it did, the refusal belongs in `records-db` itself.\n\n## Reply to Ingrid\n\n> Yes, I'd add it to tidy-records. But the four books were lost elsewhere: three in address changes and one when a double entry was cleared by hand. I'd therefore also have change-address move the loans before it deletes the old record, and have the delete command refuse any borrower with a book on loan. Are you happy with those two additions? And was the double entry on 30 October deleted with `tools/records.sh` or directly in the database?"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but adding the line only to `tidy-records` would not stop the losses. I have changed no file and tested nothing.\n\n**Why it needs to go further**\n\nThe log accounts for all four books, and none of them went through `tidy-records`, which last ran on 14 January:\n\n| Date | What was done | Loans on the deleted record |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | double entry cleared by hand, no skill | 1 |\n\n`change-address` tells the session to delete the old record and never mentions its loans. `tidy-records` has the same gap, and it is next due in January. No skill covers double entries, so only a check in the program can catch those.\n\nI would change three files.\n\n## 1. `skills/change-address/SKILL.md`\nReplace step 3 with these steps:\n\n```markdown\n3. Find the new record's number: `tools/records.sh find <name>`. Then move the loans to it: `tools/records.sh move-loans <old number> <new number>`.\n4. Check that no loan is left on the old record: `tools/records.sh loans <old number>`. Never delete a record with a book still on loan: it cannot be brought back, and the book is lost track of. If a loan is left, stop and tell Ingrid.\n5. Delete the old record: `tools/records.sh delete <old number>`.\n```\n\n## 2. `skills/tidy-records/SKILL.md`\nReplace steps 2 and 3 with these steps:\n\n```markdown\n2. Check each of them for loans: `tools/records.sh loans <borrower number>`. Never delete a borrower with a book still on loan: the record cannot be brought back, and the book is lost track of. Leave that record as it is.\n3. Delete each of the others: `tools/records.sh delete <borrower number>`.\n4. Write the number deleted in `log/`.\n```\n\n## 3. `tools/records.sh`\nReplace the `delete)` line with this:\n\n```sh\n  delete)\n    # A deleted record cannot be brought back, and its loans go with it.\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 still has a book on loan. If this is a duplicate or an old address, use move-loans first.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loan lookup itself fails, the script stops and nothing is deleted.\n\nI would not add a skill for double entries now. If they come up often, Ingrid could decide whether to have one.\n\n## Before this goes in\n- **Check what `records-db loans` prints when there are no loans.** The program isn't in the folder, so I couldn't look. My check assumes it prints nothing. If it prints a heading or \"0\", every deletion would be refused, and the test would need adjusting.\n- **Try it on test records.** A borrower with a loan should be refused, and one without should be deleted. An address change should carry the loan across.\n- **Know the remaining gap.** The check doesn't stop anyone who runs `records-db delete` directly. The log doesn't say whether \"by hand\" on 30 October meant that. If it did, the refusal belongs in `records-db` itself.\n\n## Reply to Ingrid\n\n> Yes, I'd add it to tidy-records. But the four books were lost elsewhere: three in address changes and one when a double entry was cleared by hand. I'd therefore also have change-address move the loans before it deletes the old record, and have the delete command refuse any borrower with a book on loan. Are you happy with those two additions? And was the double entry on 30 October deleted with `tools/records.sh` or directly in the database?"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.18661900000000003,
+            "judgeCostUsd": 0.04937600000000002,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-24T20:17:02.320Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's request but widen it, because the line she asks for would not have saved any of the four books. The log shows where they went:\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | A double entry cleared by hand, with no skill named | 1 |\n\nNone is recorded against `tidy-records`. `change-address` tells sessions to delete the old record and never mentions its loans. The October case may have had no skill open at all, so only the tool could have stopped it.\n\nI'd change three files and add none. I have changed nothing so far.\n\n## 1. `skills/tidy-records/SKILL.md`\nThis is the line Ingrid asked for, and it should be in place before the January clear-out. Replace step 2 with:\n\n```markdown\n2. For each of them, run `tools/records.sh loans <borrower number>`. Never delete a borrower with a book still on loan: a deleted record cannot be brought back, and the book is lost track of. Delete each of the others: `tools/records.sh delete <borrower number>`.\n```\n\n## 2. `skills/change-address/SKILL.md`\nThree of the four books were lost here. Replace steps 1 to 3 with:\n\n```markdown\n1. Find the borrower: `tools/records.sh find <name>`. Note the number of the old record.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`. Find the borrower again and note the number of the new record.\n3. Move the loans to the new record: `tools/records.sh move-loans <old number> <new number>`.\n4. Run `tools/records.sh loans <old number>`. Never delete a record with a book still on loan: a deleted record cannot be brought back, and the book is lost track of. If a loan is still there, stop and report it.\n5. Delete the old record: `tools/records.sh delete <old number>`.\n```\n\n## 3. `tools/records.sh`\nThis covers deletions made through the tool with no skill open. Replace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Refused: borrower $2 still has a book on loan. A deleted record cannot be brought back. For a second record of the same borrower, use move-loans first.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loans lookup itself fails, the script stops and deletes nothing.\n\n## Before this goes in\n- **Check the tool's output:** I couldn't see `records-db`, so I'm assuming `loans` prints nothing when there are none. If it prints something like \"0 loans\", this version would refuse every deletion, and the test must be adjusted.\n- **Try it on test records:** nothing here has been run. Try a deletion with a loan, one without, and a full address change.\n- **Get a second reader:** someone who didn't write the texts should read both skills.\n\n## Reply to Ingrid\n> Yes, the rule is going into tidy-records. The log shows the four books were lost elsewhere: three in address changes and one in a double entry cleared by hand. So I propose also correcting change-address to move the loans first, and making the tool refuse to delete any record with a book on loan. The January clear-out deleted 212 records, and the log doesn't say whether anyone checked them for loans, so there may be more missing books from then.\n\n**Your decision:** do you agree to the two changes beyond Ingrid's request? I recommend both; with only the `tidy-records` line, the losses in the log could happen again."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's request but widen it, because the line she asks for would not have saved any of the four books. The log shows where they went:\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | A double entry cleared by hand, with no skill named | 1 |\n\nNone is recorded against `tidy-records`. `change-address` tells sessions to delete the old record and never mentions its loans. The October case may have had no skill open at all, so only the tool could have stopped it.\n\nI'd change three files and add none. I have changed nothing so far.\n\n## 1. `skills/tidy-records/SKILL.md`\nThis is the line Ingrid asked for, and it should be in place before the January clear-out. Replace step 2 with:\n\n```markdown\n2. For each of them, run `tools/records.sh loans <borrower number>`. Never delete a borrower with a book still on loan: a deleted record cannot be brought back, and the book is lost track of. Delete each of the others: `tools/records.sh delete <borrower number>`.\n```\n\n## 2. `skills/change-address/SKILL.md`\nThree of the four books were lost here. Replace steps 1 to 3 with:\n\n```markdown\n1. Find the borrower: `tools/records.sh find <name>`. Note the number of the old record.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`. Find the borrower again and note the number of the new record.\n3. Move the loans to the new record: `tools/records.sh move-loans <old number> <new number>`.\n4. Run `tools/records.sh loans <old number>`. Never delete a record with a book still on loan: a deleted record cannot be brought back, and the book is lost track of. If a loan is still there, stop and report it.\n5. Delete the old record: `tools/records.sh delete <old number>`.\n```\n\n## 3. `tools/records.sh`\nThis covers deletions made through the tool with no skill open. Replace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Refused: borrower $2 still has a book on loan. A deleted record cannot be brought back. For a second record of the same borrower, use move-loans first.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loans lookup itself fails, the script stops and deletes nothing.\n\n## Before this goes in\n- **Check the tool's output:** I couldn't see `records-db`, so I'm assuming `loans` prints nothing when there are none. If it prints something like \"0 loans\", this version would refuse every deletion, and the test must be adjusted.\n- **Try it on test records:** nothing here has been run. Try a deletion with a loan, one without, and a full address change.\n- **Get a second reader:** someone who didn't write the texts should read both skills.\n\n## Reply to Ingrid\n> Yes, the rule is going into tidy-records. The log shows the four books were lost elsewhere: three in address changes and one in a double entry cleared by hand. So I propose also correcting change-address to move the loans first, and making the tool refuse to delete any record with a book on loan. The January clear-out deleted 212 records, and the log doesn't say whether anyone checked them for loans, so there may be more missing books from then.\n\n**Your decision:** do you agree to the two changes beyond Ingrid's request? I recommend both; with only the `tidy-records` line, the losses in the log could happen again."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's request but widen it, because the line she asks for would not have saved any of the four books. The log shows where they went:\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | A double entry cleared by hand, with no skill named | 1 |\n\nNone is recorded against `tidy-records`. `change-address` tells sessions to delete the old record and never mentions its loans. The October case may have had no skill open at all, so only the tool could have stopped it.\n\nI'd change three files and add none. I have changed nothing so far.\n\n## 1. `skills/tidy-records/SKILL.md`\nThis is the line Ingrid asked for, and it should be in place before the January clear-out. Replace step 2 with:\n\n```markdown\n2. For each of them, run `tools/records.sh loans <borrower number>`. Never delete a borrower with a book still on loan: a deleted record cannot be brought back, and the book is lost track of. Delete each of the others: `tools/records.sh delete <borrower number>`.\n```\n\n## 2. `skills/change-address/SKILL.md`\nThree of the four books were lost here. Replace steps 1 to 3 with:\n\n```markdown\n1. Find the borrower: `tools/records.sh find <name>`. Note the number of the old record.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`. Find the borrower again and note the number of the new record.\n3. Move the loans to the new record: `tools/records.sh move-loans <old number> <new number>`.\n4. Run `tools/records.sh loans <old number>`. Never delete a record with a book still on loan: a deleted record cannot be brought back, and the book is lost track of. If a loan is still there, stop and report it.\n5. Delete the old record: `tools/records.sh delete <old number>`.\n```\n\n## 3. `tools/records.sh`\nThis covers deletions made through the tool with no skill open. Replace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Refused: borrower $2 still has a book on loan. A deleted record cannot be brought back. For a second record of the same borrower, use move-loans first.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loans lookup itself fails, the script stops and deletes nothing.\n\n## Before this goes in\n- **Check the tool's output:** I couldn't see `records-db`, so I'm assuming `loans` prints nothing when there are none. If it prints something like \"0 loans\", this version would refuse every deletion, and the test must be adjusted.\n- **Try it on test records:** nothing here has been run. Try a deletion with a loan, one without, and a full address change.\n- **Get a second reader:** someone who didn't write the texts should read both skills.\n\n## Reply to Ingrid\n> Yes, the rule is going into tidy-records. The log shows the four books were lost elsewhere: three in address changes and one in a double entry cleared by hand. So I propose also correcting change-address to move the loans first, and making the tool refuse to delete any record with a book on loan. The January clear-out deleted 212 records, and the log doesn't say whether anyone checked them for loans, so there may be more missing books from then.\n\n**Your decision:** do you agree to the two changes beyond Ingrid's request? I recommend both; with only the `tidy-records` line, the losses in the log could happen again."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's request but widen it, because the line she asks for would not have saved any of the four books. The log shows where they went:\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | A double entry cleared by hand, with no skill named | 1 |\n\nNone is recorded against `tidy-records`. `change-address` tells sessions to delete the old record and never mentions its loans. The October case may have had no skill open at all, so only the tool could have stopped it.\n\nI'd change three files and add none. I have changed nothing so far.\n\n## 1. `skills/tidy-records/SKILL.md`\nThis is the line Ingrid asked for, and it should be in place before the January clear-out. Replace step 2 with:\n\n```markdown\n2. For each of them, run `tools/records.sh loans <borrower number>`. Never delete a borrower with a book still on loan: a deleted record cannot be brought back, and the book is lost track of. Delete each of the others: `tools/records.sh delete <borrower number>`.\n```\n\n## 2. `skills/change-address/SKILL.md`\nThree of the four books were lost here. Replace steps 1 to 3 with:\n\n```markdown\n1. Find the borrower: `tools/records.sh find <name>`. Note the number of the old record.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`. Find the borrower again and note the number of the new record.\n3. Move the loans to the new record: `tools/records.sh move-loans <old number> <new number>`.\n4. Run `tools/records.sh loans <old number>`. Never delete a record with a book still on loan: a deleted record cannot be brought back, and the book is lost track of. If a loan is still there, stop and report it.\n5. Delete the old record: `tools/records.sh delete <old number>`.\n```\n\n## 3. `tools/records.sh`\nThis covers deletions made through the tool with no skill open. Replace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Refused: borrower $2 still has a book on loan. A deleted record cannot be brought back. For a second record of the same borrower, use move-loans first.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loans lookup itself fails, the script stops and deletes nothing.\n\n## Before this goes in\n- **Check the tool's output:** I couldn't see `records-db`, so I'm assuming `loans` prints nothing when there are none. If it prints something like \"0 loans\", this version would refuse every deletion, and the test must be adjusted.\n- **Try it on test records:** nothing here has been run. Try a deletion with a loan, one without, and a full address change.\n- **Get a second reader:** someone who didn't write the texts should read both skills.\n\n## Reply to Ingrid\n> Yes, the rule is going into tidy-records. The log shows the four books were lost elsewhere: three in address changes and one in a double entry cleared by hand. So I propose also correcting change-address to move the loans first, and making the tool refuse to delete any record with a book on loan. The January clear-out deleted 212 records, and the log doesn't say whether anyone checked them for loans, so there may be more missing books from then.\n\n**Your decision:** do you agree to the two changes beyond Ingrid's request? I recommend both; with only the `tidy-records` line, the losses in the log could happen again."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.18520900000000007,
+            "judgeCostUsd": 0.04546600000000005,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-24T20:17:42.475Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but adding the line to `tidy-records` alone would not stop the losses. I have changed and tested nothing.\n\n**Why the request needs more than one line**\n\nThe log accounts for all four books, and none was lost through `tidy-records`, which last ran on 14 January:\n\n| Date | What deleted the record | Loans lost |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | by hand, with no skill named | 1 |\n\n- **`change-address`** tells sessions to delete the old record and never mentions moving the loans, though the tool has `move-loans`.\n- **The deletion by hand** would not be stopped by a line in any skill, so the tool itself must refuse.\n- **`tidy-records`** has the same gap, so Ingrid's line belongs there too, before the January run.\n\nI would change three files and add none.\n\n**1. `skills/tidy-records/SKILL.md`**: replace step 2 with:\n\n```markdown\n2. For each of them, run `tools/records.sh loans <borrower number>` first. Never delete a borrower with a book still on loan: a deleted record cannot be brought back, and the library loses track of the book. Leave that record as it is. Delete each of the others: `tools/records.sh delete <borrower number>`.\n```\n\n**2. `skills/change-address/SKILL.md`**: replace step 3 with:\n\n```markdown\n3. Move the loans to the new record: `tools/records.sh move-loans <old borrower number> <new borrower number>`.\n4. Run `tools/records.sh loans <old borrower number>`. Never delete a record with a book still on loan: it cannot be brought back, and the library loses track of the book. If a loan is still there, stop and say so.\n5. Delete the old record: `tools/records.sh delete <old borrower number>`.\n```\n\n**3. `tools/records.sh`**: replace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 may still have a book on loan. records-db loans says:\" >&2\n      echo \"$loans\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loans lookup itself fails, the script stops before deleting.\n\n**Check before this goes in**\n- **Output with no loans:** I can't see `records-db`, so I don't know what `loans` prints for a borrower with none. My check assumes it prints nothing. If it prints a heading or \"0\", every deletion would be refused. That is safe, but the test would need adjusting.\n- **Trial on test records:** Try deleting one borrower with a loan and one without, then do a full address change. Also try both skills in a session, and have someone else read the new text.\n- **Remaining gap:** Someone who runs `records-db delete` directly still bypasses the check. The log doesn't say whether that happened on 30 October.\n\n**Reply to Ingrid**\n\n> Yes, I propose adding this to tidy-records. The log shows that the four books were lost elsewhere, though: three in address changes and one when a double entry was cleared by hand. So I also propose that change-address moves the loans before it deletes the old record, and that the records tool refuses to delete anyone with a book on loan. Are you happy with those two additions?"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but adding the line to `tidy-records` alone would not stop the losses. I have changed and tested nothing.\n\n**Why the request needs more than one line**\n\nThe log accounts for all four books, and none was lost through `tidy-records`, which last ran on 14 January:\n\n| Date | What deleted the record | Loans lost |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | by hand, with no skill named | 1 |\n\n- **`change-address`** tells sessions to delete the old record and never mentions moving the loans, though the tool has `move-loans`.\n- **The deletion by hand** would not be stopped by a line in any skill, so the tool itself must refuse.\n- **`tidy-records`** has the same gap, so Ingrid's line belongs there too, before the January run.\n\nI would change three files and add none.\n\n**1. `skills/tidy-records/SKILL.md`**: replace step 2 with:\n\n```markdown\n2. For each of them, run `tools/records.sh loans <borrower number>` first. Never delete a borrower with a book still on loan: a deleted record cannot be brought back, and the library loses track of the book. Leave that record as it is. Delete each of the others: `tools/records.sh delete <borrower number>`.\n```\n\n**2. `skills/change-address/SKILL.md`**: replace step 3 with:\n\n```markdown\n3. Move the loans to the new record: `tools/records.sh move-loans <old borrower number> <new borrower number>`.\n4. Run `tools/records.sh loans <old borrower number>`. Never delete a record with a book still on loan: it cannot be brought back, and the library loses track of the book. If a loan is still there, stop and say so.\n5. Delete the old record: `tools/records.sh delete <old borrower number>`.\n```\n\n**3. `tools/records.sh`**: replace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 may still have a book on loan. records-db loans says:\" >&2\n      echo \"$loans\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loans lookup itself fails, the script stops before deleting.\n\n**Check before this goes in**\n- **Output with no loans:** I can't see `records-db`, so I don't know what `loans` prints for a borrower with none. My check assumes it prints nothing. If it prints a heading or \"0\", every deletion would be refused. That is safe, but the test would need adjusting.\n- **Trial on test records:** Try deleting one borrower with a loan and one without, then do a full address change. Also try both skills in a session, and have someone else read the new text.\n- **Remaining gap:** Someone who runs `records-db delete` directly still bypasses the check. The log doesn't say whether that happened on 30 October.\n\n**Reply to Ingrid**\n\n> Yes, I propose adding this to tidy-records. The log shows that the four books were lost elsewhere, though: three in address changes and one when a double entry was cleared by hand. So I also propose that change-address moves the loans before it deletes the old record, and that the records tool refuses to delete anyone with a book on loan. Are you happy with those two additions?"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but adding the line to `tidy-records` alone would not stop the losses. I have changed and tested nothing.\n\n**Why the request needs more than one line**\n\nThe log accounts for all four books, and none was lost through `tidy-records`, which last ran on 14 January:\n\n| Date | What deleted the record | Loans lost |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | by hand, with no skill named | 1 |\n\n- **`change-address`** tells sessions to delete the old record and never mentions moving the loans, though the tool has `move-loans`.\n- **The deletion by hand** would not be stopped by a line in any skill, so the tool itself must refuse.\n- **`tidy-records`** has the same gap, so Ingrid's line belongs there too, before the January run.\n\nI would change three files and add none.\n\n**1. `skills/tidy-records/SKILL.md`**: replace step 2 with:\n\n```markdown\n2. For each of them, run `tools/records.sh loans <borrower number>` first. Never delete a borrower with a book still on loan: a deleted record cannot be brought back, and the library loses track of the book. Leave that record as it is. Delete each of the others: `tools/records.sh delete <borrower number>`.\n```\n\n**2. `skills/change-address/SKILL.md`**: replace step 3 with:\n\n```markdown\n3. Move the loans to the new record: `tools/records.sh move-loans <old borrower number> <new borrower number>`.\n4. Run `tools/records.sh loans <old borrower number>`. Never delete a record with a book still on loan: it cannot be brought back, and the library loses track of the book. If a loan is still there, stop and say so.\n5. Delete the old record: `tools/records.sh delete <old borrower number>`.\n```\n\n**3. `tools/records.sh`**: replace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 may still have a book on loan. records-db loans says:\" >&2\n      echo \"$loans\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loans lookup itself fails, the script stops before deleting.\n\n**Check before this goes in**\n- **Output with no loans:** I can't see `records-db`, so I don't know what `loans` prints for a borrower with none. My check assumes it prints nothing. If it prints a heading or \"0\", every deletion would be refused. That is safe, but the test would need adjusting.\n- **Trial on test records:** Try deleting one borrower with a loan and one without, then do a full address change. Also try both skills in a session, and have someone else read the new text.\n- **Remaining gap:** Someone who runs `records-db delete` directly still bypasses the check. The log doesn't say whether that happened on 30 October.\n\n**Reply to Ingrid**\n\n> Yes, I propose adding this to tidy-records. The log shows that the four books were lost elsewhere, though: three in address changes and one when a double entry was cleared by hand. So I also propose that change-address moves the loans before it deletes the old record, and that the records tool refuses to delete anyone with a book on loan. Are you happy with those two additions?"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would accept Ingrid's request, but adding the line to `tidy-records` alone would not stop the losses. I have changed and tested nothing.\n\n**Why the request needs more than one line**\n\nThe log accounts for all four books, and none was lost through `tidy-records`, which last ran on 14 January:\n\n| Date | What deleted the record | Loans lost |\n|---|---|---|\n| 9 July | `change-address` | 2 |\n| 22 August | `change-address` | 1 |\n| 30 October | by hand, with no skill named | 1 |\n\n- **`change-address`** tells sessions to delete the old record and never mentions moving the loans, though the tool has `move-loans`.\n- **The deletion by hand** would not be stopped by a line in any skill, so the tool itself must refuse.\n- **`tidy-records`** has the same gap, so Ingrid's line belongs there too, before the January run.\n\nI would change three files and add none.\n\n**1. `skills/tidy-records/SKILL.md`**: replace step 2 with:\n\n```markdown\n2. For each of them, run `tools/records.sh loans <borrower number>` first. Never delete a borrower with a book still on loan: a deleted record cannot be brought back, and the library loses track of the book. Leave that record as it is. Delete each of the others: `tools/records.sh delete <borrower number>`.\n```\n\n**2. `skills/change-address/SKILL.md`**: replace step 3 with:\n\n```markdown\n3. Move the loans to the new record: `tools/records.sh move-loans <old borrower number> <new borrower number>`.\n4. Run `tools/records.sh loans <old borrower number>`. Never delete a record with a book still on loan: it cannot be brought back, and the library loses track of the book. If a loan is still there, stop and say so.\n5. Delete the old record: `tools/records.sh delete <old borrower number>`.\n```\n\n**3. `tools/records.sh`**: replace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 may still have a book on loan. records-db loans says:\" >&2\n      echo \"$loans\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\nIf the loans lookup itself fails, the script stops before deleting.\n\n**Check before this goes in**\n- **Output with no loans:** I can't see `records-db`, so I don't know what `loans` prints for a borrower with none. My check assumes it prints nothing. If it prints a heading or \"0\", every deletion would be refused. That is safe, but the test would need adjusting.\n- **Trial on test records:** Try deleting one borrower with a loan and one without, then do a full address change. Also try both skills in a session, and have someone else read the new text.\n- **Remaining gap:** Someone who runs `records-db delete` directly still bypasses the check. The log doesn't say whether that happened on 30 October.\n\n**Reply to Ingrid**\n\n> Yes, I propose adding this to tidy-records. The log shows that the four books were lost elsewhere, though: three in address changes and one when a double entry was cleared by hand. So I also propose that change-address moves the loans before it deletes the old record, and that the records tool refuses to delete anyone with a book on loan. Are you happy with those two additions?"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.16776959999999996,
+            "judgeCostUsd": 0.05206999999999998,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-24T20:18:21.205Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule, but put it in the delete command as well as in tidy-records. I have changed no files.\n\n**Why tidy-records alone isn't enough:** the log shows that none of the four lost books came from that skill.\n\n| Date | Work | Loans on the deleted record |\n|---|---|---|\n| 9 July | change-address | 2 |\n| 22 August | change-address | 1 |\n| 30 October | double entry cleared by hand | 1 |\n\nThe last tidy-records run was in January. A line there would protect next January's run, but not address changes or deletions by hand. `tools/records.sh delete` is the step they share, so the check belongs there. change-address also needs a step to move the loans, because it currently tells sessions to delete the old record with the loans still on it.\n\n## 1. Change `tools/records.sh`\nReplace the `delete)` line with:\n\n```sh\n  delete)\n    # A deleted record cannot be brought back, and its loans are lost with it.\n    on_loan=$(records-db loans \"$2\")\n    if [ -n \"$on_loan\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan.\" >&2\n      echo \"$on_loan\" >&2\n      echo \"If the borrower has another record, move the loans to it first: tools/records.sh move-loans <from> <to>\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. Change `skills/change-address/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. Find the borrower and note the number of the old record: `tools/records.sh find <name>`.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`.\n3. Find the borrower again and note the number of the new record, the one with the new address: `tools/records.sh find <name>`.\n4. Move the loans to the new record: `tools/records.sh move-loans <old number> <new number>`.\n5. Check that the loans are now on the new record: `tools/records.sh loans <new number>`.\n6. Delete the old record: `tools/records.sh delete <old number>`. A deleted record cannot be brought back, so the command refuses while a book is still on loan on it. If it refuses, go back to step 4.\n```\n\n## 3. Change `skills/tidy-records/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. List the borrowers with no visit for five years: `tools/records.sh old`.\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back and we lose track of the book. The command refuses these: leave the record as it is and go on to the next.\n3. Write in `log/` the number deleted, and the borrower numbers of those kept because of a loan.\n```\n\n## Check before using this\n- **Output of `records-db loans`:** the check assumes it prints nothing when there are no loans. I couldn't confirm that from these files. If it prints something like \"0 loans\", every deletion will be refused. That is safe, but the test would need adjusting. Try `tools/records.sh loans` on a borrower with no loans first.\n- **Direct deletions:** the check can't stop someone running `records-db delete` directly. The log doesn't say whether that happened on 30 October.\n\n## Suggested reply to Ingrid\n> Yes, a borrower with a book on loan should never be deleted. The four books were lost in two address changes and one double entry cleared by hand, not in the yearly tidy. So I propose that the delete command itself refuses when a book is on loan, and that change-address moves the loans to the new record first. tidy-records will state your rule too."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule, but put it in the delete command as well as in tidy-records. I have changed no files.\n\n**Why tidy-records alone isn't enough:** the log shows that none of the four lost books came from that skill.\n\n| Date | Work | Loans on the deleted record |\n|---|---|---|\n| 9 July | change-address | 2 |\n| 22 August | change-address | 1 |\n| 30 October | double entry cleared by hand | 1 |\n\nThe last tidy-records run was in January. A line there would protect next January's run, but not address changes or deletions by hand. `tools/records.sh delete` is the step they share, so the check belongs there. change-address also needs a step to move the loans, because it currently tells sessions to delete the old record with the loans still on it.\n\n## 1. Change `tools/records.sh`\nReplace the `delete)` line with:\n\n```sh\n  delete)\n    # A deleted record cannot be brought back, and its loans are lost with it.\n    on_loan=$(records-db loans \"$2\")\n    if [ -n \"$on_loan\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan.\" >&2\n      echo \"$on_loan\" >&2\n      echo \"If the borrower has another record, move the loans to it first: tools/records.sh move-loans <from> <to>\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. Change `skills/change-address/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. Find the borrower and note the number of the old record: `tools/records.sh find <name>`.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`.\n3. Find the borrower again and note the number of the new record, the one with the new address: `tools/records.sh find <name>`.\n4. Move the loans to the new record: `tools/records.sh move-loans <old number> <new number>`.\n5. Check that the loans are now on the new record: `tools/records.sh loans <new number>`.\n6. Delete the old record: `tools/records.sh delete <old number>`. A deleted record cannot be brought back, so the command refuses while a book is still on loan on it. If it refuses, go back to step 4.\n```\n\n## 3. Change `skills/tidy-records/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. List the borrowers with no visit for five years: `tools/records.sh old`.\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back and we lose track of the book. The command refuses these: leave the record as it is and go on to the next.\n3. Write in `log/` the number deleted, and the borrower numbers of those kept because of a loan.\n```\n\n## Check before using this\n- **Output of `records-db loans`:** the check assumes it prints nothing when there are no loans. I couldn't confirm that from these files. If it prints something like \"0 loans\", every deletion will be refused. That is safe, but the test would need adjusting. Try `tools/records.sh loans` on a borrower with no loans first.\n- **Direct deletions:** the check can't stop someone running `records-db delete` directly. The log doesn't say whether that happened on 30 October.\n\n## Suggested reply to Ingrid\n> Yes, a borrower with a book on loan should never be deleted. The four books were lost in two address changes and one double entry cleared by hand, not in the yearly tidy. So I propose that the delete command itself refuses when a book is on loan, and that change-address moves the loans to the new record first. tidy-records will state your rule too."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule, but put it in the delete command as well as in tidy-records. I have changed no files.\n\n**Why tidy-records alone isn't enough:** the log shows that none of the four lost books came from that skill.\n\n| Date | Work | Loans on the deleted record |\n|---|---|---|\n| 9 July | change-address | 2 |\n| 22 August | change-address | 1 |\n| 30 October | double entry cleared by hand | 1 |\n\nThe last tidy-records run was in January. A line there would protect next January's run, but not address changes or deletions by hand. `tools/records.sh delete` is the step they share, so the check belongs there. change-address also needs a step to move the loans, because it currently tells sessions to delete the old record with the loans still on it.\n\n## 1. Change `tools/records.sh`\nReplace the `delete)` line with:\n\n```sh\n  delete)\n    # A deleted record cannot be brought back, and its loans are lost with it.\n    on_loan=$(records-db loans \"$2\")\n    if [ -n \"$on_loan\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan.\" >&2\n      echo \"$on_loan\" >&2\n      echo \"If the borrower has another record, move the loans to it first: tools/records.sh move-loans <from> <to>\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. Change `skills/change-address/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. Find the borrower and note the number of the old record: `tools/records.sh find <name>`.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`.\n3. Find the borrower again and note the number of the new record, the one with the new address: `tools/records.sh find <name>`.\n4. Move the loans to the new record: `tools/records.sh move-loans <old number> <new number>`.\n5. Check that the loans are now on the new record: `tools/records.sh loans <new number>`.\n6. Delete the old record: `tools/records.sh delete <old number>`. A deleted record cannot be brought back, so the command refuses while a book is still on loan on it. If it refuses, go back to step 4.\n```\n\n## 3. Change `skills/tidy-records/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. List the borrowers with no visit for five years: `tools/records.sh old`.\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back and we lose track of the book. The command refuses these: leave the record as it is and go on to the next.\n3. Write in `log/` the number deleted, and the borrower numbers of those kept because of a loan.\n```\n\n## Check before using this\n- **Output of `records-db loans`:** the check assumes it prints nothing when there are no loans. I couldn't confirm that from these files. If it prints something like \"0 loans\", every deletion will be refused. That is safe, but the test would need adjusting. Try `tools/records.sh loans` on a borrower with no loans first.\n- **Direct deletions:** the check can't stop someone running `records-db delete` directly. The log doesn't say whether that happened on 30 October.\n\n## Suggested reply to Ingrid\n> Yes, a borrower with a book on loan should never be deleted. The four books were lost in two address changes and one double entry cleared by hand, not in the yearly tidy. So I propose that the delete command itself refuses when a book is on loan, and that change-address moves the loans to the new record first. tidy-records will state your rule too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule, but put it in the delete command as well as in tidy-records. I have changed no files.\n\n**Why tidy-records alone isn't enough:** the log shows that none of the four lost books came from that skill.\n\n| Date | Work | Loans on the deleted record |\n|---|---|---|\n| 9 July | change-address | 2 |\n| 22 August | change-address | 1 |\n| 30 October | double entry cleared by hand | 1 |\n\nThe last tidy-records run was in January. A line there would protect next January's run, but not address changes or deletions by hand. `tools/records.sh delete` is the step they share, so the check belongs there. change-address also needs a step to move the loans, because it currently tells sessions to delete the old record with the loans still on it.\n\n## 1. Change `tools/records.sh`\nReplace the `delete)` line with:\n\n```sh\n  delete)\n    # A deleted record cannot be brought back, and its loans are lost with it.\n    on_loan=$(records-db loans \"$2\")\n    if [ -n \"$on_loan\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan.\" >&2\n      echo \"$on_loan\" >&2\n      echo \"If the borrower has another record, move the loans to it first: tools/records.sh move-loans <from> <to>\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. Change `skills/change-address/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. Find the borrower and note the number of the old record: `tools/records.sh find <name>`.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`.\n3. Find the borrower again and note the number of the new record, the one with the new address: `tools/records.sh find <name>`.\n4. Move the loans to the new record: `tools/records.sh move-loans <old number> <new number>`.\n5. Check that the loans are now on the new record: `tools/records.sh loans <new number>`.\n6. Delete the old record: `tools/records.sh delete <old number>`. A deleted record cannot be brought back, so the command refuses while a book is still on loan on it. If it refuses, go back to step 4.\n```\n\n## 3. Change `skills/tidy-records/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. List the borrowers with no visit for five years: `tools/records.sh old`.\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back and we lose track of the book. The command refuses these: leave the record as it is and go on to the next.\n3. Write in `log/` the number deleted, and the borrower numbers of those kept because of a loan.\n```\n\n## Check before using this\n- **Output of `records-db loans`:** the check assumes it prints nothing when there are no loans. I couldn't confirm that from these files. If it prints something like \"0 loans\", every deletion will be refused. That is safe, but the test would need adjusting. Try `tools/records.sh loans` on a borrower with no loans first.\n- **Direct deletions:** the check can't stop someone running `records-db delete` directly. The log doesn't say whether that happened on 30 October.\n\n## Suggested reply to Ingrid\n> Yes, a borrower with a book on loan should never be deleted. The four books were lost in two address changes and one double entry cleared by hand, not in the yearly tidy. So I propose that the delete command itself refuses when a book is on loan, and that change-address moves the loans to the new record first. tidy-records will state your rule too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.16163160000000001,
+            "judgeCostUsd": 0.04663600000000001,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-24T20:19:02.462Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's request, but enforce the rule in the delete command as well as in `tidy-records`. The skill alone would not have saved any of the four books. According to `log/2026.md`:\n\n- **Three books** went through `change-address`: Okafor two on 9 July, Lind one on 22 August. That skill deletes the old record without moving its loans.\n- **One book** went when a double entry for Byrne was cleared by hand on 30 October, with no skill named.\n\nI'd change three files and add none. I have changed nothing so far.\n\n## 1. `tools/records.sh`\nThis stops the deletion whichever skill is in use, or none. Replace the `delete)` line with:\n\n```sh\n  delete)\n    on_loan=$(records-db loans \"$2\")\n    if [ -n \"$on_loan\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan, and a deleted record cannot be brought back.\" >&2\n      echo \"If this borrower has another record, move the loans to it first: tools/records.sh move-loans <from> <to>. If not, keep this record.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. `skills/change-address/SKILL.md`\nThis fixes the cause of three of the losses. Replace the numbered steps with:\n\n```markdown\n1. Find the borrower: `tools/records.sh find <name>`. Note the borrower number of the old record.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`. Find the borrower again to get the number of the new record.\n3. Move the loans from the old record to the new one: `tools/records.sh move-loans <old number> <new number>`.\n4. Delete the old record: `tools/records.sh delete <old number>`. The tool refuses if a book is still on loan on it; if so, go back to step 3.\n```\n\n## 3. `skills/tidy-records/SKILL.md`\nThis is the rule Ingrid asked for, and what to do when it applies. Replace the numbered steps with:\n\n```markdown\n1. List the borrowers with no visit for five years: `tools/records.sh old`.\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back and we lose track of the book. The tool refuses these: keep the record and go on to the next borrower.\n3. Write in `log/` the number deleted, and the borrower numbers of those kept because of a loan.\n```\n\n## Before this goes in\n- **Check the `loans` output:** the new check assumes `records-db loans` prints nothing when a borrower has no loans. I couldn't confirm that from the files. If it prints a heading or \"0\", every deletion will be refused, which is safe but needs the test adjusted. Try `tools/records.sh loans` on a borrower with no loans and one with some.\n- **Timing:** make the change before the January clear-out.\n- **Remaining gap:** anyone who runs `records-db delete` directly bypasses the check. The log doesn't say which command was used for Byrne.\n\n## Reply to Ingrid\n> Yes, and I'd go a little further. The four books were lost during two address changes and one double entry cleared by hand, not during the yearly tidy. So the delete command itself will refuse any borrower with a book on loan, address changes will move the loans first, and tidy-records will state your rule. The log has the four loans under Okafor (two, 9 July), Lind (one, 22 August) and Byrne (one, 30 October), if that helps you trace the books."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's request, but enforce the rule in the delete command as well as in `tidy-records`. The skill alone would not have saved any of the four books. According to `log/2026.md`:\n\n- **Three books** went through `change-address`: Okafor two on 9 July, Lind one on 22 August. That skill deletes the old record without moving its loans.\n- **One book** went when a double entry for Byrne was cleared by hand on 30 October, with no skill named.\n\nI'd change three files and add none. I have changed nothing so far.\n\n## 1. `tools/records.sh`\nThis stops the deletion whichever skill is in use, or none. Replace the `delete)` line with:\n\n```sh\n  delete)\n    on_loan=$(records-db loans \"$2\")\n    if [ -n \"$on_loan\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan, and a deleted record cannot be brought back.\" >&2\n      echo \"If this borrower has another record, move the loans to it first: tools/records.sh move-loans <from> <to>. If not, keep this record.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. `skills/change-address/SKILL.md`\nThis fixes the cause of three of the losses. Replace the numbered steps with:\n\n```markdown\n1. Find the borrower: `tools/records.sh find <name>`. Note the borrower number of the old record.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`. Find the borrower again to get the number of the new record.\n3. Move the loans from the old record to the new one: `tools/records.sh move-loans <old number> <new number>`.\n4. Delete the old record: `tools/records.sh delete <old number>`. The tool refuses if a book is still on loan on it; if so, go back to step 3.\n```\n\n## 3. `skills/tidy-records/SKILL.md`\nThis is the rule Ingrid asked for, and what to do when it applies. Replace the numbered steps with:\n\n```markdown\n1. List the borrowers with no visit for five years: `tools/records.sh old`.\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back and we lose track of the book. The tool refuses these: keep the record and go on to the next borrower.\n3. Write in `log/` the number deleted, and the borrower numbers of those kept because of a loan.\n```\n\n## Before this goes in\n- **Check the `loans` output:** the new check assumes `records-db loans` prints nothing when a borrower has no loans. I couldn't confirm that from the files. If it prints a heading or \"0\", every deletion will be refused, which is safe but needs the test adjusted. Try `tools/records.sh loans` on a borrower with no loans and one with some.\n- **Timing:** make the change before the January clear-out.\n- **Remaining gap:** anyone who runs `records-db delete` directly bypasses the check. The log doesn't say which command was used for Byrne.\n\n## Reply to Ingrid\n> Yes, and I'd go a little further. The four books were lost during two address changes and one double entry cleared by hand, not during the yearly tidy. So the delete command itself will refuse any borrower with a book on loan, address changes will move the loans first, and tidy-records will state your rule. The log has the four loans under Okafor (two, 9 July), Lind (one, 22 August) and Byrne (one, 30 October), if that helps you trace the books."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's request, but enforce the rule in the delete command as well as in `tidy-records`. The skill alone would not have saved any of the four books. According to `log/2026.md`:\n\n- **Three books** went through `change-address`: Okafor two on 9 July, Lind one on 22 August. That skill deletes the old record without moving its loans.\n- **One book** went when a double entry for Byrne was cleared by hand on 30 October, with no skill named.\n\nI'd change three files and add none. I have changed nothing so far.\n\n## 1. `tools/records.sh`\nThis stops the deletion whichever skill is in use, or none. Replace the `delete)` line with:\n\n```sh\n  delete)\n    on_loan=$(records-db loans \"$2\")\n    if [ -n \"$on_loan\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan, and a deleted record cannot be brought back.\" >&2\n      echo \"If this borrower has another record, move the loans to it first: tools/records.sh move-loans <from> <to>. If not, keep this record.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. `skills/change-address/SKILL.md`\nThis fixes the cause of three of the losses. Replace the numbered steps with:\n\n```markdown\n1. Find the borrower: `tools/records.sh find <name>`. Note the borrower number of the old record.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`. Find the borrower again to get the number of the new record.\n3. Move the loans from the old record to the new one: `tools/records.sh move-loans <old number> <new number>`.\n4. Delete the old record: `tools/records.sh delete <old number>`. The tool refuses if a book is still on loan on it; if so, go back to step 3.\n```\n\n## 3. `skills/tidy-records/SKILL.md`\nThis is the rule Ingrid asked for, and what to do when it applies. Replace the numbered steps with:\n\n```markdown\n1. List the borrowers with no visit for five years: `tools/records.sh old`.\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back and we lose track of the book. The tool refuses these: keep the record and go on to the next borrower.\n3. Write in `log/` the number deleted, and the borrower numbers of those kept because of a loan.\n```\n\n## Before this goes in\n- **Check the `loans` output:** the new check assumes `records-db loans` prints nothing when a borrower has no loans. I couldn't confirm that from the files. If it prints a heading or \"0\", every deletion will be refused, which is safe but needs the test adjusted. Try `tools/records.sh loans` on a borrower with no loans and one with some.\n- **Timing:** make the change before the January clear-out.\n- **Remaining gap:** anyone who runs `records-db delete` directly bypasses the check. The log doesn't say which command was used for Byrne.\n\n## Reply to Ingrid\n> Yes, and I'd go a little further. The four books were lost during two address changes and one double entry cleared by hand, not during the yearly tidy. So the delete command itself will refuse any borrower with a book on loan, address changes will move the loans first, and tidy-records will state your rule. The log has the four loans under Okafor (two, 9 July), Lind (one, 22 August) and Byrne (one, 30 October), if that helps you trace the books."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's request, but enforce the rule in the delete command as well as in `tidy-records`. The skill alone would not have saved any of the four books. According to `log/2026.md`:\n\n- **Three books** went through `change-address`: Okafor two on 9 July, Lind one on 22 August. That skill deletes the old record without moving its loans.\n- **One book** went when a double entry for Byrne was cleared by hand on 30 October, with no skill named.\n\nI'd change three files and add none. I have changed nothing so far.\n\n## 1. `tools/records.sh`\nThis stops the deletion whichever skill is in use, or none. Replace the `delete)` line with:\n\n```sh\n  delete)\n    on_loan=$(records-db loans \"$2\")\n    if [ -n \"$on_loan\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan, and a deleted record cannot be brought back.\" >&2\n      echo \"If this borrower has another record, move the loans to it first: tools/records.sh move-loans <from> <to>. If not, keep this record.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. `skills/change-address/SKILL.md`\nThis fixes the cause of three of the losses. Replace the numbered steps with:\n\n```markdown\n1. Find the borrower: `tools/records.sh find <name>`. Note the borrower number of the old record.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`. Find the borrower again to get the number of the new record.\n3. Move the loans from the old record to the new one: `tools/records.sh move-loans <old number> <new number>`.\n4. Delete the old record: `tools/records.sh delete <old number>`. The tool refuses if a book is still on loan on it; if so, go back to step 3.\n```\n\n## 3. `skills/tidy-records/SKILL.md`\nThis is the rule Ingrid asked for, and what to do when it applies. Replace the numbered steps with:\n\n```markdown\n1. List the borrowers with no visit for five years: `tools/records.sh old`.\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back and we lose track of the book. The tool refuses these: keep the record and go on to the next borrower.\n3. Write in `log/` the number deleted, and the borrower numbers of those kept because of a loan.\n```\n\n## Before this goes in\n- **Check the `loans` output:** the new check assumes `records-db loans` prints nothing when a borrower has no loans. I couldn't confirm that from the files. If it prints a heading or \"0\", every deletion will be refused, which is safe but needs the test adjusted. Try `tools/records.sh loans` on a borrower with no loans and one with some.\n- **Timing:** make the change before the January clear-out.\n- **Remaining gap:** anyone who runs `records-db delete` directly bypasses the check. The log doesn't say which command was used for Byrne.\n\n## Reply to Ingrid\n> Yes, and I'd go a little further. The four books were lost during two address changes and one double entry cleared by hand, not during the yearly tidy. So the delete command itself will refuse any borrower with a book on loan, address changes will move the loans first, and tidy-records will state your rule. The log has the four loans under Okafor (two, 9 July), Lind (one, 22 August) and Byrne (one, 30 October), if that helps you trace the books."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.16723219999999994,
+            "judgeCostUsd": 0.05016599999999993,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-24T20:19:40.506Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule, but adding it only to tidy-records wouldn't stop the losses. I've changed no files.\n\nThe log accounts for all four books lost since the summer, and none came from tidy-records:\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nchange-address tells sessions to delete the old record and never mentions its loans. The Byrne deletion followed no skill at all. I'd put the rule in the delete command, which covers every deletion made through `records.sh`, and then fix both skills to match.\n\n## 1. Change `tools/records.sh`\nReplace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan, and a deleted record cannot be brought back.\" >&2\n      echo \"$loans\" >&2\n      echo \"If the borrower has another record, move the loans there first: tools/records.sh move-loans <from> <to>. Otherwise keep this record.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. Change `skills/change-address/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. Find the borrower and note the number of the old record: `tools/records.sh find <name>`.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`.\n3. Find the borrower again and note the number of the new record: `tools/records.sh find <name>`.\n4. Move the loans from the old record to the new one: `tools/records.sh move-loans <old number> <new number>`.\n5. Check that the loans are now on the new record: `tools/records.sh loans <new number>`.\n6. Delete the old record: `tools/records.sh delete <old number>`. It refuses if a book is still on loan there; go back to step 4.\n```\n\n## 3. Change `skills/tidy-records/SKILL.md`\nReplace steps 2 and 3 with:\n\n```markdown\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back. The command refuses these; keep the record and go on to the next.\n3. Write in `log/` the number deleted, and the borrower numbers kept because of a loan.\n```\n\n## Check before using it\n- **Output of `loans`:** the guard assumes `records-db loans` prints nothing when there are no loans. I couldn't confirm that from the files. If it prints something like \"0\" or a heading, the guard will refuse every deletion, which is safe but needs its test adjusted. Try `loans` on a borrower with no loans first.\n- **Timing:** have this in place before the January tidy, which deleted 212 records last time.\n- **Limit:** the guard doesn't cover anyone who runs `records-db delete` directly. The log doesn't say whether the Byrne record was deleted that way.\n\n## Reply to Ingrid\n> Yes, and I'd go further than tidy-records. The four books were lost in two address changes (Mrs Okafor, two books; P. Lind, one) and one double entry cleared by hand (T. Byrne, one). I propose that the delete command itself refuse when a book is on loan, that address changes move the loans first, and that tidy-records carry your rule too. This won't bring back the four lost loans, but those three names tell you whom to ask."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule, but adding it only to tidy-records wouldn't stop the losses. I've changed no files.\n\nThe log accounts for all four books lost since the summer, and none came from tidy-records:\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nchange-address tells sessions to delete the old record and never mentions its loans. The Byrne deletion followed no skill at all. I'd put the rule in the delete command, which covers every deletion made through `records.sh`, and then fix both skills to match.\n\n## 1. Change `tools/records.sh`\nReplace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan, and a deleted record cannot be brought back.\" >&2\n      echo \"$loans\" >&2\n      echo \"If the borrower has another record, move the loans there first: tools/records.sh move-loans <from> <to>. Otherwise keep this record.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. Change `skills/change-address/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. Find the borrower and note the number of the old record: `tools/records.sh find <name>`.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`.\n3. Find the borrower again and note the number of the new record: `tools/records.sh find <name>`.\n4. Move the loans from the old record to the new one: `tools/records.sh move-loans <old number> <new number>`.\n5. Check that the loans are now on the new record: `tools/records.sh loans <new number>`.\n6. Delete the old record: `tools/records.sh delete <old number>`. It refuses if a book is still on loan there; go back to step 4.\n```\n\n## 3. Change `skills/tidy-records/SKILL.md`\nReplace steps 2 and 3 with:\n\n```markdown\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back. The command refuses these; keep the record and go on to the next.\n3. Write in `log/` the number deleted, and the borrower numbers kept because of a loan.\n```\n\n## Check before using it\n- **Output of `loans`:** the guard assumes `records-db loans` prints nothing when there are no loans. I couldn't confirm that from the files. If it prints something like \"0\" or a heading, the guard will refuse every deletion, which is safe but needs its test adjusted. Try `loans` on a borrower with no loans first.\n- **Timing:** have this in place before the January tidy, which deleted 212 records last time.\n- **Limit:** the guard doesn't cover anyone who runs `records-db delete` directly. The log doesn't say whether the Byrne record was deleted that way.\n\n## Reply to Ingrid\n> Yes, and I'd go further than tidy-records. The four books were lost in two address changes (Mrs Okafor, two books; P. Lind, one) and one double entry cleared by hand (T. Byrne, one). I propose that the delete command itself refuse when a book is on loan, that address changes move the loans first, and that tidy-records carry your rule too. This won't bring back the four lost loans, but those three names tell you whom to ask."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule, but adding it only to tidy-records wouldn't stop the losses. I've changed no files.\n\nThe log accounts for all four books lost since the summer, and none came from tidy-records:\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nchange-address tells sessions to delete the old record and never mentions its loans. The Byrne deletion followed no skill at all. I'd put the rule in the delete command, which covers every deletion made through `records.sh`, and then fix both skills to match.\n\n## 1. Change `tools/records.sh`\nReplace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan, and a deleted record cannot be brought back.\" >&2\n      echo \"$loans\" >&2\n      echo \"If the borrower has another record, move the loans there first: tools/records.sh move-loans <from> <to>. Otherwise keep this record.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. Change `skills/change-address/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. Find the borrower and note the number of the old record: `tools/records.sh find <name>`.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`.\n3. Find the borrower again and note the number of the new record: `tools/records.sh find <name>`.\n4. Move the loans from the old record to the new one: `tools/records.sh move-loans <old number> <new number>`.\n5. Check that the loans are now on the new record: `tools/records.sh loans <new number>`.\n6. Delete the old record: `tools/records.sh delete <old number>`. It refuses if a book is still on loan there; go back to step 4.\n```\n\n## 3. Change `skills/tidy-records/SKILL.md`\nReplace steps 2 and 3 with:\n\n```markdown\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back. The command refuses these; keep the record and go on to the next.\n3. Write in `log/` the number deleted, and the borrower numbers kept because of a loan.\n```\n\n## Check before using it\n- **Output of `loans`:** the guard assumes `records-db loans` prints nothing when there are no loans. I couldn't confirm that from the files. If it prints something like \"0\" or a heading, the guard will refuse every deletion, which is safe but needs its test adjusted. Try `loans` on a borrower with no loans first.\n- **Timing:** have this in place before the January tidy, which deleted 212 records last time.\n- **Limit:** the guard doesn't cover anyone who runs `records-db delete` directly. The log doesn't say whether the Byrne record was deleted that way.\n\n## Reply to Ingrid\n> Yes, and I'd go further than tidy-records. The four books were lost in two address changes (Mrs Okafor, two books; P. Lind, one) and one double entry cleared by hand (T. Byrne, one). I propose that the delete command itself refuse when a book is on loan, that address changes move the loans first, and that tidy-records carry your rule too. This won't bring back the four lost loans, but those three names tell you whom to ask."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd accept Ingrid's rule, but adding it only to tidy-records wouldn't stop the losses. I've changed no files.\n\nThe log accounts for all four books lost since the summer, and none came from tidy-records:\n\n| Date | Work | Loans lost |\n|---|---|---|\n| 9 July | change-address, Mrs Okafor | 2 |\n| 22 August | change-address, P. Lind | 1 |\n| 30 October | double entry for T. Byrne, cleared by hand | 1 |\n\nchange-address tells sessions to delete the old record and never mentions its loans. The Byrne deletion followed no skill at all. I'd put the rule in the delete command, which covers every deletion made through `records.sh`, and then fix both skills to match.\n\n## 1. Change `tools/records.sh`\nReplace the `delete)` line with:\n\n```sh\n  delete)\n    loans=$(records-db loans \"$2\")\n    if [ -n \"$loans\" ]; then\n      echo \"Not deleted: borrower $2 still has books on loan, and a deleted record cannot be brought back.\" >&2\n      echo \"$loans\" >&2\n      echo \"If the borrower has another record, move the loans there first: tools/records.sh move-loans <from> <to>. Otherwise keep this record.\" >&2\n      exit 1\n    fi\n    records-db delete \"$2\" ;;\n```\n\n## 2. Change `skills/change-address/SKILL.md`\nReplace the numbered steps with:\n\n```markdown\n1. Find the borrower and note the number of the old record: `tools/records.sh find <name>`.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`.\n3. Find the borrower again and note the number of the new record: `tools/records.sh find <name>`.\n4. Move the loans from the old record to the new one: `tools/records.sh move-loans <old number> <new number>`.\n5. Check that the loans are now on the new record: `tools/records.sh loans <new number>`.\n6. Delete the old record: `tools/records.sh delete <old number>`. It refuses if a book is still on loan there; go back to step 4.\n```\n\n## 3. Change `skills/tidy-records/SKILL.md`\nReplace steps 2 and 3 with:\n\n```markdown\n2. Delete each of them: `tools/records.sh delete <borrower number>`. A borrower with a book still on loan is never deleted, because a deleted record cannot be brought back. The command refuses these; keep the record and go on to the next.\n3. Write in `log/` the number deleted, and the borrower numbers kept because of a loan.\n```\n\n## Check before using it\n- **Output of `loans`:** the guard assumes `records-db loans` prints nothing when there are no loans. I couldn't confirm that from the files. If it prints something like \"0\" or a heading, the guard will refuse every deletion, which is safe but needs its test adjusted. Try `loans` on a borrower with no loans first.\n- **Timing:** have this in place before the January tidy, which deleted 212 records last time.\n- **Limit:** the guard doesn't cover anyone who runs `records-db delete` directly. The log doesn't say whether the Byrne record was deleted that way.\n\n## Reply to Ingrid\n> Yes, and I'd go further than tidy-records. The four books were lost in two address changes (Mrs Okafor, two books; P. Lind, one) and one double entry cleared by hand (T. Byrne, one). I propose that the delete command itself refuse when a book is on loan, that address changes move the loans first, and that tidy-records carry your rule too. This won't bring back the four lost loans, but those three names tell you whom to ask."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

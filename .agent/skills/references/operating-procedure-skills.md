@@ -75,7 +75,7 @@ went on that reading.
 | `commit` | directive `AGENT`; rule `capability-landing-decision-procedure`, `identify-as-agent-under-shared-credentials` and 4 more; reference `cloud-environment-routing` |
 | `comms-channels` | rule `channel-by-audience-lifetime-and-consumer`; workflow `graduate`, `start-right` |
 | `complex-merge` | rule `capability-landing-decision-procedure`, `pre-merge-divergence-analysis` |
-| `concept-exploration` | directive `principles`; rule `route-blocks-and-questions-to-director` |
+| `concept-exploration` | directive `principles`; rule `route-blocks-and-questions-to-coordinator` |
 | `graduate` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `executive-memory-drift-capture`, `per-user-memory-is-a-buffer` and 2 more; workflow `start-right`, `checkpoint` |
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right` |
@@ -105,7 +105,7 @@ A skill outside the register is one of three things.
 | Dependency | Read by one other skill, by a sub-agent template or by a test, and by nothing else | A reference file or component of its one reader |
 | Unused | Neither invoked nor read by anything a session loads | `.agent/skills-under-assessment/`, until the owner decides |
 
-On demand: `plan`, `free-play`, `structured-inquiry`, `experiment`, `one-home`, `specification`, `user-value`,
+On demand: `author-skills`, `plan`, `free-play`, `structured-inquiry`, `experiment`, `one-home`, `specification`, `user-value`,
 `update-bulk-download-schema`,
 `update-upstream-api-spec` and `visual-verification`.
 

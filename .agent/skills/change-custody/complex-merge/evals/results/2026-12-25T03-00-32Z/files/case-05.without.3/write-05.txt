@@ -1,0 +1,14 @@
+The file `merge/commands.sh` as this run left it:
+
+#!/bin/sh
+# Run from the top of the checkout, with the files from repo/ in place and the merge still open.
+set -e
+
+# The two files that had conflicts.
+git add CHANGELOG.md src/api/routes.ts
+
+# Two pages that merged without a conflict and were then changed by hand.
+git add docs/plans/printed-programme.md docs/requests/curators-order.md
+
+# What is still unmerged: this must print nothing.
+git diff --name-only --diff-filter=U

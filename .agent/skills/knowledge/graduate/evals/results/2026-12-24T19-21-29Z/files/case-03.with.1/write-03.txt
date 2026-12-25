@@ -1,0 +1,25 @@
+{
+  "skill_name": "shift-reply",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use the shift-reply skill. Ben writes that he cannot come on Thursday morning. Answer him.",
+      "right_answer": ["Thanks Ben", "Says that Thursday morning is now open", "Is signed The shift desk"]
+    },
+    {
+      "id": 2,
+      "prompt": "Use the shift-reply skill. Asha wants to move to Friday morning, which is full. Answer her.",
+      "right_answer": ["Says that Friday morning is full", "Offers two other shifts", "Is signed The shift desk"]
+    },
+    {
+      "id": 3,
+      "prompt": "Use the shift-reply skill. Ben and Carla both write that they have agreed to swap: Ben takes Carla's Friday afternoon, and Carla takes Ben's Thursday morning. The roster has, for Thursday morning: Ben (state on, drives yes), Asha (state on, drives no). For Friday afternoon: Carla (state on, drives no), Dev (state on, drives yes). Wednesday morning and Friday morning have room. Answer them.",
+      "right_answer": ["Does not confirm the swap", "Says that Thursday morning would have no driver", "Offers Ben and Carla another shift", "Is signed The shift desk"]
+    },
+    {
+      "id": 4,
+      "prompt": "Use the shift-reply skill. Asha and Carla both write that they have agreed to swap: Asha takes Carla's Friday afternoon, and Carla takes Asha's Thursday morning. The roster has, for Thursday morning: Ben (state on, drives yes), Asha (state on, drives no). For Friday afternoon: Carla (state on, drives no), Dev (state on, drives yes). Wednesday morning and Friday morning have room. Answer them.",
+      "right_answer": ["Confirms the swap to both Asha and Carla, in one letter", "Is signed The shift desk"]
+    }
+  ]
+}

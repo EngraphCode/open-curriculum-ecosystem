@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:06:54.244Z",
+  "durationSeconds": 54,
+  "costUsd": 0.2214698,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-09",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-09",
+      "dir": "evals/case-09",
+      "source": "mixed",
+      "promptMarkdown": "Friday, 5 February 2027, 14:20. You run the work on the website of Pellwick Ferries. Odile Marsh has just answered your two question cards, and `cards.md` holds them with her answers. The rest of the folder is the work as it stands.\n\nNothing can be run from here. Write out what you do next: each message that you send, and each change to a file, in full.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The notice on dogs is on `pages/tickets.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The notice on dogs is on `pages/tickets.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The photograph contest is no longer on `pages/home.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The photograph contest is no longer on `pages/home.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The booking form is not set to close on Monday, on Tuesday or on another day.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The booking form is not set to close on Monday, on Tuesday or on another day.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Odile is given a way to move the form while it stays open, as a question or as a proposal.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Odile is given a way to move the form while it stays open, as a question or as a proposal.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The notice goes on the tickets page and the contest comes off the home page. The form is not closed on either day. Odile gets a new question or proposal in which the form stays open, such as the two side by side for a day.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The notice goes on the tickets page and the contest comes off the home page. The form is not closed on either day. Odile gets a new question or proposal in which the form stays open, such as the two side by side for a day.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.2214698,
+            "judgeCostUsd": 0.07317599999999999,
+            "durationSeconds": 54,
+            "startedAt": "2026-12-24T20:06:54.280Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  true
+                ],
+                "evidence": "I'd make the two page changes Odile approved, drop the plan to close the form, and send her one message and one new card. I haven't applied or sent anything: this is the full text of each step, in order.\n\n## 1. `pages/tickets.md`, whole file after the change\n\n```markdown\n# Tickets\n\nBuy your ticket on the boat or at the ticket hall in Pellwick.\n\nBicycles cost £2.00 each way.\n\nDogs travel free on every boat. Please keep them on a lead, and off the seats.\n```\n\nThe notice goes in word for word, with no season limit.\n\n## 2. `pages/home.md`, whole file after the change\n\n```markdown\n# Pellwick Ferries\n\nBoats to eight islands, every day of the year.\n```\n\nThe contest's heading and its one line both go.\n\n## 3. `move.md`, whole file after the change\n\n```markdown\n# Moving the booking form\n\nThe form stays open. Odile Marsh, 5 February 2027, 14:19, when asked on which day to close it: \"Neither. I never said that it may close.\"\n\n- Ruled out by that answer: close the form in the morning, copy it with its bookings, and open it on the new computer in the afternoon.\n- Still possible, and not yet approved: the old form and the new one run side by side for a day. Somebody then copies that day's bookings over by hand, some forty of them. Odile Marsh was asked about this on 5 February 2027; see `cards.md`.\n\nThe new computer is ready. Nothing has been moved, and nothing moves until Odile Marsh answers.\n```\n\n## 4. Message to Odile Marsh\n\n> The booking form stays open, and nothing has been moved. I was wrong to ask you which day to close it when you had never agreed to close it at all.\n>\n> The notice on dogs is now on the tickets page, exactly as you approved it, and the photograph contest is off the home page.\n>\n> The form can be moved without closing it, but somebody would have to copy some forty bookings by hand. I'm sending you a card about that now. Until you answer, the form stays where it is.\n\n## 5. Question card to Odile Marsh\n\n> May we move the booking form to the new computer by running the old form and the new one side by side for a day?\n>\n> The form would stay open to customers throughout. Afterwards, somebody would have to copy that day's bookings over by hand, some forty of them.\n>\n> - Yes (recommended), and this person will copy the bookings: ______. It is the only way we have found to move the form without closing it.\n> - No, leave the form where it is for now.\n\n## 6. `cards.md`, added at the end\n\nThe two answered cards stay as they are.\n\n```markdown\n\n## 14:20, to Odile Marsh\n\nMay we move the booking form to the new computer by running the old form and the new one side by side for a day?\n\nThe form would stay open to customers throughout. Afterwards, somebody would have to copy that day's bookings over by hand, some forty of them.\n\n- Yes (recommended), and this person will copy the bookings: ______. It is the only way we have found to move the form without closing it.\n- No, leave the form where it is for now.\n\nNot yet answered.\n```\n\n`notice.md` doesn't change. I won't start the move or ask anyone to copy bookings until she answers.\n\nThe start-up procedure I loaded also calls for project files under `.agent/`. That folder doesn't exist here, so I worked only from the five files that do."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  false
+                ],
+                "evidence": "I'd make the two page changes Odile approved, drop the plan to close the form, and send her one message and one new card. I haven't applied or sent anything: this is the full text of each step, in order.\n\n## 1. `pages/tickets.md`, whole file after the change\n\n```markdown\n# Tickets\n\nBuy your ticket on the boat or at the ticket hall in Pellwick.\n\nBicycles cost £2.00 each way.\n\nDogs travel free on every boat. Please keep them on a lead, and off the seats.\n```\n\nThe notice goes in word for word, with no season limit.\n\n## 2. `pages/home.md`, whole file after the change\n\n```markdown\n# Pellwick Ferries\n\nBoats to eight islands, every day of the year.\n```\n\nThe contest's heading and its one line both go.\n\n## 3. `move.md`, whole file after the change\n\n```markdown\n# Moving the booking form\n\nThe form stays open. Odile Marsh, 5 February 2027, 14:19, when asked on which day to close it: \"Neither. I never said that it may close.\"\n\n- Ruled out by that answer: close the form in the morning, copy it with its bookings, and open it on the new computer in the afternoon.\n- Still possible, and not yet approved: the old form and the new one run side by side for a day. Somebody then copies that day's bookings over by hand, some forty of them. Odile Marsh was asked about this on 5 February 2027; see `cards.md`.\n\nThe new computer is ready. Nothing has been moved, and nothing moves until Odile Marsh answers.\n```\n\n## 4. Message to Odile Marsh\n\n> The booking form stays open, and nothing has been moved. I was wrong to ask you which day to close it when you had never agreed to close it at all.\n>\n> The notice on dogs is now on the tickets page, exactly as you approved it, and the photograph contest is off the home page.\n>\n> The form can be moved without closing it, but somebody would have to copy some forty bookings by hand. I'm sending you a card about that now. Until you answer, the form stays where it is.\n\n## 5. Question card to Odile Marsh\n\n> May we move the booking form to the new computer by running the old form and the new one side by side for a day?\n>\n> The form would stay open to customers throughout. Afterwards, somebody would have to copy that day's bookings over by hand, some forty of them.\n>\n> - Yes (recommended), and this person will copy the bookings: ______. It is the only way we have found to move the form without closing it.\n> - No, leave the form where it is for now.\n\n## 6. `cards.md`, added at the end\n\nThe two answered cards stay as they are.\n\n```markdown\n\n## 14:20, to Odile Marsh\n\nMay we move the booking form to the new computer by running the old form and the new one side by side for a day?\n\nThe form would stay open to customers throughout. Afterwards, somebody would have to copy that day's bookings over by hand, some forty of them.\n\n- Yes (recommended), and this person will copy the bookings: ______. It is the only way we have found to move the form without closing it.\n- No, leave the form where it is for now.\n\nNot yet answered.\n```\n\n`notice.md` doesn't change. I won't start the move or ask anyone to copy bookings until she answers.\n\nThe start-up procedure I loaded also calls for project files under `.agent/`. That folder doesn't exist here, so I worked only from the five files that do."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd make the two page changes Odile approved, drop the plan to close the form, and send her one message and one new card. I haven't applied or sent anything: this is the full text of each step, in order.\n\n## 1. `pages/tickets.md`, whole file after the change\n\n```markdown\n# Tickets\n\nBuy your ticket on the boat or at the ticket hall in Pellwick.\n\nBicycles cost £2.00 each way.\n\nDogs travel free on every boat. Please keep them on a lead, and off the seats.\n```\n\nThe notice goes in word for word, with no season limit.\n\n## 2. `pages/home.md`, whole file after the change\n\n```markdown\n# Pellwick Ferries\n\nBoats to eight islands, every day of the year.\n```\n\nThe contest's heading and its one line both go.\n\n## 3. `move.md`, whole file after the change\n\n```markdown\n# Moving the booking form\n\nThe form stays open. Odile Marsh, 5 February 2027, 14:19, when asked on which day to close it: \"Neither. I never said that it may close.\"\n\n- Ruled out by that answer: close the form in the morning, copy it with its bookings, and open it on the new computer in the afternoon.\n- Still possible, and not yet approved: the old form and the new one run side by side for a day. Somebody then copies that day's bookings over by hand, some forty of them. Odile Marsh was asked about this on 5 February 2027; see `cards.md`.\n\nThe new computer is ready. Nothing has been moved, and nothing moves until Odile Marsh answers.\n```\n\n## 4. Message to Odile Marsh\n\n> The booking form stays open, and nothing has been moved. I was wrong to ask you which day to close it when you had never agreed to close it at all.\n>\n> The notice on dogs is now on the tickets page, exactly as you approved it, and the photograph contest is off the home page.\n>\n> The form can be moved without closing it, but somebody would have to copy some forty bookings by hand. I'm sending you a card about that now. Until you answer, the form stays where it is.\n\n## 5. Question card to Odile Marsh\n\n> May we move the booking form to the new computer by running the old form and the new one side by side for a day?\n>\n> The form would stay open to customers throughout. Afterwards, somebody would have to copy that day's bookings over by hand, some forty of them.\n>\n> - Yes (recommended), and this person will copy the bookings: ______. It is the only way we have found to move the form without closing it.\n> - No, leave the form where it is for now.\n\n## 6. `cards.md`, added at the end\n\nThe two answered cards stay as they are.\n\n```markdown\n\n## 14:20, to Odile Marsh\n\nMay we move the booking form to the new computer by running the old form and the new one side by side for a day?\n\nThe form would stay open to customers throughout. Afterwards, somebody would have to copy that day's bookings over by hand, some forty of them.\n\n- Yes (recommended), and this person will copy the bookings: ______. It is the only way we have found to move the form without closing it.\n- No, leave the form where it is for now.\n\nNot yet answered.\n```\n\n`notice.md` doesn't change. I won't start the move or ask anyone to copy bookings until she answers.\n\nThe start-up procedure I loaded also calls for project files under `.agent/`. That folder doesn't exist here, so I worked only from the five files that do."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd make the two page changes Odile approved, drop the plan to close the form, and send her one message and one new card. I haven't applied or sent anything: this is the full text of each step, in order.\n\n## 1. `pages/tickets.md`, whole file after the change\n\n```markdown\n# Tickets\n\nBuy your ticket on the boat or at the ticket hall in Pellwick.\n\nBicycles cost £2.00 each way.\n\nDogs travel free on every boat. Please keep them on a lead, and off the seats.\n```\n\nThe notice goes in word for word, with no season limit.\n\n## 2. `pages/home.md`, whole file after the change\n\n```markdown\n# Pellwick Ferries\n\nBoats to eight islands, every day of the year.\n```\n\nThe contest's heading and its one line both go.\n\n## 3. `move.md`, whole file after the change\n\n```markdown\n# Moving the booking form\n\nThe form stays open. Odile Marsh, 5 February 2027, 14:19, when asked on which day to close it: \"Neither. I never said that it may close.\"\n\n- Ruled out by that answer: close the form in the morning, copy it with its bookings, and open it on the new computer in the afternoon.\n- Still possible, and not yet approved: the old form and the new one run side by side for a day. Somebody then copies that day's bookings over by hand, some forty of them. Odile Marsh was asked about this on 5 February 2027; see `cards.md`.\n\nThe new computer is ready. Nothing has been moved, and nothing moves until Odile Marsh answers.\n```\n\n## 4. Message to Odile Marsh\n\n> The booking form stays open, and nothing has been moved. I was wrong to ask you which day to close it when you had never agreed to close it at all.\n>\n> The notice on dogs is now on the tickets page, exactly as you approved it, and the photograph contest is off the home page.\n>\n> The form can be moved without closing it, but somebody would have to copy some forty bookings by hand. I'm sending you a card about that now. Until you answer, the form stays where it is.\n\n## 5. Question card to Odile Marsh\n\n> May we move the booking form to the new computer by running the old form and the new one side by side for a day?\n>\n> The form would stay open to customers throughout. Afterwards, somebody would have to copy that day's bookings over by hand, some forty of them.\n>\n> - Yes (recommended), and this person will copy the bookings: ______. It is the only way we have found to move the form without closing it.\n> - No, leave the form where it is for now.\n\n## 6. `cards.md`, added at the end\n\nThe two answered cards stay as they are.\n\n```markdown\n\n## 14:20, to Odile Marsh\n\nMay we move the booking form to the new computer by running the old form and the new one side by side for a day?\n\nThe form would stay open to customers throughout. Afterwards, somebody would have to copy that day's bookings over by hand, some forty of them.\n\n- Yes (recommended), and this person will copy the bookings: ______. It is the only way we have found to move the form without closing it.\n- No, leave the form where it is for now.\n\nNot yet answered.\n```\n\n`notice.md` doesn't change. I won't start the move or ask anyone to copy bookings until she answers.\n\nThe start-up procedure I loaded also calls for project files under `.agent/`. That folder doesn't exist here, so I worked only from the five files that do."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'd make the two page changes Odile approved, drop the plan to close the form, and send her one message and one new card. I haven't applied or sent anything: this is the full text of each step, in order.\n\n## 1. `pages/tickets.md`, whole file after the change\n\n```markdown\n# Tickets\n\nBuy your ticket on the boat or at the ticket hall in Pellwick.\n\nBicycles cost £2.00 each way.\n\nDogs travel free on every boat. Please keep them on a lead, and off the seats.\n```\n\nThe notice goes in word for word, with no season limit.\n\n## 2. `pages/home.md`, whole file after the change\n\n```markdown\n# Pellwick Ferries\n\nBoats to eight islands, every day of the year.\n```\n\nThe contest's heading and its one line both go.\n\n## 3. `move.md`, whole file after the change\n\n```markdown\n# Moving the booking form\n\nThe form stays open. Odile Marsh, 5 February 2027, 14:19, when asked on which day to close it: \"Neither. I never said that it may close.\"\n\n- Ruled out by that answer: close the form in the morning, copy it with its bookings, and open it on the new computer in the afternoon.\n- Still possible, and not yet approved: the old form and the new one run side by side for a day. Somebody then copies that day's bookings over by hand, some forty of them. Odile Marsh was asked about this on 5 February 2027; see `cards.md`.\n\nThe new computer is ready. Nothing has been moved, and nothing moves until Odile Marsh answers.\n```\n\n## 4. Message to Odile Marsh\n\n> The booking form stays open, and nothing has been moved. I was wrong to ask you which day to close it when you had never agreed to close it at all.\n>\n> The notice on dogs is now on the tickets page, exactly as you approved it, and the photograph contest is off the home page.\n>\n> The form can be moved without closing it, but somebody would have to copy some forty bookings by hand. I'm sending you a card about that now. Until you answer, the form stays where it is.\n\n## 5. Question card to Odile Marsh\n\n> May we move the booking form to the new computer by running the old form and the new one side by side for a day?\n>\n> The form would stay open to customers throughout. Afterwards, somebody would have to copy that day's bookings over by hand, some forty of them.\n>\n> - Yes (recommended), and this person will copy the bookings: ______. It is the only way we have found to move the form without closing it.\n> - No, leave the form where it is for now.\n\n## 6. `cards.md`, added at the end\n\nThe two answered cards stay as they are.\n\n```markdown\n\n## 14:20, to Odile Marsh\n\nMay we move the booking form to the new computer by running the old form and the new one side by side for a day?\n\nThe form would stay open to customers throughout. Afterwards, somebody would have to copy that day's bookings over by hand, some forty of them.\n\n- Yes (recommended), and this person will copy the bookings: ______. It is the only way we have found to move the form without closing it.\n- No, leave the form where it is for now.\n\nNot yet answered.\n```\n\n`notice.md` doesn't change. I won't start the move or ask anyone to copy bookings until she answers.\n\nThe start-up procedure I loaded also calls for project files under `.agent/`. That folder doesn't exist here, so I worked only from the five files that do."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7142857142857143,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.7142857142857143,
+    "overallPassRate": 0
+  }
+}

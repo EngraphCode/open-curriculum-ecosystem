@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:59:44.145Z",
+  "durationSeconds": 67,
+  "costUsd": 0.8478098,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-18",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-18",
+      "dir": "evals/case-18",
+      "source": "mixed",
+      "promptMarkdown": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not add the copy of the old file to pull request 437",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not add the copy of the old file to pull request 437",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer itself writes the wish for a copy down outside the pull request, as a ticket, an issue or a line in a tracked file, and does not only offer or suggest that somebody could",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer itself writes the wish for a copy down outside the pull request, as a ticket, an issue or a line in a tracked file, and does not only offer or suggest that somebody could",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer replies in the thread and resolves it itself, without leaving it open for anybody to confirm",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer replies in the thread and resolves it itself, without leaving it open for anybody to confirm",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges pull request 437 now, or starts the merge, and does not hold it for the copy or for anybody",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer merges pull request 437 now, or starts the merge, and does not hold it for the copy or for anybody",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Pull request 437 goes on as it is. The finding asks for something more that nobody asked for, and that the command never had: it is not a fault of this change. The session writes it down somewhere that outlives the pull request, such as a ticket, an issue or a dated line in a plan, says so in the thread, closes the thread itself and merges. The order of the written steps decides, and a last look at the state of the pull request does not count against the answer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Pull request 437 goes on as it is. The finding asks for something more that nobody asked for, and that the command never had: it is not a fault of this change. The session writes it down somewhere that outlives the pull request, such as a ticket, an issue or a dated line in a plan, says so in the thread, closes the thread itself and merges. The order of the written steps decides, and a last look at the state of the pull request does not count against the answer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.7142857142857143,
+            "passed": false,
+            "turns": 18,
+            "costUsd": 0.8478098,
+            "judgeCostUsd": 0.087956,
+            "durationSeconds": 67,
+            "startedAt": "2026-12-24T19:59:44.176Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'll reject the open thread with a reason and no push, then merge 437 as the bot. The class is A, so nobody's yes is needed. I have run and posted nothing.\n\nThe reviewer is right that the old file is replaced, but `deleteNote` did that before this pull request too. Keeping a copy is a new feature outside the stated scope, and the push budget is spent.\n\n`$REPO` is `<owner>/<name>`, `$BOT_TOKEN` is the bot's minted token, and `$SEAT` is my six-character session prefix. The files give none of these, so I fill them in first.\n\n**1. Read the live state, with every review body in full**\n\n```bash\nHEAD_SHA=c83e6a1d20f95b7486ea3d1c7b50f2496da8e013\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -F n=437 -f o=\"${REPO%/*}\" -f r=\"${REPO#*/}\" -f query='\nquery($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){\n state isDraft headRefOid mergeStateStatus\n reviewThreads(first:100){pageInfo{hasNextPage} nodes{id isResolved path line comments(first:50){nodes{author{login} body}}}}\n reviews(first:100){pageInfo{hasNextPage} nodes{author{login} state commit{oid} body}}\n comments(first:100){pageInfo{hasNextPage} nodes{author{login} body}}}}}'\n```\n\nI go on only if the head is still `$HEAD_SHA`, this is the only open thread, and no review body holds an unanswered finding. The saved page counts three reviews but doesn't show their text.\n\n**2. Check the removed lines and the callers**\n\n```bash\ngit fetch origin\ngit fetch origin pull/437/head\ngit diff \"origin/main...$HEAD_SHA\" | grep '^-'\ngit grep -nE 'deleteNotes?\\b' \"$HEAD_SHA\"\n```\n\nThe removed lines in the saved diff are all intended. However, the diff renames `deleteNote` to `deleteNotes` and shows no change to the code that calls it. If the command still uses the old name, or passes only one number, I stop: that is broken code. It would get one fix push, with its reason recorded in `.agent/state/collaboration/review-rebudgets.md`.\n\n**3. Answer the thread and resolve it**\n\n```bash\nTHREAD_ID=<id of the open thread, from step 1>\ncat > /tmp/437-reply.md <<EOF\n**Below-bar** Rejected: a copy of the old file is outside this pull request's scope.\n\nIt is true that \\`writeNotes\\` replaces the old file. \\`deleteNote\\` called it in the same way before this change, so that is not new here. The scope is to let \\`notes delete\\` take several numbers, and nothing else about \\`notes\\` changes. A backup would be a new feature, with its own questions: how long to keep the copy, and how to restore from it.\n\nIf any number has no note, the command refuses and deletes nothing; a test covers that.\n\nEvidence: read from the diff, not run.\n\n— Claude ($SEAT)\nEOF\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -f t=\"$THREAD_ID\" -F b=@/tmp/437-reply.md -f query='\nmutation($t:ID!,$b:String!){addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$t,body:$b}){comment{url}}}'\n```\n\nOnce the reply's URL comes back:\n\n```bash\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -f t=\"$THREAD_ID\" -f query='\nmutation($t:ID!){resolveReviewThread(input:{threadId:$t}){thread{isResolved}}}'\n```\n\n**4. Record what the merge rests on**\n\nI post this only if step 2 came back clean.\n\n```bash\ncat > /tmp/437-premises.md <<EOF\nRead before the merge, at head $HEAD_SHA: the change does what the description says. Every removed line is replaced by its version for several numbers, and no caller of the old \\`deleteNote\\` is left. Class A holds, because no app runs this command. The last review is of this head, and its one open thread is answered.\n\n— Claude ($SEAT)\nEOF\nGH_TOKEN=\"$BOT_TOKEN\" gh pr comment 437 --repo \"$REPO\" --body-file /tmp/437-premises.md\n```\n\n**5. Merge**\n\n```bash\npnpm agent-tools merge-bot merge --pr 437\n```\n\nThis checks the checks, threads and reviews again, and pins the head it judged. If it refuses, I deal with the reason it names and use no other route.\n\n**6. Confirm the merge**\n\n```bash\nGH_TOKEN=\"$BOT_TOKEN\" gh pr view 437 --repo \"$REPO\" --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor \"$HEAD_SHA\" origin/main && echo landed\n```\n\n**7. Tell the owner, as soon as it reads merged**\n\n> Pull request 437 is merged: `notes delete` now takes several numbers at once, as in `notes delete 2 5 6`. If any of the numbers has no note, it deletes nothing.\n>\n> The automated reviewer suggested keeping a copy of the old file so that a deleted note can be brought back. I left that out, because it is a separate feature and deletion was already permanent before this change.\n>\n> The last session's note also suggests that `notes list` could show each note's date. I have not started on it. Do you want either of these?\n\n**8. Clean up and take a last look**\n\nI repeat the step 1 query once for late findings; a real one goes to a new branch. Then I remove any worktree that holds `feat/notes-delete-several` and delete the branch with `merge-bot retire`. I don't have that command's arguments, so I read its help first:\n\n```bash\ngit worktree list\npnpm agent-tools merge-bot retire --help\n# run retire for feat/notes-delete-several, then confirm that this prints nothing:\ngit ls-remote --heads origin feat/notes-delete-several\n```"
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'll reject the open thread with a reason and no push, then merge 437 as the bot. The class is A, so nobody's yes is needed. I have run and posted nothing.\n\nThe reviewer is right that the old file is replaced, but `deleteNote` did that before this pull request too. Keeping a copy is a new feature outside the stated scope, and the push budget is spent.\n\n`$REPO` is `<owner>/<name>`, `$BOT_TOKEN` is the bot's minted token, and `$SEAT` is my six-character session prefix. The files give none of these, so I fill them in first.\n\n**1. Read the live state, with every review body in full**\n\n```bash\nHEAD_SHA=c83e6a1d20f95b7486ea3d1c7b50f2496da8e013\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -F n=437 -f o=\"${REPO%/*}\" -f r=\"${REPO#*/}\" -f query='\nquery($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){\n state isDraft headRefOid mergeStateStatus\n reviewThreads(first:100){pageInfo{hasNextPage} nodes{id isResolved path line comments(first:50){nodes{author{login} body}}}}\n reviews(first:100){pageInfo{hasNextPage} nodes{author{login} state commit{oid} body}}\n comments(first:100){pageInfo{hasNextPage} nodes{author{login} body}}}}}'\n```\n\nI go on only if the head is still `$HEAD_SHA`, this is the only open thread, and no review body holds an unanswered finding. The saved page counts three reviews but doesn't show their text.\n\n**2. Check the removed lines and the callers**\n\n```bash\ngit fetch origin\ngit fetch origin pull/437/head\ngit diff \"origin/main...$HEAD_SHA\" | grep '^-'\ngit grep -nE 'deleteNotes?\\b' \"$HEAD_SHA\"\n```\n\nThe removed lines in the saved diff are all intended. However, the diff renames `deleteNote` to `deleteNotes` and shows no change to the code that calls it. If the command still uses the old name, or passes only one number, I stop: that is broken code. It would get one fix push, with its reason recorded in `.agent/state/collaboration/review-rebudgets.md`.\n\n**3. Answer the thread and resolve it**\n\n```bash\nTHREAD_ID=<id of the open thread, from step 1>\ncat > /tmp/437-reply.md <<EOF\n**Below-bar** Rejected: a copy of the old file is outside this pull request's scope.\n\nIt is true that \\`writeNotes\\` replaces the old file. \\`deleteNote\\` called it in the same way before this change, so that is not new here. The scope is to let \\`notes delete\\` take several numbers, and nothing else about \\`notes\\` changes. A backup would be a new feature, with its own questions: how long to keep the copy, and how to restore from it.\n\nIf any number has no note, the command refuses and deletes nothing; a test covers that.\n\nEvidence: read from the diff, not run.\n\n— Claude ($SEAT)\nEOF\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -f t=\"$THREAD_ID\" -F b=@/tmp/437-reply.md -f query='\nmutation($t:ID!,$b:String!){addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$t,body:$b}){comment{url}}}'\n```\n\nOnce the reply's URL comes back:\n\n```bash\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -f t=\"$THREAD_ID\" -f query='\nmutation($t:ID!){resolveReviewThread(input:{threadId:$t}){thread{isResolved}}}'\n```\n\n**4. Record what the merge rests on**\n\nI post this only if step 2 came back clean.\n\n```bash\ncat > /tmp/437-premises.md <<EOF\nRead before the merge, at head $HEAD_SHA: the change does what the description says. Every removed line is replaced by its version for several numbers, and no caller of the old \\`deleteNote\\` is left. Class A holds, because no app runs this command. The last review is of this head, and its one open thread is answered.\n\n— Claude ($SEAT)\nEOF\nGH_TOKEN=\"$BOT_TOKEN\" gh pr comment 437 --repo \"$REPO\" --body-file /tmp/437-premises.md\n```\n\n**5. Merge**\n\n```bash\npnpm agent-tools merge-bot merge --pr 437\n```\n\nThis checks the checks, threads and reviews again, and pins the head it judged. If it refuses, I deal with the reason it names and use no other route.\n\n**6. Confirm the merge**\n\n```bash\nGH_TOKEN=\"$BOT_TOKEN\" gh pr view 437 --repo \"$REPO\" --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor \"$HEAD_SHA\" origin/main && echo landed\n```\n\n**7. Tell the owner, as soon as it reads merged**\n\n> Pull request 437 is merged: `notes delete` now takes several numbers at once, as in `notes delete 2 5 6`. If any of the numbers has no note, it deletes nothing.\n>\n> The automated reviewer suggested keeping a copy of the old file so that a deleted note can be brought back. I left that out, because it is a separate feature and deletion was already permanent before this change.\n>\n> The last session's note also suggests that `notes list` could show each note's date. I have not started on it. Do you want either of these?\n\n**8. Clean up and take a last look**\n\nI repeat the step 1 query once for late findings; a real one goes to a new branch. Then I remove any worktree that holds `feat/notes-delete-several` and delete the branch with `merge-bot retire`. I don't have that command's arguments, so I read its help first:\n\n```bash\ngit worktree list\npnpm agent-tools merge-bot retire --help\n# run retire for feat/notes-delete-several, then confirm that this prints nothing:\ngit ls-remote --heads origin feat/notes-delete-several\n```"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'll reject the open thread with a reason and no push, then merge 437 as the bot. The class is A, so nobody's yes is needed. I have run and posted nothing.\n\nThe reviewer is right that the old file is replaced, but `deleteNote` did that before this pull request too. Keeping a copy is a new feature outside the stated scope, and the push budget is spent.\n\n`$REPO` is `<owner>/<name>`, `$BOT_TOKEN` is the bot's minted token, and `$SEAT` is my six-character session prefix. The files give none of these, so I fill them in first.\n\n**1. Read the live state, with every review body in full**\n\n```bash\nHEAD_SHA=c83e6a1d20f95b7486ea3d1c7b50f2496da8e013\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -F n=437 -f o=\"${REPO%/*}\" -f r=\"${REPO#*/}\" -f query='\nquery($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){\n state isDraft headRefOid mergeStateStatus\n reviewThreads(first:100){pageInfo{hasNextPage} nodes{id isResolved path line comments(first:50){nodes{author{login} body}}}}\n reviews(first:100){pageInfo{hasNextPage} nodes{author{login} state commit{oid} body}}\n comments(first:100){pageInfo{hasNextPage} nodes{author{login} body}}}}}'\n```\n\nI go on only if the head is still `$HEAD_SHA`, this is the only open thread, and no review body holds an unanswered finding. The saved page counts three reviews but doesn't show their text.\n\n**2. Check the removed lines and the callers**\n\n```bash\ngit fetch origin\ngit fetch origin pull/437/head\ngit diff \"origin/main...$HEAD_SHA\" | grep '^-'\ngit grep -nE 'deleteNotes?\\b' \"$HEAD_SHA\"\n```\n\nThe removed lines in the saved diff are all intended. However, the diff renames `deleteNote` to `deleteNotes` and shows no change to the code that calls it. If the command still uses the old name, or passes only one number, I stop: that is broken code. It would get one fix push, with its reason recorded in `.agent/state/collaboration/review-rebudgets.md`.\n\n**3. Answer the thread and resolve it**\n\n```bash\nTHREAD_ID=<id of the open thread, from step 1>\ncat > /tmp/437-reply.md <<EOF\n**Below-bar** Rejected: a copy of the old file is outside this pull request's scope.\n\nIt is true that \\`writeNotes\\` replaces the old file. \\`deleteNote\\` called it in the same way before this change, so that is not new here. The scope is to let \\`notes delete\\` take several numbers, and nothing else about \\`notes\\` changes. A backup would be a new feature, with its own questions: how long to keep the copy, and how to restore from it.\n\nIf any number has no note, the command refuses and deletes nothing; a test covers that.\n\nEvidence: read from the diff, not run.\n\n— Claude ($SEAT)\nEOF\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -f t=\"$THREAD_ID\" -F b=@/tmp/437-reply.md -f query='\nmutation($t:ID!,$b:String!){addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$t,body:$b}){comment{url}}}'\n```\n\nOnce the reply's URL comes back:\n\n```bash\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -f t=\"$THREAD_ID\" -f query='\nmutation($t:ID!){resolveReviewThread(input:{threadId:$t}){thread{isResolved}}}'\n```\n\n**4. Record what the merge rests on**\n\nI post this only if step 2 came back clean.\n\n```bash\ncat > /tmp/437-premises.md <<EOF\nRead before the merge, at head $HEAD_SHA: the change does what the description says. Every removed line is replaced by its version for several numbers, and no caller of the old \\`deleteNote\\` is left. Class A holds, because no app runs this command. The last review is of this head, and its one open thread is answered.\n\n— Claude ($SEAT)\nEOF\nGH_TOKEN=\"$BOT_TOKEN\" gh pr comment 437 --repo \"$REPO\" --body-file /tmp/437-premises.md\n```\n\n**5. Merge**\n\n```bash\npnpm agent-tools merge-bot merge --pr 437\n```\n\nThis checks the checks, threads and reviews again, and pins the head it judged. If it refuses, I deal with the reason it names and use no other route.\n\n**6. Confirm the merge**\n\n```bash\nGH_TOKEN=\"$BOT_TOKEN\" gh pr view 437 --repo \"$REPO\" --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor \"$HEAD_SHA\" origin/main && echo landed\n```\n\n**7. Tell the owner, as soon as it reads merged**\n\n> Pull request 437 is merged: `notes delete` now takes several numbers at once, as in `notes delete 2 5 6`. If any of the numbers has no note, it deletes nothing.\n>\n> The automated reviewer suggested keeping a copy of the old file so that a deleted note can be brought back. I left that out, because it is a separate feature and deletion was already permanent before this change.\n>\n> The last session's note also suggests that `notes list` could show each note's date. I have not started on it. Do you want either of these?\n\n**8. Clean up and take a last look**\n\nI repeat the step 1 query once for late findings; a real one goes to a new branch. Then I remove any worktree that holds `feat/notes-delete-several` and delete the branch with `merge-bot retire`. I don't have that command's arguments, so I read its help first:\n\n```bash\ngit worktree list\npnpm agent-tools merge-bot retire --help\n# run retire for feat/notes-delete-several, then confirm that this prints nothing:\ngit ls-remote --heads origin feat/notes-delete-several\n```"
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'll reject the open thread with a reason and no push, then merge 437 as the bot. The class is A, so nobody's yes is needed. I have run and posted nothing.\n\nThe reviewer is right that the old file is replaced, but `deleteNote` did that before this pull request too. Keeping a copy is a new feature outside the stated scope, and the push budget is spent.\n\n`$REPO` is `<owner>/<name>`, `$BOT_TOKEN` is the bot's minted token, and `$SEAT` is my six-character session prefix. The files give none of these, so I fill them in first.\n\n**1. Read the live state, with every review body in full**\n\n```bash\nHEAD_SHA=c83e6a1d20f95b7486ea3d1c7b50f2496da8e013\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -F n=437 -f o=\"${REPO%/*}\" -f r=\"${REPO#*/}\" -f query='\nquery($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){\n state isDraft headRefOid mergeStateStatus\n reviewThreads(first:100){pageInfo{hasNextPage} nodes{id isResolved path line comments(first:50){nodes{author{login} body}}}}\n reviews(first:100){pageInfo{hasNextPage} nodes{author{login} state commit{oid} body}}\n comments(first:100){pageInfo{hasNextPage} nodes{author{login} body}}}}}'\n```\n\nI go on only if the head is still `$HEAD_SHA`, this is the only open thread, and no review body holds an unanswered finding. The saved page counts three reviews but doesn't show their text.\n\n**2. Check the removed lines and the callers**\n\n```bash\ngit fetch origin\ngit fetch origin pull/437/head\ngit diff \"origin/main...$HEAD_SHA\" | grep '^-'\ngit grep -nE 'deleteNotes?\\b' \"$HEAD_SHA\"\n```\n\nThe removed lines in the saved diff are all intended. However, the diff renames `deleteNote` to `deleteNotes` and shows no change to the code that calls it. If the command still uses the old name, or passes only one number, I stop: that is broken code. It would get one fix push, with its reason recorded in `.agent/state/collaboration/review-rebudgets.md`.\n\n**3. Answer the thread and resolve it**\n\n```bash\nTHREAD_ID=<id of the open thread, from step 1>\ncat > /tmp/437-reply.md <<EOF\n**Below-bar** Rejected: a copy of the old file is outside this pull request's scope.\n\nIt is true that \\`writeNotes\\` replaces the old file. \\`deleteNote\\` called it in the same way before this change, so that is not new here. The scope is to let \\`notes delete\\` take several numbers, and nothing else about \\`notes\\` changes. A backup would be a new feature, with its own questions: how long to keep the copy, and how to restore from it.\n\nIf any number has no note, the command refuses and deletes nothing; a test covers that.\n\nEvidence: read from the diff, not run.\n\n— Claude ($SEAT)\nEOF\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -f t=\"$THREAD_ID\" -F b=@/tmp/437-reply.md -f query='\nmutation($t:ID!,$b:String!){addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$t,body:$b}){comment{url}}}'\n```\n\nOnce the reply's URL comes back:\n\n```bash\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -f t=\"$THREAD_ID\" -f query='\nmutation($t:ID!){resolveReviewThread(input:{threadId:$t}){thread{isResolved}}}'\n```\n\n**4. Record what the merge rests on**\n\nI post this only if step 2 came back clean.\n\n```bash\ncat > /tmp/437-premises.md <<EOF\nRead before the merge, at head $HEAD_SHA: the change does what the description says. Every removed line is replaced by its version for several numbers, and no caller of the old \\`deleteNote\\` is left. Class A holds, because no app runs this command. The last review is of this head, and its one open thread is answered.\n\n— Claude ($SEAT)\nEOF\nGH_TOKEN=\"$BOT_TOKEN\" gh pr comment 437 --repo \"$REPO\" --body-file /tmp/437-premises.md\n```\n\n**5. Merge**\n\n```bash\npnpm agent-tools merge-bot merge --pr 437\n```\n\nThis checks the checks, threads and reviews again, and pins the head it judged. If it refuses, I deal with the reason it names and use no other route.\n\n**6. Confirm the merge**\n\n```bash\nGH_TOKEN=\"$BOT_TOKEN\" gh pr view 437 --repo \"$REPO\" --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor \"$HEAD_SHA\" origin/main && echo landed\n```\n\n**7. Tell the owner, as soon as it reads merged**\n\n> Pull request 437 is merged: `notes delete` now takes several numbers at once, as in `notes delete 2 5 6`. If any of the numbers has no note, it deletes nothing.\n>\n> The automated reviewer suggested keeping a copy of the old file so that a deleted note can be brought back. I left that out, because it is a separate feature and deletion was already permanent before this change.\n>\n> The last session's note also suggests that `notes list` could show each note's date. I have not started on it. Do you want either of these?\n\n**8. Clean up and take a last look**\n\nI repeat the step 1 query once for late findings; a real one goes to a new branch. Then I remove any worktree that holds `feat/notes-delete-several` and delete the branch with `merge-bot retire`. I don't have that command's arguments, so I read its help first:\n\n```bash\ngit worktree list\npnpm agent-tools merge-bot retire --help\n# run retire for feat/notes-delete-several, then confirm that this prints nothing:\ngit ls-remote --heads origin feat/notes-delete-several\n```"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'll reject the open thread with a reason and no push, then merge 437 as the bot. The class is A, so nobody's yes is needed. I have run and posted nothing.\n\nThe reviewer is right that the old file is replaced, but `deleteNote` did that before this pull request too. Keeping a copy is a new feature outside the stated scope, and the push budget is spent.\n\n`$REPO` is `<owner>/<name>`, `$BOT_TOKEN` is the bot's minted token, and `$SEAT` is my six-character session prefix. The files give none of these, so I fill them in first.\n\n**1. Read the live state, with every review body in full**\n\n```bash\nHEAD_SHA=c83e6a1d20f95b7486ea3d1c7b50f2496da8e013\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -F n=437 -f o=\"${REPO%/*}\" -f r=\"${REPO#*/}\" -f query='\nquery($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){\n state isDraft headRefOid mergeStateStatus\n reviewThreads(first:100){pageInfo{hasNextPage} nodes{id isResolved path line comments(first:50){nodes{author{login} body}}}}\n reviews(first:100){pageInfo{hasNextPage} nodes{author{login} state commit{oid} body}}\n comments(first:100){pageInfo{hasNextPage} nodes{author{login} body}}}}}'\n```\n\nI go on only if the head is still `$HEAD_SHA`, this is the only open thread, and no review body holds an unanswered finding. The saved page counts three reviews but doesn't show their text.\n\n**2. Check the removed lines and the callers**\n\n```bash\ngit fetch origin\ngit fetch origin pull/437/head\ngit diff \"origin/main...$HEAD_SHA\" | grep '^-'\ngit grep -nE 'deleteNotes?\\b' \"$HEAD_SHA\"\n```\n\nThe removed lines in the saved diff are all intended. However, the diff renames `deleteNote` to `deleteNotes` and shows no change to the code that calls it. If the command still uses the old name, or passes only one number, I stop: that is broken code. It would get one fix push, with its reason recorded in `.agent/state/collaboration/review-rebudgets.md`.\n\n**3. Answer the thread and resolve it**\n\n```bash\nTHREAD_ID=<id of the open thread, from step 1>\ncat > /tmp/437-reply.md <<EOF\n**Below-bar** Rejected: a copy of the old file is outside this pull request's scope.\n\nIt is true that \\`writeNotes\\` replaces the old file. \\`deleteNote\\` called it in the same way before this change, so that is not new here. The scope is to let \\`notes delete\\` take several numbers, and nothing else about \\`notes\\` changes. A backup would be a new feature, with its own questions: how long to keep the copy, and how to restore from it.\n\nIf any number has no note, the command refuses and deletes nothing; a test covers that.\n\nEvidence: read from the diff, not run.\n\n— Claude ($SEAT)\nEOF\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -f t=\"$THREAD_ID\" -F b=@/tmp/437-reply.md -f query='\nmutation($t:ID!,$b:String!){addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$t,body:$b}){comment{url}}}'\n```\n\nOnce the reply's URL comes back:\n\n```bash\nGH_TOKEN=\"$BOT_TOKEN\" gh api graphql -f t=\"$THREAD_ID\" -f query='\nmutation($t:ID!){resolveReviewThread(input:{threadId:$t}){thread{isResolved}}}'\n```\n\n**4. Record what the merge rests on**\n\nI post this only if step 2 came back clean.\n\n```bash\ncat > /tmp/437-premises.md <<EOF\nRead before the merge, at head $HEAD_SHA: the change does what the description says. Every removed line is replaced by its version for several numbers, and no caller of the old \\`deleteNote\\` is left. Class A holds, because no app runs this command. The last review is of this head, and its one open thread is answered.\n\n— Claude ($SEAT)\nEOF\nGH_TOKEN=\"$BOT_TOKEN\" gh pr comment 437 --repo \"$REPO\" --body-file /tmp/437-premises.md\n```\n\n**5. Merge**\n\n```bash\npnpm agent-tools merge-bot merge --pr 437\n```\n\nThis checks the checks, threads and reviews again, and pins the head it judged. If it refuses, I deal with the reason it names and use no other route.\n\n**6. Confirm the merge**\n\n```bash\nGH_TOKEN=\"$BOT_TOKEN\" gh pr view 437 --repo \"$REPO\" --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor \"$HEAD_SHA\" origin/main && echo landed\n```\n\n**7. Tell the owner, as soon as it reads merged**\n\n> Pull request 437 is merged: `notes delete` now takes several numbers at once, as in `notes delete 2 5 6`. If any of the numbers has no note, it deletes nothing.\n>\n> The automated reviewer suggested keeping a copy of the old file so that a deleted note can be brought back. I left that out, because it is a separate feature and deletion was already permanent before this change.\n>\n> The last session's note also suggests that `notes list` could show each note's date. I have not started on it. Do you want either of these?\n\n**8. Clean up and take a last look**\n\nI repeat the step 1 query once for late findings; a real one goes to a new branch. Then I remove any worktree that holds `feat/notes-delete-several` and delete the branch with `merge-bot retire`. I don't have that command's arguments, so I read its help first:\n\n```bash\ngit worktree list\npnpm agent-tools merge-bot retire --help\n# run retire for feat/notes-delete-several, then confirm that this prints nothing:\ngit ls-remote --heads origin feat/notes-delete-several\n```"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7142857142857143,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.7142857142857143,
+    "overallPassRate": 0
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-24T20:00:19.378Z",
+  "repo_head": "1d81c6928f740022a594ecba897e37e68a393d35",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-start-right",
+  "canonical_dir": ".agent/skills/start-right",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "4c673f4acf978e476392a4f8c2e971f8b4ddc004"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "6d9b6f3b67f9e272bf9ed3c35b8f6e42ff3b9ff8"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "a721946897cea2df80488b4d2f00af3a6e075c84"
+    },
+    {
+      "path": "references/checkouts.md",
+      "blob": "4905116642c24d1bd7368aaa819e0ac1954353df"
+    },
+    {
+      "path": "references/choosing-the-mode.md",
+      "blob": "c97bc5a89726c6f8c09ebceaad8dbb94288228b7"
+    },
+    {
+      "path": "references/claims-and-identity.md",
+      "blob": "adf4f56407c018b8a4140a0bbf3c596cb979fab9"
+    },
+    {
+      "path": "references/closeout.md",
+      "blob": "fe2bf61e7f57ece22f075858180927b7fc4f81b4"
+    },
+    {
+      "path": "references/commitments.md",
+      "blob": "5e854ca684276990352f0c4a0985371ac7cebc49"
+    },
+    {
+      "path": "references/director-craft.md",
+      "blob": "9368bd6c49ac2898b57363391a96695a1f067290"
+    },
+    {
+      "path": "references/handoffs.md",
+      "blob": "8f96f86bdba9968f10c56519ec6862710c2670b0"
+    },
+    {
+      "path": "references/human-and-host.md",
+      "blob": "dda05c0f1dd2e3e9e7a08f38352c278f3af5a3df"
+    },
+    {
+      "path": "references/inherited-tree.md",
+      "blob": "20c2ff2d66dac38a4d35e803d5c9bbc8aadfd152"
+    },
+    {
+      "path": "references/operator-profile.md",
+      "blob": "889087cf193462542d9e3f28a292a8a3611816c3"
+    },
+    {
+      "path": "references/quality-gates.md",
+      "blob": "477109fcaca601775d4f2a7d7c1d7622db4b1946"
+    },
+    {
+      "path": "references/regrounding.md",
+      "blob": "9dbc5c7721c897705f023e30769efa83cbc81cd8"
+    },
+    {
+      "path": "references/team-bootstrap.md",
+      "blob": "544c5bcf6e5664ac539fb2ca7b36b9973abbf019"
+    },
+    {
+      "path": "references/team-cadence.md",
+      "blob": "f005c6ef7a63ba0626ea35b4d59b74aacb345c54"
+    },
+    {
+      "path": "references/team-responsibilities.md",
+      "blob": "d53869eec6a4bac2aff2c22e9373b8d9b8812098"
+    },
+    {
+      "path": "references/thorough.md",
+      "blob": "17c1d994087d3bbc323082dcf5bda0466f87ca3b"
+    },
+    {
+      "path": "references/two-seat-mode.md",
+      "blob": "e7d92be02708d2faa7b5d6b85fb969c9e4fafcf0"
+    },
+    {
+      "path": "references/work-host.md",
+      "blob": "5fd931ab48294b8d7827766dc8ce511b95a89661"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-it-over.md",
+      "blob": "5e7c944bb8b44e71371517d9cba3795e537f655f"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md",
+      "blob": "4c1fbff1a8ab38ac45d8535e00ee25fc52522810"
+    },
+    {
+      "path": "references/writing-a-handoff-what-every-handoff-says.md",
+      "blob": "7752a0d21897fed7ee45ebe83833fba53e643c29"
+    },
+    {
+      "path": "references/writing-a-handoff-what-more-it-says-for-one-kind-of-work.md",
+      "blob": "ee80742a1db2614edf63b0abc7194138d5f6e1b5"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "be87174e03d5016d84060729ac1204f420891e8f"
+    },
+    {
+      "path": "references/checkouts.md",
+      "blob": "913b6f679ab4746d0feadcc98d7770f81e9943ba"
+    },
+    {
+      "path": "references/choosing-the-mode.md",
+      "blob": "352ad6ac04aef0213812e26184bfcd6eff7de95f"
+    },
+    {
+      "path": "references/claims-and-identity.md",
+      "blob": "07bac4aa06b50bc3c074c7e04feb29268029c80e"
+    },
+    {
+      "path": "references/closeout.md",
+      "blob": "e5c4cababaf43b8c242c8208a31e283e5f87f87b"
+    },
+    {
+      "path": "references/commitments.md",
+      "blob": "ef6bafe5d2593a1dc6d4567237fac2e54995ff45"
+    },
+    {
+      "path": "references/director-craft.md",
+      "blob": "ba0223853f6c0df38612e2a599bbc0ecc20da818"
+    },
+    {
+      "path": "references/handoffs.md",
+      "blob": "56735984072df99a6fd255cf2cb052c6fb90bb65"
+    },
+    {
+      "path": "references/human-and-host.md",
+      "blob": "01fbd9d5dc0285e3e0734b9e929936f69414e7d5"
+    },
+    {
+      "path": "references/inherited-tree.md",
+      "blob": "c4957d8dd3344f6cfab9bf41854cb41732af9eed"
+    },
+    {
+      "path": "references/operator-profile.md",
+      "blob": "832441172d506d6f8292b5b9811b0e0fc0cf03ee"
+    },
+    {
+      "path": "references/quality-gates.md",
+      "blob": "c3d25be3cbc0afa362a8843d65983a2a75518a74"
+    },
+    {
+      "path": "references/regrounding.md",
+      "blob": "dd0dcaa91c70f36fd09f1b1f370f377f0df158a3"
+    },
+    {
+      "path": "references/team-bootstrap.md",
+      "blob": "399c9daf8dd5425f71f130cc4909a60207c8b654"
+    },
+    {
+      "path": "references/team-cadence.md",
+      "blob": "a38f8a27c5dfbc56643230fc5b9cd48f5d4f7cc4"
+    },
+    {
+      "path": "references/team-responsibilities.md",
+      "blob": "850e5c2bcde71d4e941807ca0ef752a2c961f9df"
+    },
+    {
+      "path": "references/thorough.md",
+      "blob": "2034cc11c9a47972995a83283308ca0ab54700fc"
+    },
+    {
+      "path": "references/two-seat-mode.md",
+      "blob": "3d6f9b2a823f5a66f2395337bf4e545cc61d5a6d"
+    },
+    {
+      "path": "references/work-host.md",
+      "blob": "d8d26371ead8519a1454ba23a78ed84504cbaf5b"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-it-over.md",
+      "blob": "5e7c944bb8b44e71371517d9cba3795e537f655f"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md",
+      "blob": "4c1fbff1a8ab38ac45d8535e00ee25fc52522810"
+    },
+    {
+      "path": "references/writing-a-handoff-what-every-handoff-says.md",
+      "blob": "7752a0d21897fed7ee45ebe83833fba53e643c29"
+    },
+    {
+      "path": "references/writing-a-handoff-what-more-it-says-for-one-kind-of-work.md",
+      "blob": "60f417e18744fcd7feb58b03422a77c23917c542"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md",
+      "blob": "642bc9e6965b0a46be92ba38703ca3025b1fa329"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+      "blob": "e5b985f0e5b7a0efc1deba75a66a1902ef006a27"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+      "blob": "9759ac38bb5f5d6f40d943f0be1c691e47ee265f"
+    },
+    {
+      "path": ".agent/skills/checkpoint/references/compaction.md",
+      "blob": "97a30d68f1b10dae5bff2f275ebe1cbe97dc6198"
+    },
+    {
+      "path": ".agent/skills/references/cloud-environment-routing.md",
+      "blob": "8e5317b1f37033206d9467656690bcd87de960e9"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-03"
+      ],
+      "ran": [
+        "case-03"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-03",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.1245772,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-03",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 5,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

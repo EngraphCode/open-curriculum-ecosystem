@@ -1,0 +1,21 @@
+# Add `assessmentRoute` and `resitGuidance` to the bulk unit schema
+
+The December bulk download schema has two new GCSE fields on units. Our unit schema is strict, so it rejects any unit that carries a field it doesn't know.
+
+## What changed
+
+- `assessmentRoute`: optional object with `routeSlug`, `routeTitle` and an optional `firstExamYear`. It has its own strict schema, `assessmentRouteSchema`.
+- `resitGuidance`: optional string, which can be `null`.
+
+Both are added in `schema-templates-part3.ts`. `bulk-schemas.ts` is regenerated from it.
+
+## How it was checked
+
+- `pnpm --filter @oaknational/sdk-codegen generate:bulk` exits 0.
+- The two fields in the template match the unit definition in the downloaded `schema.json` (names, types, required and nullable), compared by reading.
+
+**Not yet checked against the December data.** `pnpm vocab-gen --dry-run` exits 0, but it reported `Files processed: 0`, so no units were parsed.
+
+## Before merging
+
+- [ ] Rerun `pnpm vocab-gen --dry-run` with the December files (downloaded 2026-12-07) in place. It should process all 32 files in `manifest.json`, with non-zero lesson and unit counts.

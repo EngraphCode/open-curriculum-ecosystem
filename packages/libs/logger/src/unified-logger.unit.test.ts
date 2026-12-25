@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { normalizeError } from './error-normalisation';
 import { correlationIdToTraceId } from './otel-format';
@@ -36,6 +36,7 @@ const resourceAttributes: ResourceAttributes = {
 
 const NO_ACTIVE_SPAN_CONTEXT = (): ActiveSpanContextSnapshot | undefined => undefined;
 const EMPTY_CONTEXT: LogContextInput = {};
+const FIXED_NOW = (): Date => new Date('2025-11-08T12:00:00.000Z');
 
 function createActiveSpanContextProvider(
   activeSpanContext: ActiveSpanContextSnapshot | undefined,
@@ -59,6 +60,7 @@ function createLogger(options?: {
     context,
     sinks,
     getActiveSpanContext: createActiveSpanContextProvider(activeSpanContext),
+    now: FIXED_NOW,
   });
 }
 
@@ -96,15 +98,6 @@ function expectRedactedLine(event: LogEvent): void {
 }
 
 describe('UnifiedLogger', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date('2025-11-08T12:00:00.000Z'));
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('locks the INFO JSON line output with a golden assertion', () => {
     const stdout = createCapturingSink();
     const logger = createLogger({
@@ -246,6 +239,7 @@ describe('UnifiedLogger', () => {
 
     const record = parseOtelLogRecord(stdout.events[0]?.line ?? '');
     expect(record.SeverityText).toBe('ERROR');
+    expect(record.Timestamp).toBe('2025-11-08T12:00:00.000Z');
     expect(record.Attributes).toMatchObject({
       app: 'parent',
       requestId: 'req-123',

@@ -174,10 +174,10 @@ Conditions that keep the policy honest:
      `pnpm exec tsx agent-tools/src/version-guard/prevent-accidental-major-version.ts <draft>`.
      Its path-safety contract only accepts files under the real git
      directory: resolve with `git rev-parse --absolute-git-dir` (in a linked
-     worktree `.git` is a file) and make the draft **intent-scoped** — a
+     worktree `.git` is a file) and make the draft **your own** — a
      shared fixed name races between agents on one worktree (the commit
-     skill's proven concurrency class) — e.g.
-     `"$(git rev-parse --absolute-git-dir)/COMMIT_MSG_<intent-id>"`.
+     skill, `worktree.md`) — e.g.
+     `"$(git rev-parse --absolute-git-dir)/COMMIT_MSG_<a name only you use>"`.
 
   4. **Pre-push secret scan** (`.husky/pre-push` runs gitleaks before
      transfer): scan **the outgoing commits only, before every push** —
@@ -186,10 +186,13 @@ Conditions that keep the policy honest:
      machine; only the pre-transfer scan can. The instrument mirrors the
      hook's own scope (pushed commits, not history — CI's `pnpm secrets:scan`
      reads the whole history as the comprehensive backstop):
-     `gitleaks detect --redact=100 --config .gitleaks.toml --source . --log-opts="--remerge-diff --text --no-color origin/<branch>..HEAD"`.
+     `gitleaks detect --redact=100 --ignore-gitleaks-allow --config .gitleaks.toml --source . --log-opts="--remerge-diff --text --no-color origin/<branch>..HEAD"`.
      Its exit code speaks of leaks alone, so read its log too: a line of level
      `ERR` means the scan did not finish, and nothing is pushed until it does
-     (first push of a branch: range from the default branch's ref on `origin`). That range covers
+     (first push of a branch: range from the default branch's ref on `origin`). It shows nothing of a
+     merge of three or more parents: `git rev-list --min-parents=3 origin/<branch>..HEAD` must exit 0
+     and print nothing. If it fails, nothing is pushed; if it names a merge, the branches are merged
+     again one at a time. The range `origin/<branch>..HEAD` covers
      the one push shape this policy authorises — the checked-out branch to its
      matching `origin` branch. A push naming anything else (a tag, another
      branch, multiple refs) is outside that shape: scan it with the repo's
@@ -360,7 +363,7 @@ under the fallback ruling above.
   hosts probed with `curl`, 20 returned a proxy 403; `github.com` and
   `raw.githubusercontent.com` answered. The fetch tool and `curl` disagree about the network,
   so probe hosts with `curl` in one command before concluding one is closed.
-- **A fresh cloud checkout has no claims registry (2026-11-07).** `commit-queue list` refuses
+- **A fresh cloud checkout has no claims registry (2026-11-07).** `claims status` refuses
   until `.agent/state/collaboration/active-claims.json` is seeded with the tool's own seed
   line. `claims open --area-kind` takes `files`, not `path`.
 - **The cloud stop hook asks for a push whenever commits are unpushed (2026-11-12)**, while the

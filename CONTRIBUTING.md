@@ -179,8 +179,8 @@ Before making changes, follow the install and verify steps in the
 
 1. **Node.js 24.x or 26.x**
 2. **pnpm**
-3. **git 2.36 or later**: the secret scans of commits use an option that
-   came with it.
+3. **git 2.41 or later**: the secret scans use options that came with it and
+   with earlier versions.
 4. **bash 5.2 or later**: the repository's bash scripts, the shellcheck
    installer among them, stop on an older bash with install advice. See the
    [setup guide](docs/engineering/setup.md#prerequisites).
@@ -322,6 +322,8 @@ one up, see [The merge bot](docs/engineering/merge-bot.md).
 
 ### 1. Create a Feature Branch
 
+An agent's session makes the branch in a linked worktree (`.agent/skills/set-up-worktree-lane/SKILL-CANONICAL.md`), never in the clone's primary checkout; a person in a clone of their own may switch there:
+
 ```bash
 git switch -c feat/your-feature-name
 # or
@@ -413,6 +415,10 @@ Then create a Pull Request on GitHub.
 ## Pull Request Guidelines
 
 ### Linear Issue and PR Title
+
+This section holds in Oak's repository. The Engraph fork uses no Linear issue: a
+pull request there says which plan it serves, or that it needs none, and its
+title starts with the conventional-commit type.
 
 For ordinary contributor-authored work, select or create the Linear issue before
 opening a pull request. Start the PR title with the exact, uppercase issue ID,

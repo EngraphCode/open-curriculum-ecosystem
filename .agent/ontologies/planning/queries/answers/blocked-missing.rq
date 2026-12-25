@@ -26,20 +26,43 @@ WHERE {
     FILTER NOT EXISTS { ?plan plan:whoGains/plan:empty false }
     BIND("no-who-gains" AS ?reason)
   } UNION {
-    # Its line upwards runs by `serves` and, through the criterion restored, by `restores`. The delivery
-    # plan whose slot it takes is not on it. An agreement has both its parts.
+    # Its line upwards runs by `serves` and, through the criterion restored, by `restores`.
+    # An agreement has both its parts. That of a delivery plan or a strategic plan on the line is enough.
     ?plan a plan:WorkPlan .
     FILTER NOT EXISTS {
-      ?plan (plan:serves|(plan:restores/^plan:hasCriterion))+/plan:agreed ?agreement .
+      VALUES ?tier { plan:DeliveryPlan plan:StrategicPlan }
+      ?plan (plan:serves|(plan:restores/^plan:hasCriterion))+ ?above .
+      ?above a ?tier ;
+        plan:agreed ?agreement .
       ?agreement plan:agreedAt ?at ;
         plan:agreedWhere ?where .
     }
-    # A line that ends at a thing we run, through a critical advisory, counts as agreed. Such a thing is
-    # a package URL or a web address, and never the address of a plan or of a part of one.
+    # That of an initiative is enough only for upkeep, where the line runs through a criterion restored: a
+    # new strategic plan waits for an agreement of its own. Both the plan that restores and the work plan
+    # are of a kind of upkeep: new work that serves a repair is none. A work plan that states no kind has
+    # that of its delivery plan, and with no kind there either it is new work, as in candidates.rq.
+    OPTIONAL { ?plan plan:workKind ?ownKind }
+    OPTIONAL { ?plan plan:serves/plan:workKind ?parentKind }
+    BIND(COALESCE(?ownKind, ?parentKind, plan:newWork) AS ?kind)
     FILTER NOT EXISTS {
-      ?plan (plan:serves|(plan:restores/^plan:hasCriterion))* ?advisory .
-      ?advisory plan:workKind plan:criticalAdvisory ;
-        plan:restores ?thing .
+      ?plan (plan:serves|(plan:restores/^plan:hasCriterion))* ?mending .
+      ?mending (plan:restores/^plan:hasCriterion)/(plan:serves|(plan:restores/^plan:hasCriterion))* ?initiative ;
+        plan:workKind ?mendingKind .
+      FILTER(?mendingKind IN (plan:criticalAdvisory, plan:bugFix, plan:maintenance))
+      FILTER(?kind IN (plan:criticalAdvisory, plan:bugFix, plan:maintenance))
+      ?initiative a plan:Initiative ;
+        plan:agreed ?agreement .
+      ?agreement plan:agreedAt ?at ;
+        plan:agreedWhere ?where .
+    }
+    # For upkeep, by the same two kinds, a line that ends at a thing in use counts as agreed. Such a thing
+    # is a package URL or a web address, and never the address of a plan or of a part of one.
+    FILTER NOT EXISTS {
+      ?plan (plan:serves|(plan:restores/^plan:hasCriterion))* ?upkeep .
+      ?upkeep plan:restores ?thing ;
+        plan:workKind ?upkeepKind .
+      FILTER(?upkeepKind IN (plan:criticalAdvisory, plan:bugFix, plan:maintenance))
+      FILTER(?kind IN (plan:criticalAdvisory, plan:bugFix, plan:maintenance))
       FILTER(isIRI(?thing))
       FILTER(REGEX(STR(?thing), "^(pkg:.|https?://.)"))
       FILTER(!REGEX(STR(?thing), "^https?://example[.]org/oce/planning/"))

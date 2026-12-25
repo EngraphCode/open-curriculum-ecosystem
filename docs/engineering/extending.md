@@ -19,7 +19,7 @@ MCP tools are generated from the OpenAPI schema — you do not write tool defini
 2. Run `pnpm sdk-codegen` — the generator in `packages/sdks/oak-sdk-codegen/code-generation/typegen/mcp-tools/` produces tool metadata, Zod validators, input/output types, and execution helpers
 3. The generated tools appear in `packages/sdks/oak-sdk-codegen/src/types/generated/api-schema/mcp-tools/`
 4. MCP servers automatically pick up the new tool from `MCP_TOOL_DESCRIPTORS`
-5. Run `pnpm build && pnpm test` to verify
+5. Commit and push: the hooks and CI build and test it (see [General Principles](#general-principles))
 
 **Key files**:
 
@@ -173,7 +173,7 @@ moment, not a defect — surface it to the owner rather than working around it.
 [ADR-127](../architecture/architectural-decisions/127-documentation-as-foundational-infrastructure.md)
 (docs-as-infrastructure; naming hierarchy),
 [ADR-129](../architecture/architectural-decisions/129-domain-specialist-capability-pattern.md)
-(domain specialist reviewer + skill + rule triplet),
+(domain specialist: an expert and the rule that calls it),
 [ADR-131](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md)
 (the capture → distil → graduate → enforce loop — new rules cite their ADR).
 
@@ -245,5 +245,5 @@ Regardless of what you are adding:
 - **Types flow from the schema** — Do not create ad-hoc types; derive from generated contracts
 - **Fail fast** — Validate inputs, return `Result<T, E>`, never silently ignore errors
 - **Document** — TSDoc on all public interfaces, update the workspace README, create ADRs for significant decisions
-- **Run quality gates** — `pnpm make` after changes, `pnpm check` before pushing
+- **Quality gates** — the commit and push hooks and CI run them. An agent never runs them by hand beside those.
 - **See [Build System](./build-system.md)** for the single source of truth on commands and gate ordering

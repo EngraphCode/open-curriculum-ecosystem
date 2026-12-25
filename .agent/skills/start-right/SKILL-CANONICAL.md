@@ -1,7 +1,7 @@
 ---
 name: start-right
 classification: active
-description: "Ground a session before it works: the reading order, the live state, then the case that applies. Use at every session start, solo or in a team, when a team re-grounds, and when resuming after a compaction or a handoff."
+description: "Ground a session before it works. Use at every session start, solo or in a team, when a team re-grounds, and when resuming after a compaction or a handoff."
 ---
 
 # Start Right
@@ -40,7 +40,9 @@ description: "Ground a session before it works: the reading order, the live stat
 6. **If they are away, raise no question card and run nothing that would prompt for permission**:
    either holds you until they are back. Record the question and send a push notification.
 7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
-   Silence is not a yes, and neither is a deadline that passes.
+   Silence is not a yes, and neither is a deadline that passes. If a card ends without their answer,
+   or something waits for them that no card holds, tell whoever keeps the project's list of what waits
+   for them, in the same step; if nobody keeps one, write it in your own record.
 8. **In a team with a coordinator, your questions go to the coordinator.** If the engineer directs
    you in your own session, follow them and tell the coordinator.
 9. **When they write, answer them before you do anything else**, and put the answer first. A
@@ -60,6 +62,11 @@ description: "Ground a session before it works: the reading order, the live stat
 15. **Write each message to them as if it were the only one they will read.** Start with the result,
     in plain words. Tell them at once of a mistake of yours, or of a change to something they
     approved.
+16. **Before you tell the engineer a count or a state of the work, open or test the thing in that
+    turn.** A hand-back is not the thing. Where you cannot check, say that you did not.
+17. **While they are editing a document, it is theirs.** Propose any edit that they did not ask for,
+    commit it only when they say so, and after an edit of yours tell them to reload before they go
+    on.
 
 ## Environment Classification
 
@@ -68,33 +75,28 @@ Before any command in this workflow, use the tri-state classification in
 that non-execution profile governs every command-bearing step below: retain all
 reading and static inspection, but skip package, build, test, hook, identity and
 repo-owned collaboration-CLI execution. Platform-native coordination remains
-available. Detector error is a stop, not a fall-through.
+available. Detector error is a stop, not a fall-through. On ChatGPT Work, also read
+[`work-host`](references/work-host.md).
 
 ## Where the rest is
 
-The core holds what every start does. Each case and each step's detail is a reference file.
-Read the one for the point you are at, in full, before acting at that point.
+The core holds what every start does. The table names the file for each case; the steps below name
+their own. Read the one for the point you are at, in full, before acting at that point.
 
 | Read | When |
 | --- | --- |
-| [`references/choosing-the-mode.md`](references/choosing-the-mode.md) | At step 4 of the reading order, with the claims reference, before recording a claim: the solo test and its three reads, what a solo seat does and does not do, and the two team modes |
-| [`references/commitments.md`](references/commitments.md) | After the reading order, before the first edit: the landing target and finish condition, the `/rename` suggestion, the work shape, session priority and the guiding questions |
-| [`references/operator-profile.md`](references/operator-profile.md) | At step 3 of the reading order, after the knowledge-loop surfaces: pulling, checking and reading the operator profile, and what its absence means |
-| [`references/claims-and-identity.md`](references/claims-and-identity.md) | At step 4 of the reading order, before registering an identity, opening a claim or writing any collaboration state: reading the queue, registering active areas, deriving the identity and running the preflight |
-| [`references/human-and-host.md`](references/human-and-host.md) | After step 6 of the reading order: resolving the collaborating human, and reading host health correctly for the platform |
-| [`references/checkouts.md`](references/checkouts.md) | In the primary checkout at session open and after each merge; on finding an uncommitted change there; in a fresh worktree or clone before any gate: install and build, the pinned shellcheck, the browser binaries, and seeding the collaboration state |
-| [`references/quality-gates.md`](references/quality-gates.md) | Before the first commit or push, and when a gate refuses: which hook runs which gate, the commands that cure a refusal, and the Practice health commands |
-| [`references/regrounding.md`](references/regrounding.md) | When resuming after a compaction or a handoff, and when opened with `continue <thread>`: the two legs of regrounding, what a carried command shape is worth, and the continuation pointer contract |
-| [`references/thorough.md`](references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, after the reading order and before any team routing: the thorough sequence and the commitments it adds |
-| [`references/work-host.md`](references/work-host.md) | When the environment classification selects ChatGPT Work: why that host runs no team session and what it does instead |
-| [`references/team-bootstrap.md`](references/team-bootstrap.md) | When a team is expected or another live seat is observable, before any source claim: the ordered first moves, the team-start report, and the singleton-lane and cycle-overlap rules |
-| [`references/two-seat-mode.md`](references/two-seat-mode.md) | When the team has exactly two active participants: what drops, what is kept and the state line |
-| [`references/inherited-tree.md`](references/inherited-tree.md) | When any team-start report names a working tree that is not clean, or a solo seat inherits one: electing one gate-runner, running the gates, the gate-state report and acting on it |
-| [`references/team-responsibilities.md`](references/team-responsibilities.md) | When a team chooses or changes who does what: the pressure, the team route and the session-local responsibilities |
-| [`references/director-craft.md`](references/director-craft.md) | When you hold the Director role, before you route: its method |
-| [`references/team-cadence.md`](references/team-cadence.md) | Once a team session is active, and whenever the work or the team's size changes: the trace to leave, the 120-second sweep and progress report, and dissolving a role |
-| [`references/closeout.md`](references/closeout.md) | Before leaving a session, solo or in a team: who runs `checkpoint` and `graduate`, the final heartbeat, claim disposition and the team-member closeout |
-| [`references/handoffs.md`](references/handoffs.md) | When the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands: the five steps, and the two moments |
+| [checkouts](references/checkouts.md) | In the primary checkout at session open and after each merge; on finding an uncommitted change there; in a fresh worktree or clone before any gate: install and build, the pinned shellcheck, the browser binaries, and seeding the collaboration state |
+| [quality-gates](references/quality-gates.md) | Before the first commit or push, and when a gate refuses: which hook runs which gate, the commands that cure a refusal, and the Practice health commands |
+| [regrounding](references/regrounding.md) | When resuming after a compaction or a handoff, and when opened with `continue <thread>`: the two legs of regrounding, what a carried command shape is worth, and the continuation pointer contract |
+| [thorough](references/thorough.md) | For high-risk, cross-workspace, architectural or planning-heavy work, after the reading order and before any team routing: the thorough sequence and the commitments it adds |
+| [team-bootstrap](references/team-bootstrap.md) | When a team is expected or another live seat is observable, before any source claim: the ordered first moves, the team-start report, and the singleton-lane and cycle-overlap rules |
+| [two-seat-mode](references/two-seat-mode.md) | When the team has exactly two active participants: what drops, what is kept and the state line |
+| [inherited-tree](references/inherited-tree.md) | When any team-start report names a working tree that is not clean, or a solo seat inherits one: electing one gate-runner, running the gates, the gate-state report and acting on it |
+| [team-responsibilities](references/team-responsibilities.md) | When a team chooses or changes who does what: the pressure, the team route and the session-local responsibilities |
+| [director-craft](references/director-craft.md) | When you are the Coordinator, before you route: the role's method |
+| [team-cadence](references/team-cadence.md) | Once a team session is active, and whenever the work or the team's size changes: the trace to leave, the 120-second sweep and progress report, and dissolving a role |
+| [closeout](references/closeout.md) | Before leaving a session, solo or in a team: who runs `checkpoint` and `graduate`, the final heartbeat, claim disposition and the team-member closeout |
+| [handoffs](references/handoffs.md) | When the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands: the five steps, and the two moments |
 
 ## Ground First (reading order)
 
@@ -103,68 +105,57 @@ run and there is an `origin`, first run `git fetch origin`. If the checkout is b
 branch (`git rev-list --count HEAD..origin/<default branch>`), read each tracked page that your
 own branch has not changed from there with `git show`, and the rest from disk.
 
-Ground with the proper instruments. Dumping a corpus into context (whole
-files, whole diffs) is unreadable at the altitude the work needs and forces
-compaction. Use the operations your platform provides: a bounded read at an
-offset, a content search, a file-pattern match, and a read-only explorer that
-returns a conclusion rather than the corpus. Make the plan visible before the
-first mutation. Edit files with the platform's native per-file editing
-operation or one plain command per shell call, never a compound heredoc.
+Beyond the files named below, find and read with the proper instruments: a bounded read, a
+content search, or a read-only explorer that returns a conclusion; never a corpus dumped into
+context. Make the plan visible before the first mutation. Edit files with the platform's native
+per-file editing operation or one plain command per shell call, never a compound heredoc.
 
 ### 1. Durable directives
 
 Read and internalise.
 
-1. @.agent/directives/AGENT.md — operational entry point and index
-2. @RULES_INDEX.md — canonical list of the `.agent/rules/*.md`
-   files
-3. @.agent/directives/principles.md — authoritative engineering principles
-4. @.agent/directives/tdd-as-design.md — foundational TDD definition: a test
-   describes a system state, product code is the path that guides the system
-   into it
-5. @.agent/directives/testing-strategy.md — test-type taxonomy and shape rules
-6. @.agent/directives/orientation.md — layering contract and authority order
-
-For Codex or any other platform that does not auto-load canonical
-rules, read every canonical `.agent/rules/*.md` file listed in
-`RULES_INDEX.md` before substantive work.
+1. @.agent/directives/AGENT.md
+2. @RULES_INDEX.md
+3. @.agent/directives/principles.md
+4. @.agent/directives/tdd-as-design.md
+5. @.agent/directives/testing-strategy.md
+6. @.agent/directives/orientation.md
 
 ### 2. ADRs for the workstream
 
-Open any ADR whose slug matches your current workstream from
-the host's ADR index (the decision-record directory under `docs/architecture/`); the
-Cardinal Rule's records (ADR-029, ADR-030, ADR-031) apply to any work that touches a
-generated type or schema.
+Open every ADR that matches your work, as `AGENT.md` says; for a generated type or schema,
+ADR-029, ADR-030 and ADR-031.
 
 ### 3. Knowledge-loop surfaces (active memory)
 
-- @.agent/memory/active/distilled.md — refined cross-session lessons
-- @.agent/memory/active/field-notes.md — current session observations
-- @.agent/memory/active/patterns/README.md — the pattern index (passive
-  guidance needs an active layer to fire under context pressure; check it
-  at tripwire-design time)
-- Your own platform's per-user memory and session logs. Scan the
-  surface for the platform you are running on:
-  - Claude Code: `~/.claude/projects/<project>/memory/`
-  - Codex: `~/.codex/memories/`, `~/.codex/history.jsonl`
+- @.agent/memory/active/distilled.md
+- @.agent/memory/active/field-notes.md
+- `.agent/memory/active/patterns/README.md`, the pattern index, when you design a tripwire
+- Your own platform's per-user memory and session logs, where it keeps any
+  (`per-user-memory-is-a-buffer` gives the paths; on Codex also `~/.codex/history.jsonl`).
+
+The operator profile, if this machine has one: [operator-profile](references/operator-profile.md)
+says how it is pulled, checked and read. If there is none, say nothing of it.
 
 ### 4. Live state (operational memory) — authority order
 
-Read in order; stop at whichever answers your next-step question:
+Read all of them, in this order:
 
-1. @.agent/memory/operational/repo-continuity.md — canonical continuity contract
-2. @.agent/memory/operational/threads/README.md — thread convention + identity discipline (PDR-027)
-3. `.agent/memory/operational/threads/<slug>.next-session.md` — the thread record for any thread the session will touch (carries identity, next-session landing, _and lane state_)
-4. `.agent/state/collaboration/active-claims.json` — active-claims
-   registry (the advisory commit queue is machine-local per-intent
-   state; read it with `pnpm agent-tools:commit-queue -- list`)
-5. `.agent/state/collaboration/shared-comms-log.md` — generated recent
-   free-form collaboration context
-6. `.agent/state/collaboration/conversations/*.json` — open decision
-   threads, sidebars, joint decisions, unresolved decision requests, and
-   evidence obligations for the touched thread or area
-7. `.agent/state/collaboration/escalations/*.json` — active owner-facing
-   escalation cases for the touched thread or area
+1. @.agent/memory/operational/repo-continuity.md
+2. @.agent/memory/operational/threads/README.md
+3. `.agent/memory/operational/threads/<slug>.next-session.md`, for any thread the session will touch
+4. `.agent/state/collaboration/active-claims.json`
+5. `.agent/state/collaboration/shared-comms-log.md`
+6. `.agent/state/collaboration/conversations/*.json`, those open for your thread or area
+7. `.agent/state/collaboration/escalations/*.json`, those open for your thread or area
+
+Then read [choosing-the-mode](references/choosing-the-mode.md), solo or team: the solo test has
+three reads of the claims and the comms. Before you register an identity, open a claim or write any
+collaboration state, now or later in the session, read
+[claims-and-identity](references/claims-and-identity.md).
+
+When you take over from another session, read what the human engineer wrote in the last day, in their
+own messages and not only in the handover, before you propose anything to them.
 
 ### 5. Active plans
 
@@ -177,28 +168,20 @@ git status --short
 git log --oneline --decorate -5
 ```
 
-## Non-Negotiable Foundation
+### 7. Before the first edit
 
-The foundation is the reading order above, read in full.
+Read [commitments](references/commitments.md) and tell the human engineer your landing target and
+what will show that the session is finished. Read [human-and-host](references/human-and-host.md):
+who the human is, and whether the host is healthy.
+
+In any plan that is not trivial, put points at which the session reads the directives of step 1
+again.
+
+If `.agent/practice-core/incoming/` holds any file but `.gitkeep`, tell the human engineer.
 
 Before authoring any work-slicing, plan step, or PR, read
 `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`
 (practice-core decision records): round budgets bind at authoring time.
-
-If a session has a controller, they must not assign implementation work
-to a specific agent until that agent has either reported their foundation complete or
-named the blocker preventing completion.
-
-## Apply and Report
-
-Put re-grounding checkpoints in any plan that is not trivial, so the session re-reads the
-foundation files and recommits to them.
-
-## Practice Box
-
-Check `.agent/practice-core/incoming/` for practice-core files. If
-present, alert the user — incoming material may carry learnings from
-another repo. Full integration happens during the `graduate` skill.
 
 ## Failure Handling
 
@@ -206,7 +189,8 @@ If a file this workflow names is missing, refused or unreadable, report its exac
 the rest and carry on. If you cannot run a procedure you were asked for by name, say so first,
 and never give a conclusion of your own as its result.
 
-In a team, if a member cannot complete this foundation, stop that
-agent's assignment and route the blocker through comms. If the controller and a
-team member disagree about responsibility boundaries, open a focused sidebar or
-decision thread rather than widening source ownership silently.
+In a team, the controller gives an agent no implementation work until it has reported the reading
+order above (its foundation) complete. An agent that still cannot complete it, after reporting any
+unreadable file as above, stops, and says through comms what blocks it. If the controller and a team
+member disagree about responsibility boundaries, open a focused sidebar or decision thread rather
+than widening source ownership silently.

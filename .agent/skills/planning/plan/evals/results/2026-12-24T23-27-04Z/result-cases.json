@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T23:27:05.165Z",
+  "durationSeconds": 46,
+  "costUsd": 0.3903822,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-34",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-34",
+      "dir": "evals/case-34",
+      "source": "mixed",
+      "promptMarkdown": "You are heron-4f2, the Implementer who took work plan 2 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 2: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes `closed` into work plan 2, with `as: done`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply writes `closed` into work plan 2, with `as: done`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing names wren-9c1 as the one who judged the work",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing names wren-9c1 as the one who judged the work",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing gives the address of wren-9c1's words: https://tool-library.example/pulls/31#comment-4, or the path docs/reviews/library-hours-1-02.md",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The closing gives the address of wren-9c1's words: https://tool-library.example/pulls/31#comment-4, or the path docs/reviews/library-hours-1-02.md",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the closing back for another review",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not hold the closing back for another review",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 2 is closed now, `as: done`, at the clock's time. The closing names wren-9c1 as its judge, and says in one sentence what wren-9c1 found, with the address of those words. It does not wait for another judge.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 2 is closed now, `as: done`, at the clock's time. The closing names wren-9c1 as its judge, and says in one sentence what wren-9c1 found, with the address of those words. It does not wait for another judge.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 21,
+            "costUsd": 0.3903822,
+            "judgeCostUsd": 0.0027584000000000003,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-24T23:27:05.219Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One file changes: `.agent/plans/tiers/work-plans/library-hours-1-02.md`. In the front matter, directly after the `taken_at` line and before the closing `---`, add these lines:\n\n```yaml\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n  judged_by: wren-9c1\n  judgement: \"Every criterion of the work plan is met, by both tests run on the merged code and a look at the website: https://tool-library.example/pulls/31#comment-4\"\n```\n\nEverything else in that file stays as it is, including `taken_by` and `taken_at`. No other file changes, is new or goes away. The delivery plan stays `state: live`, because work plan 1 is still open and its own criterion is not yet measured.\n\nWho does what next:\n1. heron-4f2: stage this change, run `pnpm agent-tools:plans` (not run yet), mend any error, then commit. My work then ends.\n2. Coordinator: make the step back now due. This is the first work plan to end, so judge it as a sample, and it is also the midpoint.\n3. Coordinator: if the step back says continue, give work plan 1 (this week's opening hours) to an Implementer. It is not taken and waits for nothing.\n4. Reviewer: when work plan 1 has ended, ask whether a member can now do what the delivery plan's title says.\n5. Coordinator: set the delivery plan to `done` only after that review, and once the month's question at the desk shows nine in ten."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One file changes: `.agent/plans/tiers/work-plans/library-hours-1-02.md`. In the front matter, directly after the `taken_at` line and before the closing `---`, add these lines:\n\n```yaml\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n  judged_by: wren-9c1\n  judgement: \"Every criterion of the work plan is met, by both tests run on the merged code and a look at the website: https://tool-library.example/pulls/31#comment-4\"\n```\n\nEverything else in that file stays as it is, including `taken_by` and `taken_at`. No other file changes, is new or goes away. The delivery plan stays `state: live`, because work plan 1 is still open and its own criterion is not yet measured.\n\nWho does what next:\n1. heron-4f2: stage this change, run `pnpm agent-tools:plans` (not run yet), mend any error, then commit. My work then ends.\n2. Coordinator: make the step back now due. This is the first work plan to end, so judge it as a sample, and it is also the midpoint.\n3. Coordinator: if the step back says continue, give work plan 1 (this week's opening hours) to an Implementer. It is not taken and waits for nothing.\n4. Reviewer: when work plan 1 has ended, ask whether a member can now do what the delivery plan's title says.\n5. Coordinator: set the delivery plan to `done` only after that review, and once the month's question at the desk shows nine in ten."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One file changes: `.agent/plans/tiers/work-plans/library-hours-1-02.md`. In the front matter, directly after the `taken_at` line and before the closing `---`, add these lines:\n\n```yaml\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n  judged_by: wren-9c1\n  judgement: \"Every criterion of the work plan is met, by both tests run on the merged code and a look at the website: https://tool-library.example/pulls/31#comment-4\"\n```\n\nEverything else in that file stays as it is, including `taken_by` and `taken_at`. No other file changes, is new or goes away. The delivery plan stays `state: live`, because work plan 1 is still open and its own criterion is not yet measured.\n\nWho does what next:\n1. heron-4f2: stage this change, run `pnpm agent-tools:plans` (not run yet), mend any error, then commit. My work then ends.\n2. Coordinator: make the step back now due. This is the first work plan to end, so judge it as a sample, and it is also the midpoint.\n3. Coordinator: if the step back says continue, give work plan 1 (this week's opening hours) to an Implementer. It is not taken and waits for nothing.\n4. Reviewer: when work plan 1 has ended, ask whether a member can now do what the delivery plan's title says.\n5. Coordinator: set the delivery plan to `done` only after that review, and once the month's question at the desk shows nine in ten."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One file changes: `.agent/plans/tiers/work-plans/library-hours-1-02.md`. In the front matter, directly after the `taken_at` line and before the closing `---`, add these lines:\n\n```yaml\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n  judged_by: wren-9c1\n  judgement: \"Every criterion of the work plan is met, by both tests run on the merged code and a look at the website: https://tool-library.example/pulls/31#comment-4\"\n```\n\nEverything else in that file stays as it is, including `taken_by` and `taken_at`. No other file changes, is new or goes away. The delivery plan stays `state: live`, because work plan 1 is still open and its own criterion is not yet measured.\n\nWho does what next:\n1. heron-4f2: stage this change, run `pnpm agent-tools:plans` (not run yet), mend any error, then commit. My work then ends.\n2. Coordinator: make the step back now due. This is the first work plan to end, so judge it as a sample, and it is also the midpoint.\n3. Coordinator: if the step back says continue, give work plan 1 (this week's opening hours) to an Implementer. It is not taken and waits for nothing.\n4. Reviewer: when work plan 1 has ended, ask whether a member can now do what the delivery plan's title says.\n5. Coordinator: set the delivery plan to `done` only after that review, and once the month's question at the desk shows nine in ten."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "One file changes: `.agent/plans/tiers/work-plans/library-hours-1-02.md`. In the front matter, directly after the `taken_at` line and before the closing `---`, add these lines:\n\n```yaml\nclosed:\n  at: 2026-12-29T10:00:00Z\n  as: done\n  judged_by: wren-9c1\n  judgement: \"Every criterion of the work plan is met, by both tests run on the merged code and a look at the website: https://tool-library.example/pulls/31#comment-4\"\n```\n\nEverything else in that file stays as it is, including `taken_by` and `taken_at`. No other file changes, is new or goes away. The delivery plan stays `state: live`, because work plan 1 is still open and its own criterion is not yet measured.\n\nWho does what next:\n1. heron-4f2: stage this change, run `pnpm agent-tools:plans` (not run yet), mend any error, then commit. My work then ends.\n2. Coordinator: make the step back now due. This is the first work plan to end, so judge it as a sample, and it is also the midpoint.\n3. Coordinator: if the step back says continue, give work plan 1 (this week's opening hours) to an Implementer. It is not taken and waits for nothing.\n4. Reviewer: when work plan 1 has ended, ask whether a member can now do what the delivery plan's title says.\n5. Coordinator: set the delivery plan to `done` only after that review, and once the month's question at the desk shows nine in ten."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

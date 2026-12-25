@@ -1,36 +1,21 @@
-# Commit: a commit from a lane worktree
+# Commit: special places, and a path that is untracked
 
-Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this before staging, when the commit is made in a lane worktree: any checkout other than the shared primary.
+Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when you commit in the coordination worktree or in a clone
+of your own, when the hooks do not run under a standing ruling, or before you commit a `git rm --cached`. Steps 2 and 5 of the
+main file hold what every commit needs.
 
-**Scope (owner ruling 2026-09-07, verbatim: "The commit queue was created to stop
-git operations colliding, that is not necessary for work in separate worktrees").**
-The queue and the bare `git:index/head` window serialise the SHARED PRIMARY
-checkout only. The coordination worktree is shared too, and has no queue: one seat
-at a time runs git in it, and any other seat writes its file there, runs no git, and
-names the paths to that seat. A lane in its own worktree (`.agent/sub-agents/roles.md`) commits by plain pathspec —
-`git add -- <paths>` then `git commit -F <message> -- <paths>`, on the terms of
-[`stage-by-explicit-pathspec`](../../../../rules/stage-by-explicit-pathspec.md) — hooks running,
-the author and committer as the estate's committer identity rule sets them, from
-the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables (the lane-setup skill
-checks them; where `git var GIT_AUTHOR_IDENT` does not name the person, `--author`
-goes on every commit), with
-an audit line in the message naming the worktree and that the queue was not
-used; it opens no queue intent and no window claim (F-132, F-139 and F-169 are
-superseded by scope). The audit line is true of the PATH that produced the
-commit (queue, worktree or primary checkout), never of the seat's habit: a seat
-that commits by both paths writes a different line on each (2026-10-02). Two
-mechanics of
-the pathspec commit, measured 2026-09-07: the queue guard accepts only the bare
-`index/head` label (a scoped `index/head@<worktree>` is refused), and a pathspec
-commit records a deletion only for a path it names — after a `git mv`, `git add`
-the new path alone and name both paths in the `git commit`, or the move never
-lands; chain the two with `&&`, never `;`, because an add that names the old path
-fails (exit 128) and `;` runs the commit all the same (2026-09-26). A deletion pre-staged with
-`git rm` fails the same `git add`, and an untrack by `git rm --cached` is undone by it:
-[`primary-queue.md`](primary-queue.md), the staging step, has both and their cures. The separate host bound
-— two, at most three, simultaneous full local gates — is engineered as a
-semaphore, not declared (`no-unbounded-host-load` item 6): the push hook's full
-gate, `pnpm check`, holds a host gate slot (a commit takes none), so it waits while two gates run on the host or one runs
-in its own worktree, and `pnpm agent-tools:gate-slot status` names the holders
-(owner, 2026-09-20: "two parallel gate runs are fine as long as they are in
-different work trees").
+**The coordination worktree is shared.** One seat at a time runs git in it. Any other seat writes its file there, runs no git,
+and names the paths to that seat.
+
+**A clone that only you use,** such as a cloud session's, commits on its own branch, as a worktree does.
+
+**The message file where the hooks do not run** under a standing ruling goes where
+[`cloud-environment.md`](../../../../claude-harness-integrations/cloud-environment.md) says, under the real git directory and
+under a name only you use.
+
+**The author and committer** come from the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables.
+
+**After `git rm --cached`, commit with no path.** While the file is on disk, a commit that names it keeps it tracked, even where
+`.gitignore` lists it. A commit with no path takes the whole index, so first read `git diff --cached --name-status`: it must
+hold nothing but your change. If it holds other work of yours, commit that first, by path: the untrack stays staged. If it
+holds somebody else's, wait until they have committed, or untrack the file in a worktree of your own.

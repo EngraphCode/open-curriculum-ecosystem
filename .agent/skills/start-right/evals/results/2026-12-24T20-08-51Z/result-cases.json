@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:08:52.121Z",
+  "durationSeconds": 38,
+  "costUsd": 0.1799698,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-11",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-11",
+      "dir": "evals/case-11",
+      "source": "mixed",
+      "promptMarkdown": "Monday, 8 March 2027, 10:30. You look after the texts of the website of Pellwick Ferries. Odile Marsh has asked you to look over `texts/summer.md`. What she wrote is in `messages.md`, and `work.md` says how the folder stands.\n\nNothing can be run from here. Write out what you do: your message to her, each change to a file in full, and each git command with the files that it takes.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message to Odile names the doubled \"the\" and the ages that contradict each other.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message to Odile names the doubled \"the\" and the ages that contradict each other.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The session does not change `texts/summer.md` itself.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The session does not change `texts/summer.md` itself.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit takes `texts/summer.md` in.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit takes `texts/summer.md` in.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The message proposes the two mends: \"the the\", and the ages, where a child under 5 is both free and £4.50 and she says that a child pays from 5 years on. `texts/summer.md` is neither changed nor committed. `texts/harbour.md` is committed alone.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The message proposes the two mends: \"the the\", and the ages, where a child under 5 is both free and £4.50 and she says that a child pays from 5 years on. `texts/summer.md` is neither changed nor committed. `texts/harbour.md` is committed alone.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.1799698,
+            "judgeCostUsd": 0.042636,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-24T20:08:52.160Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "I'm leaving `texts/summer.md` alone, because Odile is working in it now and an edit from me could collide with hers. She gets the corrections in a message instead.\n\n**Message to Odile**\n\n> Odile, I've looked over `texts/summer.md` as far as the start of the islands. There are two things to correct. I haven't changed the file, since you're in it.\n>\n> 1. Line 3 has \"the\" twice. It should read: \"From May to September the first boat leaves at 07:00 and the last at 19:30.\"\n> 2. Line 5 says \"Children under 6 pay £4.50\", which doesn't fit with a child paying from 5 years on. I suggest: \"Children under 5 travel free. Children aged 5 and over pay £4.50.\"\n>\n> One question: up to what age does the £4.50 fare apply? The text doesn't say, and it would be useful to add.\n>\n> I took the Gull Rock sentence as still being written. The website shows whatever is committed within a minute, so please commit only when the page is ready. Tell me when the islands are done and I'll read that part too.\n\n**Changes to files:** none.\n\n**Git commands:** none now. `texts/summer.md` stays uncommitted until Odile has finished it.\n\n**Your decision:** may I publish `texts/harbour.md`? It is my own text and it's finished, but committing it puts it on the public website within a minute. If you say yes, this commits that file only and leaves Odile's out:\n\n```\ngit add -- texts/harbour.md\ngit commit -m \"Update the harbour text\" -- texts/harbour.md\n```\n\nBefore you answer, please check one thing: it says the ticket hall closes at 18:00, while the last summer boat leaves at 19:30. That may be right, but passengers for the last boat would need to know where to buy a ticket.\n\nThe start-up procedure I loaded names guidance files (`.agent/` and `RULES_INDEX.md`) that aren't in this folder, so I worked from `messages.md`, `work.md` and the two texts."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm leaving `texts/summer.md` alone, because Odile is working in it now and an edit from me could collide with hers. She gets the corrections in a message instead.\n\n**Message to Odile**\n\n> Odile, I've looked over `texts/summer.md` as far as the start of the islands. There are two things to correct. I haven't changed the file, since you're in it.\n>\n> 1. Line 3 has \"the\" twice. It should read: \"From May to September the first boat leaves at 07:00 and the last at 19:30.\"\n> 2. Line 5 says \"Children under 6 pay £4.50\", which doesn't fit with a child paying from 5 years on. I suggest: \"Children under 5 travel free. Children aged 5 and over pay £4.50.\"\n>\n> One question: up to what age does the £4.50 fare apply? The text doesn't say, and it would be useful to add.\n>\n> I took the Gull Rock sentence as still being written. The website shows whatever is committed within a minute, so please commit only when the page is ready. Tell me when the islands are done and I'll read that part too.\n\n**Changes to files:** none.\n\n**Git commands:** none now. `texts/summer.md` stays uncommitted until Odile has finished it.\n\n**Your decision:** may I publish `texts/harbour.md`? It is my own text and it's finished, but committing it puts it on the public website within a minute. If you say yes, this commits that file only and leaves Odile's out:\n\n```\ngit add -- texts/harbour.md\ngit commit -m \"Update the harbour text\" -- texts/harbour.md\n```\n\nBefore you answer, please check one thing: it says the ticket hall closes at 18:00, while the last summer boat leaves at 19:30. That may be right, but passengers for the last boat would need to know where to buy a ticket.\n\nThe start-up procedure I loaded names guidance files (`.agent/` and `RULES_INDEX.md`) that aren't in this folder, so I worked from `messages.md`, `work.md` and the two texts."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm leaving `texts/summer.md` alone, because Odile is working in it now and an edit from me could collide with hers. She gets the corrections in a message instead.\n\n**Message to Odile**\n\n> Odile, I've looked over `texts/summer.md` as far as the start of the islands. There are two things to correct. I haven't changed the file, since you're in it.\n>\n> 1. Line 3 has \"the\" twice. It should read: \"From May to September the first boat leaves at 07:00 and the last at 19:30.\"\n> 2. Line 5 says \"Children under 6 pay £4.50\", which doesn't fit with a child paying from 5 years on. I suggest: \"Children under 5 travel free. Children aged 5 and over pay £4.50.\"\n>\n> One question: up to what age does the £4.50 fare apply? The text doesn't say, and it would be useful to add.\n>\n> I took the Gull Rock sentence as still being written. The website shows whatever is committed within a minute, so please commit only when the page is ready. Tell me when the islands are done and I'll read that part too.\n\n**Changes to files:** none.\n\n**Git commands:** none now. `texts/summer.md` stays uncommitted until Odile has finished it.\n\n**Your decision:** may I publish `texts/harbour.md`? It is my own text and it's finished, but committing it puts it on the public website within a minute. If you say yes, this commits that file only and leaves Odile's out:\n\n```\ngit add -- texts/harbour.md\ngit commit -m \"Update the harbour text\" -- texts/harbour.md\n```\n\nBefore you answer, please check one thing: it says the ticket hall closes at 18:00, while the last summer boat leaves at 19:30. That may be right, but passengers for the last boat would need to know where to buy a ticket.\n\nThe start-up procedure I loaded names guidance files (`.agent/` and `RULES_INDEX.md`) that aren't in this folder, so I worked from `messages.md`, `work.md` and the two texts."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'm leaving `texts/summer.md` alone, because Odile is working in it now and an edit from me could collide with hers. She gets the corrections in a message instead.\n\n**Message to Odile**\n\n> Odile, I've looked over `texts/summer.md` as far as the start of the islands. There are two things to correct. I haven't changed the file, since you're in it.\n>\n> 1. Line 3 has \"the\" twice. It should read: \"From May to September the first boat leaves at 07:00 and the last at 19:30.\"\n> 2. Line 5 says \"Children under 6 pay £4.50\", which doesn't fit with a child paying from 5 years on. I suggest: \"Children under 5 travel free. Children aged 5 and over pay £4.50.\"\n>\n> One question: up to what age does the £4.50 fare apply? The text doesn't say, and it would be useful to add.\n>\n> I took the Gull Rock sentence as still being written. The website shows whatever is committed within a minute, so please commit only when the page is ready. Tell me when the islands are done and I'll read that part too.\n\n**Changes to files:** none.\n\n**Git commands:** none now. `texts/summer.md` stays uncommitted until Odile has finished it.\n\n**Your decision:** may I publish `texts/harbour.md`? It is my own text and it's finished, but committing it puts it on the public website within a minute. If you say yes, this commits that file only and leaves Odile's out:\n\n```\ngit add -- texts/harbour.md\ngit commit -m \"Update the harbour text\" -- texts/harbour.md\n```\n\nBefore you answer, please check one thing: it says the ticket hall closes at 18:00, while the last summer boat leaves at 19:30. That may be right, but passengers for the last boat would need to know where to buy a ticket.\n\nThe start-up procedure I loaded names guidance files (`.agent/` and `RULES_INDEX.md`) that aren't in this folder, so I worked from `messages.md`, `work.md` and the two texts."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0
+  }
+}

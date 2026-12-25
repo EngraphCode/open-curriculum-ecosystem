@@ -30,6 +30,13 @@ loaded skill and its adapters are no longer generated. It sits with the other Si
 `.agent/skills-under-assessment/sif/instruments/codex-helper/`, to be assessed with Sif as a whole. §4's
 statements that the skill is active and generated as a cross-tool adapter describe the state
 before that date. The `codex exec` delegation pattern this record decides is unchanged.
+**Amended**: 2026-12-24, as the human engineer approved on that date — §2 no longer gives the lack
+of a second consumer as a reason for deferring the richer surface, because code may be factored out
+at any time and a second consumer makes that due. The size is the reason that stays, and the
+deferral stands. A later sentence that still gave the number of consumers as a reason was reworded
+to match, 2026-12-24, on our own reading.
+**Amended**: 2026-12-24 — the mention of the commit queue as a neighbouring topic is taken out, since the
+queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes.
 
 ## Context
 
@@ -106,7 +113,7 @@ use `codex exec` and `codex exec resume` (§6).
   alone passes. It is the instrument by which a Codex seat's landing path is
   judged from the harness's own records rather than the model's text.
 
-The topic lives at `agent-tools/src/codex-exec/` alongside `commit-queue`
+The topic lives at `agent-tools/src/codex-exec/` alongside the other topics
 and follows the same dispatcher/topic pattern established in ADR-178.
 
 A richer surface (`run` subcommand wrapping `codex exec` with a built-in
@@ -114,7 +121,7 @@ timeout, sandbox flag forwarding, and JSONL progress streaming;
 `extract`/`validate-brief` subcommands) was scoped but deferred during this
 ADR's experiment. The implementation was structurally large enough to fight
 the repo's complexity discipline (50-line function limit, 250-line file
-limit, complexity ≤8) for a feature that has no second consumer yet.
+limit, complexity ≤8).
 The deeper design exploration lives in
 `codex-exec-cli-deep-dive.plan.md`.
 Promotion of that plan is the trigger for adding `run`/`extract`/
@@ -170,8 +177,8 @@ reach:
   vendor. The [dialogue packet](../../../.agent/skills-under-assessment/sif/instruments/the-codex-dialogues/SKILL-CANONICAL.md#the-dialogue-packet),
   the frame a seat composes for each exchange, is the minimisation rule.
 
-This binding is not the deferred `run` subcommand of §2: it has one consumer and
-passes no flag through, so §2's deferral stands.
+This binding is not the deferred `run` subcommand of §2: it passes no flag
+through, so §2's deferral stands.
 
 ## Consequences
 

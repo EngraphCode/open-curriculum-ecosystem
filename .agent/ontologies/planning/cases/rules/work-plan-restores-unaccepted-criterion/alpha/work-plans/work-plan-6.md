@@ -2,10 +2,8 @@
 id: 53bfbee0-3fdd-4dfd-80c0-e92be5957c2a
 type: WorkPlan
 title: Give back the soil of the older packets
-number: 6
 themes: []
 restores: 64a5e430-2125-4d4c-84c5-9847f9ec7a36#c2
-takes_slot_of: 775b34a8-836c-4a8e-8536-da2eeefd235b
 kind: bug fix
 criteria:
   - id: "#c1"

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-24T20:10:47.943Z",
+  "repo_head": "8bd974c365eba80d727e9326ff5c80d766457490",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-experiment",
+  "canonical_dir": ".agent/skills/cognition/experiment",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "8ec4e97057da0dba6226d947a04e0448dc9ba5cd"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "c8c8e5ea111763bc6e070ee3a43c0741a420d77c"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "85deaa37f0ab9d268ddea4868e674a63b728a57e"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "56d0fe82bf1acf3640a8eb33f0543ee9a3dbc0a2"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "cc4907c44c441474f1249888ce8808054d9ad73d"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-03"
+      ],
+      "ran": [
+        "case-03"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-03",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.5313218,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

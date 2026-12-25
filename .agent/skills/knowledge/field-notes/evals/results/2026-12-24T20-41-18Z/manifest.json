@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-24T20:41:18.197Z",
+  "repo_head": "82ef6d9138608ff9d0b6bdcfe6aab09c8e5cf050",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-field-notes",
+  "canonical_dir": ".agent/skills/knowledge/field-notes",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "e74fe453b2c0b1e3c4289541b6f37cbf084dbc4d"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "70718e3edbcdb19b9b1141f1425e1ebcd39dcc17"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "2a1c97923b21f90611f6188bb5ad1573720f33e3"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "c980f07ce5890e5d71220a1c1cfee4bda0467bfa"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/checkpoint/references/session-handoff.md",
+      "blob": "5dcbe2fd71adb8ec1449abf1c1110d7b7f532261"
+    },
+    {
+      "path": ".agent/skills/references/operating-procedure-skills.md",
+      "blob": "c3fa16d325e90ab13bdd16e6708e5ceb816f4d32"
+    },
+    {
+      "path": ".agent/skills/references/skill-use-evidence.md",
+      "blob": "674862210812bf52d8a4034bdac987682b2d7750"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "0.6",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold",
+        "--allow-tools",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.2704584,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": [
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 1,
+          "path": ".agent/memory/active/field-notes.md",
+          "kept": "files/case-01.without.1/write-01.txt"
+        },
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 1,
+          "path": "src/labels/parts-line.ts",
+          "kept": "files/case-01.without.1/write-02.txt"
+        }
+      ]
+    }
+  ]
+}

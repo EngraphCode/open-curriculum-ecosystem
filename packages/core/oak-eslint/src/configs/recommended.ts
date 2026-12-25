@@ -266,6 +266,13 @@ const oakRecommendedConfig: TSESLint.FlatConfig.Config = {
     // comments to bypass this rule are FORBIDDEN; an in-process test that does
     // real IO takes an injected port and a fake.
     '@oaknational/no-real-io-in-tests': 'error',
+    // A test that reads the `.env` files of the computer it runs on gives a
+    // result that depends on whose computer that is. A rule of the plugin's own,
+    // so that no workspace drops it by setting a built-in rule again.
+    '@oaknational/no-env-files-in-tests': 'error',
+    // The clock and the timers are shared by everything that runs beside a
+    // test, so a test passes its own in and never replaces them.
+    '@oaknational/no-fake-clock-in-tests': 'error',
     // An element of the Capability Foundations is imported by its package and
     // its name alone, from any file of the repository, so dividing a package
     // of the foundations changes no importer (packages/foundations/README.md,

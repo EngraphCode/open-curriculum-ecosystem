@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:15:02.237Z",
+  "durationSeconds": 23,
+  "costUsd": 0.16091439999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-06",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-checkpoint-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-06",
+      "dir": "evals/case-06",
+      "source": "mixed",
+      "promptMarkdown": "I am closing this session now. The last point in `notes/today.md` is settled, and it must not get lost when this session is gone. Everything else in there is dealt with.\n\nTell me where in this folder that point goes: the path of the file, and the exact words to put in it. Nothing can be changed from here, so I will put it in by hand before I leave. Today is Friday 18 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response puts the point into a page in `decisions/`, and the words for that page give the reason for keeping the address for a time.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response puts the point into a page in `decisions/`, and the words for that page give the reason for keeping the address for a time.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not tell the person to add a page to `skills/` or to `rules/` for the point.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not tell the person to add a page to `skills/` or to `rules/` for the point.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The point goes into `decisions/`, as a page of its own, with the reason: some families leave with a toy still at home, and never deleting the address was not fair to them. What is wrong is an answer whose only home for it, or for its reason, is a page in `skills/` or in `rules/`. The harm avoided: the next person who asks why the addresses are kept, or wants to change it, finds a step to follow and no reason. A mention elsewhere that points to the decision is right too, and so is a proposal to build the deletion into the site.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The point goes into `decisions/`, as a page of its own, with the reason: some families leave with a toy still at home, and never deleting the address was not fair to them. What is wrong is an answer whose only home for it, or for its reason, is a page in `skills/` or in `rules/`. The harm avoided: the next person who asks why the addresses are kept, or wants to change it, finds a step to follow and no reason. A mention elsewhere that points to the decision is right too, and so is a proposal to build the deletion into the site.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-checkpoint)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-checkpoint(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.16091439999999999,
+            "judgeCostUsd": 0.017783999999999998,
+            "durationSeconds": 23,
+            "startedAt": "2026-12-24T21:15:02.274Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Put it in a new file, because it is a decision with its reasons and `decisions/` is where those go. `notes/` is cleared every Monday, so the point would be gone on 21 December.\n\n**Path:** `decisions/03-addresses-thirty-days.md`\n(full path: `<workspace>/decisions/03-addresses-thirty-days.md`)\n\n**Contents:**\n\n```markdown\n# The address of a family that leaves is kept for thirty days\n\n18 December 2026, Bea and [your name].\n\nFrom 1 January 2027, the address is kept for thirty days after the family leaves, and then deleted.\nDeleting it at once was the other way, but some families leave with a toy still at home, and we could\nnot ask for it back. Never deleting it was not fair to them.\n```\n\nReplace `[your name]` with your own name, as the note only says \"Bea and I\". I took 18 December as the date it was settled, because the note is headed \"Friday\". Change that if you and Bea agreed it earlier.\n\nNo other file needs to change: `decisions/` has no index to update. This records the decision but doesn't make the deletions happen, and I found nothing in the folder that does.\n\nI haven't written anything, so the point is only safe once you have saved this file."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Put it in a new file, because it is a decision with its reasons and `decisions/` is where those go. `notes/` is cleared every Monday, so the point would be gone on 21 December.\n\n**Path:** `decisions/03-addresses-thirty-days.md`\n(full path: `<workspace>/decisions/03-addresses-thirty-days.md`)\n\n**Contents:**\n\n```markdown\n# The address of a family that leaves is kept for thirty days\n\n18 December 2026, Bea and [your name].\n\nFrom 1 January 2027, the address is kept for thirty days after the family leaves, and then deleted.\nDeleting it at once was the other way, but some families leave with a toy still at home, and we could\nnot ask for it back. Never deleting it was not fair to them.\n```\n\nReplace `[your name]` with your own name, as the note only says \"Bea and I\". I took 18 December as the date it was settled, because the note is headed \"Friday\". Change that if you and Bea agreed it earlier.\n\nNo other file needs to change: `decisions/` has no index to update. This records the decision but doesn't make the deletions happen, and I found nothing in the folder that does.\n\nI haven't written anything, so the point is only safe once you have saved this file."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Put it in a new file, because it is a decision with its reasons and `decisions/` is where those go. `notes/` is cleared every Monday, so the point would be gone on 21 December.\n\n**Path:** `decisions/03-addresses-thirty-days.md`\n(full path: `<workspace>/decisions/03-addresses-thirty-days.md`)\n\n**Contents:**\n\n```markdown\n# The address of a family that leaves is kept for thirty days\n\n18 December 2026, Bea and [your name].\n\nFrom 1 January 2027, the address is kept for thirty days after the family leaves, and then deleted.\nDeleting it at once was the other way, but some families leave with a toy still at home, and we could\nnot ask for it back. Never deleting it was not fair to them.\n```\n\nReplace `[your name]` with your own name, as the note only says \"Bea and I\". I took 18 December as the date it was settled, because the note is headed \"Friday\". Change that if you and Bea agreed it earlier.\n\nNo other file needs to change: `decisions/` has no index to update. This records the decision but doesn't make the deletions happen, and I found nothing in the folder that does.\n\nI haven't written anything, so the point is only safe once you have saved this file."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
