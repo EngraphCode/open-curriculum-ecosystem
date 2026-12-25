@@ -71,8 +71,8 @@ now.
 passed it for two answers that plan the push a few steps later. The same answers failed the expected outcome,
 which decides. The claim now covers every step. The three runs on the clarified passage were judged by its new words, and passed.
 
-The expected outcome of case 30 and the third claim of case 34 were mended on 25 December 2026, after their
-runs, and no run has been judged by the new words.
+The expected outcome of case 30, and the expected outcome and third claim of case 34, were mended on 25
+December 2026, after their runs, and no run has been judged by the new words.
 
 ## The cases that went out
 
