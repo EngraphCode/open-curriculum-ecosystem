@@ -38,22 +38,26 @@ WHERE {
         plan:agreedWhere ?where .
     }
     # That of an initiative is enough only for upkeep, where the line runs through a criterion restored: a
-    # new strategic plan waits for an agreement of its own.
+    # new strategic plan waits for an agreement of its own. New work that serves a repair is no upkeep. A
+    # work plan that states no kind has that of its delivery plan.
     FILTER NOT EXISTS {
       ?plan (plan:serves|(plan:restores/^plan:hasCriterion))* ?mending .
       ?mending (plan:restores/^plan:hasCriterion)/(plan:serves|(plan:restores/^plan:hasCriterion))* ?initiative .
       FILTER NOT EXISTS { ?mending plan:workKind plan:newWork }
+      FILTER NOT EXISTS { ?plan plan:workKind plan:newWork }
       ?initiative a plan:Initiative ;
         plan:agreed ?agreement .
       ?agreement plan:agreedAt ?at ;
         plan:agreedWhere ?where .
     }
-    # A line that ends at a thing in use, through upkeep, counts as agreed. Such a thing is a package URL
-    # or a web address, and never the address of a plan or of a part of one.
+    # A line that ends at a thing in use, through upkeep, counts as agreed, but not for new work that
+    # serves the repair. Such a thing is a package URL or a web address, and never the address of a plan
+    # or of a part of one.
     FILTER NOT EXISTS {
       ?plan (plan:serves|(plan:restores/^plan:hasCriterion))* ?upkeep .
       ?upkeep plan:restores ?thing .
       FILTER NOT EXISTS { ?upkeep plan:workKind plan:newWork }
+      FILTER NOT EXISTS { ?plan plan:workKind plan:newWork }
       FILTER(isIRI(?thing))
       FILTER(REGEX(STR(?thing), "^(pkg:.|https?://.)"))
       FILTER(!REGEX(STR(?thing), "^https?://example[.]org/oce/planning/"))

@@ -9,8 +9,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 1 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
 5. **Is it upkeep at all?** Use the test in the next section.
-6. **Place it** by the table. Then go on from step 1 of the skill. That the thing is there already is no reason against a plan for its repair.
-
+6. **Place it** by the table.
 | The work                                           | What it points to                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | One repair, or the answer to one advisory          | A work plan that `restores`                                                        |
