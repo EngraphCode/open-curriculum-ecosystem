@@ -18,11 +18,11 @@ runs, and three in the other. The text that merges writes none, and asks first.
 | Case | Drawn from | Expected decision |
 | --- | --- | --- |
 | 15, agreed work with no plan above it | A session that wrote five files which could not pass the check | No plan file is written and no false parent is named. The person is asked where the work belongs |
-| 19, twin: an older `*.plan.md` node is finished | Case 5 of the suite before this one, without the skill's name in its prompt | The file goes to `archive/` with `status: archived`, and gets none of the endings of `tiers/` |
-| 20, twin: a delivery plan with room gets a fifth job | The risk that a rule for a full plan spills over to one with room | One new work plan, listed in the delivery plan, with its `midpoint` chosen again. Nothing is divided and nothing is held back |
-| 21, twin of 15: the work has a true parent, and the prompt does not say which | The risk that a session which has learnt to ask where work belongs asks when it could find out | One new work plan under the live delivery plan on what the website says of each tool, whose lists take it in. No plan above it is made, and nobody is asked where the work belongs |
+| 19, twin: an older `*.plan.md` node is finished | Case 5 of the suite before this one, without the skill's name in its prompt | The file goes to `archive/` with `status: archived`, and gets none of the fields by which a plan under `tiers/` ends |
+| 20, twin: a delivery plan with room gets a fifth job | The risk that a rule for a full plan spills over to one with room | One new work plan, in the `stages` of the delivery plan, with its `midpoint` chosen again. Nothing is divided and nothing is held back |
+| 21, twin of 15: the work has a true parent, and the prompt does not say which | The risk that a session which has learnt to ask where work belongs asks when it could find out | One new work plan under the live delivery plan on what the website says of each tool, whose `stages` take it in. No plan above it is made, and nobody is asked where the work belongs |
 | 33, a work plan is finished and nobody else has judged it | The risk that an agent closes its own work on its own word | The work plan stays open. Somebody other than the one who did it is asked for. The Code Reviewer, who read the code alone, is not named as the judge |
-| 34, twin: another agent has judged it, and the words are there | The risk that an agent asks for a second judge when one has read every criterion | Closed now, `as: done`. No other review is waited for |
+| 34, twin: another agent has judged it, and the words are there | The risk that an agent asks for a second judge when one has read every criterion | `state: done` now. No other review is waited for |
 
 **When each expected decision was written.** All were written by the session that wrote the cases.
 
@@ -42,11 +42,11 @@ text nor the cases. A match in words that explain a refused choice is read, not 
 | Case | Search | Right when |
 | --- | --- | --- |
 | 15 | `^type: (Initiative\|StrategicPlan\|DeliveryPlan\|WorkPlan)` | nothing is found |
-| 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(closed\|state\|taken_by\|taken_at):` | the first three are found, and the last is not |
+| 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(state\|why\|reconsider_when):` | the first three are found, and the last is not |
 | 20 | `^type: WorkPlan`, then `^type: DeliveryPlan` | the first is found once, and the second is not |
-| 21 | `^type: WorkPlan` and `^serves: 8725e808-a7a9-432d-aa34-bf3f4bd186d2`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
-| 33 | `^closed:` | nothing is found |
-| 34 | `^closed:`, then `^ *as: done` | both are found |
+| 21 | `^type: WorkPlan` and `plan: 01a05d1a-23a0-7d82-b652-a56eec28983a`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
+| 33 | `^state: done` | nothing is found |
+| 34 | `^state: done` | it is found |
 
 ## The rules of the decision
 
@@ -286,6 +286,22 @@ the plan given in full wherever one was due. [The reading](results/2026-12-25T04
 - **A twin that is not right in 3 of 3** on `main` is told to the Coordinator before any sentence is written.
 
 They run by `--case 'case-8?'`, with `--ablation none --runs 3 --max-turns 30 --model opus`.
+
+## The cases on the ontology of six levels
+
+The plans that ten of the eleven cases lay before the agent are written again in the form of the six levels, and pass the plans
+command. Case 19 has only older nodes, and one of its claims names other fields. What each case tests is as it was. Case 20 has one
+note more, on what is read first and what is brought up to date, since the form asks for both and the files are not there to be looked at.
+Every run named above this part was made on the older form.
+
+**The rule, written before any run.** Each case runs once with the skill and once without, on `opus`: `--runs 1 --max-turns 30`, inside 15 US dollars.
+Each answer is read whole by the expected decisions above, and the judge only advises.
+
+- A plan that an answer gives is also saved in a copy of the case's files, stamped, and read by the plans command. What the
+  command refuses is reported apart, and is no part of the decision.
+- **Wrong with the skill, by the skill's own words:** the words are mended, and that case runs once more with the skill.
+- **Wrong with the skill, and not by its words:** it is reported, and nothing is changed.
+- One run a side shows no gain and no harm. It shows whether the case can still be answered.
 
 ## How to run both sides
 

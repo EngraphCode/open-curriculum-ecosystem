@@ -71,7 +71,7 @@ A job card asks for something to be recognised, and never for a choice. It is ne
 
 Where a request could mean plans at two tiers, say which you take, and why. Never take the higher one by default.
 
-**Is there room?** Where the delivery plan already has twelve work plans, counting those closed, add none: stop, and tell the Coordinator who runs it. A fix or a rerun inside a work plan is not counted.
+**Is there room?** Where the delivery plan already has twelve work plans, counting those ended, add none: stop, and tell the Coordinator who runs it. A fix or a rerun inside a work plan is not counted.
 
 ### 3. Make the file
 
