@@ -17,7 +17,8 @@ push. When a foreign index lock appears in the coordination worktree, read
    worktree: `git switch --detach origin/<default>`, run in it. Every other live seat is told
    first, and the detach is made once each has answered that it is not mid-commit there.
    Silence is no answer, nor is a deadline that has passed; for a session that has closed,
-   whoever `worktree-hygiene` §5 names answers. The detach carries
+   whoever `worktree-hygiene` §5 names answers, and for one that is open and silent, the
+   owner, asked through your Coordinator; until then the worktree stays as it is. The detach carries
    uncommitted files across, and refuses rather than overwrite one. Then run
    `pnpm agent-tools merge-bot retire --branch <folded branch>` in it: it deletes
    the remote branch as the bot, reads it back absent, and then deletes the local one
@@ -61,8 +62,8 @@ push. When a foreign index lock appears in the coordination worktree, read
    render-time formats, load-bearing the day a change alters event files (worked
    instance 2026-08-01: cross-branch format skew read as read-model drift).
 10. **Refresh every branch-labelled surface**: where a heartbeat loop is armed, stop
-    the one that carries the folded branch's `--branch` label, and re-arm it with the
-    branch the seat works on next; append the fold entry, now with the merge sha, to the Lead's
+    your own, by the id you recorded when you started it and never by its label, and
+    re-arm it with the branch the seat works on next; append the fold entry, now with the merge sha, to the Lead's
     seated block, where one is seated; tell every other live seat of
     the fold, by direct message or on the canonical comms stream, so that each knows
     the branch is gone and where its records go. Then read the fold's clock from the API, never from the seat's sense of time:
