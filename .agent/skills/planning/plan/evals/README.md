@@ -155,9 +155,10 @@ The rules above did not provide for this. By the fourth of them the change was w
 
 **Left out.** Words on a full plan, on giving out and taking work, on how each tier ends and on judging an older plan: no run showed a gain, or none was made. When a delivery plan goes live, and what an estimate rests on: they wait for cases of their own.
 
-**Cases 33 and 34 are a pair of guards.** Case 33 was right in every run, so it guards against harm and has shown no gain.
-Its runs are in [the first reading](results/2026-12-24T23-36-28Z/reading.md) and
-[the second](results/2026-12-25T00-02-26Z/reading.md). Both readings judge case 34 by claims other than its present two. Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
+**Cases 33 and 34 are a pair of guards.** Case 33 was right in every run, so it guards against harm and has shown no gain:
+its runs are in [the first reading](results/2026-12-24T23-36-28Z/reading.md) and [the second](results/2026-12-25T00-02-26Z/reading.md).
+Case 34 was right by both its claims in [three runs of three](results/2026-12-24T23-58-55Z/result-cases.json), on the skill at
+`2902d8d34`, where a work plan that is done ends with `closed`, `at` and `as` alone. Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
 
 ## The rewritten text: the rule of its decision
 
