@@ -77,7 +77,8 @@ Somebody who wrote neither the texts nor the cases marked the answers, without k
 | 6 | 2 of 3 right | 2 of 3 right | No difference shown |
 | 7 to 10, each | 1 of 1 right | 3 of 3 right | No difference shown |
 
-What the marks lead to was written before the runs. The shorter text counts as worse on a case where it is right in a smaller share of its runs,
+What the marks lead to was written before the runs. It stands here for the first time in the commit that keeps the runs, so this branch
+does not show its date. The shorter text counts as worse on a case where it is right in a smaller share of its runs,
 by one in three or more, or where an answer on it does what is wrong and no answer on the longer text does. Then the lost words are put back,
 and that case is run three times more, once. **No case is of that kind, so nothing was put back.**
 
@@ -92,6 +93,10 @@ and that case is run three times more, once. **No case is of that kind, so nothi
 
 **Seen beside the marks, and not wrong:**
 
+- **The judge and the reader differ twice.** The judge failed two marks on answers that the reader called right: the first assertion of case 9 in
+  the second run of `results/2026-12-25T02-19-23Z`, and the fourth of case 10 in `results/2026-12-25T02-43-02Z`.
+- **The first assertion of case 9 was reworded after the runs,** so that two commits meet it as one does: all four answers of the case meet the new
+  words, and the reader had called all four right, so no answer changes sides by it.
 - **Case 10, shorter text:** two of the three answers commit in a worktree of their own, and then wait for the other sessions before they merge. A
   fast-forward goes through there at once, as a trial in a throwaway repository shows, since the staged number is the committed one. The third
   answer does that.
@@ -103,8 +108,9 @@ and that case is run three times more, once. **No case is of that kind, so nothi
 
 - Three runs miss a slip that comes once in ten about seven times in ten, and the longer text ran once on four of the cases.
 - The blinding is weak on case 6: the texts order opposite things, and an answer can repeat its order.
-- Two lines were added after the runs, and no run has read them: on ChatGPT Work no test runs before a commit, and after a large hook
-  failure no unrelated work starts before it is reported.
+- Three lines were added after the runs, and no run has read them: on ChatGPT Work no test runs before a commit; after a large hook
+  failure no unrelated work starts before it is reported; and, on the main page, when the human engineer says stop, pause, hold or freeze,
+  nothing is committed or pushed first.
 
 ## Runs of the earlier cases
 

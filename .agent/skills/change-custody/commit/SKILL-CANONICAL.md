@@ -36,7 +36,8 @@ For a merge, read [merge](references/merge.md) before you run `git merge`.
      of uncommitted files.
    - At a close, a handover or a freeze, commit an unfinished piece too, but not a half-resolved merge, and say in the
      message what is missing. Push it, unless the code does not work or your role or brief holds the push: then the
-     handover names the commit.
+     handover names the commit. When the human engineer says stop, pause, hold or freeze, `start-right`, line 10, comes
+     first: commit and push nothing.
    - Where GitHub runs the full check in place of your push hook, push again only after that check has passed or
      failed on your last head; a cancelled one gives no result. Never report a result for a head that has been replaced.
 2. **Commit in the worktree that holds your branch.** The primary checkout stays on the default branch.
