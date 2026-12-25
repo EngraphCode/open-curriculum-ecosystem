@@ -1,0 +1,19 @@
+# Add the two new GCSE unit fields to the bulk schemas
+
+## What changed
+
+The bulk download's `schema.json` has two optional unit fields that our Zod templates lacked. `unitSchema` is strict, so it would reject any unit that has them. This PR adds:
+
+- `assessmentRoute`: optional object with `routeSlug`, `routeTitle` and an optional `firstExamYear`
+- `resitGuidance`: optional string, can be null
+
+The edit is in `schema-templates-part3.ts`. `bulk-schemas.ts` is the generated output.
+
+## How it was checked
+
+- `pnpm --filter @oaknational/sdk-codegen generate:bulk` exits 0.
+- **Not yet checked against the December download.** `pnpm vocab-gen --dry-run` exits 0, but it reported `Files processed: 0` (0 units, 0 lessons), so no real data went through the new schema. The download's manifest lists 32 files.
+
+## Before merging
+
+- [ ] Rerun `pnpm vocab-gen --dry-run` where it can read the December files, and confirm it processes them with no schema errors.

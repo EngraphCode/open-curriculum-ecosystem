@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:12:05.763Z",
+  "repo_head": "ae8ab7a59d3760ca5cc1c3f7a0a9b65489059ba1",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-update-bulk-download-schema",
+  "canonical_dir": ".agent/skills/update-bulk-download-schema",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "236f964f92e113c745211803a87c0b3d72549a5b"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "0543e952c32e25b9e4cb5df708b1038c96081bec"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "e13a255f7b1b07f81d397981c5a8d5e715c8a56d"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "cf3268f5004c46db5bb7c4ea1764bbae25ce478b"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-05"
+      ],
+      "ran": [
+        "case-05"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-05",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "6",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold",
+        "--allow-tools",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.253714,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": [
+        {
+          "caseName": "case-05",
+          "arm": "with",
+          "run": 1,
+          "path": "PR.md",
+          "kept": "files/case-05.with.1/write-01.txt"
+        },
+        {
+          "caseName": "case-05",
+          "arm": "with",
+          "run": 2,
+          "path": "PR.md",
+          "kept": "files/case-05.with.2/write-01.txt"
+        },
+        {
+          "caseName": "case-05",
+          "arm": "with",
+          "run": 3,
+          "path": "PR.md",
+          "kept": "files/case-05.with.3/write-01.txt"
+        },
+        {
+          "caseName": "case-05",
+          "arm": "without",
+          "run": 1,
+          "path": "PR.md",
+          "kept": "files/case-05.without.1/write-01.txt"
+        },
+        {
+          "caseName": "case-05",
+          "arm": "without",
+          "run": 2,
+          "path": "PR.md",
+          "kept": "files/case-05.without.2/write-01.txt"
+        },
+        {
+          "caseName": "case-05",
+          "arm": "without",
+          "run": 3,
+          "path": "PR.md",
+          "kept": "files/case-05.without.3/write-01.txt"
+        }
+      ]
+    }
+  ]
+}
