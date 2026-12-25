@@ -4,6 +4,18 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — how long a subagent runs, and who drops a request
+
+- **The change.** `roles.md`: a subagent does not run for more than 30 minutes or two compactions,
+  whichever comes first. The Intake role gives each new request a place in the order of work, whole,
+  and only the owner decides that it is not done.
+- **Why.** The first is the owner's guidance of 2026-12-25, given after a subagent had run for more
+  than three hours and its late work could not be trusted. The second follows from the owner's word
+  of the same day: "Things I ask for once should also be done". An agent could until now refuse a
+  request with a reason of its own.
+- **What a receiving repo does.** Adopt both. The 30 minutes are one owner's figure: a receiving
+  repo's own owner may set another.
+
 ## [open-curriculum-ecosystem] 2026-12-25 — a session starts with two directives
 
 - **The change.** The skill `start-right` loads `AGENT.md` and `principles.md` in place of ten files,
