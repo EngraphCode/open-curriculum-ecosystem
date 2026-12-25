@@ -279,7 +279,7 @@ policy decision taken entry by entry.
     "excludes_lines_with": ["(historical reference)"], // optional; regex groups
     "excludes_other_repositories": true, // optional; this repository's files only
     "citation": "PDR-044; principles.md §...", // the doctrinal anchor
-    "reappraisal": "Re-assess whether the design is uniform ...", // positive direction
+    "reappraisal": "Re-assess whether the design is uniform ..." // positive direction
   }
   ```
 
@@ -491,7 +491,7 @@ bricked by a missing optional tool, and the allow is loud: with no `sonar` on PA
 or a scan that exits with an error, the prompt or the Read goes through with a
 warning shown to the user that it was not scanned (the Read hook stays silent
 for every other tool). That is a broader fail-open posture than the
-dangerous-command/content guards above: those fail open _only_ for the not-built
+dangerous-command/content guards above: those fail open *only* for the not-built
 case (loudly, as above) and fail **closed** whenever a built guard misbehaves
 or times out.
 They read the payload with `jq` when it is installed; without it, the Read hook
@@ -619,10 +619,10 @@ decides. It records the harness's compaction contract (what Claude Code sends a
 
 ## Platform Support
 
-| Platform           | Upstream hook surface                                       | Repo activation                                                                                                                                                                               |
-| ------------------ | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code        | Native lifecycle hooks                                      | Soft `SessionStart` identity context, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json`                                       |
-| Codex CLI          | Stable lifecycle hooks                                      | Soft `SessionStart` identity context in tracked `.codex/config.toml`                                                                                                                          |
+| Platform | Upstream hook surface | Repo activation |
+| --- | --- | --- |
+| Claude Code | Native lifecycle hooks | Soft `SessionStart` identity context, `PreToolUse` command/content guards and a never-blocking `PreCompact` observer in tracked `.claude/settings.json` |
+| Codex CLI | Stable lifecycle hooks | Soft `SessionStart` identity context in tracked `.codex/config.toml` |
 | GitHub Copilot CLI | Not reassessed in this Codex research pass as of 2026-07-25 | No Copilot-native activation; INHERITS the Claude `PreToolUse` activation and is enforced through the dispatcher's `copilot-compat-string` route (live observation recorded in `policy.json`) |
 
 See `.agent/memory/executive/cross-platform-agent-surface-matrix.md` for the
