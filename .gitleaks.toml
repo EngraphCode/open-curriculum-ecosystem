@@ -13,7 +13,7 @@ targetRules = ["aws-amazon-bedrock-api-key-short-lived"]
 condition = "AND"
 paths = ['''^(?:b/)?\.rules\.gitleaks\.toml$''']
 regexTarget = "line"
-regexes = ['''^\s*regex = \'\'\'bedrock-api-key-[0-9A-Za-z]+\'\'\'\s*$''']
+regexes = ['''^\s*regex = \'\'\'bedrock-api-key-[0-9A-Za-z]{28}\'\'\'\s*$''']
 
 # Test fixture API keys in unit/integration tests are not real secrets.
 # Pattern: 'oak-key-12345', 'elastic-key-12345', 'search-key-12345' etc.

@@ -25,7 +25,7 @@ export interface StagedSecretScan {
 
 /**
  * The report goes to standard output as JSON, which holds the file, line and rule of each finding.
- * The configuration is named with `./`, so that gitleaks reads that file too when it is staged.
+ * Name the configuration as `./.gitleaks.toml`, in exactly that form; the tests hold it.
  */
 const STAGED_SCAN_ARGS = [
   'git',

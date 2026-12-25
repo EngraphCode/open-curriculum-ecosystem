@@ -1,7 +1,7 @@
 # The rules of this version of gitleaks, copied from its config/gitleaks.toml:
 # gitleaks 8.30.0
-# Two parts of that file are left out: its global exceptions, which stand before the rules,
-# and the exceptions of the rule gcp-api-key. Every rule is here, otherwise unchanged.
+# Left out are what stands before the rules, its global exceptions among it, and the
+# exceptions of the rule gcp-api-key. Every rule is here, otherwise unchanged.
 # CI refuses a version that is not the one it installs. .gitleaks.toml reads this file, and
 # holds this repository's exceptions. Nothing else below the licence is changed by hand:
 # ADR-111 says how the rules are copied and compared.

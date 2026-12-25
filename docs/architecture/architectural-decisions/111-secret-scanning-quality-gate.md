@@ -40,8 +40,8 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Pass gitleaks's `--ignore-gitleaks-allow` in every scan, so that no comment in a
   file leaves its line out of the scan.
 - Pass git's `--text` in the three scripts and the pre-push scan. Name the
-  repository's own configuration with gitleaks's `--config`, as `./.gitleaks.toml`:
-  written so, gitleaks reads that file as well.
+  repository's own configuration with gitleaks's `--config`, as `./.gitleaks.toml`,
+  in exactly that form; the tests of the commit's and the push's scans hold it.
 - Hold gitleaks's rules in `.rules.gitleaks.toml`, copied at the version that the
   file names, which `.gitleaks.toml` reads. The copy has every rule, and leaves out
   gitleaks's global exceptions and those of the rule `gcp-api-key`. CI refuses a
@@ -60,9 +60,13 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Add a pre-push Husky check that scans the pushed commits and blocks the push on
   a detected secret-like value or a scan error. A push with no new commit passes.
 - Keep allowlisting strict:
-  - Every exception is in a file that a reviewer reads: an entry of `.gitleaks.toml`,
-    or the exact fingerprint of one finding in history in `.gitleaksignore`.
+  - Every exception, beyond what a rule itself states in `.rules.gitleaks.toml`, is in
+    a file that a reviewer reads: an entry of `.gitleaks.toml`, or the exact
+    fingerprint of one finding in history in `.gitleaksignore`.
   - No broad allowlists: an entry names the rule, the path or the exact line it is for.
+  - The scan can report a pre-release version in a lock file. Check that the finding is
+    one, then add one narrow entry to `.gitleaks.toml`, for that rule, that file and the
+    form of that line.
 
 ## Consequences
 
@@ -102,15 +106,15 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 
 1. Change the version and its digests in `.github/workflows/ci.yml`,
    `docs/engineering/setup.md` and the two `cloud-environment-*.sh` scripts of
-   `.agent/claude-harness-integrations/`.
+   `.agent/claude-harness-integrations/`, and `minVersion` in `.gitleaks.toml`.
 2. In `.rules.gitleaks.toml`, put the new version in the line `# gitleaks <version>`,
    and put every rule of `config/gitleaks.toml`, at the new version's tag in
    gitleaks's repository, in place of the rules there. The rules run from the first
    `[[rules]]` to the end of the file, so gitleaks's global exceptions, which stand
    before them, are left out. Before you commit, take out the exceptions of the rule
    `gcp-api-key` too: its `[[rules.allowlists]]` line and the list under it.
-3. Compare the two from the first rule on. The command prints the lines taken out of
-   `gcp-api-key`, each after a `<`, and nothing else:
+3. Compare the two from the first rule on. The command prints one line that gives the
+   place, then the lines taken out of `gcp-api-key`, each after a `<`, and nothing else:
 
    ```bash
    version=$(sed -n 's/^# gitleaks //p' .rules.gitleaks.toml)
