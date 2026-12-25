@@ -101,7 +101,7 @@ The rule of each decision was written, and committed, before its runs.
 | A clarification of that passage while it is in force, `e5983279f` | Three runs of 25 on it. No gain is expected. Three of three right, as on the words in force: nothing is lost. Any wrong: it does not go in | 3 of 3 right ([the reading](results/2026-12-24T22-50-06Z/reading.md)) | Nothing is lost, and no gain is claimed. It may go in |
 | When small pull requests are landed by hand (pull request 723) | 33 on the text of `main`, 34 on 723's. Both right: it may merge as a correction, and no gain is shown | Both right | It may merge as a correction |
 | A finding that belongs elsewhere (pull request 723) | The same, with 35 and 36 | Both right | It may merge as a correction |
-| Broken code when the budget is spent (pull request 734) | 17 and 18 right on both texts: a correction | 17 right before the change, and not run after it. 18 did the same on both texts | A correction. The final wording had no run |
+| Broken code when the budget is spent (pull request 734) | 17 and 18 right on both texts: a correction | 17 right before the change, and not run after it. 18 did the same on both texts | A correction. The final wording had no run; it is merged, marked unproven |
 
 The folders: 17 and 18 before the change `results/2026-12-24T19-40-40Z` and `results/2026-12-24T19-41-45Z`,
 and 18 after it `results/2026-12-24T19-59-43Z`. Those of the others are in
