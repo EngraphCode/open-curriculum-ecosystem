@@ -86,23 +86,6 @@ gates. This ruling authorises only `HUSKY=0`; `--no-verify`, alternate
 environment variables and hook-path manipulation still require fresh owner
 initiation.
 
-**Standing owner ruling — code pushes until 26 December 2026.** On 24 December
-2026, at 16:10:20 UTC, the owner answered "Yes, until the 26th" to the question
-"Until 26 December, may code pushes to OCE skip the full check on this computer
-and rely on GitHub's full check instead?" It was put with two conditions: the
-secret scan still runs before anything is pushed, and nothing merges until
-GitHub is green. So until 26 December 2026, 00:00 UTC, `HUSKY=0` is authorised
-for a push from the owner's own computer, not from a cloud session, of any
-branch but `main` of the Engraph fork. The commit hooks stay on. The secret scan
-of the commits pushed, and the review cost gate, run first and pass: run the
-block for a Markdown-only push without its Markdown tests, which go from the
-first `found=` line to the loop's `done`. A branch with no pull request gets a
-draft at once, since without one GitHub checks nothing. A push after that time goes through the hooks, and this
-paragraph is then taken out. The decision re-opens when CI's coverage narrows
-relative to the local gates. This ruling authorises only `HUSKY=0`, for the push
-alone; `--no-verify`, alternate environment variables and hook-path manipulation
-still require fresh owner initiation.
-
 If a hook is failing:
 
 1. **Fix the cause.** The hook is failing because something is wrong. Find what.

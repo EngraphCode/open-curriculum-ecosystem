@@ -109,7 +109,7 @@ parenting PDR-082/080/066 — authored at that second instance, not pre-emptivel
 
 - [PDR-082 (n=2 collaboration mode)](../practice-core/decision-records/PDR-082-n2-collaboration-mode.md)
   — **Status: Adopted** (2026-06-15). The value-contingency principle applied
-  at one scale: drop the heartbeats and message-sweeps the owner sees directly.
+  at one scale: drop the heartbeats the owner sees directly.
   This rule names the general principle; PDR-082's team-size framing was the founding instance, and the
   consumer-presence generalisation it hypothesised graduated to PDR-078 §4 (the
   consumer-absent exemption) on its second instance.

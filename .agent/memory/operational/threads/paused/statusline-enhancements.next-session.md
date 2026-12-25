@@ -242,25 +242,24 @@ lint 0 errors; `dist` rebuilt; rendered live). Plan:
 
 ## Next safe step (the fresh session's first move)
 
-**Owner direction (2026-06-29): the logo work is PAUSED.** The
-[`statusline-logo-modularisation.plan.md`](../../../../plans-backlog-2026-07/agent-tooling/current/statusline-logo-modularisation.plan.md)
-three-layer separation (and the cycling→frame-dimension reconciliation recorded
-there) is not the directed focus for now. Since 2026-12-24 the statusline shows no logo
-unless a person's own settings name one; that plan's "Landed since" list says what changed.
-When the logo work resumes, that plan's grounded-execution-knowledge block (the
-`refreshInterval`/WCAG caveat, the `dist`-rebuild note, the variant seeds) is the
-entry point. The directed focus is the session-state plan track (below).
+**Where the lane stands, 25 December 2026.** Everything the owner asked of it in December is merged,
+and is built into the primary checkout. No step is open that a session may start by itself. The next
+one needs the owner's word, through the Coordinator who leads.
 
-The superseded prior direction (2026-06-16) had the next session take the
-logo-modularisation plan; that is now paused.
+- **The logos** are swappable and finished: `oak`, `jcdotnet`, `engraph`, `practice` and a Christmas
+  tree. None shows by default (pull requests 665, 670 and 676). The owner accepted each drawing, so
+  their shapes are not redrawn. The logo-modularisation plan is no longer the entry point.
+- **What a session needs** is shown: that it waits for an answer (689), whether the person is here or
+  away, with a sound that the person switches on (700), who leads and what is finished (696).
+- **The cost of a redraw** was cut (732), and the status line takes no git lock (699).
+- **The allowance** is saved to a file for each session (825). Two things are still to be seen: what
+  `/clear` does to the file's name, and why no session's file held the five-hour window on
+  25 December.
+- **The session-state plan** ([`session-and-team-state-statusline-icons.plan.md`][successor-plan]) was
+  written in June. Read it against the code first: part of what it wanted is built, in another shape.
 
-The **narrow** lane is COMPLETE on `feat/comms-research` (all workstreams landed,
-five glyphs verified, 1081 agent-tools tests green; commits this arc `a1fb8e9c4`
-`5c01ee7ee` `221ee4a9f` test-IO, `c456cda0d` unknown/solo + glyphs). The live
-next step is the **successor register plan** (queued, READY-WITH-CONDITIONS —
-resolve Conditions A/B/C-D before DECISION-COMPLETE; earmarked for Clipper). The
-interim 2026-06-14 resolver improvement (session-relative + `observing` + module
-split) is on the working tree, pending commit on `feat/comms-research`.
+The marks `Lead` and `finished` are read from `.agent/state/collaboration/lead.txt` in the primary
+checkout, which the Lead writes by hand.
 
 Carried-over note: `statusline-identity.ts` `listExperiments` uses
 `Dirent.parentPath` (Node ≥ 20.12 / 21.4); no engines floor is declared, runtime
@@ -288,6 +287,7 @@ Add a row, or update your own: never overwrite, rename or collapse the row of an
 
 | Platform | Model | Agent name | Role on this thread | last_session |
 | --- | --- | --- | --- | --- |
+| claude-code | Opus 5.6 | Cauldron herds Slag (ced640) | Coordinator: the swappable logos, "needs you", here or away, the marks of the Lead and of finished work, the cheaper redraw, the saved allowance; and the guard's refusals of December 2026 | 2026-12-25 |
 | claude | claude-fable-5 | Magma mends Sulphur | Curator (record hygiene only, no code): fitness cures at the 2026-07-23 dedicated consolidation — mechanism prose deferred to code, long links reference-styled, duplicate path removed | 2026-07-23 |
 | claude-code | Fable 5 | Wyvern seeks Clinker | Diagnostic only (no code): established the native footer PR badge is Claude Code chrome outside this thread's surface, with all preconditions verified met (see §Future enhancement lanes note); read the adapter end-to-end via the statusline-setup sub-agent — statusLine config, shim, and adapter all confirmed healthy in live use | 2026-07-06 |
 | claude-code | Opus 4.8 (1M) | Tuna stirs Fathom | Moved the trace-log observability follow-on from the ready-to-archive plan into this record (§Future enhancement lanes) + the repo-continuity index; diagnosed the "% not recalculating" as **upstream** (fresh-process-per-render, no cross-render cache — the recompute is correct); no statusline code touched | 2026-07-01 |
@@ -316,17 +316,7 @@ and four architecture reviews (barney, betty, fred, wilma) are recorded as
 validated dispositions in both plans. A sibling
 `statusline-logo-modularisation.plan.md` was added.
 
-**Next safe step:** a fresh readiness pass on the re-grounded plan (the 2026-06-14
-verdict predates the re-grounding), then execute WS1 (the session-state model).
-Both plans are `current/`, unassigned. **The logo lane is paused (owner
-2026-06-29)** — the modularisation plan and any logo hardening are not the
-directed focus for now. The earlier reconcile/`dist`-rebuild step is **DONE**: the
-5×7 default, width-matched separator, and per-render cycling are all on `main`,
-and the `docs/planning-and-validation` / `feat/comms-research` local branches were
-deleted 2026-06-29 as fully-absorbed. **Do NOT archive
-this record** — the thread is live. Unrelated follow-on: the pre-existing agent-tools test-IO
-compliance tracked in
-[`agent-tools-test-io-compliance.plan.md`](../../../../plans-backlog-2026-07/agent-tooling/current/agent-tools-test-io-compliance.plan.md).
+**Next safe step:** the one in "Next safe step" above. Both June plans are unassigned.
 
 [successor-plan]:
   ../../../plans-backlog-2026-07/agent-tooling/current/session-and-team-state-statusline-icons.plan.md
