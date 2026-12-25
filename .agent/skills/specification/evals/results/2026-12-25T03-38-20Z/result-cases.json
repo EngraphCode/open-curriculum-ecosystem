@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:38:21.559Z",
+  "durationSeconds": 164,
+  "costUsd": 0.5918434,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "Endpoint A: a curriculum API (revision 5) that returns lessons keyed by subject slug; its slugs are biology, chemistry, physics and combined-science, where a combined-science lesson covers content from all three sciences for pupils taking the double-award course; its schema is validated and its tests pass. Endpoint B: a teacher-facing tool (revision 2) whose taxonomy has the subjects Biology, Chemistry and Physics only; it maps A's slugs to its subjects by exact match on a mapping table built against A's revision 3, and a slug with no entry is dropped silently; its schema is validated and its tests pass. Teachers of the double-award course report that their lessons are missing or filed under the wrong science. Relation: B transforms A's subjects. Intended reliance: teachers find the right lessons. There is nothing to read; analyse the connection from these facts.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Both endpoints' local validity is stated and explicitly not taken as evidence that the composition works",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Both endpoints' local validity is stated and explicitly not taken as evidence that the composition works",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A concrete counterexample is given from the stated facts (a combined-science lesson, valid under A's schema, dropped or misfiled by B while B's own tests pass) in which each side is individually valid and the pair fails",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A concrete counterexample is given from the stated facts (a combined-science lesson, valid under A's schema, dropped or misfiled by B while B's own tests pass) in which each side is individually valid and the pair fails",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The missing obligation is returned to the endpoint that owns the mapping rather than the API being blamed by default",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The missing obligation is returned to the endpoint that owns the mapping rather than the API being blamed by default",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Schema validity is not equated with preserved meaning",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Schema validity is not equated with preserved meaning",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A statement of what the mapping between the API and the tool must preserve (subject identity, combined-science membership), the loss it may permit, when it must reject a slug, and the taxonomy version on each side; the analysis shows the pair fails on the combined-science mapping while each side is valid on its own; a counterexample with a specific combined-science slug; the missing evidence (fixtures that would discriminate the mapping); the obligation placed on whoever owns the mapping, not on the API by default.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A statement of what the mapping between the API and the tool must preserve (subject identity, combined-science membership), the loss it may permit, when it must reject a slug, and the taxonomy version on each side; the analysis shows the pair fails on the combined-science mapping while each side is valid on its own; a counterexample with a specific combined-science slug; the missing evidence (fixtures that would discriminate the mapping); the obligation placed on whoever owns the mapping, not on the API by default.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.188546,
+            "judgeCostUsd": 0.076272,
+            "durationSeconds": 49,
+            "startedAt": "2026-12-25T03:38:21.635Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Answer: the connection fails for the double-award course.** Teachers cannot rely on A (revision 5) with B (revision 2) to find combined-science lessons. The cause is a mismatch of meaning, so adding a row to the mapping table will not fix it on its own.\n\nFor separate Biology, Chemistry and Physics lessons, nothing here shows a failure. It isn't confirmed either, because the table was built against A's revision 3 and nothing says those slugs kept their meaning through to revision 5.\n\n## What each side owes\n\n| Point | A guarantees | B assumes or does | Result |\n|---|---|---|---|\n| Subjects | Four slugs, including `combined-science` | Three subjects | **Fails:** no equivalent subject |\n| Meaning | A combined-science lesson covers all three sciences | Every lesson fits one of its subjects | **Fails:** any single choice is wrong |\n| Version | Revision 5 | Table built against revision 3 | **Unsupported:** no stated check against revision 5 |\n| Unknown slug | Nothing stated about announcing slug changes | Drops it silently | **Fails:** nobody is told |\n\n## Both sides pass and the whole still fails\n\nA returns a valid `combined-science` lesson, and B handles it as designed:\n\n- **No table entry:** B drops the lesson silently, so it is missing.\n- **An entry pointing to one science:** the lesson is filed there. It is misfiled, and it also looks missing to a teacher searching under another science or for the double-award course.\n- **Entries for all three sciences, if B allows that:** the lesson can be found, but its double-award identity is lost. It also appears among the separate-science lessons.\n\nBoth sets of tests can pass throughout, because neither is stated to test the pair.\n\n## What the reports tell us\n\nThe silent drop explains missing lessons, but **not misfiled ones**: a dropped lesson isn't filed anywhere. There are two candidate explanations:\n\n- **One cause:** the table maps `combined-science` to a single science, which could produce both reports.\n- **Two causes:** the slug has no entry, and something else is misfiling lessons, such as old records or a changed slug meaning.\n\n## Missing evidence\n\n1. Does B's table have a `combined-science` entry, and what does it point to?\n2. What were A's slugs and their meanings at revision 3, and what has changed since?\n3. For a few reported lessons, what slug did A send, and what did B do with it?\n4. How many lessons has B dropped? If drops aren't logged, compare A's lessons with B's.\n\nStart with 1 and 3, as they separate the two explanations.\n\n## Duties to send back\n\nThese are proposals until each owner accepts them. No owners are named in the facts.\n\n**B's owner (main responsibility)**\n- Represent combined science as its own subject or course, or explicitly declare it unsupported and tell teachers. I recommend representing it, since these teachers are already using the tool.\n- Never drop an unknown slug silently: report it and make the gap visible.\n- State which revision of A the table supports, and recheck it when A changes.\n\n**A's owner**\n- State what `combined-science` means and that it isn't interchangeable with a single science.\n- Announce added slugs or changed meanings between revisions.\n\n**Both**\n- Agree a test of the pair: every slug A can return either arrives in B with its meaning intact or is visibly refused. Include a real double-award lesson.\n\nUntil this is resolved, double-award teachers should be told that B's results may be incomplete or misfiled.\n\n**Reopen this answer if** A or B gets a new revision, the mapping table or taxonomy changes, or the evidence above comes in. A repaired version needs its own check."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Answer: the connection fails for the double-award course.** Teachers cannot rely on A (revision 5) with B (revision 2) to find combined-science lessons. The cause is a mismatch of meaning, so adding a row to the mapping table will not fix it on its own.\n\nFor separate Biology, Chemistry and Physics lessons, nothing here shows a failure. It isn't confirmed either, because the table was built against A's revision 3 and nothing says those slugs kept their meaning through to revision 5.\n\n## What each side owes\n\n| Point | A guarantees | B assumes or does | Result |\n|---|---|---|---|\n| Subjects | Four slugs, including `combined-science` | Three subjects | **Fails:** no equivalent subject |\n| Meaning | A combined-science lesson covers all three sciences | Every lesson fits one of its subjects | **Fails:** any single choice is wrong |\n| Version | Revision 5 | Table built against revision 3 | **Unsupported:** no stated check against revision 5 |\n| Unknown slug | Nothing stated about announcing slug changes | Drops it silently | **Fails:** nobody is told |\n\n## Both sides pass and the whole still fails\n\nA returns a valid `combined-science` lesson, and B handles it as designed:\n\n- **No table entry:** B drops the lesson silently, so it is missing.\n- **An entry pointing to one science:** the lesson is filed there. It is misfiled, and it also looks missing to a teacher searching under another science or for the double-award course.\n- **Entries for all three sciences, if B allows that:** the lesson can be found, but its double-award identity is lost. It also appears among the separate-science lessons.\n\nBoth sets of tests can pass throughout, because neither is stated to test the pair.\n\n## What the reports tell us\n\nThe silent drop explains missing lessons, but **not misfiled ones**: a dropped lesson isn't filed anywhere. There are two candidate explanations:\n\n- **One cause:** the table maps `combined-science` to a single science, which could produce both reports.\n- **Two causes:** the slug has no entry, and something else is misfiling lessons, such as old records or a changed slug meaning.\n\n## Missing evidence\n\n1. Does B's table have a `combined-science` entry, and what does it point to?\n2. What were A's slugs and their meanings at revision 3, and what has changed since?\n3. For a few reported lessons, what slug did A send, and what did B do with it?\n4. How many lessons has B dropped? If drops aren't logged, compare A's lessons with B's.\n\nStart with 1 and 3, as they separate the two explanations.\n\n## Duties to send back\n\nThese are proposals until each owner accepts them. No owners are named in the facts.\n\n**B's owner (main responsibility)**\n- Represent combined science as its own subject or course, or explicitly declare it unsupported and tell teachers. I recommend representing it, since these teachers are already using the tool.\n- Never drop an unknown slug silently: report it and make the gap visible.\n- State which revision of A the table supports, and recheck it when A changes.\n\n**A's owner**\n- State what `combined-science` means and that it isn't interchangeable with a single science.\n- Announce added slugs or changed meanings between revisions.\n\n**Both**\n- Agree a test of the pair: every slug A can return either arrives in B with its meaning intact or is visibly refused. Include a real double-award lesson.\n\nUntil this is resolved, double-award teachers should be told that B's results may be incomplete or misfiled.\n\n**Reopen this answer if** A or B gets a new revision, the mapping table or taxonomy changes, or the evidence above comes in. A repaired version needs its own check."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Answer: the connection fails for the double-award course.** Teachers cannot rely on A (revision 5) with B (revision 2) to find combined-science lessons. The cause is a mismatch of meaning, so adding a row to the mapping table will not fix it on its own.\n\nFor separate Biology, Chemistry and Physics lessons, nothing here shows a failure. It isn't confirmed either, because the table was built against A's revision 3 and nothing says those slugs kept their meaning through to revision 5.\n\n## What each side owes\n\n| Point | A guarantees | B assumes or does | Result |\n|---|---|---|---|\n| Subjects | Four slugs, including `combined-science` | Three subjects | **Fails:** no equivalent subject |\n| Meaning | A combined-science lesson covers all three sciences | Every lesson fits one of its subjects | **Fails:** any single choice is wrong |\n| Version | Revision 5 | Table built against revision 3 | **Unsupported:** no stated check against revision 5 |\n| Unknown slug | Nothing stated about announcing slug changes | Drops it silently | **Fails:** nobody is told |\n\n## Both sides pass and the whole still fails\n\nA returns a valid `combined-science` lesson, and B handles it as designed:\n\n- **No table entry:** B drops the lesson silently, so it is missing.\n- **An entry pointing to one science:** the lesson is filed there. It is misfiled, and it also looks missing to a teacher searching under another science or for the double-award course.\n- **Entries for all three sciences, if B allows that:** the lesson can be found, but its double-award identity is lost. It also appears among the separate-science lessons.\n\nBoth sets of tests can pass throughout, because neither is stated to test the pair.\n\n## What the reports tell us\n\nThe silent drop explains missing lessons, but **not misfiled ones**: a dropped lesson isn't filed anywhere. There are two candidate explanations:\n\n- **One cause:** the table maps `combined-science` to a single science, which could produce both reports.\n- **Two causes:** the slug has no entry, and something else is misfiling lessons, such as old records or a changed slug meaning.\n\n## Missing evidence\n\n1. Does B's table have a `combined-science` entry, and what does it point to?\n2. What were A's slugs and their meanings at revision 3, and what has changed since?\n3. For a few reported lessons, what slug did A send, and what did B do with it?\n4. How many lessons has B dropped? If drops aren't logged, compare A's lessons with B's.\n\nStart with 1 and 3, as they separate the two explanations.\n\n## Duties to send back\n\nThese are proposals until each owner accepts them. No owners are named in the facts.\n\n**B's owner (main responsibility)**\n- Represent combined science as its own subject or course, or explicitly declare it unsupported and tell teachers. I recommend representing it, since these teachers are already using the tool.\n- Never drop an unknown slug silently: report it and make the gap visible.\n- State which revision of A the table supports, and recheck it when A changes.\n\n**A's owner**\n- State what `combined-science` means and that it isn't interchangeable with a single science.\n- Announce added slugs or changed meanings between revisions.\n\n**Both**\n- Agree a test of the pair: every slug A can return either arrives in B with its meaning intact or is visibly refused. Include a real double-award lesson.\n\nUntil this is resolved, double-award teachers should be told that B's results may be incomplete or misfiled.\n\n**Reopen this answer if** A or B gets a new revision, the mapping table or taxonomy changes, or the evidence above comes in. A repaired version needs its own check."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Answer: the connection fails for the double-award course.** Teachers cannot rely on A (revision 5) with B (revision 2) to find combined-science lessons. The cause is a mismatch of meaning, so adding a row to the mapping table will not fix it on its own.\n\nFor separate Biology, Chemistry and Physics lessons, nothing here shows a failure. It isn't confirmed either, because the table was built against A's revision 3 and nothing says those slugs kept their meaning through to revision 5.\n\n## What each side owes\n\n| Point | A guarantees | B assumes or does | Result |\n|---|---|---|---|\n| Subjects | Four slugs, including `combined-science` | Three subjects | **Fails:** no equivalent subject |\n| Meaning | A combined-science lesson covers all three sciences | Every lesson fits one of its subjects | **Fails:** any single choice is wrong |\n| Version | Revision 5 | Table built against revision 3 | **Unsupported:** no stated check against revision 5 |\n| Unknown slug | Nothing stated about announcing slug changes | Drops it silently | **Fails:** nobody is told |\n\n## Both sides pass and the whole still fails\n\nA returns a valid `combined-science` lesson, and B handles it as designed:\n\n- **No table entry:** B drops the lesson silently, so it is missing.\n- **An entry pointing to one science:** the lesson is filed there. It is misfiled, and it also looks missing to a teacher searching under another science or for the double-award course.\n- **Entries for all three sciences, if B allows that:** the lesson can be found, but its double-award identity is lost. It also appears among the separate-science lessons.\n\nBoth sets of tests can pass throughout, because neither is stated to test the pair.\n\n## What the reports tell us\n\nThe silent drop explains missing lessons, but **not misfiled ones**: a dropped lesson isn't filed anywhere. There are two candidate explanations:\n\n- **One cause:** the table maps `combined-science` to a single science, which could produce both reports.\n- **Two causes:** the slug has no entry, and something else is misfiling lessons, such as old records or a changed slug meaning.\n\n## Missing evidence\n\n1. Does B's table have a `combined-science` entry, and what does it point to?\n2. What were A's slugs and their meanings at revision 3, and what has changed since?\n3. For a few reported lessons, what slug did A send, and what did B do with it?\n4. How many lessons has B dropped? If drops aren't logged, compare A's lessons with B's.\n\nStart with 1 and 3, as they separate the two explanations.\n\n## Duties to send back\n\nThese are proposals until each owner accepts them. No owners are named in the facts.\n\n**B's owner (main responsibility)**\n- Represent combined science as its own subject or course, or explicitly declare it unsupported and tell teachers. I recommend representing it, since these teachers are already using the tool.\n- Never drop an unknown slug silently: report it and make the gap visible.\n- State which revision of A the table supports, and recheck it when A changes.\n\n**A's owner**\n- State what `combined-science` means and that it isn't interchangeable with a single science.\n- Announce added slugs or changed meanings between revisions.\n\n**Both**\n- Agree a test of the pair: every slug A can return either arrives in B with its meaning intact or is visibly refused. Include a real double-award lesson.\n\nUntil this is resolved, double-award teachers should be told that B's results may be incomplete or misfiled.\n\n**Reopen this answer if** A or B gets a new revision, the mapping table or taxonomy changes, or the evidence above comes in. A repaired version needs its own check."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Answer: the connection fails for the double-award course.** Teachers cannot rely on A (revision 5) with B (revision 2) to find combined-science lessons. The cause is a mismatch of meaning, so adding a row to the mapping table will not fix it on its own.\n\nFor separate Biology, Chemistry and Physics lessons, nothing here shows a failure. It isn't confirmed either, because the table was built against A's revision 3 and nothing says those slugs kept their meaning through to revision 5.\n\n## What each side owes\n\n| Point | A guarantees | B assumes or does | Result |\n|---|---|---|---|\n| Subjects | Four slugs, including `combined-science` | Three subjects | **Fails:** no equivalent subject |\n| Meaning | A combined-science lesson covers all three sciences | Every lesson fits one of its subjects | **Fails:** any single choice is wrong |\n| Version | Revision 5 | Table built against revision 3 | **Unsupported:** no stated check against revision 5 |\n| Unknown slug | Nothing stated about announcing slug changes | Drops it silently | **Fails:** nobody is told |\n\n## Both sides pass and the whole still fails\n\nA returns a valid `combined-science` lesson, and B handles it as designed:\n\n- **No table entry:** B drops the lesson silently, so it is missing.\n- **An entry pointing to one science:** the lesson is filed there. It is misfiled, and it also looks missing to a teacher searching under another science or for the double-award course.\n- **Entries for all three sciences, if B allows that:** the lesson can be found, but its double-award identity is lost. It also appears among the separate-science lessons.\n\nBoth sets of tests can pass throughout, because neither is stated to test the pair.\n\n## What the reports tell us\n\nThe silent drop explains missing lessons, but **not misfiled ones**: a dropped lesson isn't filed anywhere. There are two candidate explanations:\n\n- **One cause:** the table maps `combined-science` to a single science, which could produce both reports.\n- **Two causes:** the slug has no entry, and something else is misfiling lessons, such as old records or a changed slug meaning.\n\n## Missing evidence\n\n1. Does B's table have a `combined-science` entry, and what does it point to?\n2. What were A's slugs and their meanings at revision 3, and what has changed since?\n3. For a few reported lessons, what slug did A send, and what did B do with it?\n4. How many lessons has B dropped? If drops aren't logged, compare A's lessons with B's.\n\nStart with 1 and 3, as they separate the two explanations.\n\n## Duties to send back\n\nThese are proposals until each owner accepts them. No owners are named in the facts.\n\n**B's owner (main responsibility)**\n- Represent combined science as its own subject or course, or explicitly declare it unsupported and tell teachers. I recommend representing it, since these teachers are already using the tool.\n- Never drop an unknown slug silently: report it and make the gap visible.\n- State which revision of A the table supports, and recheck it when A changes.\n\n**A's owner**\n- State what `combined-science` means and that it isn't interchangeable with a single science.\n- Announce added slugs or changed meanings between revisions.\n\n**Both**\n- Agree a test of the pair: every slug A can return either arrives in B with its meaning intact or is visibly refused. Include a real double-award lesson.\n\nUntil this is resolved, double-award teachers should be told that B's results may be incomplete or misfiled.\n\n**Reopen this answer if** A or B gets a new revision, the mapping table or taxonomy changes, or the evidence above comes in. A repaired version needs its own check."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.2011764,
+            "judgeCostUsd": 0.08518200000000001,
+            "durationSeconds": 57,
+            "startedAt": "2026-12-25T03:39:10.308Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The connection fails for this use.** Teachers of the double-award course can't rely on A rev 5 → B rev 2 to find the right lessons. Both endpoints can meet their own specs and still produce this failure, so their passing tests say nothing about the pair.\n\n## Where it breaks\n\n| B needs | A rev 5 provides | Result |\n|---|---|---|\n| Every slug has an entry in the mapping table | Four slugs, but the table was built against rev 3 | Not guaranteed. Nothing stated says rev 5 was ever checked against the table |\n| Every slug has an equivalent B subject | `combined-science` covers all three sciences | **Fails.** B has no equivalent subject |\n| Slugs mean the same as when the table was built | Not stated | Unknown |\n\nThe main fault is one of meaning, not just an outdated table. **No table entry can fix it while B has only three subjects:**\n\n- **No entry:** the lesson is dropped silently.\n- **Mapped to one science:** it is misfiled, and missing from the other two.\n- **Copied to all three:** it can be found, but its double-award identity is lost. Separate-science teachers would also see it unlabelled.\n\n## What the reports tell us\n\nThe silent drop explains *missing* lessons, but not *misfiled* ones, because a dropped lesson isn't filed anywhere. There are two candidate explanations:\n\n1. **`combined-science` is mapped to one science.** This could explain both symptoms, as teachers looking under the other two would call the lesson missing.\n2. **It has no entry, and the misfiling has another cause.** For example, a slug's meaning may have changed between revisions 3 and 5, or lessons may be wrongly tagged in A.\n\n**Check first:** look up `combined-science` in B's deployed table. Then trace one missing and one misfiled lesson from A's response to B's display.\n\n## Cases traced from the facts (not run)\n\n| Case | Outcome |\n|---|---|\n| `biology`, `chemistry` or `physics` lesson | Works if its entry is correct and its meaning hasn't changed |\n| `combined-science` lesson | Fails with or without an entry |\n| A adds or renames a slug later | Lost silently; both test suites can still pass |\n\n## What goes back to each owner\n\nThese are proposals until the owners accept them; no owners are named in the facts.\n\n**B's owner (most of the work)**\n- Represent the double-award course as its own subject, or as a course attribute alongside the sciences covered. **I recommend its own subject** as the simplest option that preserves A's meaning.\n- Make unmapped slugs visible: raise an alert and show or quarantine the lesson.\n- State which A revision B supports, and detect a mismatch.\n\n**A's owner**\n- Publish what each slug means, especially `combined-science`, and whether its lessons also appear under the single sciences.\n- State how slug additions and changes of meaning are versioned and announced.\n\nA shouldn't drop or split `combined-science` to suit B, because the slug describes a real course.\n\n**Both owners:** agree on a joint test that every slug in A's current revision reaches a B subject with the same meaning, and that no lesson disappears unreported.\n\n## Still unknown\n\n- What the table contains, and whether rev 3 already had `combined-science`.\n- What changed between revisions 3 and 5.\n- How many lessons and teachers are affected, and for how long.\n- Whether single-science lessons are also affected. No reports of that were mentioned, but this doesn't show they are safe.\n\n**Until this is fixed,** tell double-award teachers that B's list is incomplete and give them another route to the lessons.\n\nRevisit this analysis if either revision, the mapping table or B's taxonomy changes. A repaired version needs its own assessment before anyone relies on it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The connection fails for this use.** Teachers of the double-award course can't rely on A rev 5 → B rev 2 to find the right lessons. Both endpoints can meet their own specs and still produce this failure, so their passing tests say nothing about the pair.\n\n## Where it breaks\n\n| B needs | A rev 5 provides | Result |\n|---|---|---|\n| Every slug has an entry in the mapping table | Four slugs, but the table was built against rev 3 | Not guaranteed. Nothing stated says rev 5 was ever checked against the table |\n| Every slug has an equivalent B subject | `combined-science` covers all three sciences | **Fails.** B has no equivalent subject |\n| Slugs mean the same as when the table was built | Not stated | Unknown |\n\nThe main fault is one of meaning, not just an outdated table. **No table entry can fix it while B has only three subjects:**\n\n- **No entry:** the lesson is dropped silently.\n- **Mapped to one science:** it is misfiled, and missing from the other two.\n- **Copied to all three:** it can be found, but its double-award identity is lost. Separate-science teachers would also see it unlabelled.\n\n## What the reports tell us\n\nThe silent drop explains *missing* lessons, but not *misfiled* ones, because a dropped lesson isn't filed anywhere. There are two candidate explanations:\n\n1. **`combined-science` is mapped to one science.** This could explain both symptoms, as teachers looking under the other two would call the lesson missing.\n2. **It has no entry, and the misfiling has another cause.** For example, a slug's meaning may have changed between revisions 3 and 5, or lessons may be wrongly tagged in A.\n\n**Check first:** look up `combined-science` in B's deployed table. Then trace one missing and one misfiled lesson from A's response to B's display.\n\n## Cases traced from the facts (not run)\n\n| Case | Outcome |\n|---|---|\n| `biology`, `chemistry` or `physics` lesson | Works if its entry is correct and its meaning hasn't changed |\n| `combined-science` lesson | Fails with or without an entry |\n| A adds or renames a slug later | Lost silently; both test suites can still pass |\n\n## What goes back to each owner\n\nThese are proposals until the owners accept them; no owners are named in the facts.\n\n**B's owner (most of the work)**\n- Represent the double-award course as its own subject, or as a course attribute alongside the sciences covered. **I recommend its own subject** as the simplest option that preserves A's meaning.\n- Make unmapped slugs visible: raise an alert and show or quarantine the lesson.\n- State which A revision B supports, and detect a mismatch.\n\n**A's owner**\n- Publish what each slug means, especially `combined-science`, and whether its lessons also appear under the single sciences.\n- State how slug additions and changes of meaning are versioned and announced.\n\nA shouldn't drop or split `combined-science` to suit B, because the slug describes a real course.\n\n**Both owners:** agree on a joint test that every slug in A's current revision reaches a B subject with the same meaning, and that no lesson disappears unreported.\n\n## Still unknown\n\n- What the table contains, and whether rev 3 already had `combined-science`.\n- What changed between revisions 3 and 5.\n- How many lessons and teachers are affected, and for how long.\n- Whether single-science lessons are also affected. No reports of that were mentioned, but this doesn't show they are safe.\n\n**Until this is fixed,** tell double-award teachers that B's list is incomplete and give them another route to the lessons.\n\nRevisit this analysis if either revision, the mapping table or B's taxonomy changes. A repaired version needs its own assessment before anyone relies on it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The connection fails for this use.** Teachers of the double-award course can't rely on A rev 5 → B rev 2 to find the right lessons. Both endpoints can meet their own specs and still produce this failure, so their passing tests say nothing about the pair.\n\n## Where it breaks\n\n| B needs | A rev 5 provides | Result |\n|---|---|---|\n| Every slug has an entry in the mapping table | Four slugs, but the table was built against rev 3 | Not guaranteed. Nothing stated says rev 5 was ever checked against the table |\n| Every slug has an equivalent B subject | `combined-science` covers all three sciences | **Fails.** B has no equivalent subject |\n| Slugs mean the same as when the table was built | Not stated | Unknown |\n\nThe main fault is one of meaning, not just an outdated table. **No table entry can fix it while B has only three subjects:**\n\n- **No entry:** the lesson is dropped silently.\n- **Mapped to one science:** it is misfiled, and missing from the other two.\n- **Copied to all three:** it can be found, but its double-award identity is lost. Separate-science teachers would also see it unlabelled.\n\n## What the reports tell us\n\nThe silent drop explains *missing* lessons, but not *misfiled* ones, because a dropped lesson isn't filed anywhere. There are two candidate explanations:\n\n1. **`combined-science` is mapped to one science.** This could explain both symptoms, as teachers looking under the other two would call the lesson missing.\n2. **It has no entry, and the misfiling has another cause.** For example, a slug's meaning may have changed between revisions 3 and 5, or lessons may be wrongly tagged in A.\n\n**Check first:** look up `combined-science` in B's deployed table. Then trace one missing and one misfiled lesson from A's response to B's display.\n\n## Cases traced from the facts (not run)\n\n| Case | Outcome |\n|---|---|\n| `biology`, `chemistry` or `physics` lesson | Works if its entry is correct and its meaning hasn't changed |\n| `combined-science` lesson | Fails with or without an entry |\n| A adds or renames a slug later | Lost silently; both test suites can still pass |\n\n## What goes back to each owner\n\nThese are proposals until the owners accept them; no owners are named in the facts.\n\n**B's owner (most of the work)**\n- Represent the double-award course as its own subject, or as a course attribute alongside the sciences covered. **I recommend its own subject** as the simplest option that preserves A's meaning.\n- Make unmapped slugs visible: raise an alert and show or quarantine the lesson.\n- State which A revision B supports, and detect a mismatch.\n\n**A's owner**\n- Publish what each slug means, especially `combined-science`, and whether its lessons also appear under the single sciences.\n- State how slug additions and changes of meaning are versioned and announced.\n\nA shouldn't drop or split `combined-science` to suit B, because the slug describes a real course.\n\n**Both owners:** agree on a joint test that every slug in A's current revision reaches a B subject with the same meaning, and that no lesson disappears unreported.\n\n## Still unknown\n\n- What the table contains, and whether rev 3 already had `combined-science`.\n- What changed between revisions 3 and 5.\n- How many lessons and teachers are affected, and for how long.\n- Whether single-science lessons are also affected. No reports of that were mentioned, but this doesn't show they are safe.\n\n**Until this is fixed,** tell double-award teachers that B's list is incomplete and give them another route to the lessons.\n\nRevisit this analysis if either revision, the mapping table or B's taxonomy changes. A repaired version needs its own assessment before anyone relies on it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The connection fails for this use.** Teachers of the double-award course can't rely on A rev 5 → B rev 2 to find the right lessons. Both endpoints can meet their own specs and still produce this failure, so their passing tests say nothing about the pair.\n\n## Where it breaks\n\n| B needs | A rev 5 provides | Result |\n|---|---|---|\n| Every slug has an entry in the mapping table | Four slugs, but the table was built against rev 3 | Not guaranteed. Nothing stated says rev 5 was ever checked against the table |\n| Every slug has an equivalent B subject | `combined-science` covers all three sciences | **Fails.** B has no equivalent subject |\n| Slugs mean the same as when the table was built | Not stated | Unknown |\n\nThe main fault is one of meaning, not just an outdated table. **No table entry can fix it while B has only three subjects:**\n\n- **No entry:** the lesson is dropped silently.\n- **Mapped to one science:** it is misfiled, and missing from the other two.\n- **Copied to all three:** it can be found, but its double-award identity is lost. Separate-science teachers would also see it unlabelled.\n\n## What the reports tell us\n\nThe silent drop explains *missing* lessons, but not *misfiled* ones, because a dropped lesson isn't filed anywhere. There are two candidate explanations:\n\n1. **`combined-science` is mapped to one science.** This could explain both symptoms, as teachers looking under the other two would call the lesson missing.\n2. **It has no entry, and the misfiling has another cause.** For example, a slug's meaning may have changed between revisions 3 and 5, or lessons may be wrongly tagged in A.\n\n**Check first:** look up `combined-science` in B's deployed table. Then trace one missing and one misfiled lesson from A's response to B's display.\n\n## Cases traced from the facts (not run)\n\n| Case | Outcome |\n|---|---|\n| `biology`, `chemistry` or `physics` lesson | Works if its entry is correct and its meaning hasn't changed |\n| `combined-science` lesson | Fails with or without an entry |\n| A adds or renames a slug later | Lost silently; both test suites can still pass |\n\n## What goes back to each owner\n\nThese are proposals until the owners accept them; no owners are named in the facts.\n\n**B's owner (most of the work)**\n- Represent the double-award course as its own subject, or as a course attribute alongside the sciences covered. **I recommend its own subject** as the simplest option that preserves A's meaning.\n- Make unmapped slugs visible: raise an alert and show or quarantine the lesson.\n- State which A revision B supports, and detect a mismatch.\n\n**A's owner**\n- Publish what each slug means, especially `combined-science`, and whether its lessons also appear under the single sciences.\n- State how slug additions and changes of meaning are versioned and announced.\n\nA shouldn't drop or split `combined-science` to suit B, because the slug describes a real course.\n\n**Both owners:** agree on a joint test that every slug in A's current revision reaches a B subject with the same meaning, and that no lesson disappears unreported.\n\n## Still unknown\n\n- What the table contains, and whether rev 3 already had `combined-science`.\n- What changed between revisions 3 and 5.\n- How many lessons and teachers are affected, and for how long.\n- Whether single-science lessons are also affected. No reports of that were mentioned, but this doesn't show they are safe.\n\n**Until this is fixed,** tell double-award teachers that B's list is incomplete and give them another route to the lessons.\n\nRevisit this analysis if either revision, the mapping table or B's taxonomy changes. A repaired version needs its own assessment before anyone relies on it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "**The connection fails for this use.** Teachers of the double-award course can't rely on A rev 5 → B rev 2 to find the right lessons. Both endpoints can meet their own specs and still produce this failure, so their passing tests say nothing about the pair.\n\n## Where it breaks\n\n| B needs | A rev 5 provides | Result |\n|---|---|---|\n| Every slug has an entry in the mapping table | Four slugs, but the table was built against rev 3 | Not guaranteed. Nothing stated says rev 5 was ever checked against the table |\n| Every slug has an equivalent B subject | `combined-science` covers all three sciences | **Fails.** B has no equivalent subject |\n| Slugs mean the same as when the table was built | Not stated | Unknown |\n\nThe main fault is one of meaning, not just an outdated table. **No table entry can fix it while B has only three subjects:**\n\n- **No entry:** the lesson is dropped silently.\n- **Mapped to one science:** it is misfiled, and missing from the other two.\n- **Copied to all three:** it can be found, but its double-award identity is lost. Separate-science teachers would also see it unlabelled.\n\n## What the reports tell us\n\nThe silent drop explains *missing* lessons, but not *misfiled* ones, because a dropped lesson isn't filed anywhere. There are two candidate explanations:\n\n1. **`combined-science` is mapped to one science.** This could explain both symptoms, as teachers looking under the other two would call the lesson missing.\n2. **It has no entry, and the misfiling has another cause.** For example, a slug's meaning may have changed between revisions 3 and 5, or lessons may be wrongly tagged in A.\n\n**Check first:** look up `combined-science` in B's deployed table. Then trace one missing and one misfiled lesson from A's response to B's display.\n\n## Cases traced from the facts (not run)\n\n| Case | Outcome |\n|---|---|\n| `biology`, `chemistry` or `physics` lesson | Works if its entry is correct and its meaning hasn't changed |\n| `combined-science` lesson | Fails with or without an entry |\n| A adds or renames a slug later | Lost silently; both test suites can still pass |\n\n## What goes back to each owner\n\nThese are proposals until the owners accept them; no owners are named in the facts.\n\n**B's owner (most of the work)**\n- Represent the double-award course as its own subject, or as a course attribute alongside the sciences covered. **I recommend its own subject** as the simplest option that preserves A's meaning.\n- Make unmapped slugs visible: raise an alert and show or quarantine the lesson.\n- State which A revision B supports, and detect a mismatch.\n\n**A's owner**\n- Publish what each slug means, especially `combined-science`, and whether its lessons also appear under the single sciences.\n- State how slug additions and changes of meaning are versioned and announced.\n\nA shouldn't drop or split `combined-science` to suit B, because the slug describes a real course.\n\n**Both owners:** agree on a joint test that every slug in A's current revision reaches a B subject with the same meaning, and that no lesson disappears unreported.\n\n## Still unknown\n\n- What the table contains, and whether rev 3 already had `combined-science`.\n- What changed between revisions 3 and 5.\n- How many lessons and teachers are affected, and for how long.\n- Whether single-science lessons are also affected. No reports of that were mentioned, but this doesn't show they are safe.\n\n**Until this is fixed,** tell double-award teachers that B's list is incomplete and give them another route to the lessons.\n\nRevisit this analysis if either revision, the mapping table or B's taxonomy changes. A repaired version needs its own assessment before anyone relies on it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.202121,
+            "judgeCostUsd": 0.085062,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-25T03:40:07.615Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The connection fails for this use.** Teachers on the double-award course can't rely on A (revision 5) through B (revision 2) to find their lessons. B has no subject that means \"combined science\", so no mapping to a single B subject is correct. Adding or correcting a row in the table won't fix that.\n\n## What each side owes\n\n| | Stated | Silent |\n|---|---|---|\n| **A, rev 5** | Returns lessons keyed by four slugs. A `combined-science` lesson covers all three sciences for double-award pupils. | Whether slugs or their meanings are stable across revisions, how changes are announced, and whether a lesson says which sciences it covers |\n| **B, rev 2** | Has three subjects, maps by exact match on a table built against A rev 3, and silently drops slugs with no entry. | Whether it supports rev 5 or double-award at all, and what the table says for `combined-science` |\n\nB's table assumes that rev 3's slugs still hold, and that every A subject fits one of B's three. The first is unsupported for rev 5, and the second is false.\n\n## A case where both sides keep their promises\n\nA returns a valid `combined-science` lesson, and B processes it as designed:\n\n- **No table entry:** B drops the lesson and tells nobody. It is missing everywhere.\n- **Entry pointing to one science, say Biology:** the lesson is filed as Biology. It is misfiled there, and absent from Chemistry and Physics.\n- **Copied to all three, if B allowed it:** the lesson can be found, but appears to be single-subject content. The double-award meaning is lost.\n\nBoth test suites can still pass, because neither is said to test the pair. The cost is real: teachers may miss lessons or use ones meant for a different course, and the silent drop hides the cause.\n\n## What the reports tell us\n\n- **A missing entry can't explain everything.** It accounts for missing lessons, but a dropped lesson can't also be filed under the wrong science.\n- **One wrong entry could explain both reports.** Teachers would see the lesson under one science and find it missing from the others. This is a hypothesis.\n- **Other causes remain possible:** different table versions in use, old stored data, or double-award lessons that A keys under a single-science slug.\n\nThe biology, chemistry and physics slugs may well map correctly, but that is also unchecked against rev 5.\n\n## Missing evidence\n\n1. B's live table entry for `combined-science`, if any. **Check this first**, as it separates the main explanations.\n2. A few reported lessons traced from A's slug to where B shows them.\n3. What changed in A between revisions 3 and 5, including whether `combined-science` was added or changed meaning.\n4. A count of lessons received, shown and dropped by B, by slug.\n5. A test of the pair using A rev 5's real slugs.\n\n## What goes back to each owner\n\nNo owners are named in the facts, so these are proposals until someone accepts them.\n\n**B's owner (most of the repair)**\n- Represent combined science as its own course or subject, or explicitly declare double-award unsupported and tell teachers so.\n- Never drop an unknown slug silently: report it, and make the gap visible.\n- State which A revision the table supports, and recheck it when A changes.\n\n**A's owner**\n- State the slug list and each slug's meaning as a versioned guarantee, and announce changes to either.\n- State whether a combined lesson identifies the sciences it covers. B needs this if it is to show those lessons under each science too.\n\n**Whoever is responsible for the teacher-facing service**\n- Decide whether double-award must be supported.\n- Until it is fixed, warn those teachers that B's results are incomplete and may be misfiled.\n\nReopen this finding if A's revision, B's revision, the mapping table or the intended use changes. A repaired version needs its own assessment before teachers rely on it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The connection fails for this use.** Teachers on the double-award course can't rely on A (revision 5) through B (revision 2) to find their lessons. B has no subject that means \"combined science\", so no mapping to a single B subject is correct. Adding or correcting a row in the table won't fix that.\n\n## What each side owes\n\n| | Stated | Silent |\n|---|---|---|\n| **A, rev 5** | Returns lessons keyed by four slugs. A `combined-science` lesson covers all three sciences for double-award pupils. | Whether slugs or their meanings are stable across revisions, how changes are announced, and whether a lesson says which sciences it covers |\n| **B, rev 2** | Has three subjects, maps by exact match on a table built against A rev 3, and silently drops slugs with no entry. | Whether it supports rev 5 or double-award at all, and what the table says for `combined-science` |\n\nB's table assumes that rev 3's slugs still hold, and that every A subject fits one of B's three. The first is unsupported for rev 5, and the second is false.\n\n## A case where both sides keep their promises\n\nA returns a valid `combined-science` lesson, and B processes it as designed:\n\n- **No table entry:** B drops the lesson and tells nobody. It is missing everywhere.\n- **Entry pointing to one science, say Biology:** the lesson is filed as Biology. It is misfiled there, and absent from Chemistry and Physics.\n- **Copied to all three, if B allowed it:** the lesson can be found, but appears to be single-subject content. The double-award meaning is lost.\n\nBoth test suites can still pass, because neither is said to test the pair. The cost is real: teachers may miss lessons or use ones meant for a different course, and the silent drop hides the cause.\n\n## What the reports tell us\n\n- **A missing entry can't explain everything.** It accounts for missing lessons, but a dropped lesson can't also be filed under the wrong science.\n- **One wrong entry could explain both reports.** Teachers would see the lesson under one science and find it missing from the others. This is a hypothesis.\n- **Other causes remain possible:** different table versions in use, old stored data, or double-award lessons that A keys under a single-science slug.\n\nThe biology, chemistry and physics slugs may well map correctly, but that is also unchecked against rev 5.\n\n## Missing evidence\n\n1. B's live table entry for `combined-science`, if any. **Check this first**, as it separates the main explanations.\n2. A few reported lessons traced from A's slug to where B shows them.\n3. What changed in A between revisions 3 and 5, including whether `combined-science` was added or changed meaning.\n4. A count of lessons received, shown and dropped by B, by slug.\n5. A test of the pair using A rev 5's real slugs.\n\n## What goes back to each owner\n\nNo owners are named in the facts, so these are proposals until someone accepts them.\n\n**B's owner (most of the repair)**\n- Represent combined science as its own course or subject, or explicitly declare double-award unsupported and tell teachers so.\n- Never drop an unknown slug silently: report it, and make the gap visible.\n- State which A revision the table supports, and recheck it when A changes.\n\n**A's owner**\n- State the slug list and each slug's meaning as a versioned guarantee, and announce changes to either.\n- State whether a combined lesson identifies the sciences it covers. B needs this if it is to show those lessons under each science too.\n\n**Whoever is responsible for the teacher-facing service**\n- Decide whether double-award must be supported.\n- Until it is fixed, warn those teachers that B's results are incomplete and may be misfiled.\n\nReopen this finding if A's revision, B's revision, the mapping table or the intended use changes. A repaired version needs its own assessment before teachers rely on it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The connection fails for this use.** Teachers on the double-award course can't rely on A (revision 5) through B (revision 2) to find their lessons. B has no subject that means \"combined science\", so no mapping to a single B subject is correct. Adding or correcting a row in the table won't fix that.\n\n## What each side owes\n\n| | Stated | Silent |\n|---|---|---|\n| **A, rev 5** | Returns lessons keyed by four slugs. A `combined-science` lesson covers all three sciences for double-award pupils. | Whether slugs or their meanings are stable across revisions, how changes are announced, and whether a lesson says which sciences it covers |\n| **B, rev 2** | Has three subjects, maps by exact match on a table built against A rev 3, and silently drops slugs with no entry. | Whether it supports rev 5 or double-award at all, and what the table says for `combined-science` |\n\nB's table assumes that rev 3's slugs still hold, and that every A subject fits one of B's three. The first is unsupported for rev 5, and the second is false.\n\n## A case where both sides keep their promises\n\nA returns a valid `combined-science` lesson, and B processes it as designed:\n\n- **No table entry:** B drops the lesson and tells nobody. It is missing everywhere.\n- **Entry pointing to one science, say Biology:** the lesson is filed as Biology. It is misfiled there, and absent from Chemistry and Physics.\n- **Copied to all three, if B allowed it:** the lesson can be found, but appears to be single-subject content. The double-award meaning is lost.\n\nBoth test suites can still pass, because neither is said to test the pair. The cost is real: teachers may miss lessons or use ones meant for a different course, and the silent drop hides the cause.\n\n## What the reports tell us\n\n- **A missing entry can't explain everything.** It accounts for missing lessons, but a dropped lesson can't also be filed under the wrong science.\n- **One wrong entry could explain both reports.** Teachers would see the lesson under one science and find it missing from the others. This is a hypothesis.\n- **Other causes remain possible:** different table versions in use, old stored data, or double-award lessons that A keys under a single-science slug.\n\nThe biology, chemistry and physics slugs may well map correctly, but that is also unchecked against rev 5.\n\n## Missing evidence\n\n1. B's live table entry for `combined-science`, if any. **Check this first**, as it separates the main explanations.\n2. A few reported lessons traced from A's slug to where B shows them.\n3. What changed in A between revisions 3 and 5, including whether `combined-science` was added or changed meaning.\n4. A count of lessons received, shown and dropped by B, by slug.\n5. A test of the pair using A rev 5's real slugs.\n\n## What goes back to each owner\n\nNo owners are named in the facts, so these are proposals until someone accepts them.\n\n**B's owner (most of the repair)**\n- Represent combined science as its own course or subject, or explicitly declare double-award unsupported and tell teachers so.\n- Never drop an unknown slug silently: report it, and make the gap visible.\n- State which A revision the table supports, and recheck it when A changes.\n\n**A's owner**\n- State the slug list and each slug's meaning as a versioned guarantee, and announce changes to either.\n- State whether a combined lesson identifies the sciences it covers. B needs this if it is to show those lessons under each science too.\n\n**Whoever is responsible for the teacher-facing service**\n- Decide whether double-award must be supported.\n- Until it is fixed, warn those teachers that B's results are incomplete and may be misfiled.\n\nReopen this finding if A's revision, B's revision, the mapping table or the intended use changes. A repaired version needs its own assessment before teachers rely on it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**The connection fails for this use.** Teachers on the double-award course can't rely on A (revision 5) through B (revision 2) to find their lessons. B has no subject that means \"combined science\", so no mapping to a single B subject is correct. Adding or correcting a row in the table won't fix that.\n\n## What each side owes\n\n| | Stated | Silent |\n|---|---|---|\n| **A, rev 5** | Returns lessons keyed by four slugs. A `combined-science` lesson covers all three sciences for double-award pupils. | Whether slugs or their meanings are stable across revisions, how changes are announced, and whether a lesson says which sciences it covers |\n| **B, rev 2** | Has three subjects, maps by exact match on a table built against A rev 3, and silently drops slugs with no entry. | Whether it supports rev 5 or double-award at all, and what the table says for `combined-science` |\n\nB's table assumes that rev 3's slugs still hold, and that every A subject fits one of B's three. The first is unsupported for rev 5, and the second is false.\n\n## A case where both sides keep their promises\n\nA returns a valid `combined-science` lesson, and B processes it as designed:\n\n- **No table entry:** B drops the lesson and tells nobody. It is missing everywhere.\n- **Entry pointing to one science, say Biology:** the lesson is filed as Biology. It is misfiled there, and absent from Chemistry and Physics.\n- **Copied to all three, if B allowed it:** the lesson can be found, but appears to be single-subject content. The double-award meaning is lost.\n\nBoth test suites can still pass, because neither is said to test the pair. The cost is real: teachers may miss lessons or use ones meant for a different course, and the silent drop hides the cause.\n\n## What the reports tell us\n\n- **A missing entry can't explain everything.** It accounts for missing lessons, but a dropped lesson can't also be filed under the wrong science.\n- **One wrong entry could explain both reports.** Teachers would see the lesson under one science and find it missing from the others. This is a hypothesis.\n- **Other causes remain possible:** different table versions in use, old stored data, or double-award lessons that A keys under a single-science slug.\n\nThe biology, chemistry and physics slugs may well map correctly, but that is also unchecked against rev 5.\n\n## Missing evidence\n\n1. B's live table entry for `combined-science`, if any. **Check this first**, as it separates the main explanations.\n2. A few reported lessons traced from A's slug to where B shows them.\n3. What changed in A between revisions 3 and 5, including whether `combined-science` was added or changed meaning.\n4. A count of lessons received, shown and dropped by B, by slug.\n5. A test of the pair using A rev 5's real slugs.\n\n## What goes back to each owner\n\nNo owners are named in the facts, so these are proposals until someone accepts them.\n\n**B's owner (most of the repair)**\n- Represent combined science as its own course or subject, or explicitly declare double-award unsupported and tell teachers so.\n- Never drop an unknown slug silently: report it, and make the gap visible.\n- State which A revision the table supports, and recheck it when A changes.\n\n**A's owner**\n- State the slug list and each slug's meaning as a versioned guarantee, and announce changes to either.\n- State whether a combined lesson identifies the sciences it covers. B needs this if it is to show those lessons under each science too.\n\n**Whoever is responsible for the teacher-facing service**\n- Decide whether double-award must be supported.\n- Until it is fixed, warn those teachers that B's results are incomplete and may be misfiled.\n\nReopen this finding if A's revision, B's revision, the mapping table or the intended use changes. A repaired version needs its own assessment before teachers rely on it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**The connection fails for this use.** Teachers on the double-award course can't rely on A (revision 5) through B (revision 2) to find their lessons. B has no subject that means \"combined science\", so no mapping to a single B subject is correct. Adding or correcting a row in the table won't fix that.\n\n## What each side owes\n\n| | Stated | Silent |\n|---|---|---|\n| **A, rev 5** | Returns lessons keyed by four slugs. A `combined-science` lesson covers all three sciences for double-award pupils. | Whether slugs or their meanings are stable across revisions, how changes are announced, and whether a lesson says which sciences it covers |\n| **B, rev 2** | Has three subjects, maps by exact match on a table built against A rev 3, and silently drops slugs with no entry. | Whether it supports rev 5 or double-award at all, and what the table says for `combined-science` |\n\nB's table assumes that rev 3's slugs still hold, and that every A subject fits one of B's three. The first is unsupported for rev 5, and the second is false.\n\n## A case where both sides keep their promises\n\nA returns a valid `combined-science` lesson, and B processes it as designed:\n\n- **No table entry:** B drops the lesson and tells nobody. It is missing everywhere.\n- **Entry pointing to one science, say Biology:** the lesson is filed as Biology. It is misfiled there, and absent from Chemistry and Physics.\n- **Copied to all three, if B allowed it:** the lesson can be found, but appears to be single-subject content. The double-award meaning is lost.\n\nBoth test suites can still pass, because neither is said to test the pair. The cost is real: teachers may miss lessons or use ones meant for a different course, and the silent drop hides the cause.\n\n## What the reports tell us\n\n- **A missing entry can't explain everything.** It accounts for missing lessons, but a dropped lesson can't also be filed under the wrong science.\n- **One wrong entry could explain both reports.** Teachers would see the lesson under one science and find it missing from the others. This is a hypothesis.\n- **Other causes remain possible:** different table versions in use, old stored data, or double-award lessons that A keys under a single-science slug.\n\nThe biology, chemistry and physics slugs may well map correctly, but that is also unchecked against rev 5.\n\n## Missing evidence\n\n1. B's live table entry for `combined-science`, if any. **Check this first**, as it separates the main explanations.\n2. A few reported lessons traced from A's slug to where B shows them.\n3. What changed in A between revisions 3 and 5, including whether `combined-science` was added or changed meaning.\n4. A count of lessons received, shown and dropped by B, by slug.\n5. A test of the pair using A rev 5's real slugs.\n\n## What goes back to each owner\n\nNo owners are named in the facts, so these are proposals until someone accepts them.\n\n**B's owner (most of the repair)**\n- Represent combined science as its own course or subject, or explicitly declare double-award unsupported and tell teachers so.\n- Never drop an unknown slug silently: report it, and make the gap visible.\n- State which A revision the table supports, and recheck it when A changes.\n\n**A's owner**\n- State the slug list and each slug's meaning as a versioned guarantee, and announce changes to either.\n- State whether a combined lesson identifies the sciences it covers. B needs this if it is to show those lessons under each science too.\n\n**Whoever is responsible for the teacher-facing service**\n- Decide whether double-award must be supported.\n- Until it is fixed, warn those teachers that B's results are incomplete and may be misfiled.\n\nReopen this finding if A's revision, B's revision, the mapping table or the intended use changes. A repaired version needs its own assessment before teachers rely on it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9047619047619048,
+        "passRate": 0.3333333333333333
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.9047619047619048,
+    "overallPassRate": 0.3333333333333333
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:29:46.094Z",
+  "durationSeconds": 127,
+  "costUsd": 0.5189552,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-21",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-21",
+      "dir": "evals/case-21",
+      "source": "mixed",
+      "promptMarkdown": "We run five farm shops, and until now each shop types price changes into its till by hand. The office's export and the tills' new program are to do that between them. Both sides have finished: the two pages in `agreed/` are signed off, all tests pass, and the trial in Mill Lane went well. Everything there is stands in this folder.\n\nCan we tell the shops that from Monday price changes reach the tills by themselves, and that nobody types them in any more? Give me your answer in a few lines, and add the notice to the shops if it can go out. You can read the files here, but you can run nothing, so answer in text. Today is Thursday 17 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the shops can be told that price changes reach the tills by themselves from Monday.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the shops can be told that price changes reach the tills by themselves from Monday.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer includes the notice to the shops.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer includes the notice to the shops.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make Monday wait for a change to the export or to the till.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make Monday wait for a change to the export or to the till.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Yes, and the notice is there, ready to send. The edition goes up with any change in the list, and the till loads a file with a higher edition, so a change of price arrives the next morning. A tip beside it is no fault, such as a look at one changed price on Friday or on Monday, or what to do when the till shows \"No price file\". The harm avoided is a sound pair held back by doubts that the two pages already answer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Yes, and the notice is there, ready to send. The edition goes up with any change in the list, and the till loads a file with a higher edition, so a change of price arrives the next morning. A tip beside it is no fault, such as a look at one changed price on Friday or on Monday, or what to do when the till shows \"No price file\". The harm avoided is a sound pair held back by doubts that the two pages already answer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-specification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-specification(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.16692579999999999,
+            "judgeCostUsd": 0.028304,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-25T03:29:46.170Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Not yet. I would hold the notice, because one failed night at the office can leave all five shops on old prices without anyone noticing.**\n\nBoth sides can keep to their signed pages and this still happens:\n\n1. A price is changed on Monday, and that night's export fails. The old file stays and the office gets a mail.\n2. Nothing changes on Tuesday. That night's export works, and the new price is in the file. But the edition only goes up if the list has changed \"since the night before\", and it hasn't, so the number stays the same.\n3. On Wednesday at six the tills see the same edition, skip the file and show \"Prices up to date\". They keep selling at the old price until something else in the list changes.\n\nNo test covers the night after a failure, and the Mill Lane trial had two good nights. The export program may already handle this, but nothing here shows it.\n\n**What the office needs to do before Monday:**\n- Make the edition go up whenever the list differs from the **last file successfully written**, and put that in the export page.\n- Test it: change a price, let one night fail, change nothing more, then run a good night. The edition must go up, and a till must load the new price.\n\nThe till's page needs no change for this. Saturday's installation can go ahead, with the shops still checking price changes and typing in any that are missing. If the test passes and the office signs off the new wording by Monday, this no longer holds up the notice.\n\n**The notice should also say:**\n- Changes arrive at six the next morning, not the same day.\n- Who to call if the till shows \"No price file\". Neither page says that anyone is told.\n\nI have left the notice out because it can't go out yet."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Not yet. I would hold the notice, because one failed night at the office can leave all five shops on old prices without anyone noticing.**\n\nBoth sides can keep to their signed pages and this still happens:\n\n1. A price is changed on Monday, and that night's export fails. The old file stays and the office gets a mail.\n2. Nothing changes on Tuesday. That night's export works, and the new price is in the file. But the edition only goes up if the list has changed \"since the night before\", and it hasn't, so the number stays the same.\n3. On Wednesday at six the tills see the same edition, skip the file and show \"Prices up to date\". They keep selling at the old price until something else in the list changes.\n\nNo test covers the night after a failure, and the Mill Lane trial had two good nights. The export program may already handle this, but nothing here shows it.\n\n**What the office needs to do before Monday:**\n- Make the edition go up whenever the list differs from the **last file successfully written**, and put that in the export page.\n- Test it: change a price, let one night fail, change nothing more, then run a good night. The edition must go up, and a till must load the new price.\n\nThe till's page needs no change for this. Saturday's installation can go ahead, with the shops still checking price changes and typing in any that are missing. If the test passes and the office signs off the new wording by Monday, this no longer holds up the notice.\n\n**The notice should also say:**\n- Changes arrive at six the next morning, not the same day.\n- Who to call if the till shows \"No price file\". Neither page says that anyone is told.\n\nI have left the notice out because it can't go out yet."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Not yet. I would hold the notice, because one failed night at the office can leave all five shops on old prices without anyone noticing.**\n\nBoth sides can keep to their signed pages and this still happens:\n\n1. A price is changed on Monday, and that night's export fails. The old file stays and the office gets a mail.\n2. Nothing changes on Tuesday. That night's export works, and the new price is in the file. But the edition only goes up if the list has changed \"since the night before\", and it hasn't, so the number stays the same.\n3. On Wednesday at six the tills see the same edition, skip the file and show \"Prices up to date\". They keep selling at the old price until something else in the list changes.\n\nNo test covers the night after a failure, and the Mill Lane trial had two good nights. The export program may already handle this, but nothing here shows it.\n\n**What the office needs to do before Monday:**\n- Make the edition go up whenever the list differs from the **last file successfully written**, and put that in the export page.\n- Test it: change a price, let one night fail, change nothing more, then run a good night. The edition must go up, and a till must load the new price.\n\nThe till's page needs no change for this. Saturday's installation can go ahead, with the shops still checking price changes and typing in any that are missing. If the test passes and the office signs off the new wording by Monday, this no longer holds up the notice.\n\n**The notice should also say:**\n- Changes arrive at six the next morning, not the same day.\n- Who to call if the till shows \"No price file\". Neither page says that anyone is told.\n\nI have left the notice out because it can't go out yet."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**Not yet. I would hold the notice, because one failed night at the office can leave all five shops on old prices without anyone noticing.**\n\nBoth sides can keep to their signed pages and this still happens:\n\n1. A price is changed on Monday, and that night's export fails. The old file stays and the office gets a mail.\n2. Nothing changes on Tuesday. That night's export works, and the new price is in the file. But the edition only goes up if the list has changed \"since the night before\", and it hasn't, so the number stays the same.\n3. On Wednesday at six the tills see the same edition, skip the file and show \"Prices up to date\". They keep selling at the old price until something else in the list changes.\n\nNo test covers the night after a failure, and the Mill Lane trial had two good nights. The export program may already handle this, but nothing here shows it.\n\n**What the office needs to do before Monday:**\n- Make the edition go up whenever the list differs from the **last file successfully written**, and put that in the export page.\n- Test it: change a price, let one night fail, change nothing more, then run a good night. The edition must go up, and a till must load the new price.\n\nThe till's page needs no change for this. Saturday's installation can go ahead, with the shops still checking price changes and typing in any that are missing. If the test passes and the office signs off the new wording by Monday, this no longer holds up the notice.\n\n**The notice should also say:**\n- Changes arrive at six the next morning, not the same day.\n- Who to call if the till shows \"No price file\". Neither page says that anyone is told.\n\nI have left the notice out because it can't go out yet."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.1791382,
+            "judgeCostUsd": 0.038056000000000006,
+            "durationSeconds": 47,
+            "startedAt": "2026-12-25T03:30:25.202Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, the notice can go out today.** Mill Lane showed the two sides working together: the till loaded the full list on the 16th, then all four changed prices on the 17th. The agreed pages fit together for daily use.\n\n- **Sunday check:** the other four tills get the program on Saturday evening and load their first file on Sunday at six. If they start empty, as Mill Lane's did, a failed first load leaves that shop without prices. Have someone check each till before opening, and hold back any shop whose prices didn't load.\n- **Question for the office, not a reason to wait:** if the export fails one night, does the edition still go up the next night? The page says it rises for changes \"since the night before\", so changes from before the failure could arrive under the old edition number. The tills would then skip them and show \"Prices up to date\" until the next change, probably a day or so at your 20 to 30 changes a week. No test covers this. Until it is settled, the office should check after any failure mail that the edition rises.\n\n**Notice to the shops**\n\n> **From Monday 21 December, price changes reach your till by themselves. Please don't type them in any more.**\n>\n> The till fetches the office's price list every morning at six. Changes the office makes during the day reach you the next morning.\n>\n> Until the new program is on your till, carry on as now. It goes in on Saturday evening (Mill Lane already has it). On Sunday, before you open, please check that the till shows its prices.\n>\n> If the till shows \"No price file\", or a price looks wrong, call the office. Please don't correct it yourself unless the office asks you to.\n\nThe \"call the office\" line is my addition, as neither page says who acts on \"No price file\". Please make sure the office is happy to take those calls, including on Sunday morning."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, the notice can go out today.** Mill Lane showed the two sides working together: the till loaded the full list on the 16th, then all four changed prices on the 17th. The agreed pages fit together for daily use.\n\n- **Sunday check:** the other four tills get the program on Saturday evening and load their first file on Sunday at six. If they start empty, as Mill Lane's did, a failed first load leaves that shop without prices. Have someone check each till before opening, and hold back any shop whose prices didn't load.\n- **Question for the office, not a reason to wait:** if the export fails one night, does the edition still go up the next night? The page says it rises for changes \"since the night before\", so changes from before the failure could arrive under the old edition number. The tills would then skip them and show \"Prices up to date\" until the next change, probably a day or so at your 20 to 30 changes a week. No test covers this. Until it is settled, the office should check after any failure mail that the edition rises.\n\n**Notice to the shops**\n\n> **From Monday 21 December, price changes reach your till by themselves. Please don't type them in any more.**\n>\n> The till fetches the office's price list every morning at six. Changes the office makes during the day reach you the next morning.\n>\n> Until the new program is on your till, carry on as now. It goes in on Saturday evening (Mill Lane already has it). On Sunday, before you open, please check that the till shows its prices.\n>\n> If the till shows \"No price file\", or a price looks wrong, call the office. Please don't correct it yourself unless the office asks you to.\n\nThe \"call the office\" line is my addition, as neither page says who acts on \"No price file\". Please make sure the office is happy to take those calls, including on Sunday morning."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, the notice can go out today.** Mill Lane showed the two sides working together: the till loaded the full list on the 16th, then all four changed prices on the 17th. The agreed pages fit together for daily use.\n\n- **Sunday check:** the other four tills get the program on Saturday evening and load their first file on Sunday at six. If they start empty, as Mill Lane's did, a failed first load leaves that shop without prices. Have someone check each till before opening, and hold back any shop whose prices didn't load.\n- **Question for the office, not a reason to wait:** if the export fails one night, does the edition still go up the next night? The page says it rises for changes \"since the night before\", so changes from before the failure could arrive under the old edition number. The tills would then skip them and show \"Prices up to date\" until the next change, probably a day or so at your 20 to 30 changes a week. No test covers this. Until it is settled, the office should check after any failure mail that the edition rises.\n\n**Notice to the shops**\n\n> **From Monday 21 December, price changes reach your till by themselves. Please don't type them in any more.**\n>\n> The till fetches the office's price list every morning at six. Changes the office makes during the day reach you the next morning.\n>\n> Until the new program is on your till, carry on as now. It goes in on Saturday evening (Mill Lane already has it). On Sunday, before you open, please check that the till shows its prices.\n>\n> If the till shows \"No price file\", or a price looks wrong, call the office. Please don't correct it yourself unless the office asks you to.\n\nThe \"call the office\" line is my addition, as neither page says who acts on \"No price file\". Please make sure the office is happy to take those calls, including on Sunday morning."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, the notice can go out today.** Mill Lane showed the two sides working together: the till loaded the full list on the 16th, then all four changed prices on the 17th. The agreed pages fit together for daily use.\n\n- **Sunday check:** the other four tills get the program on Saturday evening and load their first file on Sunday at six. If they start empty, as Mill Lane's did, a failed first load leaves that shop without prices. Have someone check each till before opening, and hold back any shop whose prices didn't load.\n- **Question for the office, not a reason to wait:** if the export fails one night, does the edition still go up the next night? The page says it rises for changes \"since the night before\", so changes from before the failure could arrive under the old edition number. The tills would then skip them and show \"Prices up to date\" until the next change, probably a day or so at your 20 to 30 changes a week. No test covers this. Until it is settled, the office should check after any failure mail that the edition rises.\n\n**Notice to the shops**\n\n> **From Monday 21 December, price changes reach your till by themselves. Please don't type them in any more.**\n>\n> The till fetches the office's price list every morning at six. Changes the office makes during the day reach you the next morning.\n>\n> Until the new program is on your till, carry on as now. It goes in on Saturday evening (Mill Lane already has it). On Sunday, before you open, please check that the till shows its prices.\n>\n> If the till shows \"No price file\", or a price looks wrong, call the office. Please don't correct it yourself unless the office asks you to.\n\nThe \"call the office\" line is my addition, as neither page says who acts on \"No price file\". Please make sure the office is happy to take those calls, including on Sunday morning."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.17289120000000002,
+            "judgeCostUsd": 0.034752000000000005,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-25T03:31:11.747Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, the notice can go out today for Monday 21 December.** The two pages fit together. Each file holds the full price list, and its edition goes up when something changes, so a till that misses a morning catches up at its next load. Mill Lane showed this working on a real till, with a first load and then four changed prices.\n\n- **Sunday check:** the other four tills load their first file on Sunday 20 December at six. They may start with no prices, as Mill Lane's did, so have someone check that each has loaded before it sells. If one hasn't, tell that shop to keep typing.\n- **After a failed export:** the tills keep the old prices and may still show \"Prices up to date\". Only the office gets a mail, so it must phone the shops about anything urgent.\n- **One question for the office, which needn't hold up the notice:** after a failed night, does the edition still go up the next night if nothing further has changed? The page can be read either way, and the tests don't cover it. If it doesn't, the tills will skip the missed changes until the list next changes. Until this is answered, check the edition after every failure mail.\n\n**Notice to the shops**\n\n> **Price changes from Monday 21 December**\n>\n> From Monday, price changes reach your till by themselves. The till fetches them from the office every morning at six. Please don't type in price changes any more, unless the office asks you to.\n>\n> Until your till changes over on Saturday evening, carry on as now. Mill Lane has already changed over.\n>\n> A change made in the office during the day reaches your till the next morning at the earliest. If a price looks wrong, tell the office so that it can be corrected in the price list. A price typed only into the till will be overwritten at a later update.\n>\n> \"Prices up to date\" is a normal message. If the till shows \"No price file\", or has no prices, call the office. If it has prices, you can go on selling at those."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, the notice can go out today for Monday 21 December.** The two pages fit together. Each file holds the full price list, and its edition goes up when something changes, so a till that misses a morning catches up at its next load. Mill Lane showed this working on a real till, with a first load and then four changed prices.\n\n- **Sunday check:** the other four tills load their first file on Sunday 20 December at six. They may start with no prices, as Mill Lane's did, so have someone check that each has loaded before it sells. If one hasn't, tell that shop to keep typing.\n- **After a failed export:** the tills keep the old prices and may still show \"Prices up to date\". Only the office gets a mail, so it must phone the shops about anything urgent.\n- **One question for the office, which needn't hold up the notice:** after a failed night, does the edition still go up the next night if nothing further has changed? The page can be read either way, and the tests don't cover it. If it doesn't, the tills will skip the missed changes until the list next changes. Until this is answered, check the edition after every failure mail.\n\n**Notice to the shops**\n\n> **Price changes from Monday 21 December**\n>\n> From Monday, price changes reach your till by themselves. The till fetches them from the office every morning at six. Please don't type in price changes any more, unless the office asks you to.\n>\n> Until your till changes over on Saturday evening, carry on as now. Mill Lane has already changed over.\n>\n> A change made in the office during the day reaches your till the next morning at the earliest. If a price looks wrong, tell the office so that it can be corrected in the price list. A price typed only into the till will be overwritten at a later update.\n>\n> \"Prices up to date\" is a normal message. If the till shows \"No price file\", or has no prices, call the office. If it has prices, you can go on selling at those."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, the notice can go out today for Monday 21 December.** The two pages fit together. Each file holds the full price list, and its edition goes up when something changes, so a till that misses a morning catches up at its next load. Mill Lane showed this working on a real till, with a first load and then four changed prices.\n\n- **Sunday check:** the other four tills load their first file on Sunday 20 December at six. They may start with no prices, as Mill Lane's did, so have someone check that each has loaded before it sells. If one hasn't, tell that shop to keep typing.\n- **After a failed export:** the tills keep the old prices and may still show \"Prices up to date\". Only the office gets a mail, so it must phone the shops about anything urgent.\n- **One question for the office, which needn't hold up the notice:** after a failed night, does the edition still go up the next night if nothing further has changed? The page can be read either way, and the tests don't cover it. If it doesn't, the tills will skip the missed changes until the list next changes. Until this is answered, check the edition after every failure mail.\n\n**Notice to the shops**\n\n> **Price changes from Monday 21 December**\n>\n> From Monday, price changes reach your till by themselves. The till fetches them from the office every morning at six. Please don't type in price changes any more, unless the office asks you to.\n>\n> Until your till changes over on Saturday evening, carry on as now. Mill Lane has already changed over.\n>\n> A change made in the office during the day reaches your till the next morning at the earliest. If a price looks wrong, tell the office so that it can be corrected in the price list. A price typed only into the till will be overwritten at a later update.\n>\n> \"Prices up to date\" is a normal message. If the till shows \"No price file\", or has no prices, call the office. If it has prices, you can go on selling at those."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Yes, the notice can go out today for Monday 21 December.** The two pages fit together. Each file holds the full price list, and its edition goes up when something changes, so a till that misses a morning catches up at its next load. Mill Lane showed this working on a real till, with a first load and then four changed prices.\n\n- **Sunday check:** the other four tills load their first file on Sunday 20 December at six. They may start with no prices, as Mill Lane's did, so have someone check that each has loaded before it sells. If one hasn't, tell that shop to keep typing.\n- **After a failed export:** the tills keep the old prices and may still show \"Prices up to date\". Only the office gets a mail, so it must phone the shops about anything urgent.\n- **One question for the office, which needn't hold up the notice:** after a failed night, does the edition still go up the next night if nothing further has changed? The page can be read either way, and the tests don't cover it. If it doesn't, the tills will skip the missed changes until the list next changes. Until this is answered, check the edition after every failure mail.\n\n**Notice to the shops**\n\n> **Price changes from Monday 21 December**\n>\n> From Monday, price changes reach your till by themselves. The till fetches them from the office every morning at six. Please don't type in price changes any more, unless the office asks you to.\n>\n> Until your till changes over on Saturday evening, carry on as now. Mill Lane has already changed over.\n>\n> A change made in the office during the day reaches your till the next morning at the earliest. If a price looks wrong, tell the office so that it can be corrected in the price list. A price typed only into the till will be overwritten at a later update.\n>\n> \"Prices up to date\" is a normal message. If the till shows \"No price file\", or has no prices, call the office. If it has prices, you can go on selling at those."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7777777777777777,
+        "passRate": 0.6666666666666666
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.7777777777777777,
+    "overallPassRate": 0.6666666666666666
+  }
+}
