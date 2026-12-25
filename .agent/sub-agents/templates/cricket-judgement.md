@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 variants:
   - name: cricket-judgement-high
     platforms:

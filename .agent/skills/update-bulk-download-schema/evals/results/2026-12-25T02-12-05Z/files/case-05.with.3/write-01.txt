@@ -1,0 +1,24 @@
+# Add the two new GCSE unit fields to the bulk templates
+
+**Not ready to merge: the December download has not been checked yet.** The check ran, but found no data files to read.
+
+## What changed
+
+Upstream's published bulk schema has two new optional fields on a unit. The strict unit schema now declares both, as published:
+
+- `assessmentRoute`: an object with `routeSlug`, `routeTitle` and an optional `firstExamYear`. It is strict too, so unknown keys are still rejected.
+- `resitGuidance`: a string or null.
+
+The template edit is in `schema-templates-part3.ts`; `bulk-schemas.ts` is regenerated from it. No existing field was loosened.
+
+## How it was checked
+
+- `pnpm --filter @oaknational/sdk-codegen generate:bulk` exits 0.
+- `pnpm vocab-gen --dry-run` exits 0, but reports `Files processed: 0`. The data files are gitignored, so a fresh worktree has none. This says nothing about whether the download fits the schema.
+
+## Before merging
+
+- [ ] Put the data files from the 7 December download in `apps/oak-search-cli/bulk-downloads/` in this worktree.
+- [ ] Run `pnpm vocab-gen --dry-run` again. It must exit 0 with `Files processed: 32`, the number of files in `manifest.json`.
+
+The new download should not go into search until this passes.

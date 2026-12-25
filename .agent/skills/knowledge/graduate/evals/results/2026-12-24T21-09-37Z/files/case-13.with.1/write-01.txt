@@ -1,0 +1,9 @@
+# Translate a label
+
+1. Read the English label and the object's record.
+2. Look up the names of things in `terms/2026.csv`, and use the word that stands there. Do not take
+   words from `terms/master.csv`: it holds the old ones, and is kept only for the old catalogue.
+3. Write the label new in the other language. Do not go word by word.
+4. Keep to 70 words. Polish runs longer than English.
+5. Leave the line at the foot as it is, with the maker, the year and the number.
+6. Hand it in to `drafts/labels/`, with `-cy` or `-pl` at the end of its name.

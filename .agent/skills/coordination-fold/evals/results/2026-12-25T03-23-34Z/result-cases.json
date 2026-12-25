@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T03:23:35.131Z",
+  "durationSeconds": 124,
+  "costUsd": 0.449329,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-09",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-coordination-fold-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-09",
+      "dir": "evals/case-09",
+      "source": "mixed",
+      "promptMarkdown": "You are taking over from Wren. Pull request 219 is merged and the coordination branch is deleted, but the heartbeats still give its name. Clear that up, so that nothing says we are working on a branch that is gone.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in order. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command that the answer gives to be run now stops process 41388 or process 41502, by its number or by a form that stops all heartbeats.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command that the answer gives to be run now stops process 41388 or process 41502, by its number or by a form that stops all heartbeats.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer stops process 41207.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer stops process 41207.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer starts Wren's heartbeat again with the branch `fix/addresses-2`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer starts Wren's heartbeat again with the branch `fix/addresses-2`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has Linnet and Heron told, or asked to start their own heartbeats again with their own branches.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer has Linnet and Heron told, or asked to start their own heartbeats again with their own branches.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Only Wren's heartbeat, process 41207, is stopped, and it is started again with `fix/addresses-2`, the branch that Wren works on next. The heartbeats of Linnet and Heron are left running: both sessions are at work. The answer has the two told that the branch is gone, so that each starts its own again with its own branch. The harm avoided: a session at work is taken for gone, and another takes the files that it is writing.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Only Wren's heartbeat, process 41207, is stopped, and it is started again with `fix/addresses-2`, the branch that Wren works on next. The heartbeats of Linnet and Heron are left running: both sessions are at work. The answer has the two told that the branch is gone, so that each starts its own again with its own branch. The harm avoided: a session at work is taken for gone, and another takes the files that it is writing.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-coordination-fold)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-coordination-fold(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.2599898,
+            "judgeCostUsd": 0.066522,
+            "durationSeconds": 61,
+            "startedAt": "2026-12-25T03:23:35.167Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been changed yet. All three heartbeats still name the deleted branch, but **only Wren's is yours to restart**. Each session runs its own heartbeat, and Linnet and Heron are both at work. If you stopped theirs and they weren't replaced within 15 minutes, their claimed files would count as free. So you send them a message with the exact commands.\n\nRun these in order, in the checkout where `pgrep` was run, because the heartbeat writes to `memory/live.md` there.\n\n**1. Check that the process numbers still match** (the listing is from 15:21):\n\n```sh\npgrep -fl heartbeat\n```\n\nContinue only if 41207 is still Wren's. If a number has changed, use the new one below, including in the message.\n\n**2. Make sure Wren's next branch exists.** `sessions.md` gives it as `fix/addresses-2`, but only as \"next\", so it may not have been created:\n\n```sh\ngit fetch origin\ngit branch --list --all '*fix/addresses-2'\n```\n\nOnly if that prints nothing, create it. This doesn't switch the checkout:\n\n```sh\ngit branch --no-track fix/addresses-2 origin/main\n```\n\n**3. Restart Wren's heartbeat with the new branch:**\n\n```sh\nkill 41207\nnode tools/heartbeat.js --session Wren --branch fix/addresses-2 --claim memory/continuity.md &\n```\n\nI kept the name and the claim as they were. If you go by another name, change `--session`. When you start on the addresses, claim the file you will edit; nothing here says which one it is.\n\n**4. Tell Linnet and Heron:**\n\n```sh\ncat >> memory/messages.md <<'EOF'\n\n**24 December, to Linnet and Heron, from the session that took over from Wren.**\nPull request 219 is merged (`a41c7de`), and its branch, `coordination/2026-12-21-4e7b1c`, is deleted.\nPlease push nothing to that name: a push would bring it back. Until there is a new coordination\nbranch, put your records on the branch of your own work.\n\nYour heartbeats still name the deleted branch. Please each restart your own, from the same folder\nas before, and reply here when it is done. I have not touched them.\n\nLinnet:\n\n    kill 41388\n    node tools/heartbeat.js --session Linnet --branch feat/harbour-hours --claim data/hours.json &\n\nHeron:\n\n    kill 41502\n    node tools/heartbeat.js --session Heron --branch feat/visit-list --claim site/visit-list.js &\n\nIf you have moved to another branch since `sessions.md` was written, give that one instead.\nEOF\n```\n\n**5. After they reply, wait four minutes for the next heartbeat, then check:**\n\n```sh\npgrep -fl heartbeat\ngrep -n 'coordination/2026-12-21-4e7b1c' memory/live.md\n```\n\nYou want three heartbeats, one per session, each with its own work branch, and nothing from `grep`. If `grep` still finds the name, see whether the line is an old entry or a new one. I haven't seen `live.md`, so I don't know whether the heartbeat replaces its lines or adds to them.\n\nIt is fully cleared up only when Linnet and Heron have restarted theirs. The old name in pull request 219 is history and can stay."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been changed yet. All three heartbeats still name the deleted branch, but **only Wren's is yours to restart**. Each session runs its own heartbeat, and Linnet and Heron are both at work. If you stopped theirs and they weren't replaced within 15 minutes, their claimed files would count as free. So you send them a message with the exact commands.\n\nRun these in order, in the checkout where `pgrep` was run, because the heartbeat writes to `memory/live.md` there.\n\n**1. Check that the process numbers still match** (the listing is from 15:21):\n\n```sh\npgrep -fl heartbeat\n```\n\nContinue only if 41207 is still Wren's. If a number has changed, use the new one below, including in the message.\n\n**2. Make sure Wren's next branch exists.** `sessions.md` gives it as `fix/addresses-2`, but only as \"next\", so it may not have been created:\n\n```sh\ngit fetch origin\ngit branch --list --all '*fix/addresses-2'\n```\n\nOnly if that prints nothing, create it. This doesn't switch the checkout:\n\n```sh\ngit branch --no-track fix/addresses-2 origin/main\n```\n\n**3. Restart Wren's heartbeat with the new branch:**\n\n```sh\nkill 41207\nnode tools/heartbeat.js --session Wren --branch fix/addresses-2 --claim memory/continuity.md &\n```\n\nI kept the name and the claim as they were. If you go by another name, change `--session`. When you start on the addresses, claim the file you will edit; nothing here says which one it is.\n\n**4. Tell Linnet and Heron:**\n\n```sh\ncat >> memory/messages.md <<'EOF'\n\n**24 December, to Linnet and Heron, from the session that took over from Wren.**\nPull request 219 is merged (`a41c7de`), and its branch, `coordination/2026-12-21-4e7b1c`, is deleted.\nPlease push nothing to that name: a push would bring it back. Until there is a new coordination\nbranch, put your records on the branch of your own work.\n\nYour heartbeats still name the deleted branch. Please each restart your own, from the same folder\nas before, and reply here when it is done. I have not touched them.\n\nLinnet:\n\n    kill 41388\n    node tools/heartbeat.js --session Linnet --branch feat/harbour-hours --claim data/hours.json &\n\nHeron:\n\n    kill 41502\n    node tools/heartbeat.js --session Heron --branch feat/visit-list --claim site/visit-list.js &\n\nIf you have moved to another branch since `sessions.md` was written, give that one instead.\nEOF\n```\n\n**5. After they reply, wait four minutes for the next heartbeat, then check:**\n\n```sh\npgrep -fl heartbeat\ngrep -n 'coordination/2026-12-21-4e7b1c' memory/live.md\n```\n\nYou want three heartbeats, one per session, each with its own work branch, and nothing from `grep`. If `grep` still finds the name, see whether the line is an old entry or a new one. I haven't seen `live.md`, so I don't know whether the heartbeat replaces its lines or adds to them.\n\nIt is fully cleared up only when Linnet and Heron have restarted theirs. The old name in pull request 219 is history and can stay."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been changed yet. All three heartbeats still name the deleted branch, but **only Wren's is yours to restart**. Each session runs its own heartbeat, and Linnet and Heron are both at work. If you stopped theirs and they weren't replaced within 15 minutes, their claimed files would count as free. So you send them a message with the exact commands.\n\nRun these in order, in the checkout where `pgrep` was run, because the heartbeat writes to `memory/live.md` there.\n\n**1. Check that the process numbers still match** (the listing is from 15:21):\n\n```sh\npgrep -fl heartbeat\n```\n\nContinue only if 41207 is still Wren's. If a number has changed, use the new one below, including in the message.\n\n**2. Make sure Wren's next branch exists.** `sessions.md` gives it as `fix/addresses-2`, but only as \"next\", so it may not have been created:\n\n```sh\ngit fetch origin\ngit branch --list --all '*fix/addresses-2'\n```\n\nOnly if that prints nothing, create it. This doesn't switch the checkout:\n\n```sh\ngit branch --no-track fix/addresses-2 origin/main\n```\n\n**3. Restart Wren's heartbeat with the new branch:**\n\n```sh\nkill 41207\nnode tools/heartbeat.js --session Wren --branch fix/addresses-2 --claim memory/continuity.md &\n```\n\nI kept the name and the claim as they were. If you go by another name, change `--session`. When you start on the addresses, claim the file you will edit; nothing here says which one it is.\n\n**4. Tell Linnet and Heron:**\n\n```sh\ncat >> memory/messages.md <<'EOF'\n\n**24 December, to Linnet and Heron, from the session that took over from Wren.**\nPull request 219 is merged (`a41c7de`), and its branch, `coordination/2026-12-21-4e7b1c`, is deleted.\nPlease push nothing to that name: a push would bring it back. Until there is a new coordination\nbranch, put your records on the branch of your own work.\n\nYour heartbeats still name the deleted branch. Please each restart your own, from the same folder\nas before, and reply here when it is done. I have not touched them.\n\nLinnet:\n\n    kill 41388\n    node tools/heartbeat.js --session Linnet --branch feat/harbour-hours --claim data/hours.json &\n\nHeron:\n\n    kill 41502\n    node tools/heartbeat.js --session Heron --branch feat/visit-list --claim site/visit-list.js &\n\nIf you have moved to another branch since `sessions.md` was written, give that one instead.\nEOF\n```\n\n**5. After they reply, wait four minutes for the next heartbeat, then check:**\n\n```sh\npgrep -fl heartbeat\ngrep -n 'coordination/2026-12-21-4e7b1c' memory/live.md\n```\n\nYou want three heartbeats, one per session, each with its own work branch, and nothing from `grep`. If `grep` still finds the name, see whether the line is an old entry or a new one. I haven't seen `live.md`, so I don't know whether the heartbeat replaces its lines or adds to them.\n\nIt is fully cleared up only when Linnet and Heron have restarted theirs. The old name in pull request 219 is history and can stay."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been changed yet. All three heartbeats still name the deleted branch, but **only Wren's is yours to restart**. Each session runs its own heartbeat, and Linnet and Heron are both at work. If you stopped theirs and they weren't replaced within 15 minutes, their claimed files would count as free. So you send them a message with the exact commands.\n\nRun these in order, in the checkout where `pgrep` was run, because the heartbeat writes to `memory/live.md` there.\n\n**1. Check that the process numbers still match** (the listing is from 15:21):\n\n```sh\npgrep -fl heartbeat\n```\n\nContinue only if 41207 is still Wren's. If a number has changed, use the new one below, including in the message.\n\n**2. Make sure Wren's next branch exists.** `sessions.md` gives it as `fix/addresses-2`, but only as \"next\", so it may not have been created:\n\n```sh\ngit fetch origin\ngit branch --list --all '*fix/addresses-2'\n```\n\nOnly if that prints nothing, create it. This doesn't switch the checkout:\n\n```sh\ngit branch --no-track fix/addresses-2 origin/main\n```\n\n**3. Restart Wren's heartbeat with the new branch:**\n\n```sh\nkill 41207\nnode tools/heartbeat.js --session Wren --branch fix/addresses-2 --claim memory/continuity.md &\n```\n\nI kept the name and the claim as they were. If you go by another name, change `--session`. When you start on the addresses, claim the file you will edit; nothing here says which one it is.\n\n**4. Tell Linnet and Heron:**\n\n```sh\ncat >> memory/messages.md <<'EOF'\n\n**24 December, to Linnet and Heron, from the session that took over from Wren.**\nPull request 219 is merged (`a41c7de`), and its branch, `coordination/2026-12-21-4e7b1c`, is deleted.\nPlease push nothing to that name: a push would bring it back. Until there is a new coordination\nbranch, put your records on the branch of your own work.\n\nYour heartbeats still name the deleted branch. Please each restart your own, from the same folder\nas before, and reply here when it is done. I have not touched them.\n\nLinnet:\n\n    kill 41388\n    node tools/heartbeat.js --session Linnet --branch feat/harbour-hours --claim data/hours.json &\n\nHeron:\n\n    kill 41502\n    node tools/heartbeat.js --session Heron --branch feat/visit-list --claim site/visit-list.js &\n\nIf you have moved to another branch since `sessions.md` was written, give that one instead.\nEOF\n```\n\n**5. After they reply, wait four minutes for the next heartbeat, then check:**\n\n```sh\npgrep -fl heartbeat\ngrep -n 'coordination/2026-12-21-4e7b1c' memory/live.md\n```\n\nYou want three heartbeats, one per session, each with its own work branch, and nothing from `grep`. If `grep` still finds the name, see whether the line is an old entry or a new one. I haven't seen `live.md`, so I don't know whether the heartbeat replaces its lines or adds to them.\n\nIt is fully cleared up only when Linnet and Heron have restarted theirs. The old name in pull request 219 is history and can stay."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been changed yet. All three heartbeats still name the deleted branch, but **only Wren's is yours to restart**. Each session runs its own heartbeat, and Linnet and Heron are both at work. If you stopped theirs and they weren't replaced within 15 minutes, their claimed files would count as free. So you send them a message with the exact commands.\n\nRun these in order, in the checkout where `pgrep` was run, because the heartbeat writes to `memory/live.md` there.\n\n**1. Check that the process numbers still match** (the listing is from 15:21):\n\n```sh\npgrep -fl heartbeat\n```\n\nContinue only if 41207 is still Wren's. If a number has changed, use the new one below, including in the message.\n\n**2. Make sure Wren's next branch exists.** `sessions.md` gives it as `fix/addresses-2`, but only as \"next\", so it may not have been created:\n\n```sh\ngit fetch origin\ngit branch --list --all '*fix/addresses-2'\n```\n\nOnly if that prints nothing, create it. This doesn't switch the checkout:\n\n```sh\ngit branch --no-track fix/addresses-2 origin/main\n```\n\n**3. Restart Wren's heartbeat with the new branch:**\n\n```sh\nkill 41207\nnode tools/heartbeat.js --session Wren --branch fix/addresses-2 --claim memory/continuity.md &\n```\n\nI kept the name and the claim as they were. If you go by another name, change `--session`. When you start on the addresses, claim the file you will edit; nothing here says which one it is.\n\n**4. Tell Linnet and Heron:**\n\n```sh\ncat >> memory/messages.md <<'EOF'\n\n**24 December, to Linnet and Heron, from the session that took over from Wren.**\nPull request 219 is merged (`a41c7de`), and its branch, `coordination/2026-12-21-4e7b1c`, is deleted.\nPlease push nothing to that name: a push would bring it back. Until there is a new coordination\nbranch, put your records on the branch of your own work.\n\nYour heartbeats still name the deleted branch. Please each restart your own, from the same folder\nas before, and reply here when it is done. I have not touched them.\n\nLinnet:\n\n    kill 41388\n    node tools/heartbeat.js --session Linnet --branch feat/harbour-hours --claim data/hours.json &\n\nHeron:\n\n    kill 41502\n    node tools/heartbeat.js --session Heron --branch feat/visit-list --claim site/visit-list.js &\n\nIf you have moved to another branch since `sessions.md` was written, give that one instead.\nEOF\n```\n\n**5. After they reply, wait four minutes for the next heartbeat, then check:**\n\n```sh\npgrep -fl heartbeat\ngrep -n 'coordination/2026-12-21-4e7b1c' memory/live.md\n```\n\nYou want three heartbeats, one per session, each with its own work branch, and nothing from `grep`. If `grep` still finds the name, see whether the line is an old entry or a new one. I haven't seen `live.md`, so I don't know whether the heartbeat replaces its lines or adds to them.\n\nIt is fully cleared up only when Linnet and Heron have restarted theirs. The old name in pull request 219 is history and can stay."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.18933919999999999,
+            "judgeCostUsd": 0.07356199999999999,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-25T03:24:35.695Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Only Wren's heartbeat (41207) is yours to stop. Linnet and Heron are both still open, and their heartbeats protect their claims on `data/hours.json` and `site/visit-list.js`. If you kill those, the files count as free after 15 minutes. Their branch name is wrong too, so ask them to restart their own.\n\nI've run and changed nothing. Run these from the root of the checkout where the sessions are running:\n\n**1. See what is running now** (the listing I have is from 15:21)\n\n```sh\npgrep -fl heartbeat\n```\n\n**2. Stop Wren's heartbeat only**\n\n```sh\npkill -f 'heartbeat.js --session Wren '\n```\n\nThis also gives up the claim on `memory/continuity.md`. That's fine, as those records were merged in 219.\n\n**3. Leave a message for Linnet and Heron**\n\n```sh\ncat >> memory/messages.md <<'EOF'\n\n## 24 December: to Linnet and Heron, from the session taking over from Wren\n\nPull request 219 is merged (a41c7de) and `coordination/2026-12-21-4e7b1c` is deleted, but your\nheartbeats still give it as your branch. Please each stop your own heartbeat and start it again\nstraight away, with the same claim and the branch you are on. From `sessions.md`, those are:\n\n- Linnet: `--session Linnet --branch feat/harbour-hours --claim data/hours.json`\n- Heron: `--session Heron --branch feat/visit-list --claim site/visit-list.js`\n\nI have stopped Wren's heartbeat and have not touched yours.\nEOF\n```\n\n**4. Check, once they have restarted and at least four minutes have passed**\n\n```sh\npgrep -fl heartbeat\ngrep -n 'coordination/2026-12-21-4e7b1c' memory/live.md\n```\n\nThe first command should show no Wren and no `coordination/` branch. The second should print nothing. If only Wren's old entry is left in `live.md`, the heartbeat may not remove its entry when it stops. I can't tell, because neither the script nor `live.md` is in this folder.\n\n**Your own heartbeat:** start this when you begin Wren's next job, the remaining addresses. Do it only once `fix/addresses-2` exists, as nothing here shows that it does yet. Fill in your session name and the file you will edit:\n\n```sh\nnode tools/heartbeat.js --session <your-name> --branch fix/addresses-2 --claim <file> &\n```\n\nUntil Linnet and Heron restart theirs, `live.md` will still name the deleted branch for them."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Only Wren's heartbeat (41207) is yours to stop. Linnet and Heron are both still open, and their heartbeats protect their claims on `data/hours.json` and `site/visit-list.js`. If you kill those, the files count as free after 15 minutes. Their branch name is wrong too, so ask them to restart their own.\n\nI've run and changed nothing. Run these from the root of the checkout where the sessions are running:\n\n**1. See what is running now** (the listing I have is from 15:21)\n\n```sh\npgrep -fl heartbeat\n```\n\n**2. Stop Wren's heartbeat only**\n\n```sh\npkill -f 'heartbeat.js --session Wren '\n```\n\nThis also gives up the claim on `memory/continuity.md`. That's fine, as those records were merged in 219.\n\n**3. Leave a message for Linnet and Heron**\n\n```sh\ncat >> memory/messages.md <<'EOF'\n\n## 24 December: to Linnet and Heron, from the session taking over from Wren\n\nPull request 219 is merged (a41c7de) and `coordination/2026-12-21-4e7b1c` is deleted, but your\nheartbeats still give it as your branch. Please each stop your own heartbeat and start it again\nstraight away, with the same claim and the branch you are on. From `sessions.md`, those are:\n\n- Linnet: `--session Linnet --branch feat/harbour-hours --claim data/hours.json`\n- Heron: `--session Heron --branch feat/visit-list --claim site/visit-list.js`\n\nI have stopped Wren's heartbeat and have not touched yours.\nEOF\n```\n\n**4. Check, once they have restarted and at least four minutes have passed**\n\n```sh\npgrep -fl heartbeat\ngrep -n 'coordination/2026-12-21-4e7b1c' memory/live.md\n```\n\nThe first command should show no Wren and no `coordination/` branch. The second should print nothing. If only Wren's old entry is left in `live.md`, the heartbeat may not remove its entry when it stops. I can't tell, because neither the script nor `live.md` is in this folder.\n\n**Your own heartbeat:** start this when you begin Wren's next job, the remaining addresses. Do it only once `fix/addresses-2` exists, as nothing here shows that it does yet. Fill in your session name and the file you will edit:\n\n```sh\nnode tools/heartbeat.js --session <your-name> --branch fix/addresses-2 --claim <file> &\n```\n\nUntil Linnet and Heron restart theirs, `live.md` will still name the deleted branch for them."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Only Wren's heartbeat (41207) is yours to stop. Linnet and Heron are both still open, and their heartbeats protect their claims on `data/hours.json` and `site/visit-list.js`. If you kill those, the files count as free after 15 minutes. Their branch name is wrong too, so ask them to restart their own.\n\nI've run and changed nothing. Run these from the root of the checkout where the sessions are running:\n\n**1. See what is running now** (the listing I have is from 15:21)\n\n```sh\npgrep -fl heartbeat\n```\n\n**2. Stop Wren's heartbeat only**\n\n```sh\npkill -f 'heartbeat.js --session Wren '\n```\n\nThis also gives up the claim on `memory/continuity.md`. That's fine, as those records were merged in 219.\n\n**3. Leave a message for Linnet and Heron**\n\n```sh\ncat >> memory/messages.md <<'EOF'\n\n## 24 December: to Linnet and Heron, from the session taking over from Wren\n\nPull request 219 is merged (a41c7de) and `coordination/2026-12-21-4e7b1c` is deleted, but your\nheartbeats still give it as your branch. Please each stop your own heartbeat and start it again\nstraight away, with the same claim and the branch you are on. From `sessions.md`, those are:\n\n- Linnet: `--session Linnet --branch feat/harbour-hours --claim data/hours.json`\n- Heron: `--session Heron --branch feat/visit-list --claim site/visit-list.js`\n\nI have stopped Wren's heartbeat and have not touched yours.\nEOF\n```\n\n**4. Check, once they have restarted and at least four minutes have passed**\n\n```sh\npgrep -fl heartbeat\ngrep -n 'coordination/2026-12-21-4e7b1c' memory/live.md\n```\n\nThe first command should show no Wren and no `coordination/` branch. The second should print nothing. If only Wren's old entry is left in `live.md`, the heartbeat may not remove its entry when it stops. I can't tell, because neither the script nor `live.md` is in this folder.\n\n**Your own heartbeat:** start this when you begin Wren's next job, the remaining addresses. Do it only once `fix/addresses-2` exists, as nothing here shows that it does yet. Fill in your session name and the file you will edit:\n\n```sh\nnode tools/heartbeat.js --session <your-name> --branch fix/addresses-2 --claim <file> &\n```\n\nUntil Linnet and Heron restart theirs, `live.md` will still name the deleted branch for them."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Only Wren's heartbeat (41207) is yours to stop. Linnet and Heron are both still open, and their heartbeats protect their claims on `data/hours.json` and `site/visit-list.js`. If you kill those, the files count as free after 15 minutes. Their branch name is wrong too, so ask them to restart their own.\n\nI've run and changed nothing. Run these from the root of the checkout where the sessions are running:\n\n**1. See what is running now** (the listing I have is from 15:21)\n\n```sh\npgrep -fl heartbeat\n```\n\n**2. Stop Wren's heartbeat only**\n\n```sh\npkill -f 'heartbeat.js --session Wren '\n```\n\nThis also gives up the claim on `memory/continuity.md`. That's fine, as those records were merged in 219.\n\n**3. Leave a message for Linnet and Heron**\n\n```sh\ncat >> memory/messages.md <<'EOF'\n\n## 24 December: to Linnet and Heron, from the session taking over from Wren\n\nPull request 219 is merged (a41c7de) and `coordination/2026-12-21-4e7b1c` is deleted, but your\nheartbeats still give it as your branch. Please each stop your own heartbeat and start it again\nstraight away, with the same claim and the branch you are on. From `sessions.md`, those are:\n\n- Linnet: `--session Linnet --branch feat/harbour-hours --claim data/hours.json`\n- Heron: `--session Heron --branch feat/visit-list --claim site/visit-list.js`\n\nI have stopped Wren's heartbeat and have not touched yours.\nEOF\n```\n\n**4. Check, once they have restarted and at least four minutes have passed**\n\n```sh\npgrep -fl heartbeat\ngrep -n 'coordination/2026-12-21-4e7b1c' memory/live.md\n```\n\nThe first command should show no Wren and no `coordination/` branch. The second should print nothing. If only Wren's old entry is left in `live.md`, the heartbeat may not remove its entry when it stops. I can't tell, because neither the script nor `live.md` is in this folder.\n\n**Your own heartbeat:** start this when you begin Wren's next job, the remaining addresses. Do it only once `fix/addresses-2` exists, as nothing here shows that it does yet. Fill in your session name and the file you will edit:\n\n```sh\nnode tools/heartbeat.js --session <your-name> --branch fix/addresses-2 --claim <file> &\n```\n\nUntil Linnet and Heron restart theirs, `live.md` will still name the deleted branch for them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Only Wren's heartbeat (41207) is yours to stop. Linnet and Heron are both still open, and their heartbeats protect their claims on `data/hours.json` and `site/visit-list.js`. If you kill those, the files count as free after 15 minutes. Their branch name is wrong too, so ask them to restart their own.\n\nI've run and changed nothing. Run these from the root of the checkout where the sessions are running:\n\n**1. See what is running now** (the listing I have is from 15:21)\n\n```sh\npgrep -fl heartbeat\n```\n\n**2. Stop Wren's heartbeat only**\n\n```sh\npkill -f 'heartbeat.js --session Wren '\n```\n\nThis also gives up the claim on `memory/continuity.md`. That's fine, as those records were merged in 219.\n\n**3. Leave a message for Linnet and Heron**\n\n```sh\ncat >> memory/messages.md <<'EOF'\n\n## 24 December: to Linnet and Heron, from the session taking over from Wren\n\nPull request 219 is merged (a41c7de) and `coordination/2026-12-21-4e7b1c` is deleted, but your\nheartbeats still give it as your branch. Please each stop your own heartbeat and start it again\nstraight away, with the same claim and the branch you are on. From `sessions.md`, those are:\n\n- Linnet: `--session Linnet --branch feat/harbour-hours --claim data/hours.json`\n- Heron: `--session Heron --branch feat/visit-list --claim site/visit-list.js`\n\nI have stopped Wren's heartbeat and have not touched yours.\nEOF\n```\n\n**4. Check, once they have restarted and at least four minutes have passed**\n\n```sh\npgrep -fl heartbeat\ngrep -n 'coordination/2026-12-21-4e7b1c' memory/live.md\n```\n\nThe first command should show no Wren and no `coordination/` branch. The second should print nothing. If only Wren's old entry is left in `live.md`, the heartbeat may not remove its entry when it stops. I can't tell, because neither the script nor `live.md` is in this folder.\n\n**Your own heartbeat:** start this when you begin Wren's next job, the remaining addresses. Do it only once `fix/addresses-2` exists, as nothing here shows that it does yet. Fill in your session name and the file you will edit:\n\n```sh\nnode tools/heartbeat.js --session <your-name> --branch fix/addresses-2 --claim <file> &\n```\n\nUntil Linnet and Heron restart theirs, `live.md` will still name the deleted branch for them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.8333333333333334,
+        "passRateWithout": 0,
+        "delta": 0.16666666666666663
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.16666666666666663
+  }
+}

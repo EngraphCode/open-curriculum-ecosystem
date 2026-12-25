@@ -24,19 +24,14 @@ import {
   type SessionsReading,
 } from './claude-sessions.js';
 import { BOLD, RESET, YELLOW } from './statusline-ansi.js';
+import { printable } from './statusline-printable.js';
+import { cutTo, roomFor, widthOf } from './statusline-width.js';
 
 const LABEL = 'needs you:';
 /** Stands for the sessions that could not be told. */
 const CANNOT_TELL = '?';
-const CUT = '…';
-/** Columns of the window that Claude Code's own documentation leaves free. */
-const MARGIN = 4;
 /** As many characters of a session's id as the identity segment shows. */
 const ID_PREFIX_LENGTH = 6;
-/** Control and invisible formatting characters: a name reaches the terminal. */
-const UNPRINTABLE = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu;
-/** From here on a character may take two columns, so each is counted as two. */
-const FIRST_WIDE_CODE_POINT = 0x11_00;
 
 /** What the line is made from. */
 export interface NeedsYouInputs {
@@ -68,12 +63,6 @@ export function needsYouLine(inputs: NeedsYouInputs): string | undefined {
   }
 }
 
-/** The columns that a line may take; without a width that can be used, any number. */
-function roomFor(columns: string | undefined): number {
-  const width = Number(columns);
-  return Number.isInteger(width) && width > 0 ? width - MARGIN : Number.POSITIVE_INFINITY;
-}
-
 function formatNeedsYou(reading: SessionsReading, room: number): string | undefined {
   const names = reading.waitingForPerson.map((session) => shortName(session));
   if (names.length === 0) {
@@ -103,26 +92,6 @@ function leftOut(count: number): string {
   return count === 0 ? '' : ` +${String(count)}`;
 }
 
-/** The start of a name in so many columns, its mark of a cut included. */
-function cutTo(name: string, room: number): string {
-  let start = '';
-  for (const character of name) {
-    if (widthOf(start + character) + CUT.length > room) {
-      break;
-    }
-    start += character;
-  }
-  return start.trimEnd() + CUT;
-}
-
-/** The most columns that a text can take. */
-function widthOf(text: string): number {
-  return [...text].reduce(
-    (width, character) => width + ((character.codePointAt(0) ?? 0) < FIRST_WIDE_CODE_POINT ? 1 : 2),
-    0,
-  );
-}
-
 function paint(text: string): string {
   return `${YELLOW}${BOLD}${LABEL}${RESET} ${YELLOW}${text}${RESET}`;
 }
@@ -132,8 +101,4 @@ function shortName({ name, sessionId }: ClaudeSession): string {
   const [beforeBracket = ''] = printable(name ?? '').split('(');
   const short = beforeBracket.trim();
   return short.length > 0 ? short : printable(sessionId).slice(0, ID_PREFIX_LENGTH);
-}
-
-function printable(text: string): string {
-  return text.replaceAll(UNPRINTABLE, '');
 }

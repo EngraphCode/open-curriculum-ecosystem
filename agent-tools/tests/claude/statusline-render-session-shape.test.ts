@@ -33,6 +33,7 @@ function parts(sessionShape: SessionShape | undefined): StatuslineParts {
     ownerJobsLink: undefined,
     effortLevel: undefined,
     identityPrefix: 'a1b2c3',
+    sessionMarks: undefined,
     dir: 'repo',
     branch: undefined,
     dirty: false,

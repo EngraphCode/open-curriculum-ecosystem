@@ -1,3 +1,7 @@
+---
+node: component
+---
+
 Read and apply all Principles all the time.
 
 `.agent/directives/principles.md`

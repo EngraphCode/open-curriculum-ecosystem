@@ -1,6 +1,6 @@
 ---
 name: oak-under-the-hood
-description: Orient someone to this repository with a specific answer, an area overview or a paced tour, and set up their machine on their go-ahead. Use when someone is new, or asks what this repo is, how a part works, where to start or how to contribute.
+description: Orient someone to this repository, or to what may be said of Oak, and set up their machine if they agree. Use when someone is new, asks what this repo is, how a part works, where to start or how to contribute, or must answer others for Oak.
 ---
 
 <!-- Generated from `.agent/skills/orientation/under-the-hood/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->

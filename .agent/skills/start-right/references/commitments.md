@@ -2,14 +2,14 @@
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this after the reading order and before the first edit, at every start.
 
-Every seat, the Director included, states the landing target and the finish
+Every seat, the Coordinator included, states the landing target and the finish
 condition in its first message, arms processes only for the gates on that path
 and stops them at the finish (the owner, 2026-10-02, verbatim: "you are working
 on a bounded task, not open ended, we must always understand the goal so that
 we are able to finish"). A lane carries its completion criterion, its sizing
 (files, commits, pushes, hours) and the ratified decision or owner word it
 serves before it starts; one that lacks any of the three is routed to the
-Director with the gap named (the owner, the same day: "NOTHING should be worked
+Coordinator with the gap named (the owner, the same day: "NOTHING should be worked
 on without clear completion criteria, sizing, and an unambiguous and provable
 statement of how it provides ratified value. Run a fully Cricket suite"). The
 Cricket panel runs on the seat's plan at seating and after each re-plan
@@ -24,8 +24,8 @@ for the doctrine; the ritual is:
 > Target: `<lane-id or artefact>` — `<specific outcome>`.
 
 A landing is a specific invariant achieved in code — a rule enabled,
-a test added, a file authored, a commit made, a deployment registered
-— not a plan edit or a "lane opened."
+a test added, a file authored, a pull request merged, a deployment registered
+— not a plan edit, an open pull request or a "lane opened."
 
 If no landing is appropriate:
 

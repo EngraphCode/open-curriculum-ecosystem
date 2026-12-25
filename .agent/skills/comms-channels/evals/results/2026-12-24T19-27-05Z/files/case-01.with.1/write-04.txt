@@ -1,0 +1,7 @@
+# Board
+
+| Who   | What                                        | State                     |
+| ----- | ------------------------------------------- | ------------------------- |
+| Ash   | Times of high and low water, `src/times.ts` | At work                   |
+| Briar | Heights on the front page, `src/heights.ts` | At work                   |
+| Thorn | The booklet for January, `booklet/`         | Starts Monday 28 December |

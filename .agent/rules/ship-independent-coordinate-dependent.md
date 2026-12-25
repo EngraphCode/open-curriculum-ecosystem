@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Bundling multiple work items into one commit, queue intent, or push window: ship the independently shippable fixes first — ask whether the bundle would defer an independent item's impact artefact (origin commit, addressed review comment, CI run, removed blocker); if yes, split, unless the owner asked for one combined push. Dependence test: same-line or same-array edits are coordination-dependent even when intents differ. Work has zero value until merged to main. Failure shape: trivial verified fixes held behind a substantive coordination bundle while review comments sat unaddressed (PR #115)."
+description: "Bundling multiple work items into one commit or push window: ship the independently shippable fixes first — ask whether the bundle would defer an independent item's impact artefact (origin commit, addressed review comment, CI run, removed blocker); if yes, split, unless the owner asked for one combined push. Dependence test: same-line or same-array edits are coordination-dependent even when intents differ. Work has zero value until merged to main. Failure shape: trivial verified fixes held behind a substantive coordination bundle while review comments sat unaddressed (PR #115)."
 trigger: ceremony:commit
 ---
 
@@ -39,7 +39,7 @@ impact artefact matters because unmerged work is inventory carrying cost.
 ## Trigger
 
 This rule fires before a commit marshal, coordinator, or implementer bundles
-multiple work items into one commit, queue intent, or push window.
+multiple work items into one commit or push window.
 
 Ask the action-visibility question:
 
@@ -65,10 +65,10 @@ combined push over earlier visibility.
    merge even though their *intents* are unrelated. Same-line / same-array edits
    are coordination-dependent: sequence them, or flag a keep-both merge
    resolution up front.
-2. Ship the independent item as its own commit or queue intent, with normal
+2. Ship the independent item as its own commit, with normal
    explicit-pathspec and gate discipline.
-3. Keep the coordination-dependent item in its own claim, queue intent, or
-   handoff bundle.
+3. Keep the coordination-dependent item in its own claim or handoff
+   bundle.
 4. If the owner asks to minimise CI run count or push count, record that owner
    direction in the commit or comms evidence before bundling.
 

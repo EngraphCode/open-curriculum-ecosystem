@@ -1,13 +1,13 @@
 ---
 classification: situational
-description: "Before broadcasting that a peer agent is retired, offline, or unresponsive in a team session: cross-check three surfaces — recent git commits by the agent, commit-queue entries in active-claims.json, their directed-comms inbox — then send a direct liveness ping with a bounded four-minute deadline; broadcast only after it expires unanswered. Applies when the PDR-078 silence threshold makes the broadcast permissible; not inside its exemption windows, which already suppress it. Failure shape: a false-positive retirement broadcast about an actively committing peer, firing claim auto-rebalance."
+description: "Before broadcasting that a peer agent is retired, offline, or unresponsive in a team session: cross-check two surfaces — recent git commits by the agent, their directed-comms inbox — then send a direct liveness ping with a bounded four-minute deadline; broadcast only after it expires unanswered. Applies when the PDR-078 silence threshold makes the broadcast permissible; not inside its exemption windows, which already suppress it. Failure shape: a false-positive retirement broadcast about an actively committing peer, firing claim auto-rebalance."
 trigger: session:team
 ---
 
 # Ping Before Escalate
 
 Before broadcasting a retirement-detection event about another
-agent, cross-check three local evidence surfaces and send a direct
+agent, cross-check two local evidence surfaces and send a direct
 ping. Retirement broadcasts are coordination-class events with
 real cost — they fire claim auto-rebalance and route the team's
 attention; firing one on a false positive wastes attention and
@@ -32,7 +32,7 @@ permissible.
 
 ## Action
 
-Cross-check three surfaces, in this order. If ANY surface shows
+Cross-check two surfaces, in this order. If EITHER surface shows
 recent activity by the suspected-silent agent, suppress the
 retirement broadcast and direct-ping them instead.
 
@@ -45,12 +45,7 @@ retirement broadcast and direct-ping them instead.
    Active commit work is the strongest counter-signal to a
    retirement hypothesis — an agent landing commits within the
    silence window is unambiguously alive.
-2. **Commit-queue intents**: list the machine-local advisory commit
-   queue (`pnpm agent-tools:commit-queue -- list`) for intents
-   authored by the suspected-silent agent within the silence window.
-   An unexpired queued intent means the agent was actively staging
-   when last seen.
-3. **Directed-comms inbox**: scan recent comms events for
+2. **Directed-comms inbox**: scan recent comms events for
    directed messages addressed to the agent inside the silence
    window. If they have an unread directed message, route through
    that surface first — a missed message is a more economical
@@ -60,7 +55,7 @@ retirement broadcast and direct-ping them instead.
    §Reading for absorption — an unanswered challenge is absorb-absent
    evidence, an input to this rule, never a verdict.
 
-If all three surfaces are quiet, send a direct ping (`comms direct`
+If both surfaces are quiet, send a direct ping (`comms direct`
 with subject *"Liveness check: are you still active?"*) and wait
 for a response with a short bounded deadline (≤4 minutes — one
 heartbeat cycle). The retirement broadcast lands only after the

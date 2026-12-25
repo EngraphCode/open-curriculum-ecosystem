@@ -59,7 +59,8 @@ the user-facing apps: see
 tool merges by the ordinary path; a dependency on an authentication, privacy
 or request-path boundary needs a specialist review and then the owner's
 go-ahead; a major on a production
-path is raised on a ticket and not done in a sweep.
+path is raised on a ticket (on the Engraph fork, in a plan) and not done in a
+sweep.
 
 npm dependencies are updated by **agent-run sweeps**, not by Dependabot.
 `.github/dependabot.yml` covers github-actions only: Dependabot regenerates the
@@ -344,7 +345,7 @@ pnpm i && turbo run build type-check lint:fix && pnpm subagents:check && pnpm po
    - `type-check` - TypeScript validation
    - `lint:fix` - auto-fix linting issues
 3. Root-only fixes:
-   - `subagents:check` - validate the sub-agent templates and the rendered adapters' frontmatter
+   - `subagents:check` - validate the sub-agent templates and the rendered adapters' frontmatter; refuse a shared component over its size limit, and print each definition's size
    - `portability:check` - recompute the rule projections and the sub-agent adapters from their declarations; validate hook parity
    - `practice:fitness:informational` — four-zone report (ADR-144), always exits 0
    - `markdownlint:root` - fix markdown in root

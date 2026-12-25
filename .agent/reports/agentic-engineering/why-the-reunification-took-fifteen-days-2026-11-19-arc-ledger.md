@@ -11,7 +11,7 @@ are written `#NNN`; Oak's are written `oaknational#NNN`.
 
 Source keys used below:
 
-- **[T]** the thread record `.agent/memory/operational/threads/open-pull-requests-to-zero.next-session.md`
+- **[T]** the thread record `.agent/memory/operational/threads/paused/open-pull-requests-to-zero.next-session.md`
   (1045 lines, read in full; its last entry is dated 2026-11-16 ~13:35Z).
 - **[N]** napkin sections by seat 690653 in `.agent/memory/active/napkin.md` (headings at lines
   1286, 1315, 1341, 1598, 1778, 2332, plus dated bullets at 1429 to 1480).

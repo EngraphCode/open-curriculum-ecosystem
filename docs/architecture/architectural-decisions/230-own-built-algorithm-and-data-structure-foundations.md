@@ -8,8 +8,13 @@ qualification remain separate delivery work.
 **Numbering**: recorded as ADR-229 on 2026-09-08; renumbered to ADR-230 on
 2026-09-10 at the upstream sync that brought the upstream line's ADR-229 (the
 MCP protocol-revision era record), under the cross-lineage rule in
-`docs/engineering/pre-merge-analysis.md` §4d: upstream's sequence is
+`.agent/reference/pre-merge-analysis.md` §4d: upstream's sequence is
 authoritative and the colliding record renumbers with every citation.
+
+**Amended**: 2026-12-24, on our own reading — the numbering note points to the
+guide's one home, `.agent/reference/pre-merge-analysis.md`, because its second
+copy is deleted.
+The decision is unchanged.
 
 **Related**:
 [ADR-041](041-workspace-structure-option-a.md) — repository dependency tiers;

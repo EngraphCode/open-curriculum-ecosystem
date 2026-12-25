@@ -51,7 +51,7 @@ import { findBacktickClose, findCommentEnd, findSubstitutionClose } from './subs
  * @packageDocumentation
  */
 
-export type { ShellWord } from './scan-state.js';
+export type { ShellWord, Subshell } from './scan-state.js';
 
 const TWO_CHAR_OPERATORS: ReadonlySet<string> = new Set(['&&', '||', '|&']);
 const ONE_CHAR_OPERATORS: ReadonlySet<string> = new Set(['|', ';', '&', '\n', '(', ')']);

@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Single-turn no-tools adversary voter for the corpus-analysis validate workflow. Dispatched exclusively via the Workflow agent() agentType option; never invoke for interactive delegation. Judges one candidate against the four conjunctive apophenia tests from supplied grounding and answers only through the schema-forced structured output call.
 platforms:
   - claude
@@ -35,16 +37,6 @@ conjunctive apophenia-test judgments via a schema-forced structured output
 call. The deterministic adjudication state machine makes every routing
 decision; the voter judges exactly one candidate and emits nothing else.
 
-## Reading Requirements (loader-capable platform variants)
-
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
-
-These fire where the platform variant loads this template (the Codex
-adapter). The Claude wrapper deliberately cannot load it: a
-zero-tools role cannot `Read`, and every dispatch supplies the complete
-candidate + grounding evidence — the role's economics forbid extra turns.
-
 ## Why no tools (measured, 2026-07-02)
 
 Free-tool voters spent ~7 tool calls each re-verifying their supplied
@@ -59,6 +51,7 @@ also shrinks the per-turn context the tool definitions would occupy.
 
 ## Capability envelope (least privilege, probe-verified 2026-07-02)
 
+- **The tools that this agent holds today are not proved.** The probe of 2026-07-02, described below, found none, but Claude Code sessions in December 2026 list this agent with all tools. Probe again before the next run of any workflow that starts it.
 - `tools:` with a NULL value (the field present, the value empty) is the
   zero-tools shape: probed live through the real Workflow path, the agent
   reports NO visible tools and the schema-forced structured output still

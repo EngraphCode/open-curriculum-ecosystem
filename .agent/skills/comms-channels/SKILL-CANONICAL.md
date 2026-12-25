@@ -60,7 +60,7 @@ for efficiency where appropriate but make sure that we do not lose the history o
 things"). Before a send, name the message's **audience** (the one live peer, or also a third
 seat, the owner, or a successor who was not there), its **lifetime** (spent once acted on, or
 to be found later) and its **consumer** (a mechanism that reads it: the claims registry, the
-commit queue, the liveness poll). A message with one reader, no life past the moment and no
+liveness poll). A message with one reader, no life past the moment and no
 consumer, between two live Claude seats, is s2s; sent as a stream event it reaches every
 watching seat's context for a signal one seat needed. The same message to a non-Claude seat,
 which has no s2s, goes where that seat reads (§Non-Claude seats are first-class). A message with a wider audience, a longer life or a consumer goes where that

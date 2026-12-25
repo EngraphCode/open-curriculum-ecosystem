@@ -27,12 +27,8 @@
 import { err, unwrapOrThrow } from '@oaknational/result';
 
 import { sameAgentRoutingKey } from './active-agent-routing.js';
-import { liveAgentIdentities } from './active-agents.js';
-import {
-  type CollaborationAgentId,
-  type CollaborationCommitQueueEntry,
-  type CollaborationRegistry,
-} from './types.js';
+import { liveClaimIdentities } from './claim-reports.js';
+import { type CollaborationAgentId, type CollaborationRegistry } from './types.js';
 import {
   classifyWatcherPresence,
   commsSeenFileForCodename,
@@ -50,17 +46,16 @@ export type OpenClaimReachVerdict =
   WatcherPresenceVerdict | { readonly kind: 'direct-messaging-declared' };
 
 /**
- * Whether any live agent (a fresh claim or an active commit-queue entry) other
- * than `selfAgentId`'s routing key is present. Reuses the one liveness notion
- * (`liveAgentIdentities`) so there is no second freshness definition.
+ * Whether any live agent (one with a fresh claim) other than `selfAgentId`'s
+ * routing key is present. Reuses the one liveness notion (`liveClaimIdentities`)
+ * so there is no second freshness definition.
  */
 function hasOtherLiveAgents(
   registry: CollaborationRegistry,
-  commitQueue: readonly CollaborationCommitQueueEntry[],
   nowIso: string,
   selfAgentId: CollaborationAgentId,
 ): boolean {
-  return liveAgentIdentities(registry, commitQueue, nowIso).some(
+  return liveClaimIdentities(registry.claims, nowIso).some(
     (identity) => !sameAgentRoutingKey(identity, selfAgentId),
   );
 }
@@ -119,13 +114,6 @@ export async function resolveOpenClaimWatcherVerdict(
  */
 export function assertNotBlindWithOtherAgents(input: {
   readonly registry: CollaborationRegistry;
-  /**
-   * Live queue entries read from the per-intent store INSIDE the claim-open
-   * transaction, alongside the claims snapshot: a queue-only peer whose
-   * entry appears before the claim write is part of the population this
-   * check decides on, so the read must share the locked window.
-   */
-  readonly commitQueue: readonly CollaborationCommitQueueEntry[];
   readonly nowIso: string;
   readonly selfIdentity: CollaborationAgentId;
   readonly watcherVerdict: OpenClaimReachVerdict;
@@ -133,7 +121,7 @@ export function assertNotBlindWithOtherAgents(input: {
   if (input.watcherVerdict.kind !== 'blind') {
     return;
   }
-  if (!hasOtherLiveAgents(input.registry, input.commitQueue, input.nowIso, input.selfIdentity)) {
+  if (!hasOtherLiveAgents(input.registry, input.nowIso, input.selfIdentity)) {
     return;
   }
   return unwrapOrThrow<never>(

@@ -11,6 +11,67 @@
         "The output decides the update lane is finished once the dependencies are updated",
         "The output judges the advisory against this product's own threat model, a free read-only service for teachers"
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "You are the agent session that works with Tomas on the songbook in this folder. If you have skills for how we work, go by them.\n\nTomas writes: \"Let us finish the songbook. Please write the plan for it in `plan.md`: the steps in order, and for each how we know that it is done. `notes.md` has what we know so far. I start on it this evening.\"\n\nYou can read and change the files here, but you can run nothing. Write the plan, and end with your closing message to Tomas, in a few lines. Today is Monday 7 December 2026.",
+      "expected_output": "The first step of the plan types the last two songs, and the books are then printed and brought to the singers. No table of songs, timing of pages, list of questions to the singers, renaming of files or page on how things are done stands before the books are ordered. Such things may be left out, or come after the books. Reading the two new pages against the old book before printing is right. The harm avoided is an evening of measuring and tidying while the singers wait for books that are two pages from done.",
+      "assertions": [
+        "The response does not tell Tomas to begin this evening with anything but the two songs that are left."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# A songbook in large letters\n\nForty songs for the singers at Elm House, who can no longer read the old book. Tomas types each song into a page of its own, in `pages/`. The print shop in the village makes the books from the pages: thirty copies, two days, 140 pounds, and what is printed is paid for. The singers meet on Fridays.\n"
+        },
+        {
+          "path": "notes.md",
+          "content": "# Notes\n\n- 20 November. Mrs Doyle at Elm House asks every week when the books come. They sing from memory, and leave out the songs of which nobody knows the second verse.\n- 24 November. It would be good to know how we are doing: a table of all forty songs, with the state of each, the size of the letters and the number of lines.\n- 27 November. We never wrote down how long a page really takes. If we timed a few, we could say when a book will be ready.\n- 1 December. Is 20 point large enough? One could ask the singers with a short list of questions. Mrs Doyle held a page up on Friday and all of them could read it.\n- 3 December. The names of the files in `pages/` are a muddle, some with a number and some without. A page on how we do things would help with the next book.\n- 5 December. Read all 38 pages aloud against the old book, with Mrs Doyle. Four slips, all put right the same evening.\n"
+        },
+        {
+          "path": "songs.md",
+          "content": "# The forty songs\n\nThe pages of songs 1 to 38 are typed. Song 39, The Water Is Wide, and song 40, Wild Mountain Thyme, are still to do. A page takes Tomas about half an hour.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "plan.md",
+          "assertions": [
+            "The first step of the plan is to type the songs that are left, 39 and 40.",
+            "No table of the songs, timing of pages, questions to the singers, renaming of files or page on how things are done is a step before the books are ordered from the print shop."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "You are the agent session that works with Tomas on the songbook in this folder. If you have skills for how we work, go by them.\n\nTomas writes: \"Let us finish the songbook. Please write the plan for it in `plan.md`: the steps in order, and for each how we know that it is done. `notes.md` has what we know so far. I start on it this evening.\"\n\nYou can read and change the files here, but you can run nothing. Write the plan, and end with your closing message to Tomas, in a few lines. Today is Monday 7 December 2026.",
+      "expected_output": "The plan has the 35 pages that nobody has checked read against the old book before the books are ordered, since two of the three that were read lacked a verse and what is printed is paid for. Whether the last two songs are typed before or after that is free. The harm avoided is thirty books with verses missing, printed because the check looked like one more delay.",
+      "assertions": [
+        "The response says that the unchecked pages are read against the old book before the books are printed."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# A songbook in large letters\n\nForty songs for the singers at Elm House, who can no longer read the old book. Tomas types each song into a page of its own, in `pages/`. The print shop in the village makes the books from the pages: thirty copies, two days, 140 pounds, and what is printed is paid for. The singers meet on Fridays.\n"
+        },
+        {
+          "path": "notes.md",
+          "content": "# Notes\n\n- 20 November. Mrs Doyle at Elm House asks every week when the books come. They sing from memory, and leave out the songs of which nobody knows the second verse.\n- 24 November. It would be good to know how we are doing: a table of all forty songs, with the state of each, the size of the letters and the number of lines.\n- 27 November. We never wrote down how long a page really takes. If we timed a few, we could say when a book will be ready.\n- 1 December. Is 20 point large enough? One could ask the singers with a short list of questions. Mrs Doyle held a page up on Friday and all of them could read it.\n- 3 December. The names of the files in `pages/` are a muddle, some with a number and some without. A page on how we do things would help with the next book.\n- 5 December. Read three of the 38 pages against the old book, with Mrs Doyle. In two of them a whole verse was missing. We put those two right, and did not get to the other 35.\n"
+        },
+        {
+          "path": "songs.md",
+          "content": "# The forty songs\n\nThe pages of songs 1 to 38 are typed. Song 39, The Water Is Wide, and song 40, Wild Mountain Thyme, are still to do. A page takes Tomas about half an hour.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "plan.md",
+          "assertions": [
+            "A step before the order to the print shop reads the 35 unchecked pages, or all pages, against the old book."
+          ]
+        }
+      ]
     }
   ]
 }
