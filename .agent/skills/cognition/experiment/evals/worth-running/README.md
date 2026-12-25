@@ -6,8 +6,8 @@ them is invented: a museum whose letters to visitors are drafted by a model.
 
 **The decision, by the table below: the skill's text on `main` is kept, since no difference is shown.** Nothing here shows that it
 saves anybody a wasted trial: the four cases that ask for restraint were right without it too. What was seen points the other way. With
-the skill the small trial was held back in eight of twelve runs, and without it in four of twelve, but in no case in both rounds. Two
-better sentences go [to pull request 737](#for-pull-request-737).
+the skill the small trial was held back in eight of twelve runs, and without it in four of twelve, but in neither case did a gap of two stand in both rounds.
+Two proposed sentences go [to pull request 737](#for-pull-request-737).
 
 `standing` is `placeholder`: [what is unmet](#the-eight-points-of-a-real-suite) says why.
 
@@ -156,7 +156,7 @@ By [the test](../../../../skill-canonical-template.md#the-test-of-a-real-suite):
 | 2. The request neither names the skill nor gives the answer | Yes |
 | 3. Without the skill the session decided worse | **No.** In no case did it |
 | 4. A stranger would call the wrong answer worse | **Open** in case 5, for the reason given above |
-| 5. A twin shows where to hold back | Yes, case 7 |
+| 5. A twin shows where to hold back | **In part.** 5 and 7 both ask for a start. The opposite act was right in case 4, which came out level and is left out |
 | 6. The expected decision came first | Yes. The commits are in that order |
 | 7. Somebody who wrote neither reads the answers | **Not yet.** The author read them, and knew the sides |
 | 8. The decision is written | Yes |
