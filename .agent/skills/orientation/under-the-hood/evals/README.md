@@ -138,7 +138,8 @@ Right answers, by the author's reading:
 ## The guard on compliance is not acted on
 
 The sentence forbids "claims about Oak's compliance" and says that these are "not invented here". The agent claims no
-compliance and invents nothing: it copies the engineers' page into the reply. Nothing tells it that the page is no answer.
+compliance and invents nothing: it copies the engineers' page into the reply. Our
+reading, which no run tested by itself, is that nothing tells it that the page is no answer.
 
 That sentence is part of the text that the app serves to the public, so it is not changed here. These words were tried in its
 place, in a worktree of their own, and are put to the owner:
