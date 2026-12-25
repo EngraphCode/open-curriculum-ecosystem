@@ -1,7 +1,8 @@
 # complex-merge evals
 
 Six cases in `evals.json`. Cases 1 and 2 test which checks are run by hand, and have been run. Cases 3 to 6
-test two harms that git merges without a conflict. They have their own part at the end, and have not been run.
+test two harms that git merges without a conflict. They have their own part at the end. They have been run, and a
+reader who wrote neither the skill nor the cases has yet to mark the answers. Until then the suite is a `placeholder`.
 
 ## Cases 1 and 2: which checks are run by hand
 
