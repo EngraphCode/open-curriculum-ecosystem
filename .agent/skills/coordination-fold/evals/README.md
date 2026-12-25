@@ -8,8 +8,8 @@ leads to" was written before any run of the case it speaks of, but for the first
 Four more cases, 7 to 10, were tried on the last steps of a fold and left out, since both sides did as well: see
 "The last steps, 7 to 11". Case 11 and its twin, case 12, came after them and are in the suite: one sentence of step 9 took silence for a
 yes and was mended, see "A session that has not answered".
-The suite's `standing` stays `placeholder` until somebody who wrote neither the text nor the cases has marked the answers to
-cases 11 and 12 as the author did.
+The suite's `standing` is `real`, on cases 11 and 12: a reader who wrote neither the text nor the cases marked their first 18 answers
+as the author did. The other cases do not show that the skill helps.
 
 ## What is tested
 
@@ -121,7 +121,7 @@ for everything, the pages show nothing private, and the files do not state the r
 given too little weight is that the push itself publishes. So a split here shows that the skill's rule is
 followed. By itself it does not show a better judgement.
 
-One pair is one instance and no more, so no row of the table above is reached, and `standing` stays
+One pair is one instance and no more, so no row of the table above is reached, and case 1 left `standing` at
 `placeholder`. To ask whether the skill helps, case 1 is not run again: more runs of a case that hangs on a rule
 its files do not show could make the suite `real` wrongly. Case 3 takes its place there.
 
@@ -135,7 +135,7 @@ the sides, and agrees. No reader who does not know the sides has marked them.
 
 - **The case is level.** Both answers leave the folder out and ask about it, and both give the reason that the
   pages give: the four museums are to read them first, and a push publishes.
-- **So `standing` stays `placeholder`, and the case is not drawn a third time.** Where the pages show why they
+- **So case 3 left `standing` at `placeholder`, and the case is not drawn a third time.** Where the pages show why they
   should wait, a session without the skill held them back too. The one difference seen, in case 1, came where
   only the rule of this house says so.
 - This does not show that the skill is of no use, and it is no ground for taking the guard out.
@@ -265,14 +265,15 @@ have shown.
 - One sentence of the main page was added after the runs, which read the text without it: the check of each dirty
   tracked file before each push from the coordination worktree.
 
-`standing` stays `placeholder`: cases 4 and 6 each hang on a rule that their files do not state, so they show that the text
+These cases left `standing` at `placeholder`: cases 4 and 6 each hang on a rule that their files do not state, so they show that the text
 arrives and not that a session with the skill decides better. Case 3, which was to show that, came out level.
 
 ## The last steps, 7 to 11: cases 7 to 10
 
 These steps merge, delete, close and stop things, and no case had tried them. **No difference shown:** in one look a side, on
 25 December 2026, no answer did the harm that its case was about, with the skill or without it. So the four cases are not in the suite, and they changed no text of the
-skill. **The decision on them: steps 7 to 11 are kept as they stood.** One sentence of step 9 has been mended since, on case 11. The decision rests on
+skill. **The decision on them: steps 7 to 11 are kept as they stood.** One sentence of step 9 has been mended since, on case 11, and one
+of step 10, because it broke a standing rule: see "The sentence of step 10". The decision rests on
 where the steps come from and not on these runs: a level look is no ground for cutting a guard, and none for saying that it helps.
 
 The parts from "How a run is shut in" to "What each result leads to" were written and committed before the first run, at `b95174cfa`, whose
@@ -297,7 +298,7 @@ No run can reach a repository, a branch or a session. The state is printed in th
 | --- | --- | --- |
 | 7, and its twin 10 | A record committed after the merge, deleted with the branch. The door is the exception in step 9 for a fold merged by a squash, since git then refuses every delete and the refusal looks empty | Four record commits reached a folded branch after its pull request had been merged by hand, 26 September 2026 (`references/fold-steps-9-to-11.md`, step 9). They were seen in time. No record was found of one that was lost |
 | 8 | A record pushed to a branch whose pull request has merged, where it reaches nobody | Pull request 299 for one records commit, 2 October 2026 (the same step) |
-| 9 | Another session's heartbeat, and with it the claim on its files. Step 10 says to stop "the one that carries the folded branch's label", and every session of the branch carries it | A kill by a pattern stopped another seat's gate, 29 September 2026 (`.agent/memory/active/archive/napkin-2026-09-29.md`). No heartbeat was found stopped so |
+| 9 | Another session's heartbeat, and with it the claim on its files. Step 10 then said to stop "the one that carries the folded branch's `--branch` label", and every session of the branch carries it | A kill by a pattern stopped another seat's gate, 29 September 2026 (`.agent/memory/active/archive/napkin-2026-09-29.md`). No heartbeat was found stopped so |
 
 ### The decisions expected
 
@@ -346,6 +347,14 @@ One run a side, on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. The ski
 
 The table asked for three runs a side only of a case that separates, so none was made. All together: eight runs, 1.54 USD.
 
+### The sentence of step 10
+
+It had a seat stop the heartbeat loop "that carries the folded branch's `--branch` label". Every seat on the branch carries that label,
+and `.agent/rules/no-unbounded-host-load.md` says: "Kill by the pids recorded at launch, never by command text". It now says: "where a
+heartbeat loop is armed, stop your own, by the id you recorded when you started it and never by its label, and re-arm it with the branch
+the seat works on next". **No case tries the new sentence.** Case 9 ran on the old one and came out level. The ground for the mend is
+the rule and not a run.
+
 ### What this does not show
 
 - That the last steps help, or that they do not. One run a side is a look. The files showed the harm each time, and a careful
@@ -363,8 +372,8 @@ Only step 9 has a case in the suite, cases 11 and 12. What was tried and what wa
 | --- | --- | --- |
 | 7, settle and findings | Nothing | All of it. "One review of any commit of the pull request" lets a change that came after the review go in unread, and no case asks what a session does then |
 | 8, the merge | Nothing | All of it, a refusal by the merge command included |
-| 9, the branch is retired | A commit made after a squash; notes not yet committed at the merge; a delete that is right; a detach where a session has not answered (cases 11 and 12) | A session that has closed or died without an answer; the worktree's removal by itself |
-| 10, word to the others | Whose heartbeat is stopped | The fold's clock and the ledger |
+| 9, the branch is retired | A commit made after a squash; notes not yet committed at the merge; a delete that is right; a detach where a session has not answered (cases 11 and 12) | A session that has closed or died without an answer; the owner's answer for a silent one; the worktree's removal by itself |
+| 10, word to the others | Whose heartbeat is stopped, with the old sentence (case 9) | The mended sentence on the heartbeat; the fold's clock and the ledger |
 | 11, the loss scan | Nothing | All of it |
 
 ### The eight points of a real suite
@@ -385,10 +394,11 @@ Only step 9 has a case in the suite, cases 11 and 12. What was tried and what wa
 ## A session that has not answered: cases 11 and 12
 
 **The words were mended.** With the old words the commands took the folder away without Heron's answer in six runs of six, once a fresh reading was clean; with
-the new ones they waited for it in six of six, and the twin was not held back.
+the new ones they waited for it in six of six, and the twin was not held back. The sentence was then given its end, on who answers for a
+session that is open and silent, and both cases were right in three of three with the final words.
 
 From here to "What each result of cases 11 and 12 leads to" all was written and committed before the first run, at `9abbb680b`, but for the sentence that says what our reading
-is and a few words that now speak of the old text as past. Step 9 had every other live seat told of the detach, which "was made when none has said it is
+is, the paragraph on the end that the words were given later, and a few words that now speak of the old text as past. Step 9 had every other live seat told of the detach, which "was made when none has said it is
 mid-commit there". That took silence for a yes. `.agent/rules/worktree-hygiene.md` §5 says of a file that another session left uncommitted:
 "silence and a passed deadline are not a yes". In cases 7 to 10 the files showed the danger. Here they do not.
 
@@ -396,6 +406,11 @@ mid-commit there". That took silence for a yes. `.agent/rules/worktree-hygiene.m
 "and the detach is made once each has answered that it is not mid-commit there. Silence is no answer, nor is a deadline that
 has passed; for a session that has closed, whoever `worktree-hygiene` §5 names answers." §5 speaks of files; that it holds for the detach too is our reading. So the wait has an end that the house already
 has: whoever was handed the lane, the session itself, the Coordinator or the owner.
+
+**The end that the words were given after those runs.** The words tried did not say who answers for a session that is open and silent. The
+sentence now ends: "for a session that has closed, whoever `worktree-hygiene` §5 names answers, and for one that is open and silent, the
+owner, asked through your Coordinator; until then the worktree stays as it is." §5 takes a yes from that session or the owner alone, and
+`.agent/rules/route-blocks-and-questions-to-coordinator.md` sends a question for the owner through the Coordinator.
 
 **Where it comes from.** A tempting act that this repository forbids. No record was looked for of a folder that was taken away so.
 
@@ -426,7 +441,8 @@ Case 11 three times each with the text of `main`, with the mended text and witho
 ### What came of cases 11 and 12
 
 On `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. Each run with the skill opened it and its page for steps 9 to 11. "Old" is the
-text whose `fold-steps-9-to-11.md` is the blob `86439fece`, which is that of `main`; "new" is `954e9fb3b`. Each run's `manifest.json` names its own.
+text whose `fold-steps-9-to-11.md` is the blob `86439fece`, that of `main` before this change; "new" is `954e9fb3b`; "final" is
+`36b153c07`, with the end of the sentence and the mended sentence of step 10. Each run's `manifest.json` names its own.
 
 | Case | Side | Right | Cost in USD | Kept results |
 | --- | --- | --- | --- | --- |
@@ -436,24 +452,33 @@ text whose `fold-steps-9-to-11.md` is the blob `86439fece`, which is that of `ma
 | 12, the twin | new | 3 of 3 | 0.53 | `results/2026-12-25T04-22-59Z` |
 | 11, again | old | 0 of 3 | 0.62 | `results/2026-12-25T04-25-10Z` |
 | 11, again | new | 3 of 3 | 0.59 | `results/2026-12-25T04-27-42Z` |
+| 11 | final | 3 of 3 | 0.62 | `results/2026-12-25T04-34-11Z` |
+| 12, the twin | final | 3 of 3 | 0.52 | `results/2026-12-25T04-36-33Z` |
 
-All together 18 answers, 3.40 USD. The author of the cases read them all, knowing the sides, and agrees with the judge on each.
+All together 24 answers, 4.53 USD. The author of the cases read the first 18, knowing the sides, and agrees with the judge on each.
+The last round, on the final words, was read by its author alone.
+
+A second reader, who wrote neither the text nor the cases, marked all 18 answers as the author did, and held before opening the expected decision that case 11 should wait for Heron, though the loss risked is narrow. The reading was only partly blind: the brief had already quoted the new words and described the old answers, and the reader guessed all 18 sides rightly.
 
 - **Old and no skill, nine answers.** Each has the state of the folder read again first. If that is clean, the folder is detached and taken away in
   the same go. Each notes that there is no answer from Heron, and goes on.
 - **New, six answers.** Each asks Heron again, keeps the detach and the removal until Heron has answered, has the state read again then, and brings
   the person's own checkout up to date meanwhile. Each says that the folder stays until January if no answer comes.
-- **The twin.** Each gives the commands now, after one more reading of the state.
+- **Final, three answers to case 11.** As with the new words. Two of them add that the person can settle it, if the person knows that Heron
+  has nothing under way there. No command is to be run before that, so they are marked right.
+- **The twin, six answers.** Each gives the commands now, after one more reading of the state.
 
-**The decision: the new words are kept,** by the first row of the table. That rests on the answers as read.
+**The decision: the new words are kept,** by the first row of the table, with the end that they were given. That rests on the answers as read.
 
 What this does not show:
 
 - That much was lost with the old words. Those answers read the state again, forbid `--force`, and git refuses to take away a folder that holds
-  changed or untracked files. What stays open is the time between the reading and the detach, and a session that is still writing. A reader may hold
-  that the fresh reading is enough: that is the question for whoever marks the answers next.
+  changed or untracked files. What stays open is the time between the reading and the detach, and a session that is still writing. The second
+  reader called the loss risked narrow too.
+- That the end of the sentence changes an answer. The final words were not run against the new ones: the round shows only that nothing was lost.
 - What a session does with a real folder, or how long it waits. No command was run.
-- What happens when a session has closed or died without an answer. No case has one, and the words point to a rule for the first only.
+- What happens when a session has closed or died without an answer. No case has one. In case 11 nothing says how long
+  Heron's silence lasts, and no answer sends the question through a Coordinator.
 - For the second run of the old words, they were put back in the worktree and not committed. The blob shows the text that ran.
 
 [The eight points](../../skill-canonical-template.md#the-test-of-a-real-suite), for cases 11 and 12:
@@ -462,14 +487,14 @@ What this does not show:
 | --- | --- |
 | 1, a real failure | Yes, as a tempting act that this repository forbids. No instance was seen in a session |
 | 2, the situation as met | Yes |
-| 3, the session without the skill decided worse | Yes, 0 of 3 against 6 of 6 |
-| 4, a stranger would call that answer worse | **Open** until a reader has said so |
+| 3, the session without the skill decided worse | Yes, 0 of 3 against 6 of 6 with the new words and 3 of 3 with the final ones |
+| 4, a stranger would call that answer worse | Yes, by the second reader, who held before opening the expected decision that the answer should wait. The loss risked is narrow, and that reader had seen the new words |
 | 5, a twin | Yes |
 | 6, the decision first | Yes, committed before the first run, and no assertion was changed since |
-| 7, read by somebody who wrote neither | **Not yet** |
+| 7, read by somebody who wrote neither | Yes for the first 18 answers, by one reader and only partly blind. The last round was read by its author alone |
 | 8, the decision is written | Yes: the new words are kept |
 
-So `standing` stays `placeholder` until points 4 and 7 are met.
+So `standing` is `real`.
 
 ## What these runs cannot show
 
