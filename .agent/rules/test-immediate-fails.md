@@ -19,7 +19,7 @@ Violations indicate product-code design problems, not test-authorship
 problems — the fix is usually at the product-code level (expose a
 seam, extract a pure function, inject a dependency).
 
-Items 3, 4, 8 and 9 bind every in-process test without exception,
+Items 3, 4, 8 and 9 bind every in-process test,
 whatever its file is called. A test is out-of-process (an E2E check) only
 where it drives a separately running test instance of one of our systems
 over its protocol channel; every other test, and any file that runs
@@ -68,9 +68,9 @@ owner, 2026-11-01).
    timer that interacts with the runtime, or an SDK init call with
    side effects, in the test, in any helper it imports, or in the
    product code it runs; the cure for a clock read is an injected
-   clock. This is
-   the absolute invariant of `testing-strategy.md` §Philosophy
-   (owner, 2026-09-14 and 2026-09-15). A filesystem read is IO
+   clock. Stdio is the one exception for an in-process test (owner,
+   2026-11-01). The ban on all other IO is the absolute invariant of
+   `testing-strategy.md` §Philosophy (owner, 2026-09-14 and 2026-09-15). A filesystem read is IO
    whatever the provenance of the bytes: committed fixtures enter a
    test as imported modules or as literal values (a seat's reading from
    the 2026-09-19 directive pass, ratified by the owner's card of
