@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { normalizeError } from './error-normalisation';
 import {
@@ -70,15 +70,6 @@ describe('otel-format', () => {
   });
 
   describe('formatOtelLogRecord', () => {
-    beforeEach(() => {
-      vi.useFakeTimers();
-      vi.setSystemTime(new Date('2025-11-08T12:00:00.000Z'));
-    });
-
-    afterEach(() => {
-      vi.useRealTimers();
-    });
-
     it('creates all required OpenTelemetry log record fields', () => {
       const record = formatOtelLogRecord({
         level: 'INFO',
@@ -90,6 +81,7 @@ describe('otel-format', () => {
           'deployment.environment': 'development',
         },
         activeSpanContext: undefined,
+        now: () => new Date('2025-11-08T12:00:00.000Z'),
       });
 
       expect(record).toEqual({
