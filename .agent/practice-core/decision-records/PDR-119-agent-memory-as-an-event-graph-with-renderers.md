@@ -187,7 +187,7 @@ build. The repo phenotype (the concrete `.agent/memory` event layout + the rende
 CLI + migration) lands as an **ADR + executable plan** when built, owner-sequenced
 against the intent idea-graph (with which the index-narrative tail converges) and product work.
 
-Three decisions the build must settle, named here (not made):
+Two decisions the build must settle, named here (not made):
 
 1. **Class adoption order** — append-only-narrative first (field-notes pilot), then
    registers; the index-narrative tail deferred to the convergence with the intent idea-graph or kept
