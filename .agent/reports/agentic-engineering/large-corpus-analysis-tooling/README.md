@@ -167,5 +167,5 @@ read, and a cure its own lane.
 
 One more, found here while reading them: `restatement-audit/render-ledger-cli.ts` and
 `restatement-audit/derive-stage-run-data.ts` take the repo root from `CLAUDE_PROJECT_DIR`, and
-the ledger CLI reads its flag path without anchoring it at the repo root; the corpus drivers'
+the ledger CLI anchors its flag paths at that root; the corpus drivers'
 own-tree binding does not reach them.

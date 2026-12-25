@@ -37,7 +37,7 @@ export function directorySyncStrategy(
 }
 
 /** Node-backed {@link AtomicFileSystem} with the platform-correct rename-durability step. */
-function nodeAtomicFileSystem(): AtomicFileSystem {
+export function nodeAtomicFileSystem(): AtomicFileSystem {
   return {
     writeSyncedFile,
     link,
