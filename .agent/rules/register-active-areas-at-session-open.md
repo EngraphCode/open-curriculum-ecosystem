@@ -64,8 +64,11 @@ Mechanical Refusals](../directives/agent-collaboration.md)).
 
 `.agent/` paths are shared Practice and coordination state. Active claims on
 `.agent` files require visible consultation, but they are not commit blockers:
-agents may sweep `.agent` updates into commits so handoff, plan, claim,
-thread, and generated communication state does not stay permanently dirty.
+any seat commits a record under `.agent/memory/` or `.agent/state/` by path, whoever
+wrote in it, so handoff, claim, thread, and generated communication state does not
+stay permanently dirty. What another session left uncommitted elsewhere under
+`.agent/` is that session's
+([`worktree-hygiene`](worktree-hygiene.md) §5).
 
 If the whole-repo gate is broken by a minor issue, fix the minor issue
 immediately and record the repair, even when another active claim owns the

@@ -4,6 +4,7 @@ type: WorkPlan
 title: Put the lost soil back
 number: 1
 serves: 30aad381-43e8-487b-b3ae-b92845a4d570
+kind: bug fix
 criteria:
   - id: "#c1"
     text: The change can be seen at the desk
