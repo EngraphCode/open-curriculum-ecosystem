@@ -214,9 +214,7 @@
             "done": "https://example.org/oce/planning#done",
             "stopped": "https://example.org/oce/planning#stopped"
           }
-        },
-        "judged_by": "https://example.org/oce/planning#judgedBy",
-        "judgement": "https://example.org/oce/planning#judgement"
+        }
       }
     },
     "called_by": "https://example.org/oce/planning#calledBy",
