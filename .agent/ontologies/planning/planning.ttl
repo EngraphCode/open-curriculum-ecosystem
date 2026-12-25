@@ -580,7 +580,7 @@ plan:pullRequest a owl:ObjectProperty ;
 
 plan:agreed a owl:ObjectProperty ;
   rdfs:label "agreed"@en ;
-  skos:definition "The owner's agreement to this plan. Work whose links upwards reach an agreed plan serves something the owner has ratified."@en ;
+  skos:definition "The owner's agreement to this plan. Work starts only under an agreed strategic plan or delivery plan. For upkeep that `restores` a criterion, an agreed initiative is enough, and upkeep of a thing in use needs no agreement. New work that serves a repair is not upkeep."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan ) ] ;
   rdfs:range plan:Agreement .
 
@@ -746,6 +746,16 @@ plan:closedAs a owl:ObjectProperty ;
   rdfs:label "closed as"@en ;
   skos:definition "How the work plan ended."@en ;
   rdfs:domain plan:Closing ; rdfs:range plan:WorkPlanEnding .
+
+plan:judgedBy a owl:DatatypeProperty ;
+  rdfs:label "judged by"@en ;
+  skos:definition "Needed at each closing from 28 December 2026: who judged that the work plan may end, an agent other than the one that took it, by the identifier by which it can be found and asked, or `the owner`."@en ;
+  rdfs:domain plan:Closing ; rdfs:range xsd:string .
+
+plan:judgement a owl:DatatypeProperty ;
+  rdfs:label "judgement"@en ;
+  skos:definition "Needed at each closing from 28 December 2026: what the judge found, in one sentence, with the address of the judge's own words."@en ;
+  rdfs:domain plan:Closing ; rdfs:range xsd:string .
 
 # ---------------------------------------------------------------- the job card
 

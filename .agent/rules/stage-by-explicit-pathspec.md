@@ -238,7 +238,7 @@ correctness — but the cost compounds across multi-month git history.
 
 PDR-054 states the principle, and
 [ADR-177](../../docs/architecture/architectural-decisions/177-asymmetric-cure-enforcement-in-staging.md)
-holds this host's choice of enforcement, which the commit queue carries.
+holds the choice this host made; since every lane commits in its own worktree, the shared index it guarded is no longer used.
 
 ## Doctrinal Anchors
 

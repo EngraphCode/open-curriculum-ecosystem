@@ -112,8 +112,7 @@ platform session hooks after they derive a name for the current session.
 ## Visual-Disambiguator Token
 
 Token-adopting collaboration-state renderers (comms watch and inbox lines,
-directed headings, operator CLI query and peer-liveness lines, commit-queue
-entries and guard messages, active-agent routing summaries — views where
+directed headings, operator CLI query and peer-liveness lines, active-agent routing summaries — views where
 identities can be confused) display the prefix through the
 **visual-disambiguator token**: `<session_id_prefix>-<last 3 of the id>`,
 derived at render time from two fields every derived identity block already

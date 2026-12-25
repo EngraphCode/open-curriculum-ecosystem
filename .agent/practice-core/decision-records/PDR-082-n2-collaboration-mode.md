@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-082: n=2 Collaboration Mode (Lightweight Protocol for Two-Agent Teams)
 
-**Status**: Adopted (amended 2026-09-24, 2026-12-06 and 2026-12-22 — see Amendment Log)
+**Status**: Adopted (amended 2026-09-24, 2026-12-06, 2026-12-22 and 2026-12-24 — see Amendment Log)
 **Date**: 2026-05-25
 **Adopted**: 2026-06-15
 **Related**:
@@ -110,7 +110,6 @@ independent of team size:
 | Identity preflight (the start-right grounding) | Identity tuple discipline (PDR-027) applies at every n. |
 | All-channels comms watcher | The out-of-chat channel for cross-agent signals (tree-green, push-landed, gate-state), where the two agents cannot message each other directly. |
 | Claim opening on substantive source / doctrine edits | Durable substrate; audit trail; conflict-prevention with peer claims if a third joins. |
-| Commit-queue intents for marshal coordination | Marshal commit-window discipline; explicit-pathspec staging. |
 | Substantive cross-agent broadcasts | Tree-green, push-landed, gate-state, merge-ready, blocker. Required because they carry information the owner-chat does not. |
 | Mid-cycle retirement protocol (PDR-063) | Still applies if either agent retires mid-cycle; the handoff-record substrate is independent of n. |
 | Final-heartbeat-end + team-member closeout broadcasts | Closeout signal still useful for explicit completion. |
@@ -277,8 +276,8 @@ n=2 mode does not relax this.
 ### Forbidden
 
 - Dropping retained substrate (cross-agent broadcasts for tree-green
-  / push-landed / gate-state / merge-ready / blocker; claim opening;
-  commit-queue intents). These remain mandatory at n=2.
+  / push-landed / gate-state / merge-ready / blocker; claim
+  opening). These remain mandatory at n=2.
 - Treating chat-visibility as a substitute for cross-agent gate
   signals. Tree-green, push-landed, gate-state events are substrate
   precisely because they carry information chat does not.
@@ -390,6 +389,14 @@ consumer-presence generalisation reached two instances and graduated as
 described under Adoption.
 
 ## Amendment Log
+
+### 2026-12-24 — the commit queue is for a host whose agents share one index
+
+The commit queue and the commit window in this record are for a host whose agents share one git index. Where each
+agent commits in a worktree of its own, there is nothing for them to put in order, and they are not used. Where a worktree is
+shared, one seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by
+the human engineer's word.
+The two passages that made its entries mandatory at n=2 are taken out.
 
 ### 2026-12-22 — no watcher or heartbeat where every seat can be messaged directly
 

@@ -102,11 +102,15 @@ Practice change.
    to what PDR-144 decides, that the roles are defined in one file, is made by amending PDR-144.
 3. Update the register, then every template that instantiates the role, so none contradicts it.
    A new role needs a template only where seats in it are started as agents; otherwise its brief
-   is enough.
+   is enough. Make the same change in `.agent/ontologies/usage-events/roles.ttl`; `pnpm subagents:check`
+   refuses a role that stands in one list alone. Change its word in `context.jsonld`, beside that
+   file, too: `pnpm repo-validators:check` refuses a word that stands in one of the two alone.
 
 ### Add or Change an Agent Definition
 
-1. Write or edit the template under `templates/`, opening with its declaration.
+1. Write or edit the template under `templates/`, opening with its declaration. The declaration
+   says `node: template` and, as `role`, the role that the register gives the definition (for a
+   new one, the role you will give it there in step 2), in small letters; `pnpm subagents:check` refuses a missing or a wrong one.
 2. Add or correct its line in the register and in the README §Roster. For a reviewer dispatched
    by trigger (a general reviewer or domain specialist of the Roster), add its line to the
    catalogue in `.agent/memory/executive/invoke-code-experts.md`, and, where both Practice
@@ -124,7 +128,8 @@ Practice change.
 ### Add a Perspective
 
 1. Write it under `components/perspectives/` in the four fields (Question, Standpoint, Given,
-   Aimed at), and list it in that folder's README.
+   Aimed at), and list it in that folder's README. Front matter at its head says
+   `node: perspective`, and nothing else; `pnpm subagents:check` refuses a file without it.
 2. No new definition is needed: the `reviewer` reads any perspective its brief names.
 
 ### Change Which Model a Tier Uses

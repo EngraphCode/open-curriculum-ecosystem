@@ -3,14 +3,14 @@
  * each time it is started, and the texts that definitions share are copied into them whole, so
  * each kind of text has a limit in characters.
  *
- * Counted is the text without its front matter; marker lines and copied texts count. A
+ * Counted is the text without its front matter and the empty line after it; marker lines and copied texts count. A
  * perspective or another component over its limit is refused. A definition over its limit is
  * not: its size is given beside the limit.
  *
  * @packageDocumentation
  */
 
-import { FRONTMATTER_FENCE_LINE } from '../../rule-declarations/frontmatter-lines.js';
+import { withoutFrontmatter } from '../../rule-declarations/frontmatter-lines.js';
 
 const DEFINITIONS = '.agent/sub-agents/templates/';
 const COMPONENTS = '.agent/sub-agents/components/';
@@ -27,13 +27,6 @@ export interface SubagentTextSize {
   /** Why the text is refused; absent where it is not. */
   readonly refusal?: string;
 }
-
-const withoutFrontmatter = (text: string): string => {
-  const lines = text.split('\n');
-  const closing =
-    lines[0] === FRONTMATTER_FENCE_LINE ? lines.indexOf(FRONTMATTER_FENCE_LINE, 1) : -1;
-  return lines.slice(closing + 1).join('\n');
-};
 
 /** The limit of the text at a path, or `undefined` for a text that is not measured. */
 const limitOf = (path: string): number | undefined => {

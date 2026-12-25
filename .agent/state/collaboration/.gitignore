@@ -10,9 +10,7 @@ comms-seen/*
 *-seen.json
 *.heartbeat.json
 comms-draft/*
-# Machine-local per-intent commit-queue store (owner ruling 2026-08-17,
-# QUEUE-LOCAL): queue state is ephemera with a 1-hour TTL and must never
-# enter version control.
+# This folder may be left over from before the commit queue was withdrawn, and is safe to delete.
 commit-queue/*
 handoffs/*
 !handoffs/README.md

@@ -1,0 +1,6 @@
+Ready (5)
+- Read the last line of a station file (beta/work-plans/work-plan-12.md)
+- Give back the soil of the older packets (alpha/work-plans/work-plan-6.md)
+- Put the lost soil back (alpha/work-plans/work-plan-13.md)
+- Follow the new size of the seed trays (alpha/work-plans/work-plan-5.md)
+- Labels that carry the soil (alpha/work-plans/work-plan-3.md)

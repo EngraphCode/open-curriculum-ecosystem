@@ -34,7 +34,7 @@ export async function updateJsonStateWithRetry<T>(input: {
       await serializeJson(nextValue, async (text) => {
         // The write-back contract check: the only check enforcing the
         // caller's PARSER contract (exact-version pins, field shapes) on
-        // serialized output — commit-queue and CLI callers pass an Ajv-only
+        // serialized output — CLI callers pass an Ajv-only
         // validateText, which cannot see it. The unwrap must not be dropped
         // (pinned in transaction.integration.test.ts).
         unwrapOrThrow(input.parseText(text));
@@ -142,11 +142,9 @@ async function writeJsonTextAtomically(
 
 /**
  * Serialise a JSON state value at the canonical two-space format and judge it
- * with the caller's write gate, WITHOUT writing. Exported so a multi-file
- * operation (the legacy migration) can judge its last document before its
- * first write and publish nothing on a refusal.
+ * with the caller's write gate, WITHOUT writing.
  */
-export async function serializeJson(
+async function serializeJson(
   value: unknown,
   validateText: (text: string) => Promise<Result<void, Error>>,
 ): Promise<string> {

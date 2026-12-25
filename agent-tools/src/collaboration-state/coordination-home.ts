@@ -76,7 +76,7 @@ export function describeGitFailure(cause: unknown): string {
  *
  * The problem this solves is not "find a repo root" — it is "from any worktree
  * on this machine, resolve the ONE shared location every other worktree also
- * resolves to, so comms / claims / the commit queue land in a single place and
+ * resolves to, so comms and claims land in a single place and
  * the agents can see each other." Each linked worktree has its own working-tree
  * copy of `.agent/state/collaboration/`; resolving locally makes worktree seats
  * invisible to one another (friction F-41). The answer is git-native: every

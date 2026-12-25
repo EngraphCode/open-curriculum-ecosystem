@@ -1,4 +1,6 @@
 ---
+node: template
+role: planner
 description: Only when started with a brief by the coordinator or a session with no coordinator on its computer. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. Not for volume reading, records work, pushes or pull requests, which go to implementer, nor for exploratory building, a check before reliance or a review, which go to builder, adjudicator and reviewer.
 platforms:
   - claude
@@ -38,10 +40,10 @@ If guidance conflicts with what you observe in the code, flag the conflict -- do
 Before you write, read `.agent/skills/planning/plan/SKILL-CANONICAL.md` whole: it gives the template
 to copy, the search to make first and the command that checks the plan.
 
-Before you choose a plan's tier, read `.agent/skills/planning/plan/references/planning-ontology.md`
-whole. It is a framework (tiers, limits, flow, reviews, upkeep, priority), agreed as a first sketch
-and still a draft, and it says what a theme, initiative, strategic plan, delivery plan, work plan
-and job card are. A `*.plan.md` node must pass the plan-node schema
+Before you choose a plan's tier, read the `plan` skill
+(`.agent/skills/planning/plan/SKILL-CANONICAL.md`) whole and, where the planning framework is new to
+you, the first part of `references/planning-ontology.md` beside it. The framework is agreed as a
+first sketch and is still a draft. A `*.plan.md` node must pass the plan-node schema
 (`.agent/plans/plan-node-schema.md`), and a plan under `.agent/plans/tiers/` the shapes and rule
 queries in `.agent/ontologies/planning/`; where the framework and the schema conflict, say so in
 the plan and in your report, and never rename one thing as another.

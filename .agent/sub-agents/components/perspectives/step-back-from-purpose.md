@@ -1,3 +1,7 @@
+---
+node: perspective
+---
+
 # Perspective: Step Back From the Purpose
 
 - **Question**: What was this work meant to make possible, and for whom? Starting again from that

@@ -22,7 +22,8 @@ behaviour, candidate cure, target surface, and current status.
 
 **This is a capture surface, not an execution plan.** An item is done now,
 placed in a plan, or not done, with the reason, as
-[the planning ontology](../../skills/planning/plan/references/planning-ontology.md#where-an-item-goes) says.
+[the `plan` skill's page on upkeep](../../skills/planning/plan/references/upkeep.md#something-found-with-no-outside-signal)
+says.
 
 Owner standing direction (Pelagic, event `2dbd74f6` 2026-05-05): *"any
 friction with agent tooling should always be noted so the tooling and
@@ -580,7 +581,8 @@ records a cure, its Status line says so.
 - **Expected**: labelled or JSON output (e.g. `intent_id=<uuid>` or a `--format json`) so the id is parseable without positional assumptions — consistent with PDR-055 universal CLI API-surface-design consistency.
 - **Candidate cure**: emit the intent_id as a labelled/JSON field; align with the agent-tools-cli-ergonomics conformance guard (PDR-055).
 - **Target surface**: `collaboration-state commit-queue enqueue` output; `agent-tools-cli-ergonomics.plan.md`.
-- **Status**: open.
+- **Status**: closed 2026-12-24: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 - **Owner direction status**: unsolicited.
 
 ### F-69 — No automatic cleanup for stale collaboration state (claims / seen-files / heartbeats); a gitignore gap lets a mis-placed seen-file get committed
@@ -928,7 +930,8 @@ records a cure, its Status line says so.
 - **Candidate cure**: add `--id` to both usage strings; extend the guard claim-kind error
   with the one-line cure. F-72..F-80 option-surface sibling.
 - **Target surface**: `agent-tools/src/` commit-queue arg-parsing usage/error strings.
-- **Status**: open.
+- **Status**: closed 2026-12-24: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-116 — `commit-queue guard` rejects the commit-window claim when its area-pattern is spelled `git:index/head`
@@ -956,7 +959,8 @@ records a cure, its Status line says so.
   ceremony step).
 - **Target surface**: `agent-tools/src/commit-queue/guard.ts` + claims-open normalisation;
   commit skill (mitigated).
-- **Status**: open (skill-side mitigated 2026-07-03).
+- **Status**: closed 2026-12-24: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-117 — `commit-queue enqueue --claim-id` rejects a mistyped UUID with an opaque `unknown claim_id`
@@ -974,7 +978,8 @@ records a cure, its Status line says so.
 - **Candidate cure**: on unknown claim_id, list the caller's active claim ids in the error;
   optionally flag a close prefix match as a likely copy error.
 - **Target surface**: `agent-tools/src/commit-queue/` claim resolution error path.
-- **Status**: open.
+- **Status**: closed 2026-12-24: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-162 — pr-watch all-green exit ignores merge and review state
@@ -1879,9 +1884,9 @@ commit SHA and the closing plan reference.
   specifically), or — if the timing hypothesis is falsified — the shared-checkout concurrency
   model itself (multiple live sessions on one working tree with no file-level staging isolation
   outside the advisory `git:index/head` claim).
-- **Status**: open — mechanism unconfirmed, reproduction recipe recorded. When the queue itself
-  fails, stop and surface it: no other route lands that commit (owner directive 2026-07-03, the
-  commit skill's `launch-forms.md`).
+- **Status**: open for the shared-checkout question alone: several live sessions on one working tree,
+  where one renames a tracked file while another commits. The queue's part is closed 2026-12-25: its
+  command is removed, and the reproduction recipe above ends with it.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-144 — `commit-queue -- record-staged` dies with `spawnSync <system-git> ENOBUFS` on a large staged bundle
@@ -1901,9 +1906,8 @@ commit SHA and the closing plan reference.
   text. (The observed error string can still name `spawnSync` — Node surfaces it from the
   underlying call — but the call site is `execFileSync`.)
 - **Target surface**: `agent-tools` commit-queue `record-staged` implementation.
-- **Status**: open. On the shared primary, stop and surface it: no other route lands that commit
-  (owner directive 2026-07-03, the commit skill's `launch-forms.md`). A lane worktree commits by
-  plain pathspec and uses no queue.
+- **Status**: closed 2026-12-25: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-145 — the PreToolUse blocked-patterns hook has no per-instance owner-authorisation valve
@@ -2175,6 +2179,8 @@ commit SHA and the closing plan reference.
   entries in the spawned `git commit -- <paths>`; then fix the intake or
   add a post-commit intent-vs-commit diff that fails the workflow on any
   dropped path. Route: agent-tooling backlog.
+- **Status**: closed 2026-12-25: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend. The commit skill still has every commit read back with `git show --stat`.
 
 ### F-158 — full `pnpm check` green minutes before the same tree's pre-commit turbo run found 24 type-check tasks red
 
@@ -2459,6 +2465,8 @@ commit SHA and the closing plan reference.
   call it.
 - **Route**: agent-tooling backlog (commit-queue); the commit skill's
   ceremony text.
+- **Status**: closed 2026-12-25: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 
 ### F-173 — the liveness readers cannot see a paused seat: retired at ten minutes, claim swept at freshness expiry
 
@@ -4616,7 +4624,8 @@ assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch).
   the guard accepts.
 - **Candidate cure**: rewrite the skill's merge-path lines to the scope ruling; the guard stands.
 - **Target surface**: the commit skill (docs).
-- **Status**: open; a doctrine lane.
+- **Status**: closed 2026-12-25: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend. The commit skill no longer names the `git:index/head` label.
 - **Owner direction status**: unsolicited
 
 ### F-287 — `agent spawn` builds before it opens the draft pull request, and a failed build leaves the worktree unbuilt with no pull request (2026-10-02)
@@ -4677,7 +4686,9 @@ assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch).
 - **Candidate cure**: export the union from the collaboration-state types and import it in the
   commit queue.
 - **Target surface**: agent-tools types (a code lane).
-- **Status**: open.
+- **Status**: open for one part: the five kinds are still written out in the type, in both parsers and
+  in the schema, so a sixth is not added in one place. The queue's plain string is closed 2026-12-25:
+  its code is removed.
 - **Owner direction status**: unsolicited
 
 ### F-291 — `worktree-hygiene` §8 says `comms watch` needs `--comms-dir` passed explicitly from a worktree; the CLI defaults it and refuses it alone (2026-10-02)
@@ -4799,7 +4810,8 @@ assumptions-expert.md` declares Read, Grep, Glob, Bash, WebFetch and WebSearch).
   `git cat-file -e` finds it; a refused guard moves its intent to `abandoned` itself (the F-172
   shape), so the seat's chain has nothing left to complete.
 - **Target surface**: agent-tools commit-queue.
-- **Status**: open.
+- **Status**: closed 2026-12-25: the commit queue is withdrawn and its command is removed, so there is
+  nothing left to mend.
 - **Owner direction status**: unsolicited (a seat's tool friction).
 
 ### F-298 — the merge tool is told which reviewers to expect, instead of reading the pull request (2026-11-20)

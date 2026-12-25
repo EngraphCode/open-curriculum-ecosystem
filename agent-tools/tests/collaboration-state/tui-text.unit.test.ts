@@ -26,12 +26,10 @@ describe('formatCollaborationTuiText', () => {
           visibility_status: 'active',
           collision_status: 'clear',
           claim_count: 1,
-          queue_count: 0,
           closed_claim_count: 0,
           latest_intent: 'Implement collaboration TUI primitives.',
         },
       ],
-      queue: [],
       operator_value: {
         recent_changes: [
           {
@@ -47,12 +45,6 @@ describe('formatCollaborationTuiText', () => {
           inactive: 0,
           uncertain: 0,
           collisions: 0,
-        },
-        queue_pressure: {
-          active: 1,
-          expired: 1,
-          total: 2,
-          status: 'attention',
         },
         directed_thread_pressure: {
           total: 1,
@@ -73,7 +65,6 @@ describe('formatCollaborationTuiText', () => {
       
       Operator value
         Ownership active=1 stale=1 inactive=0 uncertain=0 collisions=0
-        Queue pressure attention active=1 expired=1 total=2
         Directed pressure needs_attention=1 total=1
         Recent changes
           2026-05-12T13:30:00Z [directed:coordination-directive] Take P8 Slice A
@@ -89,11 +80,8 @@ describe('formatCollaborationTuiText', () => {
         (none)
       
       Active agents
-        Shadowed Dimming Veil / codex / 019e1c [active/clear] claims=1 queue=0 closed=0
+        Shadowed Dimming Veil / codex / 019e1c [active/clear] claims=1 closed=0
           Implement collaboration TUI primitives.
-      
-      Commit queue
-        (none)
       "
     `);
   });

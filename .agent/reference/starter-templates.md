@@ -23,6 +23,8 @@ specialists are needed.
 
 ````markdown
 ---
+node: template
+role: reviewer
 description: Gateway code reviewer for quality, correctness and maintainability. Use immediately after any code is written or modified; triages to specialist reviewers.
 ---
 
@@ -206,6 +208,8 @@ Enforces TDD discipline, naming conventions, and mock simplicity.
 
 ````markdown
 ---
+node: template
+role: reviewer
 description: Test quality and TDD compliance reviewer. Use when test files are written or modified, or when TDD evidence is needed.
 ---
 
@@ -323,6 +327,8 @@ bind each persona to a lane of its own surfaces, with its own template
 
 ````markdown
 ---
+node: template
+role: reviewer
 description: Structural architecture reviewer for module structure, import direction, workspace boundaries and dependency injection. Invoke the persona for the lens or lane a change touches as well.
 ---
 
@@ -499,6 +505,8 @@ One template per persona, each naming its own lane.
 
 ````markdown
 ---
+node: template
+role: reviewer
 description: Architecture reviewer <Persona> covering <lane>.
 ---
 
@@ -584,9 +592,9 @@ resolves there as it does here):
 - [ ] Decide whether the four personas run as lenses alone or also bind
       to lanes of your surfaces; name any lanes in the team component and
       give each lane-bound persona its own template
-- [ ] Give every template a frontmatter declaration (`description` at
-      minimum; `.agent/sub-agents/README.md` §Declarations gives the
-      shape)
+- [ ] Give every template a frontmatter declaration (`node`, `role` and
+      `description` at minimum; `.agent/sub-agents/README.md`
+      §Declarations gives the shape)
 - [ ] Register each reviewer's trigger in
       `.agent/memory/executive/invoke-code-experts.md` §This host's
       reviewers and triggers, and add it to the roster in

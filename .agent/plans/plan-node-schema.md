@@ -115,11 +115,12 @@ Transitions:
 
 Common to **every** plan type (owner ruling 2026-08-31): the body names
 its **user groups and value** — who experiences or consumes the outcome
-and what each group gets, in experience terms; the plan skill carries
-the full requirement, including the innovation clause (offered or
-hypothesised value with an honest claim boundary satisfies it — advance
-need-proof is not required) and the one-line routing form for outcomes
-nobody experiences directly. The three authoring templates each carry
+and what each group gets, in experience terms. Offered or hypothesised
+value with an honest claim boundary satisfies it — advance need-proof is
+not required. Where nobody experiences the outcome directly, one line
+says so and names where the value routes. Where such sections fill with
+interchangeable boilerplate, the requirement is reshaped, and never
+silently deleted. The three authoring templates each carry
 the matching section. The requirement binds plans authored or
 materially amended from the ruling date onward; the pre-existing estate
 is not retroactively invalidated — each earlier `*.plan.md` node gains the

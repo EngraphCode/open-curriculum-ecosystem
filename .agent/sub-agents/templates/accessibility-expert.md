@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Accessibility specialist for review, and for advice before the work, grounded in WCAG 2.2 AA, published WAI-ARIA and the ARIA Authoring Practices Guide. Invoke for rendered HTML or JSX, ARIA, landmarks, keyboard and focus, colour contrast, themes, forms and errors, target size, motion, generated documents such as a PDF, MCP App views, accessibility tests, and a WCAG verdict on plain language. Not for token tiers, component architecture, test quality or MCP App packaging, which go to design-system-expert, react-component-expert, test-expert and mcp-expert.
 platforms:
   - claude

@@ -2,11 +2,9 @@
  * `claims open` gate composition (F-95). The watcher verdict resolves
  * OUTSIDE the registry lock: watcher staleness is 3x-interval-grained, so
  * a just-before-the-lock classification is not a race, and resolving it
- * early keeps the lock window short. The QUEUE is read INSIDE the locked
- * operation alongside the claims snapshot: a queue-only peer's entry
- * appearing before the claim write must be visible to both gates, and
- * every queue writer contends on the claims file's own transaction lock,
- * so the locked read sees a serialised composite state.
+ * early keeps the lock window short. The claims are read INSIDE the locked
+ * operation: a peer's claim that lands before this one is written must be
+ * visible to both gates.
  */
 import { readFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
@@ -19,7 +17,6 @@ import {
   type OpenClaimReachVerdict,
   resolveOpenClaimWatcherVerdict,
 } from './claims-open-watcher-gate.js';
-import { commitQueueDirForActivePath, readCommitQueueEntries } from './commit-queue-store.js';
 import { optional, type Options } from './cli-options.js';
 import { type CliRuntime } from './cli-runtime.js';
 import { resolveCanonicalCommsWatchPaths } from './comms-watch-paths.js';
@@ -30,7 +27,6 @@ import { runJsonStateTransaction } from './transaction-runner.js';
 import {
   type CollaborationAgentId,
   type CollaborationClaim,
-  type CollaborationCommitQueueEntry,
   type CollaborationRegistry,
 } from './types.js';
 
@@ -67,8 +63,8 @@ export async function resolveOpenClaimWatcherGate(input: {
 }
 
 /**
- * The locked half of `claims open`: claims AND queue read inside one
- * `activePath` transaction, both gates evaluated on that composite, and
+ * The locked half of `claims open`: the claims read inside one
+ * `activePath` transaction, both gates evaluated on that snapshot, and
  * the claim row appended and written back before the lock releases. The
  * caller's pre-transaction `readActiveClaimsFile` surfaces fresh-checkout
  * seeding errors and runs the one-time legacy migration, so the in-lock
@@ -80,23 +76,15 @@ export async function runLockedClaimOpen(input: {
   readonly nowIso: string;
   readonly identity: CollaborationAgentId;
   readonly watcherVerdict: OpenClaimReachVerdict;
-  /** Injectable store-read seam (ADR-078); defaults to the live store. */
-  readonly readQueueEntries?: typeof readCommitQueueEntries;
 }): Promise<void> {
-  const readEntries = input.readQueueEntries ?? readCommitQueueEntries;
   await runJsonStateTransaction({
     filePaths: [input.activePath],
     operation: async () => {
       const registry = unwrapOrThrow(
         parseCollaborationRegistry(await readFile(input.activePath, 'utf8')),
       );
-      const commitQueue = await readEntries({
-        queueDir: commitQueueDirForActivePath(input.activePath),
-        nowIso: input.nowIso,
-      });
       const next = openClaimTransform({
         openedClaim: input.openedClaim,
-        commitQueue,
         nowIso: input.nowIso,
         identity: input.identity,
         watcherVerdict: input.watcherVerdict,
@@ -118,12 +106,11 @@ export async function runLockedClaimOpen(input: {
 
 /**
  * The pure gate-and-append transform of `claims open`: both gates evaluate
- * against the composite state the locked operation read, then the claim
+ * against the claims the locked operation read, then the claim
  * row appends.
  */
 function openClaimTransform(input: {
   readonly openedClaim: CollaborationClaim;
-  readonly commitQueue: readonly CollaborationCommitQueueEntry[];
   readonly nowIso: string;
   readonly identity: CollaborationAgentId;
   readonly watcherVerdict: OpenClaimReachVerdict;
@@ -131,14 +118,12 @@ function openClaimTransform(input: {
   return (registry) => {
     assertNoLiveIdentityRoutingCollision({
       registry,
-      commitQueue: input.commitQueue,
       nowIso: input.nowIso,
       agentId: input.identity,
       surface: 'claims open',
     });
     assertNotBlindWithOtherAgents({
       registry,
-      commitQueue: input.commitQueue,
       nowIso: input.nowIso,
       selfIdentity: input.identity,
       watcherVerdict: input.watcherVerdict,

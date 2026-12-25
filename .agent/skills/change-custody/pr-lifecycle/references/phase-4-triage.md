@@ -195,12 +195,17 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when decidi
   decide when and how a state-2 cure lands. Human lanes are unchanged.
 - Sonar reflects fixes only after the next pushed scan — verify fixes with
   local gates at source; never poll Sonar immediately after an edit.
-- **A pull request from outside gets no key.** Where its check is red only for want of
-  one, leave its commits in the fork. Never copy them to a branch of this repository, by a
-  push or a cherry-pick, never run their code where a key is at hand, and never change a
-  workflow so that it runs with this repository's secrets, however clean the code reads.
-  Say on the pull request that the failure is not the contributor's, and ask your
-  Coordinator, or the human engineer where there is none, how the check is to be run.
+- **An external contributor's pull request gets no key.** Where its check is red only for
+  want of one, leave its commits in the fork until it is merged in the ordinary way after
+  review; a merge is never the way to get the check to run. Never bring them onto a branch
+  of this repository by any means (a push, a cherry-pick, a patch, a merge into a side
+  branch), never run their code where a key is at hand, never approve a deployment of it or
+  start a manual run of it, and never change a workflow so that it runs with this
+  repository's secrets, however clean the code reads. Say on the pull request that the
+  failure is not the contributor's, and ask your Coordinator, or the human engineer where
+  there is none, how the check is to be run. The rule
+  [`bot-identity-on-third-party-systems`](../../../../rules/bot-identity-on-third-party-systems.md)
+  has the reason, and what holds for a head of your own in another repository.
 - Diagnose a failed CI run from the failed **step name**
   (`gh run view <id> --json jobs -q '.jobs[].steps[] |
 select(.conclusion=="failure")'`), never from the `--log-failed` tail — an

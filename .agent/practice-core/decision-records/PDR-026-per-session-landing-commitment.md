@@ -41,6 +41,11 @@ continuity unit).
 
 ## Amendment Log
 
+> **Note, 2026-12-24.** The commit queue and the commit window in this record are for a host whose agents share one git index. Where each
+> agent commits in a worktree of its own, there is nothing for them to put in order, and they are not used. Where a worktree is
+> shared, one seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by
+> the human engineer's word.
+
 - **2026-12-24 amendment — merged, not pushed.** §Landing target definition
   counted "a commit made" as a landing. The owner ruled that a pushed branch
   is no complete piece of work, so a landing is counted at the merge. His
@@ -140,8 +145,8 @@ continuity unit).
   - **Shared-state coordination surfaces are always writable and
     always commit-includable** regardless of any active claim
     (deliberate anti-log-jam tradeoff). Active claims on shared
-    state are coordination signals, never no-write locks. The commit
-    queue / `git:index/head` window is the serialisation mechanism.
+    state are coordination signals, never no-write locks. Each lane
+    commits in its own worktree.
 
   Surfaces operationalising this (host-local; bridged via the
   practice-index Memory and Patterns, Rules, and Commands and skills
