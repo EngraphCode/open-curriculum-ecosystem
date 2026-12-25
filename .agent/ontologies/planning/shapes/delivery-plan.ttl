@@ -13,7 +13,7 @@ rule:delivery-plan-state a sh:PropertyShape ;
   sh:targetClass plan:DeliveryPlan ;
   sh:path plan:state ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plan:DeliveryPlanState ;
   sh:severity sh:Violation ;
-  sh:message "The `state` is one of: `named`, `written`, `live`, `done`, `stopped`." .
+  sh:message "The `state` is one of: `named`, `written`, `live`, `yielded`, `done`, `stopped`." .
 
 rule:delivery-plan-kind a sh:PropertyShape ;
   dcterms:identifier "01a2ae9d-fa58-7a27-9e55-3fc62a4fcfd8" ;

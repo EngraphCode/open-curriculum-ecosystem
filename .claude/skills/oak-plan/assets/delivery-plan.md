@@ -18,10 +18,11 @@ version:
 themes:
   -
 # What is now intended of the plan.
-# The `state` is one of: `named`, `written`, `live`, `done`, `stopped`.
+# The `state` is one of: `named`, `written`, `live`, `yielded`, `done`, `stopped`.
 # `named`: Placed in its strategic plan's order with its intent, and not yet written in full.
-# `written`: Written in full, and not open for its work now: not yet, or because it has given up its place to work that comes first.
+# `written`: Written in full, and not started.
 # `live`: Open for its work.
+# `yielded`: Started, and out of its live place until the upkeep that took the place has ended.
 # `done`: Ended with every criterion met.
 # `stopped`: Ended before every criterion was met.
 state:

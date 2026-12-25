@@ -1,4 +1,4 @@
-# Each strategic plan that is active and that no live delivery plan serves.
+# Each strategic plan that is active and that no delivery plan serves that is live or has yielded.
 PREFIX plan: <https://example.org/oce/planning#>
 
 SELECT DISTINCT ?plan ?title
@@ -8,8 +8,9 @@ WHERE {
     plan:title ?title .
   FILTER NOT EXISTS {
     ?live a plan:DeliveryPlan ;
-      plan:state plan:live ;
+      plan:state ?now ;
       plan:serves/plan:toPlan ?plan .
+    FILTER(?now IN (plan:live, plan:yielded))
   }
 }
 ORDER BY ?plan

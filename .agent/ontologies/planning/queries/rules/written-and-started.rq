@@ -1,0 +1,11 @@
+# Compares the state of each written delivery plan with the states of its work plans.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan ; plan:state plan:written .
+  ?work a plan:WorkPlan ; plan:serves/plan:toPlan ?subject ; plan:state plan:done .
+  BIND(sh:Violation AS ?severity)
+  BIND("This delivery plan is `written`, which says that it has not started, and one of its work plans is `done`. Make it `live`, or `yielded` while upkeep has its place." AS ?message)
+}

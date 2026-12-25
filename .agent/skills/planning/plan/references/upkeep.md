@@ -50,7 +50,7 @@ Ending harm waits for none of these.
 
 - **An item the size of a work plan takes no place in any delivery plan,** so it goes ahead also when every live one is full. It takes one of the four agents of the Coordinator who runs it, and has two fixes and reruns of its own. Maintenance that a live plan needs is the exception: it is one of that plan's twelve.
 - **An item the size of a delivery plan takes one of the three live places.**
-- **Where no agent or no live place is free,** the lowest-priority live work yields, at the end of the work plan or job card in hand. The command refuses a fourth live delivery plan, and a second one in one strategic plan, so the one that yields goes back to `written`.
+- **Where no agent or no live place is free,** the lowest-priority live work yields, at the end of the work plan or job card in hand. A delivery plan that gives up its live place is `yielded`. It still counts against its appetite, and takes the place back when the upkeep has ended. The command refuses it where no live delivery plan of upkeep has the place.
 - But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
 
 ## The order of priority

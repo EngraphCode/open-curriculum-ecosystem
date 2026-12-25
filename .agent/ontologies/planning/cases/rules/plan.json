@@ -681,6 +681,11 @@
               "in": "example/delivery-plans/shelf.md",
               "from": "  - id: {k3}\n    when: midpoint\n",
               "to": "  - id: {new1}\n    when: midpoint\n"
+            },
+            {
+              "in": "example/work-plans/label.md",
+              "from": "state: done",
+              "to": "state: open"
             }
           ]
         },
@@ -713,6 +718,31 @@
             {
               "keep": "agreement",
               "of": "example/delivery-plans/shelf.md"
+            }
+          ]
+        },
+        {
+          "at": [
+            "example/strategic-plans/more.md"
+          ],
+          "changes": [
+            {
+              "copy": "example/strategic-plans/first-loans.md",
+              "to": "example/strategic-plans/more.md",
+              "title": "More loans"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: active\nplace: 1",
+              "to": "state: sketch\nplace: 2"
+            },
+            {
+              "agree": "example/strategic-plans/more.md"
+            },
+            {
+              "in": "example/strategic-plans/more.md",
+              "from": "state: sketch",
+              "to": "state: active"
             }
           ]
         }
@@ -776,6 +806,11 @@
             "in": "example/delivery-plans/shelf.md",
             "from": "state: written",
             "to": "state: live"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: done",
+            "to": "state: open"
           }
         ],
         [
@@ -787,6 +822,11 @@
           {
             "keep": "agreement",
             "of": "example/delivery-plans/shelf.md"
+          },
+          {
+            "in": "example/work-plans/label.md",
+            "from": "state: done",
+            "to": "state: open"
           }
         ],
         [
@@ -823,6 +863,41 @@
             "in": "example/delivery-plans/book.md",
             "from": "state: named\n",
             "to": "state: stopped\nwhy: Nobody came.\nreconsider_when: Somebody asks.\n"
+          }
+        ],
+        [
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: sketch\nplace: 2"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
+          }
+        ],
+        [
+          {
+            "copy": "example/strategic-plans/first-loans.md",
+            "to": "example/strategic-plans/more.md",
+            "title": "More loans"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: active\nplace: 1",
+            "to": "state: sketch\nplace: 2"
+          },
+          {
+            "in": "example/strategic-plans/more.md",
+            "from": "state: sketch",
+            "to": "state: active"
+          },
+          {
+            "agree": "example/strategic-plans/more.md"
           }
         ]
       ]

@@ -44,6 +44,7 @@
         "named": "https://example.org/oce/planning#named",
         "written": "https://example.org/oce/planning#written",
         "live": "https://example.org/oce/planning#live",
+        "yielded": "https://example.org/oce/planning#yielded",
         "open": "https://example.org/oce/planning#open",
         "done": "https://example.org/oce/planning#done",
         "stopped": "https://example.org/oce/planning#stopped"

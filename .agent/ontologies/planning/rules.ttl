@@ -19,12 +19,12 @@ rule:agreed-ahead a plan:Rule ;
 
 rule:agreed-text a plan:Rule ;
   dcterms:identifier "01a2aea3-130a-75e2-8552-f257782ca91a" ;
-  rdfs:comment "Compares the mark in the version that was agreed with the marks of the plan as it stands and of its outline, for each plan that has not ended." ;
+  rdfs:comment "Compares the mark in the version that was agreed with the marks of the plan as it stands and of its outline, for each plan that has not ended. For a strategic plan, `state` is in the mark." ;
   sh:severity sh:Violation .
 
 rule:appetite-reached a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6c-77e8-b938-454a408e2b82" ;
-  rdfs:comment "Compares the number of delivery plans started for an active strategic plan with its appetite, where none of them is live." ;
+  rdfs:comment "Compares the number of delivery plans started for an active strategic plan with its appetite, where each of them has ended." ;
   sh:severity sh:Violation .
 
 rule:cap-active-initiatives a plan:Rule ;
@@ -75,6 +75,11 @@ rule:cap-work-plans a plan:Rule ;
 rule:cap-written-ahead a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa6e-7d89-bcc7-21fd755749c7" ;
   rdfs:comment "Counts the delivery plans of each strategic plan that are written and not live." ;
+  sh:severity sh:Violation .
+
+rule:cap-yielded a plan:Rule ;
+  dcterms:identifier "01a2aeed-37c4-7676-8525-790314f66f1f" ;
+  rdfs:comment "Counts the delivery plans that have yielded, and compares the number with that of the live delivery plans of upkeep." ;
   sh:severity sh:Violation .
 
 rule:card-never-changed a plan:Rule ;
@@ -159,7 +164,7 @@ rule:named-with-work-plans a plan:Rule ;
 
 rule:not-agreed a plan:Rule ;
   dcterms:identifier "01a2ae9d-fa71-75bd-8aac-bfed8c91c78f" ;
-  rdfs:comment "Follows the path up from each live delivery plan, and from each open work plan that stands by itself, and looks for an agreement to it or to a delivery plan or strategic plan above it. A critical advisory on a thing in use needs none." ;
+  rdfs:comment "Follows the path up from each delivery plan that is live or has yielded, and from each open work plan that stands by itself, and looks for an agreement to it or to a delivery plan or strategic plan above it. A critical advisory on a thing in use needs none." ;
   sh:severity sh:Violation .
 
 rule:one-relation-each a plan:Rule ;
@@ -315,6 +320,11 @@ rule:wait-cycle a plan:Rule ;
 rule:waits-against-order a plan:Rule ;
   dcterms:identifier "01a2aea3-130d-7c63-87e3-2d2b0b7544ce" ;
   rdfs:comment "Compares the place of what a plan waits for with its own, in the order of the parent of both." ;
+  sh:severity sh:Violation .
+
+rule:written-and-started a plan:Rule ;
+  dcterms:identifier "01a2aeed-37c4-74d9-800c-35b5b669dd2b" ;
+  rdfs:comment "Compares the state of each written delivery plan with the states of its work plans." ;
   sh:severity sh:Violation .
 
 rule:waits-for-dropped a plan:Rule ;

@@ -1,0 +1,21 @@
+# Counts the delivery plans that have yielded, and compares the number with that of the live delivery plans of upkeep.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT (COUNT(DISTINCT ?one) AS ?out) WHERE { ?one a plan:DeliveryPlan ; plan:state plan:yielded . }
+  }
+  {
+    SELECT (COUNT(DISTINCT ?one) AS ?upkeep)
+    WHERE {
+      ?one a plan:DeliveryPlan ; plan:state plan:live ; plan:workKind ?kind .
+      FILTER(?kind != plan:newWork)
+    }
+  }
+  FILTER(?out > ?upkeep)
+  ?subject a plan:DeliveryPlan ; plan:state plan:yielded .
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT("Delivery plans that have yielded: ", STR(?out), ". Live delivery plans of upkeep: ", STR(?upkeep), ". A plan yields its live place to upkeep alone, and takes it back when that ends. Make this one `live`, or end it.") AS ?message)
+}

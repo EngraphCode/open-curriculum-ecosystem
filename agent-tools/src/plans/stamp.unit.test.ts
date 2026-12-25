@@ -24,6 +24,19 @@ criteria:
 const lineOf = (text: string, key: string): string | undefined =>
   new RegExp(`^ *${key}: (.*)$`, 'mu').exec(text)?.[1];
 
+/** The version that an agreement to a plan of this type and in this state is given. */
+const agreedAs = (type: string, state: string): string | undefined =>
+  stamp(
+    PLAN.replace('type: WorkPlan', `type: ${type}\nstate: ${state}`).replace(
+      '\n---\n',
+      '\nagreed:\n  - at: 2026-01-01T09:00:00Z\n    version: new\n---\n',
+    ),
+    mint,
+  )
+    .split('version: ')
+    .at(-1)
+    ?.slice(0, 36);
+
 describe('a stamp', () => {
   it('puts an id in the place of each new one, and adds the version', () => {
     const stamped = stamp(PLAN, mint);
@@ -71,5 +84,10 @@ describe('a stamp', () => {
 
   it('leaves a text with no front matter as it is', () => {
     expect(stamp('# One\n', mint)).toBe('# One\n');
+  });
+
+  it('makes an agreement to a strategic plan one to its state, and to no other plan', () => {
+    expect(agreedAs('StrategicPlan', 'active')).not.toBe(agreedAs('StrategicPlan', 'sketch'));
+    expect(agreedAs('DeliveryPlan', 'live')).toBe(agreedAs('DeliveryPlan', 'written'));
   });
 });

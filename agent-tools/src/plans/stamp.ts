@@ -14,6 +14,9 @@ const ID = /^id:(.*)$/mu;
 /** A job card is another card once its text is another, so its id is its version. */
 const IS_CARD = /^type: *JobCard *$/mu;
 
+/** An agreement to a strategic plan is to its state too, which the mark of its whole text covers. */
+const IS_STRATEGIC = /^type: *StrategicPlan *$/mu;
+
 const AGREEMENT = 'agreed:';
 const AGREED_VERSION = /^( +version: )(\S+) *$/u;
 
@@ -68,9 +71,10 @@ function hasVersion(head: string, mark: string): boolean {
 }
 
 function withMarks(typed: string, { content, substance }: FileMarks, mint: Mint): string {
+  const agreedMark = IS_STRATEGIC.test(typed) ? content : substance[0];
   // An agreement that has a version already is his, and is left alone.
   const head = withAgreedVersion(typed, (version) =>
-    version === 'new' ? versionOf(substance[0], mint) : version,
+    version === 'new' ? versionOf(agreedMark, mint) : version,
   );
   return hasVersion(head, content) ? head : withVersion(head, versionOf(content, mint));
 }

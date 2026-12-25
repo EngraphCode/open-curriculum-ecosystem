@@ -1,4 +1,4 @@
-# Compares the number of delivery plans started for an active strategic plan with its appetite, where none of them is live.
+# Compares the number of delivery plans started for an active strategic plan with its appetite, where each of them has ended.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
@@ -7,14 +7,14 @@ WHERE {
   ?subject a plan:StrategicPlan ;
     plan:state plan:active ;
     plan:appetite ?appetite .
-  FILTER NOT EXISTS { ?live a plan:DeliveryPlan ; plan:serves/plan:toPlan ?subject ; plan:state plan:live }
+  FILTER NOT EXISTS { ?live a plan:DeliveryPlan ; plan:serves/plan:toPlan ?subject ; plan:state ?now . FILTER(?now IN (plan:live, plan:yielded)) }
   {
     SELECT ?subject (COUNT(DISTINCT ?one) AS ?count)
     WHERE {
       ?one plan:serves/plan:toPlan ?subject ;
         a plan:DeliveryPlan ;
         plan:state ?state .
-      FILTER(?state IN (plan:live, plan:done, plan:stopped))
+      FILTER(?state IN (plan:live, plan:yielded, plan:done, plan:stopped))
     }
     GROUP BY ?subject
   }

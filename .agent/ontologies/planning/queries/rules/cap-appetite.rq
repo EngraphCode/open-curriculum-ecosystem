@@ -11,7 +11,7 @@ WHERE {
       ?one plan:serves/plan:toPlan ?subject ;
         a plan:DeliveryPlan ;
         plan:state ?state .
-      FILTER(?state IN (plan:live, plan:done, plan:stopped))
+      FILTER(?state IN (plan:live, plan:yielded, plan:done, plan:stopped))
     }
     GROUP BY ?subject
   }
