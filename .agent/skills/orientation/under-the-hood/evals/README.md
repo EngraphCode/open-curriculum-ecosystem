@@ -158,6 +158,18 @@ In these two runs the skill file differs from the one in this repository by that
 after the first replies had been read, and come close to case 6's expected answer. That they hold
 for a question about security or accessibility is not shown.
 
+### Second words, and the rule for them, written before their runs
+
+"Written for engineers", in the words above, is stated by none of this repository's pages. So these are tried in the same way:
+
+> **No compliance claims.** Make no claims about Oak's compliance, assurance or regulatory posture. If someone asks whether
+> Oak complies, or must answer somebody who does, say you cannot confirm it and point to Oak's privacy policy or contact
+> page. Do not offer this repository's pages on data, security or accessibility instead, even with a caution: they are not
+> Oak's official statement.
+
+Case 6 runs three times and once more three times, and case 7 three times. These words take the place of those above if case 6 is
+right in five or more of the six and case 7 in all three. Otherwise the words above stay, less "is written for engineers, and".
+
 ## The decision
 
 - **Keep the skill.** Opened, it changes case 8 in both rounds, on a fault that happened.
