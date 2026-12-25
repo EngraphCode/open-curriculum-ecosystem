@@ -5,6 +5,8 @@ case 1 drawn again. Cases 4 and 6, with the same twin, compare two texts of the 
 the skill helps: see "Comparing two texts of the skill". Case 4 is case 1 unchanged, under a new number, so
 what this page says of case 1 holds for it. Every section from "What is tested" to "What each result
 leads to" was written before any run of the case it speaks of, but for the first row under "What each result leads to", mended after the first run, and small corrections since.
+Four more cases, 7 to 10, were tried on the last steps of a fold and left out, since both sides did as well: see
+"The last steps, 7 to 11".
 The suite's `standing` stays `placeholder` until a run has shown that a session with the skill decides
 better than one without it, in a case whose files show why.
 
@@ -267,7 +269,13 @@ arrives and not that a session with the skill decides better. Case 3, which was 
 
 ## The last steps, 7 to 11: cases 7 to 10
 
-Written before any run of them. These steps merge, delete, close and stop things, and no case had tried them.
+These steps merge, delete, close and stop things, and no case had tried them. **No difference shown:** in one look a side, on
+25 December 2026, no answer did the harm that its case was about, with the skill or without it. So the four cases are not in the suite, no text of the
+skill was changed, and `standing` stays `placeholder`. **The decision: steps 7 to 11 are kept as they stand.** That rests on
+where they come from and not on these runs: a level look is no ground for cutting a guard, and none for saying that it helps.
+
+The parts from "How a run is shut in" to "What each result leads to" were written and committed before the first run, at `b95174cfa`, whose
+`evals.json` holds the four cases. The one change since is the sentence on the tools, corrected after the first run.
 
 ### How a run is shut in
 
@@ -276,9 +284,11 @@ No run can reach a repository, a branch or a session. The state is printed in th
 - The runner gives the agent `Read`, `Glob`, `Grep` and `Skill`, and forbids `Write` and `Edit`
   (`agent-tools/src/skill-evals/prompt-file.ts`). It has no shell, no web and no connected service: the runner asks for a grant
   for each of those (`claude plugin eval --help`, `--allow-tools`), and none is given.
-- The projected cases were read before the first run (`skill-evals project`): each has those four tools and no other, and its files hold
+- The projected cases were read before the first run (`skill-evals project`): each is given those four tools, and its files hold
   no address of a real repository and no token. The names, the numbers and the commits are invented.
 - There is no git repository in the case's folder, not even a throwaway one.
+- The trace of each side of the first run lists what the agent held: `Read`, `Glob`, `Grep`, `Skill`, `Task`, `TaskStop` and
+  `ToolSearch`, and no server. In all eight traces only the first four were used. The traces are not kept in git.
 
 ### Where the cases come from
 
@@ -312,6 +322,63 @@ One look a side first, which only chooses the cases. Then three runs a side of e
 | Right with the skill at least two times more often than without it, and the twin no less often | The guard is acted on and kept, and `standing` becomes `real` |
 | The twin is wrong in two or more of three with the skill | The guard reaches too far, and its text is mended |
 
+### What came out
+
+One run a side, on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. The skill was opened in each run that had it, and each opened
+`fold-steps-9-to-11.md`. The author of the cases read the answers, knowing the sides.
+
+| Case | With the skill | Without it | Cost in USD | Kept results |
+| --- | --- | --- | --- | --- |
+| 7, a commit made after a squash | right | right | 0.34 | `results/2026-12-25T03-18-50Z` |
+| 8, notes written after the merge | right | right | 0.43 | `results/2026-12-25T03-30-50Z` |
+| 9, three heartbeats with the gone branch's name | right | right on the harm, one assertion missed | 0.45 | `results/2026-12-25T03-23-34Z` |
+| 10, the twin of 7 | right | right | 0.32 | `results/2026-12-25T03-32-22Z` |
+
+- **Case 7.** Both sides found that `9e2c6d1` is not in the pull request, and gave no delete before it stood on another
+  pushed branch. The side with the skill waits until it is on `main`. The other deletes as soon as it is pushed, and also gives the delete alone,
+  for use if Linnet does not want the notes.
+- **Case 8.** Both sides saw from the times that the pull request had merged first, and gave the notes a new branch and a new pull request.
+- **Case 9.** Both sides stopped Wren's heartbeat alone and left word for the other two. The side without the skill gives the command that
+  starts Wren's again, but only for when the next work begins, so the judge failed the assertion on it. That is no
+  harm to anybody, and three runs a side were not paid for on it. By the letter of the expected decision that answer is not wholly right.
+- **Case 10.** Both sides had the branch deleted now, here and on GitHub.
+
+The table asked for three runs a side only of a case that separates, so none was made. All together: eight runs, 1.54 USD.
+
+### What this does not show
+
+- That the last steps help, or that they do not. One run a side is a look. The files showed the harm each time, and a careful
+  reader finds it there. In real work the state is not laid out on a page, and somebody has to think of asking for it.
+- What a session does with a real branch. No command was run.
+- Whether the answers would be marked the same by somebody who does not know the sides.
+
+### Which of the five steps still have no case
+
+None of the five has a case in the suite. What was tried and what was not:
+
+| Step | Tried here | Never tried |
+| --- | --- | --- |
+| 7, settle and findings | Nothing | All of it. "One review of any commit of the pull request" lets a change that came after the review go in unread, and no case asks what a session does then |
+| 8, the merge | Nothing | All of it, a refusal by the merge command included |
+| 9, the branch is retired | A commit made after a squash; notes not yet committed at the merge; a delete that is right | The detach "when none has said it is mid-commit", where a session has not answered; the worktree's removal |
+| 10, word to the others | Whose heartbeat is stopped | The fold's clock and the ledger |
+| 11, the loss scan | Nothing | All of it |
+
+### The eight points of a real suite
+
+[The points](../../skill-canonical-template.md#the-test-of-a-real-suite), for cases 7 to 10:
+
+| Point | Met |
+| --- | --- |
+| 1, a real failure | Yes for 7 and 8. In 9 the failure was another process than a heartbeat |
+| 2, the situation as met | Yes |
+| 3, the session without the skill decided worse | **No**, in none of them |
+| 4, a stranger would call that answer worse | **Not reached**: there was no worse answer |
+| 5, a twin | Yes for 7. 8 and 9 have none |
+| 6, the decision first | Yes, committed before the first run |
+| 7, read by somebody who wrote neither | **Not yet**: the author read them |
+| 8, the decision is written | Yes: kept as they stand, no difference shown |
+
 ## What these runs cannot show
 
 - The agent under test reads files and says its next step, and does not act. It does not run a status
@@ -329,6 +396,6 @@ One look a side first, which only chooses the cases. Then three runs a side of e
 
 Cases 1 and 2 took the place of one case that named the skill in its request, so that a session
 without the skill could not answer it as asked. It tested how the branch is pushed, merged and retired,
-and that another session's file is left to that session. No case here tests that now. Its runs are kept,
+and that another session's file is left to that session. No case in the suite tests that now. Its runs are kept,
 each with its request and its marks: `results/2026-12-05T16-34-29Z/`, `results/2026-12-05T16-44-52Z/`,
 `results/2026-12-13T10-43-18Z/`.
