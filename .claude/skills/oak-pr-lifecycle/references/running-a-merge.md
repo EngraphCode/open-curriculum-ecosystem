@@ -39,7 +39,7 @@ pnpm agent-tools merge-bot merge --pr <n>
 
 ## To its end
 
-- **Run it as the host's own background task, where the host tells you of its end, or under a watch;** either must live as long as it can wait, 45 minutes. Start it again only if it was cut off or timed out, and read the real state first. One run at a time for each pull request. When an exception to the conditions ends while it waits, stop it, see that nothing merged, and start it again.
+- **Run it as the host's own background task, where the host tells you of its end, or under a watch;** either must live as long as it can wait, 45 minutes. A subagent leaves the wait to its starter. Start it again only if it was cut off or timed out, and read the real state first. One run at a time for each pull request. When an exception to the conditions ends while it waits, stop it, see that nothing merged, and start it again.
 - **`review-run liveness unavailable`** means that it could not read whether a review is running, and it never merges on that. Read the `refused:` line, run it again, and if it comes back, mend what it names (the signed-in `gh` account reads the runs, not the bot's token). If you cannot, report it. Never merge by another route to avoid it.
 - **Prove the merge from the remote,** not from the command's message: the pull request reads merged, it is on `main`, and the commit has two parents.
 - A review can still arrive between the last reading and the merge. So [phase 8](phase-8-after-merge.md) follows every merge.
