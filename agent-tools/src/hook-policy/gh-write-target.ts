@@ -2,6 +2,7 @@ import { writtenEndpoint } from './gh-api-request.js';
 import type { CommandWord } from './gh-command-word.js';
 import { asksForHelp, isListedRead, readSubcommand } from './gh-reads.js';
 import type { LineReading } from './minted-names.js';
+import { isGithubAddress } from './repository-name.js';
 
 /**
  * The repositories that a `gh` command, or one of the bot's commands that take
@@ -18,34 +19,14 @@ const ON_A_REPOSITORY: ReadonlySet<string> = new Set(
   'pr issue run workflow release repo label secret variable cache discussion'.split(' '),
 );
 
-/** The options that take no value, in the commands whose operand can be an address. */
-const SWITCHES: ReadonlyMap<string, ReadonlySet<string>> = new Map(
-  [
-    [
-      'pr merge',
-      '--admin --auto --disable-auto -d --delete-branch -m --merge -r --rebase -s --squash',
-    ],
-    ['pr review', '-a --approve -c --comment -r --request-changes'],
-    ['pr comment', '--create-if-none --delete-last --edit-last --yes -e --editor -w --web'],
-    ['pr close', '-d --delete-branch'],
-    ['pr edit', '--remove-milestone'],
-    ['pr ready', '--undo'],
-    ['pr revert', '-d --draft'],
-    ['pr update-branch', '--rebase'],
-    ['issue comment', '--create-if-none --delete-last --edit-last --yes -e --editor -w --web'],
-    ['issue delete', '--yes'],
-    ['issue edit', '--remove-milestone'],
-    ['repo archive', '-y --yes'],
-    ['repo unarchive', '-y --yes'],
-    ['repo delete', '--yes'],
-    ['repo fork', '--clone --default-branch-only --remote'],
-    ['repo sync', '--force'],
-  ].map(([command = '', options = '']) => [command, new Set(options.split(' '))]),
-);
-
 const OWN_REPOSITORY_OPTION = /^(?:-R|--repo)$/u;
 const JOINED_REPOSITORY = /^(?:--repo=|-R=?)(.+)$/u;
-const FOR_NO_REPOSITORY = /^(?:-[ou]|--(?:org|user)(?:=.*)?)$/u;
+
+/** The `GH_REPO` given to a command, as `GH_REPO=<owner>/<name> gh …` gives it; {@link OF_THE_CLONE} for none. */
+function reachingRepository({ before }: CommandWord): string {
+  const given = before.findLast(({ text }) => text.startsWith('GH_REPO='));
+  return given?.text.slice('GH_REPO='.length) ?? OF_THE_CLONE;
+}
 
 /** The repository named with `--repo`; of several, the last, as gh reads them. Read as text, a later one can stand in a body. */
 function namedByOption(texts: readonly string[], reading: LineReading): string | undefined {
@@ -57,39 +38,11 @@ function namedByOption(texts: readonly string[], reading: LineReading): string |
   return named.at(reading === 'text' ? 0 : -1);
 }
 
-/** The operands after the subcommand. Read as text, those after an option can be a body's words. */
-function operandsOf(
-  texts: readonly string[],
-  name: string,
-  reading: LineReading,
-): readonly string[] {
-  const option = texts.findIndex((text) => text.startsWith('-') && !/^(?:-R|--repo)/u.test(text));
-  const own = reading === 'text' && option !== -1 ? texts.slice(0, option) : texts;
-  const takesNext = (text = ''): boolean =>
-    /^-(?:[^-]|-[^=]+)$/u.test(text) && SWITCHES.get(name)?.has(text) !== true;
-  return own.filter((text, at) => !text.startsWith('-') && !takesNext(own[at - 1])).slice(2);
-}
-
-/** The addresses among the operands of a `pr`, `issue` or `repo` command. */
-function addressesIn(
-  texts: readonly string[],
-  name: string,
-  reading: LineReading,
-): readonly string[] {
-  if (!/^(?:pr|issue|repo) /u.test(name)) {
-    return [];
-  }
-  const takesName = /^(?:repo |issue transfer$)/u.test(name);
-  return operandsOf(texts, name, reading).filter(
-    (text) => /github\.com[/:]/iu.test(text) || (takesName && text.includes('/')),
-  );
-}
-
-/** Whether the command acts on a repository it does not name. */
-function takesTheClones(texts: readonly string[], command: string, sub: string): boolean {
-  const forOthers =
-    /^(?:secret|variable)$/u.test(command) && texts.some((text) => FOR_NO_REPOSITORY.test(text));
-  return ON_A_REPOSITORY.has(command) && `${command} ${sub}` !== 'repo create' && !forOthers;
+/** The addresses among the operands that stand straight after a `pr`, `issue` or `repo` command. */
+function addressesIn(operands: readonly string[], command: string): readonly string[] {
+  return /^(?:pr|issue|repo)$/u.test(command)
+    ? operands.filter((text) => isGithubAddress(text) || (command === 'repo' && text.includes('/')))
+    : [];
 }
 
 /** The repositories that a `gh` command other than `gh api` writes to; `reaching` is its `GH_REPO`. */
@@ -98,33 +51,34 @@ function writtenByCommand(
   reaching: string,
   reading: LineReading,
 ): readonly string[] {
-  const [command, sub] = readSubcommand(texts);
+  const [command, sub, , operands] = readSubcommand(texts);
   const name = `${command} ${sub}`;
   if (isListedRead(texts, true) && name !== 'pr review') {
     return [];
   }
-  const addresses = addressesIn(texts, name, reading);
-  if (addresses.length > 0 && sub !== 'transfer') {
+  const addresses = addressesIn(operands, command);
+  if (addresses.length > 0) {
     return addresses;
   }
-  const other = takesTheClones(texts, command, sub) ? [reaching] : [];
   const option = namedByOption(texts, reading);
-  return [...addresses, ...(option === undefined ? other : [option])];
+  if (option !== undefined) {
+    return [option];
+  }
+  return ON_A_REPOSITORY.has(command) && name !== 'repo create' ? [reaching] : [];
 }
 
 /** The repository whose endpoint a `gh api` request writes to. */
-function writtenByRequest(
-  { args, repository }: CommandWord,
-  reading: LineReading,
-): readonly string[] {
-  const endpoint = writtenEndpoint(args.slice(1), reading);
+function writtenByRequest(command: CommandWord, reading: LineReading): readonly string[] {
+  const endpoint = writtenEndpoint(command.args.slice(1), reading);
   const [, owner, name] =
     /^(?:https?:\/\/api\.github\.com)?\/*repos\/([^/]+)\/([^/?]+)/iu.exec(endpoint) ?? [];
   if (owner === undefined || name === undefined) {
     return [];
   }
   // gh fills these in from `GH_REPO`, else from the clone.
-  return /^(?:\{owner\}|:owner)$/u.test(owner) ? [repository] : [`${owner}/${name}`];
+  return /^(?:\{owner\}|:owner)$/u.test(owner)
+    ? [reachingRepository(command)]
+    : [`${owner}/${name}`];
 }
 
 /** What starts the bot's command. */
@@ -171,5 +125,5 @@ export function writtenRepositories(command: CommandWord, reading: LineReading):
   }
   return texts[0] === 'api'
     ? writtenByRequest(command, reading)
-    : writtenByCommand(texts, command.repository, reading);
+    : writtenByCommand(texts, reachingRepository(command), reading);
 }

@@ -1,9 +1,12 @@
 import { MAX_NESTED_SCAN_DEPTH } from './argv-nested.js';
-import { placedCommands } from './command-place.js';
 import type { ReadCommands } from './command-reading.js';
 import { isApiReadOrReview } from './gh-api-request.js';
-import { readCommandWord, type CommandWord, type ShellState } from './gh-command-word.js';
-import { exportedAfter } from './gh-exports.js';
+import {
+  exportedAfter,
+  readCommandWord,
+  type CommandWord,
+  type ShellState,
+} from './gh-command-word.js';
 import { asksForHelp, isListedRead } from './gh-reads.js';
 import { followLengths, namesWithin } from './minted-names.js';
 import { interpreterScriptWords } from '../shell/interpreter-script.js';
@@ -28,8 +31,6 @@ interface Level extends ShellState {
   readonly depth: number;
   /** Whether what the commands print is the whole value of an assignment that stands alone. */
   readonly captured: boolean;
-  /** The folder the command runs in; `undefined` where it is not known. */
-  readonly folder: () => string | undefined;
 }
 
 /** Judges one command by its words and by where it stands. */
@@ -75,11 +76,7 @@ function nestedHolds(
       );
     }) ||
     scripts.some((script) =>
-      levelHolds(
-        segmentCommand(script),
-        { ...level, depth, exported: command.token, repository: command.repository },
-        test,
-      ),
+      levelHolds(segmentCommand(script), { ...level, depth, exported: command.token }, test),
     )
   );
 }
@@ -101,12 +98,7 @@ function writesUnnamed(command: CommandWord, level: Level): boolean {
 
 function levelHolds(segments: Segments, outer: Level, test: CommandTest): boolean {
   let level: Level = { ...outer, names: namesWithin(outer.names) };
-  // The folders are followed once for the whole level, and only where a test asks for one.
-  let placed: ReturnType<typeof placedCommands> | undefined;
-  const folderAt = (at: number) =>
-    (placed ??= placedCommands(segments, outer.folder()))[at]?.folder;
-  for (const [at, words] of segments.entries()) {
-    level = { ...level, folder: () => folderAt(at) };
+  for (const words of segments) {
     const command = readCommandWord(words, level);
     if (test(command, level) || nestedHolds(words, command, level, test)) {
       return true;
@@ -114,7 +106,7 @@ function levelHolds(segments: Segments, outer: Level, test: CommandTest): boolea
     followLengths(level.names, words, level.reading);
     level = {
       ...level,
-      ...exportedAfter(command, level),
+      exported: exportedAfter(command, level),
       captured: level.reading === 'text' ? awaitsValue(words, command) : level.captured,
     };
   }
@@ -122,27 +114,21 @@ function levelHolds(segments: Segments, outer: Level, test: CommandTest): boolea
 }
 
 /**
- * Whether a command passes the test in any of a line's readings, the line run
- * in `folder`. Each is judged from the start with nothing exported, so a token
- * counts only in the reading that gives it. In a reading of the line's text,
- * whose quoting is blanked, a substitution's body stands beside the commands.
+ * Whether a command passes the test in any of a line's readings. Each is judged
+ * from the start with no token, so a token counts only in the reading that gives
+ * it. In a reading of the line's text, whose quoting is blanked, a substitution's
+ * body stands beside the commands.
  */
-export function someCommandWord(
-  readings: readonly ReadCommands[],
-  test: CommandTest,
-  folder?: string,
-): boolean {
+export function someCommandWord(readings: readonly ReadCommands[], test: CommandTest): boolean {
   return readings.some(({ segments, reading }) =>
     levelHolds(
       segments,
       {
         depth: 0,
         exported: false,
-        repository: '',
         captured: false,
         names: namesWithin(null),
         reading,
-        folder: () => folder,
       },
       test,
     ),

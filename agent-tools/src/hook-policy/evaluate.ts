@@ -67,10 +67,7 @@ export function evaluateBashCommand(
   if (entry !== null) {
     return { kind: 'deny-bash-pattern', entry };
   }
-  const asks = blockedPatterns.some(
-    (raw) => typeof raw !== 'string' && raw.match === 'gh-closed-write',
-  );
-  const closed = asks ? place?.closed : undefined;
+  const closed = place?.closed;
   const note = closed === undefined ? undefined : unreadListNote(command, closed);
   return note === undefined ? { kind: 'allow' } : { kind: 'allow', note };
 }

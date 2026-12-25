@@ -12,8 +12,8 @@ import { posixPath } from './posix-path.js';
 
 type Reading = ReturnType<RepositoryProbe['readText']>;
 
-/** Where the list stands in `/repo`. */
-const LIST = '/repo/.github/closed-repositories.json';
+/** Where the list stands. */
+const LIST = /^\/(?:repo|fork)\/\.github\/closed-repositories\.json$/u;
 
 /** A list that closes one repository. */
 export const ONE_CLOSED = '{ "repositories": ["Up/Stream"] }';
@@ -38,7 +38,7 @@ const TEXTS: ReadonlyMap<string, string> = new Map([
   ],
 ]);
 
-/** The layout, with this list in `/repo`: its text, or `absent` or `unreadable`. */
+/** The layout, with this list in `/repo` and in `/fork`: its text, or `absent` or `unreadable`. */
 export function layoutWith(list: string): RepositoryProbe {
   const listed: Reading =
     list === 'absent' || list === 'unreadable' ? { kind: list } : { kind: 'text', text: list };
@@ -47,7 +47,7 @@ export function layoutWith(list: string): RepositoryProbe {
     readText: (filePath) => {
       const path = posixPath(filePath);
       const text = TEXTS.get(path);
-      if (path === LIST) {
+      if (LIST.test(path)) {
         return listed;
       }
       return text === undefined ? { kind: 'absent' } : { kind: 'text', text };
@@ -60,18 +60,18 @@ export function layoutWith(list: string): RepositoryProbe {
   };
 }
 
-/** The place of a command run in `folder`, in a session of `/repo` with this list. */
-export function placeWith(list: string, folder: string | undefined = '/repo'): CommandPlace {
+/** The place of a command run in a session of the checkout `root`, whose clone has this list. */
+export function placeWith(list: string, root = '/repo'): CommandPlace {
   return {
-    folder,
+    folder: root,
     primary: { holds: () => false, defaultBranch: () => 'main' },
-    closed: closedRepositoriesOf('/repo', layoutWith(list)),
+    closed: closedRepositoriesOf(root, layoutWith(list)),
   };
 }
 
 const ENTRY = { pattern: 'gh <write to a closed repository>', match: 'gh-closed-write' } as const;
 
-/** Whether the kind alone refuses a command, with one repository closed. */
-export function isRefusedAsClosed(command: string, folder?: string): boolean {
-  return findBlockedPattern(command, [ENTRY], undefined, placeWith(ONE_CLOSED, folder)) !== null;
+/** Whether the kind alone refuses a command in a session of `root`, with one repository closed. */
+export function isRefusedAsClosed(command: string, root?: string): boolean {
+  return findBlockedPattern(command, [ENTRY], undefined, placeWith(ONE_CLOSED, root)) !== null;
 }

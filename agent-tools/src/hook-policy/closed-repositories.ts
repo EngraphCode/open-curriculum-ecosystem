@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import { z } from 'zod';
 
 import { primaryCheckoutAt } from './primary-checkout.js';
-import { climb } from './repository-identity.js';
 import { repositoryNamed } from './repository-name.js';
 import { diskRepositoryProbe, type RepositoryProbe } from './repository-probe.js';
 import { parseJsonTextResult } from '../core/json.js';
@@ -30,8 +29,8 @@ const ClosedRepositoriesSchema = z.strictObject({
 export interface ClosedRepositories {
   /** Their names, as `repositoryNamed` gives them; `unreadable` where the file is there and cannot be used. */
   readonly names: () => ReadonlySet<string> | 'unreadable';
-  /** Whether the clone that holds a folder has a remote for one of them. */
-  readonly hasRemoteIn: (folder: string | undefined) => boolean;
+  /** Whether the clone has a remote for one of them. */
+  readonly hasRemote: () => boolean;
 }
 
 function readNames(repoRoot: string, probe: RepositoryProbe): ReadonlySet<string> | 'unreadable' {
@@ -65,17 +64,6 @@ function remoteAddresses(config: string): readonly string[] {
   return addresses;
 }
 
-/** The repositories that the remotes of the clone holding a folder name, by its config file. */
-function remotesOf(folder: string, probe: RepositoryProbe): readonly string[] {
-  const top = climb(folder, (at) => (probe.gitEntry(at) === 'absent' ? undefined : at));
-  const primary = top === undefined ? undefined : primaryCheckoutAt(top, probe);
-  if (primary === undefined) {
-    return [];
-  }
-  const config = probe.readText(join(primary, '.git', 'config'));
-  return config.kind === 'text' ? remoteAddresses(config.text).map(repositoryNamed) : [];
-}
-
 /** The repositories that the clone holding `repoRoot` closes for writes. */
 export function closedRepositoriesOf(
   repoRoot: string,
@@ -83,24 +71,17 @@ export function closedRepositoriesOf(
 ): ClosedRepositories {
   let read: ReturnType<typeof readNames> | undefined;
   const names = () => (read ??= readNames(repoRoot, probe));
-  const known = new Map<string, boolean>();
-  const namesOneIn = (folder: string): boolean => {
-    const closed = names();
-    return (
-      closed !== 'unreadable' &&
-      closed.size > 0 &&
-      remotesOf(folder, probe).some((name) => closed.has(name))
-    );
-  };
   return {
     names,
-    hasRemoteIn: (folder) => {
-      if (folder === undefined) {
+    hasRemote: () => {
+      const closed = names();
+      if (closed === 'unreadable' || closed.size === 0) {
         return false;
       }
-      const has = known.get(folder) ?? namesOneIn(folder);
-      known.set(folder, has);
-      return has;
+      const primary = primaryCheckoutAt(repoRoot, probe) ?? repoRoot;
+      const config = probe.readText(join(primary, '.git', 'config'));
+      const addresses = config.kind === 'text' ? remoteAddresses(config.text) : [];
+      return addresses.some((address) => closed.has(repositoryNamed(address)));
     },
   };
 }

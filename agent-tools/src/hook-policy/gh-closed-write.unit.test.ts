@@ -28,16 +28,11 @@ describe('gh-closed-write — a write that names the closed repository is refuse
     'gh secret set X --repo up/stream',
     'GH_REPO=up/stream gh pr comment 1 --body x',
     'env GH_REPO=up/stream gh pr comment 1 --body x',
-    'export GH_REPO=up/stream; gh pr comment 1 --body x',
-    "export GH_REPO=up/stream; bash -c 'gh pr comment 1 --body x'",
     'gh pr comment https://github.com/up/stream/pull/1 --body x',
-    'gh pr merge --squash https://github.com/up/stream/pull/1',
     'gh pr close https://github.com/Up/Stream/pull/1 --repo own/fork',
     'gh issue close https://github.com/up/stream/issues/1',
-    'gh issue transfer 5 up/stream --repo own/fork',
-    'gh issue transfer 5 own/fork --repo up/stream',
+    'gh pr close fix/github.com/links --repo up/stream',
     'gh repo delete up/stream --yes',
-    'gh repo delete --yes up/stream',
     'gh repo edit https://github.com/up/stream --visibility private',
     'gh api repos/up/stream/issues -f title=x',
     'gh api /repos/Up/Stream/issues/1 -X PATCH -f state=closed',
@@ -111,10 +106,6 @@ describe('gh-closed-write — what passes', () => {
     `${TOKEN}gh api repos/up/streams/issues -f title=x`,
     // The repository that reaches the command is another.
     'GH_REPO=up/stream gh pr close 1 --repo own/fork',
-    'export GH_REPO=up/stream; GH_REPO=own/fork gh pr close 1',
-    'export GH_REPO=up/stream; unset GH_REPO; gh pr close 1',
-    'export GH_REPO=up/stream; env -u GH_REPO gh pr close 1',
-    'GH_REPO=up/stream; gh pr close 1',
     // A target that the line does not tell.
     `${TOKEN}gh pr close 1 --repo "$R"`,
     `${TOKEN}gh api "repos/$R/issues" -f title=x`,
@@ -131,19 +122,11 @@ describe('gh-closed-write — a write that names no repository', () => {
     'gh workflow run ci.yml',
     'gh secret set X',
     'gh api repos/{owner}/{repo}/issues -f title=x',
-  ])('%s is refused only in a clone with a remote for the closed one', (command) => {
+  ])('%s is refused only where the clone has a remote for the closed one', (command) => {
     expect(isRefusedAsClosed(command, '/fork')).toBe(true);
-    expect(isRefusedAsClosed(command, '/fork/docs')).toBe(true);
     expect(isRefusedAsClosed(command, '/repo')).toBe(false);
     expect(isRefusedAsClosed(command, '/lane')).toBe(false);
     expect(isRefusedAsClosed(command, '/elsewhere')).toBe(false);
-  });
-
-  it('follows the folder through the line', () => {
-    expect(isRefusedAsClosed('cd /fork && gh pr close 1', '/repo')).toBe(true);
-    expect(isRefusedAsClosed("cd /fork && bash -c 'gh pr close 1'", '/repo')).toBe(true);
-    expect(isRefusedAsClosed('cd /repo && gh pr close 1', '/fork')).toBe(false);
-    expect(isRefusedAsClosed('(cd /fork && ls); gh pr close 1', '/repo')).toBe(false);
   });
 
   it.each([
@@ -151,7 +134,6 @@ describe('gh-closed-write — a write that names no repository', () => {
     'gh pr close 1 --repo own/fork',
     'gh pr close https://github.com/own/fork/pull/1',
     'gh repo create new --private',
-    'gh secret set X --org own',
     'gh gist create a.md',
     'gh pr close 1 --repo "$R"',
   ])('passes %s there', (command) => {
