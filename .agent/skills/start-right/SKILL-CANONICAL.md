@@ -100,7 +100,7 @@ coordination, and read [work-host](references/work-host.md). If the classificati
 
 ## Where the rest is
 
-Read the one for the point you are at, in full, before you act.
+Read the page for the point you are at, in full, before you act.
 
 | Read | When |
 | --- | --- |

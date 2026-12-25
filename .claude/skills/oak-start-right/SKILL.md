@@ -101,7 +101,7 @@ coordination, and read [work-host](../../../.agent/skills/start-right/references
 
 ## Where the rest is
 
-Read the one for the point you are at, in full, before you act.
+Read the page for the point you are at, in full, before you act.
 
 | Read | When |
 | --- | --- |
