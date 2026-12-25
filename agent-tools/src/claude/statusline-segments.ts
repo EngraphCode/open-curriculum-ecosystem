@@ -13,12 +13,16 @@
  * @packageDocumentation
  */
 
+import { stripVTControlCharacters } from 'node:util';
+
 import { BOLD, DIM, RED, RESET, HORIZONTAL_SEPARATOR } from './statusline-ansi.js';
 import { formatIdentity, formatSessionIndicators } from './statusline-indicators.js';
 import { buildLocationRows } from './statusline-location-rows.js';
 import { formatOwnerAttention } from './statusline-owner-jobs.js';
+import { formatSessionMarks, type SessionMarks } from './statusline-session-marks.js';
 import { type SessionShape } from './statusline-session-shape.js';
 import { formatContext, rateLimitGauge } from './statusline-usage.js';
+import { widthOf } from './statusline-width.js';
 
 /**
  * Segment values for a single statusline render. Each visible segment is
@@ -40,6 +44,8 @@ export interface StatuslineParts {
    * shown must BE the join key.
    */
   readonly identityPrefix: string | undefined;
+  /** Whether this session is the Lead, and its finished job; undefined when no file says. */
+  readonly sessionMarks: SessionMarks | undefined;
   /** Current workspace directory basename. */
   readonly dir: string;
   /** Current git branch (or short SHA), if inside a repository. */
@@ -108,6 +114,8 @@ export interface StatuslineParts {
 /** The ANSI-coloured statusline segments, each absent when its value is. */
 export interface Segments {
   readonly identity: string | undefined;
+  /** `Lead` and `finished: <job>`, beside the name; absent on every other session. */
+  readonly marks: string | undefined;
   readonly indicators: string | undefined;
   /** The owner-attention bell and open-job count; absent when nothing awaits the owner. */
   readonly attention: string | undefined;
@@ -130,18 +138,50 @@ export interface Segments {
 /** Marker leading the loud error token — chosen to be impossible to miss. */
 const ERROR_MARK = '⚠';
 
-/** Format each {@link StatuslineParts} value into its coloured segment. */
-export function buildSegments(parts: StatuslineParts): Segments {
+/**
+ * Format each {@link StatuslineParts} value into its coloured segment.
+ *
+ * @param parts - The gathered values.
+ * @param room - The columns that a row may take. The marks get what the other
+ *   segments of their row leave: first the job's name is cut, then the session's.
+ */
+export function buildSegments(parts: StatuslineParts, room: number): Segments {
+  const identity = formatIdentity(
+    parts.identity,
+    parts.identityPrefix,
+    parts.sessionShape?.ownRole,
+    roomBesideLeastMarks(parts.sessionMarks, room),
+  );
+  const indicators = formatSessionIndicators(parts.sessionShape);
+  const attention = formatOwnerAttention(parts.ownerJobsOpen, parts.ownerJobsLink);
   return {
-    identity: formatIdentity(parts.identity, parts.identityPrefix, parts.sessionShape?.ownRole),
-    indicators: formatSessionIndicators(parts.sessionShape),
-    attention: formatOwnerAttention(parts.ownerJobsOpen, parts.ownerJobsLink),
+    identity,
+    marks: formatSessionMarks(
+      parts.sessionMarks,
+      room - widthBeside(identity, indicators, attention),
+    ),
+    indicators,
+    attention,
     rateLimits: formatRateLimits(parts),
     model: parts.model === undefined ? undefined : `${DIM}${parts.model}${RESET}`,
     context: parts.usedPercentage === undefined ? undefined : formatContext(parts.usedPercentage),
     locationRows: buildLocationRows(parts),
     error: formatError(parts.error),
   };
+}
+
+/**
+ * The columns left for the session's name when its marks are cut as short as they
+ * go. Without a mark the name is never cut, since nothing has to be seen after it.
+ */
+function roomBesideLeastMarks(marks: SessionMarks | undefined, room: number): number {
+  const least = formatSessionMarks(marks, 0);
+  return least === undefined ? Number.POSITIVE_INFINITY : room - widthBeside(least);
+}
+
+/** The columns that these segments take from their row, with a separator to one more segment. */
+function widthBeside(...segments: readonly (string | undefined)[]): number {
+  return widthOf(stripVTControlCharacters(joinPresent([...segments, ''])));
 }
 
 /** A failure is glaring (bold red, marked) and never blank: it must be seen and fixed. */

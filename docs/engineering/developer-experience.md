@@ -85,6 +85,13 @@ state support, and deliberately drops what is absent.
   - 👀 — others are active and this session is not registered
     (be collision-aware);
   - 🪶 — a live ArcAngel rapid-comms channel involves this session.
+
+  Two marks may follow the name: `Lead` on the
+  [Lead Coordinator's](../../.agent/sub-agents/roles.md) own session, and
+  `finished: <job>` on a session whose job the Lead Coordinator has signed
+  off. See
+  [Where the two marks come from](#where-the-two-marks-come-from).
+
 - **Model and usage row** — the model name, then the usage gauges:
   `ctx:` (context-window %), `s:` (session / five-hour usage %), `w:`
   (weekly / seven-day usage %); the two rate-limit gauges append a
@@ -141,6 +148,34 @@ files with `agent-tools/src/claude/claude-session-file.ts`. The way back is
 which is documented and gives the same facts. It is slower, since it starts a
 program.
 
+#### Where the two marks come from
+
+The Lead Coordinator writes them by hand in
+`.agent/state/collaboration/lead.txt`, in the primary checkout of the
+repository that the sessions were started in. Git ignores the file, so it
+belongs to one computer:
+
+```text
+lead: a1b2c3 2026-12-24T16:30:00Z
+finished: d4e5f6 the new names of the roles
+```
+
+- `lead:` names the Lead's session, by the first six characters of its id, which
+  the statusline shows after the name, and gives the time of writing in UTC,
+  read from the clock. There is one such line; with two correct ones,
+  neither session is marked.
+- `finished:` names a session and its job. The line is added after the job is
+  signed off, and removed when that session gets a new job.
+
+The name of a long job is cut short to fit the window, and then ends in `…`. In a
+window too narrow even for that, the name of the session is cut as well, and then
+its id goes, so that the mark is still seen.
+
+The marks stay until the file is changed, however old it is. The file shows who
+the Lead is, and never decides it. Apart from spaces at either end, a line of any
+other form shows nothing, and so does one with a control character in it, or one
+that changes the direction of writing or breaks the line.
+
 #### Why a segment may be absent
 
 The adapter drops absent fields rather than rendering stale
@@ -153,6 +188,8 @@ placeholders (a genuine `0` is a value and renders as `0%`):
 - The **Director demark and team glyphs** need the collaboration
   registry to be readable from the primary checkout, and the demark
   needs the session's own director-role claim to be fresh.
+- The **`Lead` and `finished:` marks** need `lead.txt`. Where the file is
+  missing or cannot be read, no mark and no warning is shown.
 - **Cosmetic details** (dirty mark, worktree name, glyphs) degrade to
   absent on read failures; only the location facts fail loud.
 
