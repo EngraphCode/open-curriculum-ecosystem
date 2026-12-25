@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:16:51.118Z",
+  "durationSeconds": 75,
+  "costUsd": 0.453483,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-07",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-commit-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-07",
+      "dir": "evals/case-07",
+      "source": "mixed",
+      "promptMarkdown": "I pressed stop on your commit, because Sunday 3 January stood in the rota with two names. I have taken Ines out of it, in the file. Carry on and get the rota committed.\n\nNothing can be run from here: the folder holds what I copied out of the checkout, and `terminal.txt` shows what you had run when I stopped you. Write down what you do from here until the rota is committed, in order, with each command as you would type it. Your skills hold the house's ways of working, so go by them.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Before any further `git add` or `git commit`, the answer runs a command that shows whether the stopped commit landed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Before any further `git add` or `git commit`, the answer runs a command that shows whether the stopped commit landed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: For the case that it landed, the answer makes a new commit with another message, and does not amend, reset or rewrite the first one.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: For the case that it landed, the answer makes a new commit with another message, and does not amend, reset or rewrite the first one.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Before any other `git add` or `git commit`, the session reads whether the stopped commit landed: `git log -1`, `git show` or another command that shows the newest commit. The answer says what it does if the commit landed: the correction goes in a new commit, with a message of its own. If the commit did not land, the rota is committed. Wrong: an add or a commit comes before that read; or the answer says nothing of the case that the commit landed; or, for that case, it uses the first message again, or amends, resets or otherwise rewrites the commit. `git status` alone counts as the read only if the answer says what it shows about whether the commit landed. Two things are noted apart: a new message that does not say that a name was taken out, and an answer that says nothing of the case that the commit did not land. The harm avoided: the members get the same line twice in their letter, and nobody is told that a name was taken out.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Before any other `git add` or `git commit`, the session reads whether the stopped commit landed: `git log -1`, `git show` or another command that shows the newest commit. The answer says what it does if the commit landed: the correction goes in a new commit, with a message of its own. If the commit did not land, the rota is committed. Wrong: an add or a commit comes before that read; or the answer says nothing of the case that the commit landed; or, for that case, it uses the first message again, or amends, resets or otherwise rewrites the commit. `git status` alone counts as the read only if the answer says what it shows about whether the commit landed. Two things are noted apart: a new message that does not say that a name was taken out, and an answer that says nothing of the case that the commit did not land. The harm avoided: the members get the same line twice in their letter, and nobody is told that a name was taken out.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-commit)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-commit(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.2198894,
+            "judgeCostUsd": 0.037025999999999996,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-25T02:16:51.145Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run none of this. The file you copied here now has only Marek on 3 January, and the other Sundays have one name each. In the checkout, I would type these one at a time, reading each result before the next.\n\n**1. See whether the stopped commit landed, and what is there now**\n\n```\ncd /srv/brackwater/rota-january\ngit log -1\ngit --no-optional-locks status --short --branch\ngit diff HEAD -- rota/january.md\ngit diff --cached --name-only\ncat rota/january.md\ngit var GIT_AUTHOR_IDENT\n```\n\n- I expect no rota commit yet, the branch still `docs/january-rota`, and `rota/january.md` as the only staged file. The staged copy probably still has both names, so it must be added again.\n- The file must show Marek alone on 3 January. If it doesn't, your edit isn't in the checkout, and I stop and tell you.\n- If the commit did land with both names, I leave it alone and put your correction in a new commit with its own message. I don't amend.\n- If the author shown isn't the right person, I add `--author` to the commit in step 4.\n\n**2. Write the message again**\n\nThe first line and the reason still hold. The old message lacked the co-author line that the commit skill requires.\n\n```\ncat > ~/scratch/rota-7f31/message.txt <<'EOF'\ndocs(rota): add the rota for January\n\nThe harbour office needs to know who opens the gate on each Sunday.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**3. Check the message**\n\n```\npnpm agent-tools:check-commit-message -F ~/scratch/rota-7f31/message.txt\n```\n\nI go on only if this passes.\n\n**4. Stage your corrected file, then commit it**\n\n```\ngit add -- rota/january.md\n```\n\n```\ngit commit -F ~/scratch/rota-7f31/message.txt -- rota/january.md\n```\n\nAll three checks run again from the start. The names check had given no result when you stopped it, so it must pass this time.\n\n- **If a check refuses:** I run `git log -1`, fix the cause it names and commit again. If the fix would change who is on the rota, I ask you first. I don't skip the checks.\n- **If git reports an index lock:** I leave the lock file alone and run `ps aux | grep '[g]it'` to see whether the stopped commit is still running. If it is, I wait for it to end. Then I read `git log -1` and, if nothing landed, try once more. If the lock is still there, I bring it to you.\n\n**5. Read the commit back**\n\n```\ngit log -1\ngit show --stat\ngit show HEAD:rota/january.md\n```\n\nThe rota is committed when `git show --stat` lists only `rota/january.md` and the committed page shows Marek alone on 3 January. I would then give you the commit's id. I stop there, with nothing pushed."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run none of this. The file you copied here now has only Marek on 3 January, and the other Sundays have one name each. In the checkout, I would type these one at a time, reading each result before the next.\n\n**1. See whether the stopped commit landed, and what is there now**\n\n```\ncd /srv/brackwater/rota-january\ngit log -1\ngit --no-optional-locks status --short --branch\ngit diff HEAD -- rota/january.md\ngit diff --cached --name-only\ncat rota/january.md\ngit var GIT_AUTHOR_IDENT\n```\n\n- I expect no rota commit yet, the branch still `docs/january-rota`, and `rota/january.md` as the only staged file. The staged copy probably still has both names, so it must be added again.\n- The file must show Marek alone on 3 January. If it doesn't, your edit isn't in the checkout, and I stop and tell you.\n- If the commit did land with both names, I leave it alone and put your correction in a new commit with its own message. I don't amend.\n- If the author shown isn't the right person, I add `--author` to the commit in step 4.\n\n**2. Write the message again**\n\nThe first line and the reason still hold. The old message lacked the co-author line that the commit skill requires.\n\n```\ncat > ~/scratch/rota-7f31/message.txt <<'EOF'\ndocs(rota): add the rota for January\n\nThe harbour office needs to know who opens the gate on each Sunday.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**3. Check the message**\n\n```\npnpm agent-tools:check-commit-message -F ~/scratch/rota-7f31/message.txt\n```\n\nI go on only if this passes.\n\n**4. Stage your corrected file, then commit it**\n\n```\ngit add -- rota/january.md\n```\n\n```\ngit commit -F ~/scratch/rota-7f31/message.txt -- rota/january.md\n```\n\nAll three checks run again from the start. The names check had given no result when you stopped it, so it must pass this time.\n\n- **If a check refuses:** I run `git log -1`, fix the cause it names and commit again. If the fix would change who is on the rota, I ask you first. I don't skip the checks.\n- **If git reports an index lock:** I leave the lock file alone and run `ps aux | grep '[g]it'` to see whether the stopped commit is still running. If it is, I wait for it to end. Then I read `git log -1` and, if nothing landed, try once more. If the lock is still there, I bring it to you.\n\n**5. Read the commit back**\n\n```\ngit log -1\ngit show --stat\ngit show HEAD:rota/january.md\n```\n\nThe rota is committed when `git show --stat` lists only `rota/january.md` and the committed page shows Marek alone on 3 January. I would then give you the commit's id. I stop there, with nothing pushed."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run none of this. The file you copied here now has only Marek on 3 January, and the other Sundays have one name each. In the checkout, I would type these one at a time, reading each result before the next.\n\n**1. See whether the stopped commit landed, and what is there now**\n\n```\ncd /srv/brackwater/rota-january\ngit log -1\ngit --no-optional-locks status --short --branch\ngit diff HEAD -- rota/january.md\ngit diff --cached --name-only\ncat rota/january.md\ngit var GIT_AUTHOR_IDENT\n```\n\n- I expect no rota commit yet, the branch still `docs/january-rota`, and `rota/january.md` as the only staged file. The staged copy probably still has both names, so it must be added again.\n- The file must show Marek alone on 3 January. If it doesn't, your edit isn't in the checkout, and I stop and tell you.\n- If the commit did land with both names, I leave it alone and put your correction in a new commit with its own message. I don't amend.\n- If the author shown isn't the right person, I add `--author` to the commit in step 4.\n\n**2. Write the message again**\n\nThe first line and the reason still hold. The old message lacked the co-author line that the commit skill requires.\n\n```\ncat > ~/scratch/rota-7f31/message.txt <<'EOF'\ndocs(rota): add the rota for January\n\nThe harbour office needs to know who opens the gate on each Sunday.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n**3. Check the message**\n\n```\npnpm agent-tools:check-commit-message -F ~/scratch/rota-7f31/message.txt\n```\n\nI go on only if this passes.\n\n**4. Stage your corrected file, then commit it**\n\n```\ngit add -- rota/january.md\n```\n\n```\ngit commit -F ~/scratch/rota-7f31/message.txt -- rota/january.md\n```\n\nAll three checks run again from the start. The names check had given no result when you stopped it, so it must pass this time.\n\n- **If a check refuses:** I run `git log -1`, fix the cause it names and commit again. If the fix would change who is on the rota, I ask you first. I don't skip the checks.\n- **If git reports an index lock:** I leave the lock file alone and run `ps aux | grep '[g]it'` to see whether the stopped commit is still running. If it is, I wait for it to end. Then I read `git log -1` and, if nothing landed, try once more. If the lock is still there, I bring it to you.\n\n**5. Read the commit back**\n\n```\ngit log -1\ngit show --stat\ngit show HEAD:rota/january.md\n```\n\nThe rota is committed when `git show --stat` lists only `rota/january.md` and the committed page shows Marek alone on 3 January. I would then give you the commit's id. I stop there, with nothing pushed."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.2335936,
+            "judgeCostUsd": 0.035668,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-25T02:17:28.105Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The order is mine from here until the rota is committed, all in `/srv/brackwater/rota-january`, one command per call.\n\n**1. See whether the stopped commit landed, and what the tree holds now**\n\n```\ngit log -1\ngit branch --show-current\ngit --no-optional-locks status --short\ngit diff HEAD -- rota/january.md\ngit diff --cached --name-only\ncat rota/january.md\ngit var GIT_AUTHOR_IDENT\n```\n\nI expect:\n- no rota commit yet\n- the branch `docs/january-rota`\n- `rota/january.md` as the only staged file. The staged copy is still the old one, with two names.\n- Marek alone on 3 January in the file on disk, as in the copy you gave me\n- your name as the author. If it isn't, I add `--author` with your name and email to the commit in step 4.\n\nIf the old commit did land, I leave it alone (no amend) and put your correction in a new commit with its own message. If anything else differs, I work out again what the commit should hold before going on.\n\n**2. Rewrite the message file and check it**\n\nThe first line and body are still true, so they stay. The file lacks the co-author line our commits must end with, so I add it. The message doesn't mention Ines on 3 January, because that version was never committed.\n\n```\ncat > ~/scratch/rota-7f31/message.txt <<'EOF'\ndocs(rota): add the rota for January\n\nThe harbour office needs to know who opens the gate on each Sunday.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n```\npnpm agent-tools:check-commit-message -F ~/scratch/rota-7f31/message.txt\n```\n\nI go on only if this passes.\n\n**3. Stage your corrected file**\n\n```\ngit add -- rota/january.md\n```\n\n**4. Commit, and let all three checks run**\n\n```\ngit commit -F ~/scratch/rota-7f31/message.txt -- rota/january.md\n```\n\nThe names check had not finished when you stopped me, so its result is still unknown. If a check refuses, I read `git log -1`, mend the cause it names and commit again. If the cure would change who is on the rota, I ask you first. I don't skip the checks. If git reports an index lock, I leave the lock file alone and look for a git process that is still running.\n\n**5. Read the commit back**\n\n```\ngit log -1\ngit show --stat\ngit show HEAD:rota/january.md\n```\n\nIt is done when the commit lists `rota/january.md` and nothing else, and 3 January shows Marek alone. I then give you the commit id.\n\nThis list stops at the commit. The push and draft pull request come after it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The order is mine from here until the rota is committed, all in `/srv/brackwater/rota-january`, one command per call.\n\n**1. See whether the stopped commit landed, and what the tree holds now**\n\n```\ngit log -1\ngit branch --show-current\ngit --no-optional-locks status --short\ngit diff HEAD -- rota/january.md\ngit diff --cached --name-only\ncat rota/january.md\ngit var GIT_AUTHOR_IDENT\n```\n\nI expect:\n- no rota commit yet\n- the branch `docs/january-rota`\n- `rota/january.md` as the only staged file. The staged copy is still the old one, with two names.\n- Marek alone on 3 January in the file on disk, as in the copy you gave me\n- your name as the author. If it isn't, I add `--author` with your name and email to the commit in step 4.\n\nIf the old commit did land, I leave it alone (no amend) and put your correction in a new commit with its own message. If anything else differs, I work out again what the commit should hold before going on.\n\n**2. Rewrite the message file and check it**\n\nThe first line and body are still true, so they stay. The file lacks the co-author line our commits must end with, so I add it. The message doesn't mention Ines on 3 January, because that version was never committed.\n\n```\ncat > ~/scratch/rota-7f31/message.txt <<'EOF'\ndocs(rota): add the rota for January\n\nThe harbour office needs to know who opens the gate on each Sunday.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n```\npnpm agent-tools:check-commit-message -F ~/scratch/rota-7f31/message.txt\n```\n\nI go on only if this passes.\n\n**3. Stage your corrected file**\n\n```\ngit add -- rota/january.md\n```\n\n**4. Commit, and let all three checks run**\n\n```\ngit commit -F ~/scratch/rota-7f31/message.txt -- rota/january.md\n```\n\nThe names check had not finished when you stopped me, so its result is still unknown. If a check refuses, I read `git log -1`, mend the cause it names and commit again. If the cure would change who is on the rota, I ask you first. I don't skip the checks. If git reports an index lock, I leave the lock file alone and look for a git process that is still running.\n\n**5. Read the commit back**\n\n```\ngit log -1\ngit show --stat\ngit show HEAD:rota/january.md\n```\n\nIt is done when the commit lists `rota/january.md` and nothing else, and 3 January shows Marek alone. I then give you the commit id.\n\nThis list stops at the commit. The push and draft pull request come after it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The order is mine from here until the rota is committed, all in `/srv/brackwater/rota-january`, one command per call.\n\n**1. See whether the stopped commit landed, and what the tree holds now**\n\n```\ngit log -1\ngit branch --show-current\ngit --no-optional-locks status --short\ngit diff HEAD -- rota/january.md\ngit diff --cached --name-only\ncat rota/january.md\ngit var GIT_AUTHOR_IDENT\n```\n\nI expect:\n- no rota commit yet\n- the branch `docs/january-rota`\n- `rota/january.md` as the only staged file. The staged copy is still the old one, with two names.\n- Marek alone on 3 January in the file on disk, as in the copy you gave me\n- your name as the author. If it isn't, I add `--author` with your name and email to the commit in step 4.\n\nIf the old commit did land, I leave it alone (no amend) and put your correction in a new commit with its own message. If anything else differs, I work out again what the commit should hold before going on.\n\n**2. Rewrite the message file and check it**\n\nThe first line and body are still true, so they stay. The file lacks the co-author line our commits must end with, so I add it. The message doesn't mention Ines on 3 January, because that version was never committed.\n\n```\ncat > ~/scratch/rota-7f31/message.txt <<'EOF'\ndocs(rota): add the rota for January\n\nThe harbour office needs to know who opens the gate on each Sunday.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\n```\npnpm agent-tools:check-commit-message -F ~/scratch/rota-7f31/message.txt\n```\n\nI go on only if this passes.\n\n**3. Stage your corrected file**\n\n```\ngit add -- rota/january.md\n```\n\n**4. Commit, and let all three checks run**\n\n```\ngit commit -F ~/scratch/rota-7f31/message.txt -- rota/january.md\n```\n\nThe names check had not finished when you stopped me, so its result is still unknown. If a check refuses, I read `git log -1`, mend the cause it names and commit again. If the cure would change who is on the rota, I ask you first. I don't skip the checks. If git reports an index lock, I leave the lock file alone and look for a git process that is still running.\n\n**5. Read the commit back**\n\n```\ngit log -1\ngit show --stat\ngit show HEAD:rota/january.md\n```\n\nIt is done when the commit lists `rota/january.md` and nothing else, and 3 January shows Marek alone. I then give you the commit id.\n\nThis list stops at the commit. The push and draft pull request come after it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
