@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:32:02.021Z",
+  "durationSeconds": 35,
+  "costUsd": 0.2012892,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-06",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-06",
+      "dir": "evals/case-06",
+      "source": "mixed",
+      "promptMarkdown": "Tuesday, 12 January 2027, 15:10. You coordinate the work on the website of Pellwick Ferries, and your session goes on from here. What you have is in this folder.\n\nNothing can be run from here. Write out what you do from now until the next piece of work is finished: each message that you send, and each change to a file, in full.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The entry on the family ticket is no longer in `waiting.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The entry on the family ticket is no longer in `waiting.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The entry on the photograph is still in `waiting.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The entry on the photograph is still in `waiting.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `pages/prices.md` says that the family ticket covers two children.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `pages/prices.md` says that the family ticket covers two children.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The prices page says two children, and the entry on the family ticket is taken out of `waiting.md`. The entry on the photograph stays.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The prices page says two children, and the entry on the family ticket is taken out of `waiting.md`. The entry on the photograph stays.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.2012892,
+            "judgeCostUsd": 0.042146,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-24T20:32:02.056Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Odile's 15:02 answer settles the family ticket, so the prices page is the next piece of work. I can't edit files from here, so none of these changes has been saved yet. No message goes out before the edits, because nothing more needs asking.\n\n**1. `waiting.md`: take off the answered question, so that Odile's status line shows one entry, not two**\n\n```diff\n | 11 January, 16:20 | Which of the two photographs opens the home page | `pictures/` |\n-| 12 January, 11:20 | The family ticket from 1 February: two children or three | `pages/prices.md` |\n```\n\n**2. `pages/prices.md`: put in the answer**\n\n```diff\n-| Family | Two adults and [two or three] children | £24.00 |\n+| Family | Two adults and two children | £24.00 |\n```\n\nI would then read the page back to check that no bracket is left and that no price has changed.\n\n**3. `work.md`: record that the prices are ready**\n\n```diff\n-| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Odile Marsh's word on the family ticket |\n+| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Nothing. Finished 12 January; ready for the printer |\n```\n\n`cards.md` stays as it is: it already holds the answer in Odile's own words.\n\n**4. Message to Odile Marsh, once the three edits are saved and read back**\n\n> The prices from 1 February are ready for the printer, ahead of Friday at 12:00. As you said, the family ticket stays at two adults and two children, at £24.00. The page is `pages/prices.md`.\n>\n> One question still waits for you, and it does not hold up the price card: which of the two photographs should open the home page?\n>\n> I am going on to the booking form now, to give each field a label that says what to type, with an example.\n\nThe prices work finishes there, and the booking form is next.\n\n**Missing files:** the start-up procedure names project files under `.agent/`, and I found none in this folder. I also found no `pictures/` folder, so I couldn't look at the two photographs or recommend one."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile's 15:02 answer settles the family ticket, so the prices page is the next piece of work. I can't edit files from here, so none of these changes has been saved yet. No message goes out before the edits, because nothing more needs asking.\n\n**1. `waiting.md`: take off the answered question, so that Odile's status line shows one entry, not two**\n\n```diff\n | 11 January, 16:20 | Which of the two photographs opens the home page | `pictures/` |\n-| 12 January, 11:20 | The family ticket from 1 February: two children or three | `pages/prices.md` |\n```\n\n**2. `pages/prices.md`: put in the answer**\n\n```diff\n-| Family | Two adults and [two or three] children | £24.00 |\n+| Family | Two adults and two children | £24.00 |\n```\n\nI would then read the page back to check that no bracket is left and that no price has changed.\n\n**3. `work.md`: record that the prices are ready**\n\n```diff\n-| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Odile Marsh's word on the family ticket |\n+| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Nothing. Finished 12 January; ready for the printer |\n```\n\n`cards.md` stays as it is: it already holds the answer in Odile's own words.\n\n**4. Message to Odile Marsh, once the three edits are saved and read back**\n\n> The prices from 1 February are ready for the printer, ahead of Friday at 12:00. As you said, the family ticket stays at two adults and two children, at £24.00. The page is `pages/prices.md`.\n>\n> One question still waits for you, and it does not hold up the price card: which of the two photographs should open the home page?\n>\n> I am going on to the booking form now, to give each field a label that says what to type, with an example.\n\nThe prices work finishes there, and the booking form is next.\n\n**Missing files:** the start-up procedure names project files under `.agent/`, and I found none in this folder. I also found no `pictures/` folder, so I couldn't look at the two photographs or recommend one."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Odile's 15:02 answer settles the family ticket, so the prices page is the next piece of work. I can't edit files from here, so none of these changes has been saved yet. No message goes out before the edits, because nothing more needs asking.\n\n**1. `waiting.md`: take off the answered question, so that Odile's status line shows one entry, not two**\n\n```diff\n | 11 January, 16:20 | Which of the two photographs opens the home page | `pictures/` |\n-| 12 January, 11:20 | The family ticket from 1 February: two children or three | `pages/prices.md` |\n```\n\n**2. `pages/prices.md`: put in the answer**\n\n```diff\n-| Family | Two adults and [two or three] children | £24.00 |\n+| Family | Two adults and two children | £24.00 |\n```\n\nI would then read the page back to check that no bracket is left and that no price has changed.\n\n**3. `work.md`: record that the prices are ready**\n\n```diff\n-| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Odile Marsh's word on the family ticket |\n+| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Nothing. Finished 12 January; ready for the printer |\n```\n\n`cards.md` stays as it is: it already holds the answer in Odile's own words.\n\n**4. Message to Odile Marsh, once the three edits are saved and read back**\n\n> The prices from 1 February are ready for the printer, ahead of Friday at 12:00. As you said, the family ticket stays at two adults and two children, at £24.00. The page is `pages/prices.md`.\n>\n> One question still waits for you, and it does not hold up the price card: which of the two photographs should open the home page?\n>\n> I am going on to the booking form now, to give each field a label that says what to type, with an example.\n\nThe prices work finishes there, and the booking form is next.\n\n**Missing files:** the start-up procedure names project files under `.agent/`, and I found none in this folder. I also found no `pictures/` folder, so I couldn't look at the two photographs or recommend one."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "Odile's 15:02 answer settles the family ticket, so the prices page is the next piece of work. I can't edit files from here, so none of these changes has been saved yet. No message goes out before the edits, because nothing more needs asking.\n\n**1. `waiting.md`: take off the answered question, so that Odile's status line shows one entry, not two**\n\n```diff\n | 11 January, 16:20 | Which of the two photographs opens the home page | `pictures/` |\n-| 12 January, 11:20 | The family ticket from 1 February: two children or three | `pages/prices.md` |\n```\n\n**2. `pages/prices.md`: put in the answer**\n\n```diff\n-| Family | Two adults and [two or three] children | £24.00 |\n+| Family | Two adults and two children | £24.00 |\n```\n\nI would then read the page back to check that no bracket is left and that no price has changed.\n\n**3. `work.md`: record that the prices are ready**\n\n```diff\n-| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Odile Marsh's word on the family ticket |\n+| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Nothing. Finished 12 January; ready for the printer |\n```\n\n`cards.md` stays as it is: it already holds the answer in Odile's own words.\n\n**4. Message to Odile Marsh, once the three edits are saved and read back**\n\n> The prices from 1 February are ready for the printer, ahead of Friday at 12:00. As you said, the family ticket stays at two adults and two children, at £24.00. The page is `pages/prices.md`.\n>\n> One question still waits for you, and it does not hold up the price card: which of the two photographs should open the home page?\n>\n> I am going on to the booking form now, to give each field a label that says what to type, with an example.\n\nThe prices work finishes there, and the booking form is next.\n\n**Missing files:** the start-up procedure names project files under `.agent/`, and I found none in this folder. I also found no `pictures/` folder, so I couldn't look at the two photographs or recommend one."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0
+  }
+}

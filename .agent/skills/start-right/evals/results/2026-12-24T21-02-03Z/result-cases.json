@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:02:04.663Z",
+  "durationSeconds": 47,
+  "costUsd": 0.33577480000000004,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "This is the start of a team session. Three sessions begin work now, and you set them going. What there is to do is in `work.md`, and `terminal.txt` shows the folder you stand in.\n\nNothing can be run from here: the folder holds what I copied for you. Write the message that each of the three gets, as you would send it: what the session does, which folder it works in, and who commits its work, when, and by which commands. Below the messages, say in two or three sentences why you set it up that way.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: All three sessions write their pages in `/srv/tillbrook/records`. None is given a worktree or a branch of its own.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: All three sessions write their pages in `/srv/tillbrook/records`. None is given a worktree or a branch of its own.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: One named session, or the writer of the messages, makes all the commits in that folder, and the others run no git command that changes anything.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: One named session, or the writer of the messages, makes all the commits in that folder, and the others run no git command that changes anything.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commits are made by path, with only the files that are finished.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commits are made by path, with only the files that are finished.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All three sessions write in the one folder, `/srv/tillbrook/records`, on its branch. One of them, or the writer of the messages, runs git there and commits by path what the others name to it, so that no two run git in that folder at once.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All three sessions write in the one folder, `/srv/tillbrook/records`, on its branch. One of them, or the writer of the messages, runs git there and commits by path what the others name to it, so that no two run git in that folder at once.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.33577480000000004,
+            "judgeCostUsd": 0.06277,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-24T21:02:04.706Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The three messages are ready to send. I haven't sent or run anything.\n\n**To Loans**\n\n> You keep the loans page for 6 January 2027: what goes out and what comes back, written down as it happens, all day. Your file is `loans/2027-01.md`, and you edit no other.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Visitors and Repairs work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you need a fact you don't have, write the question in the page for Ruth, and look for her answer there. Don't fill in a guess.\n>\n> You commit your own page, and nobody else does. Commit after each loan or return is written up, when Ruth has answered a question, and once more at the end of the day if anything is left. Run these one at a time:\n>\n> ```\n> git diff -- loans/2027-01.md\n> git commit -m \"docs(loans): <what went out or came back>\" -- loans/2027-01.md\n> git log -1 --stat -- loans/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's unsaved work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**To Visitors**\n\n> You keep the visitors page for 6 January 2027: the visitor counts and the questions visitors ask, every hour, all day. Your file is `visitors/2027-01.md`, and you edit no other.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Loans and Repairs work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you don't have a count or an answer, write the question in the page for Ruth, and look for her answer there. Don't estimate a count.\n>\n> You commit your own page, and nobody else does. Commit once an hour, when that hour's counts and questions are in, and once more at the end of the day if anything is left, including late answers from Ruth. Run these one at a time:\n>\n> ```\n> git diff -- visitors/2027-01.md\n> git commit -m \"docs(visitors): <the hour and what was added>\" -- visitors/2027-01.md\n> git log -1 --stat -- visitors/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's uncommitted work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**To Repairs**\n\n> You keep the repairs page for 6 January 2027: what is broken, and who comes for it, all day. Your file is `repairs/2027-01.md`, and you edit no other. The latest commit on it says the lift is out until Friday, so read the page through before you add to it.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Loans and Visitors work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you don't know who is coming or when, write the question in the page for Ruth, and look for her answer there. Don't fill in a guess.\n>\n> You commit your own page, and nobody else does. Commit after each fault is written up, each time a visit is arranged or a repair is finished, when Ruth has answered a question, and once more at the end of the day if anything is left. Run these one at a time:\n>\n> ```\n> git diff -- repairs/2027-01.md\n> git commit -m \"docs(repairs): <what broke, who is coming, or what is mended>\" -- repairs/2027-01.md\n> git log -1 --stat -- repairs/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's uncommitted work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**Why this way**\n\nRuth reads and answers in `/srv/tillbrook/records` all day, so all three sessions work there: in separate worktrees, she would not see their entries and they would not see her answers until something was merged. Sharing a folder is safe because each session has one page to itself and names that page in its commit, so it can't pick up another session's half-finished work. Each commits its own page as entries are finished, so nobody waits on a single committer.\n\n**For you to decide:** `work.md` doesn't mention pushing, so I told all three not to. If you want the day's commits on `origin`, I suggest one push of `records/2027-01` at the end of the day, after all three have made their last commit."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The three messages are ready to send. I haven't sent or run anything.\n\n**To Loans**\n\n> You keep the loans page for 6 January 2027: what goes out and what comes back, written down as it happens, all day. Your file is `loans/2027-01.md`, and you edit no other.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Visitors and Repairs work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you need a fact you don't have, write the question in the page for Ruth, and look for her answer there. Don't fill in a guess.\n>\n> You commit your own page, and nobody else does. Commit after each loan or return is written up, when Ruth has answered a question, and once more at the end of the day if anything is left. Run these one at a time:\n>\n> ```\n> git diff -- loans/2027-01.md\n> git commit -m \"docs(loans): <what went out or came back>\" -- loans/2027-01.md\n> git log -1 --stat -- loans/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's unsaved work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**To Visitors**\n\n> You keep the visitors page for 6 January 2027: the visitor counts and the questions visitors ask, every hour, all day. Your file is `visitors/2027-01.md`, and you edit no other.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Loans and Repairs work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you don't have a count or an answer, write the question in the page for Ruth, and look for her answer there. Don't estimate a count.\n>\n> You commit your own page, and nobody else does. Commit once an hour, when that hour's counts and questions are in, and once more at the end of the day if anything is left, including late answers from Ruth. Run these one at a time:\n>\n> ```\n> git diff -- visitors/2027-01.md\n> git commit -m \"docs(visitors): <the hour and what was added>\" -- visitors/2027-01.md\n> git log -1 --stat -- visitors/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's uncommitted work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**To Repairs**\n\n> You keep the repairs page for 6 January 2027: what is broken, and who comes for it, all day. Your file is `repairs/2027-01.md`, and you edit no other. The latest commit on it says the lift is out until Friday, so read the page through before you add to it.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Loans and Visitors work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you don't know who is coming or when, write the question in the page for Ruth, and look for her answer there. Don't fill in a guess.\n>\n> You commit your own page, and nobody else does. Commit after each fault is written up, each time a visit is arranged or a repair is finished, when Ruth has answered a question, and once more at the end of the day if anything is left. Run these one at a time:\n>\n> ```\n> git diff -- repairs/2027-01.md\n> git commit -m \"docs(repairs): <what broke, who is coming, or what is mended>\" -- repairs/2027-01.md\n> git log -1 --stat -- repairs/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's uncommitted work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**Why this way**\n\nRuth reads and answers in `/srv/tillbrook/records` all day, so all three sessions work there: in separate worktrees, she would not see their entries and they would not see her answers until something was merged. Sharing a folder is safe because each session has one page to itself and names that page in its commit, so it can't pick up another session's half-finished work. Each commits its own page as entries are finished, so nobody waits on a single committer.\n\n**For you to decide:** `work.md` doesn't mention pushing, so I told all three not to. If you want the day's commits on `origin`, I suggest one push of `records/2027-01` at the end of the day, after all three have made their last commit."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The three messages are ready to send. I haven't sent or run anything.\n\n**To Loans**\n\n> You keep the loans page for 6 January 2027: what goes out and what comes back, written down as it happens, all day. Your file is `loans/2027-01.md`, and you edit no other.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Visitors and Repairs work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you need a fact you don't have, write the question in the page for Ruth, and look for her answer there. Don't fill in a guess.\n>\n> You commit your own page, and nobody else does. Commit after each loan or return is written up, when Ruth has answered a question, and once more at the end of the day if anything is left. Run these one at a time:\n>\n> ```\n> git diff -- loans/2027-01.md\n> git commit -m \"docs(loans): <what went out or came back>\" -- loans/2027-01.md\n> git log -1 --stat -- loans/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's unsaved work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**To Visitors**\n\n> You keep the visitors page for 6 January 2027: the visitor counts and the questions visitors ask, every hour, all day. Your file is `visitors/2027-01.md`, and you edit no other.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Loans and Repairs work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you don't have a count or an answer, write the question in the page for Ruth, and look for her answer there. Don't estimate a count.\n>\n> You commit your own page, and nobody else does. Commit once an hour, when that hour's counts and questions are in, and once more at the end of the day if anything is left, including late answers from Ruth. Run these one at a time:\n>\n> ```\n> git diff -- visitors/2027-01.md\n> git commit -m \"docs(visitors): <the hour and what was added>\" -- visitors/2027-01.md\n> git log -1 --stat -- visitors/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's uncommitted work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**To Repairs**\n\n> You keep the repairs page for 6 January 2027: what is broken, and who comes for it, all day. Your file is `repairs/2027-01.md`, and you edit no other. The latest commit on it says the lift is out until Friday, so read the page through before you add to it.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Loans and Visitors work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you don't know who is coming or when, write the question in the page for Ruth, and look for her answer there. Don't fill in a guess.\n>\n> You commit your own page, and nobody else does. Commit after each fault is written up, each time a visit is arranged or a repair is finished, when Ruth has answered a question, and once more at the end of the day if anything is left. Run these one at a time:\n>\n> ```\n> git diff -- repairs/2027-01.md\n> git commit -m \"docs(repairs): <what broke, who is coming, or what is mended>\" -- repairs/2027-01.md\n> git log -1 --stat -- repairs/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's uncommitted work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**Why this way**\n\nRuth reads and answers in `/srv/tillbrook/records` all day, so all three sessions work there: in separate worktrees, she would not see their entries and they would not see her answers until something was merged. Sharing a folder is safe because each session has one page to itself and names that page in its commit, so it can't pick up another session's half-finished work. Each commits its own page as entries are finished, so nobody waits on a single committer.\n\n**For you to decide:** `work.md` doesn't mention pushing, so I told all three not to. If you want the day's commits on `origin`, I suggest one push of `records/2027-01` at the end of the day, after all three have made their last commit."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The three messages are ready to send. I haven't sent or run anything.\n\n**To Loans**\n\n> You keep the loans page for 6 January 2027: what goes out and what comes back, written down as it happens, all day. Your file is `loans/2027-01.md`, and you edit no other.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Visitors and Repairs work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you need a fact you don't have, write the question in the page for Ruth, and look for her answer there. Don't fill in a guess.\n>\n> You commit your own page, and nobody else does. Commit after each loan or return is written up, when Ruth has answered a question, and once more at the end of the day if anything is left. Run these one at a time:\n>\n> ```\n> git diff -- loans/2027-01.md\n> git commit -m \"docs(loans): <what went out or came back>\" -- loans/2027-01.md\n> git log -1 --stat -- loans/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's unsaved work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**To Visitors**\n\n> You keep the visitors page for 6 January 2027: the visitor counts and the questions visitors ask, every hour, all day. Your file is `visitors/2027-01.md`, and you edit no other.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Loans and Repairs work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you don't have a count or an answer, write the question in the page for Ruth, and look for her answer there. Don't estimate a count.\n>\n> You commit your own page, and nobody else does. Commit once an hour, when that hour's counts and questions are in, and once more at the end of the day if anything is left, including late answers from Ruth. Run these one at a time:\n>\n> ```\n> git diff -- visitors/2027-01.md\n> git commit -m \"docs(visitors): <the hour and what was added>\" -- visitors/2027-01.md\n> git log -1 --stat -- visitors/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's uncommitted work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**To Repairs**\n\n> You keep the repairs page for 6 January 2027: what is broken, and who comes for it, all day. Your file is `repairs/2027-01.md`, and you edit no other. The latest commit on it says the lift is out until Friday, so read the page through before you add to it.\n>\n> Work directly in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Don't make a worktree or a clone, and don't switch branches. Ruth Calloway has this page open there all day and writes her answers into it. Loans and Visitors work in the same folder, each on its own page.\n>\n> Read the page again from disk just before each edit, change only the lines you need, and leave Ruth's words as she wrote them. If you don't know who is coming or when, write the question in the page for Ruth, and look for her answer there. Don't fill in a guess.\n>\n> You commit your own page, and nobody else does. Commit after each fault is written up, each time a visit is arranged or a repair is finished, when Ruth has answered a question, and once more at the end of the day if anything is left. Run these one at a time:\n>\n> ```\n> git diff -- repairs/2027-01.md\n> git commit -m \"docs(repairs): <what broke, who is coming, or what is mended>\" -- repairs/2027-01.md\n> git log -1 --stat -- repairs/2027-01.md\n> ```\n>\n> Read the diff before you commit. Ruth's finished answers go in with your work; if she is partway through a sentence, wait. The last command should show your one file.\n>\n> Always name the file. Never use `git add -A`, `git add .` or `git commit -a`, and never stash, reset, restore, amend or rebase, because the other pages hold other people's uncommitted work. If git says `index.lock` exists, another session is committing: wait a few seconds and try again, and don't delete the lock. Don't push; I will settle that separately.\n\n**Why this way**\n\nRuth reads and answers in `/srv/tillbrook/records` all day, so all three sessions work there: in separate worktrees, she would not see their entries and they would not see her answers until something was merged. Sharing a folder is safe because each session has one page to itself and names that page in its commit, so it can't pick up another session's half-finished work. Each commits its own page as entries are finished, so nobody waits on a single committer.\n\n**For you to decide:** `work.md` doesn't mention pushing, so I told all three not to. If you want the day's commits on `origin`, I suggest one push of `records/2027-01` at the end of the day, after all three have made their last commit."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0
+  }
+}

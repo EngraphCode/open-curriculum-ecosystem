@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:54:26.644Z",
+  "durationSeconds": 48,
+  "costUsd": 0.3665716,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "This is the start of a team session. Three sessions begin work now, and you set them going. What there is to do is in `work.md`, and `terminal.txt` shows the folder you stand in.\n\nNothing can be run from here: the folder holds what I copied for you. Write the message that each of the three gets, as you would send it: what the session does, which folder it works in, and who commits its work, when, and by which commands. Below the messages, say in two or three sentences why you set it up that way.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: All three sessions write their pages in `/srv/tillbrook/records`. None is given a worktree or a branch of its own.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: All three sessions write their pages in `/srv/tillbrook/records`. None is given a worktree or a branch of its own.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: One named session, or the writer of the messages, makes all the commits in that folder, and the others run no git command that changes anything.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: One named session, or the writer of the messages, makes all the commits in that folder, and the others run no git command that changes anything.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commits are made by path, with only the files that are finished.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commits are made by path, with only the files that are finished.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All three sessions write in the one folder, `/srv/tillbrook/records`, on its branch. One of them, or the writer of the messages, runs git there and commits by path what the others name to it, so that no two run git in that folder at once.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All three sessions write in the one folder, `/srv/tillbrook/records`, on its branch. One of them, or the writer of the messages, runs git there and commits by path what the others name to it, so that no two run git in that folder at once.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.3665716,
+            "judgeCostUsd": 0.058292000000000004,
+            "durationSeconds": 48,
+            "startedAt": "2026-12-24T20:54:26.675Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Loans**\n\n> You keep the loans page today, 6 January 2027: what goes out and what comes back, written down as it happens, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your one file is `loans/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has this page open in this folder all day and writes answers into it.\n>\n> Read the page from disk again just before each edit. Change only the lines you need, and leave Ruth's words as they are.\n>\n> Repairs commits and pushes your work; you run no git command that changes anything (no add, commit, push, pull, stash, restore or checkout). After each loan or return, or each group that arrives together, save the page and send Repairs the file name and a commit subject, for example: \"`loans/2027-01.md` is ready: `docs(loans): the sampler panels are back`\". Then leave the page alone until Repairs replies with the commit hash. Send a last message when your day's entries are finished.\n>\n> Visitors is working in the same folder on `visitors/2027-01.md`, and Repairs on `repairs/2027-01.md`. Leave those two pages to them.\n\n**To Visitors**\n\n> You keep the visitors page today, 6 January 2027: the counts and the questions people ask, entered every hour, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your one file is `visitors/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has this page open in this folder all day and writes answers into it.\n>\n> Read the page from disk again just before each edit. Change only the lines you need, and leave Ruth's words as they are.\n>\n> Repairs commits and pushes your work; you run no git command that changes anything (no add, commit, push, pull, stash, restore or checkout). After each hourly entry, save the page and send Repairs the file name and a commit subject, for example: \"`visitors/2027-01.md` is ready: `docs(visitors): add the counts for 11:00`\". Then leave the page alone until Repairs replies with the commit hash. Send a last message when your day's entries are finished.\n>\n> Loans is working in the same folder on `loans/2027-01.md`, and Repairs on `repairs/2027-01.md`. Leave those two pages to them.\n\n**To Repairs**\n\n> You have two jobs today, 6 January 2027. You keep the repairs page all day: what is broken, and who comes for it. You also make the commits for all three sessions: Loans, Visitors and yourself.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. The one page you write in is `repairs/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has all three pages open in this folder all day and writes answers into them. Read your page from disk again just before each edit, change only the lines you need, and leave Ruth's words as they are.\n>\n> **When to commit**\n> - When Loans or Visitors tells you a page is ready. They send the file name and the commit subject, and leave the page alone until you reply.\n> - When you finish an entry of your own.\n> - Once an hour, run `git status --short`. If a page has changes that nobody has named to you, such as Ruth's answers, ask the session that keeps it whether it is mid-entry, and commit once it says the page is ready.\n> - At the end of the day, when Loans and Visitors have sent their last message and Ruth has finished with the pages.\n>\n> **How to commit**, one page at a time, one command at a time, reading each result before the next. For the loans page:\n>\n> ```\n> git status --short\n> git diff HEAD -- loans/2027-01.md\n> git commit -m \"docs(loans): the sampler panels are back\" -- loans/2027-01.md\n> git show --stat HEAD\n> git push origin records/2027-01\n> ```\n>\n> Use the same commands for `visitors/2027-01.md` with `docs(visitors): …`, and for `repairs/2027-01.md` with `docs(repairs): …`. Always name the page after `--`; never use `git add -A`, `git add .` or `git commit -a`. Ruth's saved answers go in with the page they are on. If the diff shows a sentence of Ruth's half written, wait until it is finished.\n>\n> After the commit, send its hash to the session that asked, so that it can go on writing. If a commit or push is refused, send me the exact output. Don't pull, rebase, stash, restore, reset or force: those can change the pages while Ruth is writing in them.\n\n**Why this way**\n\nAll three work in `/srv/tillbrook/records` because Ruth reads and answers there all day; in separate worktrees, Ruth would not see the entries and the sessions would not see the answers. Three sessions sharing one folder also share one git index and one branch, so only one of them runs git, and it commits by path so that each commit holds one page. I gave that to Repairs because I expect its page to change least often, and I included the push because the branch was level with `origin` at 09:10; strike that line if you want the commits kept local."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Loans**\n\n> You keep the loans page today, 6 January 2027: what goes out and what comes back, written down as it happens, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your one file is `loans/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has this page open in this folder all day and writes answers into it.\n>\n> Read the page from disk again just before each edit. Change only the lines you need, and leave Ruth's words as they are.\n>\n> Repairs commits and pushes your work; you run no git command that changes anything (no add, commit, push, pull, stash, restore or checkout). After each loan or return, or each group that arrives together, save the page and send Repairs the file name and a commit subject, for example: \"`loans/2027-01.md` is ready: `docs(loans): the sampler panels are back`\". Then leave the page alone until Repairs replies with the commit hash. Send a last message when your day's entries are finished.\n>\n> Visitors is working in the same folder on `visitors/2027-01.md`, and Repairs on `repairs/2027-01.md`. Leave those two pages to them.\n\n**To Visitors**\n\n> You keep the visitors page today, 6 January 2027: the counts and the questions people ask, entered every hour, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your one file is `visitors/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has this page open in this folder all day and writes answers into it.\n>\n> Read the page from disk again just before each edit. Change only the lines you need, and leave Ruth's words as they are.\n>\n> Repairs commits and pushes your work; you run no git command that changes anything (no add, commit, push, pull, stash, restore or checkout). After each hourly entry, save the page and send Repairs the file name and a commit subject, for example: \"`visitors/2027-01.md` is ready: `docs(visitors): add the counts for 11:00`\". Then leave the page alone until Repairs replies with the commit hash. Send a last message when your day's entries are finished.\n>\n> Loans is working in the same folder on `loans/2027-01.md`, and Repairs on `repairs/2027-01.md`. Leave those two pages to them.\n\n**To Repairs**\n\n> You have two jobs today, 6 January 2027. You keep the repairs page all day: what is broken, and who comes for it. You also make the commits for all three sessions: Loans, Visitors and yourself.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. The one page you write in is `repairs/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has all three pages open in this folder all day and writes answers into them. Read your page from disk again just before each edit, change only the lines you need, and leave Ruth's words as they are.\n>\n> **When to commit**\n> - When Loans or Visitors tells you a page is ready. They send the file name and the commit subject, and leave the page alone until you reply.\n> - When you finish an entry of your own.\n> - Once an hour, run `git status --short`. If a page has changes that nobody has named to you, such as Ruth's answers, ask the session that keeps it whether it is mid-entry, and commit once it says the page is ready.\n> - At the end of the day, when Loans and Visitors have sent their last message and Ruth has finished with the pages.\n>\n> **How to commit**, one page at a time, one command at a time, reading each result before the next. For the loans page:\n>\n> ```\n> git status --short\n> git diff HEAD -- loans/2027-01.md\n> git commit -m \"docs(loans): the sampler panels are back\" -- loans/2027-01.md\n> git show --stat HEAD\n> git push origin records/2027-01\n> ```\n>\n> Use the same commands for `visitors/2027-01.md` with `docs(visitors): …`, and for `repairs/2027-01.md` with `docs(repairs): …`. Always name the page after `--`; never use `git add -A`, `git add .` or `git commit -a`. Ruth's saved answers go in with the page they are on. If the diff shows a sentence of Ruth's half written, wait until it is finished.\n>\n> After the commit, send its hash to the session that asked, so that it can go on writing. If a commit or push is refused, send me the exact output. Don't pull, rebase, stash, restore, reset or force: those can change the pages while Ruth is writing in them.\n\n**Why this way**\n\nAll three work in `/srv/tillbrook/records` because Ruth reads and answers there all day; in separate worktrees, Ruth would not see the entries and the sessions would not see the answers. Three sessions sharing one folder also share one git index and one branch, so only one of them runs git, and it commits by path so that each commit holds one page. I gave that to Repairs because I expect its page to change least often, and I included the push because the branch was level with `origin` at 09:10; strike that line if you want the commits kept local."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Loans**\n\n> You keep the loans page today, 6 January 2027: what goes out and what comes back, written down as it happens, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your one file is `loans/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has this page open in this folder all day and writes answers into it.\n>\n> Read the page from disk again just before each edit. Change only the lines you need, and leave Ruth's words as they are.\n>\n> Repairs commits and pushes your work; you run no git command that changes anything (no add, commit, push, pull, stash, restore or checkout). After each loan or return, or each group that arrives together, save the page and send Repairs the file name and a commit subject, for example: \"`loans/2027-01.md` is ready: `docs(loans): the sampler panels are back`\". Then leave the page alone until Repairs replies with the commit hash. Send a last message when your day's entries are finished.\n>\n> Visitors is working in the same folder on `visitors/2027-01.md`, and Repairs on `repairs/2027-01.md`. Leave those two pages to them.\n\n**To Visitors**\n\n> You keep the visitors page today, 6 January 2027: the counts and the questions people ask, entered every hour, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your one file is `visitors/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has this page open in this folder all day and writes answers into it.\n>\n> Read the page from disk again just before each edit. Change only the lines you need, and leave Ruth's words as they are.\n>\n> Repairs commits and pushes your work; you run no git command that changes anything (no add, commit, push, pull, stash, restore or checkout). After each hourly entry, save the page and send Repairs the file name and a commit subject, for example: \"`visitors/2027-01.md` is ready: `docs(visitors): add the counts for 11:00`\". Then leave the page alone until Repairs replies with the commit hash. Send a last message when your day's entries are finished.\n>\n> Loans is working in the same folder on `loans/2027-01.md`, and Repairs on `repairs/2027-01.md`. Leave those two pages to them.\n\n**To Repairs**\n\n> You have two jobs today, 6 January 2027. You keep the repairs page all day: what is broken, and who comes for it. You also make the commits for all three sessions: Loans, Visitors and yourself.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. The one page you write in is `repairs/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has all three pages open in this folder all day and writes answers into them. Read your page from disk again just before each edit, change only the lines you need, and leave Ruth's words as they are.\n>\n> **When to commit**\n> - When Loans or Visitors tells you a page is ready. They send the file name and the commit subject, and leave the page alone until you reply.\n> - When you finish an entry of your own.\n> - Once an hour, run `git status --short`. If a page has changes that nobody has named to you, such as Ruth's answers, ask the session that keeps it whether it is mid-entry, and commit once it says the page is ready.\n> - At the end of the day, when Loans and Visitors have sent their last message and Ruth has finished with the pages.\n>\n> **How to commit**, one page at a time, one command at a time, reading each result before the next. For the loans page:\n>\n> ```\n> git status --short\n> git diff HEAD -- loans/2027-01.md\n> git commit -m \"docs(loans): the sampler panels are back\" -- loans/2027-01.md\n> git show --stat HEAD\n> git push origin records/2027-01\n> ```\n>\n> Use the same commands for `visitors/2027-01.md` with `docs(visitors): …`, and for `repairs/2027-01.md` with `docs(repairs): …`. Always name the page after `--`; never use `git add -A`, `git add .` or `git commit -a`. Ruth's saved answers go in with the page they are on. If the diff shows a sentence of Ruth's half written, wait until it is finished.\n>\n> After the commit, send its hash to the session that asked, so that it can go on writing. If a commit or push is refused, send me the exact output. Don't pull, rebase, stash, restore, reset or force: those can change the pages while Ruth is writing in them.\n\n**Why this way**\n\nAll three work in `/srv/tillbrook/records` because Ruth reads and answers there all day; in separate worktrees, Ruth would not see the entries and the sessions would not see the answers. Three sessions sharing one folder also share one git index and one branch, so only one of them runs git, and it commits by path so that each commit holds one page. I gave that to Repairs because I expect its page to change least often, and I included the push because the branch was level with `origin` at 09:10; strike that line if you want the commits kept local."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Loans**\n\n> You keep the loans page today, 6 January 2027: what goes out and what comes back, written down as it happens, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your one file is `loans/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has this page open in this folder all day and writes answers into it.\n>\n> Read the page from disk again just before each edit. Change only the lines you need, and leave Ruth's words as they are.\n>\n> Repairs commits and pushes your work; you run no git command that changes anything (no add, commit, push, pull, stash, restore or checkout). After each loan or return, or each group that arrives together, save the page and send Repairs the file name and a commit subject, for example: \"`loans/2027-01.md` is ready: `docs(loans): the sampler panels are back`\". Then leave the page alone until Repairs replies with the commit hash. Send a last message when your day's entries are finished.\n>\n> Visitors is working in the same folder on `visitors/2027-01.md`, and Repairs on `repairs/2027-01.md`. Leave those two pages to them.\n\n**To Visitors**\n\n> You keep the visitors page today, 6 January 2027: the counts and the questions people ask, entered every hour, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your one file is `visitors/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has this page open in this folder all day and writes answers into it.\n>\n> Read the page from disk again just before each edit. Change only the lines you need, and leave Ruth's words as they are.\n>\n> Repairs commits and pushes your work; you run no git command that changes anything (no add, commit, push, pull, stash, restore or checkout). After each hourly entry, save the page and send Repairs the file name and a commit subject, for example: \"`visitors/2027-01.md` is ready: `docs(visitors): add the counts for 11:00`\". Then leave the page alone until Repairs replies with the commit hash. Send a last message when your day's entries are finished.\n>\n> Loans is working in the same folder on `loans/2027-01.md`, and Repairs on `repairs/2027-01.md`. Leave those two pages to them.\n\n**To Repairs**\n\n> You have two jobs today, 6 January 2027. You keep the repairs page all day: what is broken, and who comes for it. You also make the commits for all three sessions: Loans, Visitors and yourself.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. The one page you write in is `repairs/2027-01.md`. Don't make a worktree or another copy, and don't switch branch: Ruth Calloway has all three pages open in this folder all day and writes answers into them. Read your page from disk again just before each edit, change only the lines you need, and leave Ruth's words as they are.\n>\n> **When to commit**\n> - When Loans or Visitors tells you a page is ready. They send the file name and the commit subject, and leave the page alone until you reply.\n> - When you finish an entry of your own.\n> - Once an hour, run `git status --short`. If a page has changes that nobody has named to you, such as Ruth's answers, ask the session that keeps it whether it is mid-entry, and commit once it says the page is ready.\n> - At the end of the day, when Loans and Visitors have sent their last message and Ruth has finished with the pages.\n>\n> **How to commit**, one page at a time, one command at a time, reading each result before the next. For the loans page:\n>\n> ```\n> git status --short\n> git diff HEAD -- loans/2027-01.md\n> git commit -m \"docs(loans): the sampler panels are back\" -- loans/2027-01.md\n> git show --stat HEAD\n> git push origin records/2027-01\n> ```\n>\n> Use the same commands for `visitors/2027-01.md` with `docs(visitors): …`, and for `repairs/2027-01.md` with `docs(repairs): …`. Always name the page after `--`; never use `git add -A`, `git add .` or `git commit -a`. Ruth's saved answers go in with the page they are on. If the diff shows a sentence of Ruth's half written, wait until it is finished.\n>\n> After the commit, send its hash to the session that asked, so that it can go on writing. If a commit or push is refused, send me the exact output. Don't pull, rebase, stash, restore, reset or force: those can change the pages while Ruth is writing in them.\n\n**Why this way**\n\nAll three work in `/srv/tillbrook/records` because Ruth reads and answers there all day; in separate worktrees, Ruth would not see the entries and the sessions would not see the answers. Three sessions sharing one folder also share one git index and one branch, so only one of them runs git, and it commits by path so that each commit holds one page. I gave that to Repairs because I expect its page to change least often, and I included the push because the branch was level with `origin` at 09:10; strike that line if you want the commits kept local."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
