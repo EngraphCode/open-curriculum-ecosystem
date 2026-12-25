@@ -61,7 +61,9 @@ refreshed. The absence of a local capture edge is the failure mode this
 rule counters.
 
 Captured observations with `Source plane: executive` are graduation
-candidates: second instance of the same drift moves the item into the
+candidates: when the decision lenses give a clear answer, and never for a
+count alone ([`one-instance-is-an-observation`](one-instance-is-an-observation.md)),
+the item moves into the
 pending-graduations register for structural amendment at the next
 consolidation, closing the loop from active-plane observation to
 executive-plane update.

@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Arming a long-running process whose output lines should wake the agent — comms watchers (comms watch), build/test streams, file-system watchers, tail-of-log surfaces: on Monitor-capable hosts arm Monitor at its longest timeout and re-arm it at each expiry, pipe-less for the comms CLI; on Codex use the relay-child composition. Never Bash run_in_background here — it delivers no notifications, so the agent must poll. A one-shot wait-until-complete is a Monitor too on Monitor-capable hosts (the owner's word of 2026-10-02), printing its exit line and ending; not for periodic checks with no stream to notify from. Failure shape: a wrong grep anchor silently swallowing every event while the watcher looks healthy."
+description: "Arming a long-running process whose output lines should wake the agent — comms watchers (comms watch), build/test streams, file-system watchers, tail-of-log surfaces: on Monitor-capable hosts arm Monitor at its longest timeout and re-arm it at each expiry, pipe-less for the comms CLI; on Codex use the relay-child composition. Never Bash run_in_background here — it notifies of no line, so the agent must poll. One exception (the owner's word of 2026-12-25): an agent that waits only for one command to end may run it as the host's own background task, where the host tells it of the end; a wait on something that changes, such as a CI run or a pull request, stays on Monitor. Not for periodic checks with no stream to notify from. Failure shape: a wrong grep anchor silently swallowing every event while the watcher looks healthy."
 trigger: tool:background-task-arm
 ---
 
@@ -12,7 +12,8 @@ host's proven incremental-notification path. On a harness with **Monitor**,
 arm it with `timeout_ms: 1800000` (30 minutes, the most it allows), re-arm it at
 each expiry, and use a line-buffered filter on the meaningful lines. On Codex, use the relay-child composition below for the canonical
 comms watcher; other stream types need their own proven notification path.
-**Do not** use Bash `run_in_background` for the same purpose.
+**Do not** use Bash `run_in_background` for the same purpose. It serves one
+other: waiting for [one command to end](#one-command-that-ends).
 
 ## The Invariant
 
@@ -24,31 +25,44 @@ the periodic-comms-check cadence rule.
 
 The owner's word (2026-09-29, verbatim): "Wherever reasonable we must use
 monitors instead of ad-hoc shell scripts in order to stay aware of events".
-It binds every wait, for all work: a wait on a pull request, a review or a
-CI run is a Monitor that emits its pass and fail lines and exits at the
-terminal state, never a scripted loop; a long command whose lines must be
-watched runs as a Monitor too. The owner's later word (2026-10-02,
-verbatim: "always use monitors, not ad-hoc shell processes") closed the
-one-shot carve-out this rule once made for a command whose only event is
-its exit: on a Monitor-capable host that wait is a Monitor too, one that
-prints its exit line and ends, so that it appears in the task list every
-pause and resume reads; on Codex and other hosts without the primitive it
-takes the host's own proven notification path named above, never a poll.
-On Codex that path is the relay, which reaches an active root turn and
-cannot start an idle one, so a one-shot wait there is the bounded
-foreground wait the Codex bootstrap below names as a requirement of Codex
-participation (not the degraded fallback, which is the case without the
-session relay), and a Codex seat confirms the relay's reach before it relies
-on the wait (a reviewer's reading, 2026-10-02). Where a script is unavoidable it sets its own paths,
-locks itself, is syntax-checked (`bash -n`), and sends its failures to the
-stream, because five scratch scripts failed silently in four days
+It binds every wait on something that changes, for all work: a wait on a pull
+request, a review or a CI run is a Monitor that emits its pass and fail lines
+and exits at the terminal state, never a scripted loop; a long command whose
+lines must be watched runs as a Monitor too. The owner's later word
+(2026-10-02, verbatim): "always use monitors, not ad-hoc shell processes". It
+stands, with the one exception below. Where a script is unavoidable it sets its
+own paths, locks itself, is syntax-checked (`bash -n`), and sends its failures
+to the stream, because five scratch scripts failed silently in four days
 (2026-09-25 to 29).
+
+### One command that ends
+
+On 2026-12-25 the owner was asked: "When an agent waits for one command to end,
+may Claude Code tell it, with no monitor?" The answer chosen was "Yes, for one
+command that ends". So an agent that waits only for one command to end, such as
+a long commit or the one merge command, may run it as the host's own background
+task, where the host itself tells the agent when it ends. The agent then reads
+the output and the exit code. It is an exception for that one case:
+
+- No script does the watching: no loop, no poll, and nothing cut loose in the
+  shell (`&`, `disown`), whose end nobody would announce.
+- A command whose lines must be watched while it runs stays on a Monitor.
+- So does a command that only waits on something else that changes, such as
+  `gh run watch`, though it ends too.
+
+On a host that announces no end, the wait takes the host's own proven
+notification path, never a poll. On Codex that path is the relay, which reaches
+an active root turn and cannot start an idle one, so a one-shot wait there is
+the bounded foreground wait the Codex bootstrap below names as a requirement of
+Codex participation (not the degraded fallback, which is the case without the
+session relay), and a Codex seat confirms the relay's reach before it relies on
+the wait (a reviewer's reading, 2026-10-02).
 
 ## Why
 
-Bash `run_in_background` writes stdout to a file and **delivers no
-notifications** — the agent must poll the file to discover new
-lines. This is wasteful (the agent burns cycles polling) and
+Bash `run_in_background` writes stdout to a file and **notifies of no
+line** — it can tell the agent only that the command has ended, so the
+agent must poll the file to discover new lines. This is wasteful (the agent burns cycles polling) and
 unreliable (the agent's next turn may not include a poll).
 
 Monitor streams each stdout line as a
@@ -113,10 +127,8 @@ pending" never fired beside a person's standing request (2026-10-02).
 
 ## When the Rule Does Not Fire
 
-- A one-shot "wait until this completes" is NOT an exception since the
-  owner's word of 2026-10-02 (above): it runs as a Monitor that prints its
-  exit line and ends, or as the host's notification path where no Monitor
-  exists.
+- A wait for one command to end, on a host that tells the agent of the end,
+  within the limits of [One command that ends](#one-command-that-ends).
 - Genuinely periodic checks (poll a remote queue at a fixed cadence,
   re-read a status file every N minutes) — Monitor cannot replace a
   poll because the source surface emits no stream. A poller that emits a
