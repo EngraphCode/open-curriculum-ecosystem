@@ -153,9 +153,9 @@ The rules above did not provide for this. By the fourth of them the change was w
 **Left out.** Words on a full plan, on giving out and taking work, on how each tier ends and on judging an older plan: no run showed a gain, or none was made. When a delivery plan goes live, and what an estimate rests on: they wait for cases of their own.
 
 **Cases 33 and 34 are of a later change,** the two words `judged_by` and `judgement` in the template of a work plan.
-Case 34 was right in none of three on the earlier template, and in all three on the new. Case 33 was right on both, one
-run each, so it guards against harm and has shown no gain. Cases 22 to 32 are in [`what-arrives/`](what-arrives/README.md),
-so the numbers go on from there. [The reading](results/2026-12-24T23-36-28Z/reading.md) gives the verdicts and their limits.
+Case 34 was right in none of three without them, and in all three with them, in two trials: [the first](results/2026-12-24T23-36-28Z/reading.md),
+and [one on the skill as rewritten since](results/2026-12-25T00-02-26Z/reading.md). Case 33 was right in every run, one each time, with the two words
+and without them, so it guards against harm and has shown no gain. Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
 
 ## The rewritten text: the rule of its decision
 
