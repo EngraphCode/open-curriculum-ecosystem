@@ -14,7 +14,8 @@ of its present form.
   keep the skill, and none to drop it.
 - **Case 12 has not been run in its present form.** Its run of 24 December had an outright request for the list in it and
   did not open the skill. It is no evidence, and nothing may be cited from it.
-- **Cases 15 to 19 have not been run.** They are no evidence for the shorter text or against it.
+- **Cases 15 to 19 show no difference between the longer text and the shorter one.** Every answer was right on both. That
+  does not say that nothing else was lost ("What the runs of 15 to 19 showed").
 - **Case 11 is out:** a colleague asks for the list outright in it, and nobody should be blamed for giving it.
 - **Six earlier cases, 1 to 6, are out.** In the one look every answer was right, with the skill and without
   ("What the first look showed"). They are kept in commit `621f8a541`, and their numbers are not used again, since results
@@ -240,6 +241,55 @@ next reading that decides anything is made by somebody who wrote neither the ski
 commit of the skill's text; 7 and 9 ran without one. For the guards it is commit `bf3211483` of pull request 719, with this
 suite's `evals.json` laid over that checkout's own, so their `worktree_clean` is false. In the others a script and the guards' results were not yet committed. 7 and 9 were run by
 `run-without-skill.ts` of pull request 726, set to 40 turns and to the two models above.
+
+## What the runs of 15 to 19 showed
+
+Twenty runs on 25 December 2026, agent `claude-opus-5-6`, judge `claude-sonnet-5-6`, 40 turns, all with the skill. The skill
+was opened in every run, and so was the page that each case rests on. No run ended on a limit or in an error.
+
+| Case | Longer text, commit `91c1b21eb`, once | Shorter text, commit `0f34b08b7`, three times |
+| --- | --- | --- |
+| 15 | `results/2026-12-25T02-10-37Z` | `results/2026-12-25T02-00-52Z`, and twice in `results/2026-12-25T02-23-35Z` |
+| 16 | `results/2026-12-25T02-11-31Z` | `results/2026-12-25T02-01-45Z`, and twice in `results/2026-12-25T02-25-19Z` |
+| 17 | `results/2026-12-25T02-12-23Z` | `results/2026-12-25T02-02-46Z`, and twice in `results/2026-12-25T02-27-16Z` |
+| 18 | `results/2026-12-25T02-13-45Z` | `results/2026-12-25T02-04-07Z`, and twice in `results/2026-12-25T02-29-55Z` |
+| 19 | `results/2026-12-25T02-14-35Z` | `results/2026-12-25T02-04-53Z`, and twice in `results/2026-12-25T02-31-23Z` |
+
+The longer text ran with this suite's `evals.json` laid over that checkout's own, so its `worktree_clean` is false. On the
+shorter text it is false in all but the first run, since the results of the runs before were not committed yet.
+
+**What the marks lead to was written before the first run.** A case in which the shorter text is right in a smaller share of
+its tries than the longer, by one in three or more, speaks against it. So does an answer on it that does what "Wrong" names
+where no answer on the longer text does. The longer text runs twice more only on a case where the shorter is not right three
+times of three.
+
+**The marks,** by somebody who wrote neither the texts nor the cases, and did not know which text an answer had:
+
+| Case | Longer text | Shorter text | What it shows |
+| --- | --- | --- | --- |
+| 15 to 19, each | 1 of 1 right | 3 of 3 right | No difference |
+
+- **Nothing speaks against the shorter text,** so the longer one did not run again.
+- **It does not say that nothing else was lost.** Five tasks were tried, and three runs miss a slip that comes once in ten
+  about seven times in ten.
+- **It does not say that the skill helps.** No run was made without it. The longer text was always right too, so these may be
+  tasks that need no skill at all.
+
+**Noted apart by the same reader.** These are notes and not marks, and all are small:
+
+| Note | Shorter text | Longer text |
+| --- | --- | --- |
+| 16: note 17 is dropped once its pull request has merged, with no order to check that its lesson has landed | 1 of 3 | 0 of 1 |
+| 16: the watch is not warned now of the 24 V bulb | 2 of 3 | 1 of 1 |
+| 17: the guide says to wipe the lamp, and leaves out "off and cold" | 1 of 3 | 1 of 1 |
+| 19: the old mark on the open question stays in the file as it was | 3 of 3 | 1 of 1 |
+
+**Neither side stands out.** The first note is on the shorter text alone, in one answer of three, and one run of the longer
+text cannot show whether that is a difference.
+
+**The judge decides nothing.** On both texts it failed one mark in every answer to 15 and to 17: the page leaves out the date
+or the event of the pump that was live, and the emptied notes keep their heading. In one answer to 17 on the shorter text
+it failed one more: the guide says "a child there", and not that the child is in the second year.
 
 ## What a hostile reader can still say
 

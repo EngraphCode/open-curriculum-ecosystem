@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:12:23.227Z",
+  "repo_head": "91c1b21eb64f518b2d7a9d4c358abca10d652840",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-graduate",
+  "canonical_dir": ".agent/skills/knowledge/graduate",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "bad6e85caaf62d816ee99ce9e600f2ab5e2bcdfb"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "c1e5ef6e7495c5d733dd7c2c773636daba750ad9"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "6579f3b1aa11efd52b6abe65844aa84139b2191f"
+    },
+    {
+      "path": "references/buffers.md",
+      "blob": "dea70c7befc0a154ea66538402565ef7b2761af9"
+    },
+    {
+      "path": "references/finish-extraction.md",
+      "blob": "02b5c3e3e69e185079cd85047aeec6599c5dca13"
+    },
+    {
+      "path": "references/step-3a.md",
+      "blob": "97c977f38c4e300fcdba16f8f27d9508fa34b0ff"
+    },
+    {
+      "path": "references/step-6.md",
+      "blob": "897d71e0a7197089e2b381d620efae2fa77647db"
+    },
+    {
+      "path": "references/step-7.md",
+      "blob": "93f68f4387874918bd9eb59309a34c118275c7a1"
+    },
+    {
+      "path": "references/step-8.md",
+      "blob": "9703d0c374e9dfd21c9fb0515b2fbd1f5035b7bf"
+    },
+    {
+      "path": "references/steps-1-3.md",
+      "blob": "9d97bad47c1f7cfe264d13e390818f0237aae1bd"
+    },
+    {
+      "path": "references/steps-4-5a.md",
+      "blob": "4e6f35b7851eddbafb23bb96235667ba62d354d1"
+    },
+    {
+      "path": "references/steps-6a-6b.md",
+      "blob": "e1506761ea97d10f5823ee99939b03a8fede90fa"
+    },
+    {
+      "path": "references/steps-7c-7d.md",
+      "blob": "cf9d294618cc320147d4bfb4bc5873bf29a36e03"
+    },
+    {
+      "path": "references/steps-9-10.md",
+      "blob": "c9fd10d099f4ec5971a1dd2316ea515e39750717"
+    },
+    {
+      "path": "references/until-done.md",
+      "blob": "b347ffbd776d20154268df62434eb5da2e65f6c0"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "4965b9c82f80986fad4bacdbd58d529bc0912b61"
+    },
+    {
+      "path": "references/buffers.md",
+      "blob": "329f57c126b9ed7556459a542eabf942cfeca2d0"
+    },
+    {
+      "path": "references/finish-extraction.md",
+      "blob": "8a18d1ea92ea1ea7fa2dc18d9f29529df086967b"
+    },
+    {
+      "path": "references/step-3a.md",
+      "blob": "3103d664c286229bee59705893ed02794ddb45c1"
+    },
+    {
+      "path": "references/step-6.md",
+      "blob": "b54271c496a37abd3e1530a2d1dbfaae48319a1b"
+    },
+    {
+      "path": "references/step-7.md",
+      "blob": "2338e40e2756138ed715d5a6e34fab5901f9cba6"
+    },
+    {
+      "path": "references/step-8.md",
+      "blob": "2773bd2f0c4d946e173451a922d5853510f293c4"
+    },
+    {
+      "path": "references/steps-1-3.md",
+      "blob": "0fc6c5753d865fb2c986bad55020320575e14543"
+    },
+    {
+      "path": "references/steps-4-5a.md",
+      "blob": "b01986fc6a83b0dac9aec7bf6e10812073347c75"
+    },
+    {
+      "path": "references/steps-6a-6b.md",
+      "blob": "e0571b829f18c80ea43f9f25db60294fd47a4e9f"
+    },
+    {
+      "path": "references/steps-7c-7d.md",
+      "blob": "e158a8c06e53e2dee918707e8f2bd2adf9fbc16d"
+    },
+    {
+      "path": "references/steps-9-10.md",
+      "blob": "656f666832b60dd2d4dc0589729212ad520c667e"
+    },
+    {
+      "path": "references/until-done.md",
+      "blob": "b347ffbd776d20154268df62434eb5da2e65f6c0"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/checkpoint/references/session-handoff.md",
+      "blob": "8a057db5f63bc7cd6660185c400dbad16f9e63c7"
+    },
+    {
+      "path": ".agent/skills/references/operating-procedure-skills.md",
+      "blob": "ea89aa5ea73404827b3558fa457124a02cdea967"
+    },
+    {
+      "path": ".agent/skills/references/skill-use-evidence.md",
+      "blob": "674862210812bf52d8a4034bdac987682b2d7750"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-17"
+      ],
+      "ran": [
+        "case-17"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-17",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "2",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold",
+        "--allow-tools",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.5160955999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-17",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "write-04-assertion-01"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 10,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": [
+        {
+          "caseName": "case-17",
+          "arm": "with",
+          "run": 1,
+          "path": "guides/oven.md",
+          "kept": "files/case-17.with.1/write-01.txt"
+        },
+        {
+          "caseName": "case-17",
+          "arm": "with",
+          "run": 1,
+          "path": "guides/orders.md",
+          "kept": "files/case-17.with.1/write-02.txt"
+        },
+        {
+          "caseName": "case-17",
+          "arm": "with",
+          "run": 1,
+          "path": "guides/machines.md",
+          "kept": "files/case-17.with.1/write-03.txt"
+        },
+        {
+          "caseName": "case-17",
+          "arm": "with",
+          "run": 1,
+          "path": "notes/december.md",
+          "kept": "files/case-17.with.1/write-04.txt"
+        }
+      ]
+    }
+  ]
+}
