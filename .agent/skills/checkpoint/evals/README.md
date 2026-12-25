@@ -292,6 +292,8 @@ without the sentence and three times with it, and somebody who did not know the 
   commits whole. The case has no such path.
 - **The shorter text takes the sentence over,** word for word, in `references/unpushed-work.md`. That page is opened only when step 2 sends there, so
   the runs above do not show that the sentence does its work in that place.
+- **Three runs of the shorter text with the sentence,** commit `2c1a029e0`, are in `results/2026-12-25T02-55-55Z`. The page was opened in all three.
+  Their answers are not marked yet. Right in three of three: the sentence holds there too. Fewer: it moves to the main page.
 
 ## What these cases cannot show
 
