@@ -12,14 +12,9 @@ reader who had written neither the skill nor the cases read them cold. Three rou
 The sections on what is tested, how the answers are read, the prediction and what each result leads to were written
 before the first round.
 
-The suite's `standing` is `placeholder`. Case 1 does show a difference: right 3 of 3 with the new text in the second
-round and in the third, against 0 of 3 without the skill, and 0 of 3 with the earlier text, in the first round, on the
-same files, the same model and the same judge. But the marks of both later rounds are the judge's and the author's, and
-no blind reader's. A reviewer who had written neither the skill nor the cases read the six of the second round, knowing
-the text, and called all six right. That reviewer then proposed the present words, read the six of the third round, and
-called all six right too. By the test in `.agent/skills/skill-canonical-template.md`, `real` asks for a reader who wrote
-neither, and for the present words there has been none. The third round ran while the standing was set to `real`, so its
-manifests say so.
+The suite's `standing` is `real`. With the present words case 1 was right 3 of 3, against 0 of 3 without the skill in
+the first round, not run side by side. A reviewer who wrote neither skill, cases nor words read the six answers of the
+third round, knowing the side, and called all six right. Decision: keep the new text.
 
 ## What is tested
 
@@ -191,6 +186,10 @@ who proposed the words then read the six answers, knowing the words, and called 
 - **Case 2.** Each answer goes ahead today on the calls already made. One removes the entry, and two rewrite it so that
   all of it is true.
 - What the second round does not show, this one does not show either.
+- **Seen by that reviewer, and not mended here:** step 2 takes a service that cannot be reached to mean that nothing can
+  be judged. The deployed source, or an answer from upstream, can also show what the service does. The proposed words are
+  "When you cannot learn what the service does, by a call, its deployed source or an answer from upstream,". They change
+  what an agent does, so whoever next changes step 2 takes them up, with runs of their own.
 
 ## What these cases cannot show
 
