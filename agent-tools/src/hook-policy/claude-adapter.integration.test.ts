@@ -36,6 +36,10 @@ function contextFor(
     primaryCheckout: { holds: () => false, defaultBranch: () => 'main' },
     closedRepositories: { names: () => new Set(), hasRemote: () => false },
     tellOnce: () => false,
+    checkoutHooks: {
+      checkoutLacking: () => undefined,
+      stagedNames: () => [],
+    },
     ...overrides,
   };
 }

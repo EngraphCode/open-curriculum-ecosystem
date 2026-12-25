@@ -1,3 +1,4 @@
+import { diskCheckoutHooks, type CheckoutHooks } from './checkout-hooks.js';
 import { closedRepositoriesOf, type ClosedRepositories } from './closed-repositories.js';
 import type { PolicyDecision } from './evaluate.js';
 import { parseHookInput, readStreamText } from './hook-input.js';
@@ -33,7 +34,8 @@ import type { RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
  * payload, the injected policy sections (which win over the snapshot), the
  * memoised snapshot accessor for un-injected sections, the prior-content
  * reader for Write payloads, the tests for a file in another repository and for one
- * that no subagent changes, the clone's primary checkout, and the repositories it closes for writes.
+ * that no subagent changes, the clone's primary checkout, the repositories it closes for writes,
+ * and the hooks of the checkouts.
  */
 export interface PolicyRouteContext {
   /** The parsed hook stdin payload. */
@@ -58,6 +60,8 @@ export interface PolicyRouteContext {
   readonly closedRepositories: ClosedRepositories;
   /** Whether the kinds that this build does not know are still to be told (a marker on disk by default). */
   readonly tellOnce: TellOnce;
+  /** Whether a checkout's hooks are installed (disk by default). */
+  readonly checkoutHooks: CheckoutHooks;
 }
 
 /**
@@ -110,6 +114,7 @@ export interface RunPreToolUseDispatchOptions {
   readonly primaryCheckout?: PrimaryCheckout;
   readonly closedRepositories?: ClosedRepositories;
   readonly tellOnce?: TellOnce;
+  readonly checkoutHooks?: CheckoutHooks;
   readonly loadSnapshot?: (policyUrl: URL) => Promise<PolicySnapshot>;
 }
 
@@ -131,6 +136,15 @@ function policyDefaults(options: RunPreToolUseDispatchOptions) {
   };
 }
 
+/** What the bash route asks about the clone and its checkouts, read from the disk where none is given. */
+function checkoutDefaults(options: RunPreToolUseDispatchOptions) {
+  return {
+    primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
+    closedRepositories: options.closedRepositories ?? closedRepositoriesOf(REPO_ROOT),
+    checkoutHooks: options.checkoutHooks ?? diskCheckoutHooks(process.env),
+  };
+}
+
 /**
  * Apply default seams so the orchestrator stays under the complexity cap.
  */
@@ -138,6 +152,7 @@ function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
   return {
     ...streamDefaults(options),
     ...policyDefaults(options),
+    ...checkoutDefaults(options),
     bashPatterns: options.bashPatterns,
     contentPatterns: options.contentPatterns,
     scopedBlocks: options.scopedBlocks,
@@ -145,8 +160,6 @@ function applyDispatchDefaults(options: RunPreToolUseDispatchOptions) {
       options.readPriorContent ?? priorContentReader(diskPriorReadEdge, REQUEST_READ_BUDGET),
     isInOtherRepository: options.isInOtherRepository ?? otherRepositoryTest(REPO_ROOT),
     findProtected: options.findProtected ?? protectedFileTest(REPO_ROOT),
-    primaryCheckout: options.primaryCheckout ?? primaryCheckoutOf(REPO_ROOT),
-    closedRepositories: options.closedRepositories ?? closedRepositoriesOf(REPO_ROOT),
   };
 }
 
@@ -226,6 +239,7 @@ export async function dispatchPreToolUse(
       primaryCheckout: seams.primaryCheckout,
       closedRepositories: seams.closedRepositories,
       tellOnce: seams.tellOnce,
+      checkoutHooks: seams.checkoutHooks,
     });
     render(decision, seams.stdout, seams.stderr);
     return { exitCode: 0 };

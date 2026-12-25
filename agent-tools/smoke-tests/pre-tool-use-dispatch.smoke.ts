@@ -1,8 +1,10 @@
-import { spawn } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+
+import { ask, fail, repoRoot } from './built-guard';
+import { hermeticGitEnv } from './hermetic-git-env';
 
 /**
  * Cold-start smoke for the built PreToolUse dispatcher artefact.
@@ -21,13 +23,14 @@ import { fileURLToPath } from 'node:url';
  *
  * Last, it asks about `gh` writes in a checkout made for it, whose own list closes a made-up
  * repository: refused there, passed anywhere else, and passed with a note once the list is malformed.
- * With a kind in that checkout's policy that the build does not know, a pass carries one note, once;
+ *
+ * And it asks about a commit and a push in a repository made with real git, whose hooks are not
+ * installed: both refused; the commit passed with a note once a file of the install is staged, or
+ * is staged under another name; and both passed once the hooks are there.
+ *
+ * With a kind in the made checkout's policy that the build does not know, a pass carries one note, once;
  * where the marker cannot be written, commands pass and are refused as before.
  */
-
-const smokeDir = fileURLToPath(new URL('.', import.meta.url));
-const repoRoot = resolve(smokeDir, '..', '..');
-const artefactPath = resolve(repoRoot, 'agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js');
 
 const BENIGN = JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'echo smoke' } });
 const PROTECTED_EDIT = {
@@ -46,55 +49,6 @@ const PROTECTED_DELETION = command('git rm AGENTS.md');
 const FOUND_EDIT = command("git grep -l old | xargs sed -i '' 's/old/new/'");
 const FREE_FOUND_EDIT = command("git grep -l old -- docs | xargs sed -i '' 's/old/new/'");
 const FREE_MOVE = command('git mv docs/a.md docs/b.md');
-
-/** Ask the built guard of a checkout about one payload; it must end cleanly in time. */
-function ask(
-  payload: string,
-  root = repoRoot,
-): Promise<{ readonly stdout: string; readonly stderr: string }> {
-  return new Promise((answer) => {
-    const child = spawn(process.execPath, [artefactPath], {
-      cwd: root,
-      // The policy judged is that checkout's, whatever session runs the smoke.
-      env: { ...process.env, CLAUDE_PROJECT_DIR: root },
-      stdio: ['pipe', 'pipe', 'pipe'],
-    });
-
-    let stdout = '';
-    let stderr = '';
-
-    const timeout = setTimeout(() => {
-      child.kill('SIGTERM');
-      fail('pre-tool-use-dispatch smoke timed out before the built artefact finished');
-    }, 10_000);
-
-    child.stdout.setEncoding('utf8');
-    child.stdout.on('data', (chunk: string) => {
-      stdout += chunk;
-    });
-
-    child.stderr.setEncoding('utf8');
-    child.stderr.on('data', (chunk: string) => {
-      stderr += chunk;
-    });
-
-    child.on('error', (error) => {
-      clearTimeout(timeout);
-      fail(`pre-tool-use-dispatch smoke could not start the built artefact: ${error.message}`);
-    });
-
-    child.on('close', (code) => {
-      clearTimeout(timeout);
-      if (code !== 0) {
-        fail(`pre-tool-use-dispatch smoke exited ${code ?? 'without a code'}\n${stderr}`);
-      }
-      answer({ stdout, stderr });
-    });
-
-    child.stdin.write(`${payload}\n`);
-    child.stdin.end();
-  });
-}
 
 /** Ask about a payload that the guard must pass: empty stdout, and its sign on stderr. */
 async function expectPass(name: string, payload: string, root = repoRoot): Promise<void> {
@@ -172,6 +126,44 @@ if (!unread.stdout.includes('could not be read') || unread.stdout.includes('perm
   fail(`pre-tool-use-dispatch smoke expected a pass with a note, got:\n${unread.stdout}`);
 }
 
+const unhooked = join(made, 'unhooked');
+const git = (...args: readonly string[]): void => {
+  execFileSync('git', ['-C', unhooked, ...args], { env: hermeticGitEnv(made), stdio: 'ignore' });
+};
+const inUnhooked = (text: string): string =>
+  JSON.stringify({ ...command(`git -C unhooked ${text}`), cwd: made });
+mkdirSync(join(unhooked, '.husky/_'), { recursive: true });
+git('init');
+git('config', 'core.hooksPath', '.husky/_');
+for (const hook of ['pre-commit', 'pre-push']) {
+  writeFileSync(join(unhooked, '.husky', hook), '');
+}
+for (const text of ['commit -m x', 'push']) {
+  const { stdout } = await ask(inUnhooked(text));
+  if (!stdout.includes('hooks-cannot-run') || !stdout.includes('unhooked')) {
+    fail(`pre-tool-use-dispatch smoke expected a refusal of an unhooked ${text}, got:\n${stdout}`);
+  }
+}
+/** Ask about a commit of what is staged, a mend of the install: a pass with a note. */
+async function expectMend(name: string): Promise<void> {
+  const { stdout } = await ask(inUnhooked('commit -m x'));
+  if (!stdout.includes('not installed') || stdout.includes('permissionDecision')) {
+    fail(`pre-tool-use-dispatch smoke expected ${name} to pass with a note, got:\n${stdout}`);
+  }
+}
+mkdirSync(join(unhooked, 'é'));
+writeFileSync(join(unhooked, 'é/package.json'), '{ "name": "made" }\n');
+git('add', 'é/package.json');
+await expectMend('a staged package.json');
+git('-c', 'user.name=smoke', '-c', 'user.email=smoke@example.com', 'commit', '-m', 'made');
+git('mv', 'é/package.json', 'é/moved.json');
+await expectMend('a package.json staged under another name');
+for (const hook of ['pre-commit', 'pre-push']) {
+  writeFileSync(join(unhooked, '.husky/_', hook), '');
+}
+await expectPass('a commit with its hooks installed', inUnhooked('commit -m x'));
+await expectPass('a push with its hooks installed', inUnhooked('push'));
+
 const policyPath = join(made, '.agent/hooks/policy.json');
 const NEWER = '"blocked_patterns": [\n{ "pattern": "<newer>", "match": "newer-kind" },';
 writeFileSync(
@@ -196,9 +188,4 @@ const judged = await ask(inMade('git stash drop'), made);
 if (!judged.stdout.includes('"permissionDecision":"deny"')) {
   fail(`pre-tool-use-dispatch smoke expected the other entries to refuse, got:\n${judged.stdout}`);
 }
-process.stdout.write('pre-tool-use-dispatch smoke OK: twelve passes and eight refusals, exit 0\n');
-
-function fail(message: string): never {
-  process.stderr.write(`${message}\n`);
-  process.exit(1);
-}
+process.stdout.write('pre-tool-use-dispatch smoke OK: sixteen passes and ten refusals, exit 0\n');

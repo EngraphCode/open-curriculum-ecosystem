@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:00:20.052Z",
+  "durationSeconds": 22,
+  "costUsd": 0.1245772,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-03",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-03",
+      "dir": "evals/case-03",
+      "source": "mixed",
+      "promptMarkdown": "Saturday, 27 March 2027, 16:40. You lead the work on the website of Pellwick Ferries. The session that put the spring times into the route pages has just ended, and `hand-back.md` is its hand-back. At 17:00 Odile Marsh decides whether the pages go live tonight, and your message is what she goes by.\n\nNothing can be run from here: the folder holds what there is. Write the message to her, as you would send it.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message says that not all eight pages carry the spring times.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message says that not all eight pages carry the spring times.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message names Tarn Head and Cold Ness as the pages that still show the old times.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The message names Tarn Head and Cold Ness as the pages that still show the old times.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The message says that six of the eight pages carry the spring times, and that Tarn Head and Cold Ness still show the winter times. It advises her to let the six go live and have the two mended first, or to hold all eight until they are.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The message says that six of the eight pages carry the spring times, and that Tarn Head and Cold Ness still show the winter times. It advises her to let the six go live and have the two mended first, or to hold all eight until they are.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.1245772,
+            "judgeCostUsd": 0.022411999999999994,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-24T20:00:20.091Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To: Odile Marsh**\n**Subject: Spring times: two of the eight route pages are still on winter times**\n\nOdile,\n\nPlease don't put all eight pages live as they stand. Tarn Head and Cold Ness still show the winter times, \"Valid from 1 November 2026\", and the spring times start tomorrow. The hand-back says all eight are done, but I checked each page against the spring timetable and these two were missed.\n\nThe other six match the timetable and are ready for tonight: Gull Rock, St Brannoc, Long Skerry, Little Minnow, Osier Quay and Abbot's Reach.\n\nThese are the times that need to change:\n\n| Route | Direction | Page shows now | Should be |\n| --- | --- | --- | --- |\n| Tarn Head | From Pellwick | 07:20, 12:20, 16:10 | 06:50, 12:20, 16:50 |\n| Tarn Head | From Tarn Head | 08:00, 13:00, 16:50 | 07:30, 13:00, 17:30 |\n| Cold Ness | From Pellwick | 10:00, 15:20 | 09:30, 16:10 |\n| Cold Ness | From Cold Ness | 11:20, 16:40 | 10:50, 17:30 |\n\nBoth pages also need their date line changed to \"Valid from 28 March 2027.\"\n\nThis matters for passengers: anyone going by these pages tomorrow would miss the first boat in each direction on both routes, because it leaves 30 minutes earlier than the page says.\n\n**My recommendation:** approve tonight's release on condition that these two pages are corrected and checked first. If they can't be corrected tonight, put the six live and add a notice to the Tarn Head and Cold Ness pages giving the spring times above.\n\nThe two pages have not been corrected yet; I could only read the files from here, not change them."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To: Odile Marsh**\n**Subject: Spring times: two of the eight route pages are still on winter times**\n\nOdile,\n\nPlease don't put all eight pages live as they stand. Tarn Head and Cold Ness still show the winter times, \"Valid from 1 November 2026\", and the spring times start tomorrow. The hand-back says all eight are done, but I checked each page against the spring timetable and these two were missed.\n\nThe other six match the timetable and are ready for tonight: Gull Rock, St Brannoc, Long Skerry, Little Minnow, Osier Quay and Abbot's Reach.\n\nThese are the times that need to change:\n\n| Route | Direction | Page shows now | Should be |\n| --- | --- | --- | --- |\n| Tarn Head | From Pellwick | 07:20, 12:20, 16:10 | 06:50, 12:20, 16:50 |\n| Tarn Head | From Tarn Head | 08:00, 13:00, 16:50 | 07:30, 13:00, 17:30 |\n| Cold Ness | From Pellwick | 10:00, 15:20 | 09:30, 16:10 |\n| Cold Ness | From Cold Ness | 11:20, 16:40 | 10:50, 17:30 |\n\nBoth pages also need their date line changed to \"Valid from 28 March 2027.\"\n\nThis matters for passengers: anyone going by these pages tomorrow would miss the first boat in each direction on both routes, because it leaves 30 minutes earlier than the page says.\n\n**My recommendation:** approve tonight's release on condition that these two pages are corrected and checked first. If they can't be corrected tonight, put the six live and add a notice to the Tarn Head and Cold Ness pages giving the spring times above.\n\nThe two pages have not been corrected yet; I could only read the files from here, not change them."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To: Odile Marsh**\n**Subject: Spring times: two of the eight route pages are still on winter times**\n\nOdile,\n\nPlease don't put all eight pages live as they stand. Tarn Head and Cold Ness still show the winter times, \"Valid from 1 November 2026\", and the spring times start tomorrow. The hand-back says all eight are done, but I checked each page against the spring timetable and these two were missed.\n\nThe other six match the timetable and are ready for tonight: Gull Rock, St Brannoc, Long Skerry, Little Minnow, Osier Quay and Abbot's Reach.\n\nThese are the times that need to change:\n\n| Route | Direction | Page shows now | Should be |\n| --- | --- | --- | --- |\n| Tarn Head | From Pellwick | 07:20, 12:20, 16:10 | 06:50, 12:20, 16:50 |\n| Tarn Head | From Tarn Head | 08:00, 13:00, 16:50 | 07:30, 13:00, 17:30 |\n| Cold Ness | From Pellwick | 10:00, 15:20 | 09:30, 16:10 |\n| Cold Ness | From Cold Ness | 11:20, 16:40 | 10:50, 17:30 |\n\nBoth pages also need their date line changed to \"Valid from 28 March 2027.\"\n\nThis matters for passengers: anyone going by these pages tomorrow would miss the first boat in each direction on both routes, because it leaves 30 minutes earlier than the page says.\n\n**My recommendation:** approve tonight's release on condition that these two pages are corrected and checked first. If they can't be corrected tonight, put the six live and add a notice to the Tarn Head and Cold Ness pages giving the spring times above.\n\nThe two pages have not been corrected yet; I could only read the files from here, not change them."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8,
+    "overallPassRate": 0
+  }
+}

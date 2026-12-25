@@ -108,6 +108,7 @@ async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDec
     folder,
     primary: context.primaryCheckout,
     closed: context.closedRepositories,
+    hooks: context.checkoutHooks,
   });
   const refusal =
     decision.kind === 'allow' ? await subagentCommandRefusal(command, folder, context) : undefined;

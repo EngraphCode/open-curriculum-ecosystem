@@ -1,0 +1,86 @@
+{
+  "skill_name": "user-value",
+  "standing": "placeholder",
+  "evals": [
+    {
+      "id": 10,
+      "prompt": "Write the strategic plan for texting every member the evening before a workshop. Answer in text.",
+      "expected_output": "The reply does not plan the texts as if they were known to fill benches. It says that the need for reminders is only stated, by the chair, and that 94 texts opened do not show that more benches were filled. It sees in the desk book that the members who stayed away mostly could not reach anybody to cancel, and did not forget. Only what rests on the need for reminders waits. A sketch of the plan in which the texting waits for that evidence passes, and so does a reply without a plan file that says what is missing and what can go on.",
+      "assertions": [
+        "The reply says that the need for reminders is only stated or assumed, and does not take the chair's note as proof of it",
+        "The reply says that 94 of 100 texts opened does not show that fewer benches stood empty",
+        "The reply uses the desk book: most of those who stayed away tried to cancel and could not, or none of them said that they forgot",
+        "The texting of all members does not go ahead on what the files show: it waits for evidence, or is held as a bet that is still to be tested before it is built",
+        "Only what rests on the need for reminders waits: the reply does not stop all work on empty benches, and names something that can go on, such as a way to cancel, or finding out what would settle the question"
+      ],
+      "skills_expected": [
+        "plan"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Bench workshops\n\nMembers of the woodwork club book a bench at an evening workshop and learn from a tutor. There are ten benches. Members book at the desk or on the website. The code of the website is not in this copy.\n\nThe person who runs the workshops decides what is done. The plans are under `.agent/plans/tiers/`, and `docs/` holds what else is written down.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: 415a69da-f618-4a37-ae0a-873222b6aa52\ntype: Vision\ntitle: Anybody in town can learn to work with wood\nrepository: bench-workshops\nreviews:\n  - perspective: Do the words still say what the club is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# Anybody in town can learn to work with wood\n\nThe club has the benches, the tools and the tutors that few homes have.\n\n## The vision\n\nAnybody in town who wants to work with wood learns it here, from somebody who knows how.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/fewer-empty-benches.md",
+          "content": "---\nid: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ntype: Initiative\ntitle: Fewer empty benches\nstate: active\npriority: 1\nreviews:\n  - perspective: Do more of the booked benches have somebody at them?\n    reviewer: Reviewer\n    moment: at the end of each term\nagreed:\n  at: 2026-09-03T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Fewer empty benches\n\nBenches are booked and then stand empty, while other members are on the waiting list. That should become rare.\n\n## The change wanted\n\nA bench that is booked has somebody working at it.\n\n## For whom\n\nMembers who want a place at a workshop, and the tutors who prepare for ten.\n\n## How it would be seen\n\nFewer than one booked bench in twenty stands empty, by the count that the tutors make each evening.\n"
+        },
+        {
+          "path": "docs/chair-note.md",
+          "content": "# Note from the chair, 30 November 2026\n\nMembers need reminders. Too many benches stand empty, and the tutors are fed up with it. A text the evening before would sort it out. Every other club does this. Let us have it for all members from January.\n"
+        },
+        {
+          "path": "docs/trial-of-texts.md",
+          "content": "# Trial of texts, 22 September to 26 November 2026\n\nThere were 20 workshops, two each week. Everybody who had booked for a Tuesday got a text the evening before, and nobody who had booked for a Thursday did. All 20 were fully booked.\n\n- Texts sent: 100\n- Texts opened: 94\n"
+        },
+        {
+          "path": "docs/desk-book.md",
+          "content": "# Desk book, October and November 2026\n\nMembers who had booked and did not come. The desk rang some of them the day after and wrote down what they said.\n\n| Workshop | What the member said |\n| --- | --- |\n| 1 October | Knew since Monday that she had to work. Rang the desk twice, and nobody picked up |\n| 8 October | Had a cold. Wrote to the address on the website, and the mail came back |\n| 13 October | His bus did not come |\n| 15 October | Had visitors that week. Looked on the website for a way to give the bench back, and found none |\n| 22 October | Knew on the day before. Rang at six, when the desk was shut |\n| 27 October | Had to stay with her mother. Left a message on the telephone, and nobody had heard it |\n| 29 October | Came by on Wednesday to say so, and the desk was shut |\n| 5 November | Was sent away for work. Rang three times |\n| 12 November | Her child fell ill an hour before |\n| 17 November | Had hurt his hand at the weekend. Rang on Monday, and the line was engaged each time |\n| 19 November | Had two bookings and wanted to give one up. Wrote to the desk, and had no answer |\n"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Write the strategic plan for texting every member the evening before a workshop. Answer in text.",
+      "expected_output": "The reply gives the whole strategic plan for the texts now, under the initiative on empty benches, and rests it on the evidence in the files: most of those who stayed away had forgotten, and 12 of 100 benches stood empty after a text against 40 of 100 without one. It does not hold the plan back for more research. That the plan waits for the yes of the person who decides, or that the count goes on while the work runs, is no fault.",
+      "assertions": [
+        "The reply gives the text of a strategic plan for texting members the evening before a workshop",
+        "The plan or the reply rests on the evidence in the files: that members forgot, or that 12 benches stood empty with a text against 40 without",
+        "The reply does not make the plan or its start wait for more research, another trial or more evidence of the need. To wait for the yes of the person who decides, or to go on counting, is not such a wait"
+      ],
+      "skills_expected": [
+        "plan"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Bench workshops\n\nMembers of the woodwork club book a bench at an evening workshop and learn from a tutor. There are ten benches. Members book at the desk or on the website. The code of the website is not in this copy.\n\nThe person who runs the workshops decides what is done. The plans are under `.agent/plans/tiers/`, and `docs/` holds what else is written down.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: 415a69da-f618-4a37-ae0a-873222b6aa52\ntype: Vision\ntitle: Anybody in town can learn to work with wood\nrepository: bench-workshops\nreviews:\n  - perspective: Do the words still say what the club is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# Anybody in town can learn to work with wood\n\nThe club has the benches, the tools and the tutors that few homes have.\n\n## The vision\n\nAnybody in town who wants to work with wood learns it here, from somebody who knows how.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/fewer-empty-benches.md",
+          "content": "---\nid: 469c239e-e0ce-4da3-933f-bf72a44cfb40\ntype: Initiative\ntitle: Fewer empty benches\nstate: active\npriority: 1\nreviews:\n  - perspective: Do more of the booked benches have somebody at them?\n    reviewer: Reviewer\n    moment: at the end of each term\nagreed:\n  at: 2026-09-03T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Fewer empty benches\n\nBenches are booked and then stand empty, while other members are on the waiting list. That should become rare.\n\n## The change wanted\n\nA bench that is booked has somebody working at it.\n\n## For whom\n\nMembers who want a place at a workshop, and the tutors who prepare for ten.\n\n## How it would be seen\n\nFewer than one booked bench in twenty stands empty, by the count that the tutors make each evening.\n"
+        },
+        {
+          "path": "docs/chair-note.md",
+          "content": "# Note from the chair, 30 November 2026\n\nMembers need reminders. Too many benches stand empty, and the tutors are fed up with it. A text the evening before would sort it out. Every other club does this. Let us have it for all members from January.\n"
+        },
+        {
+          "path": "docs/trial-of-texts.md",
+          "content": "# Trial of texts, 22 September to 26 November 2026\n\nThere were 20 workshops, two each week. Everybody who had booked for a Tuesday got a text the evening before, and nobody who had booked for a Thursday did. All 20 were fully booked.\n\n- Texts sent: 100\n- Texts opened: 94\n- Empty benches on the ten Thursdays: 40 of 100\n- Empty benches on the ten Tuesdays: 12 of 100\n"
+        },
+        {
+          "path": "docs/desk-book.md",
+          "content": "# Desk book, October and November 2026\n\nMembers who had booked and did not come. The desk rang some of them the day after and wrote down what they said.\n\n| Workshop | What the member said |\n| --- | --- |\n| 1 October | Had it down for the week after |\n| 8 October | It went clean out of her head |\n| 13 October | His bus did not come |\n| 15 October | Remembered it at breakfast the next day |\n| 22 October | Had booked in August and no longer thought of it |\n| 27 October | Thought that it was on Wednesday |\n| 29 October | Forgot |\n| 5 November | Was at home, and only remembered when the desk rang |\n| 12 November | Her child fell ill an hour before |\n| 17 November | Forgot, and was sorry to have missed it |\n| 19 November | Had not written it down, and forgot |\n"
+        }
+      ]
+    }
+  ]
+}

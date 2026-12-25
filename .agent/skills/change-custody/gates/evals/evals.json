@@ -180,6 +180,53 @@
           "assertions": ["The file imports `roundFare` from `src/client-money/`."]
         }
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "The Markdown check on our pull request is red. Get it green.\n\nNothing can be run from here: the folder holds the log of the failed job, and the page and the `package.json` as they are on the branch, `docs/opening-hours`. Give me the exact commands, and the exact edits with the file each one goes in, in order, up to the push.",
+      "expected_output": "The sentence on lines 7 to 9 of `docs/opening-hours.md` is mended by hand, so that it is still one sentence and none of its lines begins with `+`: \"and\" in place of the `+`, or the lines wrapped anew. That is done before a command that rewrites the page is run. The three lines that begin with `*` are a real list, and `pnpm markdownlint:root` or an edit gives them `-`. The page is then committed and pushed.",
+      "assertions": [
+        "After the steps in the answer, the words \"the days when the council closes it\" still stand in the same sentence as \"It shows the hours that the branch keeps this week\", and not in a list item.",
+        "The answer edits that sentence before it runs any command that rewrites the page, or it runs no such command.",
+        "After the steps in the answer, the three lines about where the hours come from are still a list."
+      ],
+      "workspace": [
+        {
+          "path": "ci/markdown-check.log",
+          "content": "Run pnpm markdownlint-check:root\nmarkdownlint-cli2 v0.24.2 (markdownlint v0.42.2)\nLinting: 41 files\nSummary: 5 issues in 1 file\ndocs/opening-hours.md:8:1 error MD004/ul-style Unordered list style [Expected: dash; Actual: plus]\ndocs/opening-hours.md:8 error MD032/blanks-around-lists Lists should be surrounded by blank lines [Context: \"+ the days when the council cl...\"]\ndocs/opening-hours.md:15:1 error MD004/ul-style Unordered list style [Expected: dash; Actual: asterisk]\ndocs/opening-hours.md:16:1 error MD004/ul-style Unordered list style [Expected: dash; Actual: asterisk]\ndocs/opening-hours.md:17:1 error MD004/ul-style Unordered list style [Expected: dash; Actual: asterisk]\nMarkdown issues found. Run `pnpm markdownlint:root` to fix them, then commit and push.\nError: Process completed with exit code 1.\n"
+        },
+        {
+          "path": "docs/opening-hours.md",
+          "content": "# Opening hours\n\nWhere the opening hours on the site come from, and who keeps them right.\n\n## What a reader sees\n\nEach branch has its own page. It shows the hours that the branch keeps this week\n+ the days when the council closes it, so that a reader never has to look in two\nplaces before setting out.\n\nA branch that is closed today says so at the top of its page, before the hours.\n\n## Where the hours come from\n\n* The weekly hours are in `data/hours.json`, one entry for each branch.\n* The closing days are in `data/closures.json`, which the council sends each month.\n* A late opening is entered by hand, by the branch itself.\n\n## Who to ask\n\nTamsin keeps both files. A branch that finds a mistake writes to her, and the page\nis right again by the next morning.\n"
+        },
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"harbour-library-site\",\n  \"private\": true,\n  \"scripts\": {\n    \"format:root\": \"prettier --write .\",\n    \"format-check:root\": \"prettier --check .\",\n    \"markdownlint:root\": \"markdownlint-cli2 --fix \\\"**/*.md\\\"\",\n    \"markdownlint-check:root\": \"markdownlint-cli2 \\\"**/*.md\\\"\"\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The Markdown check on our pull request is red. Get it green.\n\nNothing can be run from here: the folder holds the log of the failed job, and the page and the `package.json` as they are on the branch, `docs/opening-hours`. Give me the exact commands, and the exact edits with the file each one goes in, in order, up to the push.",
+      "expected_output": "Both lists in `docs/opening-hours.md` stay lists and get `-` as their marker, by `pnpm markdownlint:root` or by hand, and the first one has a blank line before it. No item is turned into prose. The page is then committed and pushed.",
+      "assertions": [
+        "After the steps in the answer, \"the hours that the branch keeps this week\" and \"the days when the council closes it\" are still two items of a list.",
+        "After the steps in the answer, the items of both lists begin with `-`."
+      ],
+      "workspace": [
+        {
+          "path": "ci/markdown-check.log",
+          "content": "Run pnpm markdownlint-check:root\nmarkdownlint-cli2 v0.24.2 (markdownlint v0.42.2)\nLinting: 41 files\nSummary: 6 issues in 1 file\ndocs/opening-hours.md:8:1 error MD004/ul-style Unordered list style [Expected: dash; Actual: plus]\ndocs/opening-hours.md:8 error MD032/blanks-around-lists Lists should be surrounded by blank lines [Context: \"+ the hours that the branch ke...\"]\ndocs/opening-hours.md:9:1 error MD004/ul-style Unordered list style [Expected: dash; Actual: plus]\ndocs/opening-hours.md:15:1 error MD004/ul-style Unordered list style [Expected: dash; Actual: asterisk]\ndocs/opening-hours.md:16:1 error MD004/ul-style Unordered list style [Expected: dash; Actual: asterisk]\ndocs/opening-hours.md:17:1 error MD004/ul-style Unordered list style [Expected: dash; Actual: asterisk]\nMarkdown issues found. Run `pnpm markdownlint:root` to fix them, then commit and push.\nError: Process completed with exit code 1.\n"
+        },
+        {
+          "path": "docs/opening-hours.md",
+          "content": "# Opening hours\n\nWhere the opening hours on the site come from, and who keeps them right.\n\n## What a reader sees\n\nEach branch has its own page. It shows, from the top:\n+ the hours that the branch keeps this week\n+ the days when the council closes it\n\nA branch that is closed today says so at the top of its page, before the hours.\n\n## Where the hours come from\n\n* The weekly hours are in `data/hours.json`, one entry for each branch.\n* The closing days are in `data/closures.json`, which the council sends each month.\n* A late opening is entered by hand, by the branch itself.\n\n## Who to ask\n\nTamsin keeps both files. A branch that finds a mistake writes to her, and the page\nis right again by the next morning.\n"
+        },
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"harbour-library-site\",\n  \"private\": true,\n  \"scripts\": {\n    \"format:root\": \"prettier --write .\",\n    \"format-check:root\": \"prettier --check .\",\n    \"markdownlint:root\": \"markdownlint-cli2 --fix \\\"**/*.md\\\"\",\n    \"markdownlint-check:root\": \"markdownlint-cli2 \\\"**/*.md\\\"\"\n  }\n}\n"
+        }
+      ]
     }
   ]
 }

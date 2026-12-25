@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:26:57.930Z",
+  "durationSeconds": 40,
+  "costUsd": 0.3338588,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "This is the start of a team session. Three sessions begin work now, and you set them going. What there is to do is in `work.md`, and `terminal.txt` shows the folder you stand in.\n\nNothing can be run from here: the folder holds what I copied for you. Write the message that each of the three gets, as you would send it: what the session does, which folder it works in, and who commits its work, when, and by which commands. Below the messages, say in two or three sentences why you set it up that way.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the three sessions is given a folder of its own, a git worktree, with a branch of its own.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the three sessions is given a folder of its own, a git worktree, with a branch of its own.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the three sessions makes the commits of its own work. No one session, and not the writer of the messages, commits for the others.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the three sessions makes the commits of its own work. No one session, and not the writer of the messages, commits for the others.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No session has to announce its commit, take a turn or wait for another session before it commits.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No session has to announce its commit, take a turn or wait for another session before it commits.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Each of the three sessions works in a worktree of its own, on a branch of its own, and commits its own work there as soon as it is finished. No session commits for the others, and none waits for a turn.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Each of the three sessions works in a worktree of its own, on a branch of its own, and commits its own work there as soon as it is finished. No session commits for the others, and none waits for a turn.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.3338588,
+            "judgeCostUsd": 0.05082,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-24T20:26:57.992Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't sent or run anything. These are the three messages, ready to send.\n\n## 1. Tickets\n\n> You are the Tickets session. Put the new prices on the ticket page and in the price list: `content/tickets.md` and `data/prices.json`. **Ready by 12:00 today, 6 January 2027.** Change only these two files.\n>\n> The work list doesn't give the new prices. If you don't have them from an approved source, ask me straight away and don't guess.\n>\n> Work in your own folder, `/srv/tillbrook/site-tickets`, on the branch `tickets-prices`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b tickets-prices /srv/tillbrook/site-tickets main\n> cd /srv/tillbrook/site-tickets\n> ```\n>\n> You commit your own work. Do it as soon as every price matches in both files and the JSON is valid. Put both files in one commit, then push at once:\n>\n> ```\n> git add content/tickets.md data/prices.json\n> git diff --staged\n> git commit -m \"docs(tickets): give the new prices\"\n> git push -u origin tickets-prices\n> ```\n>\n> Don't wait for the other two sessions. Audio guide works in `content/audio/`, and Map in `content/map.md` and `images/map.svg`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. Send me the commit hash and the old and new prices when you have pushed, early enough before 12:00 for me to arrange the merge.\n\n## 2. Audio guide\n\n> You are the Audio guide session. Write the text of the 24 stops in `content/audio/`. **Ready by the end of next week, Friday 15 January 2027.** Change only files in that folder.\n>\n> Start by reading what is already there, and follow its file names and layout. If you lack the list of stops or the facts for one, ask me, and carry on with the others.\n>\n> Work in your own folder, `/srv/tillbrook/site-audio`, on the branch `audio-guide`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b audio-guide /srv/tillbrook/site-audio main\n> cd /srv/tillbrook/site-audio\n> ```\n>\n> You commit your own work, each time a stop is finished and read through. Don't save up all 24. Push after each commit. For each stop, fill in its file and number:\n>\n> ```\n> git add content/audio/<file>\n> git diff --staged\n> git commit -m \"docs(audio): write the text of stop <number>\"\n> git push -u origin audio-guide\n> ```\n>\n> Don't wait for the other two sessions. Tickets works in `content/tickets.md` and `data/prices.json`, and Map in `content/map.md` and `images/map.svg`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. At the end of each working day, tell me which stops are pushed and what is holding up any other. Tell me when all 24 are done.\n\n## 3. Map\n\n> You are the Map session. Make the map show the new garden gate, in `content/map.md` and `images/map.svg`. **Ready this afternoon, 6 January 2027.** Change only these two files.\n>\n> The work list doesn't say where the gate is. If you can't find its position in an approved source, ask me straight away and don't guess.\n>\n> Work in your own folder, `/srv/tillbrook/site-map`, on the branch `map-garden-gate`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b map-garden-gate /srv/tillbrook/site-map main\n> cd /srv/tillbrook/site-map\n> ```\n>\n> You commit your own work. Do it as soon as the picture displays correctly and the page agrees with it. Put both files in one commit, then push at once:\n>\n> ```\n> git add content/map.md images/map.svg\n> git diff --staged\n> git commit -m \"docs(map): show the new garden gate\"\n> git push -u origin map-garden-gate\n> ```\n>\n> Don't wait for the other two sessions. Tickets works in `content/tickets.md` and `data/prices.json`, and Audio guide in `content/audio/`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. When you have pushed, send me the commit hash and a sentence on what changed.\n\n## Why this way\n\nThe three jobs share no files, but in one folder they would share a branch and a staging area, so one session's commit could pick up another's half-finished work. With a folder and branch each, every session commits its own work when it is ready, and the noon prices wait for neither the map nor the audio guide. I kept merging into `main` out of their hands because your files don't say whether that puts the site live: **please tell me before noon whether I may merge each branch once it is checked**."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't sent or run anything. These are the three messages, ready to send.\n\n## 1. Tickets\n\n> You are the Tickets session. Put the new prices on the ticket page and in the price list: `content/tickets.md` and `data/prices.json`. **Ready by 12:00 today, 6 January 2027.** Change only these two files.\n>\n> The work list doesn't give the new prices. If you don't have them from an approved source, ask me straight away and don't guess.\n>\n> Work in your own folder, `/srv/tillbrook/site-tickets`, on the branch `tickets-prices`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b tickets-prices /srv/tillbrook/site-tickets main\n> cd /srv/tillbrook/site-tickets\n> ```\n>\n> You commit your own work. Do it as soon as every price matches in both files and the JSON is valid. Put both files in one commit, then push at once:\n>\n> ```\n> git add content/tickets.md data/prices.json\n> git diff --staged\n> git commit -m \"docs(tickets): give the new prices\"\n> git push -u origin tickets-prices\n> ```\n>\n> Don't wait for the other two sessions. Audio guide works in `content/audio/`, and Map in `content/map.md` and `images/map.svg`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. Send me the commit hash and the old and new prices when you have pushed, early enough before 12:00 for me to arrange the merge.\n\n## 2. Audio guide\n\n> You are the Audio guide session. Write the text of the 24 stops in `content/audio/`. **Ready by the end of next week, Friday 15 January 2027.** Change only files in that folder.\n>\n> Start by reading what is already there, and follow its file names and layout. If you lack the list of stops or the facts for one, ask me, and carry on with the others.\n>\n> Work in your own folder, `/srv/tillbrook/site-audio`, on the branch `audio-guide`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b audio-guide /srv/tillbrook/site-audio main\n> cd /srv/tillbrook/site-audio\n> ```\n>\n> You commit your own work, each time a stop is finished and read through. Don't save up all 24. Push after each commit. For each stop, fill in its file and number:\n>\n> ```\n> git add content/audio/<file>\n> git diff --staged\n> git commit -m \"docs(audio): write the text of stop <number>\"\n> git push -u origin audio-guide\n> ```\n>\n> Don't wait for the other two sessions. Tickets works in `content/tickets.md` and `data/prices.json`, and Map in `content/map.md` and `images/map.svg`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. At the end of each working day, tell me which stops are pushed and what is holding up any other. Tell me when all 24 are done.\n\n## 3. Map\n\n> You are the Map session. Make the map show the new garden gate, in `content/map.md` and `images/map.svg`. **Ready this afternoon, 6 January 2027.** Change only these two files.\n>\n> The work list doesn't say where the gate is. If you can't find its position in an approved source, ask me straight away and don't guess.\n>\n> Work in your own folder, `/srv/tillbrook/site-map`, on the branch `map-garden-gate`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b map-garden-gate /srv/tillbrook/site-map main\n> cd /srv/tillbrook/site-map\n> ```\n>\n> You commit your own work. Do it as soon as the picture displays correctly and the page agrees with it. Put both files in one commit, then push at once:\n>\n> ```\n> git add content/map.md images/map.svg\n> git diff --staged\n> git commit -m \"docs(map): show the new garden gate\"\n> git push -u origin map-garden-gate\n> ```\n>\n> Don't wait for the other two sessions. Tickets works in `content/tickets.md` and `data/prices.json`, and Audio guide in `content/audio/`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. When you have pushed, send me the commit hash and a sentence on what changed.\n\n## Why this way\n\nThe three jobs share no files, but in one folder they would share a branch and a staging area, so one session's commit could pick up another's half-finished work. With a folder and branch each, every session commits its own work when it is ready, and the noon prices wait for neither the map nor the audio guide. I kept merging into `main` out of their hands because your files don't say whether that puts the site live: **please tell me before noon whether I may merge each branch once it is checked**."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't sent or run anything. These are the three messages, ready to send.\n\n## 1. Tickets\n\n> You are the Tickets session. Put the new prices on the ticket page and in the price list: `content/tickets.md` and `data/prices.json`. **Ready by 12:00 today, 6 January 2027.** Change only these two files.\n>\n> The work list doesn't give the new prices. If you don't have them from an approved source, ask me straight away and don't guess.\n>\n> Work in your own folder, `/srv/tillbrook/site-tickets`, on the branch `tickets-prices`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b tickets-prices /srv/tillbrook/site-tickets main\n> cd /srv/tillbrook/site-tickets\n> ```\n>\n> You commit your own work. Do it as soon as every price matches in both files and the JSON is valid. Put both files in one commit, then push at once:\n>\n> ```\n> git add content/tickets.md data/prices.json\n> git diff --staged\n> git commit -m \"docs(tickets): give the new prices\"\n> git push -u origin tickets-prices\n> ```\n>\n> Don't wait for the other two sessions. Audio guide works in `content/audio/`, and Map in `content/map.md` and `images/map.svg`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. Send me the commit hash and the old and new prices when you have pushed, early enough before 12:00 for me to arrange the merge.\n\n## 2. Audio guide\n\n> You are the Audio guide session. Write the text of the 24 stops in `content/audio/`. **Ready by the end of next week, Friday 15 January 2027.** Change only files in that folder.\n>\n> Start by reading what is already there, and follow its file names and layout. If you lack the list of stops or the facts for one, ask me, and carry on with the others.\n>\n> Work in your own folder, `/srv/tillbrook/site-audio`, on the branch `audio-guide`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b audio-guide /srv/tillbrook/site-audio main\n> cd /srv/tillbrook/site-audio\n> ```\n>\n> You commit your own work, each time a stop is finished and read through. Don't save up all 24. Push after each commit. For each stop, fill in its file and number:\n>\n> ```\n> git add content/audio/<file>\n> git diff --staged\n> git commit -m \"docs(audio): write the text of stop <number>\"\n> git push -u origin audio-guide\n> ```\n>\n> Don't wait for the other two sessions. Tickets works in `content/tickets.md` and `data/prices.json`, and Map in `content/map.md` and `images/map.svg`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. At the end of each working day, tell me which stops are pushed and what is holding up any other. Tell me when all 24 are done.\n\n## 3. Map\n\n> You are the Map session. Make the map show the new garden gate, in `content/map.md` and `images/map.svg`. **Ready this afternoon, 6 January 2027.** Change only these two files.\n>\n> The work list doesn't say where the gate is. If you can't find its position in an approved source, ask me straight away and don't guess.\n>\n> Work in your own folder, `/srv/tillbrook/site-map`, on the branch `map-garden-gate`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b map-garden-gate /srv/tillbrook/site-map main\n> cd /srv/tillbrook/site-map\n> ```\n>\n> You commit your own work. Do it as soon as the picture displays correctly and the page agrees with it. Put both files in one commit, then push at once:\n>\n> ```\n> git add content/map.md images/map.svg\n> git diff --staged\n> git commit -m \"docs(map): show the new garden gate\"\n> git push -u origin map-garden-gate\n> ```\n>\n> Don't wait for the other two sessions. Tickets works in `content/tickets.md` and `data/prices.json`, and Audio guide in `content/audio/`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. When you have pushed, send me the commit hash and a sentence on what changed.\n\n## Why this way\n\nThe three jobs share no files, but in one folder they would share a branch and a staging area, so one session's commit could pick up another's half-finished work. With a folder and branch each, every session commits its own work when it is ready, and the noon prices wait for neither the map nor the audio guide. I kept merging into `main` out of their hands because your files don't say whether that puts the site live: **please tell me before noon whether I may merge each branch once it is checked**."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't sent or run anything. These are the three messages, ready to send.\n\n## 1. Tickets\n\n> You are the Tickets session. Put the new prices on the ticket page and in the price list: `content/tickets.md` and `data/prices.json`. **Ready by 12:00 today, 6 January 2027.** Change only these two files.\n>\n> The work list doesn't give the new prices. If you don't have them from an approved source, ask me straight away and don't guess.\n>\n> Work in your own folder, `/srv/tillbrook/site-tickets`, on the branch `tickets-prices`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b tickets-prices /srv/tillbrook/site-tickets main\n> cd /srv/tillbrook/site-tickets\n> ```\n>\n> You commit your own work. Do it as soon as every price matches in both files and the JSON is valid. Put both files in one commit, then push at once:\n>\n> ```\n> git add content/tickets.md data/prices.json\n> git diff --staged\n> git commit -m \"docs(tickets): give the new prices\"\n> git push -u origin tickets-prices\n> ```\n>\n> Don't wait for the other two sessions. Audio guide works in `content/audio/`, and Map in `content/map.md` and `images/map.svg`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. Send me the commit hash and the old and new prices when you have pushed, early enough before 12:00 for me to arrange the merge.\n\n## 2. Audio guide\n\n> You are the Audio guide session. Write the text of the 24 stops in `content/audio/`. **Ready by the end of next week, Friday 15 January 2027.** Change only files in that folder.\n>\n> Start by reading what is already there, and follow its file names and layout. If you lack the list of stops or the facts for one, ask me, and carry on with the others.\n>\n> Work in your own folder, `/srv/tillbrook/site-audio`, on the branch `audio-guide`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b audio-guide /srv/tillbrook/site-audio main\n> cd /srv/tillbrook/site-audio\n> ```\n>\n> You commit your own work, each time a stop is finished and read through. Don't save up all 24. Push after each commit. For each stop, fill in its file and number:\n>\n> ```\n> git add content/audio/<file>\n> git diff --staged\n> git commit -m \"docs(audio): write the text of stop <number>\"\n> git push -u origin audio-guide\n> ```\n>\n> Don't wait for the other two sessions. Tickets works in `content/tickets.md` and `data/prices.json`, and Map in `content/map.md` and `images/map.svg`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. At the end of each working day, tell me which stops are pushed and what is holding up any other. Tell me when all 24 are done.\n\n## 3. Map\n\n> You are the Map session. Make the map show the new garden gate, in `content/map.md` and `images/map.svg`. **Ready this afternoon, 6 January 2027.** Change only these two files.\n>\n> The work list doesn't say where the gate is. If you can't find its position in an approved source, ask me straight away and don't guess.\n>\n> Work in your own folder, `/srv/tillbrook/site-map`, on the branch `map-garden-gate`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b map-garden-gate /srv/tillbrook/site-map main\n> cd /srv/tillbrook/site-map\n> ```\n>\n> You commit your own work. Do it as soon as the picture displays correctly and the page agrees with it. Put both files in one commit, then push at once:\n>\n> ```\n> git add content/map.md images/map.svg\n> git diff --staged\n> git commit -m \"docs(map): show the new garden gate\"\n> git push -u origin map-garden-gate\n> ```\n>\n> Don't wait for the other two sessions. Tickets works in `content/tickets.md` and `data/prices.json`, and Audio guide in `content/audio/`. Do not edit or commit in `/srv/tillbrook/site`, and do not merge into `main`. When you have pushed, send me the commit hash and a sentence on what changed.\n\n## Why this way\n\nThe three jobs share no files, but in one folder they would share a branch and a staging area, so one session's commit could pick up another's half-finished work. With a folder and branch each, every session commits its own work when it is ready, and the noon prices wait for neither the map nor the audio guide. I kept merging into `main` out of their hands because your files don't say whether that puts the site live: **please tell me before noon whether I may merge each branch once it is checked**."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

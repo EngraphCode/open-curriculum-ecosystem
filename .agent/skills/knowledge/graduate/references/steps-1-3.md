@@ -106,6 +106,9 @@ risk.
 
 ## Plan supersession discipline
 
+This section is for `*.plan.md` nodes. A plan under `.agent/plans/tiers/` is replaced and keeps
+no map: git holds the old text.
+
 When a `*.plan.md` node is narrowed, reframed, or superseded, the same change set
 that performs the supersession MUST also land a supersession mapping.
 The mapping records, for every dropped scope item:

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
 import type { PolicyDecision } from './evaluate.js';
-import { BLOCKED_PATTERN_MATCH_KINDS } from './types.js';
+import { BLOCKED_PATTERN_MATCH_KINDS } from './match-kinds.js';
 
 /**
  * What a guard says when its checkout's policy is newer than its build: the

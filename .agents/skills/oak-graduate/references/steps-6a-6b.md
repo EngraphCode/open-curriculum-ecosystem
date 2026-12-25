@@ -52,7 +52,7 @@ the next "since last marker" pass starts. The report records:
 
     Findings then route through the ordinary destinations: `distilled.md`, the
     pending-graduations register, role templates, checks, code, ADRs, PDRs (including
-    `pdr_kind: pattern` for ecosystem-agnostic abstractions), rules, skills,
+    `pdr_kind: pattern` for ecosystem-agnostic abstractions), skills,
     or permanent docs. Source archived field notes are evidence; do not rewrite
     them.
 6b. **Archive finished continuity history (graduate, then archive).** For each

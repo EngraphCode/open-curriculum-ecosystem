@@ -35,7 +35,7 @@ Those authorities define the pair: `session-handoff` captures at session
 close, while `graduate` distils, graduates, and enforces only when
 cross-session convergence is due.
 
-This is the deep convergence pass. It is **not** the default end-of-session flow.
+This deep convergence pass is **not** the default end-of-session flow.
 
 No role is needed to run it. The seat that runs a session's `checkpoint` runs
 `graduate` when that checkpoint's consolidation gate fires: the seat itself in a
@@ -61,14 +61,15 @@ Never chase fitness functions, they are a signal, not a goal. Caring for underst
 
 ## Trigger Checklist
 
-Run `graduate` when one or more of these is true:
+Run it when one or more of these is true:
 
 - a plan or milestone has closed
 - settled doctrine or design rationale exists only in ephemeral artefacts
 - practice-box incoming needs processing
 - field notes, distilled, pattern, or fitness pressure now needs convergence work
-- repeated surprises or corrections suggest a new rule or ADR, a governance change, or
-  a change to a skill, role template, check or code
+- repeated surprises or corrections suggest a change to a skill, role template, check or code, an
+  ADR, or a governance change. They never suggest a new rule: `author-skills` says where such a
+  requirement goes
 - `.agent/memory/operational/open-questions.md` has more than ten open entries
   or the owner asks for unresolved questions to be drained
 - a repeated pattern spans multiple field-notes rotations, the owner requests
@@ -85,7 +86,7 @@ Run `graduate` when one or more of these is true:
 
 The goal of every mode is that knowledge and understanding **exist where they do
 the most good — read at the moment they change a decision.** "Correctly homing
-insight" is placing each piece where it has the most impact: the rule that fires at
+insight" is placing each piece where it has the most impact: the skill open at
 the action moment, the portable PDR that travels, the top of the surface the next
 worker opens. **Thresholds are never what we care about.** Fitness results, line and
 character counts, and buffer sizes are at most a crude, partial noticer that some
@@ -97,7 +98,7 @@ change fall out as a side effect. Completion evidence is knowledge-in-its-
 highest-impact-home plus truthful closeout, never a softer fitness report.
 
 Start every invocation by declaring one mode. The mode fixes the default scope,
-completion criteria, and closeout evidence for the pass.
+completion criteria, and closeout evidence.
 
 - **`session-completion`** - the bounded pass at a session's close. This is the
   mode when a `checkpoint`'s consolidation gate sends the seat here, when the
@@ -189,7 +190,7 @@ target or limit are:
 2. **Thoughtful, holistic promotion of mature concepts and knowledge**
    out of the file to a permanent home — apply the step 7a/7b
    graduation criteria to entries that are stable and have a natural
-   permanent destination (ADR, PDR, governance doc, principles, rule,
+   permanent destination (ADR, PDR, governance doc, principles, skill,
    README, TSDoc). Promotion is substance-led, not space-led.
 
 **What is NEVER valid**:
@@ -209,7 +210,7 @@ pull requests, not by withholding a lesson (2026-10-01).
 
 ## Where the rest is
 
-The rows are in step order. Read the file for the step you are at, in full, before acting there.
+The rows are in step order. Read the file for your step in full before acting there.
 
 | Read | When |
 | --- | --- |
@@ -219,7 +220,7 @@ The rows are in step order. Read the file for the step you are at, in full, befo
 | [`references/steps-4-5a.md`](../../../.agent/skills/knowledge/graduate/references/steps-4-5a.md) | At steps 4 to 5a: the experience audit, reusable lessons, skills read against their use |
 | [`references/step-6.md`](../../../.agent/skills/knowledge/graduate/references/step-6.md) | At step 6, when the field notes pass about 500 lines, before extracting or moving them. With `buffers.md` |
 | [`references/steps-6a-6b.md`](../../../.agent/skills/knowledge/graduate/references/steps-6a-6b.md) | At step 6a, when historical synthesis is triggered; at 6b, when a continuity surface carries finished history. With `buffers.md` |
-| [`references/step-7.md`](../../../.agent/skills/knowledge/graduate/references/step-7.md) | At step 7 (7a, 7b, 7b.1 the open-questions register), before an entry is graduated, deferred or left. Before writing or amending a rule or skill |
+| [`references/step-7.md`](../../../.agent/skills/knowledge/graduate/references/step-7.md) | At step 7 (7a, 7b, 7b.1 the open-questions register), before an entry is graduated, deferred or left. Before amending a rule, or writing or amending a skill |
 | [`references/steps-7c-7d.md`](../../../.agent/skills/knowledge/graduate/references/steps-7c-7d.md) | At steps 7c and 7d: the thread-register and collaboration-state audits |
 | [`references/step-8.md`](../../../.agent/skills/knowledge/graduate/references/step-8.md) | At step 8, before any amendment to the Practice Core or a PDR |
 | [`references/steps-9-10.md`](../../../.agent/skills/knowledge/graduate/references/steps-9-10.md) | At step 9, when a file is soft, hard or critical or pressure remains after processing; at closure; at step 10, the practice exchange |

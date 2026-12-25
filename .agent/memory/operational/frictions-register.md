@@ -1951,10 +1951,12 @@ commit SHA and the closing plan reference.
   hook-materialisation (hooksPath resolves + `_` shims present) so a hookless
   working copy cannot read green; (c) CI remains the backstop but is not the
   cure — the contract is local-gates-bind.
-- **Status**: open. Cure (a) is a step of `set-up-worktree-lane` (its `.husky/_` check). Cure
-  (b), a recomputing check on the commit and push path, does not exist in agent-tools (no
-  `hooksPath` reader found; read 2026-10-01); it covers git's own HEAD, objects and refs tests
-  as well.
+- **Status**: cured. Cure (a) is a step of `set-up-worktree-lane` (its `.husky/_` check). Cure
+  (b) is the Bash guard's kind `hooks-cannot-run` (`.agent/hooks/README.md`): it reads the hooks
+  of the checkout at a `git commit`, `merge`, `cherry-pick`, `revert` and `push` that an agent
+  runs, and refuses the command where they are not installed. After an install with
+  `--ignore-scripts`, a plain `pnpm install` finds the packages up to date and leaves the hooks
+  out (pnpm 12.17.0); `pnpm --dir <path> prepare` installs them.
 
 ### F-148 — a suspended session's heartbeat Monitor keeps emitting: false liveness from an autonomous emitter
 
