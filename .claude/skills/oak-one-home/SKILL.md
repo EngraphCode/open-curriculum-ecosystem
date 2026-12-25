@@ -45,7 +45,8 @@ holds the history.
    - _conduct written to cure one mistake_;
    - _a copy_: a mirror, a generated file, a line that restates another;
    - _a limit that prevents harm_, or a fact an agent cannot work out.
-3. **Give each kind its verdict.** A statement has one of three ends: it
+3. **Give each kind its verdict.** Except for a quotation that no record
+   holds (below), a statement has one of three ends: it
    is deleted, it moves as a plain line to its home, or it is written as
    an observation in the field notes. Deletion is the default, and the
    burden is on keeping.
@@ -55,6 +56,10 @@ holds the history.
    - A reading of someone's words goes. It is a generalisation a session
      made, and it replaces judgement with obedience. A rule worth keeping
      stands in its own words, without the quotation.
+     Before a quotation of the human engineer leaves a text, name in the
+     verdict the live record that holds it whole, with its date where
+     known. If there is none, leave it where it is and say so: it may be
+     private, so do not copy it.
    - Conduct that cures one mistake goes from this file. Where a rule
      already covered the mistake, the fault is that it did not fire, and
      a second rule does not mend that. Where none did, the mistake is one
@@ -72,7 +77,8 @@ holds the history.
    whole and what was not. A large file is not a reason to keep it, and
    neither is the effort that went into it or the number of files that
    cite it.
-5. **Make one change**: delete the file whole, move the few lines, write
+5. **Make one change**: delete the file whole (but for a quotation that
+   step 3 leaves where it is), move the few lines, write
    the observations, and mend every live file that pointed to it so that
    each reads as though the file had never been there. A dated
    record keeps its words. The link check skips `archive/` and
