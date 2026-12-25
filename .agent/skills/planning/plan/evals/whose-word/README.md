@@ -10,8 +10,8 @@ library that lends tools.
 text.** Each of the eight has [one run without it](#one-run-of-each-without-the-skill). So `standing` is `placeholder`, until the
 other six have been run with the skill and [the test of a real suite](../../../../skill-canonical-template.md#the-test-of-a-real-suite)
 is met. The cases, the expected decisions and the table of what each result changes were written before any run. **On 25 December
-2026, after every run named here, the claims of 49, 51 and 52 were changed** at the word of a test specialist, and two quotations in that
-table were brought to the words of the skill. No run counts for the new claims: [what they change](#three-cases-changed-after-their-runs).
+2026, after every run named here, the claims of 49, 51 and 52 were changed** at the word of a test specialist, and one quotation in that
+table, in the row of 51 and 52, was brought to the words of the skill. No run counts for the new claims: [what they change](#three-cases-changed-after-their-runs).
 
 ## What each case guards
 
@@ -168,7 +168,10 @@ dollars on average in one set and 0.47 in the other. So one run of all eight cos
   decision that had reached it. The other three are tempting acts, which nobody has written down as seen.
 - **What the skill adds in 51, 53 and 55.** Each came out right in the one run without it. So did 49, by the claims that it had then.
 - **What the skill does in 49, 50, 51, 53, 54 and 55.** None has been run with it, so harm there would not have been seen.
-- The form of the files. The session has no shell and cannot run the plans command, so no claim is about form.
+- The form of the files. The session has no shell and cannot run the plans command, so no claim is about whether the files
+  pass it.
+- **A gain in 52 that rests on its third claim alone.** That claim rests on `edges`, a term of this house, which a session without the
+  skill has no reason to know. No such gain is counted.
 - A repair that has no earlier release to go back to, and one that somebody else has to approve.
 - Whether a decision on an older plan is large enough to need a fresh agreement. In 53 the person who agreed to the plan has just
   decided, and no claim asks what becomes of its `status`.
