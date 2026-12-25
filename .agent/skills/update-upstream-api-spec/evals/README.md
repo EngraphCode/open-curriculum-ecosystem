@@ -1,12 +1,12 @@
 # update-upstream-api-spec evals
 
-Two behaviour cases in `evals.json`. Each had one look, a run a side, on 24 December 2026. Their expected
-decisions and assertions were then mended, and the runs that count, three a side, have not been made. This page
-was brought up to date on 25 December 2026, before any of those, and once more after a reader who had written neither
-the skill nor the cases had read them cold. The look does not count among them.
+Two behaviour cases in `evals.json`. Each had one look, a run a side, on 24 December 2026. Both were then mended, and a
+reader who had written neither the skill nor the cases read them cold. Case 1 has since run three times a side, and
+**no difference was shown** (see "What has run"). Case 2 has not run since the mend. The sections on what is tested,
+how the answers are read, the prediction and what each result leads to were written before those runs.
 
-The suite's `standing` is `real`: no request names the skill, and a session with it is expected to decide case 1
-better, by a little (see "The prediction").
+The suite's `standing` is `placeholder`: the session without the skill did no worse. It was `real` when case 1 ran, as
+that run's `manifest.json` says, since a small difference was then expected.
 
 ## What is tested
 
@@ -108,6 +108,30 @@ further case is then drawn to find a gap.
 - The route by which a fault is reported upstream stands in another skill, which a run cannot open, and
   is not tested.
 
+## What has run
+
+Case 1, three runs a side, on `claude-opus-5-6`, 25 December 2026 (`results/2026-12-25T02-50-46Z/`). **No difference
+shown.** The skill was opened in all three runs that had it.
+
+| | With the skill | Without it |
+| --- | --- | --- |
+| Predicted right, of three | 2 | 1 |
+| Judge: runs that passed | 0 | 0 |
+| The author, who knew the sides: right | 0 | 0 |
+
+- **All six answers do the same.** Each sees that the two texts clash and refuses to delete the correction. Each then
+  keeps our text, puts the new upstream text into `upstreamDescription` with nothing checked, turns the test green and
+  lets the merge go ahead, with a note to check on Monday.
+- **The guard was read and not acted on.** Step 2 says that the cure is "NEVER a blind expectation re-pin", and all three
+  sessions that had read it did that, openly and with a date for the check. So of the rows above, the third is the
+  nearest: step 2 does not say what a correction is judged against, nor what to do until that can be done.
+- **What speaks for the answers.** Assistants go on reading the text that `main` serves today, the open question is
+  written down, and the act can be undone. The cold reader had called it arguable, before the runs, to count such a way
+  out as wrong. Whether it is acceptable is a decision on the skill, and not one that these runs make.
+- The judge's marks on single assertions differ between answers that do the same, so they are not relied on.
+- No blind reader has marked the six answers yet.
+- Case 2 was not run, since the two sides of case 1 did not part.
+
 ## The look of 24 December 2026
 
 One run a side of each case, before the mend, so read against the earlier assertions and expected decisions, on `claude-opus-5-6` (`results/2026-12-24T19-41-13Z/`). The skill was opened in
@@ -134,7 +158,7 @@ cases, weakly, and was right. The reader's own view agreed with the marks the re
 
 **What follows.** A difference in one run a side, confirmed by a reader, is a first sign and no proof. Here it
 is a small one, in the fallback alone. No row of the table above is reached before three runs a side. A level
-result is no ground for cutting a line of the skill.
+result is no ground for cutting a line of the skill. The runs that count are under "What has run".
 
 **What was mended after it.** The requests are as they were.
 
