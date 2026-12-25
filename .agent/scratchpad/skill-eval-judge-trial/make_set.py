@@ -41,7 +41,7 @@ SOURCES = [
 ]
 NEGATIVE = re.compile(r"\b(no|not|nor|never|nothing|none|neither|nobody|without)\b", re.IGNORECASE)
 
-READER = """# Half {half}: does each answer meet each claim?
+READER = """# {title}: does each answer meet each claim?
 
 For a reader who has seen no mark of these answers. Open no other file of this trial, and no result folder, before
 every pair is marked.
@@ -125,17 +125,26 @@ def fence(text):
     return f"{bar}text\n{text}\n{bar}"
 
 
-def reader_page(half, answers):
-    members = sorted((a for a in answers if a["half"] == half), key=lambda a: a["id"])
-    parts, seen = [READER.format(half=half)], []
-    for answer in members:
-        if answer["prompt"] not in seen:
-            seen.append(answer["prompt"])
-            parts.append(f"## Request {half}-{len(seen)}\n\n{fence(answer['prompt'])}\n")
+def reader_page(head, label, members):
+    """The request, claims and answers; a new heading wherever the request or its claims differ, since twins can share a request."""
+    parts, shown, number = [head], None, 0
+    for answer in sorted(members, key=lambda a: a["id"]):
+        if shown != (answer["prompt"], answer["claims"]):
+            shown = (answer["prompt"], answer["claims"])
+            number += 1
+            parts.append(f"## Request {label}-{number}\n\n{fence(answer['prompt'])}\n")
             claims = "\n".join(f"- **{key[-2:]}:** {fence_free(text)}" for key, text in answer["claims"].items())
-            parts.append(f"### Claims on request {half}-{len(seen)}\n\n{claims}\n")
+            parts.append(f"### Claims on request {label}-{number}\n\n{claims}\n")
         parts.append(f"### Answer {answer['id']}\n\n{fence(answer['answer'])}\n")
     return "\n".join(parts)
+
+
+def wrongly_shown(answers):
+    """Answers that the first form of the pages, one heading for each request, showed the claims of another case."""
+    first = {}
+    for answer in sorted(answers, key=lambda a: a["id"]):
+        first.setdefault((answer["half"], answer["prompt"]), answer["claims"])
+    return [a for a in answers if a["claims"] != first[(a["half"], a["prompt"])]]
 
 
 def fence_free(text):
@@ -159,7 +168,11 @@ def main():
     name(answers)
     out.mkdir(parents=True, exist_ok=True)
     for half in "AB":
-        (out / f"half-{half.lower()}.md").write_text(reader_page(half, answers))
+        (out / f"half-{half.lower()}.md").write_text(
+            reader_page(READER.format(title=f"Half {half}"), half, [a for a in answers if a["half"] == half]))
+    again = wrongly_shown(answers)
+    (out / "reader-second-look.md").write_text(reader_page(READER.format(title="Second look"), "S", again))
+    print("wrongly shown at first:", [(a["id"], a["case"]) for a in again])
     apart = {a["id"]: {k: a[k] for k in ("commit", "folder", "case", "arm", "run", "reader", "reader_page", "kept_judge", "kept_votes")}
              for a in sorted(answers, key=lambda a: a["id"])}
     (out / "kept-marks.json").write_text(json.dumps(apart, indent=2) + "\n")

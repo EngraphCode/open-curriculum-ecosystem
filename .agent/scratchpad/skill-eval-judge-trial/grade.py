@@ -3,7 +3,7 @@
 usage: python3 grade.py <repository root> <A|B> <candidate> <empty work folder> <output .json> <most dollars>
 
 The runner writes each kept answer to a file, runs a short session that carries no skill, and has its `llm`
-graders judge the file. The output holds the votes and the price, and no truth: `score.py` lays them beside it.
+graders judge the file. The runner reads its ceiling only before it launches a case, so a run can go over it. The output holds the votes and the price, and no truth: `score.py` lays them beside it.
 """
 
 import json
@@ -109,7 +109,7 @@ def main():
         short += [f"{case['name']} {name}" for name in expected[case["name"].upper()] if len(got.get(name) or []) != 3]
     kept = {"half": half, "candidate": candidate, "judge": CANDIDATES[candidate], "runner": data["claudeVersion"], "started_at": data["startedAt"],
             "partial": data["partial"], "cost_usd": data["costUsd"], "judge_cost_usd": judge_cost,
-            "judged": sum(len(names) for names in expected.values()), "votes": votes}
+            "judged": sum(len(three or []) == 3 for got in votes.values() for three in got.values()), "votes": votes}
     Path(out).write_text(json.dumps(kept, indent=1, sort_keys=True) + "\n")
     print(f"{candidate} {half}: runner exit {run.returncode}, partial {data['partial']}, total ${data['costUsd']:.4f}, judge ${judge_cost:.4f}, "
           f"judged {kept['judged']}, answers {len(votes)} of {len(expected)}, without three votes: {short}")

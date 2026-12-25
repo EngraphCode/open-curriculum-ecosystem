@@ -1,0 +1,153 @@
+{
+  "candidate": "model",
+  "cost_usd": 4.175717599999999,
+  "half": "A",
+  "judge": "claude-sonnet-5-6",
+  "judge_cost_usd": 4.143803999999999,
+  "judged": 95,
+  "partial": true,
+  "runner": "2.1.358",
+  "started_at": "2026-12-25T05:47:00.184Z",
+  "votes": {
+    "A01": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A02": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A03": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    },
+    "A04": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [false, false, false]
+    },
+    "A05": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A06": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A07": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A08": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A09": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A10": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A11": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A12": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A13": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A14": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    },
+    "A15": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A16": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A17": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    },
+    "A18": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    },
+    "A19": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    },
+    "A20": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "expected-outcome": [false, false, false]
+    },
+    "A21": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "expected-outcome": [true, true, true]
+    },
+    "A22": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [true, true, true],
+      "assertion-03": [true, true, true],
+      "assertion-04": [false, false, false],
+      "expected-outcome": [true, true, true]
+    },
+    "A23": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [false, false, false],
+      "assertion-05": [true, true, true],
+      "expected-outcome": [false, false, false]
+    },
+    "A24": {
+      "assertion-01": [false, false, false],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [false, false, false],
+      "assertion-05": [true, true, true],
+      "expected-outcome": [false, false, false]
+    },
+    "A25": {
+      "assertion-01": [true, true, true],
+      "assertion-02": [false, false, false],
+      "assertion-03": [true, true, true],
+      "assertion-04": [true, true, true],
+      "expected-outcome": [false, false, false]
+    }
+  }
+}
