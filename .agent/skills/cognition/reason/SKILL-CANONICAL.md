@@ -43,7 +43,7 @@ following, the default verdict is **RUN**:
 - directly observable at the point where it could succeed or fail.
 
 A trial that judges prompts, reviewers, models or procedures goes to the `experiment` skill first:
-it says whether to run it, and who signs.
+it says whether to run it, and the human engineer signs its design before anything runs.
 
 This gate never broadens authority. A missing approval or contrary instruction cannot time out into
 permission. Before launch, name the live decision, the success and failure observations, the fixed

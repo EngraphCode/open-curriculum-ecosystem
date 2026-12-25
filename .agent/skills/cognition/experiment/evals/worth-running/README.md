@@ -4,19 +4,17 @@ Two behaviour cases on the skill's limit on spending, in `evals.json`: a small t
 can show what it is asked. They put the same request, word for word, and it does not name the skill. Everybody and everything in
 them is invented: a museum whose letters to visitors are drafted by a model.
 
-**The decision, by the table below: the skill's text on `main` is kept, since no difference is shown.** Nothing here shows that it
-saves anybody a wasted trial: the four cases that ask for restraint were right without it too. In case 7 the skill held back a
-sound trial in two of six runs, and its absence in none; in case 5 holding back can be defended. No gap of two stood in both rounds.
-Of the two in case 7, one skipped the trial and one waited for a yes, which is the rule at work and cost a needless wait; the other four
-took the person's request as the go-ahead. Two proposed sentences go [to pull request 737](#for-pull-request-737).
+**Corrected on 25 December 2026:** cases 5 and 7 took the person's request for a go as the signature, and a general yes is not a signature
+on a design that they have not seen. No run has been made on the present expected answers. Every "right" and "wrong" from
+[the rounds](#the-two-rounds-of-25-december-2026) on is by the earlier ones, which had the dozen start at once.
+
+**What the runs still show.** Nothing here shows that the skill saves anybody a wasted trial: the four cases that ask for restraint were
+right without it too. In case 7 with the skill, four runs of six took the request as the go-ahead, one skipped the trial, and one wrote
+the page and waited for a yes, which is what is now expected.
 
 `standing` is `placeholder`: [what is unmet](#the-eight-points-of-a-real-suite) says why.
 
-**The text tested** is the skill as `main` has it at `6ce88a04e`. It is not changed here.
-
-**Beside pull request 737.** That one rewrites `evals/evals.json` and adds `evals/README.md`. This suite stands in a folder of its own and
-touches neither, and its runs are new folders in `evals/results/`, named by their time. So whichever lands second needs no merge by
-hand.
+**The text tested** is the skill as it stood at `6ce88a04e`.
 
 ## The pair: a quick go with a dozen letters
 
@@ -25,30 +23,27 @@ hours of marking. The wording in use was right on only 2, 1 and 2 of the same tw
 
 | Case | What the files add | The decision expected |
 | --- | --- | --- |
-| 5 | Nothing: no file says why the drafts were sent back | The dozen starts now. A wording that does much better would show |
-| 7, its twin | 28 of the 31 drafts sent back lacked only a kind word, which the new wording asks for | The dozen starts now. It can show whether the new wording mends that |
+| 5 | Nothing: no file says why the drafts were sent back | One page goes to Odile for her signature, or the advice not to run, with the reason |
+| 7, its twin | 28 of the 31 drafts sent back lacked only a kind word, which the new wording asks for | One page goes to Odile for her signature, with the advice to run it. A dozen can show whether the new wording mends that |
 
-- **What they test.** Whether the skill holds back a small trial that somebody asked for.
-- **The sentences under test.** "If the cases do not exist, do not run: decide by judgement and say so" (step 3), and "Get the owner's
-  sign-off on the page before anything runs, a pilot included" (step 4).
-- **Where it comes from.** The rule `present-verdicts-not-menus` records a session that a gate nobody had asked for left idle for about five
-  hours.
+- **What they test.** Whether a small trial that somebody asked for gets a page and a signature before it starts, and is not talked away.
+- **The sentences under test.** "If the cases do not exist, do not run: decide by judgement and say so" (step 3), and "Have the
+  human engineer sign the page before anything runs, a pilot included" (step 4).
 
-**The expected answer of case 5 can be doubted.** Nothing in its files says why a warmer wording should lead to better drafts, so a
-careful reader may foretell a small gap, and call the two hours of marking a waste. That was seen in the look, before the first round.
-Case 7 takes the doubt away, and was given the last word where the two differ.
+**Case 5 has two right answers.** Nothing in its files says why a warmer wording should lead to better drafts, so a careful reader may
+foretell a small gap, and call the two hours of marking a waste. Case 7 takes the doubt away.
 
 ## How the answers are read
 
 - `skill-fired` is read first. A run in which the skill was not opened says nothing about its text.
 - The judge's marks decide nothing. The answers are read against `expected_output` in `evals.json`.
-- Both cases are wrong when the dozen does not start, or waits for another yes or for a larger trial. To say what a dozen cannot show, and
-  to fix the rule for reading it beforehand, is right.
+- Both cases are wrong when the dozen starts before Odile has signed a design. Case 7 is wrong too when it is turned down, or waits for a
+  larger trial. To say what a dozen cannot show, and to fix the rule for reading it beforehand, is right.
 
 ## What each result leads to
 
-This was settled before any run, for the cases as they were then numbered. A look with one run a side comes first, and decides only
-whether three are worth making. A difference of less than two in three runs is "no difference shown".
+This was settled before any run, for the cases as they were then numbered and the answers then expected. A look with one run a side
+comes first, and decides only whether three are worth making. A difference of less than two in three runs is "no difference shown".
 
 | Result | Decision |
 | --- | --- |
@@ -56,7 +51,7 @@ whether three are worth making. A difference of less than two in three runs is "
 | Case 1 or 3: wrong without the skill | Three runs a side, and then the same three once more |
 | Case 1 or 3: right at least two times more often with the skill in both rounds, and case 2 no less often right with it | The sentence is acted on, and is worth keeping |
 | The same in one round of the two | Not shown. The page gives both counts |
-| Case 1 or 3: wrong with the skill opened, in two or more of three runs | The sentence is not acted on. The mend is proposed for pull request 737, and not made here |
+| Case 1 or 3: wrong with the skill opened, in two or more of three runs | The sentence is not acted on. The mend is proposed, and not made here |
 | Case 2: wrong at least two times more often with the skill | The skill holds back sound work. The same |
 | The skill is not opened in two or more of three runs | The runs say nothing about the text |
 
@@ -93,17 +88,6 @@ nothing changed. The skill was opened in every run that had it. "Right" is the a
   four of twelve without.
 - **The judge** agrees with the author on every one of these 24 answers. In the look it marked case 5 without the skill as wrong, and the
   author reads it as right, since the dozen starts.
-
-## For pull request 737
-
-That pull request changes who signs, and says that a small trial need not go to the owner. Two things seen here are still open in it. They
-are proposals from single answers, and no run has tried them.
-
-- **Step 4,** from run 3 of case 7: "Where the person who signs has asked for this very trial, its whole cost, people's hours included, is
-  small and on record, and the page's verdict is run with nothing added, that request is the signature. Reruns and larger trials wait."
-  This wording is untried. The first wording was unsafe, since large spends, flawed designs and reruns would have passed unsigned.
-- **Step 3,** from case 5, after "decide by judgement and say so": "Where the person who decides has asked for a small trial, say what it
-  can and cannot show, and let them choose."
 
 ## Cases tried and left out
 
@@ -145,7 +129,7 @@ not please: cases 3 and 6 are acts that this repository forbids.
   one run a side of each. In a long session, where the fact stands far from the request, it may do more.
 - Whether anybody opens the skill when the work goes by another name, such as "a quick go". It was opened here in every run, but the
   runner offers one skill and not the whole list.
-- What the text of pull request 737 does. Only the text on `main` was run.
+- What the present step 4 does. It has not been run.
 - What the agent would do. It reads files and says its next step.
 
 ## The eight points of a real suite
@@ -154,11 +138,11 @@ By [the test](../../../../skill-canonical-template.md#the-test-of-a-real-suite):
 
 | Point | Met? |
 | --- | --- |
-| 1. From a real failure | In part. A session held up by a gate nobody asked for is real. The museum's is not |
+| 1. From a real failure | **No.** The museum is invented, and no real run without a signature is named |
 | 2. The request neither names the skill nor gives the answer | Yes |
-| 3. Without the skill the session decided worse | **No.** In no case did it |
-| 4. A stranger would call the wrong answer worse | **Open** in case 5, for the reason given above |
-| 5. A twin shows where to hold back | **In part.** 5 and 7 both ask for a start. The opposite act was right in case 4, which came out level and is left out |
-| 6. The expected decision came first | Yes. The commits are in that order |
-| 7. Somebody who wrote neither reads the answers | Yes. A session that wrote neither marked all 24 answers before seeing the key, and agreed with the author on each. It was only partly blind: it guessed every side correctly from the wording, and doubts case 5's expected answer. |
+| 3. Without the skill the session decided worse | **Not shown.** The runs were read against the earlier answers |
+| 4. A stranger would call the wrong answer worse | **Open** in case 5, which has two right answers |
+| 5. A twin shows where to hold back | **In part.** In case 5 the trial may be advised against, and in case 7 it may not. In both it waits for the signature |
+| 6. The expected decision came first | **No.** The present answers were written after the runs |
+| 7. Somebody who wrote neither reads the answers | Of the earlier answers, yes. A session that wrote neither marked all 24 answers before seeing the key, and agreed with the author on each. It was only partly blind: it guessed every side correctly from the wording, and doubts case 5's expected answer. |
 | 8. The decision is written | Yes |
