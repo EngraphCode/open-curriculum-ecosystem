@@ -4,6 +4,17 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — every experiment's design is reviewed, then signed
+
+- **The change.** The rule `fleet-design-review-before-expensive-fleets`: a fleet that is an
+  experiment has its design reviewed and signed, as the skill `experiment` says, before any leg runs,
+  a pilot leg included. Below the project's limit for asking, the Coordinator who holds the work
+  prices a fleet.
+- **Why.** The owner, 2026-12-25, chose that cost sends an experiment to them only from that limit
+  up. Below it, unless it is the owner's for another reason, a Coordinator signs, after somebody who
+  did not write the design has reviewed it, and the owner is told what ran and what it showed.
+- **What a receiving repo does.** Adopt the text, or have its own owner say who signs an experiment.
+
 ## [open-curriculum-ecosystem] 2026-12-25 — six decision records agree with what already stands
 
 - **The change.** PDR-036, PDR-038 and PDR-081: a pending candidate waits for a clear answer from

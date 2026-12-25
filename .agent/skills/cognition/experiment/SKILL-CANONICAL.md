@@ -15,10 +15,12 @@ description: "Decide whether an experiment is worth running, and design it on on
 - **Not for**: checking that a tool runs; trying one case while building or
   debugging; using an agreed method as agreed.
 - **Right looks like**: a decision not to run, with the reason in a line;
-  or one page, signed off, then one small run and a plain result.
+  or one page, reviewed and signed, then one small run and a plain
+  result.
 - **Wrong looks like**: a run designed while it runs; arms that differ in
   more than one way; a measure that gives every arm the same score; a
-  bigger rerun after an unclear result; a filled page nobody judged.
+  bigger rerun after an unclear result; a page that only its
+  designer judged, or that somebody signed who may not.
 
 ## Goal
 
@@ -72,25 +74,21 @@ a judgement. The page below makes them visible; it does not make them.
    - Is the answer worth the spend, against what the same spend would
      build?
    - Is this the smallest run that answers the question?
-4. **Have the page signed** before anything runs, a pilot included, and
-   again after any change to the design.
-   - The Coordinator who holds the work signs it. Where a Lead
-     Coordinator runs, the Lead signs a trial that is not small.
-   - Whoever signs did not design the trial, or has first had somebody
-     who did not design it answer step 3 on the page.
-   - The human engineer signs it when its cost reaches the project's own
-     limit for asking. Whatever it costs, they sign it when it touches
-     something live, weakens a protection, sets direction, or is
-     anything else that `start-right` has you ask them about first.
-     Where the trial can run without touching anything live, change the
-     design so that it does, and have it signed again, before you ask.
-   - The project's own limits say what is small, and what cost goes to
-     the human engineer. Look in your brief and the project's
-     instructions, then ask your Coordinator. Where they give no limit
-     for asking, the human engineer signs. Where they do not say what is
-     small, no trial is.
-   - In a session that has no Coordinator, the session signs a small
-     trial, and the human engineer any other.
+4. **Have the page reviewed, then signed,** before anything runs, a pilot
+   included, and both again after any change to the design.
+   - A trial that can run without touching anything live is first changed
+     so that it does. Then somebody who did not design it answers step 3
+     on the page.
+   - Below the project's own limit for asking, everything counted, the
+     Coordinator who holds the work signs, or the session where there is
+     none. Your brief or the project's instructions give the limit.
+   - The human engineer signs at that limit and over, and where none is
+     written. Whatever it costs, they sign what touches something live,
+     weakens a protection, sets direction, or is anything else that
+     `start-right` has you ask them first. A general yes to try something
+     is not a signature on a design that they have not seen.
+   - Never split work to stay below the limit. An experiment that comes
+     to reach it stops, and goes to them.
 5. **Run once, as designed.** Report the one comparison first, with the
    spend, and tell the human engineer both: they hear of every trial with
    its result. Then stop, whatever the result. No answer is a result: do not
@@ -101,8 +99,9 @@ a judgement. The page below makes them visible; it does not make them.
 ## Done When
 
 - The decision not to run is stated with its reason; or
-- the signed page, the result of its one comparison and the spend are
-  reported, to the human engineer too, and nothing further has run.
+- the reviewed and signed page, the result of its one comparison and
+  the spend are reported, to the human engineer too, and nothing
+  further has run.
 
 ## Failure Handling
 
