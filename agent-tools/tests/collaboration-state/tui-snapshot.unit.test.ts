@@ -4,7 +4,6 @@ import {
   buildCollaborationTuiSnapshot,
   type ClosedClaimsArchive,
   type CollaborationClaim,
-  type CollaborationCommitQueueEntry,
   type CollaborationRegistry,
   type DirectedCommsMessage,
   type LifecycleCommsEvent,
@@ -37,20 +36,9 @@ describe('buildCollaborationTuiSnapshot', () => {
           claim_id: 'codex-claim',
           intent: 'Implement collaboration TUI primitives.',
         }),
+        claim({ claim_id: 'cursor-claim', agent_id: cursorAgent }),
       ],
     };
-    const commitQueue = [
-      queueEntry({
-        intent_id: 'expired-intent',
-        expires_at: '2026-05-12T13:50:00Z',
-      }),
-      queueEntry({
-        intent_id: 'active-intent',
-        agent_id: cursorAgent,
-        commit_subject: 'docs(agent): hand off graph plan',
-        expires_at: '2026-05-12T14:20:00Z',
-      }),
-    ];
     const closedArchive: ClosedClaimsArchive = {
       schema_version: '1.3.0',
       claims: [claim({ claim_id: 'closed-codex-claim' })],
@@ -58,7 +46,6 @@ describe('buildCollaborationTuiSnapshot', () => {
 
     const snapshot = buildCollaborationTuiSnapshot({
       registry,
-      commitQueue,
       closedArchive,
       events: [
         narrative({
@@ -99,20 +86,15 @@ describe('buildCollaborationTuiSnapshot', () => {
       {
         routing_key: `Moonlit Transiting Prism / id:${cursorAgent.id}`,
         visibility_status: 'active',
-        queue_count: 1,
+        claim_count: 1,
       },
       {
         routing_key: `Shadowed Dimming Veil / id:${codexAgent.id}`,
         visibility_status: 'active',
         claim_count: 1,
-        queue_count: 1,
         closed_claim_count: 1,
         latest_intent: 'Implement collaboration TUI primitives.',
       },
-    ]);
-    expect(snapshot.queue.map((entry) => entry.intent_id)).toEqual([
-      'active-intent',
-      'expired-intent',
     ]);
   });
 
@@ -126,7 +108,6 @@ describe('buildCollaborationTuiSnapshot', () => {
 
     const snapshot = buildCollaborationTuiSnapshot({
       registry: { schema_version: '1.4.0', claims: [] },
-      commitQueue: [],
       closedArchive: {
         schema_version: '1.3.0',
         claims: [claim({ agent_id: closedOnlyAgent, claim_id: 'closed-only' })],
@@ -141,7 +122,6 @@ describe('buildCollaborationTuiSnapshot', () => {
         visibility_status: 'inactive',
         collision_status: 'clear',
         claim_count: 0,
-        queue_count: 0,
         closed_claim_count: 1,
       },
     ]);
@@ -195,18 +175,6 @@ describe('buildCollaborationTuiSnapshot', () => {
           }),
         ],
       },
-      commitQueue: [
-        queueEntry({
-          intent_id: 'active-intent',
-          agent_id: conflictingAgentA,
-          expires_at: '2026-05-12T14:20:00Z',
-        }),
-        queueEntry({
-          intent_id: 'expired-intent',
-          agent_id: staleAgent,
-          expires_at: '2026-05-12T13:30:00Z',
-        }),
-      ],
       closedArchive: {
         schema_version: '1.3.0',
         claims: [claim({ agent_id: closedOnlyAgent, claim_id: 'closed-only' })],
@@ -249,12 +217,6 @@ describe('buildCollaborationTuiSnapshot', () => {
         uncertain: 1,
         collisions: 1,
       },
-      queue_pressure: {
-        active: 1,
-        expired: 1,
-        total: 2,
-        status: 'attention',
-      },
       directed_thread_pressure: {
         total: 1,
         needs_attention: 1,
@@ -267,10 +229,6 @@ describe('buildCollaborationTuiSnapshot', () => {
         {
           severity: 'high',
           summary: '1 directed thread needs acknowledgement or routing.',
-        },
-        {
-          severity: 'medium',
-          summary: '1 commit queue entry is expired.',
         },
         {
           severity: 'medium',
@@ -340,18 +298,6 @@ describe('buildCollaborationTuiSnapshot', () => {
           }),
         ],
       },
-      commitQueue: [
-        queueEntry({
-          intent_id: 'expired-a',
-          agent_id: staleAgentA,
-          expires_at: '2026-05-12T13:30:00Z',
-        }),
-        queueEntry({
-          intent_id: 'expired-b',
-          agent_id: staleAgentB,
-          expires_at: '2026-05-12T13:31:00Z',
-        }),
-      ],
       events: [
         directed({ event_id: 'directed-a' }),
         directed({ event_id: 'directed-b', subject: 'Second directed note' }),
@@ -370,10 +316,6 @@ describe('buildCollaborationTuiSnapshot', () => {
       },
       {
         severity: 'medium',
-        summary: '2 commit queue entries are expired.',
-      },
-      {
-        severity: 'medium',
         summary: '2 agent routes are stale.',
       },
     ]);
@@ -389,24 +331,6 @@ function claim(overrides: Partial<CollaborationClaim> = {}): CollaborationClaim 
     claimed_at: '2026-05-12T13:00:00Z',
     freshness_seconds: 7200,
     intent: 'Test collaboration state.',
-    ...overrides,
-  };
-}
-
-function queueEntry(
-  overrides: Partial<CollaborationCommitQueueEntry> = {},
-): CollaborationCommitQueueEntry {
-  return {
-    intent_id: 'queue-intent',
-    claim_id: 'queue-claim',
-    agent_id: codexAgent,
-    files: ['agent-tools/src/collaboration-state/tui/snapshot.ts'],
-    commit_subject: 'feat(agent-tools): add collaboration tui',
-    queued_at: '2026-05-12T13:00:00Z',
-    updated_at: '2026-05-12T13:00:00Z',
-    expires_at: '2026-05-12T14:30:00Z',
-    phase: 'queued',
-    queued_seq: 0,
     ...overrides,
   };
 }

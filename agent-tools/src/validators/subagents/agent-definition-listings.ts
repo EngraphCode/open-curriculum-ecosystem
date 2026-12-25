@@ -80,10 +80,12 @@ export const markdownSection = (markdown: string, heading: string): string | und
   return (end === -1 ? rest : rest.slice(0, end)).join('\n');
 };
 
-const backtickedNames = (text: string): ReadonlySet<string> =>
+/** Every name that stands in backticks on one line of the text. */
+export const backtickedNames = (text: string): ReadonlySet<string> =>
   new Set([...text.matchAll(/`([^`\n]+)`/gu)].map((match) => match[1] ?? ''));
 
-const isNamed = (definition: AgentDefinition, names: ReadonlySet<string>): boolean =>
+/** Whether the definition, or a variant of it, is among the names. */
+export const isNamed = (definition: AgentDefinition, names: ReadonlySet<string>): boolean =>
   [definition.name, ...definition.variants].some((name) => names.has(name));
 
 const unlistedIssue = (label: string, name: string): string =>

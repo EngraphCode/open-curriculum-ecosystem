@@ -6,7 +6,7 @@ The plans command prints a work plan as ready when none of its edges holds it ba
 
 ## What an edge can name
 
-An edge of `kind: ordering` stands in `edges`, on a work plan or on a delivery plan written in full. On a delivery plan it holds back every work plan that serves it. Its `result` says what is waited for.
+An edge of `kind: ordering` stands in `edges`, on a work plan or on a delivery plan written in full. On a delivery plan it holds back every work plan that serves it, but for one that the edge itself points to. Its `result` says what is waited for.
 
 | What the work waits for                             | What the edge names                                                         |
 | --------------------------------------------------- | --------------------------------------------------------------------------- |

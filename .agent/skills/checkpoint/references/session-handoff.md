@@ -144,7 +144,7 @@ Team member closeout:
 - Handoff needed:
 ```
 
-Then clean up any claims, queue entries, or comms obligations you own, except the
+Then clean up any claims or comms obligations you own, except the
 claim of an open pull request that another session has taken on, which `start-right` §Closeout
 Contract (`references/closeout.md`) retains. Stop there unless the owner or closeout
 owner gives a further assignment.
