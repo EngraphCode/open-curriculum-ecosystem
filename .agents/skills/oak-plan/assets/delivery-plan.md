@@ -20,7 +20,7 @@ themes:
 # What is now intended of the plan.
 # The `state` is one of: `named`, `written`, `live`, `done`, `stopped`.
 # `named`: Placed in its strategic plan's order with its intent, and not yet written in full.
-# `written`: Written in full, and not yet open for its work.
+# `written`: Written in full, and not open for its work now: not yet, or because it has given up its place to work that comes first.
 # `live`: Open for its work.
 # `done`: Ended with every criterion met.
 # `stopped`: Ended before every criterion was met.

@@ -19,9 +19,9 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 | A batch of maintenance the size of a delivery plan | A delivery plan that `serves` the strategic plan that it keeps, while that is open |
 | Other maintenance of one thing                     | A work plan that `restores`                                                        |
 
-- **`restores` names one thing:** a criterion of a strategic plan that has `accepted: true`, as `<id of the plan>#c1`, whether that plan is open or closed; or the thing in use, as its web address or `pkg:npm/<name>`.
-- **A work plan that `restores`** states its own `kind` and its own `reviews`, and has no `number`. A job card for a step of it serves that work plan.
-- **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. Written in full, it need not name a criterion in `advances`. While it is only `named`, the command still asks for one.
+- **`restores` names one thing, by its `id`:** as `criterion`, one of a strategic plan, whether that plan has ended or not; or as `thing`, a thing in use. A thing in use has a file of its own, with `type: ThingInUse`, a `title` and its `path`, in a folder that the command is given with `--records`.
+- **A job card** for a step of a work plan that `restores` serves that work plan.
+- **A batch of maintenance** counts against the appetite of the strategic plan that it serves, with no recorded advance. It need not name a criterion in `advances`.
 - **Upkeep bigger than one delivery plan** goes to the owner. There is no standing initiative or plan for upkeep.
 
 ## What is upkeep, and what is new work
@@ -36,11 +36,21 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 
 **The test:** does the work change what the thing is for, or what its users can do? If not, it is upkeep. The Coordinator who runs the item says which it is, and of which class, and not the agent that does it. Where the answer depends on wording, it goes to the owner before the work starts.
 
+## When it needs a yes
+
+| The upkeep | What it needs before it starts |
+| --- | --- |
+| The answer to a critical advisory on a thing in use | Nothing |
+| A repair of a criterion | The owner's `agreed` on the strategic plan that holds the criterion |
+| Any other upkeep of a thing in use | `agreed` on itself, or on the delivery plan that it serves |
+
+Ending harm waits for none of these.
+
 ## What it takes
 
 - **An item the size of a work plan takes no place in any delivery plan,** so it goes ahead also when every live one is full. It takes one of the four agents of the Coordinator who runs it, and has two fixes and reruns of its own. Maintenance that a live plan needs is the exception: it is one of that plan's twelve.
 - **An item the size of a delivery plan takes one of the three live places.**
-- **Where no agent or no live place is free,** the lowest-priority live work yields, at the end of the work plan or job card in hand. A delivery plan that yields stays `live`, since no state says that it waits, and the command warns when more than three are, and gives an error at five. Within one strategic plan it warns at two, and gives an error at three.
+- **Where no agent or no live place is free,** the lowest-priority live work yields, at the end of the work plan or job card in hand. The command refuses a fourth live delivery plan, and a second one in one strategic plan, so the one that yields goes back to `written`.
 - But for the batch of maintenance, upkeep counts against no initiative's limits and no strategic plan's appetite.
 
 ## The order of priority
@@ -59,7 +69,7 @@ The order guides judgement. Work in hand finishes the work plan or job card that
 A work plan leaves nothing to decide, so a mend cannot be planned before its cause is known.
 
 - **If finding it is short,** and the mend will then leave no choice, finding it is the first step of the one job.
-- **Otherwise finding it is a job of its own.** Its criterion is that something, such as a test, fails now and passes on the version that worked, and that the cause is named. Until that is done, the mend is a line under "Settled here" in the plan that finds the cause. Whoever ends that plan makes the file for the mend.
+- **Otherwise finding it is a job of its own.** Its criterion is that something, such as a test, fails now and passes on the version that worked, and that the cause is named. Until that is done, the mend is a line under "Job" in the plan that finds the cause. Whoever ends that plan makes the file for the mend.
 
 ## Something found, with no outside signal
 
@@ -67,7 +77,7 @@ A work plan leaves nothing to decide, so a mend cannot be planned before its cau
 
 Two things are not yet work:
 
-- **An issue** is something that may be wrong and that nobody has judged. Note what was seen, the evidence, and the role that will judge it. If that is done at the end of a delivery plan, it stands in that plan's `issues`, once the plan is written in full; if at another point, on the page that it is about. When it is judged, it becomes work or is dropped.
+- **An issue** is something that may be wrong and that nobody has judged. Note what was seen, the evidence, and the role that will judge it. It stands on the page that it is about, or on the pull request of the work, and in no plan. When it is judged, it becomes work or is dropped.
 - **An idea** is a line on the page of its subject that begins `Idea for` and names an initiative. It is looked at when that initiative is next planned, and lapses if nobody takes it up then.
 
 **The same thing repaired a third time is a step back.** The repair itself goes ahead now. This is for upkeep. A third fix inside a running plan goes by [that plan's limits](planning-ontology.md#limits-that-no-program-checks). Removing the cause is a bet, and is put to the owner.

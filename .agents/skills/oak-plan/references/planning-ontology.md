@@ -2,7 +2,7 @@
 
 Part of [the `plan` skill](../SKILL.md). Read the first part when the framework is new to you, and the rest before you run the work under a plan, or split one.
 
-The framework is agreed as a first sketch and is incomplete. Its shapes and rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page differs from them, they are right.
+Plans form one graph. Its terms, its shapes and its rule queries, in `.agent/ontologies/planning/`, are the one source of what a program holds a plan to: where this page differs from them, they are right. Every rule refuses. A plan, and each thing in it, such as a criterion, a step or a link, has an `id` of its own that never changes, and a plan has a new `version` whenever its text changes.
 
 ## How the tiers fit together
 
@@ -17,11 +17,12 @@ The framework is agreed as a first sketch and is incomplete. Its shapes and rule
 | Work plan      | One job in that: the list marks a tool as out when it is lent                                                                   |
 | Job card       | Closed steps inside that job: put these forty names in the agreed form                                                          |
 
-- **Links point upwards only.** A plan names the one it serves, by `id`, and what serves what is worked out from that. The one exception: a delivery plan lists its own work plans, so that their order and their pull requests can be read.
+- **Links point upwards only.** A plan names the one it serves, by `id`, and what serves what is worked out from that. The one exception: a delivery plan names its own work plans in its `stages`, so that their order and their pull requests can be read. From every plan the links lead up to a vision, and the command refuses one from which they do not.
 - **A bet is taken one delivery plan at a time.** Only the next is written in full, and the later ones are only `named`. Each delivers something that people can use, or evidence that changes what is decided next. So a bet that fails is found early, with little built on it.
-- **Upkeep needs no bet of its own.** A repair points to what it `restores`, something accepted or a thing in use, in place of a parent that it would only pretend to serve.
+- **Upkeep needs no bet of its own.** A repair points to what it `restores`, a criterion of a strategic plan or a thing in use, in place of a parent that it would only pretend to serve. A thing in use belongs to a repository, and leads to its vision.
 - **The size of a pull request and its review rounds** are PDR-132's, and bind when the plan is written.
 - **A theme is no tier.** It is a label for finding plans, and nothing serves it.
+- **A plan holds the present intent alone.** Who takes the work, who reviews it, how it went and what it said before stand on the pull request and in git.
 
 ## Limits that no program checks
 
@@ -34,14 +35,14 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 
 ## A strategic plan, its limits and its split
 
-- **Appetite:** at most four delivery plans, fixed when the strategic plan is written. It may be set lower. Those started count, stopped ones included.
+- **Appetite:** at most four delivery plans, fixed when the strategic plan is written. It may be set lower. Those that are live, done or stopped count.
 - **When it is split,** the owner is shown how many delivery plans the whole has started, how many its parts now ask for in all, and whether that is still worth it.
 - **A split that would need a new initiative** comes to the owner.
 - **At most three initiatives are `active`,** and at most three strategic plans are active across all of them. Wherever either limit comes into play, the owner decides.
 
 ## Plans that are not active yet
 
-- **A `sketch` is a strategic plan that is not active.** It has no delivery plans until it is. It may leave out `appetite`, and nothing else that an active one must have.
+- **A `sketch` is a strategic plan that is not active.** It has no delivery plans until it is, and holds everything else that an active one must have.
 - **An active initiative may hold any number of sketches,** its next bets in order. When it is next planned, each that nobody now means to carry out is taken out, and the owner is told.
 - **At most two initiatives are `inactive`.** Such a one holds only sketches. No initiative that is not active holds more than two.
 
