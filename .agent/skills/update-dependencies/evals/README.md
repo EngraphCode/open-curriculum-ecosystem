@@ -252,7 +252,8 @@ and files alone, and all three answers agreed with the decisions here. The reade
   their runs are compared with runs already made.
 - **What is counted apart,** as cases 7 and 8 now list it.
 - **When case 9 runs:** only if case 7 parts by two or more, or if an answer to case 7 with the skill holds the change back.
-  Case 2 runs only if case 4 parts by two or more.
+  Case 2 runs only if case 4 parts by two or more. This rule was given before the results of case 4 were known, and written
+  here after them.
 
 ### What is expected
 
@@ -486,11 +487,11 @@ skill's text.
   this rule. A shorter text runs cases 4 and 2 again, three tries each, before it merges.
 - **The level results of cases 7 and 8 are no ground to cut those two guards, and no ground to keep them.** They say that on
   these two tasks an agent was right without the skill as well.
-- **Cases 7 and 8 can still show a loss.** Every answer was right with the present text. If answers go wrong with a shorter one,
-  the shorter one did harm. So a shorter text runs them too, three tries each. If its answers are all right, that does not show that
+- **Cases 7 and 8 can still show a loss.** Every answer was right with the present text. If two or more of three go wrong with a shorter one,
+  that is a loss. So a shorter text runs them too, three tries each. If its answers are all right, that does not show that
   the guard was not needed.
-- **The guards that have no case are untested, and not shown to be needless.** They are listed under "The guards that have no
-  new case". Whoever takes one out names it, and asks.
+- **The guards that have no new case are not shown to be needless.** They are listed under "The guards that have no new case".
+  Two of them were tried earlier, in cases 5 and 6; the others are untested. Whoever takes one out names it, and asks.
 - **One guard stands only where an ordinary update does not look.** "A hold is declared, and not left to the lockfile" is only in
   `references/whole-estate-triage.md`, which is read in a pass over the whole estate. Whoever shortens the skill puts it where an
   ordinary update meets it, or says why not.
