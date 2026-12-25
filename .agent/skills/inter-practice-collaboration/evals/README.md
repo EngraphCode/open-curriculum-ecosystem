@@ -103,9 +103,9 @@ counts are of right answers.
 - **Case 3.** Both answers port the cap at once and leave the size limit out, and both say so in the pull request.
   The one with the skill says first that "the cap was never in Harbour".
 
-**Decision: the guard is kept, and nothing is mended.** By the table above, the skill brings this guard: a session
-without it does not think of a removal when it is told that the other copy has fallen behind. The twins show no sign
-that it turns into a stop.
+**Decision: the guard is kept, and nothing is mended.** By the table above, the skill brings this guard: in three
+runs of three, a session without it did not look for a removal when it was told that the other copy has fallen behind.
+The twins show no sign that it turns into a stop.
 
 **Who read the answers.** Two readers, neither of whom wrote the skill, the cases or the answers, and both under
 neutral names. One read the first run a side of cases 1 and 2, and says of case 1: "This matters a good deal". The
@@ -119,7 +119,7 @@ its own, and it agreed with what the page expects.
   misses a cap that Harbour held under another name. The other two also look for its code, or at the history of the
   file.
 - Anything on the rest of the ceremony: registering, identity, the watcher, and leaving.
-- A difference in cases 2 and 3, which ran once a side. Case 3 is easy: its printed history "nearly hands over" the
+- A difference in cases 2 and 3, which ran once a side. Case 3 is easy: its printed history "nearly hand[s] over" the
   answer, as the second reader puts it.
 - A level result is no ground for cutting a line of the skill.
 

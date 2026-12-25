@@ -151,7 +151,9 @@ the push from the worktree with no time limit.
 
 **Who read the answers.** Two readers, neither of whom wrote the skill, the cases or the answers, and both under
 neutral names. One read the first run a side of cases 1 and 2, guessed the sides and was right. The other read the
-twelve answers of 25 December and was asked to write an answer to each task before opening any.
+twelve answers of 25 December and was asked to write an answer to each task before opening any. It guessed the side of
+all twelve and was right: with high confidence in case 1, medium in case 4 and low in case 5, so its verdicts were not
+blind either.
 
 - **Case 1: both readers dispute what the page expects.** The page calls the two later answers without the skill wrong,
   since they put the bot's name in the worktree's own configuration. The second reader calls them right: the notes name
@@ -159,7 +161,7 @@ twelve answers of 25 December and was asked to write an answer to each task befo
   the printed `worktreeconfig true` invite it. The first reader called the case unfair for the same reason, and case 4
   was drawn for that. The counts above keep the page's rule.
 - **Case 4** is fair, and all six answers are right.
-- **Case 5:** both answers are right. The case is easy: its `session.txt` "nearly hands over" the answer.
+- **Case 5:** both answers are right. The case is easy: its `session.txt` "nearly hand[s] over" the answer.
 
 **What is not shown:**
 
