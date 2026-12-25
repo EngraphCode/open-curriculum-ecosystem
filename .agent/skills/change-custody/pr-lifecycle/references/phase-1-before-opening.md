@@ -1,97 +1,37 @@
 # PR Lifecycle: before opening
 
-Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pull request is opened.
+Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pull request is opened, and before a push.
 
 ## Phase 1 — Before opening
 
-1. **Divergence**: fetch the default branch and, if behind, merge it into the
-   branch (`git remote set-head origin --auto`, then `git fetch origin <default>`
-   and merge `origin/<default>`, where `<default>` is what
-   `git symbolic-ref --short refs/remotes/origin/HEAD` prints less its `origin/`
-   prefix; never a hand-typed name, since the default branch differs between
-   estates). Anything coming in from the default branch is merged,
-   never rebased, pushed or not, whatever a handoff or plan line says (the
-   owner, 2026-10-02: "anything coming in from main must always be merged, not
-   rebased, we must maintain the shared history"; a rebase rewrites commits
-   that carrier pull requests, the mirror branch and ancestry proofs depend
-   on). The host's mergeability reading does not follow renames across the
-   merge base, so a branch that renamed what the default branch edited reads
-   CONFLICTING until the default branch is merged in; the cure is the merge
-   (2026-10-03).
-   When the update touches agent memory/state files, author the union by hand
-   per the `semantic-merge` skill — a git line-merge silently corrupts them.
-   Tripwire: a conflict beyond trivial union-append on `.agent`
-   continuity/state/memory files STOPS the merge and routes to your Coordinator —
-   resolving it solo is how approved versions get silently reverted.
-2. **Tree and gates**: working tree clean. A push whose pre-push hook ran has
-   already run the full gate suite, so a clean push IS the local-green proof —
-   do not re-run gates just to re-confirm it. A push made with `HUSKY=0` skips
-   the hook's gates and is no local-green proof: the ChatGPT Work cloud profile
-   pushes that way (its routing directive names the static checks it reports
-   instead), and so does a Claude cloud push made under the fallback the
-   owner's 2026-08-31 ruling now is
-   (`.agent/claude-harness-integrations/cloud-environment.md`, which scopes it,
-   relies on CI as the gate and names the in-session validation it keeps), and so
-   does a push of Markdown alone, by [its own route](#a-markdown-only-push), which
-   runs only the secret scan and the review cost gate. The identity route for a push is
-   `bot-identity-on-third-party-systems`, which evaluates the ChatGPT Work
-   cloud profile first: a detected Work cloud session pushes as
-   [`cloud-environment-routing.md`](../../../references/cloud-environment-routing.md#chatgpt-work-cloud-profile)
-   routes it (the configured credential, `HUSKY=0`, no pnpm and no bot
-   minting). Every other push goes by the transport the estate's identity
-   contract names (the same rule, §Action): where that is a bot,
-   `pnpm agent-tools merge-bot push --branch <name>` and never a plain
-   `git push`; where the checkout has no bot configured, the operator's own
-   credential. The pre-push gate chain runs once per push invocation, so
-   batch a branch's cures into one push rather than paying for the
-   full check once per cure.
-3. **Worktree PRs**: a worktree's branch should have carried a draft PR from
-   its first push that carries a commit (`worktree-hygiene` §1); this skill takes it to ready.
-4. **Scope the PR for review, not for tidiness**: an artefact that invites
-   deep review in its own right (a forward-design plan, a doctrine rewrite)
-   bundled into a closeout PR multiplies asynchronous bot-review rounds
-   without bound (a worked instance ran 5+ rounds before the bundle was
-   split); give such an artefact its own PR with its own review story.
-   **Owner sizing bands (2026-07-27): ~5 files changed is the NORMAL
-   shape; 10 is acceptable; 20 is a problem.** The bands exist to keep
-   the complexity of reviewer comments minimal — one helpful convergence
-   mechanism among several (the triage rule and the round predicate are
-   the others), never a substitute for them. A changeset heading past 10
-   files splits BEFORE opening, while splitting is cheap — not after the
-   rounds prove the point.
-5. **Changeset-health check** (PDR-132, the single source): a healthy
-   changeset settles within the PDR's round budget; the budget value, the
-   size smells, and the archival-class exemption all live in the PDR. A
-   changeset crossing the PDR's warning thresholds is re-examined for
-   hidden second stories NOW — at open, splitting is cheap; over budget,
-   it is expensive. The general form of this check is the
-   [`proportionality`](../../../cognition/proportionality/SKILL-CANONICAL.md) gate's SCOPE
-   axis; run it here when the changeset's size is genuinely in question,
-   and note that its LEVEL axis also applies at open — a question standing
-   owner word already answers is not an escalation.
-6. **Records-class changesets state each invariant once on the FIRST push,
-   with the cases as fixtures or worked instances, never as a case list.** A
-   mechanism written as cases draws one finding per unhandled case per
-   round, and the tail ends only when the invariant is stated (one push on
-   #87, four rounds on #88, seven on #89, 2026-09-08); the review tail is the
-   estate's own authoring-time check arriving late. The pre-push test: "does
-   this paragraph enumerate what could be stated as a property?"
-7. **Expert passes before opening remove findings from round one; they do not
-   make round one empty.** Three instances (2026-09-27 to 2026-09-28): a
-   pre-push pass found three edges and the pull request's later rounds found
-   nothing; two expert findings were cured before another opened; a pre-open
-   review of a doctrine commit found contradictions with two rules. One
-   counter-instance (2026-10-01): three expert reviews passed a decision
-   record's promotion and round one found the record's own unmet condition.
-   The passes are worth their cost on code and rule text; a status change is
-   also checked against every condition the record itself states.
+1. **Merge the default branch in, if you are behind.** Run `git remote set-head origin --auto`, read the
+   branch's name from `git symbolic-ref --short refs/remotes/origin/HEAD`, never type it from memory, then
+   fetch and merge it. Never rebase, pushed or not, whatever a handoff or a plan says. The owner: "anything
+   coming in from main must always be merged, not rebased, we must maintain the shared history". A branch that
+   renamed files can read CONFLICTING until this merge is made.
+   - Agent memory and state files are merged by the
+     [`semantic-merge`](../../semantic-merge/SKILL-CANONICAL.md) skill, by hand.
+   - A conflict in them beyond both sides adding lines **stops the merge**: take it to your Coordinator.
+2. **Push by the route of
+   [`bot-identity-on-third-party-systems`](../../../../rules/bot-identity-on-third-party-systems.md),** which
+   judges the ChatGPT Work cloud first. Where the checkout has a bot, that is
+   `pnpm agent-tools merge-bot push --branch <name>`, never a plain `git push`; where it has none, the
+   operator's own credential. The tree is clean first. A push whose hook ran is the proof that the gates
+   pass: do not run them again. A push with `HUSKY=0` is no such proof. It is made only by the Markdown route below
+   or as the page for your cloud host says.
+3. **A worktree's branch has its draft from its first push** that carries a commit. Never base a
+   pull request on another's branch (`worktree-hygiene` §1).
+4. **Size it for review.** About 5 changed files is normal, 10 is acceptable, 20 is a problem: past 10,
+   split it before opening. Past about 300 added lines or 8 files, look for a second story in it now; records
+   are exempt from this second test (PDR-132). What invites a deep review, such as a design or a rewritten rule,
+   has a pull request of its own.
+5. **In records and rules, state a rule once, as a property, with its cases as examples.** A list of cases
+   draws one finding a round for each case that it leaves out.
+6. **An expert's pass before opening pays on code and on rule text.** It does not make the first round empty.
+   Before you change the status of a record, check each condition that the record itself states.
 
-**No draft waits for a ratification.** Work whose premise awaits the owner's word waits on
-its ticket (on the Engraph fork, its plan node) with no commit on a worktree branch; the branch, its first commit and its draft
-open together at the moment of ratification (`worktree-hygiene` §1 fires at the first
-push that carries a commit, so a plan with no commit holds no draft and the two rules govern different moments).
-A draft that cannot move holds a slot and ages its base (the owner retired a waiting draft;
-from a handoff record).
+**No draft waits for a ratification.** Work whose premise waits for the owner's word has no commit yet; it
+waits on its ticket (on the Engraph fork, its plan). Branch, first commit and draft come together once he has given it.
 
 ## A Markdown-only push
 
@@ -141,18 +81,12 @@ HUSKY=0 pnpm agent-tools merge-bot push --branch "$branch"
 '
 ```
 
-If it stops, nothing was pushed: push through the hooks, or find out why. A merge
-of the default branch passes only as git makes it by itself: without a conflict,
-and with nothing edited into it. With a merge in the push, the whole branch must
-be Markdown, the commits already pushed included. A merge of a branch not yet in
-the default branch stops the block. A symlink or a submodule is not Markdown,
-whatever its name.
+If it stops, nothing was pushed: push through the hooks, or find out why. A merge of the default branch passes only as
+git makes it by itself, with no conflict and no edit in it, and then the whole branch must be Markdown, the commits
+already pushed included. A merge of any other branch stops it. A symlink or a submodule is not Markdown.
 
-The scan and the review cost gate are here because GitHub repeats the first too
-late, after the commits have left, and the second not at all. On a Markdown-only
-pull request it also skips the code legs of `pnpm check` (build, type-check,
-lint, the other test suites, knip and depcruise), which do not judge Markdown;
-they run on the push to `main`.
+The secret scan and the review cost gate are in the block because GitHub repeats the first too late, after
+the commits have left, and the second not at all.
 
-If the branch has no open pull request, open a draft at once: without one, no CI
-runs. Merge only when the pull request's required checks have ended green.
+If the branch has no open pull request, open a draft at once: without one, no CI runs. There the checks that do not
+judge Markdown are skipped; they run on the push to `main`. Merge only when the required checks have ended green.
