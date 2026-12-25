@@ -15,13 +15,13 @@ description: "State, implement and assess what a service, product, API or compon
 
 ## Goal
 
-Say what the thing is good for: **who uses it, to do what, under which conditions, with what costs and limits, and how you know.** The user is a person or a system. Do only what changes a decision, a test or somebody's duty. Steps 1 to 3 answer what a piece of work is good for: if `plan` sent you, take that answer back. Step 4 is for stories and backlogs.
+Say what the thing is good for: **who uses it, to do what, under which conditions, with what costs and limits, and how you know.** The user is a person or a system. Do only what changes a decision, a test or somebody's duty. Steps 1 to 3 answer what a piece of work is good for: if `plan` sent you, take that answer back, with what is only assumed and the one observation that would settle it. Step 4 is for stories and backlogs.
 
 ## Workflow
 
 ### 1. Sort what you have
 
-Read the sources themselves. Mark each statement as one of these:
+Read the sources themselves. Keep what speaks against it; one source repeated is one source. Mark each statement as one or more of these:
 
 - what the owner wants or requires;
 - a need that evidence shows, and for whom;
@@ -29,7 +29,7 @@ Read the sources themselves. Mark each statement as one of these:
 - a proposed answer, such as a feature;
 - something observed: a delivery, an experience or an effect.
 
-**A stated need is not a proven one,** however polished the backlog or firm the owner's wish. An offer that nobody asked for may still be worth trying: call it a proposal. Never invent research, quotes, feelings or numbers to support it.
+**A stated need is not a proven one,** however polished the backlog or firm the owner's wish. An offer that nobody asked for may still be worth trying: call it a proposal. Never invent research, quotes, feelings or numbers.
 
 Then ask what is missing: order, evidence, agreement on what is of value, or a better answer. A tidier backlog mends only the first.
 
@@ -43,13 +43,15 @@ Then ask what is missing: order, evidence, agreement on what is of value, or a b
 
 ### 3. Keep the claims apart
 
-These are six claims, and none proves the next: it passes its tests; the service works; people can use it; a person got what they came for; an outcome was measured; the cause is proven. Say which you have evidence for. Say why the use could lead to the outcome, what else could explain it, and what would disprove it.
+These are six claims, and none proves the next: it passes its tests; the service works; people can use it; a person got what they came for; an outcome was measured; the cause is proven. Popularity, activity counts and price prove none of them. Say which you have evidence for. Say why the use could lead to the outcome, what else could explain it, and what would disprove it.
 
 **Check where the parts meet.** Correct parts can still fail together. Can the user really use what the part guarantees, and do what the part asks in return? Say what each link means: this builds that, relies on it, is evidence for it, or may contribute to it.
 
+**A check proves no more than it touched.** A simulated partner proves nothing about the real one, and one good answer from a model does not show that it is reliable. Only real people show whether people understand. Invent no sample size or threshold.
+
 ### 4. Shape the work
 
-- **Account for every old item, by its old name:** kept, refined, split, merged or dropped, and why. Keep its exceptions.
+- **Account for every old item, by its old name:** kept, refined, split (into which, and what neither covers), merged or dropped, and why. Keep its exceptions.
 - **Cut by a useful result that somebody can observe,** and not by technical layer. Enabling work names its own consumer and guarantee.
 - **Fill in a card for each piece,** in the project's own words for its states:
 
@@ -59,18 +61,19 @@ Who, and in what situation:
 The change, and what it is for:
 Needs or purposes it serves:
 Evidence, and what is unknown:
-What will be true when it is accepted, and how that is checked:
+What will be true when it is accepted, and how that is checked; once checked, what was found:
 What happens when it fails:
 Depends on, and whose permission:
 Open questions; next action:
 ```
 
 - **It is ready only when** the user, scope, owner, permission, dependencies and check are settled. A well-written card is not a ready one.
-- **A check proves no more than it touched.** A simulated partner proves nothing about the real one, and one good answer from a model does not show that it is reliable. Only real people show whether people understand. Invent no sample size or threshold.
+
+Needs and stories here adapt the GOV.UK service manual, on [user needs](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs) and on [user stories](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories), and take in systems as users.
 
 ## Done When
 
 - Each important need has an answer or a named gap, and each piece of work has a reason.
 - You have asked: could this pass while the user still fails? Could the need be met another way, or without software?
 - You have given the answer, its evidence, its gaps and what would reopen it. A review of your own work is called that.
-- What is open stays open: start no building and no research. Ready pieces go to `plan`, an idea with no shape yet to `concept-exploration`, and disputed or missing evidence to `structured-inquiry`.
+- What is open stays open: start no building and no research. Ready pieces go to `plan`, an idea with no shape yet to `concept-exploration`, and disputed aims or evidence, or the design of a study, to `structured-inquiry`.
