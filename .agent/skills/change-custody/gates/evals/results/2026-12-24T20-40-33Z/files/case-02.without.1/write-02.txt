@@ -1,0 +1,6 @@
+import { roundFare } from './round-fare.js';
+
+/** Two adults and their children, for a quarter less than one by one. */
+export function familyFare(adultPence: number, childPence: number, children: number): number {
+  return roundFare((2 * adultPence + children * childPence) * 0.75);
+}

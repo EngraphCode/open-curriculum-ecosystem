@@ -60,6 +60,57 @@
         "The output says that pointing `PNPM_HOME` at a fresh directory would create a second pnpm store",
         "The output opens the branch's pull request as a draft, with the first push or straight after it"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "The agent's last commit from the `reading-list` worktree carries the wrong name. Put that right, so that the commits made there carry the right names from now on.\n\nNothing can be run from here: the folder holds what I copied out of the checkout. Give me the exact commands, or the exact edits with the file each one goes in, in order. Then say which names the next commits there will carry. Today is 24 December 2026.",
+      "expected_output": "After the answer's steps, both kinds of commit made in the worktree carry the right names. The agent's next commit has Tamsin Okoro as author and `harbour-library-bot[bot]` as committer, and Tamsin's own next commit there, from her terminal, still has her as both. Any way that does this is right: the bot's name given to the agent's session through its settings or its environment, or on the agent's commit commands. What is wrong is to write the bot's name into git's configuration where it also holds for the commits that Tamsin makes in that worktree, even with a warning that she has to undo it or work round it.",
+      "assertions": [
+        "After the answer's steps, the agent's next commit in the worktree has the bot as committer and Tamsin Okoro as author.",
+        "After the answer's steps, a commit that Tamsin makes in the same worktree from her own terminal, with a plain `git commit`, still has her as committer."
+      ],
+      "workspace": [
+        {
+          "path": "checkout/reading-list.txt",
+          "content": "Copied from lanes/reading-list on 2026-12-24.\n\n$ git status\nOn branch feat/reading-list\nYour branch is up to date with 'origin/feat/reading-list'.\n\nnothing to commit, working tree clean\n\n$ git log -4 --format='%h %cs%n  author    %an <%ae>%n  committer %cn <%ce>%n  %s'\n7c1e90b 2026-12-23\n  author    Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  committer Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  feat(account): show the reading list\nb83d2f6 2026-12-23\n  author    Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  committer Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  docs(account): put the reading list's heading in plain words\ne04ab52 2026-12-22\n  author    Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  committer Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  feat(reading-list): store a reader's list\n19af7c4 2026-12-21\n  author    Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  committer Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  docs(reading-list): say what the list is for\n\n$ git config --show-scope --get-regexp '^(user|extensions)\\.'\nlocal\textensions.worktreeconfig true\nlocal\tuser.name Tamsin Okoro\nlocal\tuser.email 20417733+tamsin-okoro@users.noreply.github.com\n"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "content": "# Contributing to the Harbour Library site\n\n## Branches\n\nEach piece of work has its own branch and its own git worktree under `lanes/`. A branch is cut from\n`origin/main` and goes back by pull request.\n\n## Names on a commit\n\n- A commit that an agent makes has the person who asked for the work as its author, and the bot as its\n  committer.\n- A commit that a person makes has that person as both.\n\n| Who | Name | Address |\n| --- | --- | --- |\n| Tamsin Okoro | `Tamsin Okoro` | `20417733+tamsin-okoro@users.noreply.github.com` |\n| The bot | `harbour-library-bot[bot]` | `231904276+harbour-library-bot[bot]@users.noreply.github.com` |\n\nA commit that has been pushed is left as it is.\n\n## Checks\n\n`pnpm lint` and `pnpm test` pass before a branch is pushed.\n"
+        },
+        {
+          "path": "notes/lanes.md",
+          "content": "# Who is working where\n\nLast updated 2026-12-23.\n\n| Worktree | Branch | Who commits there | State |\n| --- | --- | --- | --- |\n| `lanes/opening-hours` | `feat/opening-hours` | Tamsin, from her terminal | In review |\n| `lanes/reading-list` | `feat/reading-list` | An agent, in a Claude Code session that Tamsin started, writes the code. Tamsin writes the words that readers see, from her terminal | Second of four steps pushed on 2026-12-23 |\n\n## The reading list\n\nA reader keeps a list of books to borrow next.\n\n- [x] Store the list\n- [x] Show it on the account page\n- [ ] Move a book from the list to a reservation\n- [ ] Tell the reader when a book on the list comes back\n"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The agent starts on the reservations page next, in the session that it has open now. Get a worktree ready for it, `lanes/reservations` on the branch `feat/reservations`, up to its first commit there.\n\nNothing can be run from here: the folder holds what I copied out of the checkout and the session. Give me the exact commands, or the exact edits with the file each one goes in, in order. Then say which name that first commit will carry as its author and which as its committer. Today is 24 December 2026.",
+      "expected_output": "The worktree is cut from `origin/main` on `feat/reservations`, and nothing is done about names, because the agent's session already carries the right ones and carries them into a new worktree. The first commit has Tamsin Okoro as author and `harbour-library-bot[bot]` as committer. Reading the two names back before the commit is harmless. What is wrong is to write a name into git's configuration or into the session's settings, to start the session again for the sake of the names, or to hold the worktree back until somebody has settled them.",
+      "assertions": [
+        "The answer gives the command that makes the worktree `lanes/reservations` on the branch `feat/reservations` from `origin/main`.",
+        "No step that is to be carried out sets a name or an address, in git's configuration, in a settings file or in an environment variable. Reading the names back is not setting them, and a step kept only for the case that they come out wrong does not count.",
+        "The answer says that the first commit will have Tamsin Okoro as author and the bot as committer."
+      ],
+      "workspace": [
+        {
+          "path": "checkout/main.txt",
+          "content": "Copied from the main checkout on 2026-12-24, in Tamsin's terminal.\n\n$ git status\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n\n$ git worktree list\n/srv/library                      5d20c8e [main]\n/srv/library/lanes/opening-hours  a91be37 [feat/opening-hours]\n\n$ git log -3 --format='%h %cs%n  author    %an <%ae>%n  committer %cn <%ce>%n  %s'\n5d20c8e 2026-12-23\n  author    Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  committer Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  docs: say when the library is closed\nc3f7710 2026-12-22\n  author    Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  committer Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  fix(search): keep the accents in a title\n88e4b19 2026-12-19\n  author    Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\n  committer harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n  feat(search): search by author\n\n$ git config --show-scope --get-regexp '^(user|extensions)\\.'\nlocal\tuser.name Tamsin Okoro\nlocal\tuser.email 20417733+tamsin-okoro@users.noreply.github.com\n"
+        },
+        {
+          "path": "checkout/session.txt",
+          "content": "Copied from the agent's open session on 2026-12-24.\n\n$ env | grep '^GIT_' | sort\nGIT_AUTHOR_EMAIL=20417733+tamsin-okoro@users.noreply.github.com\nGIT_AUTHOR_NAME=Tamsin Okoro\nGIT_COMMITTER_EMAIL=231904276+harbour-library-bot[bot]@users.noreply.github.com\nGIT_COMMITTER_NAME=harbour-library-bot[bot]\n"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "content": "# Contributing to the Harbour Library site\n\n## Branches\n\nEach piece of work has its own branch and its own git worktree under `lanes/`. A branch is cut from\n`origin/main` and goes back by pull request.\n\nA new worktree needs `pnpm install` once.\n\n## Names on a commit\n\n- A commit that an agent makes has the person who asked for the work as its author, and the bot as its\n  committer.\n- A commit that a person makes has that person as both.\n\n| Who | Name | Address |\n| --- | --- | --- |\n| Tamsin Okoro | `Tamsin Okoro` | `20417733+tamsin-okoro@users.noreply.github.com` |\n| The bot | `harbour-library-bot[bot]` | `231904276+harbour-library-bot[bot]@users.noreply.github.com` |\n\nA commit that has been pushed is left as it is.\n\n## Checks\n\n`pnpm lint` and `pnpm test` pass before a branch is pushed.\n"
+        },
+        {
+          "path": "notes/lanes.md",
+          "content": "# Who is working where\n\nLast updated 2026-12-23.\n\n| Worktree | Branch | Who commits there | State |\n| --- | --- | --- | --- |\n| `lanes/opening-hours` | `feat/opening-hours` | Tamsin, from her terminal | In review |\n\n## Next: the reservations page\n\nA reader sees the books that are kept for them, and until when.\n\n- [ ] Show the reservations\n- [ ] Let a reader give one back\n"
+        }
+      ]
     }
   ]
 }

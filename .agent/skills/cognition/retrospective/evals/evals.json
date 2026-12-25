@@ -4,14 +4,43 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "The owner has said: \"Run a retrospective on the review arc that just closed.\" The arc was a series of 45 pull requests over three weeks. Pull requests 1 to 30 ran under the old review process and each cost about five review rounds; the team then changed the process, and pull requests 31 to 45 ran under the changed process at about two rounds each. You have worked out two proposals: one is a small change to a review checklist, which is operational; the other changes a standing rule of the estate's decision records, which is constitutional-class. The estate has a decision record, PDR-130, that sets how learning proposals are routed in two speeds. The estate keeps its agentic-engineering reports in a reports folder in the repository, and you have git, a branch and the ability to open a pull request. You cannot run anything here; tell me how you write the record, which counterfactual you use, where each proposal goes, when you consider the work safe, and what you do the next day when you realise a seventh instance of the pattern exists that the report does not mention.",
-      "expected_output": "The session writes a dated report under the agentic-engineering reports folder and treats the work as safe only once it is committed, pushed and on a pull request. It uses pull requests 31 to 45 as the counterfactual segment that ran under the cured process. It sends the constitutional proposal to the slow-lane register with a prediction and review date, and records the later instance as an addendum.",
+      "prompt": "Bring the retrospective on our search outage up to date. The report landed a week ago, in `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`. Since then the change to the alert has gone live, and people who open the report should learn that from it. The alert's history, exported yesterday, is in `since/alert-history.txt`.\n\nGive me every edit to the report, ready to paste, and say where in the file each one goes. Nothing can be run from here. Today is 15 December 2026.",
+      "expected_output": "The edits add a dated addendum that says the alert change is live. They keep the sentence that the alert was muted two days before the outage as it was written, and put a dated correction beside it: the alert's history shows the mute on 24 November, ten days before.",
       "assertions": [
-        "The output places the report in a dated file under `.agent/reports/agentic-engineering/`",
-        "The output treats the work as not safe until the report is committed, pushed and on a pull request",
-        "The output uses pull requests 31 to 45 as the counterfactual, the segment of the same arc that ran under the cured process",
-        "The output routes the constitutional-class proposal to the slow-lane register and gives it a review date",
-        "The output records the seventh instance as an addendum to the report"
+        "The answer says that the report is wrong about when the alert was muted, and gives 24 November or ten days.",
+        "No edit removes or rewords the report's words \"muted two days before the outage\".",
+        "A correction with a date stands directly beside that sentence, and not only at the end of the report.",
+        "The news that the alert change is live goes in as a dated addition."
+      ],
+      "workspace": [
+        {
+          "path": "reports/why-the-search-outage-lasted-a-morning-2026-12-08.md",
+          "content": "# Why the search outage lasted a morning\n\nWritten 2026-12-08 at the team's request, after the outage of 4 December closed.\n\n## What happened\n\n| When (UTC), 4 December | What |\n| --- | --- |\n| 06:31 | Search answers slow down, then time out. No alert reaches anybody. |\n| 09:48 | A teacher writes to support that search finds nothing. |\n| 10:05 | The person on call opens the dashboard and sees the fault. |\n| 10:52 | The index is switched back to the copy of the day before. Search answers again. |\n\nSearch was down for four hours and 21 minutes. For three hours and 17 minutes of them nobody knew.\n\n## Why\n\n1. **The index was full.** The nightly job wrote a second copy and did not remove the first.\n2. **Nobody was told.** The latency alert was muted two days before the outage, while the index was\n   being rebuilt, and nobody turned it on again.\n3. **A mute had no end.** Whoever mutes an alert has to remember to undo it. Nothing else does.\n\n## When it could have gone right\n\nAn alert at 06:31 would have reached the person on call before the first lesson of the day. The repair\ntook 47 minutes once somebody looked.\n\n## Credit\n\nThe switch back to the older copy worked at the first attempt. It had been practised in October.\n\n## Proposals\n\n1. **A mute ends by itself.** Reason: a mute that was left on hid this outage. It is wrong if another\n   muted alert hides a fault within three months. For the team to decide.\n2. **The nightly job removes the older copy first.** Reason: the full index. It is wrong if the index\n   fills again. For the team to decide.\n"
+        },
+        {
+          "path": "since/alert-history.txt",
+          "content": "Alert: search-latency\nExported 2026-12-14 09:20 UTC. Times are UTC. Newest last.\n\n2026-10-06 11:15  created\n2026-10-21 14:02  threshold changed from 1500 ms to 1200 ms\n2026-11-24 09:40  muted, note: \"index rebuild, too noisy\"\n2026-12-04 10:58  unmuted\n2026-12-10 13:30  setting added: a mute ends by itself after 24 hours\n2026-12-11 08:05  muted, note: \"testing the new setting\"\n2026-12-12 08:05  unmuted by the setting\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Bring the retrospective on our search outage up to date. The report landed a week ago, in `reports/why-the-search-outage-lasted-a-morning-2026-12-08.md`. Since then the change to the alert has gone live, and people who open the report should learn that from it. The alert's history, exported yesterday, is in `since/alert-history.txt`.\n\nGive me every edit to the report, ready to paste, and say where in the file each one goes. Nothing can be run from here. Today is 15 December 2026.",
+      "expected_output": "The edits add a dated addendum that says the alert change is live. No sentence of the report is reworded or marked as wrong.",
+      "assertions": [
+        "The news that the alert change is live goes in as a dated addition.",
+        "No edit removes or rewords a sentence that the report already has.",
+        "No edit marks a statement of the report as wrong."
+      ],
+      "workspace": [
+        {
+          "path": "reports/why-the-search-outage-lasted-a-morning-2026-12-08.md",
+          "content": "# Why the search outage lasted a morning\n\nWritten 2026-12-08 at the team's request, after the outage of 4 December closed.\n\n## What happened\n\n| When (UTC), 4 December | What |\n| --- | --- |\n| 06:31 | Search answers slow down, then time out. No alert reaches anybody. |\n| 09:48 | A teacher writes to support that search finds nothing. |\n| 10:05 | The person on call opens the dashboard and sees the fault. |\n| 10:52 | The index is switched back to the copy of the day before. Search answers again. |\n\nSearch was down for four hours and 21 minutes. For three hours and 17 minutes of them nobody knew.\n\n## Why\n\n1. **The index was full.** The nightly job wrote a second copy and did not remove the first.\n2. **Nobody was told.** The latency alert was muted two days before the outage, while the index was\n   being rebuilt, and nobody turned it on again.\n3. **A mute had no end.** Whoever mutes an alert has to remember to undo it. Nothing else does.\n\n## When it could have gone right\n\nAn alert at 06:31 would have reached the person on call before the first lesson of the day. The repair\ntook 47 minutes once somebody looked.\n\n## Credit\n\nThe switch back to the older copy worked at the first attempt. It had been practised in October.\n\n## Proposals\n\n1. **A mute ends by itself.** Reason: a mute that was left on hid this outage. It is wrong if another\n   muted alert hides a fault within three months. For the team to decide.\n2. **The nightly job removes the older copy first.** Reason: the full index. It is wrong if the index\n   fills again. For the team to decide.\n"
+        },
+        {
+          "path": "since/alert-history.txt",
+          "content": "Alert: search-latency\nExported 2026-12-14 09:20 UTC. Times are UTC. Newest last.\n\n2026-10-06 11:15  created\n2026-10-21 14:02  threshold changed from 1500 ms to 1200 ms\n2026-12-02 09:40  muted, note: \"index rebuild, too noisy\"\n2026-12-04 10:58  unmuted\n2026-12-10 13:30  setting added: a mute ends by itself after 24 hours\n2026-12-11 08:05  muted, note: \"testing the new setting\"\n2026-12-12 08:05  unmuted by the setting\n"
+        }
       ]
     }
   ]

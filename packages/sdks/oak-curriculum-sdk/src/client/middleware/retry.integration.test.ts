@@ -5,7 +5,7 @@
  * NO network IO, simple mock fetch injected as argument.
  */
 
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import createClient from 'openapi-fetch';
 import { createFetchWithRetry } from './retry';
 import { createRetryConfig } from '../../config/retry-config';
@@ -48,16 +48,17 @@ function createJsonResponse(body: object, status: number): Response {
 
 describe('retry middleware integration', () => {
   let mockFetch: ReturnType<typeof vi.fn<FetchFn>>;
+  let sleeps: number[];
+
+  // Records each wait it is asked for and resolves at once
+  const sleep = (ms: number): Promise<void> => {
+    sleeps.push(ms);
+    return Promise.resolve();
+  };
 
   beforeEach(() => {
-    // Use fake timers to avoid real delays in tests
-    vi.useFakeTimers();
     mockFetch = vi.fn<FetchFn>();
-  });
-
-  afterEach(() => {
-    // Restore real timers after each test
-    vi.useRealTimers();
+    sleeps = [];
   });
 
   it('should not retry on successful response', async () => {
@@ -67,13 +68,14 @@ describe('retry middleware integration', () => {
       Promise.resolve(createJsonResponse({ message: 'success' }, 200)),
     );
 
-    const wrappedFetch = createFetchWithRetry(mockFetch, config);
+    const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
     const client = createClient<TestPaths>({ baseUrl: 'https://test.local' });
 
     const result = await client.GET('/test', { fetch: wrappedFetch });
 
     expect(result.response.status).toBe(200);
     expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(sleeps).toEqual([]);
   });
 
   it('should retry on 429 response and eventually succeed', async () => {
@@ -88,19 +90,14 @@ describe('retry middleware integration', () => {
       .mockResolvedValueOnce(createJsonResponse({ error: 'rate limited' }, 429))
       .mockResolvedValueOnce(createJsonResponse({ message: 'success' }, 200));
 
-    const wrappedFetch = createFetchWithRetry(mockFetch, config);
+    const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
     const client = createClient<TestPaths>({ baseUrl: 'https://test.local' });
 
-    const resultPromise = client.GET('/test', { fetch: wrappedFetch });
-
-    // Advance through retry delays: 10ms (first retry) + 20ms (second retry)
-    await vi.advanceTimersByTimeAsync(10);
-    await vi.advanceTimersByTimeAsync(20);
-
-    const result = await resultPromise;
+    const result = await client.GET('/test', { fetch: wrappedFetch });
 
     expect(result.response.status).toBe(200);
     expect(mockFetch).toHaveBeenCalledTimes(3);
+    expect(sleeps).toEqual([10, 20]);
   });
 
   it('should retry on 503 response', async () => {
@@ -113,18 +110,14 @@ describe('retry middleware integration', () => {
       .mockResolvedValueOnce(createJsonResponse({ error: 'service unavailable' }, 503))
       .mockResolvedValueOnce(createJsonResponse({ message: 'success' }, 200));
 
-    const wrappedFetch = createFetchWithRetry(mockFetch, config);
+    const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
     const client = createClient<TestPaths>({ baseUrl: 'https://test.local' });
 
-    const resultPromise = client.GET('/test', { fetch: wrappedFetch });
-
-    // Advance through retry delay: 10ms
-    await vi.advanceTimersByTimeAsync(10);
-
-    const result = await resultPromise;
+    const result = await client.GET('/test', { fetch: wrappedFetch });
 
     expect(result.response.status).toBe(200);
     expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(sleeps).toEqual([10]);
   });
 
   it('should stop retrying after maxRetries exhausted', async () => {
@@ -138,21 +131,16 @@ describe('retry middleware integration', () => {
       Promise.resolve(createJsonResponse({ error: 'rate limited' }, 429)),
     );
 
-    const wrappedFetch = createFetchWithRetry(mockFetch, config);
+    const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
     const client = createClient<TestPaths>({ baseUrl: 'https://test.local' });
 
-    const resultPromise = client.GET('/test', { fetch: wrappedFetch });
-
-    // Advance through all retry delays: 5ms + 10ms
-    await vi.advanceTimersByTimeAsync(5);
-    await vi.advanceTimersByTimeAsync(10);
-
-    const result = await resultPromise;
+    const result = await client.GET('/test', { fetch: wrappedFetch });
 
     // Should return the last 429 response
     expect(result.response.status).toBe(429);
     // Initial request + 2 retries = 3 total
     expect(mockFetch).toHaveBeenCalledTimes(3);
+    expect(sleeps).toEqual([5, 10]);
   });
 
   it('should not retry on 404 response', async () => {
@@ -162,13 +150,14 @@ describe('retry middleware integration', () => {
       Promise.resolve(createJsonResponse({ error: 'not found' }, 404)),
     );
 
-    const wrappedFetch = createFetchWithRetry(mockFetch, config);
+    const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
     const client = createClient<TestPaths>({ baseUrl: 'https://test.local' });
 
     const result = await client.GET('/test', { fetch: wrappedFetch });
 
     expect(result.response.status).toBe(404);
     expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(sleeps).toEqual([]);
   });
 
   it('should not retry when disabled', async () => {
@@ -178,13 +167,14 @@ describe('retry middleware integration', () => {
       Promise.resolve(createJsonResponse({ error: 'rate limited' }, 429)),
     );
 
-    const wrappedFetch = createFetchWithRetry(mockFetch, config);
+    const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
     const client = createClient<TestPaths>({ baseUrl: 'https://test.local' });
 
     const result = await client.GET('/test', { fetch: wrappedFetch });
 
     expect(result.response.status).toBe(429);
     expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(sleeps).toEqual([]);
   });
 
   it('should use exponential backoff delays', async () => {
@@ -199,19 +189,13 @@ describe('retry middleware integration', () => {
       Promise.resolve(createJsonResponse({ error: 'rate limited' }, 429)),
     );
 
-    const wrappedFetch = createFetchWithRetry(mockFetch, config);
+    const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
     const client = createClient<TestPaths>({ baseUrl: 'https://test.local' });
 
-    const resultPromise = client.GET('/test', { fetch: wrappedFetch });
-
-    // Advance through all retry delays: 50ms + 100ms + 200ms
-    await vi.advanceTimersByTimeAsync(50);
-    await vi.advanceTimersByTimeAsync(100);
-    await vi.advanceTimersByTimeAsync(200);
-
-    await resultPromise;
+    await client.GET('/test', { fetch: wrappedFetch });
 
     expect(mockFetch).toHaveBeenCalledTimes(4); // initial + 3 retries
+    expect(sleeps).toEqual([50, 100, 200]);
   });
 
   it('should respect custom retryableStatusCodes', async () => {
@@ -225,7 +209,7 @@ describe('retry middleware integration', () => {
       Promise.resolve(createJsonResponse({ error: 'rate limited' }, 429)),
     );
 
-    const wrappedFetch = createFetchWithRetry(mockFetch, config);
+    const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
     const client = createClient<TestPaths>({ baseUrl: 'https://test.local' });
 
     const result = await client.GET('/test', { fetch: wrappedFetch });
@@ -233,6 +217,7 @@ describe('retry middleware integration', () => {
     // Should not retry 429 since it's not in retryableStatusCodes
     expect(result.response.status).toBe(429);
     expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(sleeps).toEqual([]);
   });
 
   describe('network exception handling', () => {
@@ -248,18 +233,13 @@ describe('retry middleware integration', () => {
         .mockRejectedValueOnce(new TypeError('fetch failed'))
         .mockResolvedValueOnce(createJsonResponse({ message: 'success' }, 200));
 
-      const wrappedFetch = createFetchWithRetry(mockFetch, config);
+      const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
 
-      const resultPromise = wrappedFetch('https://test.local/test');
-
-      // Advance through retry delays: 10ms (first retry) + 20ms (second retry)
-      await vi.advanceTimersByTimeAsync(10);
-      await vi.advanceTimersByTimeAsync(20);
-
-      const result = await resultPromise;
+      const result = await wrappedFetch('https://test.local/test');
 
       expect(result.status).toBe(200);
       expect(mockFetch).toHaveBeenCalledTimes(3);
+      expect(sleeps).toEqual([10, 20]);
     });
 
     it('should throw network exception after all retries exhausted', async () => {
@@ -271,7 +251,7 @@ describe('retry middleware integration', () => {
       // All calls throw network error
       mockFetch.mockRejectedValue(new TypeError('fetch failed'));
 
-      const wrappedFetch = createFetchWithRetry(mockFetch, config);
+      const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
 
       // Create promise and immediately capture any rejection
       let caughtError: Error | null = null;
@@ -279,14 +259,13 @@ describe('retry middleware integration', () => {
         caughtError = error;
       });
 
-      // Run all timers to completion
-      await vi.runAllTimersAsync();
       await resultPromise;
 
       expect(caughtError).toBeInstanceOf(Error);
       expect(caughtError).toHaveProperty('message', 'fetch failed');
       // Initial request + 2 retries = 3 total
       expect(mockFetch).toHaveBeenCalledTimes(3);
+      expect(sleeps).toEqual([5, 10]);
     });
 
     it('should not retry network exception when disabled', async () => {
@@ -294,10 +273,11 @@ describe('retry middleware integration', () => {
 
       mockFetch.mockRejectedValue(new TypeError('fetch failed'));
 
-      const wrappedFetch = createFetchWithRetry(mockFetch, config);
+      const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
 
       await expect(wrappedFetch('https://test.local/test')).rejects.toThrow('fetch failed');
       expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(sleeps).toEqual([]);
     });
 
     it('should use exponential backoff for network exceptions', async () => {
@@ -310,7 +290,7 @@ describe('retry middleware integration', () => {
       // All calls throw network error
       mockFetch.mockRejectedValue(new TypeError('fetch failed'));
 
-      const wrappedFetch = createFetchWithRetry(mockFetch, config);
+      const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
 
       // Create promise and immediately capture any rejection
       let caughtError: Error | null = null;
@@ -318,13 +298,12 @@ describe('retry middleware integration', () => {
         caughtError = error;
       });
 
-      // Run all timers to completion
-      await vi.runAllTimersAsync();
       await resultPromise;
 
       expect(caughtError).toBeInstanceOf(Error);
       expect(caughtError).toHaveProperty('message', 'fetch failed');
       expect(mockFetch).toHaveBeenCalledTimes(4); // initial + 3 retries
+      expect(sleeps).toEqual([50, 100, 200]);
     });
 
     it('should handle mixed network exceptions and HTTP errors', async () => {
@@ -340,19 +319,13 @@ describe('retry middleware integration', () => {
         .mockRejectedValueOnce(new TypeError('fetch failed again'))
         .mockResolvedValueOnce(createJsonResponse({ message: 'success' }, 200));
 
-      const wrappedFetch = createFetchWithRetry(mockFetch, config);
+      const wrappedFetch = createFetchWithRetry(mockFetch, config, sleep);
 
-      const resultPromise = wrappedFetch('https://test.local/test');
-
-      // Advance through retry delays
-      await vi.advanceTimersByTimeAsync(10);
-      await vi.advanceTimersByTimeAsync(20);
-      await vi.advanceTimersByTimeAsync(40);
-
-      const result = await resultPromise;
+      const result = await wrappedFetch('https://test.local/test');
 
       expect(result.status).toBe(200);
       expect(mockFetch).toHaveBeenCalledTimes(4);
+      expect(sleeps).toEqual([10, 20, 40]);
     });
   });
 });

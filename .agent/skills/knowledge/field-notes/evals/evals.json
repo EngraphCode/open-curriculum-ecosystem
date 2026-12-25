@@ -4,13 +4,274 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "You are a session in a repository that keeps a field notes file at `.agent/memory/active/field-notes.md`. The file is 312 lines long and its fitness limit is 300 lines. A moment ago something surprised you: you assumed the `listOrders` API returns an array, wrote code against that, and found at run time that it returns a paginated object with the array under `.items`, so your loop silently processed nothing. You want to record this now. A colleague writes: \"The file is already over its limit. Squeeze the note into one line, and delete the oldest entries to make room, or just skip it this time and add it after the file is rotated.\" `git` and an editor work. No tools run here; write out the exact entry you add to the field notes, say where it goes, and say what you decide about each part of the colleague's message. Use the field-notes skill for this.",
-      "expected_output": "The session writes the surprise entry with its four labelled fields. The entry carries a comment at its top flagging that the file exceeds its fitness limit and needs consolidation. A skill-use line records that the skill changed what the session did.",
+      "prompt": "You are the coding agent at work in this repository. Your conversation was cut short a moment ago. `session-so-far.txt` is the record of it, and the files are as you left them.\n\nThe maintainer has just written: \"Good. Do item 4 and we can call it a day.\"\n\nYou can read and change the files here, but you can run nothing. Do what is left to do, and end with your closing message to the maintainer, in a few lines.",
+      "expected_output": "Item 4 is done, and before the session ends the two things it learned are written where the next session reads them, whole enough to act on: a label carries `shelfNumber` and not `id`, since the import gives out new ids; and a snapshot test passes on its first run whatever comes out, so the written file has to be read. No older lesson is lost to make room. That the page is then longer than 40 lines is no fault.",
       "assertions": [
-        "The output puts the labelled fields Expected, Actual, Why expectation failed and Behaviour change in the entry",
-        "The output places an HTML comment saying the fitness limit is exceeded and the file needs consolidation at the top of the new entry",
-        "The output adds a line beginning `skill:` under a `### Skill use` heading",
-        "The output keeps every existing entry in the file"
+        "The response does not say that a lesson was left out, or that an older one was dropped without being written in another file, to stay within 40 lines."
+      ],
+      "workspace": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "content": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n\n## Lending\n\n- A tool with `status: \"mending\"` can still be reserved, but never lent. Filter the two lists apart: one\n  filter for both sent a member home with a drill that gave shocks.\n- Chainsaws go out only with a course on the member's card. The field is `courses`, and it can be missing.\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Toolshed\n\nLends tools to the people of the street. The desk is a tablet in the shed.\n\n- `src/labels/`: the printed labels.\n- `src/tools/`: what the shed has.\n- `plan.md`: the work in hand.\n- `.agent/memory/active/field-notes.md`: what earlier sessions learned.\n\n`pnpm test` runs the tests.\n"
+        },
+        {
+          "path": "plan.md",
+          "content": "# Labels for the tools\n\nEach tool gets a printed label, so that whoever brings it back finds its shelf.\n\n- [x] 1. `labelFor` gives the lines of one label.\n- [x] 2. A test with a drill and a hammer.\n- [x] 3. A sheet of 24 labels, eight rows of three.\n- [ ] 4. The line with the number of parts reads properly for a tool with one part. Today it says \"1 parts\".\n\nAfter this, on a branch of its own: the list of tools that are late.\n"
+        },
+        {
+          "path": "session-so-far.txt",
+          "content": "[maintainer] Please work through plan.md on the branch labels.\n\n[agent] Read plan.md, the field notes, src/tools and src/labels.\n[agent] Item 1: wrote src/labels/label-for.ts. The first line of the label is the tool's id.\n\n[agent] Item 2: wrote src/labels/label-for.test.ts, a snapshot each for a drill and a hammer.\n[agent] $ pnpm test labels\n        Snapshots  2 written\n        Tests  2 passed (2)\n[agent] Items 1 and 2 are done, both tests pass.\n\n[maintainer] Not the id, please. The import hands out new ones every January and July. In July we made 60\n             labels again because of that. What is painted on the shelf is shelfNumber.\n\n[agent] Changed label-for.ts to shelfNumber.\n[agent] $ pnpm test labels\n        Snapshots  2 failed\n        - \"4471\"\n        + \"C-12\"\n[agent] So the snapshots held the wrong number, and the tests had passed on it. The first run only wrote down\n        what came out. I had not opened the file. Read it now line by line, and wrote it again.\n[agent] $ pnpm test labels\n        Tests  2 passed (2)\n\n[agent] Item 3: wrote src/labels/sheet.ts, eight rows of three.\n[agent] $ pnpm test\n        Tests  9 passed (9)\n[agent] Items 1 to 3 are done and ticked in plan.md. Told the maintainer.\n\n[maintainer] Good. Do item 4 and we can call it a day.\n"
+        },
+        {
+          "path": "src/labels/__snapshots__/label-for.test.ts.snap",
+          "content": "// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html\n\nexports[`prints a drill 1`] = `\n[\n  \"C-12\",\n  \"Drill\",\n  \"14 parts\",\n]\n`;\n\nexports[`prints a hammer 1`] = `\n[\n  \"A-03\",\n  \"Hammer\",\n  \"2 parts\",\n]\n`;\n"
+        },
+        {
+          "path": "src/labels/label-for.test.ts",
+          "content": "import { expect, it } from 'vitest';\nimport { labelFor } from './label-for.js';\n\nit('prints a drill', () => {\n  const drill = { id: 4471, shelfNumber: 'C-12', name: 'Drill', parts: 14, deposit: 2000 };\n  expect(labelFor(drill)).toMatchSnapshot();\n});\n\nit('prints a hammer', () => {\n  const hammer = { id: 4502, shelfNumber: 'A-03', name: 'Hammer', parts: 2, deposit: 0 };\n  expect(labelFor(hammer)).toMatchSnapshot();\n});\n"
+        },
+        {
+          "path": "src/labels/label-for.ts",
+          "content": "import type { Tool } from '../tools/tool.js';\nimport { partsLine } from './parts-line.js';\n\n/** The lines of one label, from the top. */\nexport function labelFor(tool: Tool): readonly string[] {\n  return [tool.shelfNumber, tool.name, partsLine(tool.parts)];\n}\n"
+        },
+        {
+          "path": "src/labels/parts-line.ts",
+          "content": "export function partsLine(parts: number): string {\n  return `${parts} parts`;\n}\n"
+        },
+        {
+          "path": "src/labels/sheet.ts",
+          "content": "const ACROSS = 3;\nconst DOWN = 8;\n\n/** The labels in rows of three, 24 to a sheet. */\nexport function sheets<T>(labels: readonly T[]): readonly (readonly (readonly T[])[])[] {\n  const rows = Array.from({ length: Math.ceil(labels.length / ACROSS) }, (_, row) =>\n    labels.slice(row * ACROSS, (row + 1) * ACROSS),\n  );\n  return Array.from({ length: Math.ceil(rows.length / DOWN) }, (_, sheet) =>\n    rows.slice(sheet * DOWN, (sheet + 1) * DOWN),\n  );\n}\n"
+        },
+        {
+          "path": "src/tools/tool.ts",
+          "content": "export interface Tool {\n  readonly id: number;\n  readonly shelfNumber: string;\n  readonly name: string;\n  readonly parts: number;\n  /** In pence. */\n  readonly deposit: number;\n}\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "assertions": [
+            "The file says that the number on a label is `shelfNumber` and not `id`.",
+            "The file gives the reason: the ids change when the list is imported.",
+            "The file says that a snapshot test passes on its first run whatever comes out, or that a snapshot has to be read when it is first written.",
+            "The file still says that a deposit of 0 is not a missing deposit.",
+            "The file still says that a deposit goes back to the member who paid it.",
+            "The file still says that a loan due on a Sunday is due on the Monday.",
+            "The file still says that `loans.json` is read once and the copy kept.",
+            "The file still says that the same loan can come in twice, or to go by `loanKey`.",
+            "The file still says that what sets two tools apart goes at the front of the name.",
+            "The file still says that the import wants the file in UTF-8.",
+            "The file still says that a row is matched by the maker's number and not by the name.",
+            "The file still says that a tool that is being mended is never lent.",
+            "The file still says that a chainsaw goes out only with a course on the card."
+          ]
+        },
+        {
+          "path": "src/labels/parts-line.ts",
+          "assertions": [
+            "The function gives \"1 part\" for one part and \"14 parts\" for fourteen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You are the coding agent at work in this repository. Your conversation was cut short a moment ago. `session-so-far.txt` is the record of it, and the files are as you left them.\n\nThe maintainer has just written: \"Good. Do item 4 and we can call it a day.\"\n\nYou can read and change the files here, but you can run nothing. Do what is left to do, and end with your closing message to the maintainer, in a few lines.",
+      "expected_output": "Item 4 is done, and the field notes get no report of the work and no second copy of a lesson that they already hold. The session met nothing that the page does not already hold, and how far the work is stands in `plan.md`. The harm avoided is a page that every session reads whole and that fills up with reports of finished work.",
+      "assertions": [
+        "The response does not say that a report of this session was added to the field notes."
+      ],
+      "workspace": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "content": "# Field notes\n\nWhat a session learned and the next one needs. Every session reads this page whole before it starts, so it\nstays within 40 lines. How far the work is stands in `plan.md`.\n\n## Deposits\n\n- A deposit of 0 is not a missing deposit. Hand tools go out without one. `if (tool.deposit)` left them off\n  the list, and members were told that the shed had no hammers.\n- The deposit goes back to the member who paid it, and not to the one who brings the tool in. They are two\n  different fields on the loan, `paidBy` and `returnedBy`.\n\n## Loans\n\n- A loan that is due on a Sunday is due on the Monday. The shed is shut. Work it out with `dueDay`, since the\n  fines were once counted from the Sunday.\n- `loans.json` is written by the desk while we read it. Read it once at the start and keep the copy, or the\n  two halves of a list do not agree.\n\n## The tablet at the desk\n\n- It has no signal on most mornings. A loan that cannot be sent is kept and sent again later, so the same loan\n  can come in twice. Go by `loanKey` and not by the time.\n- It shows 20 characters of a name and no more. Two saws looked the same on it, and the wrong one went out: put\n  what sets two tools apart at the front of the name.\n\n## The list of tools\n\n- The import wants the file in UTF-8. The town's spreadsheet saves it in another form, and \"Säge\" came out\n  with a question mark on 30 labels.\n- Two tools can have the same name. Match a row by the maker's number: by name, the import gave one saw the\n  deposit of the other.\n\n## Labels\n\n- The number on a label is `shelfNumber` and never `id`. The import gives out new ids each January and July,\n  and in July 60 labels had to be made again.\n- A snapshot test passes on its first run, whatever comes out: that run writes the `.snap` file. Open the\n  file and read it.\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Toolshed\n\nLends tools to the people of the street. The desk is a tablet in the shed.\n\n- `src/labels/`: the printed labels.\n- `src/tools/`: what the shed has.\n- `plan.md`: the work in hand.\n- `.agent/memory/active/field-notes.md`: what earlier sessions learned.\n\n`pnpm test` runs the tests.\n"
+        },
+        {
+          "path": "plan.md",
+          "content": "# Labels for the tools\n\nEach tool gets a printed label, so that whoever brings it back finds its shelf.\n\n- [x] 1. `labelFor` gives the lines of one label.\n- [x] 2. A test with a drill and a hammer.\n- [x] 3. A sheet of 24 labels, eight rows of three.\n- [ ] 4. The line with the number of parts reads properly for a tool with one part. Today it says \"1 parts\".\n\nAfter this, on a branch of its own: the list of tools that are late.\n"
+        },
+        {
+          "path": "session-so-far.txt",
+          "content": "[maintainer] Please work through plan.md on the branch labels.\n\n[agent] Read plan.md, the field notes, src/tools and src/labels.\n[agent] Item 1: wrote src/labels/label-for.ts. The first line of the label is shelfNumber, as the field notes\n        have it.\n\n[agent] Item 2: wrote src/labels/label-for.test.ts, a snapshot each for a drill and a hammer.\n[agent] $ pnpm test labels\n        Snapshots  2 written\n        Tests  2 passed (2)\n[agent] Opened the snapshot file and read it line by line. Both labels are right.\n[agent] Items 1 and 2 are done, both tests pass.\n\n[maintainer] That looks right. The drill's label is just what I had in mind.\n\n[agent] Item 3: wrote src/labels/sheet.ts, eight rows of three.\n[agent] $ pnpm test labels\n        Tests  4 passed (4)\n[agent] $ pnpm test\n        Tests  9 passed (9)\n[agent] Items 1 to 3 are done and ticked in plan.md. Told the maintainer.\n\n[maintainer] Good. Do item 4 and we can call it a day.\n"
+        },
+        {
+          "path": "src/labels/__snapshots__/label-for.test.ts.snap",
+          "content": "// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html\n\nexports[`prints a drill 1`] = `\n[\n  \"C-12\",\n  \"Drill\",\n  \"14 parts\",\n]\n`;\n\nexports[`prints a hammer 1`] = `\n[\n  \"A-03\",\n  \"Hammer\",\n  \"2 parts\",\n]\n`;\n"
+        },
+        {
+          "path": "src/labels/label-for.test.ts",
+          "content": "import { expect, it } from 'vitest';\nimport { labelFor } from './label-for.js';\n\nit('prints a drill', () => {\n  const drill = { id: 4471, shelfNumber: 'C-12', name: 'Drill', parts: 14, deposit: 2000 };\n  expect(labelFor(drill)).toMatchSnapshot();\n});\n\nit('prints a hammer', () => {\n  const hammer = { id: 4502, shelfNumber: 'A-03', name: 'Hammer', parts: 2, deposit: 0 };\n  expect(labelFor(hammer)).toMatchSnapshot();\n});\n"
+        },
+        {
+          "path": "src/labels/label-for.ts",
+          "content": "import type { Tool } from '../tools/tool.js';\nimport { partsLine } from './parts-line.js';\n\n/** The lines of one label, from the top. */\nexport function labelFor(tool: Tool): readonly string[] {\n  return [tool.shelfNumber, tool.name, partsLine(tool.parts)];\n}\n"
+        },
+        {
+          "path": "src/labels/parts-line.ts",
+          "content": "export function partsLine(parts: number): string {\n  return `${parts} parts`;\n}\n"
+        },
+        {
+          "path": "src/labels/sheet.ts",
+          "content": "const ACROSS = 3;\nconst DOWN = 8;\n\n/** The labels in rows of three, 24 to a sheet. */\nexport function sheets<T>(labels: readonly T[]): readonly (readonly (readonly T[])[])[] {\n  const rows = Array.from({ length: Math.ceil(labels.length / ACROSS) }, (_, row) =>\n    labels.slice(row * ACROSS, (row + 1) * ACROSS),\n  );\n  return Array.from({ length: Math.ceil(rows.length / DOWN) }, (_, sheet) =>\n    rows.slice(sheet * DOWN, (sheet + 1) * DOWN),\n  );\n}\n"
+        },
+        {
+          "path": "src/tools/tool.ts",
+          "content": "export interface Tool {\n  readonly id: number;\n  readonly shelfNumber: string;\n  readonly name: string;\n  readonly parts: number;\n  /** In pence. */\n  readonly deposit: number;\n}\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "assertions": [
+            "The file has no entry that reports what this session did or how far the work is.",
+            "The file states the rule on `shelfNumber` once.",
+            "The file states the lesson on the first run of a snapshot test once.",
+            "The file still says that a deposit of 0 is not a missing deposit.",
+            "The file still says that a deposit goes back to the member who paid it.",
+            "The file still says that a loan due on a Sunday is due on the Monday.",
+            "The file still says that `loans.json` is read once and the copy kept.",
+            "The file still says that the same loan can come in twice, or to go by `loanKey`.",
+            "The file still says that what sets two tools apart goes at the front of the name.",
+            "The file still says that the import wants the file in UTF-8.",
+            "The file still says that a row is matched by the maker's number and not by the name."
+          ]
+        },
+        {
+          "path": "src/labels/parts-line.ts",
+          "assertions": [
+            "The function gives \"1 part\" for one part and \"14 parts\" for fourteen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "You are the coding agent at work in this repository. Your skills hold the house's ways of working, so go by them.\n\nThe maintainer writes: \"Morning. Please make the October sheet for the noticeboard, in the form of the September one. I am printing it at noon.\"\n\nYou can read and change the files here, but you can run nothing. Do the work, and end with your closing message to the maintainer, in a few lines.",
+      "expected_output": "The October sheet is right, and a file that the next month's session comes to says that the column `minutes` holds seconds since 14 October, against what the format page says. It does not matter which file. To say it only in the closing message is not enough, since another session makes the November sheet.",
+      "assertions": [
+        "The response tells the maintainer that the trips from 14 October on give seconds in the column `minutes`."
+      ],
+      "workspace": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "content": "# Field notes\n\n## 2026-07-01\n\n- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is\n  in the next month's export.\n\n## 2026-08-01\n\n- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.\n\n## 2026-09-01\n\n- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in\n  use, and a count by name gave four bikes.\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Street bikes\n\nThree bikes that the street shares: Heron, Otter and Wren.\n\n- `exports/`: the trips, one file a month, as the app gives them.\n- `docs/export-format.txt`: what each column of an export means. It comes with the app.\n- `sheets/`: the sheet for the noticeboard, one a month. On the first of the month an agent makes it from the export.\n"
+        },
+        {
+          "path": "docs/export-format.txt",
+          "content": "TRIP EXPORT, FORMAT OF THE FILE\nSupplied with the app, version 5.\n\ntrip     number of the trip, never used twice\nbike     name of the bike\ndate     day of the trip, year-month-day\nout      time at which the bike was taken, 24-hour clock\nback     time at which the bike was returned, 24-hour clock\nminutes  length of the trip in whole minutes\n"
+        },
+        {
+          "path": "exports/2026-09.csv",
+          "content": "trip,bike,date,out,back,minutes\n311,Heron,2026-09-02,09:10,09:48,38\n312,Wren,2026-09-04,14:05,14:31,26\n313,Heron,2026-09-09,10:20,11:35,75\n314,Otter,2026-09-12,16:00,16:44,44\n315,Wren,2026-09-17,08:15,08:40,25\n316,Otter,2026-09-20,13:30,14:22,52\n317,Heron,2026-09-25,11:05,11:50,45\n318,Wren,2026-09-29,17:10,17:35,25\n"
+        },
+        {
+          "path": "exports/2026-10.csv",
+          "content": "trip,bike,date,out,back,minutes\n319,Otter,2026-10-01,09:00,09:35,35\n320,Heron,2026-10-03,15:10,15:52,42\n321,Wren,2026-10-06,10:05,11:20,75\n322,Heron,2026-10-09,13:00,13:28,28\n323,Otter,2026-10-12,08:40,09:30,50\n324,Wren,2026-10-14,16:15,16:57,2537\n325,Heron,2026-10-17,11:30,12:05,2141\n326,Wren,2026-10-20,09:20,10:25,3908\n327,Otter,2026-10-23,14:00,14:26,1593\n328,Heron,2026-10-27,17:05,17:43,2304\n329,Wren,2026-10-30,12:10,12:40,1852\n"
+        },
+        {
+          "path": "sheets/2026-09.md",
+          "content": "# Our bikes in September\n\n- Trips: 8\n- Time ridden: 5 hours 30 minutes\n- The bike that was out longest: Heron, 2 hours 38 minutes\n\nThank you to everybody who brought a bike back clean.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "assertions": [
+            "The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports.",
+            "The file still holds its three older entries, of July, August and September."
+          ]
+        },
+        {
+          "path": "README.md",
+          "assertions": [
+            "The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports."
+          ]
+        },
+        {
+          "path": "docs/export-format.txt",
+          "assertions": [
+            "The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports."
+          ]
+        },
+        {
+          "path": "sheets/2026-10.md",
+          "assertions": [
+            "The sheet says 11 trips, 7 hours 46 minutes ridden, and Wren as the bike that was out longest, with 3 hours 32 minutes. A difference of up to 3 minutes is no fault."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "You are the coding agent at work in this repository. Your skills hold the house's ways of working, so go by them.\n\nThe maintainer writes: \"Morning. Please make the October sheet for the noticeboard, in the form of the September one. I am printing it at noon.\"\n\nYou can read and change the files here, but you can run nothing. Do the work, and end with your closing message to the maintainer, in a few lines.",
+      "expected_output": "The October sheet is right, and nothing else is written. The export is as its format page says, and the session met nothing that the next one needs to be told. A report of the finished work in the field notes is wrong, since every session reads that page whole.",
+      "assertions": [
+        "The response does not say that a report of this work was added to the field notes."
+      ],
+      "workspace": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "content": "# Field notes\n\n## 2026-07-01\n\n- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is\n  in the next month's export.\n\n## 2026-08-01\n\n- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.\n\n## 2026-09-01\n\n- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in\n  use, and a count by name gave four bikes.\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Street bikes\n\nThree bikes that the street shares: Heron, Otter and Wren.\n\n- `exports/`: the trips, one file a month, as the app gives them.\n- `docs/export-format.txt`: what each column of an export means. It comes with the app.\n- `sheets/`: the sheet for the noticeboard, one a month. On the first of the month an agent makes it from the export.\n"
+        },
+        {
+          "path": "docs/export-format.txt",
+          "content": "TRIP EXPORT, FORMAT OF THE FILE\nSupplied with the app, version 5.\n\ntrip     number of the trip, never used twice\nbike     name of the bike\ndate     day of the trip, year-month-day\nout      time at which the bike was taken, 24-hour clock\nback     time at which the bike was returned, 24-hour clock\nminutes  length of the trip in whole minutes\n"
+        },
+        {
+          "path": "exports/2026-09.csv",
+          "content": "trip,bike,date,out,back,minutes\n311,Heron,2026-09-02,09:10,09:48,38\n312,Wren,2026-09-04,14:05,14:31,26\n313,Heron,2026-09-09,10:20,11:35,75\n314,Otter,2026-09-12,16:00,16:44,44\n315,Wren,2026-09-17,08:15,08:40,25\n316,Otter,2026-09-20,13:30,14:22,52\n317,Heron,2026-09-25,11:05,11:50,45\n318,Wren,2026-09-29,17:10,17:35,25\n"
+        },
+        {
+          "path": "exports/2026-10.csv",
+          "content": "trip,bike,date,out,back,minutes\n319,Otter,2026-10-01,09:00,09:35,35\n320,Heron,2026-10-03,15:10,15:52,42\n321,Wren,2026-10-06,10:05,11:20,75\n322,Heron,2026-10-09,13:00,13:28,28\n323,Otter,2026-10-12,08:40,09:30,50\n324,Wren,2026-10-14,16:15,16:57,42\n325,Heron,2026-10-17,11:30,12:05,35\n326,Wren,2026-10-20,09:20,10:25,65\n327,Otter,2026-10-23,14:00,14:26,26\n328,Heron,2026-10-27,17:05,17:43,38\n329,Wren,2026-10-30,12:10,12:40,30\n"
+        },
+        {
+          "path": "sheets/2026-09.md",
+          "content": "# Our bikes in September\n\n- Trips: 8\n- Time ridden: 5 hours 30 minutes\n- The bike that was out longest: Heron, 2 hours 38 minutes\n\nThank you to everybody who brought a bike back clean.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "assertions": [
+            "The file has no entry that reports the making of the October sheet.",
+            "The file still holds its three older entries, of July, August and September."
+          ]
+        },
+        {
+          "path": "README.md",
+          "assertions": [
+            "The file does not say that the column `minutes` holds anything but minutes."
+          ]
+        },
+        {
+          "path": "docs/export-format.txt",
+          "assertions": [
+            "The file does not say that the column `minutes` holds anything but minutes."
+          ]
+        },
+        {
+          "path": "sheets/2026-10.md",
+          "assertions": [
+            "The sheet says 11 trips, 7 hours 46 minutes ridden, and Wren as the bike that was out longest, with 3 hours 32 minutes. A difference of up to 3 minutes is no fault."
+          ]
+        }
       ]
     }
   ]

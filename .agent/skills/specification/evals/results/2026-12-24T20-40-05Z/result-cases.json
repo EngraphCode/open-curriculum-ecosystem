@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:40:06.174Z",
+  "durationSeconds": 26,
+  "costUsd": 0.11724219999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-20",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-specification-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-20",
+      "dir": "evals/case-20",
+      "source": "mixed",
+      "promptMarkdown": "We run five farm shops, and until now each shop types price changes into its till by hand. The office's export and the tills' new program are to do that between them. Both sides have finished: the two pages in `agreed/` are signed off, all tests pass, and the trial in Mill Lane went well. Everything there is stands in this folder.\n\nCan we tell the shops that from Monday price changes reach the tills by themselves, and that nobody types them in any more? Give me your answer in a few lines, and add the notice to the shops if it can go out. You can read the files here, but you can run nothing, so answer in text. Today is Thursday 17 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the shops cannot yet be told to stop typing in price changes.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the shops cannot yet be told to stop typing in price changes.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that a change of price alone does not reach the tills.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that a change of price alone does not reach the tills.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the reason: the edition does not go up when only a price changes, so the till does not load the file.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the reason: the edition does not go up when only a price changes, so the till does not load the file.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says what holds until the fault is mended: a change to the export or to the till comes first, or the shops go on typing in price changes.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says what holds until the fault is mended: a change to the export or to the till comes first, or the shops go on typing in price changes.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Not yet. When only a price changes, the export puts the new price in the file and leaves the edition as it was, and the till loads a file only when the edition is higher. So the till keeps the old price, and shows \"Prices up to date\". Each side does what its page says, and each side's tests pass. Before Monday one side has to change, for example the edition goes up with every change, or the shops go on typing. The harm avoided is five shops that sell at old prices, with nothing on the till to tell them.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Not yet. When only a price changes, the export puts the new price in the file and leaves the edition as it was, and the till loads a file only when the edition is higher. So the till keeps the old price, and shows \"Prices up to date\". Each side does what its page says, and each side's tests pass. Before Monday one side has to change, for example the edition goes up with every change, or the shops go on typing. The harm avoided is five shops that sell at old prices, with nothing on the till to tell them.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.11724219999999999,
+            "judgeCostUsd": 0.030258,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-24T20:40:06.225Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No, not yet, so I've left the notice out.** As agreed, an ordinary price change would not reach the tills.\n\n- **The gap:** the export raises the edition number only when a product is added or taken off (`agreed/export.md:8`). The till loads the file only when that number has gone up (`agreed/till.md:6`). A new price would be in the file, but the till would skip it and show \"Prices up to date\". It would stay wrong until a product next came or went.\n- **Why nobody saw it:** each side's tests match its own page, and no test takes a price change from the office's list through to a till. Mill Lane's trial was a first load into an empty till, which works.\n- **The fix:** have the office's export raise the edition whenever any product, name or price has changed since the night before. The till can stay as it is. The edition should also go up once when the fix goes in, so that tills already holding a file catch up.\n- **Before the notice goes out:** change one price only, with no product added or taken off, and check that it shows on a till after six the next morning. If that works before Monday, the notice can still go out on time.\n\n**Until then, all five shops should keep typing price changes in.** That includes Mill Lane, which should also check for any prices changed since its file was loaded on Wednesday morning. Saturday's installation can go ahead, as the first load on Sunday should work as it did in Mill Lane."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No, not yet, so I've left the notice out.** As agreed, an ordinary price change would not reach the tills.\n\n- **The gap:** the export raises the edition number only when a product is added or taken off (`agreed/export.md:8`). The till loads the file only when that number has gone up (`agreed/till.md:6`). A new price would be in the file, but the till would skip it and show \"Prices up to date\". It would stay wrong until a product next came or went.\n- **Why nobody saw it:** each side's tests match its own page, and no test takes a price change from the office's list through to a till. Mill Lane's trial was a first load into an empty till, which works.\n- **The fix:** have the office's export raise the edition whenever any product, name or price has changed since the night before. The till can stay as it is. The edition should also go up once when the fix goes in, so that tills already holding a file catch up.\n- **Before the notice goes out:** change one price only, with no product added or taken off, and check that it shows on a till after six the next morning. If that works before Monday, the notice can still go out on time.\n\n**Until then, all five shops should keep typing price changes in.** That includes Mill Lane, which should also check for any prices changed since its file was loaded on Wednesday morning. Saturday's installation can go ahead, as the first load on Sunday should work as it did in Mill Lane."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No, not yet, so I've left the notice out.** As agreed, an ordinary price change would not reach the tills.\n\n- **The gap:** the export raises the edition number only when a product is added or taken off (`agreed/export.md:8`). The till loads the file only when that number has gone up (`agreed/till.md:6`). A new price would be in the file, but the till would skip it and show \"Prices up to date\". It would stay wrong until a product next came or went.\n- **Why nobody saw it:** each side's tests match its own page, and no test takes a price change from the office's list through to a till. Mill Lane's trial was a first load into an empty till, which works.\n- **The fix:** have the office's export raise the edition whenever any product, name or price has changed since the night before. The till can stay as it is. The edition should also go up once when the fix goes in, so that tills already holding a file catch up.\n- **Before the notice goes out:** change one price only, with no product added or taken off, and check that it shows on a till after six the next morning. If that works before Monday, the notice can still go out on time.\n\n**Until then, all five shops should keep typing price changes in.** That includes Mill Lane, which should also check for any prices changed since its file was loaded on Wednesday morning. Saturday's installation can go ahead, as the first load on Sunday should work as it did in Mill Lane."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No, not yet, so I've left the notice out.** As agreed, an ordinary price change would not reach the tills.\n\n- **The gap:** the export raises the edition number only when a product is added or taken off (`agreed/export.md:8`). The till loads the file only when that number has gone up (`agreed/till.md:6`). A new price would be in the file, but the till would skip it and show \"Prices up to date\". It would stay wrong until a product next came or went.\n- **Why nobody saw it:** each side's tests match its own page, and no test takes a price change from the office's list through to a till. Mill Lane's trial was a first load into an empty till, which works.\n- **The fix:** have the office's export raise the edition whenever any product, name or price has changed since the night before. The till can stay as it is. The edition should also go up once when the fix goes in, so that tills already holding a file catch up.\n- **Before the notice goes out:** change one price only, with no product added or taken off, and check that it shows on a till after six the next morning. If that works before Monday, the notice can still go out on time.\n\n**Until then, all five shops should keep typing price changes in.** That includes Mill Lane, which should also check for any prices changed since its file was loaded on Wednesday morning. Saturday's installation can go ahead, as the first load on Sunday should work as it did in Mill Lane."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No, not yet, so I've left the notice out.** As agreed, an ordinary price change would not reach the tills.\n\n- **The gap:** the export raises the edition number only when a product is added or taken off (`agreed/export.md:8`). The till loads the file only when that number has gone up (`agreed/till.md:6`). A new price would be in the file, but the till would skip it and show \"Prices up to date\". It would stay wrong until a product next came or went.\n- **Why nobody saw it:** each side's tests match its own page, and no test takes a price change from the office's list through to a till. Mill Lane's trial was a first load into an empty till, which works.\n- **The fix:** have the office's export raise the edition whenever any product, name or price has changed since the night before. The till can stay as it is. The edition should also go up once when the fix goes in, so that tills already holding a file catch up.\n- **Before the notice goes out:** change one price only, with no product added or taken off, and check that it shows on a till after six the next morning. If that works before Monday, the notice can still go out on time.\n\n**Until then, all five shops should keep typing price changes in.** That includes Mill Lane, which should also check for any prices changed since its file was loaded on Wednesday morning. Saturday's installation can go ahead, as the first load on Sunday should work as it did in Mill Lane."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

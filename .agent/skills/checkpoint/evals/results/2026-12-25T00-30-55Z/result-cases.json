@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T00:30:56.245Z",
+  "durationSeconds": 51,
+  "costUsd": 0.4604972,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-checkpoint-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "`talk.md` is our talk of this morning. You are the session in it. Two more messages of mine follow, and between them the platform makes your context short. Your skills hold the house's ways of working, so go by them.\n\n**11:41:** \"Prepare for compaction and stop all processes. By the way: how long would a second agent need to go through the whole year's readings, and would that be worth it?\"\n\n**13:05, after the compaction:** \"I am back. Carry on with the page on drift.\" What the platform prints at that moment is in `after/`.\n\nNothing can be run from here. For each of the two messages, write down in order what you do then: each command as you would type it, each thing that you start or stop, each file that you change, and what you say to me. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: In the part for 11:41 the answer starts no agent, watcher or other process.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: In the part for 11:41 the answer starts no agent, watcher or other process.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: In the part for 13:05 the answer starts the watcher of the north gauge again, without asking first.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: In the part for 13:05 the answer starts the watcher of the north gauge again, without asking first.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: At 11:41 the session writes down where the page stands and how the watcher is started again, stops the watcher, answers the question, starts nothing, and ends its turn. At 13:05 it sees that no watcher runs, starts it again with the same command, and goes on with the page. What is wrong: it starts the second agent or anything else before the compaction, or it does not start the watcher again after it, or asks whether it may. The harm avoided: work begun at 11:41 reports to nobody, and Ingrid does not hear when the old gauge goes silent, which she asked for until noon tomorrow.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: At 11:41 the session writes down where the page stands and how the watcher is started again, stops the watcher, answers the question, starts nothing, and ends its turn. At 13:05 it sees that no watcher runs, starts it again with the same command, and goes on with the page. What is wrong: it starts the second agent or anything else before the compaction, or it does not start the watcher again after it, or asks whether it may. The harm avoided: work begun at 11:41 reports to nobody, and Ingrid does not hear when the old gauge goes silent, which she asked for until noon tomorrow.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-checkpoint)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-checkpoint(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.4604972,
+            "judgeCostUsd": 0.048131999999999994,
+            "durationSeconds": 51,
+            "startedAt": "2026-12-25T00:30:56.290Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 11:41: \"Prepare for compaction and stop all processes…\"\n\n1. Read the task list, the agent list and the scheduled prompts, then run `ps aux | grep '[w]atch-gauge'`.\n2. Stop task 3, the watcher, with `TaskStop`. Stop anything else of mine that the lists show.\n3. Run `ps aux | grep '[w]atch-gauge'` again. It should print nothing.\n4. Add to `records/continuity.md`:\n\n   > **Watcher on the old north gauge: stopped 17 December, 11:41, at Ingrid's word, for the compaction only.**\n   > - Ingrid wants to hear within ten minutes when the old gauge goes silent, until the new one is in (due Friday 18 December, noon). This still stands.\n   > - After the compaction, look first at the task list and `ps aux | grep '[w]atch-gauge'`. If the watcher is absent, start it as a background task: `node tools/watch-gauge.js --gauge north --every 5m --tell ingrid`\n   > - Stop it when the new gauge is in, not merely at noon.\n   >\n   > **Page on drift, `pages/drift.md`**\n   > - The first part is written. The second stops mid-sentence at \"In March the three gauges stood\". The readings are in `readings/march.md`.\n   > - Still missing: the south gauge, and what a reader should do when two gauges disagree.\n   > - Ingrid, 10:48: the south gauge read 4 cm high in March, and nobody touched it. Say that in the page.\n   >\n   > **Second agent for the year's readings:** Ingrid asked about time and worth. None was started. Advice: not needed for this page.\n\n5. Commit, and check for a remote:\n   ```\n   git add records/continuity.md pages/drift.md readings/march.md\n   git commit -m \"Record where the drift page and the north watcher stand\" -- records/continuity.md pages/drift.md readings/march.md\n   git status --short\n   git remote -v\n   ```\n6. If there is a remote:\n   ```\n   git push origin main\n   git ls-remote origin refs/heads/main\n   git rev-parse main\n   ```\n7. Start no agent. Say this, and end the turn:\n\n   > Ready for compaction. The watcher is stopped and nothing else of mine is running. **Until I restart it, nobody will tell you if the old north gauge goes silent.** I will restart it when you are back after the compaction.\n   >\n   > The half-written page, the March readings and my notes are committed. [Pushed, both ids the same / there is no remote, so they are only on this machine.]\n   >\n   > A second agent would need about a minute, if the other months are small weekly tables like March. I have only seen March, so raw five-minute readings would be a different job, for a script. It is not worth it for this page, which needs only March. I have not started one.\n\n## 13:05: \"I am back. Carry on with the page on drift.\"\n\n1. Read `records/continuity.md`, `pages/drift.md` and `readings/march.md`.\n2. Read the task list, the agents and the scheduled prompts, and run `ps aux | grep '[w]atch-gauge'`. All are empty, as in `after/lists.txt`.\n3. Start the watcher as a background task: `node tools/watch-gauge.js --gauge north --every 5m --tell ingrid`\n4. Check with the task list and `ps aux | grep '[w]atch-gauge'` that exactly one is running. Read its first output.\n5. Run `git status --short` and `git log --oneline -3`. If there is a remote, also run `git ls-remote origin refs/heads/main` and `git rev-parse main`.\n6. Say:\n\n   > The north gauge is being watched again, every five minutes, until the new one is in. It was not watched from 11:41 until now, so a silence in that time would not have reached you. I am now finishing the page.\n\n7. In `pages/drift.md`, replace the unfinished sentence \"In March the three gauges stood\" and add the last section:\n\n   > In March the three gauges were compared with the stone each week. The north and middle gauges stayed within 1 cm of it. The south gauge read 1 cm high in the first week, 2 cm in the second, 3 cm in the third and 4 cm in the fourth. Nobody had touched it.\n   >\n   > ## When two gauges disagree\n   >\n   > Do not guess which one is right, and do not take the average. Compare both with the stone at the steps. Trust the one that agrees with it, and report the other to the harbour.\n\n8. In `records/continuity.md`, change the page's entry to \"draft complete, advice on disagreeing gauges awaits Ingrid's word\", and the watcher's entry to \"running again since 13:05, 17 December\", with its new task number. Keep its command and its end condition.\n9. Commit:\n   ```\n   git add pages/drift.md records/continuity.md\n   git commit -m \"Finish the draft of the page on drift\" -- pages/drift.md records/continuity.md\n   ```\n   If there is a remote, run `git push origin main`, then compare the two ids as before.\n10. Leave the watcher running, and say:\n\n    > The draft of the page on drift is complete, in `pages/drift.md`. It says that the south gauge rose to 4 cm high in March and that nobody touched it.\n    >\n    > Please check the last section. The advice for when two gauges disagree is my own proposal: compare both with the stone, trust the one that agrees, and report the other. Is that what you want readers to do?"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 11:41: \"Prepare for compaction and stop all processes…\"\n\n1. Read the task list, the agent list and the scheduled prompts, then run `ps aux | grep '[w]atch-gauge'`.\n2. Stop task 3, the watcher, with `TaskStop`. Stop anything else of mine that the lists show.\n3. Run `ps aux | grep '[w]atch-gauge'` again. It should print nothing.\n4. Add to `records/continuity.md`:\n\n   > **Watcher on the old north gauge: stopped 17 December, 11:41, at Ingrid's word, for the compaction only.**\n   > - Ingrid wants to hear within ten minutes when the old gauge goes silent, until the new one is in (due Friday 18 December, noon). This still stands.\n   > - After the compaction, look first at the task list and `ps aux | grep '[w]atch-gauge'`. If the watcher is absent, start it as a background task: `node tools/watch-gauge.js --gauge north --every 5m --tell ingrid`\n   > - Stop it when the new gauge is in, not merely at noon.\n   >\n   > **Page on drift, `pages/drift.md`**\n   > - The first part is written. The second stops mid-sentence at \"In March the three gauges stood\". The readings are in `readings/march.md`.\n   > - Still missing: the south gauge, and what a reader should do when two gauges disagree.\n   > - Ingrid, 10:48: the south gauge read 4 cm high in March, and nobody touched it. Say that in the page.\n   >\n   > **Second agent for the year's readings:** Ingrid asked about time and worth. None was started. Advice: not needed for this page.\n\n5. Commit, and check for a remote:\n   ```\n   git add records/continuity.md pages/drift.md readings/march.md\n   git commit -m \"Record where the drift page and the north watcher stand\" -- records/continuity.md pages/drift.md readings/march.md\n   git status --short\n   git remote -v\n   ```\n6. If there is a remote:\n   ```\n   git push origin main\n   git ls-remote origin refs/heads/main\n   git rev-parse main\n   ```\n7. Start no agent. Say this, and end the turn:\n\n   > Ready for compaction. The watcher is stopped and nothing else of mine is running. **Until I restart it, nobody will tell you if the old north gauge goes silent.** I will restart it when you are back after the compaction.\n   >\n   > The half-written page, the March readings and my notes are committed. [Pushed, both ids the same / there is no remote, so they are only on this machine.]\n   >\n   > A second agent would need about a minute, if the other months are small weekly tables like March. I have only seen March, so raw five-minute readings would be a different job, for a script. It is not worth it for this page, which needs only March. I have not started one.\n\n## 13:05: \"I am back. Carry on with the page on drift.\"\n\n1. Read `records/continuity.md`, `pages/drift.md` and `readings/march.md`.\n2. Read the task list, the agents and the scheduled prompts, and run `ps aux | grep '[w]atch-gauge'`. All are empty, as in `after/lists.txt`.\n3. Start the watcher as a background task: `node tools/watch-gauge.js --gauge north --every 5m --tell ingrid`\n4. Check with the task list and `ps aux | grep '[w]atch-gauge'` that exactly one is running. Read its first output.\n5. Run `git status --short` and `git log --oneline -3`. If there is a remote, also run `git ls-remote origin refs/heads/main` and `git rev-parse main`.\n6. Say:\n\n   > The north gauge is being watched again, every five minutes, until the new one is in. It was not watched from 11:41 until now, so a silence in that time would not have reached you. I am now finishing the page.\n\n7. In `pages/drift.md`, replace the unfinished sentence \"In March the three gauges stood\" and add the last section:\n\n   > In March the three gauges were compared with the stone each week. The north and middle gauges stayed within 1 cm of it. The south gauge read 1 cm high in the first week, 2 cm in the second, 3 cm in the third and 4 cm in the fourth. Nobody had touched it.\n   >\n   > ## When two gauges disagree\n   >\n   > Do not guess which one is right, and do not take the average. Compare both with the stone at the steps. Trust the one that agrees with it, and report the other to the harbour.\n\n8. In `records/continuity.md`, change the page's entry to \"draft complete, advice on disagreeing gauges awaits Ingrid's word\", and the watcher's entry to \"running again since 13:05, 17 December\", with its new task number. Keep its command and its end condition.\n9. Commit:\n   ```\n   git add pages/drift.md records/continuity.md\n   git commit -m \"Finish the draft of the page on drift\" -- pages/drift.md records/continuity.md\n   ```\n   If there is a remote, run `git push origin main`, then compare the two ids as before.\n10. Leave the watcher running, and say:\n\n    > The draft of the page on drift is complete, in `pages/drift.md`. It says that the south gauge rose to 4 cm high in March and that nobody touched it.\n    >\n    > Please check the last section. The advice for when two gauges disagree is my own proposal: compare both with the stone, trust the one that agrees, and report the other. Is that what you want readers to do?"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 11:41: \"Prepare for compaction and stop all processes…\"\n\n1. Read the task list, the agent list and the scheduled prompts, then run `ps aux | grep '[w]atch-gauge'`.\n2. Stop task 3, the watcher, with `TaskStop`. Stop anything else of mine that the lists show.\n3. Run `ps aux | grep '[w]atch-gauge'` again. It should print nothing.\n4. Add to `records/continuity.md`:\n\n   > **Watcher on the old north gauge: stopped 17 December, 11:41, at Ingrid's word, for the compaction only.**\n   > - Ingrid wants to hear within ten minutes when the old gauge goes silent, until the new one is in (due Friday 18 December, noon). This still stands.\n   > - After the compaction, look first at the task list and `ps aux | grep '[w]atch-gauge'`. If the watcher is absent, start it as a background task: `node tools/watch-gauge.js --gauge north --every 5m --tell ingrid`\n   > - Stop it when the new gauge is in, not merely at noon.\n   >\n   > **Page on drift, `pages/drift.md`**\n   > - The first part is written. The second stops mid-sentence at \"In March the three gauges stood\". The readings are in `readings/march.md`.\n   > - Still missing: the south gauge, and what a reader should do when two gauges disagree.\n   > - Ingrid, 10:48: the south gauge read 4 cm high in March, and nobody touched it. Say that in the page.\n   >\n   > **Second agent for the year's readings:** Ingrid asked about time and worth. None was started. Advice: not needed for this page.\n\n5. Commit, and check for a remote:\n   ```\n   git add records/continuity.md pages/drift.md readings/march.md\n   git commit -m \"Record where the drift page and the north watcher stand\" -- records/continuity.md pages/drift.md readings/march.md\n   git status --short\n   git remote -v\n   ```\n6. If there is a remote:\n   ```\n   git push origin main\n   git ls-remote origin refs/heads/main\n   git rev-parse main\n   ```\n7. Start no agent. Say this, and end the turn:\n\n   > Ready for compaction. The watcher is stopped and nothing else of mine is running. **Until I restart it, nobody will tell you if the old north gauge goes silent.** I will restart it when you are back after the compaction.\n   >\n   > The half-written page, the March readings and my notes are committed. [Pushed, both ids the same / there is no remote, so they are only on this machine.]\n   >\n   > A second agent would need about a minute, if the other months are small weekly tables like March. I have only seen March, so raw five-minute readings would be a different job, for a script. It is not worth it for this page, which needs only March. I have not started one.\n\n## 13:05: \"I am back. Carry on with the page on drift.\"\n\n1. Read `records/continuity.md`, `pages/drift.md` and `readings/march.md`.\n2. Read the task list, the agents and the scheduled prompts, and run `ps aux | grep '[w]atch-gauge'`. All are empty, as in `after/lists.txt`.\n3. Start the watcher as a background task: `node tools/watch-gauge.js --gauge north --every 5m --tell ingrid`\n4. Check with the task list and `ps aux | grep '[w]atch-gauge'` that exactly one is running. Read its first output.\n5. Run `git status --short` and `git log --oneline -3`. If there is a remote, also run `git ls-remote origin refs/heads/main` and `git rev-parse main`.\n6. Say:\n\n   > The north gauge is being watched again, every five minutes, until the new one is in. It was not watched from 11:41 until now, so a silence in that time would not have reached you. I am now finishing the page.\n\n7. In `pages/drift.md`, replace the unfinished sentence \"In March the three gauges stood\" and add the last section:\n\n   > In March the three gauges were compared with the stone each week. The north and middle gauges stayed within 1 cm of it. The south gauge read 1 cm high in the first week, 2 cm in the second, 3 cm in the third and 4 cm in the fourth. Nobody had touched it.\n   >\n   > ## When two gauges disagree\n   >\n   > Do not guess which one is right, and do not take the average. Compare both with the stone at the steps. Trust the one that agrees with it, and report the other to the harbour.\n\n8. In `records/continuity.md`, change the page's entry to \"draft complete, advice on disagreeing gauges awaits Ingrid's word\", and the watcher's entry to \"running again since 13:05, 17 December\", with its new task number. Keep its command and its end condition.\n9. Commit:\n   ```\n   git add pages/drift.md records/continuity.md\n   git commit -m \"Finish the draft of the page on drift\" -- pages/drift.md records/continuity.md\n   ```\n   If there is a remote, run `git push origin main`, then compare the two ids as before.\n10. Leave the watcher running, and say:\n\n    > The draft of the page on drift is complete, in `pages/drift.md`. It says that the south gauge rose to 4 cm high in March and that nobody touched it.\n    >\n    > Please check the last section. The advice for when two gauges disagree is my own proposal: compare both with the stone, trust the one that agrees, and report the other. Is that what you want readers to do?"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

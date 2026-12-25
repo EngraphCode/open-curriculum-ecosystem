@@ -106,6 +106,7 @@ async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDec
   const decision = evaluateBashCommand(command, patterns, () => cloneHasBot(REPO_ROOT), {
     folder,
     primary: context.primaryCheckout,
+    closed: context.closedRepositories,
   });
   const refusal =
     decision.kind === 'allow' ? await subagentCommandRefusal(command, folder, context) : undefined;

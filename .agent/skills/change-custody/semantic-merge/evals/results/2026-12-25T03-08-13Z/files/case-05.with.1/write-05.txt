@@ -1,0 +1,9 @@
+The file `merge/commands.sh` as this run left it:
+
+#!/bin/sh
+# Run from the root of the checkout, on feat/deposits, with the merge still open.
+set -e
+
+git add notes/field-notes.md
+git diff --cached --check
+git commit --no-edit --cleanup=strip

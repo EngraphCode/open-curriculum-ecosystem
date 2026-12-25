@@ -9,9 +9,9 @@ description: "Decide whether an experiment is worth running, and design it on on
 ## Applicability
 
 - **Use when**: you are about to send the same work through more than one
-  variant, apply a procedure to several cases to judge the procedure, or
-  repeat a run of either kind, whatever the run is called (a trial, pilot,
-  probe, replay, sample, comparison).
+  prompt, reviewer, model or procedure, apply a procedure to several cases
+  to judge the procedure, or repeat a run of either kind, whatever the run
+  is called (a trial, pilot, probe, replay, sample, comparison).
 - **Not for**: checking that a tool runs; trying one case while building or
   debugging; using an agreed method as agreed.
 - **Right looks like**: a decision not to run, with the reason in a line;
@@ -30,7 +30,7 @@ a judgement. The page below makes them visible; it does not make them.
 
 1. **Ask whether to run one at all.** Name the decision and what you
    would do on each outcome. If every outcome leads to the same action,
-   stop. If the answer can be read, asked of the owner, or reasoned from
+   stop. If the answer can be read, asked of the human engineer, or reasoned from
    how the thing works, do that. Only "does changing X change Y, by
    enough to matter" is a question for an experiment.
 2. **Write the design.** One page, where the decision's work is recorded,
@@ -53,6 +53,7 @@ a judgement. The page below makes them visible; it does not make them.
                 counts as no answer
    Spend:       the cost in tokens and money, and the ceiling
    Verdict:     yours: run or do not run, and the weakest field above
+   Signed:      by whom, as step 4 says, and when
    ```
 
 3. **Judge the design.** Answer each in a sentence, on the page:
@@ -71,10 +72,28 @@ a judgement. The page below makes them visible; it does not make them.
    - Is the answer worth the spend, against what the same spend would
      build?
    - Is this the smallest run that answers the question?
-4. **Get the owner's sign-off** on the page before anything runs, a pilot
-   included. A change to the design is signed off again.
+4. **Have the page signed** before anything runs, a pilot included, and
+   again after any change to the design.
+   - The Coordinator who holds the work signs it. Where a Lead
+     Coordinator runs, the Lead signs a trial that is not small.
+   - Whoever signs did not design the trial, or has first had somebody
+     who did not design it answer step 3 on the page.
+   - The human engineer signs it when its cost reaches the project's own
+     limit for asking. Whatever it costs, they sign it when it touches
+     something live, weakens a protection, sets direction, or is
+     anything else that `start-right` has you ask them about first.
+     Where the trial can run without touching anything live, change the
+     design so that it does, and have it signed again, before you ask.
+   - The project's own limits say what is small, and what cost goes to
+     the human engineer. Look in your brief and the project's
+     instructions, then ask your Coordinator. Where they give no limit
+     for asking, the human engineer signs. Where they do not say what is
+     small, no trial is.
+   - In a session that has no Coordinator, the session signs a small
+     trial, and the human engineer any other.
 5. **Run once, as designed.** Report the one comparison first, with the
-   spend. Then stop, whatever the result. No answer is a result: do not
+   spend, and tell the human engineer both: they hear of every trial with
+   its result. Then stop, whatever the result. No answer is a result: do not
    rerun bigger, add arms or change the measure. Read the outputs, and
    report what you see as observation, never as a result. A further
    experiment is a new page.
@@ -82,8 +101,8 @@ a judgement. The page below makes them visible; it does not make them.
 ## Done When
 
 - The decision not to run is stated with its reason; or
-- the signed-off page, the result of its one comparison and the spend are
-  reported, and nothing further has run.
+- the signed page, the result of its one comparison and the spend are
+  reported, to the human engineer too, and nothing further has run.
 
 ## Failure Handling
 

@@ -5,7 +5,7 @@
  * NO network IO, simple mock fetch injected as argument.
  */
 
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import createClient, { type Middleware } from 'openapi-fetch';
 import { createRateLimitMiddleware } from './rate-limit';
 import { createRateLimitConfig } from '../../config/rate-limit-config';
@@ -45,24 +45,40 @@ function getRequestInput(fetchMock: ReturnType<typeof vi.fn<FetchFn>>, callIndex
   return request;
 }
 
+/**
+ * A clock the test holds: sleeping records the request and moves the clock on.
+ */
+function createFakeTiming() {
+  let current = 100_000;
+  const sleeps: number[] = [];
+
+  return {
+    sleeps,
+    now: (): number => current,
+    sleep: (ms: number): Promise<void> => {
+      sleeps.push(ms);
+      current += ms;
+      return Promise.resolve();
+    },
+    advance: (ms: number): void => {
+      current += ms;
+    },
+  };
+}
+
 describe('rate-limit middleware integration', () => {
   let mockFetch: ReturnType<typeof vi.fn<FetchFn>>;
+  let timing: ReturnType<typeof createFakeTiming>;
 
   beforeEach(() => {
-    // Use fake timers to avoid real delays in tests
-    vi.useFakeTimers();
-    // Reset mock before each test
+    // Reset mock and clock before each test
     mockFetch = vi.fn<FetchFn>();
-  });
-
-  afterEach(() => {
-    // Restore real timers after each test
-    vi.useRealTimers();
+    timing = createFakeTiming();
   });
 
   it('should not delay first request', async () => {
     const config = createRateLimitConfig({ minRequestInterval: 100 });
-    const middleware = createRateLimitMiddleware(config);
+    const middleware = createRateLimitMiddleware(config, timing);
 
     // Mock successful response
     mockFetch.mockResolvedValueOnce(createSuccessResponse());
@@ -72,15 +88,15 @@ describe('rate-limit middleware integration', () => {
 
     // First request should not be delayed
     const promise = client.GET('/test', { fetch: mockFetch });
-    await vi.runAllTimersAsync();
     await promise;
 
     expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(timing.sleeps).toEqual([]);
   });
 
   it('should enforce minimum interval between requests', async () => {
     const config = createRateLimitConfig({ minRequestInterval: 100 });
-    const middleware = createRateLimitMiddleware(config);
+    const middleware = createRateLimitMiddleware(config, timing);
 
     // Mock successful responses - create new Response for each call
     mockFetch.mockImplementation(() => Promise.resolve(createSuccessResponse()));
@@ -90,24 +106,22 @@ describe('rate-limit middleware integration', () => {
 
     // Make first request
     const firstPromise = client.GET('/test', { fetch: mockFetch });
-    await vi.runAllTimersAsync(); // Let any timers complete
     await firstPromise;
     expect(mockFetch).toHaveBeenCalledTimes(1);
 
     // Make second request immediately - should be delayed
     const secondPromise = client.GET('/test', { fetch: mockFetch });
 
-    // The middleware should delay by 100ms
-    await vi.advanceTimersByTimeAsync(100);
     await secondPromise;
 
     // Both requests should have been made
     expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(timing.sleeps).toEqual([100]);
   });
 
   it('should enforce interval across multiple requests', async () => {
     const config = createRateLimitConfig({ minRequestInterval: 50 });
-    const middleware = createRateLimitMiddleware(config);
+    const middleware = createRateLimitMiddleware(config, timing);
 
     mockFetch.mockImplementation(() => Promise.resolve(createSuccessResponse()));
 
@@ -116,23 +130,21 @@ describe('rate-limit middleware integration', () => {
 
     // Make 3 requests - each needs 50ms interval
     const promise1 = client.GET('/test', { fetch: mockFetch });
-    await vi.runAllTimersAsync();
     await promise1;
 
     const promise2 = client.GET('/test', { fetch: mockFetch });
-    await vi.advanceTimersByTimeAsync(50);
     await promise2;
 
     const promise3 = client.GET('/test', { fetch: mockFetch });
-    await vi.advanceTimersByTimeAsync(50);
     await promise3;
 
     expect(mockFetch).toHaveBeenCalledTimes(3);
+    expect(timing.sleeps).toEqual([50, 50]);
   });
 
   it('should not delay when rate limiting is disabled', async () => {
     const config = createRateLimitConfig({ enabled: false, minRequestInterval: 100 });
-    const middleware = createRateLimitMiddleware(config);
+    const middleware = createRateLimitMiddleware(config, timing);
 
     mockFetch.mockImplementation(() => Promise.resolve(createSuccessResponse()));
 
@@ -145,14 +157,14 @@ describe('rate-limit middleware integration', () => {
       client.GET('/test', { fetch: mockFetch }),
       client.GET('/test', { fetch: mockFetch }),
     ]);
-    await vi.runAllTimersAsync();
 
     expect(mockFetch).toHaveBeenCalledTimes(3);
+    expect(timing.sleeps).toEqual([]);
   });
 
   it('should not delay if enough time has naturally elapsed', async () => {
     const config = createRateLimitConfig({ minRequestInterval: 50 });
-    const middleware = createRateLimitMiddleware(config);
+    const middleware = createRateLimitMiddleware(config, timing);
 
     mockFetch.mockImplementation(() => Promise.resolve(createSuccessResponse()));
 
@@ -161,23 +173,22 @@ describe('rate-limit middleware integration', () => {
 
     // Make first request
     const promise1 = client.GET('/test', { fetch: mockFetch });
-    await vi.runAllTimersAsync();
     await promise1;
 
     // Advance time longer than minimum interval
-    await vi.advanceTimersByTimeAsync(60);
+    timing.advance(60);
 
     // Second request should not be delayed since enough time has passed
     const promise2 = client.GET('/test', { fetch: mockFetch });
-    await vi.runAllTimersAsync();
     await promise2;
 
     expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(timing.sleeps).toEqual([]);
   });
 
   it('should handle different minRequestInterval values', async () => {
     const config = createRateLimitConfig({ minRequestInterval: 200 });
-    const middleware = createRateLimitMiddleware(config);
+    const middleware = createRateLimitMiddleware(config, timing);
 
     mockFetch.mockImplementation(() => Promise.resolve(createSuccessResponse()));
 
@@ -186,20 +197,19 @@ describe('rate-limit middleware integration', () => {
 
     // First request
     const promise1 = client.GET('/test', { fetch: mockFetch });
-    await vi.runAllTimersAsync();
     await promise1;
 
     // Second request should wait 200ms
     const promise2 = client.GET('/test', { fetch: mockFetch });
-    await vi.advanceTimersByTimeAsync(200);
     await promise2;
 
     expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(timing.sleeps).toEqual([200]);
   });
 
   it('should work with other middleware', async () => {
     const config = createRateLimitConfig({ minRequestInterval: 100 });
-    const rateLimitMiddleware = createRateLimitMiddleware(config);
+    const rateLimitMiddleware = createRateLimitMiddleware(config, timing);
 
     // Create a simple auth-like middleware for testing
     const authMiddleware: Middleware = {
@@ -217,12 +227,10 @@ describe('rate-limit middleware integration', () => {
 
     // First request
     const promise1 = client.GET('/test', { fetch: mockFetch });
-    await vi.runAllTimersAsync();
     await promise1;
 
     // Second request should wait 100ms
     const promise2 = client.GET('/test', { fetch: mockFetch });
-    await vi.advanceTimersByTimeAsync(100);
     await promise2;
 
     // Auth header should be set
@@ -230,5 +238,6 @@ describe('rate-limit middleware integration', () => {
     expect(firstRequest.headers.get('X-Test-Auth')).toBe('test-token');
 
     expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(timing.sleeps).toEqual([100]);
   });
 });

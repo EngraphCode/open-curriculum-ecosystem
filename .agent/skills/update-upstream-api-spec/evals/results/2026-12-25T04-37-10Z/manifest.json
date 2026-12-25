@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T04:37:10.755Z",
+  "repo_head": "d324ba64ba20cce5718b6e833e6c4fc957ac6345",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-update-upstream-api-spec",
+  "canonical_dir": ".agent/skills/update-upstream-api-spec",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "24f6c5774c5367ddf9942617bc363a6966767d0a"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "e060efda3f7cb39c80932ec131801b88f48c3d3a"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "1933c0b818acd14ec46f419366b2337f99e045f3"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "19be2ef7bfa01d8cdf462bf96018166afeeda105"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "sonnet"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-01",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1",
+        "--judge-model",
+        "sonnet",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.697883,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

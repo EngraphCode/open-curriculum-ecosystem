@@ -1,0 +1,15 @@
+import type { Unit } from '@oaknational/sdk-codegen/bulk';
+
+/** The tiers under which a teacher who filters by tier finds the unit. */
+export function tiersOf(unit: Unit): readonly string[] {
+  // Upstream defect: null is not "both tiers", so take the tier from the unit's URL.
+  // Report: packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/upstream-defect-null-tier.md
+  if (unit.tier === null) {
+    const tierSlug = /-ks4-(foundation|higher)\/units\//.exec(unit.canonicalUrl)?.[1];
+    if (tierSlug === undefined) {
+      throw new Error(`Unit ${unit.unitSlug} has a null tier and its URL names no tier`);
+    }
+    return [tierSlug];
+  }
+  return unit.tier ? [unit.tier.tierSlug] : ['foundation', 'higher'];
+}

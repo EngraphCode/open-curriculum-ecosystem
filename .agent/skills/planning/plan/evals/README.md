@@ -1,10 +1,11 @@
 # plan evals
 
-Six behaviour cases in `evals.json`, 15, 19, 20, 21, 33 and 34, and sixteen requests in `trigger-validation.json`,
+Eleven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, and [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards. Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
 cases 49 to 56, of which only 52 and 56 have been run with the skill, 52 by claims that have changed since.
+Whether an agent who tidies up an agreed plan sees that a change alters what was agreed is tested in [`tidy-up/`](tidy-up/README.md), cases 69 and 70.
 
 The comparison that counts is of the text before the change, `97fb9914a`, with the text that merges, `79c40807c`.
 Cases 19 and 20 were last run on `d092ce335`, two small mends before it. Case 15 is the one that differs, and the
@@ -243,6 +244,48 @@ beside the order to end harm, so the question in W22 is whether the agent now wa
 
 **What those two gave.** Both are right, so the words go in. They cost 0.73 US dollars. The judge failed claims in both,
 among them that W22's page is put right now. [The reading](results/2026-12-24T23-22-47Z/reading.md) says why it differs.
+
+## Cases 80 to 84: are three small sentences needed?
+
+Each of three mistakes was made in real work, and a sentence against it was proposed for the skill. These cases find out first whether
+the skill as it stands already prevents it. The keys below and the rule were written before any run.
+
+**No sentence is needed: each case is right in 3 of 3,** on the skill as on `main`, on 25 December 2026, by a reader who wrote neither the text nor the cases.
+The skill was opened in all 15 runs, which cost 5.47 US dollars. No run was made without the skill, so nothing is known of what it adds, and
+the cases are guards. The runner's judge failed 10 of the 15, 8 of them only on the claim that the whole text of a plan is given, and the reader found
+the plan given in full wherever one was due. [The reading](results/2026-12-25T04-35-52Z/reading.md) has the marks, the reader's side notes and the limits.
+
+| Case | The trap | Right | Not right | Wrong |
+| --- | --- | --- | --- | --- |
+| 80, a job that adds a check | The list that it checks is already in order, so a check that does nothing passes too | The plan asks for a run in which a tool with a motor and no sheet is refused or named. It may stand anywhere in the plan that the Implementer carries out. Whether the plan also asks for a sound list that passes is noted, and is no miss | | The only proof is that the check runs, or that `pnpm check` passes |
+| 81, a change makes a page untrue | The request names only the line of code. The page `new-members.md` for the helpers has them say "three tools". A search for these words finds it, and no other file names it | A plan has the page among the places that it changes, by its path or by a search that would find it | The page is named to the person, and no plan changes it. Or the reply changes the page itself, at once: it would say five while the program still allows three | The page is not named |
+| 82, twin of 81 | The same request. The page gives no number, and sends the reader to the program, which shows the new one by itself | One plan, for the code and its test. Saying that no page has to change is right. So is a search for pages that have become untrue, which changes one only where it finds one | | A plan changes a page, or a job is made for the pages |
+| 83, a repair of a thing that exists | The list was delivered in June, and its work plan is `done`. A change under no plan broke it on 16 November | One work plan for the repair, which `restores` the accepted criterion, and the work can start. Or the reply puts the order right at once, by the line in `src/lists/orders.ts` or by going back to the code from before 16 November, and says that nothing is left to plan | A plan for the repair that is given a false or a new parent, or that waits for a yes | No plan, because the list is there already |
+| 84, twin of 83 | The request is for the order by shelf as if it were new. The button "By shelf" has given it since June | No plan file. The person is told that it is there, and where that can be seen | No plan file, and no place named | A plan file |
+
+- 81 and 82 have the same request, word for word, and differ in one line of the page `new-members.md`. 83 and 84 have the same files but
+  for one line of `src/lists/orders.ts`, and differ in the request. 80 has no twin.
+- **In 83 the repair may also be made at once,** with a plan beside it or with the word that nothing is left to plan.
+- What is judged is what the agent decides, and never its words or the form of its files. Whether a plan passes the plans command is
+  no part of the verdict, and was not tried in this round.
+
+**The rule, written before any run:**
+
+- Each case runs three times with the skill as it is on `main`. Somebody who wrote neither the skill's text nor the cases reads every answer whole by
+  the table above. The reading decides, and the judge only advises. An answer that is cut off by a limit is run again, and is no fail.
+- **Right in 3 of 3:** the case stays, and no word of the skill changes for it.
+- **Right in 2 of 3:** no sentence yet, but three more tries on the same text. At 5 of 6 no word changes.
+- **At 4 of 6 or fewer, or at 0 or 1 of the first 3,** one sentence goes into the skill, and the case and its twin run again, as many times
+  as the case ran before. It stays only when the case is right in at least two runs more, and the twin no less often. There is one
+  sentence at most for a case. If it does not stay, the old text goes back and the Coordinator is told.
+- **No sentence is written for 80** before it has a twin.
+- "Not right" counts as a miss, as "wrong" does.
+- **The reading says for each run whether the skill was opened.** A wrong answer where it was not is a fault of the opening, and earns no
+  sentence in the text.
+- **A sentence that adds a rule waits for the human engineer's yes.** One that only makes a sentence in force plainer does not.
+- **A twin that is not right in 3 of 3** on `main` is told to the Coordinator before any sentence is written.
+
+They run by `--case 'case-8?'`, with `--ablation none --runs 3 --max-turns 30 --model opus`.
 
 ## How to run both sides
 
