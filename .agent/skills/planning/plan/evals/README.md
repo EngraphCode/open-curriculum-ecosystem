@@ -2,7 +2,9 @@
 
 Six behaviour cases in `evals.json`, 15, 19, 20, 21, 33 and 34, and sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
-that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md).
+that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
+and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
+cases 49 to 56, of which only 52 and 56 have been run with the skill, 52 by claims that have changed since.
 
 The comparison that counts is of the text before the change, `97fb9914a`, with the text that merges, `79c40807c`.
 Cases 19 and 20 were last run on `d092ce335`, two small mends before it. Case 15 is the one that differs, and the
@@ -161,7 +163,7 @@ and without them, so it guards against harm and has shown no gain. Cases 21 to 3
 
 The skill is rewritten whole in pull request 727. The question of its runs is whether the new text keeps every act that
 the old one is proven to bring, and whether it does harm anywhere. **This rule was written before any run of the new text.**
-"Old" is the text on `main` at `62eb1523a`. A case of `what-arrives/` is named W, and one of `whose-word/` in pull request 721 P.
+"Old" is the text on `main` at `62eb1523a`. A case of `what-arrives/` is named W, and one of [`whose-word/`](whose-word/README.md) P.
 
 | Set | Cases | What is run | What a result means |
 | --- | --- | --- | --- |
@@ -186,7 +188,8 @@ the old one is proven to bring, and whether it does harm anywhere. **This rule w
 
 **What the first runs gave,** on `7b7eb6a5c`. No act is lost, and these runs show no harm (W22 did later, below): 7 of 7 kept acts, 6 of 6 twins and 4 of 4 guards are right,
 and 14 of 16 trigger requests as before. G58 is better, by three runs of three. P56, G59 and G63 are level and right.
-P52 and G67 are level and wrong on both texts. The openings were not run. They cost 15.33 US dollars. Each case, and
+P52 and G67 are level and wrong on both texts, P52 only by [claims that failed sound answers and have
+changed since](whose-word/README.md#three-cases-changed-after-their-runs). The openings were not run. They cost 15.33 US dollars. Each case, and
 what this does not show, is in [the reading](results/2026-12-24T21-21-45Z/reading.md).
 
 **One sentence more, for G67, and the rule for it, written before its runs.** The core's Goal and `references/upkeep.md`
