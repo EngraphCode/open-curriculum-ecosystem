@@ -441,9 +441,9 @@ this way produces cleaner boundaries and simpler classification.
 - **At most one holder, and for continuously owned authority exactly
   one** - a singleton-authority state never has two holders. A
   continuously owned authority (a live lane's Coordinator, a document root's
-  theme, a shared index between windows' owner) has exactly one holder at
-  all times, never zero; a windowed authority (a commit window on
-  `git:index/head`) has one holder while it is open and none between
+  theme) has exactly one holder at
+  all times, never zero; a windowed authority (the running of git in a
+  shared worktree) has one holder while it is open and none between
   windows, by design. Ownership is decided by context up front, never
   negotiated at runtime between two well-meaning holders — two theme holds
   on one root corrected each other forever until context (standalone: the

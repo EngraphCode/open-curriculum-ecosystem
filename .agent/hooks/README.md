@@ -250,11 +250,10 @@ Failure semantics:
   A form that makes no commit is not judged: `--help`, `--abort`, `--quit`,
   `--no-commit`, `--squash`, `--ff-only`, and the `--dry-run` of a commit. The
   checkout is that of the folder the command runs in, followed through `cd` and
-  `git -C`. husky's own switch, `HUSKY=0`, is followed. Where the install itself
-  fails, its mend can be committed: with a `package.json`, `pnpm-lock.yaml`,
-  `pnpm-workspace.yaml` or a file of `.husky/` staged, the commit goes on with a
-  note that says to install the hooks after it, before the push. The pattern is a
-  label, which an older build finds in no command.
+  `git -C`. husky's own switch, `HUSKY=0`, is followed. What is staged makes no
+  difference: where the install itself fails, mend its files on disk, install the
+  hooks, then commit. The install reads the files on disk, so it needs no commit
+  first. The pattern is a label, which an older build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable

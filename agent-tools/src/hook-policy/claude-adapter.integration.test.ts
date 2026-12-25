@@ -38,7 +38,6 @@ function contextFor(
     tellOnce: () => false,
     checkoutHooks: {
       checkoutLacking: () => undefined,
-      stagedNames: () => [],
     },
     ...overrides,
   };

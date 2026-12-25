@@ -221,8 +221,9 @@ export default defineConfig({
 
 **E2E config**: Workspaces with E2E tests MUST also have `vitest.e2e.config.ts` (extending `baseE2EConfig` from `@oaknational/workspace-config/vitest-e2e`, or workspace-specific when base `include`/`setupFiles` don't apply) and a `test:e2e` script.
 
-Check that `passWithNoTests` does not hide an include pattern that no longer matches after files
-moved.
+Check that no configuration or script turns `passWithNoTests` on: a run that finds no test file must
+fail. One `include` pattern of several that matches nothing is silent all the same, so after files
+move, look for a pattern that no longer matches.
 
 ### Prettier (`prettier.config.ts`)
 
