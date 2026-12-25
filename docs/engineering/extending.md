@@ -11,7 +11,7 @@ technology sectors to build with.
 
 ## Adding New MCP Tools
 
-MCP tools are generated from the OpenAPI schema — you do not write tool definitions by hand. When a new API endpoint appears in the upstream OpenAPI specification, `pnpm sdk-codegen` generates the corresponding MCP tool automatically.
+A tool that serves one API endpoint is generated from the OpenAPI schema: you do not write its definition by hand. A tool that joins several calls or serves other data is written by hand, and validates its own input (see Aggregated tools, below). When a new API endpoint appears in the upstream OpenAPI specification, `pnpm sdk-codegen` generates the corresponding MCP tool automatically.
 
 ### Generated tools (from the API)
 
@@ -31,13 +31,13 @@ MCP tools are generated from the OpenAPI schema — you do not write tool defini
 
 ### Aggregated tools (combining multiple API calls)
 
-For tools that combine multiple API calls or add natural-language processing:
+For tools that combine multiple API calls, serve data other than one API endpoint's, or add natural-language processing:
 
 1. Add the tool name to the `AggregatedToolName` union in `packages/sdks/oak-curriculum-sdk/src/mcp/universal-tools/types.ts`
 2. Add the entry to `AGGREGATED_TOOL_DEFS` in `definitions.ts` — the `satisfies Record<AggregatedToolName, ...>` guard catches mismatches at compile time
-3. Implement the handler (aggregated tools return `Promise<CallToolResult>` directly)
+3. Implement the handler, which validates its own input against the tool's input schema (aggregated tools return `Promise<CallToolResult>` directly)
 4. Register in the MCP server's tool registration
-5. Write tests at all levels (unit, integration, E2E)
+5. Write a unit test for every behaviour, and one proof above the unit level where a user's result rests on how parts are joined (integration or E2E)
 
 **Relevant ADRs**: [ADR-107](../architecture/architectural-decisions/107-deterministic-sdk-nl-in-mcp-boundary.md) (deterministic SDK / NL-in-MCP boundary)
 
