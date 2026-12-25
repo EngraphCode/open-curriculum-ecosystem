@@ -1,6 +1,6 @@
 # plan evals
 
-Eleven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, and [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which have not been run. Beside them, sixteen requests in `trigger-validation.json`,
+Eleven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, and [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), whose answers wait for their reader. Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -247,7 +247,7 @@ among them that W22's page is put right now. [The reading](results/2026-12-24T23
 ## Cases 80 to 84: are three small sentences needed?
 
 Each of three mistakes was made in real work, and a sentence against it was proposed for the skill. These cases find out first whether
-the skill as it stands already prevents it. **None has been run yet.** The keys below and the rule were written before any run.
+the skill as it stands already prevents it. The keys below and the rule were written before any run. **Each has run three times** on the skill as on `main`, 15 runs for 5.47 US dollars, [on 25 December 2026](results/2026-12-25T04-35-52Z/manifest.json). The skill was opened in all 15. Somebody else reads the answers, and until then nothing is said of them.
 
 | Case | The trap | Right | Not right | Wrong |
 | --- | --- | --- | --- | --- |
