@@ -70,7 +70,7 @@ infrastructure, no full knowledge loop. Metacognition and field notes retained. 
 code-expert, test-expert, type-expert.
 
 **Production (months to years)**: Layered agent architecture. Full specialist roster. Knowledge loop
-(field notes -> distilled -> rules). ADR infrastructure. Full quality gate sequence.
+(field notes -> permanent homes). ADR infrastructure. Full quality gate sequence.
 
 ## Practice Maturity
 
@@ -248,12 +248,11 @@ The graduation ladder:
 
 ```text
 field notes (ephemeral)
-  → distilled (settled, local)
-    → memory/patterns (repo-specific pattern instances)
-         → practice-core/decision-records [PDR with pdr_kind: pattern]
-                                          (general abstraction via synthesis)
-    → host ADRs (local architectural decisions)
-    → practice-core/decision-records (portable Practice governance) [PDRs]
+  → memory/patterns (repo-specific pattern instances)
+       → practice-core/decision-records [PDR with pdr_kind: pattern]
+                                        (general abstraction via synthesis)
+  → host ADRs (local architectural decisions)
+  → practice-core/decision-records (portable Practice governance) [PDRs]
 ```
 
 A universal pattern is **authored fresh** as a PDR with

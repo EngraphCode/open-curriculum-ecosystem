@@ -48,7 +48,7 @@ layers, named here in the order knowledge flows along them:
 | Layer | Role |
 |-------|------|
 | Layer 0 — Capture | Per-session observation surfaces (the field notes and adjacent buffers). Knowledge enters here unrefined and time-tagged. |
-| Layer 1 — Distillation | Cross-session refinement surface where stable observations consolidate into rules that change behaviour. |
+| Layer 1 — Distillation | The act, in a consolidation pass, of stating stable observations as lessons that change behaviour. It has no surface of its own. |
 | Layer 2 — Permanent doctrine | Durable homes for substance that has earned its place: decision records, governance docs, READMEs, principles, rules, patterns, TSDoc. |
 | Layer 3 — Permanent-doctrine internal restructuring | Splits, merges, target/limit revisions, cross-reference re-grounding within the permanent-doctrine surfaces themselves. |
 

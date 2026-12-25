@@ -195,9 +195,7 @@ message via `pnpm agent-tools:check-commit-message` before `git commit`.
 
 Institutional memory lives in `.agent/memory/`:
 
-- distilled.md — refined cross-session
-  lessons conserved between capture and graduation
-- field-notes.md — current session observations
+- field-notes.md — what sessions observed, until it has a home
 - [patterns/](../memory/active/patterns/README.md) — reusable solutions and
   failure modes
 - [threads/](../memory/operational/threads/README.md) — thread convention,

@@ -247,7 +247,7 @@ is signal, not exemption (testing-strategy amendment 2026-04-29).
 ## Architectural Decision Records (ADRs)
 
 ADRs are the **graduation target** of the knowledge loop. When captured
-experience (field notes → distilled) settles into a permanent architectural
+experience (the field notes) settles into a permanent architectural
 decision, it becomes an ADR. ADRs are the architectural source of truth:
 they record _why_ the system is shaped as it is, not just what it does.
 Rules and directives operationalise ADRs; code implements them; quality
@@ -510,8 +510,9 @@ usual graduation bar.
 
 The field notes are the capture stage of the knowledge loop. The skill is always active.
 
-**Session start**: Read `.agent/memory/active/distilled.md` (if exists), then
-`.agent/memory/active/field-notes.md` (if exists; create if not).
+**Session start**: Create `.agent/memory/active/field-notes.md` if it does not
+exist. Do not read it at the start: search it when something surprises you or
+went wrong before.
 
 **Continuous updates**: Write whenever you learn something worth
 recording -- errors you figure out, user corrections, your own mistakes,
@@ -541,16 +542,8 @@ returns a paginated object with `.items`" not "Made an error."
 
 Add `### Mistakes Made` or `### Corrections` subsections as needed.
 
-**Rotation**: When the field notes exceed ~500 lines, follow the distillation
-step in the consolidation workflow (`graduate`).
-
-### Distillation (consolidation step)
-
-Extracts high-signal patterns from the field notes into `distilled.md` (target:
-<200 lines). Protocol: extract actionable entries, merge against existing
-content (add, skip duplicates, update refinements, investigate
-contradictions), prune graduated entries, archive, start fresh. See
-§Consolidation Workflow step 4.
+**Rotation**: When the field notes exceed ~500 lines, follow §Consolidation
+Workflow step 4 (`graduate`).
 
 ### Reusable Patterns — Two Homes
 
@@ -707,7 +700,6 @@ Body sections:
    |---|---|---|---|
    | `.agent/directives/principles.md` | portable-with-adaptation | same | rewrite test-framework references; keep universal rules verbatim |
    | `.agent/practice-index.md` | local | create-from-scratch | bridge file is host-specific by design |
-   | `.agent/memory/active/distilled.md` | hybrid | same | preserve universal entries; drop source-repo-domain entries |
    | `<host ADR directory>/<NNN>-*.md` | hybrid | rewrite | decision shape portable; decision substance host-specific |
    | ... | ... | ... | ... |
 
@@ -750,17 +742,17 @@ implement an invokable consolidation skill or workflow with this abstract shape:
    state. Fix stale cross-references, especially after archive moves.
 3. **Extract reusable patterns.** Review completed work for patterns that
    meet the barrier (see §Reusable Patterns). Covers all learning types.
-4. **Rotate the field notes (distillation).** When the field notes exceed ~500
-   lines: extract high-signal entries, merge against `distilled.md`, prune
-   graduated entries, archive the old field notes, start fresh. See
-   §Distillation.
-5. **Graduate settled content.** For each entry in `distilled.md`, apply
+4. **Rotate the field notes.** When the field notes exceed ~500 lines: extract
+   high-signal entries, decide each by step 5, archive the old field notes, and
+   start fresh with the notes that stay.
+5. **Graduate settled content.** For each field note in the pass's scope, apply
    two criteria: (a) **stable** — not contradicted by recent work,
    (b) **natural home** — a permanent doc where it belongs.
    Three outcomes: both met — graduate; stable, no home found — a
    finding: the substance is classified again, or its missing home is
-   made; not yet stable — leave for further validation. Fitness
-   limits are a signal to action (step 6), never a reason to defer.
+   made; not yet stable — it stays in the field notes, with one line that
+   says what it waits for. Fitness limits are a signal to action (step 6),
+   never a reason to defer.
 6. **Manage fitness thresholds** (three-zone fitness model — host repos
    record the host-side adoption in their practice-index Concept ↔ ADR
    map). Fitness is a post-writing health signal, never a learning

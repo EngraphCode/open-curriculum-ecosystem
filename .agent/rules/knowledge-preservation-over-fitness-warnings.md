@@ -1,11 +1,11 @@
 ---
 classification: core
-description: Knowledge preservation is strictly prior to file-size warnings. Never withhold a field note, distilled graduation or correction capture because the target memory/state surface is overflowing — that impulse is the diagnostic, not the cure. Scoped to memory/state surfaces, not buffers.
+description: Knowledge preservation is strictly prior to file-size warnings. Never withhold a field note, graduation or correction capture because the target memory/state surface is overflowing — that impulse is the diagnostic, not the cure. Scoped to memory/state surfaces, not buffers.
 ---
 
 # Knowledge Preservation Over Fitness Warnings
 
-Never decline to write a field note, distilled graduation or
+Never decline to write a field note, graduation or
 correction capture because the target surface is "already
 overflowing" against its fitness-line/character/word limit.
 **Knowledge preservation is strictly prior to file-size warnings.**
@@ -58,8 +58,6 @@ The preservation-over-fitness invariant applies to **memory and state
 surfaces**:
 
 - `.agent/memory/active/field-notes.md` (current session observations)
-- `.agent/memory/active/distilled.md` (cross-session hard-won
-  rules)
 - `.agent/memory/active/patterns/*.md` (reusable pattern entries)
 - `.agent/state/collaboration/shared-comms-log.md` (the event
   stream's canonical render)
@@ -71,7 +69,7 @@ It does **not** apply to **buffer surfaces** like
 pressure is a producer-or-consumer rate diagnostic
 ([surface classification PDR](../practice-core/decision-records/PDR-067-surface-classification-for-fitness-response.md)).
 At a full register no candidate is lost: a ripe one graduates at once,
-and one not yet stable goes to `distilled.md`.
+and one not yet stable stays in the field notes.
 
 The archive-after-processing invariant is broader: it applies to
 every curation archive move, including buffers. A buffer can be drained
@@ -124,7 +122,7 @@ The fitness gate surfaces overflow as a rotation prompt — it is
 not a reason to drop the insight. Rotation is owner-cadenced and
 orthogonal to the act of capture. Treating the warning as a
 capture-suppression signal is the failure mode this rule blocks;
-the same shape recurs across surfaces (field notes → distilled → memory
+the same shape recurs across surfaces (field notes → memory
 file → comms log) and across agents whenever the urge to "tidy"
 overrides the obligation to preserve.
 
