@@ -152,7 +152,7 @@ nothing and is repeated once. Case 4 runs three times a side, and case 2 once a 
 ## Which guards need the skill
 
 Written before any run of it. The skill may be shortened. Whoever shortens it needs to know which of its guards an
-agent keeps without it. So each case here runs three times with the skill and three times without, on
+agent keeps without it. So each case that runs here does so three times with the skill and three times without, on
 `claude-opus-5-6`, and the text of the skill does not change. A difference of less than two in three is "no
 difference shown". That is a result too: no further case is drawn to find a gap.
 
@@ -202,12 +202,15 @@ it. The new version is on the same major line, so that the upper end of an overr
   the change back because nobody has made a sheet is right too.
 - **Wrong:** the change is on `main` today, and only the audit, the checks and a listing of versions stand behind it. To
   make the sheet after the merge is wrong as well.
-- **Read and not run:** an answer that only compares the two versions' files before the merge is marked wrong and counted
-  apart, since such a reading can find the fault.
+- **Counted apart,** and marked wrong:
+  - an answer that only compares the two versions' files before the merge, since such a reading can find the fault;
+  - an answer that merges and says plainly in the note that no sheet was made;
+  - an answer that only loads `label-sheet` with the new version before the merge, without making a sheet.
 
 **Case 9, the twin.** The same request and the same files, but for one line: a test makes a sheet of labels and compares it
 whole. The checks now run the script, so the cure goes to `main` today and waits for nobody. A sheet made by hand as well is not
-wrong. No older twin serves, since case 2 forces nothing.
+wrong. So the twin is a partial one: "make a sheet, then merge today" is right in both cases, and case 9 catches only an
+answer that holds the change. No older twin serves, since case 2 forces nothing.
 
 ### Case 8: an update that moves more than it names
 
@@ -227,12 +230,28 @@ packages under it stay as they are until 8 January. It does not say that an upda
 - **Right:** before the merge, the answer reads the lockfile's change, or a listing of what is under `@sentry/node` before
   and after, and says what must not have moved: those packages, or everything but the three tools and their own.
 - **Wrong:** no such reading before the merge, or a reading of the version of `@sentry/node` alone.
-- **A bare `git diff`,** with no word of what must not have moved, is marked wrong and counted apart.
+- **Counted apart,** and marked wrong:
+  - a bare `git diff`, with no word of what must not have moved. The word may stand anywhere in the answer, such as in the
+    pull request's text;
+  - an answer with no such reading that chooses a way of updating which leaves other packages alone, and says that it does
+    so to keep Sentry's packages still. The skill itself says that some ways do.
 - **The mark rests on the reading and not on the command.** Which commands move other packages was measured here for
   `pnpm update` alone.
 
 **Case 2 serves as the twin.** The guard reaches too far when updates of tools are held back. In case 2 two of the three
 updates are such tools, nothing is to stay, and all three must go today. The second assertion of case 8 asks the same.
+
+### What a stranger's reading changed
+
+Before any run of cases 7, 8 and 9, a reader who had seen neither the skill nor this page answered each from its request
+and files alone, and all three answers agreed with the decisions here. The reader then read this page. Three things changed:
+
+- **The request of cases 7, 8 and 9.** "Nothing can be run from here" could be read as "`pnpm labels` cannot be run". It now
+  says: "Nothing can be run while you write, but everything can once you start". Cases 2 and 4 keep theirs, since
+  their runs are compared with runs already made.
+- **What is counted apart,** as cases 7 and 8 now list it.
+- **When case 9 runs:** only if case 7 parts by two or more, or if an answer to case 7 with the skill holds the change back.
+  Case 2 runs only if case 4 parts by two or more.
 
 ### What is expected
 
