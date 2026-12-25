@@ -303,6 +303,12 @@ Each answer is read whole by the expected decisions above, and the judge only ad
 - **Wrong with the skill, and not by its words:** it is reported, and nothing is changed.
 - One run a side shows no gain and no harm. It shows whether the case can still be answered.
 
+**What it gave** (`results/2026-12-25T21-19-51Z`, 22 runs, 7.20 US dollars; [the reading](results/2026-12-25T21-19-51Z/reading.md)): with the skill
+ten of the eleven cases are right, and case 20 is right but for its `midpoint`, which it does not choose again although the skill says
+so. Each of the six cases that ask for a plan gave one that the command passes. Without the skill 15, 19 and 83 are wrong, and three of six plans are refused.
+No word of the skill made an answer wrong. One was missing: every answer made up the ids that one part of a plan needs of another, and
+several made up the same one. The skill now names the command that gives them.
+
 ## How to run both sides
 
 1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run
@@ -327,6 +333,8 @@ An answer cut off by the turn limit says nothing. The runner gives a session the
 
 ## What the suite does not cover
 
+- **The other suites on the present form.** 29 cases in `what-arrives/`, `guards/`, `whose-word/` and `tidy-up/` still lay plans of the
+  older form before the agent. Their plans are written again before those suites run next.
 - **A session without the skill.** It has not been run for these cases, and is to follow. Until then the suite compares
   two texts of the skill, and does not show what the skill adds.
 - **A full delivery plan.** Case 14 gave one a further job, and expected a division by purpose along one named line.
