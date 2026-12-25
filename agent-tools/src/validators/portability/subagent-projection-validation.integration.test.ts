@@ -349,9 +349,20 @@ describe('validateSubagentProjections', () => {
   });
 });
 
+const ALPHA_FILE = `${TEMPLATES}/alpha.md`;
+const CARE_FILE = '.agent/sub-agents/components/rules/care.md';
+
 /** The alpha template with a copy in it, and text of its own on each side of the copy. */
 function carrying(copy: string): string {
   return `${ALPHA}\n${copy}\n\n## After\n\nKept.\n`;
+}
+
+/** The bare repository with the component in it, and this text as the alpha template. */
+function repoWith(alpha: string, refusals?: ReadonlySet<string>): FakeProjectionRepo {
+  const files = new Map(bareRepo().files);
+  files.set(CARE_FILE, 'Take care.\n');
+  files.set(ALPHA_FILE, alpha);
+  return fakeProjectionRepo(files, new Map(), new Map(), refusals);
 }
 
 /**
@@ -360,22 +371,13 @@ function carrying(copy: string): string {
  * refusal leaves every file as it was.
  */
 describe('validateSubagentProjections, over copied components', () => {
-  const ALPHA_FILE = `${TEMPLATES}/alpha.md`;
   const CRICKET_FILE = `${TEMPLATES}/cricket-judgement.md`;
-  const CARE_FILE = '.agent/sub-agents/components/rules/care.md';
   const BINDINGS = 'agent-tools/src/validators/portability/component-bindings.ts';
   const OPEN = '<!-- component: rules/care -->';
   const CLOSE = '<!-- /component -->';
   const RULES: ComponentRules = { 'rules/care': { carriedBy: 'only', definitions: ['alpha'] } };
   const RIGHT = carrying(`${OPEN}\n\nTake care.\n\n${CLOSE}`);
   const STALE = carrying(`${OPEN}\n\nTake less care.\n\n${CLOSE}`);
-
-  function repoWith(alpha: string, refusals?: ReadonlySet<string>): FakeProjectionRepo {
-    const files = new Map(bareRepo().files);
-    files.set(CARE_FILE, 'Take care.\n');
-    files.set(ALPHA_FILE, alpha);
-    return fakeProjectionRepo(files, new Map(), new Map(), refusals);
-  }
 
   it('names a changed copy, its component and the cure; the repair writes it right and the check then finds nothing', async () => {
     const repo = repoWith(RIGHT);
@@ -408,6 +410,25 @@ describe('validateSubagentProjections, over copied components', () => {
     expect(fix.removed).toEqual([]);
     expect(repo.files.get(ALPHA_FILE)).toBe(RIGHT);
     expect(repo.files.get(CRICKET_FILE)).toBe(CRICKET);
+  });
+
+  it("leaves a component's front matter out of its copies, and the empty line after it", async () => {
+    const repo = repoWith(carrying(`${OPEN}\n${CLOSE}`));
+    repo.files.set(CARE_FILE, '---\nnode: component\n---\n\nTake care.\n');
+
+    expect((await validateSubagentProjections(true, repo, RULES)).issues).toEqual([]);
+    expect(repo.files.get(ALPHA_FILE)).toBe(RIGHT);
+    expect((await validateSubagentProjections(false, repo, RULES)).issues).toEqual([]);
+  });
+
+  it('refuses a component that is front matter alone as empty', async () => {
+    const repo = repoWith(RIGHT);
+    repo.files.set(CARE_FILE, '---\nnode: component\n---\n');
+
+    expect((await validateSubagentProjections(true, repo, RULES)).issues).toEqual([
+      `${CARE_FILE}: cannot be copied, because it is empty`,
+    ]);
+    expect(repo.files.get(ALPHA_FILE)).toBe(RIGHT);
   });
 
   it.each([

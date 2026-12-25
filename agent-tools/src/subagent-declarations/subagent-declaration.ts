@@ -68,7 +68,8 @@ const variantSchema = z
 
 /**
  * What a declaration of either shape may say of its own file, at its top level: the kind of file
- * and the role of its agent. No adapter carries them; `pnpm subagents:check` holds each to its home.
+ * and the role of its agent. No adapter carries them. Both are optional to whoever reads a
+ * declaration; `pnpm subagents:check` asks for each, and holds it to its home.
  */
 const fileFields = {
   /** The label of the kind of file, from `.agent/ontologies/agent-files/agent-files.ttl`. */

@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 variants:
   - name: architecture-expert-barney
     platforms:

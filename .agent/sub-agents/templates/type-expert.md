@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: TypeScript type system specialist focused on compilation-time type embedding and schema-driven type flow. Invoke proactively when a type is asserted or suppressed (as SomeType, !, any, @ts-expect-error), when generics, conditional or mapped types grow complex, when a type error resists clean resolution, when Zod schemas, type guards or generated code output change, or when data enters without validation; also when code-expert flags assertion pressure or type widening, and before a high-risk type or boundary change is built. Not for a plain annotation slip, a security weakness at a boundary, or coupling expressed through types, which go to code-expert, security-expert and an architecture-expert.
 platforms:
   - claude

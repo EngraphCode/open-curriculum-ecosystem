@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Sentry and OpenTelemetry specialist for both read-only review and active-workflow planning, grounded in current official Sentry and OpenTelemetry documentation for Oak's Vercel Node.js runtime, HTTP MCP server, and Search CLI observability foundation.
 platforms:
   - claude

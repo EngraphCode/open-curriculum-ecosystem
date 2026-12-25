@@ -11,7 +11,8 @@
  * Both are compared exactly. The labels of the roles, and the words of the register, are read in
  * small letters, so a role is written so.
  *
- * Both may be left out. No `README.md` is checked, since it is of no kind.
+ * Each is asked for here, and not by the schema of the declaration, where both stay optional:
+ * other programs read declarations too. No `README.md` is checked, since it is of no kind.
  *
  * @packageDocumentation
  */
@@ -129,37 +130,45 @@ const readComponent = (
     return ok({ path, ...fields.value });
   }
   const kind = kindOf(path, places);
-  const write = kind === undefined ? '' : `: write \`node: ${kind}\`, or leave it out`;
+  const write = kind === undefined ? '' : `: write \`node: ${kind}\``;
   return err(`${path}: its front matter holds \`node\` alone${write} (${fields.error})`);
 };
 
 const definitionName = (path: string): string => posix.basename(path, '.md');
 
-/** A definition whose declaration cannot be read says nothing here: the check that reads it refuses it. */
-const readDefinition = ({ path, text }: TextFile): Said => {
+/** A definition whose declaration cannot be read is left out: the check that reads it refuses it. */
+const readDefinition = ({ path, text }: TextFile): Said[] => {
   const head = readSubagentDeclaration(definitionName(path), text);
-  return head.ok && head.value.kind === 'declared'
-    ? { path, node: head.value.declaration.node, role: head.value.declaration.role }
-    : { path };
+  if (!head.ok) {
+    return [];
+  }
+  return head.value.kind === 'declared'
+    ? [{ path, node: head.value.declaration.node, role: head.value.declaration.role }]
+    : [{ path }];
 };
+
+/** What a file says in a field, as a refusal puts it. */
+const saying = (field: 'node' | 'role', value: string | undefined): string =>
+  value === undefined ? `says no \`${field}\`` : `says \`${field}: ${value}\``;
 
 const nodeIssues = (
   { path, node }: Said,
   places: readonly KindPlace[],
   termsPath: string,
 ): string[] => {
-  if (node === undefined) {
-    return [];
-  }
+  const said = saying('node', node);
   const kind = kindOf(path, places);
   if (kind === undefined) {
-    return [`${path}: says \`node: ${node}\`, and no kind is found in its folder (${termsPath})`];
+    return [`${path}: ${said}, and no kind is found in its folder (${termsPath})`];
   }
-  return node === kind
-    ? []
-    : [
-        `${path}: says \`node: ${node}\`, and a file in its folder is a ${kind}: write \`node: ${kind}\` (${termsPath})`,
-      ];
+  if (node === kind) {
+    return [];
+  }
+  // A block that opens in any other way is not read, so its file seems to say nothing.
+  const where = node === undefined ? ', in front matter that opens on line 1 with `---` alone' : '';
+  return [
+    `${path}: ${said}, and a file in its folder is a ${kind}: write \`node: ${kind}\`${where} (${termsPath})`,
+  ];
 };
 
 /** The register is asked first, since it names the one right role; the list, where it gives none. */
@@ -168,33 +177,33 @@ const roleIssues = (
   allowed: Result<RoleList, string>,
   register: TextFile,
 ): string[] => {
-  if (role === undefined) {
-    return [];
-  }
+  const said = saying('role', role);
   const given = rolesInRegister(register, definitionName(path));
   if (given.roles.size > 0) {
     const right = [...given.roles].join(', ');
-    return given.roles.has(role)
+    return role !== undefined && given.roles.has(role)
       ? []
       : [
-          `${path}: says \`role: ${role}\`, and ${given.label} gives it the role ${right}: write \`role: ${right}\``,
+          `${path}: ${said}, and ${given.label} gives it the role ${right}: write \`role: ${right}\``,
         ];
   }
-  return !allowed.ok || allowed.value.roles.has(role)
-    ? []
-    : [
-        `${path}: says \`role: ${role}\`, which is no role: the roles are ${[...allowed.value.roles].join(', ')} (${allowed.value.label})`,
-      ];
+  if (!allowed.ok || (role !== undefined && allowed.value.roles.has(role))) {
+    return [];
+  }
+  const wrong = role === undefined ? said : `${said}, which is no role`;
+  return [
+    `${path}: ${wrong}: the roles are ${[...allowed.value.roles].join(', ')} (${allowed.value.label})`,
+  ];
 };
 
 /**
- * Every agent file that says a wrong kind or a wrong role.
+ * Every agent file that says no kind or a wrong one, and every definition that does so of its role.
  *
  * @param args - The definitions, the components and the three texts that hold the right words.
  * @returns One issue for the terms where they cannot be read, for each component whose front matter
- *   cannot, for each wrong kind and for each wrong role; empty when every file is right. The list
- *   of roles, where it cannot be read, and a definition that the register gives no role, or more
- *   than one, are refused by the check of the lists of roles or of the listings.
+ *   cannot, for each kind and for each role that is missing or wrong; empty when every file is
+ *   right. The list of roles, where it cannot be read, and a definition that the register gives no
+ *   role, or more than one, are refused by the check of the lists of roles or of the listings.
  */
 export const getAgentFileKindIssues = ({
   templates,
@@ -205,7 +214,7 @@ export const getAgentFileKindIssues = ({
 }: GetAgentFileKindIssuesArgs): string[] => {
   const places = readKindPlaces(terms);
   const allowed = readForPrograms(forPrograms);
-  const definitions = templates.map(readDefinition);
+  const definitions = templates.flatMap(readDefinition);
   const read = components
     .filter(({ path }) => posix.basename(path) !== 'README.md')
     .map((file) => readComponent(file, places.ok ? places.value : []));

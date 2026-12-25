@@ -19,6 +19,8 @@ where the one answer to how a role relates to an agent definition is, and the st
 
 ### Components Structure
 
+Every component opens with front matter that holds `node: component` alone, or `node: perspective` in `components/perspectives/`, and an empty line after it; `pnpm subagents:check` refuses one without it, and no copy carries it. A `README.md` has none.
+
 - `components/principles/` - shared principles and guardrails.
 - `components/architecture/` - shared architecture-team guidance: the four lenses and the host's roster (`reviewer-team.md`).
 - `components/personas/` - the four architecture lenses (Barney, Betty, Fred, Wilma), each a leaf component a reviewer binds.
@@ -33,7 +35,7 @@ A sub-agent is one authored file: the template, opening with a frontmatter decla
 refuses a hand edit ("drifted from the template's declaration") or a missing declaration.
 
 Every template carries a frontmatter declaration: the one source for its adapters on every
-platform. A template declares its `description` and, per platform (`claude`, `codex`), only what
+platform. A template declares its `node`, its `role` and its `description` and, per platform (`claude`, `codex`), only what
 deviates from the standard adapter body: a Claude `tools` list off the
 default (`inherit` when the adapter carries none), `disallowedTools`, `permissionMode`, `color`,
 `model`, `effort`, `maxTurns`; a Codex `model` or `effort`; a Codex
@@ -41,7 +43,7 @@ default (`inherit` when the adapter carries none), `disallowedTools`, `permissio
 also heads the template's registry block); a `note` where the closing prose is not the platform's
 standard one; a `pointerTail` where the pointer paragraph continues past the template path
 (verbatim, as `cricket-procedure-xhigh` carries ", then execute its procedure exactly."). A
-standard template declares its `description`, its `platforms` and, per platform, only what
+standard template declares its `node`, its `role`, its `description`, its `platforms` and, per platform, only what
 deviates. `platforms` is the set of surfaces the adapters render on: an omitted `platforms`
 renders on both surfaces, a standard template names `claude` and `codex`, and a variant names its
 own set. A fan-out (the cricket templates, and `architecture-expert`, whose four lenses are
@@ -53,6 +55,8 @@ renders what it declares. `code-expert`'s declaration is the whole standard shap
 
 ```yaml
 ---
+node: template
+role: reviewer
 description: Gateway code review specialist for quality, correctness, and maintainability. Invoke immediately after any code is written or modified — features, bug fixes, refactors, and performance changes. Also responsible for identifying which specialist reviewers (security-expert, type-expert, test-expert, architecture reviewers) are needed.
 claude:
   color: orange
@@ -95,10 +99,10 @@ its own `description` where the template's names the Claude envelope.
 A fan-out variant is never zero-tool: its body is the pointer to its shared template. The
 schema refuses each broken combination by name.
 
-Any declaration, one with variants too, may also say two things of its own file, at its top level
+Every declaration, one with variants too, also says two things of its own file, at its top level
 and never in a variant: `node`, the kind of file, which for a template is `template`, and `role`, the
-role that the register below gives it, in small letters, such as `reviewer`. Either may be left out,
-and no adapter carries them. `pnpm subagents:check` refuses a wrong word and names the right one.
+role that the register below gives it, in small letters, such as `reviewer`. No adapter carries them.
+`pnpm subagents:check` refuses a missing or a wrong word and names the right one.
 
 The shape is `agent-tools/src/subagent-declarations/subagent-declaration.ts`. The
 declaration is written by hand at the head of the template; the adapters under

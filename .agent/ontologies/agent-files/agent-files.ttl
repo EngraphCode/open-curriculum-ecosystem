@@ -68,7 +68,7 @@ agent:foundIn a owl:DatatypeProperty ;
 agent:serves a owl:ObjectProperty ;
   rdfs:label "serves"@en ;
   skos:definition "The one role that the agent of a template works in."@en ;
-  skos:scopeNote "Seen in the field `role` of the template's declaration, which may be left out, and in the register, .agent/sub-agents/README.md, under its heading Roles."@en ;
+  skos:scopeNote "Seen in the field `role` of the template's declaration, and in the register, .agent/sub-agents/README.md, under its heading Roles."@en ;
   rdfs:domain agent:Template ; rdfs:range usage:Role .
 
 agent:uses a owl:ObjectProperty ;

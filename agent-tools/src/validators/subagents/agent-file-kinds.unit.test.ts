@@ -84,7 +84,7 @@ const issuesOf = (files: Files): string[] =>
 const brokenComponent = (path: string, kind: string, why: string): unknown =>
   expect.stringMatching(
     new RegExp(
-      `^${path}: its front matter holds \`node\` alone: write \`node: ${kind}\`, or leave it out \\(${why}`,
+      `^${path}: its front matter holds \`node\` alone: write \`node: ${kind}\` \\(${why}`,
       'u',
     ),
   );
@@ -92,24 +92,45 @@ const brokenComponent = (path: string, kind: string, why: string): unknown =>
 const wrongNode = (path: string, wrong: string, right: string): string =>
   `${path}: says \`node: ${wrong}\`, and a file in its folder is a ${right}: write \`node: ${right}\` (${TERMS_PATH})`;
 
+const noNode = (path: string, right: string): string =>
+  `${path}: says no \`node\`, and a file in its folder is a ${right}: write \`node: ${right}\`, in front matter that opens on line 1 with \`---\` alone (${TERMS_PATH})`;
+
 describe('the kind that an agent file says it is', () => {
   it.each([
-    ['a definition', { templates: [alpha('node: template')] }],
-    ['a definition with variants', { templates: [cricket('node: template')] }],
+    ['a definition', { templates: [alpha('node: template', 'role: planner')] }],
+    ['a definition with variants', { templates: [cricket('node: template', 'role: reviewer')] }],
     ['a component', { components: [persona('node: component')] }],
     ['a perspective', { components: [perspective('node: perspective')] }],
   ])('passes when %s says the right word', (_what, files) => {
     expect(issuesOf(files)).toStrictEqual([]);
   });
 
-  it('passes when no file says its kind', () => {
+  it('is asked of every file, each refused with the word to write', () => {
     expect(
-      issuesOf({ templates: [alpha(), cricket()], components: [persona(), perspective()] }),
-    ).toStrictEqual([]);
+      issuesOf({
+        templates: [alpha('role: planner'), cricket('role: reviewer')],
+        components: [persona(), perspective()],
+      }),
+    ).toStrictEqual([
+      noNode('agents/templates/alpha.md', 'template'),
+      noNode('agents/templates/cricket.md', 'template'),
+      noNode('agents/components/personas/barney.md', 'component'),
+      noNode('agents/components/perspectives/goal.md', 'perspective'),
+    ]);
+  });
+
+  it.each([
+    ['is after an empty line', '\n---\nnode: component\n---\n\n# A\n'],
+    ['has a space after it', '--- \nnode: component\n---\n\n# A\n'],
+    ['has a Windows line ending', '---\r\nnode: component\r\n---\r\n\r\n# A\r\n'],
+  ])('is not read when the opening line %s, and the refusal says how it opens', (_what, text) => {
+    const path = 'agents/components/personas/barney.md';
+
+    expect(issuesOf({ components: [{ path, text }] })).toStrictEqual([noNode(path, 'component')]);
   });
 
   it.each(['persona', 'component'])('refuses `%s` on a definition', (word) => {
-    expect(issuesOf({ templates: [alpha(`node: ${word}`)] })).toStrictEqual([
+    expect(issuesOf({ templates: [alpha(`node: ${word}`, 'role: planner')] })).toStrictEqual([
       wrongNode('agents/templates/alpha.md', word, 'template'),
     ]);
   });
@@ -135,8 +156,11 @@ describe('the kind that an agent file says it is', () => {
     ]);
   });
 
-  it('does not check a README.md', () => {
-    const readme = file('agents/components/perspectives/README.md', 'node: template');
+  it.each([
+    ['says none', []],
+    ['says a wrong one', ['node: template']],
+  ])('is not checked in a README.md, which %s', (_what, head) => {
+    const readme = file('agents/components/perspectives/README.md', ...head);
 
     expect(issuesOf({ components: [readme] })).toStrictEqual([]);
   });
@@ -181,34 +205,72 @@ describe('the terms that define the kinds', () => {
   });
 
   it('are refused when they give no kind a place, so that no word passes unread', () => {
-    expect(issuesOf({ terms: PREFIXES, templates: [alpha('node: template')] })).toStrictEqual([
-      `${TERMS_PATH}: gives no kind of agent file a label and a place`,
-    ]);
+    expect(
+      issuesOf({ terms: PREFIXES, templates: [alpha('node: template', 'role: planner')] }),
+    ).toStrictEqual([`${TERMS_PATH}: gives no kind of agent file a label and a place`]);
   });
 });
 
 describe('the role that a definition says it has', () => {
   it.each([
-    ['on a definition', alpha('role: planner')],
-    ['on a definition with variants', cricket('role: reviewer')],
-    ['when it is left out', alpha()],
+    ['on a definition', alpha('node: template', 'role: planner')],
+    ['on a definition with variants', cricket('node: template', 'role: reviewer')],
   ])('passes when it is right, %s', (_where, template) => {
     expect(issuesOf({ templates: [template] })).toStrictEqual([]);
   });
 
   it.each([
-    ['another', alpha('role: reviewer'), 'agents/templates/alpha.md', 'reviewer', 'planner'],
-    ['another', cricket('role: planner'), 'agents/templates/cricket.md', 'planner', 'reviewer'],
+    ['a definition', alpha('node: template'), 'agents/templates/alpha.md', 'planner'],
+    [
+      'a definition with variants',
+      cricket('node: template'),
+      'agents/templates/cricket.md',
+      'reviewer',
+    ],
+  ])('is asked of %s, which is refused with the word to write', (_what, template, path, right) => {
+    expect(issuesOf({ templates: [template] })).toStrictEqual([
+      `${path}: says no \`role\`, and ${REGISTER_PATH} §Roles (the register) gives it the role ${right}: write \`role: ${right}\``,
+    ]);
+  });
+
+  it('is asked with the words that are allowed when the register gives none', () => {
+    expect(issuesOf({ templates: [beta('node: template')] })).toStrictEqual([
+      `agents/templates/beta.md: says no \`role\`: the roles are planner, reviewer (${ROLES_PATH})`,
+    ]);
+  });
+
+  it('is asked beside the kind, of a definition with no front matter', () => {
+    expect(issuesOf({ templates: [file('agents/templates/alpha.md')] })).toStrictEqual([
+      noNode('agents/templates/alpha.md', 'template'),
+      expect.stringContaining('says no `role`, and'),
+    ]);
+  });
+
+  it.each([
+    [
+      'another',
+      alpha('node: template', 'role: reviewer'),
+      'agents/templates/alpha.md',
+      'reviewer',
+      'planner',
+    ],
+    [
+      'another',
+      cricket('node: template', 'role: planner'),
+      'agents/templates/cricket.md',
+      'planner',
+      'reviewer',
+    ],
     [
       'one, and it is no role',
-      alpha('role: alpha'),
+      alpha('node: template', 'role: alpha'),
       'agents/templates/alpha.md',
       'alpha',
       'planner',
     ],
     [
       'it in small letters',
-      alpha('role: Planner'),
+      alpha('node: template', 'role: Planner'),
       'agents/templates/alpha.md',
       'Planner',
       'planner',
@@ -223,13 +285,13 @@ describe('the role that a definition says it has', () => {
   );
 
   it('is refused with the words that are allowed when it is no role and the register gives none', () => {
-    expect(issuesOf({ templates: [beta('role: courier')] })).toStrictEqual([
+    expect(issuesOf({ templates: [beta('node: template', 'role: courier')] })).toStrictEqual([
       `agents/templates/beta.md: says \`role: courier\`, which is no role: the roles are planner, reviewer (${ROLES_PATH})`,
     ]);
   });
 
   it('passes when it is a role and the register gives none, which the check of the listings refuses', () => {
-    expect(issuesOf({ templates: [beta('role: planner')] })).toStrictEqual([]);
+    expect(issuesOf({ templates: [beta('node: template', 'role: planner')] })).toStrictEqual([]);
   });
 
   it('is not read from a declaration that is refused, which the check of the declarations reports', () => {
@@ -244,9 +306,9 @@ describe('the role that a definition says it has', () => {
   });
 
   it('is held to the register when the list of roles cannot be read', () => {
-    expect(issuesOf({ roles: '', templates: [alpha('role: reviewer')] })).toStrictEqual([
-      expect.stringContaining('gives it the role planner'),
-    ]);
+    expect(
+      issuesOf({ roles: '', templates: [alpha('node: template', 'role: reviewer')] }),
+    ).toStrictEqual([expect.stringContaining('gives it the role planner')]);
   });
 
   it('is still checked when the terms of the kinds cannot be read', () => {
