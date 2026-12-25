@@ -55,12 +55,21 @@ without surfacing the preset's actual rules; every session hit rework
 (subject-case violations, header-length overruns, missing footers). This skill
 closes that exposure window.
 
-Owner-ratified, three corrections in a fortnight (2026-08-17
-"BATCH-CADENCE"; 2026-08-26; 2026-08-31, verbatim core: committing "takes
-nearly 15 minutes, if you commit every change then we are limiting
-ourselves to four or five changes per hour... a massive waste of
-tokens"). The ruling sat in the field notes each time and did not fire at the
-reach-for-commit moment; this section is its firing surface.
+## What the main page rests on
+
+- **When to commit** (step 1). The owner, 2026-12-07: "uncommitted work is not safe. We do not
+  consider work safe until it is in a draft or ready PR". In August 2026 (17, 26 and 31) they had
+  asked for fewer commits, because each "takes nearly 15 minutes, if you commit every change then we
+  are limiting ourselves to four or five changes per hour... a massive waste of tokens". The full
+  check that took those minutes now runs at the push, so it is the pushes that are gathered.
+- **The primary checkout stays on the default branch** (step 2). The owner, 2026-12-11.
+- **The hook is the gate** (step 6). The owner, 2026-09-14: "the commit triggers the gates, there is
+  no point and a fair amount of cost running the gates separately as well, never, ever do that".
+- **One commit in each invocation** (step 6). On 2026-07-22 the first of two chained commits was
+  refused for the case of its subject, and the second swept both bundles into one.
+- **Read `git log -1` after an interrupt.** On 2026-09-20 a commit that an interrupt appeared to stop
+  had landed.
+- **Nothing that can lose work.** The owner, 2026-07-15: "no operations that might risk a loss of work".
 
 ## Why This Skill is Active, Not Passive
 

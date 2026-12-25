@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:36:21.357Z",
+  "repo_head": "2f1874bae552cdf91c1641d54af599eb21d4a134",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-pr-lifecycle",
+  "canonical_dir": ".agent/skills/change-custody/pr-lifecycle",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "787f3dc7d37a6ea9562afbead98e871514caa0ea"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "3e15b450621ba993466d47be1bbf851e458371d2"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "035305f4753e80d04090b08d91fed62a0935f277"
+    },
+    {
+      "path": "references/a-check-that-is-not-green.md",
+      "blob": "56c52bf08c862ce8bda9bd894d725fa5f1a4faa4"
+    },
+    {
+      "path": "references/a-pull-request-from-outside.md",
+      "blob": "0e1398a0d69438bfc0dffd233c9304f78a4fdc26"
+    },
+    {
+      "path": "references/asking-for-a-review.md",
+      "blob": "ed3d412c0ae6922be3136381a0db934a6d24501a"
+    },
+    {
+      "path": "references/landing-slot.md",
+      "blob": "d02f6ff4d81e97486b69b496b19110812ea93c5b"
+    },
+    {
+      "path": "references/merging-without-the-command.md",
+      "blob": "d85d63936cd10105569d84740c67edf41f8547ac"
+    },
+    {
+      "path": "references/phase-1-before-opening.md",
+      "blob": "688e9c07b3294c175566e9c11fe2fd3eccd37e45"
+    },
+    {
+      "path": "references/phase-2-description.md",
+      "blob": "8ad7f860f6eb35e9752464f34e954479f95a11ef"
+    },
+    {
+      "path": "references/phase-3-harvest.md",
+      "blob": "58d7a8d6e30560815de660542bc93050837bea33"
+    },
+    {
+      "path": "references/phase-4-triage.md",
+      "blob": "6851dbfba584188d2b0a356aad49b5696b4a1667"
+    },
+    {
+      "path": "references/phase-5-watch.md",
+      "blob": "c56af1ffe65eff5cf7ab7dc5fb6f85146488fa96"
+    },
+    {
+      "path": "references/phase-6-after-push.md",
+      "blob": "e91e03938bbf308c96fd4b589865624212bc3f1d"
+    },
+    {
+      "path": "references/phase-7-merge-ready.md",
+      "blob": "ef3931fbe095147db12b0b6c759832441ae11d3d"
+    },
+    {
+      "path": "references/phase-8-after-merge.md",
+      "blob": "8cdaa03b6a922bc1a85950c582aa4d66b78915ea"
+    },
+    {
+      "path": "references/review-round-state-machine.md",
+      "blob": "4105857e5c143e3d3318fbaf4f03a5947da907e6"
+    },
+    {
+      "path": "references/running-a-merge.md",
+      "blob": "7f78ecc899e54506a2e6cd27590ce845b6ec5b92"
+    },
+    {
+      "path": "references/the-count-and-the-budget.md",
+      "blob": "77535a19d3c89365d1f6e3582f6250b1a9d4f2ab"
+    },
+    {
+      "path": "references/work-in-progress.md",
+      "blob": "2fd5cf69efe060960cf548e6b323d83c7987b77d"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "38939873e29d37a3f5df081c1554375ebf421ced"
+    },
+    {
+      "path": "references/a-check-that-is-not-green.md",
+      "blob": "deeb3eff4aea126b9672134a422fa83c310077e2"
+    },
+    {
+      "path": "references/a-pull-request-from-outside.md",
+      "blob": "4bcd406c9aa44d0aea8fa620db2e884154318841"
+    },
+    {
+      "path": "references/asking-for-a-review.md",
+      "blob": "165f66ef6ce158b7943e01fe631c0c6f610b8353"
+    },
+    {
+      "path": "references/landing-slot.md",
+      "blob": "f6682d2afb75be4044c81f41b206f4dd5fd5fc78"
+    },
+    {
+      "path": "references/merging-without-the-command.md",
+      "blob": "53a15c6b7ad18f03f6d35ff5f5e3930aa12316a8"
+    },
+    {
+      "path": "references/phase-1-before-opening.md",
+      "blob": "9a4a62722bdbb5227b254017010910eb9384a87b"
+    },
+    {
+      "path": "references/phase-2-description.md",
+      "blob": "8a201c2208764a39eb7211399bdb85d54b3d7e8c"
+    },
+    {
+      "path": "references/phase-3-harvest.md",
+      "blob": "b720eeea53d9038916da846d7672defb6f8bb516"
+    },
+    {
+      "path": "references/phase-4-triage.md",
+      "blob": "303dd7314f199541b19df13d05c1888b06a4c814"
+    },
+    {
+      "path": "references/phase-5-watch.md",
+      "blob": "2bf7f24f1e479234984b43f0c4a816be59b3fa07"
+    },
+    {
+      "path": "references/phase-6-after-push.md",
+      "blob": "c398890eecbf0a64066cc5c9bb462317b4c30a62"
+    },
+    {
+      "path": "references/phase-7-merge-ready.md",
+      "blob": "802c60af702ab40b519fd47704ff7f741c832d19"
+    },
+    {
+      "path": "references/phase-8-after-merge.md",
+      "blob": "1244790a0cde7611fbf57bb6c0cbc44962f864c4"
+    },
+    {
+      "path": "references/review-round-state-machine.md",
+      "blob": "094bd94c93cea10de674dfd5d1f340669cee3d44"
+    },
+    {
+      "path": "references/running-a-merge.md",
+      "blob": "b711ff3c2bcf75bcd6d4a9f32a3261925998a57b"
+    },
+    {
+      "path": "references/the-count-and-the-budget.md",
+      "blob": "0314f9cf60c39b0f717fdddb45adb7fb617646f6"
+    },
+    {
+      "path": "references/work-in-progress.md",
+      "blob": "6c160f5897b579099a7b6649022059d6257c5ae6"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-10"
+      ],
+      "ran": [
+        "case-10"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-10",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "1.5",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.42367860000000007,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-10",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            1
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 5,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

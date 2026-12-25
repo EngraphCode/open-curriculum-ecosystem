@@ -1,7 +1,7 @@
 ---
 name: start-right
 classification: active
-description: "Ground a session before it works: the reading order, the live state, then the case that applies. Use at every session start, solo or in a team, when a team re-grounds, and when resuming after a compaction or a handoff."
+description: "Ground a session before it works. Use at every session start, solo or in a team, when a team re-grounds, and when resuming after a compaction or a handoff."
 ---
 
 # Start Right

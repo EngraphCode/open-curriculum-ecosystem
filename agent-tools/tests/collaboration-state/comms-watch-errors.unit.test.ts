@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import {
   emitWatcherError,
@@ -8,6 +8,7 @@ import {
   WATCHER_EXIT_EMIT_DEADLINE_MS,
   WatcherTimeoutError,
 } from '../../src/collaboration-state/comms-watch-errors';
+import { fakeDeadlines } from './fake-deadlines';
 
 /** A call that never settles — models a hung step / hung emit channel. */
 function hangsForever(): Promise<never> {
@@ -32,31 +33,24 @@ describe('runWithDeadline', () => {
     ).rejects.toThrow('step failed');
   });
 
-  describe('with fake timers', () => {
-    beforeEach(() => {
-      vi.useFakeTimers();
-    });
-    afterEach(() => {
-      vi.useRealTimers();
-    });
+  it('rejects with a WatcherTimeoutError naming the step when the deadline fires first', async () => {
+    const deadlines = fakeDeadlines();
+    const raced = runWithDeadline('markSeen', () => hangsForever(), 60_000, deadlines.schedule);
+    const rejection = expect(raced).rejects.toThrow(/step "markSeen" exceeded 60000ms/u);
+    expect(await deadlines.fireNext()).toBe(60_000);
+    await rejection;
+  });
 
-    it('rejects with a WatcherTimeoutError naming the step when the deadline fires first', async () => {
-      const raced = runWithDeadline('markSeen', () => hangsForever(), 60_000);
-      const rejection = expect(raced).rejects.toThrow(/step "markSeen" exceeded 60000ms/u);
-      await vi.advanceTimersByTimeAsync(60_000);
-      await rejection;
-    });
-
-    it('exposes the timed-out step name on the thrown error', async () => {
-      const raced = runWithDeadline('drain', () => hangsForever(), 60_000);
-      const captured = raced.catch((error: unknown) => error);
-      await vi.advanceTimersByTimeAsync(60_000);
-      const error = await captured;
-      expect(error).toBeInstanceOf(WatcherTimeoutError);
-      if (error instanceof WatcherTimeoutError) {
-        expect(error.step).toBe('drain');
-      }
-    });
+  it('exposes the timed-out step name on the thrown error', async () => {
+    const deadlines = fakeDeadlines();
+    const raced = runWithDeadline('drain', () => hangsForever(), 60_000, deadlines.schedule);
+    const captured = raced.catch((error: unknown) => error);
+    expect(await deadlines.fireNext()).toBe(60_000);
+    const error = await captured;
+    expect(error).toBeInstanceOf(WatcherTimeoutError);
+    if (error instanceof WatcherTimeoutError) {
+      expect(error.step).toBe('drain');
+    }
   });
 });
 
@@ -77,30 +71,23 @@ describe('reportTimeout', () => {
     expect(emitted[0]).toContain('step "emit"');
   });
 
-  describe('with fake timers', () => {
-    beforeEach(() => {
-      vi.useFakeTimers();
-    });
-    afterEach(() => {
-      vi.useRealTimers();
+  it('resolves (swallows) within its own deadline when the emit channel is permanently hung', async () => {
+    const deadlines = fakeDeadlines();
+    let settled = false;
+    const report = reportTimeout(
+      () => hangsForever(),
+      new WatcherTimeoutError('emit', 60_000),
+      60_000,
+      deadlines.schedule,
+    ).then(() => {
+      settled = true;
     });
 
-    it('resolves (swallows) within its own deadline when the emit channel is permanently hung', async () => {
-      let settled = false;
-      const report = reportTimeout(
-        () => hangsForever(),
-        new WatcherTimeoutError('emit', 60_000),
-        60_000,
-      ).then(() => {
-        settled = true;
-      });
-
-      await vi.advanceTimersByTimeAsync(60_000);
-      await report;
-      // The hung report does not wedge: it is cut off by its own deadline and
-      // resolves rather than hanging forever.
-      expect(settled).toBe(true);
-    });
+    expect(await deadlines.fireNext()).toBe(60_000);
+    await report;
+    // The hung report does not wedge: it is cut off by its own deadline and
+    // resolves rather than hanging forever.
+    expect(settled).toBe(true);
   });
 });
 
@@ -189,26 +176,23 @@ describe('emitWatcherExit', () => {
     ).resolves.toBeUndefined();
   });
 
-  describe('with fake timers', () => {
-    beforeEach(() => {
-      vi.useFakeTimers();
-    });
-    afterEach(() => {
-      vi.useRealTimers();
+  it('resolves within its own fixed shutdown deadline when the emit channel is permanently hung', async () => {
+    const deadlines = fakeDeadlines();
+    let settled = false;
+    const farewell = emitWatcherExit(
+      () => hangsForever(),
+      'supervisor-gone',
+      7,
+      deadlines.schedule,
+    ).then(() => {
+      settled = true;
     });
 
-    it('resolves within its own fixed shutdown deadline when the emit channel is permanently hung', async () => {
-      let settled = false;
-      const farewell = emitWatcherExit(() => hangsForever(), 'supervisor-gone', 7).then(() => {
-        settled = true;
-      });
-
-      // The shutdown deadline is fixed and small — never the per-step
-      // deadline: an orphaned watcher must not linger for a full step budget
-      // after establishing its supervisor is dead.
-      await vi.advanceTimersByTimeAsync(WATCHER_EXIT_EMIT_DEADLINE_MS);
-      await farewell;
-      expect(settled).toBe(true);
-    });
+    // The shutdown deadline is fixed and small — never the per-step
+    // deadline: an orphaned watcher must not linger for a full step budget
+    // after establishing its supervisor is dead.
+    expect(await deadlines.fireNext()).toBe(WATCHER_EXIT_EMIT_DEADLINE_MS);
+    await farewell;
+    expect(settled).toBe(true);
   });
 });

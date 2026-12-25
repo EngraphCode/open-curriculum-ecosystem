@@ -1,5 +1,6 @@
 import { collectInvocationArguments } from './argv-options.js';
 import { gitCheckout, gitSwitch } from './argv-tables-git-branches.js';
+import type { CheckoutHooks } from './checkout-hooks.js';
 import type { ClosedRepositories } from './closed-repositories.js';
 import { gitSubcommand, placedCommands, type PlacedCommand } from './command-place.js';
 import type { CommandReading } from './command-reading.js';
@@ -23,6 +24,8 @@ export interface CommandPlace {
   readonly primary: PrimaryCheckout;
   /** The repositories that the clone closes for writes; where absent, none is asked about. */
   readonly closed?: ClosedRepositories;
+  /** The hooks of the checkouts; where absent, none is asked about. */
+  readonly hooks?: CheckoutHooks;
 }
 
 /** The options that leave the branch, whatever is named with them. */
