@@ -14,7 +14,9 @@ import {
   promptPayload,
   READ_DENY_LINE,
   readPayload,
+  runCases,
   SECRET_FOUND,
+  type SmokeCase,
   stubSonar,
 } from './secrets-hook-fixture.js';
 
@@ -108,7 +110,7 @@ const FAILING_JQ = { jq: '#!/usr/bin/env bash\nexit 1\n' };
 const QUOTED_NAME = 'the "notes".txt';
 
 /** Each case's label and run; every case runs, so a red run reports them all. */
-const cases: readonly (readonly [string, () => Promise<void>])[] = [
+const cases: readonly SmokeCase[] = [
   [
     'a scan that fails warns on every read and every prompt',
     () =>
@@ -219,19 +221,4 @@ const cases: readonly (readonly [string, () => Promise<void>])[] = [
   ],
 ];
 
-const failures: string[] = [];
-for (const [label, prove] of cases) {
-  try {
-    await prove();
-  } catch (error) {
-    failures.push(`${label}: ${String(error)}`);
-  }
-}
-if (failures.length > 0) {
-  const summary = `${failures.length}/${cases.length} cases failed`;
-  process.stderr.write(`secret-scan-not-run smoke: ${summary}\n${failures.join('\n')}\n`);
-  process.exitCode = 1;
-} else {
-  const summary = `${cases.length}/${cases.length} cases passed`;
-  process.stdout.write(`secret-scan-not-run smoke: ${summary}\n`);
-}
+await runCases('secret-scan-not-run', cases);

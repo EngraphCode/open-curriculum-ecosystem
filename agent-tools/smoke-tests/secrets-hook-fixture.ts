@@ -1,7 +1,7 @@
 /**
  * Shared fixtures for the smokes that run the two secrets-scan hooks
  * `.claude/settings.json` registers: the stand-in `sonar`, the harness-shaped
- * payloads, and what every wrapped run must show.
+ * payloads, what every wrapped run must show, and the run of a smoke's cases.
  */
 import assert from 'node:assert/strict';
 import type { SpawnSyncReturns } from 'node:child_process';
@@ -141,4 +141,32 @@ export function assertWrappedRun(
   assert.equal(result.stdout, expectedStdout, 'unexpected decision on stdout');
   const log = readWrapperLog(project);
   assert.equal(log, '', `the wrapper logged a failure:\n${log}`);
+}
+
+/** One case of a smoke: its label and its run. */
+export type SmokeCase = readonly [label: string, prove: () => Promise<void>];
+
+/**
+ * Run every case, so a red run reports them all, and print the summary. A
+ * failed case sets the process's exit code to 1.
+ *
+ * @param smoke - The smoke's name, as its summary gives it.
+ * @param cases - The smoke's cases, run in order.
+ */
+export async function runCases(smoke: string, cases: readonly SmokeCase[]): Promise<void> {
+  const failures: string[] = [];
+  for (const [label, prove] of cases) {
+    try {
+      await prove();
+    } catch (error) {
+      failures.push(`${label}: ${String(error)}`);
+    }
+  }
+  if (failures.length > 0) {
+    const summary = `${failures.length}/${cases.length} cases failed`;
+    process.stderr.write(`${smoke} smoke: ${summary}\n${failures.join('\n')}\n`);
+    process.exitCode = 1;
+  } else {
+    process.stdout.write(`${smoke} smoke: ${cases.length}/${cases.length} cases passed\n`);
+  }
 }

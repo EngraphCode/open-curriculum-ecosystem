@@ -13,7 +13,9 @@ import {
   promptPayload,
   READ_DENY_LINE,
   readPayload,
+  runCases,
   SECRET_FOUND,
+  type SmokeCase,
   stubSonar,
 } from './secrets-hook-fixture.js';
 
@@ -89,7 +91,7 @@ async function provePromptEntry(sonarExitCode: number, expectedStdout: string): 
 }
 
 /** Each case's label and run; every case runs, so a red run reports them all. */
-const cases: readonly (readonly [string, () => Promise<void>])[] = [
+const cases: readonly SmokeCase[] = [
   ['PreToolUse Read, no secret', () => proveReadEntry(NO_SECRET, '')],
   ['PreToolUse Read, secret found', () => proveReadEntry(SECRET_FOUND, READ_DENY_LINE)],
   ['UserPromptSubmit, no secret', () => provePromptEntry(NO_SECRET, '')],
@@ -104,19 +106,4 @@ const cases: readonly (readonly [string, () => Promise<void>])[] = [
   ],
 ];
 
-const failures: string[] = [];
-for (const [label, prove] of cases) {
-  try {
-    await prove();
-  } catch (error) {
-    failures.push(`${label}: ${String(error)}`);
-  }
-}
-if (failures.length > 0) {
-  const summary = `${failures.length}/${cases.length} cases failed`;
-  process.stderr.write(`hook-wrapper-quoting smoke: ${summary}\n${failures.join('\n')}\n`);
-  process.exitCode = 1;
-} else {
-  const summary = `${cases.length}/${cases.length} cases passed`;
-  process.stdout.write(`hook-wrapper-quoting smoke: ${summary}\n`);
-}
+await runCases('hook-wrapper-quoting', cases);
