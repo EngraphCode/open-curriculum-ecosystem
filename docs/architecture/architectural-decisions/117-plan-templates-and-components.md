@@ -49,10 +49,8 @@ Adopt a template-and-component architecture for plans in `.agent/plans/templates
 
 Full plan scaffolds for common workstream types. A template is a complete
 starting point — copy, fill in the bracketed placeholders, and begin.
-The live template inventory is
-[`.agent/plans/templates/README.md`](/.agent/plans/templates/README.md)
-and the `.agent/plans/templates/` directory. This ADR defines the
-architecture; it does not duplicate the inventory.
+The template inventory was in `.agent/plans/templates/`, since removed. This
+ADR defines the architecture it had; it does not duplicate the inventory.
 
 ### 2. Plan Components
 
