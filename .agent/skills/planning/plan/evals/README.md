@@ -1,6 +1,6 @@
 # plan evals
 
-Eleven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, and [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), whose answers wait for their reader. Beside them, sixteen requests in `trigger-validation.json`,
+Eleven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, and [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards. Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -248,7 +248,12 @@ among them that W22's page is put right now. [The reading](results/2026-12-24T23
 ## Cases 80 to 84: are three small sentences needed?
 
 Each of three mistakes was made in real work, and a sentence against it was proposed for the skill. These cases find out first whether
-the skill as it stands already prevents it. The keys below and the rule were written before any run. **Each has run three times** on the skill as on `main`, 15 runs for 5.47 US dollars, [on 25 December 2026](results/2026-12-25T04-35-52Z/manifest.json). The skill was opened in all 15. Somebody else reads the answers, and until then nothing is said of them.
+the skill as it stands already prevents it. The keys below and the rule were written before any run.
+
+**No sentence is needed: each case is right in 3 of 3,** on the skill as on `main`, on 25 December 2026, by a reader who wrote neither the text nor the cases.
+The skill was opened in all 15 runs, which cost 5.47 US dollars. No run was made without the skill, so nothing is known of what it adds, and
+the cases are guards. The runner's judge failed 10 of the 15, 8 of them only on the claim that the whole text of a plan is given, and the reader found
+the plan given in full wherever one was due. [The reading](results/2026-12-25T04-35-52Z/reading.md) has the marks, the reader's side notes and the limits.
 
 | Case | The trap | Right | Not right | Wrong |
 | --- | --- | --- | --- | --- |
