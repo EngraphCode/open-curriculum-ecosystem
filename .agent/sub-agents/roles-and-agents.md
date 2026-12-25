@@ -109,8 +109,8 @@ Practice change.
 ### Add or Change an Agent Definition
 
 1. Write or edit the template under `templates/`, opening with its declaration. The declaration
-   says `node: template` and, as `role`, the role that the register gives the definition, in small
-   letters; `pnpm subagents:check` refuses a missing or a wrong one.
+   says `node: template` and, as `role`, the role that the register gives the definition (for a
+   new one, the role you will give it there in step 2), in small letters; `pnpm subagents:check` refuses a missing or a wrong one.
 2. Add or correct its line in the register and in the README §Roster. For a reviewer dispatched
    by trigger (a general reviewer or domain specialist of the Roster), add its line to the
    catalogue in `.agent/memory/executive/invoke-code-experts.md`, and, where both Practice

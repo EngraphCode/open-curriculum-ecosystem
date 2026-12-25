@@ -115,7 +115,7 @@ command surfaces are retired (2026-05-10, recorded in OCE's ADR-125).
 ### New Sub-agent
 
 1. **Canonical**: `.agent/sub-agents/templates/<name>.md`, with a frontmatter declaration
-   (a description and, per platform, only what deviates from the standard adapter body;
+   (its node, its role, a description and, per platform, only what deviates from the standard adapter body;
    `.agent/sub-agents/README.md` §Declarations)
 2. **The adapters**: `pnpm portability:fix` renders `.claude/agents/<name>.md` and
    `.codex/agents/<name>.toml` with its `.codex/config.toml` block from the declaration;
