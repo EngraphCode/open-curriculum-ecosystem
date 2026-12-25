@@ -160,7 +160,7 @@ function requiredMissing(state: SkillEvalsArgs): string | undefined {
  * place here only by the same measurement. It is a full model id, since a
  * short name can come to mean another model.
  */
-export const JUDGE_MODEL = 'claude-sonnet-5-6';
+const JUDGE_MODEL = 'claude-sonnet-5-6';
 
 /** What an invocation starts from; every one is overridable by its option. */
 export const SKILL_EVALS_DEFAULTS = {

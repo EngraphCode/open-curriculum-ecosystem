@@ -11,7 +11,7 @@
  */
 import { basename, posix, resolve } from 'node:path';
 
-import { JUDGE_MODEL } from '../../../agent-tools/dist/src/skill-evals/args.js';
+import { SKILL_EVALS_DEFAULTS } from '../../../agent-tools/dist/src/skill-evals/args.js';
 import { parseSkillEvalsFixture } from '../../../agent-tools/dist/src/skill-evals/fixture.js';
 import {
   declaredWrites,
@@ -123,7 +123,7 @@ const suite = must(
       ablation: 'none',
       runs: runCount,
       maxCostUsd: ceilingUsd,
-      judgeModel: JUDGE_MODEL,
+      judgeModel: SKILL_EVALS_DEFAULTS.judgeModel,
       model,
       caseGlob,
     },
@@ -151,7 +151,7 @@ const manifest = {
   plugin_skill_form:
     'no skill: the plugin held the cases alone; the graders skill-fired and skill-files-readable were left out; the arm that the runner calls `with` is renamed `without`',
   cases_file: { path: casesFile, blob: casesBlob },
-  runner: { command: 'claude', model, judge_model: JUDGE_MODEL },
+  runner: { command: 'claude', model, judge_model: SKILL_EVALS_DEFAULTS.judgeModel },
   suites: [suite],
 };
 must(
