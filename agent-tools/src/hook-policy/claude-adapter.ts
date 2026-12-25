@@ -9,7 +9,7 @@ import { evaluateBashCommand, evaluateContentChanges, type PolicyDecision } from
 import { extractContentChanges, resolveContentPair } from './hook-input.js';
 import { REPO_ROOT } from './policy-loader.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
-import { subagentEditRefusal, subagentRemovalRefusal } from './subagent-refusal.js';
+import { subagentEditRefusal, subagentCommandRefusal } from './subagent-refusal.js';
 import type { ScopedContentBlockGroup } from './types.js';
 
 /**
@@ -108,7 +108,7 @@ async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDec
     primary: context.primaryCheckout,
   });
   const refusal =
-    decision.kind === 'allow' ? await subagentRemovalRefusal(command, folder, context) : undefined;
+    decision.kind === 'allow' ? await subagentCommandRefusal(command, folder, context) : undefined;
   return refusal ?? decision;
 }
 

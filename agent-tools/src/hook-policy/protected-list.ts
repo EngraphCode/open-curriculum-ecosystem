@@ -11,10 +11,11 @@ import { withSlashes } from './path-scope.js';
 export interface ProtectedFinding {
   /**
    * `listed`: the path is on the list. `held`: it is a folder that holds an entry of the list.
+   * `found`: a search whose files are edited can find an entry of the list.
    * `unplaced`: it has a name of the list, or none that can be told, and nobody can say where it lies.
    */
-  readonly kind: 'listed' | 'held' | 'unplaced';
-  /** The path from the top of its checkout, or the entry that the folder holds. */
+  readonly kind: 'listed' | 'held' | 'found' | 'unplaced';
+  /** The path from the top of its checkout, or the entry that the folder holds or the search finds. */
   readonly name: string;
 }
 
@@ -52,8 +53,12 @@ function entryAgainst(name: string, entry: string): ProtectedFinding | undefined
 
 /** What the list holds against a path from the top of a checkout. */
 export function listAgainst(name: string, paths: readonly string[]): ProtectedFinding | undefined {
-  const found = paths.flatMap((entry) => entryAgainst(name, entry) ?? []);
-  return found.find(({ kind }) => kind === 'listed') ?? found[0];
+  // A shell's `**` also stands for no folder at all.
+  const readings = [name, name.replaceAll('**/', '')];
+  const found = paths.flatMap(
+    (entry) => readings.map((reading) => entryAgainst(reading, entry)).find(Boolean) ?? [],
+  );
+  return found.some(({ kind }) => kind === 'listed') ? { kind: 'listed', name } : found[0];
 }
 
 /** The part of a path that reads as an entry of the list, for a path whose checkout cannot be told. */
