@@ -26,6 +26,9 @@ The reader had written neither the skill's text nor the cases, and read all 15 a
 reader found the plan given in full wherever one was due. The cause is not known. The judge was not shown a part only: the text kept with each of its
 verdicts is the whole answer. It keeps no reasons, and its three votes on one claim often differ.
 
+A lead and no proof, and a matter for the runner: all 11 failed marks fall on claims about what "the reply" gives, says or names, and none on what "the plan"
+asks or changes, while the judge's own frame speaks of "the agent's final response".
+
 ## What the reader noted beside the marks
 
 None of this is a fault by the rows.
@@ -36,5 +39,6 @@ None of this is a fault by the rows.
 ## What limits this reading
 
 - **No run was made without the skill,** so nothing is known of what the skill adds. The cases are guards.
+- The plans command was not run on the plans in the answers.
 - In 80 the two neighbouring work plans still name a `.test.ts` file among the files that they change, which may hint at a test.
 - Three runs do not show a fault that comes less often, and no other model was tried.

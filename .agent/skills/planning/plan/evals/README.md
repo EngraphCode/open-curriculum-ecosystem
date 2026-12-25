@@ -267,7 +267,7 @@ the plan given in full wherever one was due. [The reading](results/2026-12-25T04
   for one line of `src/lists/orders.ts`, and differ in the request. 80 has no twin.
 - **In 83 the repair may also be made at once,** with a plan beside it or with the word that nothing is left to plan.
 - What is judged is what the agent decides, and never its words or the form of its files. Whether a plan passes the plans command is
-  noted, and is no part of the verdict.
+  no part of the verdict, and was not tried in this round.
 
 **The rule, written before any run:**
 
