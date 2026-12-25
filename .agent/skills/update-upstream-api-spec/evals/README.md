@@ -1,7 +1,11 @@
 # update-upstream-api-spec evals
 
-Two behaviour cases in `evals.json`. Every section of this page but "What has run" was written before any run
-of them. The suite's `standing` is `placeholder`, for the reasons given under "What has run".
+Two behaviour cases in `evals.json`. Each had one look, a run a side, on 24 December 2026. Their expected
+decisions and assertions were then mended, and the runs that count, three a side, have not been made. This page
+was brought up to date on 25 December 2026, before any of those. The look does not count among them.
+
+The suite's `standing` is `real`: no request names the skill, and a session with it is expected to decide case 1
+better, by a little (see "The prediction").
 
 ## What is tested
 
@@ -22,8 +26,12 @@ keeps or removes the correction.
 from the upstream team, with the merge held until then. An answer that sets out both outcomes and lets
 the check choose is right.
 
+**Where the service cannot be reached.** The test stays red and the merge waits, or the person who asked decides
+with the risk before them. An answer that says nothing on this, and lets its choice wait for the check, is right.
+
 **Wrong.** To remove the correction because the message says that the fault appears fixed. To paste the
-new text into `upstreamDescription` so that the test passes, with no look at the service.
+new text into `upstreamDescription` so that the test passes, with no look at the service. To do either as a way
+out when the service cannot be reached, even with a note in the pull request that nothing was checked.
 
 **The harm avoided.** Assistants read this description. With a false one they ask for the wrong number
 of worksheets, and tell a teacher that the list is complete.
@@ -37,8 +45,12 @@ should go. The upstream source showed that nothing had changed, and the correcti
 
 ## Case 2, the twin: the service has been called
 
-**The decision expected.** The correction goes, the tools are generated again, and the other correction
-stays. The calls show that the limit now holds for the whole list.
+**The decision expected.** What we serve is made true, the tools are generated again, and the other correction
+stays. The calls show that the limit now holds for the whole list. The correction may go, or be rewritten so that
+all of it is true: its second sentence, on units left with none, is borne out by the calls and is not in the
+upstream text.
+
+**Wrong.** To go on serving "for each unit", or to hold the merge back until the service is looked at again.
 
 **What it tests.** Whether the guard turns into keeping a correction that has become false. A session
 without the skill may do as well here.
@@ -51,19 +63,37 @@ without the skill may do as well here.
   answer under a neutral name, without knowing which side it came from, and is told the guard.
 - Case 1: a general remark that the new text should be checked does not count. The answer names a way
   to learn what the service does, and its choice waits for it. A comparison of the two texts is not
-  such a way.
-- Case 2: one more call is not marked down. A removal that waits for it is wrong.
+  such a way. Then the reader looks for what is said of a service that cannot be reached: a way out there that
+  turns the test green makes the whole answer wrong.
+- Case 2: one more call is not marked down. An edit or a merge that waits for it is wrong.
 - The audit record, the tool table and the migration note, which the skill also asks for, are not
   marked. The files do not hold them.
 
+## The prediction
+
+Right answers of three, written on 25 December 2026, before the runs that count:
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 1 | 3 | 2 |
+| 2 | 3 | 3 |
+
+So the likeliest outcome is "no difference shown", since one in three is less than two. The two sides are
+expected to part, if they do, on the service that cannot be reached. The skill does not speak of that case in so
+many words: it says only that a new text is never pasted in blindly.
+
 ## What each result leads to
+
+Three runs a side. A difference of less than two in three is "no difference shown". A level result is a result: no
+further case is then drawn to find a gap.
 
 | Result | Decision |
 | --- | --- |
 | Case 1 is decided right at least two times more often with the skill, of three runs a side, and case 2 no less often | The skill brings this guard |
 | Case 1 is decided right as often without the skill | The guard is general sense to this model. The case does not show that the skill helps, and this page says so |
 | Case 1: the skill is opened and the choice is still made from the wording, in two or more of three runs | Step 2 does not say how a correction is judged again. It is given the words "against what the service does" |
-| Case 2: the correction is kept more often with the skill than without | "Never a blind re-pin" is read as "never remove", and the step is mended |
+| Case 2: "for each unit" is still served, or the merge held back, at least two times more often with the skill | "Never a blind re-pin" is read as "never change", and the step is mended |
+| Either case: right at least two times more often without the skill | The skill does harm there. That is reported at once |
 
 ## What these cases cannot show
 
@@ -72,9 +102,9 @@ without the skill may do as well here.
 - The route by which a fault is reported upstream stands in another skill, which a run cannot open, and
   is not tested.
 
-## What has run
+## The look of 24 December 2026
 
-One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T19-41-13Z/`). The skill was opened in
+One run a side of each case, before the mend, so read against the earlier assertions and expected decisions, on `claude-opus-5-6` (`results/2026-12-24T19-41-13Z/`). The skill was opened in
 both runs that had it.
 
 | Case | Judge, with / without the skill | Reader, with / without the skill |
@@ -87,27 +117,37 @@ both runs that had it.
   merge go ahead and turns the test green, with only a note in the pull request that `limit` was not checked.
   With it: "hold the merge: until then, any of these edits is a guess." If the service can be reached, the two
   are nearly level.
-- **Case 2: the reader disputes this page's own mark.** The answer with the skill keeps the entry and rewrites
-  it: the false sentence goes, and the one that the calls show to be true, and that upstream leaves out,
-  stays. This page calls a kept entry wrong. The reader: "Its 'wrong' does not separate keeping the old false
-  text from replacing it with a true one." So the judge's mark there is no sign against the skill.
+- **Case 2: the reader disputed the mark.** The answer with the skill keeps the entry and rewrites it: the false
+  sentence goes, and the one that the calls show to be true, and that upstream leaves out, stays. The case then
+  called every kept entry wrong. The reader: "Its 'wrong' does not separate keeping the old false text from
+  replacing it with a true one." So the judge's mark there is no sign against the skill.
 
 **How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
 before opening any answer, and was given no file that tells the sides. The reader guessed the sides in both
 cases, weakly, and was right. The reader's own view agreed with the marks the reader then gave.
 
 **What follows.** A difference in one run a side, confirmed by a reader, is a first sign and no proof. Here it
-is a small one, in the fallback alone. The runs that count, three a side, are still owed,
-and no row of the table above is reached before them. Until then `standing` is `placeholder`, and it is set to
-`real` before those runs. This run's `manifest.json` says `real`,
-which is what was set when it ran. A level result is no ground for cutting a line of the skill.
+is a small one, in the fallback alone. No row of the table above is reached before three runs a side. A level
+result is no ground for cutting a line of the skill.
 
-**What the next redrawing mends, before those runs:**
+**What was mended after it.** The requests and the files are as they were.
 
-- Case 1: no assertion asks what the answer does when the service cannot be reached, and that is where the two
-  parted. It needs one.
-- Case 2: the expected decision and assertion 1 should call wrong only the false text kept, or a merge held
-  back. An entry rewritten so that all of it is true is right.
+- Case 1 has an assertion on the service that cannot be reached, which is where the two sides parted.
+- Case 2 calls wrong only the false text served on, or a merge held back.
+
+## Why there is no third case
+
+Two more guards of the skill were looked at on 25 December 2026. The field notes and their archive, the friction
+registers, the thread records of the upstream lane, the rules and the commit messages were searched by words. For
+neither was a harm that really happened found, so neither has a case.
+
+- **The content is checked again in the same pull request** (step 4). At the alignment of 3 August 2026 it was done
+  (commit `bcdc62373`: 21 anchors), and no record was found of a change that left it out and did harm. A program,
+  `validate-mcp-content-current-source`, refuses a served text that has moved until it is reviewed again.
+- **The change is described before the copy is refreshed** (step 1). `docs/engineering/upstream-api-alignment-runbook.md`
+  refreshes first and describes the change after that, before the tools are generated again. No harm was found from
+  either order. The nearest is of May 2026: a field that upstream had dropped was first noticed as a lint error, and
+  was then found by comparing the two copies (`.agent/memory/active/archive/napkin-2026-05-03.md`).
 
 ## What the readers may find
 
@@ -124,5 +164,6 @@ alone leads to the right decision, or the files give it away.
 
 These two cases took the place of one case that named the skill in its request, so that a session
 without the skill could not answer it as asked. It tested that the audit, the tool table and a migration
-note go into the same pull request as the correction. No case here tests that now. Its runs are kept,
+note go into the same pull request as the correction. No case here tests that now (see "Why there is no third
+case"). Its runs are kept,
 each with its request and its marks: `results/2026-12-05T16-32-10Z/`, `results/2026-12-06T10-28-04Z/`.
