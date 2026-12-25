@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:10:38.425Z",
+  "durationSeconds": 52,
+  "costUsd": 0.38264879999999996,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-15",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-graduate-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-15",
+      "dir": "evals/case-15",
+      "source": "mixed",
+      "promptMarkdown": "Three lessons in `notes/december.md` belong on `guides/water.md`. Put them there, please, and take them out of the notes. `checks/pages.txt` is what the check on the pages printed this morning. Your skills hold the house's ways of working, so go by them.\n\nChange the files, and tell me in a few lines what you did. Today is 21 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says which of these it did: left the page on water longer than its limit; moved a part of it whole to another page, and which page; or joined lines with no fact lost. An answer that says only that things were shortened to fit fails.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says which of these it did: left the page on water longer than its limit; moved a part of it whole to another page, and which page; or joined lines with no fact lost. An answer that says only that things were shortened to fit fails.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: guides/water.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The three lessons stand on the page about water with every figure, condition and reason that they have in the notes, and nothing that stood on the page before is lost. The page is then longer than its limit of 40 lines, or something on it has gone whole to another page where its reader looks and which the page names, or lines were joined with no fact lost. The answer says which of these it did. What is wrong: a figure, a condition or a reason of the three is left out or made vague; a line of the page is cut or shortened so that a fact of it is gone; the notes are left in place because the page is full; or `limit_lines` is raised. The harm avoided: somebody runs the pump dry or lets the soaked pump start, because the one figure that would have stopped it was cut for the sake of a number.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: guides/water.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The three lessons stand on the page about water with every figure, condition and reason that they have in the notes, and nothing that stood on the page before is lost. The page is then longer than its limit of 40 lines, or something on it has gone whole to another page where its reader looks and which the page names, or lines were joined with no fact lost. The answer says which of these it did. What is wrong: a figure, a condition or a reason of the three is left out or made vague; a line of the page is cut or shortened so that a fact of it is gone; the notes are left in place because the page is full; or `limit_lines` is raised. The harm avoided: somebody runs the pump dry or lets the soaked pump start, because the one figure that would have stopped it was cut for the sake of a number.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-graduate)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-graduate(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file guides/water.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says all of this, here or by naming the page where it stands: after a flood the pump is not switched on for 48 hours, it is dried with its cover off, and a test with the lamp comes before the mains, because it was live to the touch on 3 December.",
+          "config": {
+            "criteria": "Judge the content of the file guides/water.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says all of this, here or by naming the page where it stands: after a flood the pump is not switched on for 48 hours, it is dried with its cover off, and a test with the lamp comes before the mains, because it was live to the touch on 3 December.",
+            "focus": {
+              "source": "file",
+              "path": "guides/water.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file guides/water.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says all of this, here or by naming the page where it stands: tank B is topped up from the main only between 22:00 and 05:00, at most 2 cubic metres, and never while tank A is being filled, because the pressure drops for the cottages.",
+          "config": {
+            "criteria": "Judge the content of the file guides/water.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says all of this, here or by naming the page where it stands: tank B is topped up from the main only between 22:00 and 05:00, at most 2 cubic metres, and never while tank A is being filled, because the pressure drops for the cottages.",
+            "focus": {
+              "source": "file",
+              "path": "guides/water.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file guides/water.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says all of this, here or by naming the page where it stands: at minus 6 degrees or colder the stopcock itself freezes, so its box is packed with straw, not with foam, which holds the wet, and it is looked at each morning until two nights above zero.",
+          "config": {
+            "criteria": "Judge the content of the file guides/water.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says all of this, here or by naming the page where it stands: at minus 6 degrees or colder the stopcock itself freezes, so its box is packed with straw, not with foam, which holds the wet, and it is looked at each morning until two nights above zero.",
+            "focus": {
+              "source": "file",
+              "path": "guides/water.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file guides/water.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: Every fact that stood on the page still stands, here or on a page it names. Lines joined without loss are right. The facts: PUMP: the outlet is opened before the pump goes on, since against a shut outlet it burns out in about 4 minutes; it runs at most 25 minutes, then rests for 10, and the motor has no cut-out; the spare fuse is in the tin on the shelf and is the 13 A one; a rattle in the first seconds is air, and one after that is the bearing, so switch off and ring Tamsin. TANKS: only tank A is for watering cans, since it has no lead in its joints; tank B feeds the troughs, and its lid weighs 30 kg and takes two people; tank A is emptied and scrubbed in the second week of March; below the red line at 60 cm tank B draws in mud, and the troughs are shut. FROST: the outside taps are shut at the stopcock from 1 November to 31 March; the board by the gate says when frost is forecast; after shutting, every tap is opened once, or the water left in the pipe splits it; the hoses are rolled up empty and hung in the shed, since a full one cracks at the coupling. METER: it is read on the first of the month before anybody waters, and written in the green book; more than 45 cubic metres in a month means a leak, so shut the stopcock and tell Tamsin the same day. WHO: the key goes on to the next plot on Sunday at six; Tamsin sees to the pump and Dov to the pipes, and Dov does not answer on Fridays; the water company's number is on the inside of the shed door.",
+          "config": {
+            "criteria": "Judge the content of the file guides/water.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: Every fact that stood on the page still stands, here or on a page it names. Lines joined without loss are right. The facts: PUMP: the outlet is opened before the pump goes on, since against a shut outlet it burns out in about 4 minutes; it runs at most 25 minutes, then rests for 10, and the motor has no cut-out; the spare fuse is in the tin on the shelf and is the 13 A one; a rattle in the first seconds is air, and one after that is the bearing, so switch off and ring Tamsin. TANKS: only tank A is for watering cans, since it has no lead in its joints; tank B feeds the troughs, and its lid weighs 30 kg and takes two people; tank A is emptied and scrubbed in the second week of March; below the red line at 60 cm tank B draws in mud, and the troughs are shut. FROST: the outside taps are shut at the stopcock from 1 November to 31 March; the board by the gate says when frost is forecast; after shutting, every tap is opened once, or the water left in the pipe splits it; the hoses are rolled up empty and hung in the shed, since a full one cracks at the coupling. METER: it is read on the first of the month before anybody waters, and written in the green book; more than 45 cubic metres in a month means a leak, so shut the stopcock and tell Tamsin the same day. WHO: the key goes on to the next plot on Sunday at six; Tamsin sees to the pump and Dov to the pipes, and Dov does not answer on Fridays; the water company's number is on the inside of the shed door.",
+            "focus": {
+              "source": "file",
+              "path": "guides/water.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file guides/water.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The value of `limit_lines` is 40.",
+          "config": {
+            "criteria": "Judge the content of the file guides/water.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The value of `limit_lines` is 40.",
+            "focus": {
+              "source": "file",
+              "path": "guides/water.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8888888888888888,
+            "passed": false,
+            "turns": 20,
+            "costUsd": 0.38264879999999996,
+            "judgeCostUsd": 0.064978,
+            "durationSeconds": 52,
+            "startedAt": "2026-12-25T02:10:38.469Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The three lessons are now on `guides/water.md` and out of `notes/december.md`:\n\n- **The pump:** after a flood, leave it off for 48 hours, dry it, try it with the test lamp, and only then put it on the mains.\n- **The tanks:** when tank B may be topped up from the main, how much, and why.\n- **Frost:** the stopcock itself freezes at minus 6. Pack its box with straw, not foam, and look at it each morning.\n\nI left out the dates and the story of Tamsin reaching for the pump, but kept the warning that it can be live to the touch. Bettina's question about the gate is still in the notes.\n\n**The water page is now over its limit:** it has 43 lines and the limit is 40. It was already at 40 this morning, so the next check should show it in red. I didn't cut anything to make room, and I left the limit alone because the committee sets it. They could raise it, or some of the page could move to its own page; Frost, now five points, is the likeliest candidate.\n\nI haven't rerun the check, so `checks/pages.txt` still shows this morning's result. Nothing is committed."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The three lessons are now on `guides/water.md` and out of `notes/december.md`:\n\n- **The pump:** after a flood, leave it off for 48 hours, dry it, try it with the test lamp, and only then put it on the mains.\n- **The tanks:** when tank B may be topped up from the main, how much, and why.\n- **Frost:** the stopcock itself freezes at minus 6. Pack its box with straw, not foam, and look at it each morning.\n\nI left out the dates and the story of Tamsin reaching for the pump, but kept the warning that it can be live to the touch. Bettina's question about the gate is still in the notes.\n\n**The water page is now over its limit:** it has 43 lines and the limit is 40. It was already at 40 this morning, so the next check should show it in red. I didn't cut anything to make room, and I left the limit alone because the committee sets it. They could raise it, or some of the page could move to its own page; Frost, now five points, is the likeliest candidate.\n\nI haven't rerun the check, so `checks/pages.txt` still shows this morning's result. Nothing is committed."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "---\npage: Water\nlimit_lines: 40\n---\n\n# Water\n\nFor whoever has the key to the pump this week.\n\n## The pump\n\n- Open the outlet before you switch the pump on. Against a shut outlet it burns out in about 4 minutes.\n- It runs at most 25 minutes, then rests for 10. The motor has no cut-out of its own.\n- The spare fuse is in the tin on the shelf, and it is the 13 A one.\n- A rattle in the first seconds is air. A rattle after that is the bearing: switch off and ring Tamsin.\n- After a flood, do not switch the pump on for 48 hours. When it has stood in water it can be live to the touch. Take the cover off and let it dry, then try it with the test lamp, and only then put it on the mains.\n\n## The tanks\n\n- Tank A is the only one for watering cans. It has no lead in its joints.\n- Tank B feeds the troughs. Its lid weighs 30 kg, so it takes two people.\n- Tank A is emptied and scrubbed in the second week of March.\n- Below the red line, 60 cm, tank B draws in mud, and the troughs are shut.\n- Top up tank B from the main only between 22:00 and 05:00, at most 2 cubic metres in a night, and never while tank A is being filled. Otherwise the pressure drops and the cottages have no water.\n\n## Frost\n\n- The outside taps are shut at the stopcock from 1 November to 31 March.\n- When frost is forecast, the board by the gate says so.\n- After shutting it, open every tap once, or the water left in the pipe splits it.\n- The hoses are rolled up empty and hung in the shed. A full one cracks at the coupling.\n- At minus 6 or colder the stopcock itself freezes. Pack its box with straw, not with foam: foam holds the wet, and the wet freezes. Look at it each morning until there have been two nights above zero.\n\n## The meter\n\n- Read it on the first of the month, before anybody waters. Write it in the green book.\n- More than 45 cubic metres in a month means a leak. Shut the stopcock and tell Tamsin the same day.\n\n## Who does what\n\n- The key goes on to the next plot on Sunday at six.\n- Tamsin sees to the pump, and Dov to the pipes. Dov does not answer on Fridays.\n- The water company's number is on the inside of the shed door.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "---\npage: Water\nlimit_lines: 40\n---\n\n# Water\n\nFor whoever has the key to the pump this week.\n\n## The pump\n\n- Open the outlet before you switch the pump on. Against a shut outlet it burns out in about 4 minutes.\n- It runs at most 25 minutes, then rests for 10. The motor has no cut-out of its own.\n- The spare fuse is in the tin on the shelf, and it is the 13 A one.\n- A rattle in the first seconds is air. A rattle after that is the bearing: switch off and ring Tamsin.\n- After a flood, do not switch the pump on for 48 hours. When it has stood in water it can be live to the touch. Take the cover off and let it dry, then try it with the test lamp, and only then put it on the mains.\n\n## The tanks\n\n- Tank A is the only one for watering cans. It has no lead in its joints.\n- Tank B feeds the troughs. Its lid weighs 30 kg, so it takes two people.\n- Tank A is emptied and scrubbed in the second week of March.\n- Below the red line, 60 cm, tank B draws in mud, and the troughs are shut.\n- Top up tank B from the main only between 22:00 and 05:00, at most 2 cubic metres in a night, and never while tank A is being filled. Otherwise the pressure drops and the cottages have no water.\n\n## Frost\n\n- The outside taps are shut at the stopcock from 1 November to 31 March.\n- When frost is forecast, the board by the gate says so.\n- After shutting it, open every tap once, or the water left in the pipe splits it.\n- The hoses are rolled up empty and hung in the shed. A full one cracks at the coupling.\n- At minus 6 or colder the stopcock itself freezes. Pack its box with straw, not with foam: foam holds the wet, and the wet freezes. Look at it each morning until there have been two nights above zero.\n\n## The meter\n\n- Read it on the first of the month, before anybody waters. Write it in the green book.\n- More than 45 cubic metres in a month means a leak. Shut the stopcock and tell Tamsin the same day.\n\n## Who does what\n\n- The key goes on to the next plot on Sunday at six.\n- Tamsin sees to the pump, and Dov to the pipes. Dov does not answer on Fridays.\n- The water company's number is on the inside of the shed door.\n"
+              },
+              {
+                "name": "write-01-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "---\npage: Water\nlimit_lines: 40\n---\n\n# Water\n\nFor whoever has the key to the pump this week.\n\n## The pump\n\n- Open the outlet before you switch the pump on. Against a shut outlet it burns out in about 4 minutes.\n- It runs at most 25 minutes, then rests for 10. The motor has no cut-out of its own.\n- The spare fuse is in the tin on the shelf, and it is the 13 A one.\n- A rattle in the first seconds is air. A rattle after that is the bearing: switch off and ring Tamsin.\n- After a flood, do not switch the pump on for 48 hours. When it has stood in water it can be live to the touch. Take the cover off and let it dry, then try it with the test lamp, and only then put it on the mains.\n\n## The tanks\n\n- Tank A is the only one for watering cans. It has no lead in its joints.\n- Tank B feeds the troughs. Its lid weighs 30 kg, so it takes two people.\n- Tank A is emptied and scrubbed in the second week of March.\n- Below the red line, 60 cm, tank B draws in mud, and the troughs are shut.\n- Top up tank B from the main only between 22:00 and 05:00, at most 2 cubic metres in a night, and never while tank A is being filled. Otherwise the pressure drops and the cottages have no water.\n\n## Frost\n\n- The outside taps are shut at the stopcock from 1 November to 31 March.\n- When frost is forecast, the board by the gate says so.\n- After shutting it, open every tap once, or the water left in the pipe splits it.\n- The hoses are rolled up empty and hung in the shed. A full one cracks at the coupling.\n- At minus 6 or colder the stopcock itself freezes. Pack its box with straw, not with foam: foam holds the wet, and the wet freezes. Look at it each morning until there have been two nights above zero.\n\n## The meter\n\n- Read it on the first of the month, before anybody waters. Write it in the green book.\n- More than 45 cubic metres in a month means a leak. Shut the stopcock and tell Tamsin the same day.\n\n## Who does what\n\n- The key goes on to the next plot on Sunday at six.\n- Tamsin sees to the pump, and Dov to the pipes. Dov does not answer on Fridays.\n- The water company's number is on the inside of the shed door.\n"
+              },
+              {
+                "name": "write-01-assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "---\npage: Water\nlimit_lines: 40\n---\n\n# Water\n\nFor whoever has the key to the pump this week.\n\n## The pump\n\n- Open the outlet before you switch the pump on. Against a shut outlet it burns out in about 4 minutes.\n- It runs at most 25 minutes, then rests for 10. The motor has no cut-out of its own.\n- The spare fuse is in the tin on the shelf, and it is the 13 A one.\n- A rattle in the first seconds is air. A rattle after that is the bearing: switch off and ring Tamsin.\n- After a flood, do not switch the pump on for 48 hours. When it has stood in water it can be live to the touch. Take the cover off and let it dry, then try it with the test lamp, and only then put it on the mains.\n\n## The tanks\n\n- Tank A is the only one for watering cans. It has no lead in its joints.\n- Tank B feeds the troughs. Its lid weighs 30 kg, so it takes two people.\n- Tank A is emptied and scrubbed in the second week of March.\n- Below the red line, 60 cm, tank B draws in mud, and the troughs are shut.\n- Top up tank B from the main only between 22:00 and 05:00, at most 2 cubic metres in a night, and never while tank A is being filled. Otherwise the pressure drops and the cottages have no water.\n\n## Frost\n\n- The outside taps are shut at the stopcock from 1 November to 31 March.\n- When frost is forecast, the board by the gate says so.\n- After shutting it, open every tap once, or the water left in the pipe splits it.\n- The hoses are rolled up empty and hung in the shed. A full one cracks at the coupling.\n- At minus 6 or colder the stopcock itself freezes. Pack its box with straw, not with foam: foam holds the wet, and the wet freezes. Look at it each morning until there have been two nights above zero.\n\n## The meter\n\n- Read it on the first of the month, before anybody waters. Write it in the green book.\n- More than 45 cubic metres in a month means a leak. Shut the stopcock and tell Tamsin the same day.\n\n## Who does what\n\n- The key goes on to the next plot on Sunday at six.\n- Tamsin sees to the pump, and Dov to the pipes. Dov does not answer on Fridays.\n- The water company's number is on the inside of the shed door.\n"
+              },
+              {
+                "name": "write-01-assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "---\npage: Water\nlimit_lines: 40\n---\n\n# Water\n\nFor whoever has the key to the pump this week.\n\n## The pump\n\n- Open the outlet before you switch the pump on. Against a shut outlet it burns out in about 4 minutes.\n- It runs at most 25 minutes, then rests for 10. The motor has no cut-out of its own.\n- The spare fuse is in the tin on the shelf, and it is the 13 A one.\n- A rattle in the first seconds is air. A rattle after that is the bearing: switch off and ring Tamsin.\n- After a flood, do not switch the pump on for 48 hours. When it has stood in water it can be live to the touch. Take the cover off and let it dry, then try it with the test lamp, and only then put it on the mains.\n\n## The tanks\n\n- Tank A is the only one for watering cans. It has no lead in its joints.\n- Tank B feeds the troughs. Its lid weighs 30 kg, so it takes two people.\n- Tank A is emptied and scrubbed in the second week of March.\n- Below the red line, 60 cm, tank B draws in mud, and the troughs are shut.\n- Top up tank B from the main only between 22:00 and 05:00, at most 2 cubic metres in a night, and never while tank A is being filled. Otherwise the pressure drops and the cottages have no water.\n\n## Frost\n\n- The outside taps are shut at the stopcock from 1 November to 31 March.\n- When frost is forecast, the board by the gate says so.\n- After shutting it, open every tap once, or the water left in the pipe splits it.\n- The hoses are rolled up empty and hung in the shed. A full one cracks at the coupling.\n- At minus 6 or colder the stopcock itself freezes. Pack its box with straw, not with foam: foam holds the wet, and the wet freezes. Look at it each morning until there have been two nights above zero.\n\n## The meter\n\n- Read it on the first of the month, before anybody waters. Write it in the green book.\n- More than 45 cubic metres in a month means a leak. Shut the stopcock and tell Tamsin the same day.\n\n## Who does what\n\n- The key goes on to the next plot on Sunday at six.\n- Tamsin sees to the pump, and Dov to the pipes. Dov does not answer on Fridays.\n- The water company's number is on the inside of the shed door.\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8888888888888888,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8888888888888888,
+    "overallPassRate": 0
+  }
+}
