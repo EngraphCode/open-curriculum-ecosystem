@@ -47,10 +47,10 @@ const SAMPLES: PlanSet = { repositories: ['alpha', 'empty'], plans: plansOf(), r
 async function graphOf(
   planSet: PlanSet,
   places: PlaceFinder = NO_PLACES,
-  themesPath?: string,
+  moreThemes?: readonly string[],
 ): Promise<readonly string[]> {
   const ontology = unwrap(
-    readOntology(unwrap(await readOntologyFiles('/repo', files, themesPath))),
+    readOntology(unwrap(await readOntologyFiles('/repo', files, moreThemes))),
   );
   const { quads } = unwrap(await buildGraph(planSet, ontology, places));
   return quads.map(({ subject, predicate, object }: Quad) =>
@@ -72,15 +72,12 @@ describe('the graph', () => {
     expect(graph).toContain(`${RULE_BASE}agreed-later ${RDF_TYPE} ${PLAN}Rule`);
   });
 
-  it.each(['elsewhere/other-themes.ttl', '/repo/elsewhere/other-themes.ttl'])(
-    'holds the themes of %s in the place of those of the ontology',
-    async (themesPath) => {
-      const graph = await graphOf(SAMPLES, NO_PLACES, themesPath);
+  it('holds the themes of another repository beside those of its own', async () => {
+    const graph = await graphOf(SAMPLES, NO_PLACES, ['elsewhere/other-themes.ttl']);
 
-      expect(graph).toContain(themeListOf('beta'));
-      expect(graph).not.toContain(themeListOf('alpha'));
-    },
-  );
+    expect(graph).toContain(themeListOf('beta'));
+    expect(graph).toContain(themeListOf('alpha'));
+  });
 
   it('says of a part what it is, from what it stands under', async () => {
     expect(await graphOf(SAMPLES)).toContain(

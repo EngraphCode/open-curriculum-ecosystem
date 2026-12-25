@@ -17,7 +17,7 @@
 
 <https://example.org/oce/planning> a owl:Ontology ;
   dcterms:identifier "01a2ae99-3b92-737a-8a63-cd4629087909" ;
-  owl:versionIRI <https://example.org/oce/planning/version/01a2aed4-b7d8-796c-8506-7272fa1c4de6> ;
+  owl:versionIRI <https://example.org/oce/planning/version/01a2aedb-8c1f-763a-80ea-8ef2051cfa2d> ;
   rdfs:label "Planning ontology"@en ;
   skos:definition "The six levels of plan, what each holds, and how they relate."@en .
 
@@ -37,7 +37,7 @@ plan:Vision a owl:Class ;
   plan:filePattern "^vision[.]md$" ;
   plan:maxLines 30 ;
   plan:maxCharacters 1500 ;
-  plan:maxFrontMatter 1500 .
+  plan:maxFrontMatter 1000 .
 
 plan:Initiative a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7af3-bfa6-9e0152021638" ;
@@ -57,7 +57,7 @@ plan:StrategicPlan a owl:Class ;
   plan:filePattern "^strategic-plans/[^/]+[.]md$" ;
   plan:maxLines 130 ;
   plan:maxCharacters 10000 ;
-  plan:maxFrontMatter 8000 ;
+  plan:maxFrontMatter 6000 ;
   skos:scopeNote "It holds only what stays true across the step backs of its delivery plans."@en .
 
 plan:DeliveryPlan a owl:Class ;
@@ -68,7 +68,7 @@ plan:DeliveryPlan a owl:Class ;
   plan:filePattern "^delivery-plans/[^/]+[.]md$" ;
   plan:maxLines 120 ;
   plan:maxCharacters 15000 ;
-  plan:maxFrontMatter 16000 ;
+  plan:maxFrontMatter 8000 ;
   skos:scopeNote "With `state: named`, leave out `checkpoints` and `stages`: only the next delivery plan is written in full."@en .
 
 plan:WorkPlan a owl:Class ;
@@ -79,7 +79,7 @@ plan:WorkPlan a owl:Class ;
   plan:filePattern "^work-plans/[^/]+[.]md$" ;
   plan:maxLines 40 ;
   plan:maxCharacters 4500 ;
-  plan:maxFrontMatter 8000 .
+  plan:maxFrontMatter 6000 .
 
 plan:JobCard a owl:Class ;
   dcterms:identifier "01a2ae99-3b93-7186-880b-cba9e776808b" ;
@@ -89,7 +89,7 @@ plan:JobCard a owl:Class ;
   plan:filePattern "^job-cards/[^/]+[.]md$" ;
   plan:maxLines 60 ;
   plan:maxCharacters 4000 ;
-  plan:maxFrontMatter 8000 ;
+  plan:maxFrontMatter 5000 ;
   skos:scopeNote "Where a card falls short, take its file out, and write a better card with an `id` of its own."@en .
 
 # ---------------- what a plan holds

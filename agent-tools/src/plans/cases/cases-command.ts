@@ -30,7 +30,7 @@ import { runCases, type AllCases } from './run-cases.js';
 
 /** Where the cases are, from the repository's root. */
 export const CASES_FOLDER = `${ONTOLOGY_FOLDER}/cases`;
-/** The themes of the repository that the base set is of, in place of this repository's own. */
+/** The themes of the repository that the base set is of. This repository's own are read beside them, so that the rules hold them too. */
 const BASE_THEMES = `${CASES_FOLDER}/themes.ttl`;
 
 const USAGE = `Usage: pnpm --filter @oaknational/agent-tools validate-planning-ontology [--rule <name>]...
@@ -79,7 +79,7 @@ async function readGround(
   if (!facts.ok) {
     return facts;
   }
-  const ontology = await readOntologyFiles(cwd, fileSystem, BASE_THEMES);
+  const ontology = await readOntologyFiles(cwd, fileSystem, [BASE_THEMES]);
   if (!ontology.ok) {
     return ontology;
   }

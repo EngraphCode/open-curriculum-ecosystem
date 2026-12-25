@@ -83,16 +83,7 @@ async function readAllRules(
   return queries.ok ? ok({ shapes: shapes.value, ruleQueries: queries.value }) : queries;
 }
 
-/** Read one file by its path, from `cwd` or a whole one. It is known by its name alone. */
-async function readByPath(
-  fileSystem: PlanFileSystem,
-  cwd: string,
-  file: string,
-): Promise<Result<TextFile, ReadError>> {
-  return readOne(fileSystem, path.resolve(cwd, path.dirname(file)), path.basename(file));
-}
-
-/** Read files of one folder by their names, and stop at the first that cannot be read. */
+/** Read files by their paths from a folder, and stop at the first that cannot be read. */
 async function readAll(
   names: readonly string[],
   fileSystem: PlanFileSystem,
@@ -112,13 +103,13 @@ async function readAll(
 /**
  * Read the ontology of the repository at `cwd`.
  *
- * @param themesPath - The file that lists the themes of each repository whose
- *   plans are read, from `cwd` or as a whole path, in place of the ontology's own.
+ * @param moreThemes - Files with the themes of other repositories, from `cwd`, read
+ *   beside this repository's own.
  */
 export async function readOntologyFiles(
   cwd: string,
   fileSystem: PlanFileSystem,
-  themesPath: string = THEMES_PATH,
+  moreThemes: readonly string[] = [],
 ): Promise<Result<OntologyFiles, ReadError>> {
   const folder = path.join(cwd, ONTOLOGY_FOLDER);
   const context = await readOne(fileSystem, folder, 'context.jsonld');
@@ -129,7 +120,7 @@ export async function readOntologyFiles(
   if (!own.ok) {
     return own;
   }
-  const themes = await readByPath(fileSystem, cwd, themesPath);
+  const themes = await readAll([THEMES_PATH, ...moreThemes], fileSystem, cwd);
   if (!themes.ok) {
     return themes;
   }
@@ -137,7 +128,7 @@ export async function readOntologyFiles(
   return rules.ok
     ? ok({
         context: context.value,
-        terms: [...own.value, themes.value],
+        terms: [...own.value, ...themes.value],
         versioned: [context.value, ...own.value, ...rules.value.shapes, ...rules.value.ruleQueries],
         ...rules.value,
       })
