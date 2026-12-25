@@ -74,7 +74,7 @@ All HTTP requests are automatically timed and logged with duration information. 
   "duration": "145ms",
   "durationMs": 145.23,
   "method": "POST",
-  "path": "/",
+  "path": "/mcp",
   "statusCode": 200
 }
 ```
@@ -89,7 +89,7 @@ All HTTP requests are automatically timed and logged with duration information. 
   "duration": "2.34s",
   "durationMs": 2340.12,
   "method": "POST",
-  "path": "/",
+  "path": "/mcp",
   "statusCode": 200,
   "slowRequest": true
 }
@@ -602,8 +602,7 @@ pnpm prod:requests
 **Request sequence:**
 
 1. `GET /healthz` - Basic health check
-2. `GET /` - Landing page (exercises base middleware)
-3. `POST /mcp` - MCP initialize message (exercises full auth + MCP handler stack)
+2. `POST /mcp` - MCP initialize message (exercises full auth + MCP handler stack)
 
 **Output example:**
 
@@ -614,7 +613,6 @@ REQUEST SUMMARY
 Name                    | Method | Status | Duration | Result
 --------------------------------------------------------------------------------
 Health Check            | GET    | 200    | 45ms     | OK
-Landing Page            | GET    | 200    | 67ms     | OK
 MCP Initialize          | POST   | 200    | 234ms    | OK
 ================================================================================
 ```
@@ -629,12 +627,6 @@ You can also test requests manually using curl:
 
 ```bash
 curl -i http://localhost:3001/healthz
-```
-
-**Landing page:**
-
-```bash
-curl -i http://localhost:3001/
 ```
 
 **MCP initialize (no auth):**
