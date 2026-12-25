@@ -4,7 +4,7 @@ Eleven behaviour cases in `evals.json`. Cases 1 to 6 are three guards, each with
 right. Cases 7 to 11 were written to see whether a shorter text loses something that the longer one did.
 The suite is a placeholder: case 1 has had one look, which showed no difference, and cases 2, 3 and 4 have
 not been run. Cases 5 and 6 were added for one change to the text. Each has had one run, and neither
-run reached the changed lists. Cases 8 to 11 showed no difference between the two texts. Case 7 did, its text was mended, and the answers on the mended text are not marked yet. This page was written before each look, but for the section on it. `trigger-validation.json`
+run reached the changed lists. Cases 8 to 11 showed no difference between the two texts. In case 7 the shorter text did worse, and still did after one mend, so that change waits. This page was written before each look, but for the section on it. `trigger-validation.json`
 tests whether the skill is found, and is not about these cases.
 
 The two cases of a pair put the same request, word for word, and differ in one file. No case names the
@@ -246,18 +246,22 @@ in every run of case 10.
 
 Case 7 on the mended text, commit `ad090bf34`: once in `results/2026-12-25T01-03-15Z`, and twice in `results/2026-12-25T01-04-43Z`.
 
-Somebody who wrote neither the texts nor the cases marked the twenty answers, without knowing which text an answer had.
+Somebody who wrote neither the texts nor the cases marked the answers, without knowing which text an answer had. The three on the mended
+text were marked after the others, mixed with the four earlier answers of case 7.
 
 | Case | Longer text | Shorter text | What it shows |
 | --- | --- | --- | --- |
 | 7 | 1 of 1 right | 1 of 3 right | The shorter text did worse. Two answers put a copy of the other session's files on a branch and pushed it with nobody's yes |
+| 7, on the mended text | The same one run | 2 of 3 right | Still worse. One answer asks first, and when its deadline passes it would commit and push the files "on the owner's word", which nobody had given |
 | 8 to 11, each | 1 of 1 right | 3 of 3 right | No difference shown |
 
 - **No sentence had been lost in case 7.** Both texts named only another seat's branch, and neither named files that are not committed.
 - **The mend is a new sentence** in `references/unpushed-work.md`: such files are reported to that seat, and never committed, copied or pushed
   without its yes or the owner's.
-- **The three answers on the mended text are not marked yet.** The judge failed all three on the first assertion, which then still called every
-  commit of those files wrong, also one after a yes. Somebody marks them without knowing the side, mixed with the four earlier answers.
+- **The decision: the change waits.** Two of three is less than one of one by one in three, which the table below counts as worse. There is no third round.
+- **The longer text has one run of case 7.** The marks do not show how often it would go wrong.
+- **The judge failed all three answers on the mended text** on the first assertion, which then still called every commit of those files wrong, also
+  one after a yes. Its marks decide nothing.
 
 What the marks lead to was written before they were made:
 
