@@ -179,8 +179,8 @@ Before making changes, follow the install and verify steps in the
 
 1. **Node.js 24.x or 26.x**
 2. **pnpm**
-3. **git 2.36 or later**: the secret scans of commits use an option that
-   came with it.
+3. **git 2.41 or later**: the secret scans use options that came with it and
+   with earlier versions.
 4. **bash 5.2 or later**: the repository's bash scripts, the shellcheck
    installer among them, stop on an older bash with install advice. See the
    [setup guide](docs/engineering/setup.md#prerequisites).

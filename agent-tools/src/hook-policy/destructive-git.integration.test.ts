@@ -51,6 +51,7 @@ describe('canonical policy: destructive git commands', () => {
         'git push origin "$SRC:refs/heads/topic"',
         'git push origin "$(git rev-parse topic):refs/heads/topic"',
         'export B=:topic; git push origin "$B"',
+        'export B="$SRC:topic"; git push origin "$B"',
       ],
     },
     {
@@ -151,6 +152,7 @@ describe('canonical policy: destructive git commands', () => {
     ['git push --prune origin', 'git push --prune', 'by name'],
     ['git push origin "$SRC:topic"', 'deletes the remote branch', '"${SRC:?}:refs/heads/topic"'],
     ['git push origin "$SRC:topic"', 'deletes the remote branch', 'HEAD:refs/heads/topic'],
+    ['B="$SRC:topic"; git push origin "$B"', 'is empty', '"${SRC:?}:refs/heads/topic"'],
     ['B=:topic; git push origin "$B"', 'begins with a colon', 'merge-bot retire'],
     ['git send-pack ../bare.git topic', 'git send-pack', 'merge-bot push'],
     ['git send-pack ../bare.git :topic', 'git send-pack', 'merge-bot retire'],

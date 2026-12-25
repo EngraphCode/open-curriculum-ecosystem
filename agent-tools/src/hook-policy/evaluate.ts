@@ -6,6 +6,7 @@ import {
 } from './matchers.js';
 import type { PathScopeOptions } from './path-scope.js';
 import type { CommandPlace } from './primary-branch-switch.js';
+import type { ProtectedFinding } from './protected-list.js';
 import type {
   BlockedPatternEntry,
   ProtectedFiles,
@@ -30,7 +31,7 @@ export type PolicyDecision =
   | { readonly kind: 'deny-scoped-block'; readonly match: ScopedBlockMatch }
   | {
       readonly kind: 'deny-protected-file';
-      readonly name: string;
+      readonly finding: ProtectedFinding;
       readonly files: ProtectedFiles;
     };
 

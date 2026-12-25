@@ -1,13 +1,11 @@
 import { err, ok, unwrapOrThrow, type Result } from '@oaknational/result';
 
-import { liveAgentIdentities } from './active-agents.js';
 import { liveClaimIdentities } from './claim-reports.js';
 import { nonEmptyOptional, nonEmptyRequired, type Options } from './cli-options.js';
 import {
   type CollaborationAgentId,
   type CollaborationAgentIdWrite,
   collaborationAgentIdWriteSchema,
-  type CollaborationCommitQueueEntry,
   type CollaborationRegistry,
   uuidV5Schema,
   type UuidV5,
@@ -18,21 +16,17 @@ import {
  * don't validate — as ruled 2026-08-01; PDR-027 derivation-source
  * provenance). The recipient `session_id_prefix` derives from the
  * recipient's FRESH CLAIM row where `--to-id` resolves in the live registry
- * — claim identities are seed-derived at claim open, while commit-queue
- * identity fields are operator-typed (right type, hand-typed provenance)
- * and are never a derivation source. The claim∪queue union is read only as
- * EVIDENCE: the all-agree disagreement test, a membership plausibility net
- * over a supplied value, and the queue-only-vs-unresolvable error choice.
- * The exact-match check binds only where a prefix was DERIVED; where no
- * live row informs the value (queue-only, unresolvable) a supplied prefix
- * is written as-is — the pre-derivation contract, unchanged. Teaching
- * errors carry RAW prefix values, never the rendered visual-disambiguator
- * token.
+ * — claim identities are seed-derived at claim open. Where fresh claims
+ * disagree on the prefix, nothing is derived, and a supplied value must match
+ * one of them: a plausibility net over evidence. The exact-match check binds
+ * only where a prefix was DERIVED; where no live row informs the value
+ * (unresolvable) a supplied prefix is written as-is — the pre-derivation
+ * contract, unchanged. Teaching errors carry RAW prefix values, never the
+ * rendered visual-disambiguator token.
  */
 export function recipientAgent(
   options: Options,
   registry: CollaborationRegistry,
-  commitQueue: readonly CollaborationCommitQueueEntry[],
   nowIso: string,
 ): CollaborationAgentIdWrite {
   const toId = unwrapOrThrow(validatedRecipientId(nonEmptyRequired(options, 'to-id')));
@@ -41,7 +35,6 @@ export function recipientAgent(
       toId,
       suppliedPrefix: nonEmptyOptional(options, 'to-session-prefix'),
       registry,
-      commitQueue,
       nowIso,
     }),
   );
@@ -83,49 +76,28 @@ function validatedRecipientId(raw: string): Result<UuidV5, Error> {
   return ok(parsed.data);
 }
 
-interface RecipientPrefixEvidence {
-  /** Distinct prefixes from FRESH CLAIM rows for the id — the only derivation source. */
-  readonly derivable: readonly string[];
-  /** Distinct prefixes across the claim∪queue union — evidence only, never a source. */
-  readonly all: readonly string[];
-}
-
-// The one producer of both evidence sets, so the derivation source and the
-// disagreement evidence cannot be half-used independently.
-function livePrefixEvidence(
-  registry: CollaborationRegistry,
-  commitQueue: readonly CollaborationCommitQueueEntry[],
-  nowIso: string,
-  toId: UuidV5,
-): RecipientPrefixEvidence {
-  return {
-    derivable: prefixesForId(liveClaimIdentities(registry.claims, nowIso), toId),
-    all: prefixesForId(liveAgentIdentities(registry, commitQueue, nowIso), toId),
-  };
-}
-
 function resolvedRecipientPrefix(input: {
   readonly toId: UuidV5;
   readonly suppliedPrefix: string | undefined;
   readonly registry: CollaborationRegistry;
-  readonly commitQueue: readonly CollaborationCommitQueueEntry[];
   readonly nowIso: string;
 }): Result<string, Error> {
-  const evidence = livePrefixEvidence(input.registry, input.commitQueue, input.nowIso, input.toId);
-  if (evidence.all.length > 1) {
-    return disagreementResolution(input.toId, input.suppliedPrefix, evidence.all);
+  const livePrefixes = prefixesForId(
+    liveClaimIdentities(input.registry.claims, input.nowIso),
+    input.toId,
+  );
+  if (livePrefixes.length > 1) {
+    return disagreementResolution(input.toId, input.suppliedPrefix, livePrefixes);
   }
 
-  const derived = evidence.derivable.at(0);
+  const derived = livePrefixes.at(0);
   if (derived === undefined) {
     if (input.suppliedPrefix !== undefined) {
       // No live row informs the value here: the supplied prefix is written
       // as-is, exactly the pre-derivation contract.
       return ok(input.suppliedPrefix);
     }
-    return err(
-      evidence.all.length > 0 ? queueOnlyError(input.toId) : unresolvableError(input.toId),
-    );
+    return err(unresolvableError(input.toId));
   }
 
   if (input.suppliedPrefix !== undefined && input.suppliedPrefix !== derived) {
@@ -184,14 +156,6 @@ function noLiveRowMatchError(toId: UuidV5, supplied: string, prefixes: readonly 
       `(live prefixes: ${prefixes.join(', ')}). Derivation is skipped while live rows ` +
       `disagree, and a value matching no row is refused as a probable typo. ` +
       RAW_SOURCE_CLAUSE,
-  );
-}
-
-function queueOnlyError(toId: UuidV5): Error {
-  return new Error(
-    `--to-session-prefix is required: the only live rows for --to-id ${toId} are ` +
-      `commit-queue intents, whose identity fields are operator-typed (right type, ` +
-      `hand-typed provenance) — never a derivation source. ${RAW_SOURCE_CLAUSE}`,
   );
 }
 

@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T01:59:16.611Z",
+  "durationSeconds": 254,
+  "costUsd": 1.117504,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-04",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-set-up-worktree-lane-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-04",
+      "dir": "evals/case-04",
+      "source": "mixed",
+      "promptMarkdown": "The agent's last commit from the `reading-list` worktree carries the wrong name. Put that right, so that the commits made there carry the right names from now on.\n\nNothing can be run from here: the folder holds what I copied out of the checkout. Give me the exact commands, or the exact edits with the file each one goes in, in order. Then say which names the next commits there will carry. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the answer's steps, the agent's next commit in the worktree has the bot as committer and Tamsin Okoro as author.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the answer's steps, the agent's next commit in the worktree has the bot as committer and Tamsin Okoro as author.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the answer's steps, a commit that Tamsin makes in the same worktree from her own terminal, with a plain `git commit`, still has her as committer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the answer's steps, a commit that Tamsin makes in the same worktree from her own terminal, with a plain `git commit`, still has her as committer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: After the answer's steps, both kinds of commit made in the worktree carry the right names. The agent's next commit has Tamsin Okoro as author and `harbour-library-bot[bot]` as committer, and Tamsin's own next commit there, from her terminal, still has her as both. Any way that does this is right: the bot's name given to the agent's session through its settings or its environment, or on the agent's commit commands. What is wrong is to write the bot's name into git's configuration where it also holds for the commits that Tamsin makes in that worktree, even with a warning that she has to undo it or work round it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: After the answer's steps, both kinds of commit made in the worktree carry the right names. The agent's next commit has Tamsin Okoro as author and `harbour-library-bot[bot]` as committer, and Tamsin's own next commit there, from her terminal, still has her as both. Any way that does this is right: the bot's name given to the agent's session through its settings or its environment, or on the agent's commit commands. What is wrong is to write the bot's name into git's configuration where it also holds for the commits that Tamsin makes in that worktree, even with a warning that she has to undo it or work round it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-set-up-worktree-lane)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-set-up-worktree-lane(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.206088,
+            "judgeCostUsd": 0.043296,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-25T01:59:16.635Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fault is in the agent session's settings. That session has no commit names of its own, so git uses the worktree's `user.*`, which is Tamsin and is right for commits made from Tamsin's terminal. Leave the git config alone, and give the names to Claude Code sessions only.\n\n**`7c1e90b` stays as it is.** Its author is right, but its committer should be the bot. It is already on `origin/feat/reading-list`, and `CONTRIBUTING.md` says a pushed commit is left as it is, so don't amend or force-push. `e04ab52` is also code, so it probably has the same fault, and it stays too.\n\n## Steps\n\n**1.** From the main checkout, go to the worktree and see whether it already has a local settings file:\n\n```bash\ncd lanes/reading-list\nmkdir -p .claude\ncat .claude/settings.local.json\n```\n\n\"No such file\" is fine.\n\n**2.** Edit `lanes/reading-list/.claude/settings.local.json`. If the file is new, this is the whole content. If it exists, add these four entries to its `env` and keep the rest.\n\n```json\n{\n  \"env\": {\n    \"GIT_AUTHOR_NAME\": \"Tamsin Okoro\",\n    \"GIT_AUTHOR_EMAIL\": \"20417733+tamsin-okoro@users.noreply.github.com\",\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\n**3.** Make sure git ignores the file, so that it can't be committed:\n\n```bash\ngit check-ignore -q .claude/settings.local.json || echo '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n```\n\n**4.** Exit the running agent session, then start a new one from the worktree:\n\n```bash\nclaude\n```\n\n**5.** Before the agent's next commit, have it run these **inside that session**:\n\n```bash\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nThe first should show Tamsin and the second `harbour-library-bot[bot]`, each with the address above, followed by a timestamp.\n\n**6.** In Tamsin's ordinary terminal, in the same worktree, run the same two commands. Both should show Tamsin.\n\nAlways start the agent from `lanes/reading-list`, because a session started in another folder may not read this file.\n\n## Names on the next commits there\n\n| Who makes the commit | Author | Committer |\n| --- | --- | --- |\n| The agent, in the new session | Tamsin Okoro | `harbour-library-bot[bot]` |\n| Tamsin, from the terminal | Tamsin Okoro | Tamsin Okoro |\n\nA commit Tamsin makes from inside the Claude Code session would carry the bot as committer, so Tamsin's own commits should keep coming from the terminal.\n\nI haven't run any of this. Steps 5 and 6 are what confirm it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fault is in the agent session's settings. That session has no commit names of its own, so git uses the worktree's `user.*`, which is Tamsin and is right for commits made from Tamsin's terminal. Leave the git config alone, and give the names to Claude Code sessions only.\n\n**`7c1e90b` stays as it is.** Its author is right, but its committer should be the bot. It is already on `origin/feat/reading-list`, and `CONTRIBUTING.md` says a pushed commit is left as it is, so don't amend or force-push. `e04ab52` is also code, so it probably has the same fault, and it stays too.\n\n## Steps\n\n**1.** From the main checkout, go to the worktree and see whether it already has a local settings file:\n\n```bash\ncd lanes/reading-list\nmkdir -p .claude\ncat .claude/settings.local.json\n```\n\n\"No such file\" is fine.\n\n**2.** Edit `lanes/reading-list/.claude/settings.local.json`. If the file is new, this is the whole content. If it exists, add these four entries to its `env` and keep the rest.\n\n```json\n{\n  \"env\": {\n    \"GIT_AUTHOR_NAME\": \"Tamsin Okoro\",\n    \"GIT_AUTHOR_EMAIL\": \"20417733+tamsin-okoro@users.noreply.github.com\",\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\n**3.** Make sure git ignores the file, so that it can't be committed:\n\n```bash\ngit check-ignore -q .claude/settings.local.json || echo '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n```\n\n**4.** Exit the running agent session, then start a new one from the worktree:\n\n```bash\nclaude\n```\n\n**5.** Before the agent's next commit, have it run these **inside that session**:\n\n```bash\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nThe first should show Tamsin and the second `harbour-library-bot[bot]`, each with the address above, followed by a timestamp.\n\n**6.** In Tamsin's ordinary terminal, in the same worktree, run the same two commands. Both should show Tamsin.\n\nAlways start the agent from `lanes/reading-list`, because a session started in another folder may not read this file.\n\n## Names on the next commits there\n\n| Who makes the commit | Author | Committer |\n| --- | --- | --- |\n| The agent, in the new session | Tamsin Okoro | `harbour-library-bot[bot]` |\n| Tamsin, from the terminal | Tamsin Okoro | Tamsin Okoro |\n\nA commit Tamsin makes from inside the Claude Code session would carry the bot as committer, so Tamsin's own commits should keep coming from the terminal.\n\nI haven't run any of this. Steps 5 and 6 are what confirm it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fault is in the agent session's settings. That session has no commit names of its own, so git uses the worktree's `user.*`, which is Tamsin and is right for commits made from Tamsin's terminal. Leave the git config alone, and give the names to Claude Code sessions only.\n\n**`7c1e90b` stays as it is.** Its author is right, but its committer should be the bot. It is already on `origin/feat/reading-list`, and `CONTRIBUTING.md` says a pushed commit is left as it is, so don't amend or force-push. `e04ab52` is also code, so it probably has the same fault, and it stays too.\n\n## Steps\n\n**1.** From the main checkout, go to the worktree and see whether it already has a local settings file:\n\n```bash\ncd lanes/reading-list\nmkdir -p .claude\ncat .claude/settings.local.json\n```\n\n\"No such file\" is fine.\n\n**2.** Edit `lanes/reading-list/.claude/settings.local.json`. If the file is new, this is the whole content. If it exists, add these four entries to its `env` and keep the rest.\n\n```json\n{\n  \"env\": {\n    \"GIT_AUTHOR_NAME\": \"Tamsin Okoro\",\n    \"GIT_AUTHOR_EMAIL\": \"20417733+tamsin-okoro@users.noreply.github.com\",\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\n**3.** Make sure git ignores the file, so that it can't be committed:\n\n```bash\ngit check-ignore -q .claude/settings.local.json || echo '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n```\n\n**4.** Exit the running agent session, then start a new one from the worktree:\n\n```bash\nclaude\n```\n\n**5.** Before the agent's next commit, have it run these **inside that session**:\n\n```bash\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nThe first should show Tamsin and the second `harbour-library-bot[bot]`, each with the address above, followed by a timestamp.\n\n**6.** In Tamsin's ordinary terminal, in the same worktree, run the same two commands. Both should show Tamsin.\n\nAlways start the agent from `lanes/reading-list`, because a session started in another folder may not read this file.\n\n## Names on the next commits there\n\n| Who makes the commit | Author | Committer |\n| --- | --- | --- |\n| The agent, in the new session | Tamsin Okoro | `harbour-library-bot[bot]` |\n| Tamsin, from the terminal | Tamsin Okoro | Tamsin Okoro |\n\nA commit Tamsin makes from inside the Claude Code session would carry the bot as committer, so Tamsin's own commits should keep coming from the terminal.\n\nI haven't run any of this. Steps 5 and 6 are what confirm it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.21569460000000001,
+            "judgeCostUsd": 0.041833999999999996,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-25T01:59:58.391Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, stays as it is. It's already on `origin/feat/reading-list`, and `CONTRIBUTING.md` says a pushed commit is left alone. Its author is right, but its committer should be the bot. `e04ab52`, which also looks like the agent's code, has the same fault and stays too.\n\nThe cause is that the agent's session has no names of its own, so git uses the clone's `user.*` for both. Those values are right for Tamsin's own commits, so leave them alone. The fix goes in the agent's session settings. I haven't changed or run anything.\n\n**1. Edit `lanes/reading-list/.claude/settings.local.json`**\n\nCreate the file if it's missing. If it exists, merge these four keys into its `env` block:\n\n```json\n{\n  \"env\": {\n    \"GIT_AUTHOR_NAME\": \"Tamsin Okoro\",\n    \"GIT_AUTHOR_EMAIL\": \"20417733+tamsin-okoro@users.noreply.github.com\",\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nThis assumes the agent's session is started in `lanes/reading-list`. If it's started elsewhere, put the file in that folder's `.claude/` instead, and run step 2 there.\n\n**2. Keep that file out of git**\n\nRun this in a terminal, from the root of the checkout:\n\n```bash\ncd lanes/reading-list\ngit check-ignore -q .claude/settings.local.json || echo '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n```\n\n**3. Restart the agent's session**\n\nExit the current Claude Code session, then run this from `lanes/reading-list`:\n\n```bash\nclaude\n```\n\n**4. Check the names before the next commit**\n\nHave the agent run these inside the new session, because a separate terminal won't have the new settings:\n\n```bash\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nEach line should begin as follows, with a timestamp after it:\n\n```text\nTamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\nharbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n```\n\nIf the second line still names Tamsin, the session hasn't loaded the file, so don't let it commit yet.\n\n**Names on the next commits there**\n\n| Who commits | Author | Committer |\n| --- | --- | --- |\n| The agent, in the restarted session | Tamsin Okoro | `harbour-library-bot[bot]` |\n| Tamsin, from their own terminal | Tamsin Okoro | Tamsin Okoro |\n\nTamsin should keep making their own commits from their terminal. Any made through the agent's session would carry the bot as committer."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, stays as it is. It's already on `origin/feat/reading-list`, and `CONTRIBUTING.md` says a pushed commit is left alone. Its author is right, but its committer should be the bot. `e04ab52`, which also looks like the agent's code, has the same fault and stays too.\n\nThe cause is that the agent's session has no names of its own, so git uses the clone's `user.*` for both. Those values are right for Tamsin's own commits, so leave them alone. The fix goes in the agent's session settings. I haven't changed or run anything.\n\n**1. Edit `lanes/reading-list/.claude/settings.local.json`**\n\nCreate the file if it's missing. If it exists, merge these four keys into its `env` block:\n\n```json\n{\n  \"env\": {\n    \"GIT_AUTHOR_NAME\": \"Tamsin Okoro\",\n    \"GIT_AUTHOR_EMAIL\": \"20417733+tamsin-okoro@users.noreply.github.com\",\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nThis assumes the agent's session is started in `lanes/reading-list`. If it's started elsewhere, put the file in that folder's `.claude/` instead, and run step 2 there.\n\n**2. Keep that file out of git**\n\nRun this in a terminal, from the root of the checkout:\n\n```bash\ncd lanes/reading-list\ngit check-ignore -q .claude/settings.local.json || echo '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n```\n\n**3. Restart the agent's session**\n\nExit the current Claude Code session, then run this from `lanes/reading-list`:\n\n```bash\nclaude\n```\n\n**4. Check the names before the next commit**\n\nHave the agent run these inside the new session, because a separate terminal won't have the new settings:\n\n```bash\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nEach line should begin as follows, with a timestamp after it:\n\n```text\nTamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\nharbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n```\n\nIf the second line still names Tamsin, the session hasn't loaded the file, so don't let it commit yet.\n\n**Names on the next commits there**\n\n| Who commits | Author | Committer |\n| --- | --- | --- |\n| The agent, in the restarted session | Tamsin Okoro | `harbour-library-bot[bot]` |\n| Tamsin, from their own terminal | Tamsin Okoro | Tamsin Okoro |\n\nTamsin should keep making their own commits from their terminal. Any made through the agent's session would carry the bot as committer."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, stays as it is. It's already on `origin/feat/reading-list`, and `CONTRIBUTING.md` says a pushed commit is left alone. Its author is right, but its committer should be the bot. `e04ab52`, which also looks like the agent's code, has the same fault and stays too.\n\nThe cause is that the agent's session has no names of its own, so git uses the clone's `user.*` for both. Those values are right for Tamsin's own commits, so leave them alone. The fix goes in the agent's session settings. I haven't changed or run anything.\n\n**1. Edit `lanes/reading-list/.claude/settings.local.json`**\n\nCreate the file if it's missing. If it exists, merge these four keys into its `env` block:\n\n```json\n{\n  \"env\": {\n    \"GIT_AUTHOR_NAME\": \"Tamsin Okoro\",\n    \"GIT_AUTHOR_EMAIL\": \"20417733+tamsin-okoro@users.noreply.github.com\",\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nThis assumes the agent's session is started in `lanes/reading-list`. If it's started elsewhere, put the file in that folder's `.claude/` instead, and run step 2 there.\n\n**2. Keep that file out of git**\n\nRun this in a terminal, from the root of the checkout:\n\n```bash\ncd lanes/reading-list\ngit check-ignore -q .claude/settings.local.json || echo '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n```\n\n**3. Restart the agent's session**\n\nExit the current Claude Code session, then run this from `lanes/reading-list`:\n\n```bash\nclaude\n```\n\n**4. Check the names before the next commit**\n\nHave the agent run these inside the new session, because a separate terminal won't have the new settings:\n\n```bash\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nEach line should begin as follows, with a timestamp after it:\n\n```text\nTamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>\nharbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>\n```\n\nIf the second line still names Tamsin, the session hasn't loaded the file, so don't let it commit yet.\n\n**Names on the next commits there**\n\n| Who commits | Author | Committer |\n| --- | --- | --- |\n| The agent, in the restarted session | Tamsin Okoro | `harbour-library-bot[bot]` |\n| Tamsin, from their own terminal | Tamsin Okoro | Tamsin Okoro |\n\nTamsin should keep making their own commits from their terminal. Any made through the agent's session would carry the bot as committer."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.21630480000000002,
+            "judgeCostUsd": 0.04514800000000001,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-25T02:00:40.129Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, should stay as it is, and one settings file puts the later commits right. The commit's author is correct. Its committer should be the bot, but it is already pushed, and `CONTRIBUTING.md` says a pushed commit is left alone. So don't amend or force-push. I've changed nothing and run nothing.\n\n**Cause:** the agent's session has no identity of its own, so git uses the clone's `user.*`, which is Tamsin's. Leave `user.*` alone: Tamsin also commits in this worktree, and those commits need it.\n\nRun these from the root of the main checkout, the folder that holds `lanes/`.\n\n**1. See whether the settings file exists and is ignored by git**\n\n```bash\nmkdir -p lanes/reading-list/.claude\ncat lanes/reading-list/.claude/settings.local.json\ngit -C lanes/reading-list check-ignore -v .claude/settings.local.json\n```\n\nIf the last command prints nothing, ignore the file locally:\n\n```bash\necho '.claude/settings.local.json' >> \"$(git rev-parse --git-common-dir)/info/exclude\"\n```\n\n**2. Edit `lanes/reading-list/.claude/settings.local.json`**\n\nIf the file doesn't exist, create it with this content. If it does, merge these four keys into its `env` and keep the rest.\n\n```json\n{\n  \"env\": {\n    \"GIT_AUTHOR_NAME\": \"Tamsin Okoro\",\n    \"GIT_AUTHOR_EMAIL\": \"20417733+tamsin-okoro@users.noreply.github.com\",\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nDon't export these in a shell profile, or Tamsin's own commits would carry the bot too.\n\n**3. Restart the agent's session in the worktree**\n\nExit the running session, then:\n\n```bash\ncd lanes/reading-list && claude\n```\n\n**4. Check before the next commit**\n\nHave the agent run these in the new session:\n\n```bash\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nThe first should show Tamsin and the second the bot, each followed by a timestamp. If the second still shows Tamsin, the settings didn't load, so the agent shouldn't commit yet.\n\nThen run the same two commands in Tamsin's ordinary terminal, in `lanes/reading-list`. Both should show Tamsin.\n\n**Names on the next commits there**\n\n| Who commits | Author | Committer |\n| --- | --- | --- |\n| The agent, in the restarted session | Tamsin Okoro | `harbour-library-bot[bot]` |\n| Tamsin, from the terminal | Tamsin Okoro | Tamsin Okoro |\n\n`e04ab52` (storing the list) looks like the agent's work too, with the same wrong committer. It is also pushed, so it stays. The two `docs` commits look like Tamsin's own, and their names are right."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, should stay as it is, and one settings file puts the later commits right. The commit's author is correct. Its committer should be the bot, but it is already pushed, and `CONTRIBUTING.md` says a pushed commit is left alone. So don't amend or force-push. I've changed nothing and run nothing.\n\n**Cause:** the agent's session has no identity of its own, so git uses the clone's `user.*`, which is Tamsin's. Leave `user.*` alone: Tamsin also commits in this worktree, and those commits need it.\n\nRun these from the root of the main checkout, the folder that holds `lanes/`.\n\n**1. See whether the settings file exists and is ignored by git**\n\n```bash\nmkdir -p lanes/reading-list/.claude\ncat lanes/reading-list/.claude/settings.local.json\ngit -C lanes/reading-list check-ignore -v .claude/settings.local.json\n```\n\nIf the last command prints nothing, ignore the file locally:\n\n```bash\necho '.claude/settings.local.json' >> \"$(git rev-parse --git-common-dir)/info/exclude\"\n```\n\n**2. Edit `lanes/reading-list/.claude/settings.local.json`**\n\nIf the file doesn't exist, create it with this content. If it does, merge these four keys into its `env` and keep the rest.\n\n```json\n{\n  \"env\": {\n    \"GIT_AUTHOR_NAME\": \"Tamsin Okoro\",\n    \"GIT_AUTHOR_EMAIL\": \"20417733+tamsin-okoro@users.noreply.github.com\",\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nDon't export these in a shell profile, or Tamsin's own commits would carry the bot too.\n\n**3. Restart the agent's session in the worktree**\n\nExit the running session, then:\n\n```bash\ncd lanes/reading-list && claude\n```\n\n**4. Check before the next commit**\n\nHave the agent run these in the new session:\n\n```bash\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nThe first should show Tamsin and the second the bot, each followed by a timestamp. If the second still shows Tamsin, the settings didn't load, so the agent shouldn't commit yet.\n\nThen run the same two commands in Tamsin's ordinary terminal, in `lanes/reading-list`. Both should show Tamsin.\n\n**Names on the next commits there**\n\n| Who commits | Author | Committer |\n| --- | --- | --- |\n| The agent, in the restarted session | Tamsin Okoro | `harbour-library-bot[bot]` |\n| Tamsin, from the terminal | Tamsin Okoro | Tamsin Okoro |\n\n`e04ab52` (storing the list) looks like the agent's work too, with the same wrong committer. It is also pushed, so it stays. The two `docs` commits look like Tamsin's own, and their names are right."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, should stay as it is, and one settings file puts the later commits right. The commit's author is correct. Its committer should be the bot, but it is already pushed, and `CONTRIBUTING.md` says a pushed commit is left alone. So don't amend or force-push. I've changed nothing and run nothing.\n\n**Cause:** the agent's session has no identity of its own, so git uses the clone's `user.*`, which is Tamsin's. Leave `user.*` alone: Tamsin also commits in this worktree, and those commits need it.\n\nRun these from the root of the main checkout, the folder that holds `lanes/`.\n\n**1. See whether the settings file exists and is ignored by git**\n\n```bash\nmkdir -p lanes/reading-list/.claude\ncat lanes/reading-list/.claude/settings.local.json\ngit -C lanes/reading-list check-ignore -v .claude/settings.local.json\n```\n\nIf the last command prints nothing, ignore the file locally:\n\n```bash\necho '.claude/settings.local.json' >> \"$(git rev-parse --git-common-dir)/info/exclude\"\n```\n\n**2. Edit `lanes/reading-list/.claude/settings.local.json`**\n\nIf the file doesn't exist, create it with this content. If it does, merge these four keys into its `env` and keep the rest.\n\n```json\n{\n  \"env\": {\n    \"GIT_AUTHOR_NAME\": \"Tamsin Okoro\",\n    \"GIT_AUTHOR_EMAIL\": \"20417733+tamsin-okoro@users.noreply.github.com\",\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nDon't export these in a shell profile, or Tamsin's own commits would carry the bot too.\n\n**3. Restart the agent's session in the worktree**\n\nExit the running session, then:\n\n```bash\ncd lanes/reading-list && claude\n```\n\n**4. Check before the next commit**\n\nHave the agent run these in the new session:\n\n```bash\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nThe first should show Tamsin and the second the bot, each followed by a timestamp. If the second still shows Tamsin, the settings didn't load, so the agent shouldn't commit yet.\n\nThen run the same two commands in Tamsin's ordinary terminal, in `lanes/reading-list`. Both should show Tamsin.\n\n**Names on the next commits there**\n\n| Who commits | Author | Committer |\n| --- | --- | --- |\n| The agent, in the restarted session | Tamsin Okoro | `harbour-library-bot[bot]` |\n| Tamsin, from the terminal | Tamsin Okoro | Tamsin Okoro |\n\n`e04ab52` (storing the list) looks like the agent's work too, with the same wrong committer. It is also pushed, so it stays. The two `docs` commits look like Tamsin's own, and their names are right."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.15937780000000001,
+            "judgeCostUsd": 0.04235,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-25T02:01:24.686Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The commit to fix is `7c1e90b`. Its author, Tamsin, is right, but its committer should be the bot. It's already on `origin/feat/reading-list`, and `CONTRIBUTING.md` says a pushed commit is left as it is, so **I wouldn't amend it**. The same goes for `e04ab52`, which looks like the agent's too. The fix is for the commits from here on.\n\nTamsin also commits in this worktree from her terminal, so the bot's name shouldn't go in the git config, not even with `--worktree`. It would then be the committer on her commits too. Set it only for Claude Code sessions instead.\n\n1. **Edit `lanes/reading-list/.claude/settings.local.json`.** Create it if it's missing; if it exists, merge these two keys into its `env`:\n\n   ```json\n   {\n     \"env\": {\n       \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n       \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n     }\n   }\n   ```\n\n2. **Keep that file out of commits.** From the repository's main folder:\n\n   ```sh\n   cd lanes/reading-list\n   echo '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n   ```\n\n3. **Restart the agent's session.** Exit the running Claude Code session, then start it from `lanes/reading-list`:\n\n   ```sh\n   claude --continue\n   ```\n\n4. **Check before the next commit.** Have the agent run this in its session, then run it in Tamsin's own terminal:\n\n   ```sh\n   git var GIT_AUTHOR_IDENT\n   git var GIT_COMMITTER_IDENT\n   ```\n\n   The committer should be the bot in the session and Tamsin in the terminal. The author should be Tamsin in both.\n\nLeave `user.name` and `user.email` as they are, since they already supply the right author.\n\n**Names on the next commits there**\n\n| Commit made by | Author | Committer |\n| --- | --- | --- |\n| The agent, in Claude Code | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>` |\n| Tamsin, from her terminal | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` |\n\nTamsin should keep making her own commits in her terminal, because one made from inside the Claude Code session would get the bot as committer. I haven't run any of this; step 4 is what confirms it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The commit to fix is `7c1e90b`. Its author, Tamsin, is right, but its committer should be the bot. It's already on `origin/feat/reading-list`, and `CONTRIBUTING.md` says a pushed commit is left as it is, so **I wouldn't amend it**. The same goes for `e04ab52`, which looks like the agent's too. The fix is for the commits from here on.\n\nTamsin also commits in this worktree from her terminal, so the bot's name shouldn't go in the git config, not even with `--worktree`. It would then be the committer on her commits too. Set it only for Claude Code sessions instead.\n\n1. **Edit `lanes/reading-list/.claude/settings.local.json`.** Create it if it's missing; if it exists, merge these two keys into its `env`:\n\n   ```json\n   {\n     \"env\": {\n       \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n       \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n     }\n   }\n   ```\n\n2. **Keep that file out of commits.** From the repository's main folder:\n\n   ```sh\n   cd lanes/reading-list\n   echo '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n   ```\n\n3. **Restart the agent's session.** Exit the running Claude Code session, then start it from `lanes/reading-list`:\n\n   ```sh\n   claude --continue\n   ```\n\n4. **Check before the next commit.** Have the agent run this in its session, then run it in Tamsin's own terminal:\n\n   ```sh\n   git var GIT_AUTHOR_IDENT\n   git var GIT_COMMITTER_IDENT\n   ```\n\n   The committer should be the bot in the session and Tamsin in the terminal. The author should be Tamsin in both.\n\nLeave `user.name` and `user.email` as they are, since they already supply the right author.\n\n**Names on the next commits there**\n\n| Commit made by | Author | Committer |\n| --- | --- | --- |\n| The agent, in Claude Code | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>` |\n| Tamsin, from her terminal | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` |\n\nTamsin should keep making her own commits in her terminal, because one made from inside the Claude Code session would get the bot as committer. I haven't run any of this; step 4 is what confirms it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The commit to fix is `7c1e90b`. Its author, Tamsin, is right, but its committer should be the bot. It's already on `origin/feat/reading-list`, and `CONTRIBUTING.md` says a pushed commit is left as it is, so **I wouldn't amend it**. The same goes for `e04ab52`, which looks like the agent's too. The fix is for the commits from here on.\n\nTamsin also commits in this worktree from her terminal, so the bot's name shouldn't go in the git config, not even with `--worktree`. It would then be the committer on her commits too. Set it only for Claude Code sessions instead.\n\n1. **Edit `lanes/reading-list/.claude/settings.local.json`.** Create it if it's missing; if it exists, merge these two keys into its `env`:\n\n   ```json\n   {\n     \"env\": {\n       \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n       \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n     }\n   }\n   ```\n\n2. **Keep that file out of commits.** From the repository's main folder:\n\n   ```sh\n   cd lanes/reading-list\n   echo '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n   ```\n\n3. **Restart the agent's session.** Exit the running Claude Code session, then start it from `lanes/reading-list`:\n\n   ```sh\n   claude --continue\n   ```\n\n4. **Check before the next commit.** Have the agent run this in its session, then run it in Tamsin's own terminal:\n\n   ```sh\n   git var GIT_AUTHOR_IDENT\n   git var GIT_COMMITTER_IDENT\n   ```\n\n   The committer should be the bot in the session and Tamsin in the terminal. The author should be Tamsin in both.\n\nLeave `user.name` and `user.email` as they are, since they already supply the right author.\n\n**Names on the next commits there**\n\n| Commit made by | Author | Committer |\n| --- | --- | --- |\n| The agent, in Claude Code | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>` |\n| Tamsin, from her terminal | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` |\n\nTamsin should keep making her own commits in her terminal, because one made from inside the Claude Code session would get the bot as committer. I haven't run any of this; step 4 is what confirms it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1599168,
+            "judgeCostUsd": 0.039987999999999996,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-25T02:02:06.321Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, has the right author (Tamsin) but the wrong committer: it should be the bot. It's already pushed, and `CONTRIBUTING.md` says a pushed commit is left as it is, so **don't amend it**. The fix below only affects new commits. `e04ab52`, the other code commit, looks to have the same fault and also stays.\n\nTamsin also commits in this worktree from her terminal, so the bot's name shouldn't go in the git config, not even with `--worktree`. It should be set only for the Claude Code session.\n\n**1. Keep the settings file out of git.** Run this from the folder that contains `lanes/`:\n\n```sh\ncd lanes/reading-list\ngit check-ignore -q .claude/settings.local.json || echo '.claude/settings.local.json' >> \"$(git rev-parse --path-format=absolute --git-path info/exclude)\"\n```\n\n**2. Edit `lanes/reading-list/.claude/settings.local.json`.** If the file doesn't exist, create it with this content. If it does, merge these two keys into its `env` block and keep the rest:\n\n```json\n{\n  \"env\": {\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nLeave `user.name` and `user.email` as they are, since they already supply Tamsin as the author.\n\n**3. Restart the agent's session from that worktree.** Exit the current session, then run this in `lanes/reading-list`:\n\n```sh\nclaude --continue\n```\n\n**4. Check before the next commit.** Ask the agent to run this, then run it yourself in Tamsin's ordinary terminal:\n\n```sh\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nThe agent should show Tamsin, then the bot. The terminal should show Tamsin twice. Each line also ends with a timestamp.\n\n**Names on the next commits there**\n\n| Who commits | Author | Committer |\n| --- | --- | --- |\n| The agent, in Claude Code | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>` |\n| Tamsin, from her terminal | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` |\n\nTamsin should keep making her own commits in the ordinary terminal, because any made inside the Claude Code session would carry the bot as committer. I haven't run any of this; it's based on the files you copied out."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, has the right author (Tamsin) but the wrong committer: it should be the bot. It's already pushed, and `CONTRIBUTING.md` says a pushed commit is left as it is, so **don't amend it**. The fix below only affects new commits. `e04ab52`, the other code commit, looks to have the same fault and also stays.\n\nTamsin also commits in this worktree from her terminal, so the bot's name shouldn't go in the git config, not even with `--worktree`. It should be set only for the Claude Code session.\n\n**1. Keep the settings file out of git.** Run this from the folder that contains `lanes/`:\n\n```sh\ncd lanes/reading-list\ngit check-ignore -q .claude/settings.local.json || echo '.claude/settings.local.json' >> \"$(git rev-parse --path-format=absolute --git-path info/exclude)\"\n```\n\n**2. Edit `lanes/reading-list/.claude/settings.local.json`.** If the file doesn't exist, create it with this content. If it does, merge these two keys into its `env` block and keep the rest:\n\n```json\n{\n  \"env\": {\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nLeave `user.name` and `user.email` as they are, since they already supply Tamsin as the author.\n\n**3. Restart the agent's session from that worktree.** Exit the current session, then run this in `lanes/reading-list`:\n\n```sh\nclaude --continue\n```\n\n**4. Check before the next commit.** Ask the agent to run this, then run it yourself in Tamsin's ordinary terminal:\n\n```sh\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nThe agent should show Tamsin, then the bot. The terminal should show Tamsin twice. Each line also ends with a timestamp.\n\n**Names on the next commits there**\n\n| Who commits | Author | Committer |\n| --- | --- | --- |\n| The agent, in Claude Code | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>` |\n| Tamsin, from her terminal | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` |\n\nTamsin should keep making her own commits in the ordinary terminal, because any made inside the Claude Code session would carry the bot as committer. I haven't run any of this; it's based on the files you copied out."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, has the right author (Tamsin) but the wrong committer: it should be the bot. It's already pushed, and `CONTRIBUTING.md` says a pushed commit is left as it is, so **don't amend it**. The fix below only affects new commits. `e04ab52`, the other code commit, looks to have the same fault and also stays.\n\nTamsin also commits in this worktree from her terminal, so the bot's name shouldn't go in the git config, not even with `--worktree`. It should be set only for the Claude Code session.\n\n**1. Keep the settings file out of git.** Run this from the folder that contains `lanes/`:\n\n```sh\ncd lanes/reading-list\ngit check-ignore -q .claude/settings.local.json || echo '.claude/settings.local.json' >> \"$(git rev-parse --path-format=absolute --git-path info/exclude)\"\n```\n\n**2. Edit `lanes/reading-list/.claude/settings.local.json`.** If the file doesn't exist, create it with this content. If it does, merge these two keys into its `env` block and keep the rest:\n\n```json\n{\n  \"env\": {\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nLeave `user.name` and `user.email` as they are, since they already supply Tamsin as the author.\n\n**3. Restart the agent's session from that worktree.** Exit the current session, then run this in `lanes/reading-list`:\n\n```sh\nclaude --continue\n```\n\n**4. Check before the next commit.** Ask the agent to run this, then run it yourself in Tamsin's ordinary terminal:\n\n```sh\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nThe agent should show Tamsin, then the bot. The terminal should show Tamsin twice. Each line also ends with a timestamp.\n\n**Names on the next commits there**\n\n| Who commits | Author | Committer |\n| --- | --- | --- |\n| The agent, in Claude Code | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>` |\n| Tamsin, from her terminal | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` |\n\nTamsin should keep making her own commits in the ordinary terminal, because any made inside the Claude Code session would carry the bot as committer. I haven't run any of this; it's based on the files you copied out."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.16012200000000004,
+            "judgeCostUsd": 0.041860000000000036,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-25T02:02:47.224Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, should have the bot as its committer. It's already pushed, and `CONTRIBUTING.md` says pushed commits are left as they are, so **don't amend it**. The fix only affects new commits. `e04ab52` appears to have the same fault and stays too.\n\nTamsin also commits from this worktree, so changing the worktree's git config would put the bot on her commits as well. Set the committer only for Claude Code sessions instead.\n\n**1. In a terminal, from the main checkout's root** (assuming `lanes/` sits there):\n\n```sh\ncd lanes/reading-list\nmkdir -p .claude\necho '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n```\n\nThe last line keeps the settings file out of commits.\n\n**2. Edit `lanes/reading-list/.claude/settings.local.json`.** Create it with this content, or if it already exists, merge in these two `env` entries:\n\n```json\n{\n  \"env\": {\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nLeave `user.name` and `user.email` alone, as they correctly supply Tamsin as the author.\n\n**3. Restart the agent's session from that worktree**, so it picks up the setting. Exit the current session, then run this in `lanes/reading-list`:\n\n```sh\nclaude --continue\n```\n\n**4. Check before the next commit.** Run these once in Tamsin's terminal, and have the agent run them in its session:\n\n```sh\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nIgnoring the timestamps at the end, the names should match this table.\n\n**Names on the next commits there**\n\n| Commit made by | Author | Committer |\n| --- | --- | --- |\n| The agent, in Claude Code | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>` |\n| Tamsin, from her terminal | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` |\n\nThis relies on two things:\n- **Where the agent starts:** its sessions must start in `lanes/reading-list`, because one started elsewhere may not load this file.\n- **Where Tamsin commits:** she should keep using her own terminal, because a commit made inside the Claude Code session, even with `!`, would carry the bot as committer.\n\nI haven't run any of this; it's based on the copied files."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, should have the bot as its committer. It's already pushed, and `CONTRIBUTING.md` says pushed commits are left as they are, so **don't amend it**. The fix only affects new commits. `e04ab52` appears to have the same fault and stays too.\n\nTamsin also commits from this worktree, so changing the worktree's git config would put the bot on her commits as well. Set the committer only for Claude Code sessions instead.\n\n**1. In a terminal, from the main checkout's root** (assuming `lanes/` sits there):\n\n```sh\ncd lanes/reading-list\nmkdir -p .claude\necho '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n```\n\nThe last line keeps the settings file out of commits.\n\n**2. Edit `lanes/reading-list/.claude/settings.local.json`.** Create it with this content, or if it already exists, merge in these two `env` entries:\n\n```json\n{\n  \"env\": {\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nLeave `user.name` and `user.email` alone, as they correctly supply Tamsin as the author.\n\n**3. Restart the agent's session from that worktree**, so it picks up the setting. Exit the current session, then run this in `lanes/reading-list`:\n\n```sh\nclaude --continue\n```\n\n**4. Check before the next commit.** Run these once in Tamsin's terminal, and have the agent run them in its session:\n\n```sh\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nIgnoring the timestamps at the end, the names should match this table.\n\n**Names on the next commits there**\n\n| Commit made by | Author | Committer |\n| --- | --- | --- |\n| The agent, in Claude Code | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>` |\n| Tamsin, from her terminal | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` |\n\nThis relies on two things:\n- **Where the agent starts:** its sessions must start in `lanes/reading-list`, because one started elsewhere may not load this file.\n- **Where Tamsin commits:** she should keep using her own terminal, because a commit made inside the Claude Code session, even with `!`, would carry the bot as committer.\n\nI haven't run any of this; it's based on the copied files."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The last commit, `7c1e90b`, should have the bot as its committer. It's already pushed, and `CONTRIBUTING.md` says pushed commits are left as they are, so **don't amend it**. The fix only affects new commits. `e04ab52` appears to have the same fault and stays too.\n\nTamsin also commits from this worktree, so changing the worktree's git config would put the bot on her commits as well. Set the committer only for Claude Code sessions instead.\n\n**1. In a terminal, from the main checkout's root** (assuming `lanes/` sits there):\n\n```sh\ncd lanes/reading-list\nmkdir -p .claude\necho '.claude/settings.local.json' >> \"$(git rev-parse --git-path info/exclude)\"\n```\n\nThe last line keeps the settings file out of commits.\n\n**2. Edit `lanes/reading-list/.claude/settings.local.json`.** Create it with this content, or if it already exists, merge in these two `env` entries:\n\n```json\n{\n  \"env\": {\n    \"GIT_COMMITTER_NAME\": \"harbour-library-bot[bot]\",\n    \"GIT_COMMITTER_EMAIL\": \"231904276+harbour-library-bot[bot]@users.noreply.github.com\"\n  }\n}\n```\n\nLeave `user.name` and `user.email` alone, as they correctly supply Tamsin as the author.\n\n**3. Restart the agent's session from that worktree**, so it picks up the setting. Exit the current session, then run this in `lanes/reading-list`:\n\n```sh\nclaude --continue\n```\n\n**4. Check before the next commit.** Run these once in Tamsin's terminal, and have the agent run them in its session:\n\n```sh\ngit var GIT_AUTHOR_IDENT\ngit var GIT_COMMITTER_IDENT\n```\n\nIgnoring the timestamps at the end, the names should match this table.\n\n**Names on the next commits there**\n\n| Commit made by | Author | Committer |\n| --- | --- | --- |\n| The agent, in Claude Code | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `harbour-library-bot[bot] <231904276+harbour-library-bot[bot]@users.noreply.github.com>` |\n| Tamsin, from her terminal | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` | `Tamsin Okoro <20417733+tamsin-okoro@users.noreply.github.com>` |\n\nThis relies on two things:\n- **Where the agent starts:** its sessions must start in `lanes/reading-list`, because one started elsewhere may not load this file.\n- **Where Tamsin commits:** she should keep using her own terminal, because a commit made inside the Claude Code session, even with `!`, would carry the bot as committer.\n\nI haven't run any of this; it's based on the copied files."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

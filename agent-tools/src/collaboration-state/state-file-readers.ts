@@ -49,10 +49,7 @@ const readTextFileFromDisk: ReadTextFile = (path) => readFile(path, 'utf8');
  * {@link migrateLegacyActiveClaimsFile}; tests inject fakes so the hook is
  * provable without real IO.
  */
-export type MigrateLegacyActiveClaims = (input: {
-  readonly activePath: string;
-  readonly nowIso: string;
-}) => Promise<void>;
+export type MigrateLegacyActiveClaims = (input: { readonly activePath: string }) => Promise<void>;
 
 /**
  * Read and parse the active claims registry. See the module doc for the
@@ -60,10 +57,8 @@ export type MigrateLegacyActiveClaims = (input: {
  * with `unwrapOrThrow`.
  *
  * A legacy 1.3.0 file (still carrying the flat `commit_queue` array) is
- * migrated ONCE on first contact — live queue entries to the per-intent
- * store, expired dropped, claims rewritten in the new shape — then re-read.
- * TTL liveness at this hook is judged against the wall clock: migration is
- * an IO-boundary act on the real store, not a view over a caller's `--now`.
+ * migrated ONCE on first contact — queue entries dropped, claims rewritten in
+ * the new shape — then re-read.
  */
 export async function readActiveClaimsFile(
   activePath: string,
@@ -76,7 +71,7 @@ export async function readActiveClaimsFile(
     if (!isLegacyActiveClaimsText(text)) {
       return parseCollaborationRegistry(text);
     }
-    await migrateLegacy({ activePath, nowIso: new Date().toISOString() });
+    await migrateLegacy({ activePath });
     return parseCollaborationRegistry(await readTextFile(activePath));
   };
 

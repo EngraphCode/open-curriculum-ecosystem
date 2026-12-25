@@ -11,9 +11,11 @@ import { fileURLToPath } from 'node:url';
  * benign Bash payload from stdin, and passes it: exit 0 and stdout empty. It must
  * also have written its pass sign on stderr; the renderer's test holds the words.
  *
- * It then asks about an edit of this checkout's own `AGENTS.md`, over the real
- * disk and the real policy: refused to a subagent, passed for a main session that
- * has an agent type. The guard only answers, so the file is not touched.
+ * It then asks about an edit and a deletion of this checkout's own `AGENTS.md`, over
+ * the real disk and the real policy, and about an in-place edit of what a search from the
+ * top finds: refused to a subagent, passed for a main session that has an agent type. A
+ * subagent's move of a free file, and its edit of what a search in `docs/` finds, pass. The guard only
+ * answers, so no file is touched.
  */
 
 const smokeDir = fileURLToPath(new URL('.', import.meta.url));
@@ -27,6 +29,16 @@ const PROTECTED_EDIT = {
   tool_input: { file_path: resolve(repoRoot, 'AGENTS.md'), old_string: 'a', new_string: 'b' },
   agent_type: 'smoke',
 };
+const command = (text: string) => ({
+  cwd: repoRoot,
+  tool_name: 'Bash',
+  tool_input: { command: text },
+  agent_type: 'smoke',
+});
+const PROTECTED_DELETION = command('git rm AGENTS.md');
+const FOUND_EDIT = command("git grep -l old | xargs sed -i '' 's/old/new/'");
+const FREE_FOUND_EDIT = command("git grep -l old -- docs | xargs sed -i '' 's/old/new/'");
+const FREE_MOVE = command('git mv docs/a.md docs/b.md');
 
 /** Ask the built guard about one payload; it must end cleanly in time. */
 function ask(payload: string): Promise<{ readonly stdout: string; readonly stderr: string }> {
@@ -87,13 +99,33 @@ async function expectPass(name: string, payload: string): Promise<void> {
 
 await expectPass('the benign payload', BENIGN);
 await expectPass("a main session's edit of a protected file", JSON.stringify(PROTECTED_EDIT));
-const refusal = await ask(JSON.stringify({ ...PROTECTED_EDIT, agent_id: 'smoke' }));
-if (!refusal.stdout.includes('"permissionDecision":"deny"')) {
-  fail(
-    `pre-tool-use-dispatch smoke expected a refusal of a subagent's edit of a protected file, got:\n${refusal.stdout}`,
-  );
+await expectPass(
+  "a main session's deletion of a protected file",
+  JSON.stringify(PROTECTED_DELETION),
+);
+await expectPass("a main session's edit of what a search finds", JSON.stringify(FOUND_EDIT));
+await expectPass(
+  "a subagent's edit of what a search in a free folder finds",
+  JSON.stringify({ ...FREE_FOUND_EDIT, agent_id: 'smoke' }),
+);
+await expectPass(
+  "a subagent's move of a free file",
+  JSON.stringify({ ...FREE_MOVE, agent_id: 'smoke' }),
+);
+for (const [act, payload] of [
+  ['edit', PROTECTED_EDIT],
+  ['deletion', PROTECTED_DELETION],
+  ['search and edit', FOUND_EDIT],
+  ['overwriting', command('ls > AGENTS.md')],
+] as const) {
+  const refusal = await ask(JSON.stringify({ ...payload, agent_id: 'smoke' }));
+  if (!refusal.stdout.includes('"permissionDecision":"deny"')) {
+    fail(
+      `pre-tool-use-dispatch smoke expected a refusal of a subagent's ${act} of a protected file, got:\n${refusal.stdout}`,
+    );
+  }
 }
-process.stdout.write('pre-tool-use-dispatch smoke OK: two passes and one refusal, exit 0\n');
+process.stdout.write('pre-tool-use-dispatch smoke OK: six passes and four refusals, exit 0\n');
 
 function fail(message: string): never {
   process.stderr.write(`${message}\n`);

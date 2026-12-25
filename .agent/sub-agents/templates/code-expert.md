@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Gateway code review specialist for quality, correctness, and maintainability. Invoke immediately after any code is written or modified — features, bug fixes, refactors, and performance changes. Also responsible for identifying which specialist reviewers (security-expert, type-expert, test-expert, architecture reviewers) are needed.
 platforms:
   - claude

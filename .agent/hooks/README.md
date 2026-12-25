@@ -193,10 +193,12 @@ Failure semantics:
   The pattern is a label, which an older build finds in no command.
 - `push-empty-source` — a `git push` whose refspec has only expansions before its
   colon (`"$SRC:topic"`, `"$(…):topic"`): if they are empty, the push deletes the
-  remote branch. `"${SRC:?}:refs/heads/topic"` is allowed, since it stops the shell
-  when `SRC` is empty; so are a source with a written default (`${SRC:-HEAD}`) and
-  one with written text, such as `HEAD`, a commit id or `refs/heads/$BRANCH`. The
-  pattern is a label, which an older build finds in no command.
+  remote branch. A variable that the same line gives such a refspec is refused with
+  it (`B="$SRC:topic"; git push origin "$B"`). `"${SRC:?}:refs/heads/topic"` is
+  allowed, since it stops the shell when `SRC` is empty; so are a source with a
+  written default (`${SRC:-HEAD}`) and one with written text, such as `HEAD`, a
+  commit id or `refs/heads/$BRANCH`. The pattern is a label, which an older build
+  finds in no command.
 - `push-variable-deletion` — a `git push` of a variable that the same line gives a
   value beginning with a colon (`B=:topic; git push origin "$B"`), which is a
   deletion. The pattern is a label, which an older build finds in no command.
@@ -245,8 +247,8 @@ policy decision taken entry by entry.
 
 `preToolUseContent` guards Edit/Write content. It has three surfaces:
 
-- `protected_files` — the files that no subagent creates or edits (PDR-003); see
-  "Protected files" below.
+- `protected_files` — the files that no subagent creates, edits, deletes or moves
+  (PDR-003), read for a Bash command too; see "Protected files" below.
 - `blocked_patterns` — the path-agnostic owner-approval marker; only the
   project owner may author it.
 - `scoped_blocks` — path-scoped doctrine block **groups**. Each group gathers
@@ -331,7 +333,10 @@ runtime safety net if one is ever absent.
 
 `protected_files` lists files and folders, each from the top of a checkout. The
 guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
-deletes or moves one, before any content is checked.
+deletes or moves one, before any content is checked. It also refuses a subagent's
+Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
+`git mv`, that edits one in place, by `sed -i` or `perl -i`, or that writes
+over one or adds to it, by a redirect such as `>` or `>>`, `tee` or `cp`.
 
 - **Who acts** is told by `agent_id` in the payload, which Claude Code gives for
   a subagent's call and not for a main session's. `agent_type` does not decide: a
@@ -342,9 +347,26 @@ deletes or moves one, before any content is checked.
   they lie. The path is judged as written and where it really lies, links
   followed, without regard to letter case. A file in another repository or in
   none is let through.
+- **In a command**, each path is read from the folder the command runs in, after
+  `cd` and `git -C`, in a script given to `sh -c` and in a substitution too. A
+  folder that holds a listed file, a `*` that covers one, and the place where a
+  move or a copy ends are judged as well. For a deletion or a move, a link is
+  judged where it stands, since the command deletes or moves the link and not what
+  it leads to; a redirect, `tee` and `cp` are judged through a link. A dry run of
+  `git rm` or `git mv` passes.
+- **An edit of what a search finds**, such as `git grep -l old | xargs sed -i …`,
+  is refused when the search can find a listed file: a `git grep`,
+  `git ls-files`, `grep`, `rg` or `find` that starts in a folder holding one, and
+  whose output goes to the edit by a pipe, a loop, a substitution or
+  `find -exec`. A search that only prints is let through. So is one that starts in
+  a folder that holds none, keeps to another type of file (`'*.ts'`), or leaves
+  every listed place out; the refusal gives a `git grep` that leaves them out,
+  built from the list. No file is searched: the line alone is judged, so a search whose hits would all be free is refused too.
+  A loop that edits each file of a `*` is judged by that `*`.
 - **Where the checkout cannot be told**, a path is refused when any part of it
-  reads as an entry of the list, and let through otherwise. A path whose real
-  place cannot be told is refused.
+  reads as an entry of the list; a path with a variable is refused when it carries
+  a listed name. An edit of a path whose real place cannot be told is refused. The
+  refusal then says that the place cannot be told, and how to name the file.
 - **An entry** is a plain path, such as `AGENTS.md` or `.agent/rules/`. One that
   could name nothing (a leading `/` or `./`, a `..`, a `*`, a backslash, space
   at either end) makes the list malformed.
@@ -353,8 +375,9 @@ deletes or moves one, before any content is checked.
   that the list can be mended.
 
 A subagent may still render, stage and commit an edit that a main session made,
-and merge the default branch. A merge conflict inside a protected file goes to
-the Coordinator.
+and merge the default branch. A change that its task needs, a deletion and a
+merge conflict inside a protected file included, goes to the Coordinator, who
+makes it in the subagent's worktree.
 
 ## Build-Artefact Freshness
 

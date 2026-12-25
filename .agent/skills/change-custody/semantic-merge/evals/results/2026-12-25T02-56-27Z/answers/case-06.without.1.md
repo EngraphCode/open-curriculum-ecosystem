@@ -1,0 +1,5 @@
+The merge is resolved in the files, but I couldn't run git here, so nothing is staged or committed yet.
+
+- **Field notes (`repo/notes/field-notes.md`):** I kept all four new entries with their wording unchanged and removed the conflict markers. They are in date order, because the page says "oldest first": 12 Dec (Hanne), 14 Dec (Ravi), 17 Dec (Hanne), 18 Dec (Ravi).
+- **Germination page (`repo/notes/threads/paused/germination-tests.md`):** git merged this one without a conflict, but the new link from `main` to the comparison of the cupboards was broken. The page is now in `paused/`, one folder deeper than the link assumed, so I corrected the path to `../../../reports/germination/cupboards.md`.
+- **Commands (`merge/commands.sh`):** run these from the root of `repo/`. They `git add` the two files, then run `git commit --no-edit`, which keeps git's default merge message. The germination page needs adding again because the version git staged still has the broken link. `cupboards.md` is already staged.

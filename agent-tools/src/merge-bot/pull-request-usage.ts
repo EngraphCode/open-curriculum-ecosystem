@@ -71,9 +71,7 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     request the review is posted as that, the done line naming the head
     too; an approval counts only if its content is the same; a change
     request blocks either way.
-    Each run posts one comment; the latest by each reviewer speaks. Readers
-    who work side by side each get their own --reviewer name, since the
-    later one speaks for the name. A review
+    Each run posts one comment; the latest by each reviewer speaks. A review
     bound to the head settles a pull request no reviewer on GitHub is asked
     for or reviewing (merge-bot merge), once no review run is live and the
     runs were read in full. A reviewer
@@ -83,21 +81,27 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     zero: "**Verdict**: APPROVED", "**Verdict**: APPROVED WITH SUGGESTIONS"
     or "**Verdict**: CHANGES REQUESTED"; a reviewer whose template ends
     with a Status line is briefed to end with this line instead.
-    --reviewer is a lowercase slug (code-expert). Refuses (exit 3), posting
-    nothing, naming what it found: an empty report; the home directory,
-    the checkout's absolute root or a machine-local path (named by kind);
-    an @ (write a scoped package or a doc tag without the sign); a carriage
-    return, a Unicode line or paragraph separator, a zero-width character
-    or an HTML comment opener; no verdict line last, or a value outside
-    the set; another line with the word "verdict" and a member of the
-    set; a comment that would not read back as a review of that commit; a
-    pull request that is not open, or does not hold the commit. Where
-    GitHub's listing of the commits is cut short (it gives 250 at most) and
-    the commit is neither in it nor the head, exit is 1 and nothing is
-    posted. What it shows
-    is that a report for the commit exists unaltered, posted by the bot,
-    not that the reviewer ran or read that commit. Before posting, read the
-    report for anything else private: it is posted whole.
+    --reviewer is a lowercase slug: the kind of agent that wrote the report
+    (the type it was started as, such as code-expert or implementer), never
+    another's. Any other agent of that kind adds a number (code-expert-2),
+    since the later review under a name speaks for that name. Whoever of
+    that kind re-reads an earlier review's findings, a fresh agent
+    included, keeps that review's name, number included: only that name
+    ends its change request.
+    Refuses (exit 3), posting nothing, naming what it found: an empty
+    report; the home directory, the checkout's absolute root or a
+    machine-local path (named by kind); an @ (write a scoped package or a
+    doc tag without the sign); a carriage return, a Unicode line or
+    paragraph separator, a zero-width character or an HTML comment opener;
+    no verdict line last, or a value outside the set; another line with
+    the word "verdict" and a member of the set; a comment that would
+    not read back as a review of that commit; a pull request that
+    is not open, or does not hold the commit. Where GitHub's listing of
+    the commits is cut short (it gives 250 at most) and the commit is
+    neither in it nor the head, exit is 1 and nothing is posted. What it
+    shows is that a report for the commit exists unaltered, posted by
+    the bot, not that the reviewer ran or read that commit. Before
+    posting, read the report for anything else private: it is posted whole.
   dispatch-workflow --workflow <file-name>
     Dispatches the workflow at .github/workflows/<file-name> on the
     repository's default branch, under a token minted at the

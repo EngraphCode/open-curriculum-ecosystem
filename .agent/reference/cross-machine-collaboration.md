@@ -7,7 +7,7 @@ tenure notes at the dedicated consolidation).
 ## The visibility gap
 
 All of this estate's coordination substrate — the comms event stream,
-claims registry, commit queue, seen-files — is FILE-BASED in one checkout's
+claims registry, seen-files — is FILE-BASED in one checkout's
 `.agent/state/collaboration/`. A sibling checkout of the same repo on
 another machine is therefore INVISIBLE to it: no comms event, claim,
 heartbeat, or watcher on host A can observe or reach an agent working on

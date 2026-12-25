@@ -26,8 +26,7 @@ in-flight fix plan owned by you in the current session.**
 
 The gate scope is the whole repository. Do not narrow hooks or quality gates to
 the staged bundle to make a commit land: the only result that matters is that
-the whole repo passes. The commit queue verifies staged-bundle integrity; it
-does not excuse whole-tree breakage.
+the whole repo passes.
 
 In a single-agent context this is a personal-discipline rule. In the
 multi-agent context introduced by `agent-collaboration.md`, breaking the

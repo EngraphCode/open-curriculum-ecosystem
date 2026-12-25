@@ -135,7 +135,7 @@ the first hop. Confirm the id from the API, never from prose:
   `GIT_COMMITTER_EMAIL` before any `user.*`. On Claude Code they are the `env`
   of a settings file that is not tracked, the clone's own
   `.claude/settings.local.json`, which every worktree of the clone reads.
-  Every commit, merge and commit-queue commit of the session then carries both
+  Every commit and merge of the session then carries both
   names with no flag. The clone's shared `.git/config` holds the person's name
   and public noreply address, for the person's own commands.
 
