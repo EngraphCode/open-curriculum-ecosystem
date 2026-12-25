@@ -14,7 +14,7 @@ The job **connect** of the [`specification`](../SKILL.md) skill. Two things that
    - **Work for people:** a receiver who has accepted it and has room for it, and a way to reach them that works. "Sent" is not "received", and "received" is not "done".
    - **Evidence:** the exact claim that it supports. Two reports from one source are one piece of evidence.
    - **A result:** how the one could bring about the other, and what else could explain it.
-6. **Look for a case where both sides keep their promises and the whole still fails.** Write it out from the facts at hand. A pair for which nobody looked is not tested.
+6. **Look for a case where both sides keep their promises and the whole still fails.** Write it out from the facts at hand. A pair for which nobody looked is not tested. Then say what the case would cost in this use. Only one with real consequences holds the use up; tell any other beside the answer.
 
 ## Give back
 

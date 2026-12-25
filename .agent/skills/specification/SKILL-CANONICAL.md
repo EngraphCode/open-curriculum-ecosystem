@@ -33,7 +33,7 @@ metadata:
 1. **Name the thing, its version, the use, and who may decide on that use.**
 2. **Say what kind each statement is:** an adopted duty, a proposal, a design choice, a guess or an observation. A guess in exact words is still a guess, a plan for evidence is not evidence, and code that exists makes no requirement.
 3. **Invent nothing:** no figure, result, requirement, agreement or authority. Mark a gap as a gap.
-4. **Each unknown blocks a named use, gets a limited look, with a stated end, or is accepted by someone who may.** Name who holds it, or say that nobody is named. A blank is no permission. Work that does not rest on it goes on.
+4. **By what it would cost, each unknown blocks a named use, gets a limited look, with a stated end, or is accepted by someone who may.** Name who holds it, or say that nobody is named. A blank is no permission. Work that does not rest on it goes on.
 5. **A duty laid on another party counts only once that party, or somebody with authority over it, has accepted it.** Law binds without that. A duty covers what its holder controls: a hoped-for effect is a hypothesis. A mention or a right of access gives no power.
 6. **A pass shows what it ran, not meaning, use or effect.** Say where and on whom it was seen; claim no wider. An average can hide who loses. A made-up user or the author's opinion is no evidence. What a test expects never comes from the code that it checks.
 7. **Evidence and assessments belong to one version.** A mended version needs its own assessment.
