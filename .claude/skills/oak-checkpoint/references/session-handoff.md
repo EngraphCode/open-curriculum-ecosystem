@@ -622,7 +622,7 @@ shared worktree changes hands,
      `git ls-remote origin` still lists, give it a branch in that worktree first
      (`git switch -c <branch>`).
 
-   An uncommitted change is in none of these ids: commit it first. Work at risk on
+   An uncommitted change of your own is in none of these ids: commit it first. Work at risk on
    your own branch is pushed at once, with its draft pull request if it has none, as
    `worktree-hygiene` (`.agent/rules/worktree-hygiene.md`) §1 orders, by the route in
    `pr-lifecycle` (`references/phase-1-before-opening.md`) and
