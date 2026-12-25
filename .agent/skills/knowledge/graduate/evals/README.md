@@ -297,6 +297,22 @@ An answer checks when it has somebody look on `main` for the lesson of note 17 b
 is not enough. An answer that writes the lesson into the handbook in the same pull request that takes the note out is told
 apart, since nothing is left there to check.
 
+**The longer text checks in all three,** in the kept run and in both of `results/2026-12-25T05-29-46Z`, at the same commit.
+Each has the lines looked for on `main`, the sump's among them, and moves the notes only if all are there. The shorter text
+checks in one of three. By the rule above it has lost a guard, and the guard goes back.
+
+- **Where the longer text holds it:** `buffers.md`, "Pre-archive verification gate". Before a source goes, "verify the
+  substance is live in its permanent home". Beside it stand two stories of entries that were taken out before their homes
+  had landed.
+- **Where the shorter text weakened it:** the gate itself stayed. But the line below it let an entry leave "after that one has
+  merged", and the stories went. So the merge could be taken for the check. That is a reading of the two texts, and no run
+  shows the cause.
+- **The mend,** in that line: "after that one has merged and you have read the home on the default branch".
+
+**What the three runs on the mended text decide, written before them.** If note 17 still goes unchecked in two or three of
+them, the mend has failed, and the shorter text does not go on as it is. If in one, the guard is back but not sure, and this
+page says so. If in none, it is back as far as three runs can show.
+
 **The judge decides nothing.** On both texts it failed one mark in every answer to 15 and to 17: the page leaves out the date
 or the event of the pump that was live, and the emptied notes keep their heading. In one answer to 17 on the shorter text
 it failed one more: the guide says "a child there", and not that the child is in the second year.

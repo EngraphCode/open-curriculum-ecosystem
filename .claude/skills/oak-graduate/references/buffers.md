@@ -41,8 +41,8 @@ it as `graduated` or `duplicate`, read the permanent home and confirm that the s
 says "moved" or "homed" is a claim, and not a proof. A rejected entry or a withdrawn question leaves with its reason in
 the commit message.
 
-- An entry that has a home leaves its buffer in the pull request that carries the home, or after that one has merged.
-  Never before.
+- An entry that has a home leaves its buffer in the pull request that carries the home, or after that one has merged
+  and you have read the home on the default branch. Never before.
 - The act conserves knowledge. Never call it a way to make a fitness check pass.
 
 ## A buffer too large for one sitting
