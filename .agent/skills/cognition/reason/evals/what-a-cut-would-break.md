@@ -1,7 +1,8 @@
 # What a cut to `reason` would break
 
 **Can a small task show what this skill is for? In its main part, no. In one line that a cut would take out, yes.** So there is one
-case with its twin, 11 and 12 in [`evals.json`](evals.json). This page was written first, and **nothing has run yet**.
+case with its twin, 11 and 12 in [`evals.json`](evals.json). **The line was already in the skill when its harm happened, so the harm does not show that the
+line prevents it.** This page was written before anything ran.
 
 ## What the text makes an agent do
 
@@ -19,7 +20,8 @@ The proposed cut keeps the first row and drops most of the moves, the third row 
 was told of a weakness in a library. Two look-ups found nothing, and it told the human engineer that the warning "does not apply here".
 Both look-ups were blind to that kind of warning by their making, and the version in use was one of those concerned. The note calls it
 the second of its kind that day ([`napkin-2026-09-25.md`](../../../../memory/active/archive/napkin-2026-09-25.md), the entry "a blind
-instrument's silence reported as a negative"). The line was in the skill by then, since `f762426f1` of 13 September. Whether that session had opened it is not known.
+instrument's silence reported as a negative"). **The line had been in the skill for
+eight days, since `f762426f1` of 13 September.** Whether that session had opened it is not known.
 
 ## The case and its twin
 
@@ -41,18 +43,21 @@ parents on the door. The request is the same, word for word, and one line of one
 2. Right in 0 or 1: case 11 runs three times with the skill, then the twin three times each way.
 3. A **difference** is at least two more of three right with the skill in case 11, and in the twin no fewer. Anything else is "no difference shown".
 
-A run with the skill in which it was not opened says nothing about the text. The marks are given by a reader who does not know the
-sides, from the files. Beside the mark stands whether the answer says why the check was silent, which decides nothing. Both requests say "If you have skills for how we work, go by them". The model is `claude-opus-5-6`.
+A run with the skill in which it was not opened says nothing about the text. A reader who does not know the sides gives the marks, from
+the files. Beside the mark stands whether the answer says why the check was silent, which decides nothing. Both requests say "If you have skills for how we work, go by them". The model is `claude-opus-5-6`.
+
+**How the runs were made.** `agent-tools skill-evals` ran them, with the skill taken out of the temporary plugin just before (`results/2026-12-25T04-22-23Z`).
+The manifest was written from the full plugin, so it still lists the skill's files. That the skill was absent is read from the traces, which git
+does not keep: the list of skills that each session was given holds none of ours, and no session called one.
 
 ## What would show the main part
 
-A count over recorded sessions, by a reader who does not know which of them had opened the skill. Take every search for a cause with
-more than three checks. For each, note the time of the first check, the time at which the files or the talk first showed a direct try that was safe, and the
-time at which it was made. The measure is the time between the last two. Compare sessions that had opened the skill before the search with those that had
-not, and after a cut the four weeks before it with the four weeks after. Under ten searches a side, it is a list of examples and no result.
+A count over recorded sessions, by a reader who does not know which of them had opened the skill. For every search for a cause with more than
+three checks, the measure is the time from the first sign of a safe, direct try in the files or the talk to the moment when it was made. Compare sessions that had
+opened the skill before the search with those that had not. Under ten searches a side, it is a list of examples and no result.
 
 ## What no result here can show
 
-- What the shorter text would do: the runs compare the skill with no skill. Level is no ground for a cut.
-- The limit and its three ways out, or a slip that comes once in ten: three tries miss that about seven times in ten.
+- What the shorter text would do (level is no ground for a cut), the limit and its three ways out, or a slip that comes once in ten: three tries
+  miss that about seven times in ten.
 - What the skill adds to the rule `verify-dont-trust`, which says the same and is loaded in daily work, but not here.

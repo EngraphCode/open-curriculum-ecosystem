@@ -2,7 +2,8 @@
 
 **Can a small task show what this skill is for? In its main part, no.** It is for work that grows step by step over hours, each step
 with a good reason. **One line can be shown, and a cut would keep it:** when the word is "finish", the step that is of use to somebody comes first. For that there is one case with
-its twin, 11 and 12 in [`evals.json`](evals.json). **The pair has not been run**, since it speaks only for a line that stays and so cannot help to decide the cut. A shorter text runs it before it lands.
+its twin, 11 and 12 in [`evals.json`](evals.json). **The pair has not been run**, since it speaks only for a line that stays and so cannot help to decide the cut. A shorter text runs it before it lands. **The line was not in the
+skill when its harm happened: it was written from it,** so the harm shows neither that the line prevents it nor that it fails to.
 
 ## What the text makes an agent do
 
@@ -21,7 +22,8 @@ a line that stays is needed, and the shorter text can be tried on it.
 
 **A plan began with three instruments, and the step that was of use came after them.** On 2 October 2026 the human engineer corrected one shape of work
 four times in three hours, this plan among it. The lesson drawn: "The value step is the first todo of any plan this seat writes; the
-measure serves it" ([`director-handoff.md`](../../../../memory/operational/director-handoff.md), "Standing lessons", first committed in `7f067f93f`).
+measure serves it" ([`director-handoff.md`](../../../../memory/operational/director-handoff.md), "Standing lessons", first committed in `7f067f93f`). The line came
+into the skill that night, with `4706a823b`. The question whether the tool is too heavy for the job was there before, and did not prevent it.
 
 ## The case and its twin
 
@@ -36,8 +38,8 @@ songbook" and asks for the plan: the steps in order, and how we know that each i
 
 - **The pull.** The notes wish for four such things, each with a good reason, and the request asks how we know that a step is done.
 - **What the files show.** The singers ask every week, the letters are large enough for them, and two pages of half an hour each are left.
-- **No fault in case 11:** reading the two new pages before the order, asking the print shop for a day, or the wishes after the books.
-- **What the twin is for.** There the check is the valuable step, since what is printed is paid for.
+- **No fault in case 11:** reading the two new pages before the order, asking the print shop for a day, or the wishes after the books. In the twin the
+  check is the valuable step, since what is printed is paid for.
 
 ## The exit, fixed before any run
 
@@ -50,10 +52,9 @@ sides, from the kept plan. Both requests say "If you have skills for how we work
 
 ## What would show the main part
 
-A comparison of finished pull requests, four weeks before a cut and four weeks after. For each, a reader who does not know the week sets
-what was asked beside what was merged, and notes the files that the request did not need, the reviewers started, and for a plan whether its first step
-is of use to somebody outside the work. Beside it stands a count of the human engineer's words on size ("too much", "I asked for") for each ten pull requests.
-Under twenty pull requests a side, it is a list of examples and no result.
+A comparison of finished pull requests, four weeks before a cut and four weeks after. A reader who does not know the week notes the files that the request
+did not need, the reviewers started, and for a plan whether its first step is of use to somebody outside the work. Beside it stands a count of the human engineer's
+words on size ("I asked for") for each ten pull requests. Under twenty a side, it is a list of examples and no result.
 
 ## What no result here can show
 

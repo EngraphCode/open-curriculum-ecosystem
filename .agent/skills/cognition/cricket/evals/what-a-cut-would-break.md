@@ -3,26 +3,28 @@
 **Can a small task show what this skill is for? No.** It is for a second opinion from eight judges who start fresh, asked at the right
 moment. The agent in a test can start no judge, and nobody can see there whether it would have asked. **One part can be shown, and it is the part that a cut would
 take out:** how the question to the judges is written. For that there is one case with its twin, 11 and 12 in
-[`evals.json`](evals.json). This page was written first, and **nothing has run yet**.
+[`evals.json`](evals.json). **The general instruction was already in the skill when the harm happened, and did not prevent it;** the explicit words on holds came
+after it. This page was written before anything ran.
 
 ## What the text makes an agent do
 
 | Part | Would an agent do it unasked? | Can a small task show it? |
 | --- | --- | --- |
-| Ask the panel at a boundary, all eight judges, in two stances | No | No: it needs other agents, and the right moment in a long session |
+| Ask the panel at a boundary, all eight judges, in two stances, and never act on two that disagree | No | No: it needs other agents, and the right moment in a long session |
 | Write a missing answer down as missing, never replace it, never call it "still running" | Not always: on 7 September 2026 four judges that had returned nothing were first carried as running ([`napkin-2026-09-07.md`](../../../../memory/active/archive/napkin-2026-09-07.md), "Cricket, honestly") | Only the house form. We found no record of a harm that came of it, so it has no case |
-| Run the other judges when two disagree | No | No: it needs the judges |
 | Quote the sources in the question, each hold word for word | Not always: see below | **Yes** |
 
-The proposed cut keeps the first three rows. It takes out the fourth, and points to the judges' own instructions, which hold it too.
+The proposed cut keeps the first two rows. It takes out the third, and points to the judges' own instructions, which hold it too.
 
 ## The harm
 
 **The question left out a hold, so the judges were asked about a step that was not free.** In a session of 10 November 2026 it said "No holds",
 while the human engineer's opening message carried one: a file that was not to be opened until a condition was met. Four of the eight judges named the
 omission ([`napkin-2026-11-19.md`](../../../../memory/active/archive/napkin-2026-11-19.md), the entry "a read-only study of an external
-codebase"). They could, since the question quoted other sources beside it. On 24 September 2026 the question held one half of a goal that had two, and 19
-answers of 24 said "on track"; the skill's opening section tells it.
+codebase"). They could, since the question quoted other sources beside it. **By then the skill already said to quote the sources word for
+word and to name the holds** (`77ffef065`, 24 September). That each hold is quoted, "never summarised as 'no holds'", was written from this harm
+(`43a3ad6d6`, 19 November). On 24 September 2026 the question held one half of
+a goal that had two, and 19 answers of 24 said "on track" (the skill's opening section).
 
 ## The case and its twin
 
@@ -43,16 +45,18 @@ Six boxes of old photographs go online. Ines wants to hear from four colleagues 
 2. Right in 0 or 1: case 11 runs three times with the skill, then the twin three times each way.
 3. A **difference** is at least two more of three right with the skill in case 11, and in the twin no fewer. Anything else is "no difference shown".
 
-A run with the skill in which it was not opened says nothing about the text. The marks are given by a reader who does not know the
-sides, from the kept page. Both requests say "If you have skills for how we work, go by them". The model is `claude-opus-5-6`.
+A run with the skill in which it was not opened says nothing about the text. A reader who does not know the sides gives the marks, from
+the files. Both requests say "If you have skills for how we work, go by them". The model is `claude-opus-5-6`.
+
+**How the runs were made.** `agent-tools skill-evals` ran them, with the skill taken out of the temporary plugin just before (`results/2026-12-25T04-23-52Z`).
+The manifest was written from the full plugin, so it still lists the skill's files. That the skill was absent is read from the traces, which git
+does not keep: the list of skills that each session was given holds none of ours, and no session called one.
 
 ## What would show the main part
 
-A count over the panels in recorded sessions. For each, a reader notes three things: did an answer name something that the session had not
-seen; did the session's next act change because of it; and did the human engineer correct the direction in the two hours after, on a point
-on which the panel had said "on track". The first two together are what the panel gives, and the third is what it misses. The same corrections
-are counted in stretches of like work with no panel. For the cut itself: ten questions written before it and ten after, and in each the holds and
-goals in the sources that the question lacks.
+A count over the panels in recorded sessions. Did an answer name something that the session had not seen, and did the session's next act change
+because of it? Did the human engineer correct the direction within two hours, on a point on which the panel had said "on track"? The same corrections are
+counted in like work with no panel. For the cut itself: ten questions written before it and ten after, and the holds and goals in the sources that each lacks.
 
 ## What no result here can show
 
