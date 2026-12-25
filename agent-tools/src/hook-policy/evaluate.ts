@@ -1,5 +1,6 @@
 import { findBlockedPattern } from './blocked-patterns.js';
 import { unreadListNote } from './gh-closed-write.js';
+import { namingCheckout, unhookedMendNote } from './hooks-cannot-run.js';
 import {
   findAddedBlockedContent,
   findAddedScopedBlock,
@@ -26,7 +27,7 @@ import type {
  * @packageDocumentation
  */
 export type PolicyDecision =
-  /** A pass; `note` is what the guard says of a command it could not judge whole. */
+  /** A pass; `note` is what the guard says of a command it could not judge whole, or of a mend of the install. */
   | { readonly kind: 'allow'; readonly note?: string }
   | { readonly kind: 'deny-bash-pattern'; readonly entry: BlockedPatternEntry }
   | { readonly kind: 'deny-content-pattern'; readonly pattern: string }
@@ -55,7 +56,8 @@ export interface ResolvedContentChange {
  * matching entry wins, in policy declaration order. `hasBot` says whether the
  * clone has a bot identity, and is asked only when a `gh` write needs one;
  * `place` says where the command runs. A pass carries a note where the list of
- * closed repositories was needed and could not be read.
+ * closed repositories was needed and could not be read, and where a commit is
+ * one of what the install of the hooks is made from.
  */
 export function evaluateBashCommand(
   command: string,
@@ -65,11 +67,14 @@ export function evaluateBashCommand(
 ): PolicyDecision {
   const entry = findBlockedPattern(command, blockedPatterns, hasBot, place);
   if (entry !== null) {
-    return { kind: 'deny-bash-pattern', entry };
+    return { kind: 'deny-bash-pattern', entry: namingCheckout(entry, command, place) };
   }
   const closed = place?.closed;
-  const note = closed === undefined ? undefined : unreadListNote(command, closed);
-  return note === undefined ? { kind: 'allow' } : { kind: 'allow', note };
+  const notes = [
+    closed === undefined ? undefined : unreadListNote(command, closed),
+    unhookedMendNote(command, place),
+  ].filter((note) => note !== undefined);
+  return notes.length === 0 ? { kind: 'allow' } : { kind: 'allow', note: notes.join(' ') };
 }
 
 /**

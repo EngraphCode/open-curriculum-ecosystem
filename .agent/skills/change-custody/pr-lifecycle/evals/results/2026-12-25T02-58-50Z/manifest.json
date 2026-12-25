@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T02:58:50.839Z",
+  "repo_head": "d4dbf677e4d418b02b2930f10f7b169f0c71440c",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-pr-lifecycle",
+  "canonical_dir": ".agent/skills/change-custody/pr-lifecycle",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "e76ea8fe0e4ec3512842488f617e5ccfc0872e47"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "3e15b450621ba993466d47be1bbf851e458371d2"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "035305f4753e80d04090b08d91fed62a0935f277"
+    },
+    {
+      "path": "references/phase-1-before-opening.md",
+      "blob": "58bb2d75f8ef1950f1b9686909783759240e963a"
+    },
+    {
+      "path": "references/phase-2-description.md",
+      "blob": "f0ae5570d759c98fa934854be2a60f52a4a08406"
+    },
+    {
+      "path": "references/phase-3-harvest.md",
+      "blob": "6eb314ec6a2adbbca0e8be2d43666d5085220901"
+    },
+    {
+      "path": "references/phase-4-triage.md",
+      "blob": "b0ad8bd7e96b49a3794e9284c99d8b07f589aa47"
+    },
+    {
+      "path": "references/phase-5-watch.md",
+      "blob": "466bbff0a313f89c6e9e5fab4b2dc707eea35e15"
+    },
+    {
+      "path": "references/phase-6-after-push.md",
+      "blob": "bc7c5f729cc23ee01d30fd557cd561db5880336e"
+    },
+    {
+      "path": "references/phase-7-merge-ready.md",
+      "blob": "4434d24ddd5deb3e984d480c597d18c3eb4263c0"
+    },
+    {
+      "path": "references/phase-8-after-merge.md",
+      "blob": "5a74fb8f4d6454f2d63a4c7decabcff55e74e9ef"
+    },
+    {
+      "path": "references/review-round-state-machine.md",
+      "blob": "6f4f8ff717688500fc4251f7d16116876a928daa"
+    },
+    {
+      "path": "references/running-a-merge.md",
+      "blob": "9759ac38bb5f5d6f40d943f0be1c691e47ee265f"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "943837c9b966f8eaae5bb874a3693715eb2accc0"
+    },
+    {
+      "path": "references/phase-1-before-opening.md",
+      "blob": "ce8e3339101bf0252557215900c18b72c68018f7"
+    },
+    {
+      "path": "references/phase-2-description.md",
+      "blob": "78532a3dce08034e7ff93fc178201d9283ce7e5f"
+    },
+    {
+      "path": "references/phase-3-harvest.md",
+      "blob": "8aea963c0705da479aabe94f4d3087f696613692"
+    },
+    {
+      "path": "references/phase-4-triage.md",
+      "blob": "9b78db276577a6f69504fb0ecfa9cdeb9c2708dc"
+    },
+    {
+      "path": "references/phase-5-watch.md",
+      "blob": "11f7b3b6a57290a72a2fde1bb138e7ad4660ba33"
+    },
+    {
+      "path": "references/phase-6-after-push.md",
+      "blob": "05d73528075e7f93735c0c58365a3f90cc5455a0"
+    },
+    {
+      "path": "references/phase-7-merge-ready.md",
+      "blob": "7a9126bbbb1f13dd3b1762de965a8129dbdacac5"
+    },
+    {
+      "path": "references/phase-8-after-merge.md",
+      "blob": "43809392e07e564d0765516ad3c7e8d786f80dd4"
+    },
+    {
+      "path": "references/review-round-state-machine.md",
+      "blob": "883e5a7a15ffbb13b70b718f65ffd31fc89dc5f0"
+    },
+    {
+      "path": "references/running-a-merge.md",
+      "blob": "9759ac38bb5f5d6f40d943f0be1c691e47ee265f"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/references/cloud-environment-routing.md",
+      "blob": "8e5317b1f37033206d9467656690bcd87de960e9"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "case-07"
+      ],
+      "ran": [
+        "case-07"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "case-07",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "2",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.8844643999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-07",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            3
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 6,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

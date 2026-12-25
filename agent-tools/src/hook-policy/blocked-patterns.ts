@@ -65,8 +65,10 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * (`match: 'push-empty-source'`) or a variable that holds a deletion
  * (`match: 'push-variable-deletion'`), make a `gh` write that carries no token
  * (`match: 'gh-owner-write'`), write to a repository that the clone closes
- * (`match: 'gh-closed-write'`) or switch the branch of the clone's primary
- * checkout (`match: 'primary-branch-switch'`), the last two judged by the command's `place`.
+ * (`match: 'gh-closed-write'`), switch the branch of the clone's primary
+ * checkout (`match: 'primary-branch-switch'`), or commit or push where the hooks
+ * are not installed (`match: 'hooks-cannot-run'`), the last three judged by the
+ * command's `place`.
  *
  * Token subsequence catches reordered Git arguments such as
  * `git push origin HEAD --force` for the policy pattern `git push --force`;
@@ -118,7 +120,7 @@ function entryMatchesCommand(
   // MODE rather than one spelling of it (PR #100's rounds: `--h`, `-Rf`,
   // `-r --force`, the flag after the operand).
   // `invocation` is the same matcher under the kind name an older build does
-  // not know, so that build reads the entry in the default mode (`types.ts`).
+  // not know, so that build reads the entry in the default mode (`match-kinds.ts`).
   return entry.match === 'argv' || entry.match === 'invocation'
     ? matchesInvocation(entry, reading)
     : matchesText(entry, reading);
@@ -176,6 +178,7 @@ const UNREAD_INVOCATION_NOTE =
 const CURED_BY_ANOTHER_ROUTE: ReadonlySet<BlockedPatternEntry['match']> = new Set([
   'gh-owner-write',
   'gh-closed-write',
+  'hooks-cannot-run',
   'primary-branch-switch',
   'push-empty-source',
   'push-variable-deletion',
