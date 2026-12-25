@@ -39,7 +39,7 @@ Part of [the `checkpoint` skill](../SKILL-CANONICAL.md). Read this before you ch
 | 2026-06-07 | "Branch unpushed" and line numbers, written from memory, were false | Handoff 6e.1 |
 | 2026-06-07 | "Commit all my files" took in a peer's paused work and landed broken code | Handoff 2 |
 | 2026-06-08 | A mistyped remote name raised a false alarm of five unpushed commits | Unpushed work |
-| 2026-09-03 | Private wording stood on three tracked lines, one in the seat's own notes | Step 7 |
+| 2026-09-03 | Private wording stood on three tracked lines, one in the seat's own notes | Step 2 |
 | 2026-09-09 to 2026-09-25 | Two seats lost every process at a compaction; in others a watcher, a loop and a schedule lived on | Compaction |
 | 2026-09-13 | A records pull request pushed for each event drew five review rounds | Handoff 2 |
 | 2026-09-23, 2026-09-24 | Two seats wrapped early and had to re-arm | Never infer the end |

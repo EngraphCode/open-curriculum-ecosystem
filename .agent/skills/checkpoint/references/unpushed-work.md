@@ -1,6 +1,6 @@
 # Work that may not be pushed
 
-Read this when step 2 of [`checkpoint`](../SKILL-CANONICAL.md) shows a risk. Cure a command that fails: it is no answer. Do not use `@{u}` or `origin/main..HEAD`: both mislead.
+Cure a command that fails: it is no answer. Do not use `@{u}` or `origin/main..HEAD`: both mislead.
 
 First run `git fetch origin` and `git remote set-head origin --auto`.
 

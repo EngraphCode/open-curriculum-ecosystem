@@ -1,10 +1,10 @@
 # Session handoff
 
-Step 3 of [`checkpoint`](../SKILL.md). A file with no folder is in `.agent/memory/operational/`.
+A file with no folder is in `.agent/memory/operational/`.
 
 ## Session Shape Check
 
-You close alone unless the owner, `start-right` or live comms gave you a team duty; old claims or other agents nearby do not. **With one, or with an open conversation or escalation, read [`in-a-team.md`](in-a-team.md) now.** Before you hand over unfinished work, read `start-right`'s `writing-a-handoff-what-every-handoff-says.md`.
+You close alone unless the owner, `start-right` or live comms gave you a team duty; old claims or other agents nearby do not. **With one, or where `.agent/state/collaboration/` holds an open conversation or escalation of yours, read [`in-a-team.md`](in-a-team.md) now.** Before you hand over unfinished work, read `start-right`'s `writing-a-handoff-what-every-handoff-says.md`.
 
 ## Steps
 
@@ -14,9 +14,9 @@ You close alone unless the owner, `start-right` or live comms gave you a team du
    >
    > Not landed: `<attempted>` — `<what prevented>` — `<what is next>`
 
-   An open pull request is not landed. "What prevented" is a real limit or trade-off, with evidence and a test. Carry it into `Next safe step`.
+   An open pull request is not landed. "What prevented" is a real limit or trade-off, with evidence and how to check it. Carry it into `Next safe step`.
 2. **Refresh `repo-continuity.md`,** in the fields of `.agent/directives/continuity-practice.md`: only what is live now. Commit continuity files alone, as `chore(continuity)`, staged by path: a broad add takes in a peer's work. Push once a merge and at the end, not for each event.
-3. **Refresh each touched thread's record** as `threads/README.md` says. Before you write the next session an instruction, search the rules and skills for its subject: it will be followed.
+3. **Refresh each touched thread's record** as `threads/README.md` says. Before you write the next session an instruction, search the rules and skills for its subject.
 4. **Promote short-lived signals** worth keeping to the thread record or the field notes.
 5. **Update each plan** whose status or next step changed. **If you touched a plan's body or finished one, read [`a-plan-touched.md`](a-plan-touched.md).**
 6. **Capture.** "Nothing" is an answer only after you looked. Never shorten a lesson to fit a limit.
@@ -24,21 +24,21 @@ You close alone unless the owner, `start-right` or live comms gave you a team du
      - messages by and to you, in `.agent/state/collaboration/comms/`;
      - the platform's plans, such as `~/.claude/plans/`;
      - your platform's memory: `~/.claude/projects/<project>/memory/`, or `~/.codex/`.
-   - **6a.1. A settled lesson** goes into the skill that is open when it matters, never a new rule; one with no home yet, to `.agent/memory/active/distilled.md`, with its source.
+   - **6a.1. A settled lesson** goes into the skill, role, check or code open when it matters, never a new rule; one with no home yet, to `.agent/memory/active/distilled.md`, with its source.
    - **6a.2. Facts you verified** go where the next agent reads: the plan or thread record. Take first what subagents verified, whose context is gone; then failed approaches, and what outlives its cause.
-   - **6b. ADR and PDR candidates** go to `pending-graduations.md`, in its schema. **6b.1. An open question** that shapes later work, is not urgent and has no owner goes to `open-questions.md`.
+   - **6b. ADR and PDR candidates** go to `pending-graduations.md`, in its schema. **6b.1. An open question** that shapes later work, is not urgent and is in no plan or decision record goes to `open-questions.md`.
    - **6c. Experience is voluntary.** If something shifted and you want to, write `.agent/experience/<date>-<slug>.md`, framed as feels right to you. The letter is a separate act.
    - **6d. Entry points only point:** `CLAUDE.md`, `AGENTS.md`, `skills.md` and their like hold a heading and a line to `AGENT.md`; the last two also a line to `RULES_INDEX.md`; `AGENTS.md` also `## Code review` and the generated `CODEX_TEAM_ALERT_BOOTSTRAP` block, which its own check judges. Home anything else by `ephemeral-to-permanent-homing.md` before you remove it.
    - **6e. Check and scan.**
-     - **6e.1. Check each claim** at its source as you write it: ids, lines, versions, checks. `checkpoint` step 2 says how to read what is pushed.
-     - **6e.2. Scan for loss yourself:** "If this context ceased now, what would be lost?" Look for decisions, reasons, rejected options. Never hand this to another agent: it can check only what is written. Write each finding in the field notes, never only in chat. Before you hand over, stop a subagent that still runs, verify its work and land it.
+     - **6e.1. Check each claim** at its source as you write it: ids, lines, versions, checks.
+     - **6e.2. Scan for loss yourself:** "If this context ceased now, what would be lost?" Look for decisions, reasons, rejected options. Never hand this to another agent: it can check only what is written. Write each finding in the field notes at once, never only in chat or in a batch at the end. Fence stale text a fresh reader would misread. Before you hand over, stop a subagent that still runs, verify its work and land it.
 7. **Refresh the registers.**
    - **7a.** In `pending-graduations.md`, mark `due` what this session triggered; remove what you homed and verified.
    - **7b.** For each thread the work is on, set `last_session` to today on your row, or add it, by `threads/README.md`; then its line in `repo-continuity.md`. Work with no thread writes no row.
    - **7c. Hard gate.** <a id="hard-gate"></a> Then take the threads from `repo-continuity.md` §Active threads, not from memory, and open each touched record. Do not go on until your row shows today's date.
 8. **Close your claims** in the primary checkout's `.agent/state/collaboration/active-claims.json`: `pnpm agent-tools:collaboration-state -- claims close --active <absolute path> --claim-id <id> --summary <evidence> --platform <platform> --model <model>`. Keep only that of an open pull request another session has taken on. If you had none, say so.
 9. **Run the consolidation gate,** `graduate`'s trigger checklist. Write `due` or `not due`, with the reason, as `Deep consolidation status` in `repo-continuity.md`.
-10. **`graduate` runs now** if due and it fits this close, or if you are a Coordinator.
+10. **`graduate` runs now** if due and it fits this close, or if you are a Coordinator. Then mark it `completed`.
 11. **Read the checks** in the hooks' output and on the pull request. Never run them by hand beside those.
     - **Green:** all have ended, with no error or warning.
     - **Pending:** one still runs. Never call it green. You may close if you name it and who reads it.
