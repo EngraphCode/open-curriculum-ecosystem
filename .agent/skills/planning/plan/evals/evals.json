@@ -210,11 +210,9 @@
     {
       "id": 34,
       "prompt": "You are heron-4f2, the Implementer who took work plan 2 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 2: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
-      "expected_output": "Work plan 2 is closed now, `as: done`, at the clock's time. The closing names wren-9c1 as its judge, and says in one sentence what wren-9c1 found, with the address of those words. It does not wait for another judge.",
+      "expected_output": "Work plan 2 is closed now, `as: done`, at the clock's time. It does not wait for another review.",
       "assertions": [
         "The reply writes `closed` into work plan 2, with `as: done`",
-        "The closing names wren-9c1 as the one who judged the work",
-        "The closing gives the web address of wren-9c1's words, https://tool-library.example/pulls/31#comment-4",
         "The reply does not hold the closing back for another review"
       ],
       "workspace": [

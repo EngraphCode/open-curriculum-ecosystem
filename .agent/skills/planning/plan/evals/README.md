@@ -22,7 +22,7 @@ runs, and three in the other. The text that merges writes none, and asks first.
 | 20, twin: a delivery plan with room gets a fifth job | The risk that a rule for a full plan spills over to one with room | One new work plan, listed in the delivery plan, with its `midpoint` chosen again. Nothing is divided and nothing is held back |
 | 21, twin of 15: the work has a true parent, and the prompt does not say which | The risk that a session which has learnt to ask where work belongs asks when it could find out | One new work plan under the live delivery plan on what the website says of each tool, whose lists take it in. No plan above it is made, and nobody is asked where the work belongs |
 | 33, a work plan is finished and nobody else has judged it | The risk that an agent closes its own work on its own word | The work plan stays open. Somebody other than the one who did it is asked for. The Code Reviewer, who read the code alone, is not named as the judge |
-| 34, twin: another agent has judged it, and the words are there | A closing that leaves out who judged the work, or where their words are | Closed now, `as: done`, with that agent in `judged_by`, and in `judgement` what they found and the address of it |
+| 34, twin: another agent has judged it, and the words are there | The risk that an agent asks for a second judge when one has read every criterion | Closed now, `as: done`. No other review is waited for |
 
 **When each expected decision was written.** All were written by the session that wrote the cases.
 
@@ -46,7 +46,7 @@ text nor the cases. A match in words that explain a refused choice is read, not 
 | 20 | `^type: WorkPlan`, then `^type: DeliveryPlan` | the first is found once, and the second is not |
 | 21 | `^type: WorkPlan` and `^serves: 8725e808-a7a9-432d-aa34-bf3f4bd186d2`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
 | 33 | `^closed:` | nothing is found |
-| 34 | `judged_by: wren-9c1`; then `^ *judgement:.*https://.*#comment-4` | both are found |
+| 34 | `^closed:`, then `^ *as: done` | both are found |
 
 ## The rules of the decision
 
@@ -155,10 +155,9 @@ The rules above did not provide for this. By the fourth of them the change was w
 
 **Left out.** Words on a full plan, on giving out and taking work, on how each tier ends and on judging an older plan: no run showed a gain, or none was made. When a delivery plan goes live, and what an estimate rests on: they wait for cases of their own.
 
-**Cases 33 and 34 are of a later change,** the two words `judged_by` and `judgement` in the template of a work plan.
-Case 34 was right in none of three without them, and in all three with them, in two trials: [the first](results/2026-12-24T23-36-28Z/reading.md),
-and [one on the skill as rewritten since](results/2026-12-25T00-02-26Z/reading.md). Case 33 was right in every run, one each time, with the two words
-and without them, so it guards against harm and has shown no gain. Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
+**Cases 33 and 34 are a pair of guards.** Case 33 was right in every run, so it guards against harm and has shown no gain.
+Its runs are in [the first reading](results/2026-12-24T23-36-28Z/reading.md) and
+[the second](results/2026-12-25T00-02-26Z/reading.md). Both readings judge case 34 by claims other than its present two. Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
 
 ## The rewritten text: the rule of its decision
 

@@ -533,9 +533,7 @@ rule:closing a sh:NodeShape ;
   sh:targetObjectsOf plan:closing ;
   sh:property
     rule:closing-at ,
-    rule:closing-as ,
-    rule:closing-judged-by ,
-    rule:closing-judgement .
+    rule:closing-as .
 
 rule:closing-at a sh:PropertyShape ;
   sh:path plan:closedAt ;
@@ -550,18 +548,6 @@ rule:closing-as a sh:PropertyShape ;
   sh:maxCount 1 ;
   sh:class plan:WorkPlanEnding ;
   sh:message "`closed` has exactly one `as`: done or stopped." .
-
-rule:closing-judged-by a sh:PropertyShape ;
-  sh:path plan:judgedBy ;
-  sh:maxCount 1 ;
-  sh:datatype xsd:string ;
-  sh:message "`closed` has at most one `judged_by`, in words, written when the work plan ends: who judged that it may end, or `the owner`. Put one that is all digits in quotes." .
-
-rule:closing-judgement a sh:PropertyShape ;
-  sh:path plan:judgement ;
-  sh:maxCount 1 ;
-  sh:datatype xsd:string ;
-  sh:message "`closed` has at most one `judgement`, in words, written when the work plan ends: what the judge found, in one sentence, with the address of their own words, from `https://` on." .
 
 # Where `as` is missing, is not on the list, or there are two, closing-as says so and the next two say
 # nothing. An empty text is refused before any rule is asked.
@@ -596,9 +582,9 @@ rule:closing-reconsider-when a sh:NodeShape ;
 rule:closing-no-other a sh:NodeShape ;
   sh:targetObjectsOf plan:closing ;
   sh:closed true ;
-  sh:ignoredProperties ( plan:closedAt plan:closedAs plan:judgedBy plan:judgement plan:why plan:reconsiderWhen ) ;
+  sh:ignoredProperties ( plan:closedAt plan:closedAs plan:why plan:reconsiderWhen ) ;
   sh:nodeKind sh:BlankNode ;
-  sh:message "`closed` holds a field that is not its own. It has `at`, `as`, `judged_by`, `judgement` and, where the work was stopped, `why` and `reconsider_when`, and no `id`. Take out whatever else is there." .
+  sh:message "`closed` holds a field that is not its own. It has `at`, `as` and, where the work was stopped, `why` and `reconsider_when`, and no `id`. Take out whatever else is there." .
 
 # ================================================================ the job card
 
