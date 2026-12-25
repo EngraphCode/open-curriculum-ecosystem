@@ -22,7 +22,7 @@ amended, or a skill is written or amended.
      and other tools?
    - A dated record of what happened in one checkout is no guidance, and stays as written.
    - The home gives the owner's words as the owner's, and a seat's reading as a reading or not at all. It says so when
-     the words were given in another repository. A home says no more than its source does.
+     the words were given in another repository. A home says no more than its sources, taken together, support.
 
    **Inputs:**
    - `.agent/memory/active/distilled.md` and `.agent/memory/active/field-notes.md`.
@@ -60,8 +60,8 @@ amended, or a skill is written or amended.
    - **Not yet stable:** leave it for further validation.
 
    "Stable and useful enough to place" is the bar. Pressure on the target file never defers a graduation. The homes are
-   in [`ephemeral-to-permanent-homing.md`](../../../../.agent/memory/operational/ephemeral-to-permanent-homing.md), and beside
-   them:
+   in [`ephemeral-to-permanent-homing.md`](../../../../.agent/memory/operational/ephemeral-to-permanent-homing.md). Where that
+   table names a rule file, it means a rule that already stands. Beside them:
    - tooling goes to `docs/engineering/build-system.md` or its equivalent;
    - a principle of the Practice itself goes to a PDR, or to `practice.md` §Meta-Principles when it is intrinsic to the
      Practice's structure;

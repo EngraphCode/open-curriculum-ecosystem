@@ -41,13 +41,13 @@ Findings are informational unless the state is malformed. `<path>` is the absolu
 4. **Recent closures:** report each with its kind. `explicit` is a session's own; `owner_forced` cites the owner's
    direction as evidence.
 5. **Conversations,** `.agent/state/collaboration/conversations/*.json`, ages by script. Report each thread. An open one
-   whose latest entry is more than 7 days old is stale: put it to the owner, as no blocker. A `decision_request` with no
-   later `decision` or `resolution` is an unresolved decision.
-6. **Sidebars,** by `sidebar_id`: stale when the latest entry is no `sidebar_resolution` and the latest request's
-   `expires_at` has passed. The owner reviews it; never close it yourself.
-7. **Joint decisions,** by `joint_decision_id`: overdue with no acknowledgement after `ack_due_at`; malformed when
-   `complete` without evidence, or when a `role_handoff` lacks `handoff_to`, or lacks both evidence and `next_action`.
-   An unacknowledged proposal is no settled commitment.
+   whose latest entry is more than 7 days old is stale: put it to the owner, as no blocker. In open conversations only: a
+   `decision_request` with no later `decision` or `resolution` is an unresolved decision.
+6. **Sidebars,** in open conversations only, by `sidebar_id`: stale when the latest entry is no `sidebar_resolution` and
+   the latest request's `expires_at` has passed. The owner reviews it; never close it yourself.
+7. **Joint decisions,** in open conversations only, by `joint_decision_id`: overdue with no acknowledgement after
+   `ack_due_at`; malformed when `complete` without evidence, or when a `role_handoff` lacks `handoff_to`, or lacks both
+   evidence and `next_action`. An unacknowledged proposal is no settled commitment.
 8. **Escalations,** `.agent/state/collaboration/escalations/*.json`: each cites `conversation_id` and
    `originating_entry_id`; a closed one also cites `resolution_conversation_entry_id`, and that entry is the decision.
    The escalation file is only the live case.

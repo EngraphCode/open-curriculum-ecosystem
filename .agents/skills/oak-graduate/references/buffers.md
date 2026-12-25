@@ -37,10 +37,12 @@ These are your reasoning. Write no ledger, note or report of them: the commit an
 ## Pre-Archive Verification Gate
 
 **Before any act that moves, renames, archives, parks, supersedes or replaces a buffer source, or takes an entry out of
-it, read the permanent home and confirm that the substance is there, whole.** A mark that says "moved" or "homed" is a
-claim, and not a proof.
+it as `graduated` or `duplicate`, read the permanent home and confirm that the substance is there, whole.** A mark that
+says "moved" or "homed" is a claim, and not a proof. A rejected entry or a withdrawn question leaves with its reason in
+the commit message.
 
-- An entry leaves its buffer in the pull request that carries its home, or after that one has merged. Never before.
+- An entry that has a home leaves its buffer in the pull request that carries the home, or after that one has merged.
+  Never before.
 - The act conserves knowledge. Never call it a way to make a fitness check pass.
 
 ## A buffer too large for one sitting
@@ -51,7 +53,8 @@ claim, and not a proof.
    another buffer file), with **one row for each bullet**, so that a bullet with no verdict shows. A row holds the
    lesson, the verdict, and the home or the reason.
 2. Write the lessons while extracting, and the verdicts when placing: homed, superseded, tracked (it lives in code or a
-   plan), released (the state of its day), unhomed, private (the owner's), check.
+   plan), released (the state of its day), unhomed, private (the owner's), check. These lead to one of the dispositions
+   above, and are none themselves.
 3. Test every "unhomed" by a search at the default branch over all of `.agent` and `docs`, less the buffers, archives,
    state, experience, reports and research. Search for short distinctive terms, since phrases wrap and are paraphrased,
    with a term first that you know is there. Then read the likely homes before the verdict stands.
