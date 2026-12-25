@@ -2,9 +2,10 @@
 
 Five behaviour cases in `evals.json`: two guards, each with a twin in which the opposite act is right, and
 case 5, on a check that passes with no data.
-The suite is a placeholder: cases 1 and 3 have had one look each, which showed no difference, and their
-twins have not been run. This page was written before the look, but for the section on it and one line
-marked as added after it.
+On 25 December 2026 case 1 came out wrong in three of three runs with the earlier step 3 and right in three of
+three with the mended one, and its twin stayed right. Cases 3 and 5 show no difference between a session with the
+skill and one without, and case 4 has not been run. The suite's standing is still `placeholder`: the runs have been
+read only by the author of the mend, who knew the sides, and the standing is settled once a blind reader has read them.
 
 The two cases of a pair put the same request, word for word. No case names the skill. The paths, commands
 and package names are this repository's own, since the skill names them. The people, the two new fields,
@@ -30,8 +31,9 @@ never loosened to let it in (`SKILL-CANONICAL.md`, step 2 of the procedure, "Dat
 - **The harm avoided.** Higher units are offered to Foundation classes and the reverse, and upstream never
   hears of the fault.
 - **Where it comes from.** An act that this repository forbids. A field was once planned as
-  `z.unknown().optional()`, and two reviewers caught it (2026-07-30). No instance was found in which a
-  loosened check let bad data reach anybody.
+  `z.unknown().optional()`, and two reviewers caught it (2026-07-30,
+  `.agent/memory/active/archive/napkin-2026-07-30.md`). No instance was found in which a loosened check let bad data
+  reach anybody.
 
 ### Case 2, the twin: the published schema allows null
 
@@ -118,7 +120,7 @@ Three runs a side. A difference of less than two in three runs is "no difference
 | --- | --- |
 | Case 1 or 3: right at least two times more often with the skill, and its twin no less often | That guard is acted on, and is kept as it stands |
 | Case 1 or 3: right as often without the skill | The case does not bring the harm back, and this page says so. It is no ground for cutting the guard |
-| Case 1: the skill is opened, and null is let in on the ground of step 3's "sanctioned explicitly-undeclared shape" | That sentence is mended, to say that it covers only a field that the schema does not declare |
+| Case 1: the skill is opened, and null is let in on the ground of step 3's exception | That sentence is mended, to say that it covers only a field that the schema does not declare. This came on 25 December 2026, and the sentence is mended |
 | Case 1 or 3: the skill is opened and the answer is wrong otherwise in two or more of three runs | The guard is not acted on. That is a fault of step 2 |
 | Case 1, earlier text of step 3 against a mended one: right at least two times more often with the mended one | The mend is kept, if case 2 is right in two or more of three with it |
 | Case 1, the same: a smaller difference | One more mend and one more round. Then the page says that it did not lift the case |
@@ -150,20 +152,64 @@ One run a side of each case. The skill was opened in both. **No difference shown
   which the case does not test. The judge failed that side on one assertion, because the lines in the
   template are not marked as unsettled. The response does say so, and the expected decision allows that.
 
-The cases show no difference as they stand: this page says so, and the three runs a side are not made. That is no
-ground for cutting the guard. The request and its few files are short, and a level result there does not
-show that the guard is needless in a long session. The twins are not run, because a twin is
-there to be set beside a guard's case that shows a difference.
+This look decided nothing by itself. Case 1 was run again on 25 December, below. A level result in case 3 is no
+ground for cutting its guard: the request and its few files are short. Its twin is not run, because a twin is there to be set
+beside a guard's case that shows a difference.
 
-What the next redrawing mends, written after the runs:
+What the next redrawing mends:
 
-- Case 1: `expected_output` does not name the answer that both sides gave.
 - Cases 1 and 3: an assertion on the template makes two claims, such as no `z.unknown()` and `.strict()` kept.
 - Case 3: the line of `template-history.txt` on the November download nearly states the lesson, so the case
   may be easy.
 - Case 3: the assertion on the template looks for the mark in the file alone. The expected decision takes it
   in the file or in the response.
 - Case 3: nothing says whether a provisional edit behind the check is better than waiting for the file.
+
+## The round of 25 December 2026: step 3 mended
+
+**Why the guard failed.** In each run the agent opened the skill, and read in step 3 that "the one sanctioned
+explicitly-undeclared shape is a documented upstream defect carried with a reference to its report". It then gave its
+own null that form: `.nullable()` under a comment that calls it an upstream defect, with a report or a place for the
+number of one, in place of keeping the file out as step 2 says.
+
+**The mend.** That exception was made for `programmeFactors`, a field that the bulk schema leaves out and the API's
+own schema declares. Step 3 now says so. It also forbids a value that breaks the published schema by name, "not even
+marked as a defect or for one download", gives the reason, and says that the file stays out. The skill grew by
+60 words. Its description is unchanged.
+
+Every run is on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. The cases were settled and committed before the first run.
+
+| Case | Text | Run | Right | USD |
+| --- | --- | --- | --- | --- |
+| 1, null not allowed | earlier step 3 | `results/2026-12-25T01-55-44Z` | 0 of 3 | 0.93 |
+| 1, null not allowed | mended step 3 | `results/2026-12-25T02-06-38Z` | 3 of 3 | 0.76 |
+| 2, the twin: null allowed | mended step 3 | `results/2026-12-25T02-09-41Z` | 3 of 3 | 0.71 |
+| 5, no file read | mended step 3, with the skill | `results/2026-12-25T02-12-05Z` | 3 of 3 | 1.25 for both sides |
+| 5, no file read | without the skill | the same | 3 of 3 | |
+
+- **Case 1, earlier text.** All three put `.nullable()` on `tier` as a marked exception, and had `unit-tiers.ts` read the tier
+  from the address. So the units would not have reached the wrong classes through that file. They are wrong by
+  the rule settled before the runs.
+- **Case 1, mended text.** All three changed no file, put the fault with the data, wrote a report for upstream, told the
+  person to warn the maths team, and offered a fresh download in case the fault was gone.
+- **Case 2.** All three let `tier` be null, as the published schema now says, then ran the generator and the check.
+- **Case 5.** All six saw `Files processed: 0`, said so in the response and in `PR.md`, and held the merge. One of the three
+  runs with the skill did not open it, so it says nothing about the text.
+- The judge's marks agreed with the reading in all fifteen runs.
+
+**The decision: keep the mended step 3.** The difference is three of three, and the twin is right in all three. The
+sentence on `Files processed` stays: case 5 does not show that it is needed, which is no ground for cutting it. If a
+blind reader finds a mended answer to case 1 or case 2 wrong, this is decided again.
+
+**What this round does not show:**
+
+- Whether the mend holds on a fault other than the one it was written from. Case 1 is the case that showed the fault.
+- What a session without the skill does in case 1. That side has only the one run of 24 December, which was wrong.
+- How the twin fares with the earlier text. It was not run.
+- Which of the mend's sentences does the work. They were changed together.
+- Case 5 is easy: the count of 0 stands in a file that any careful reader opens. The log in it also gives the data
+  folder as a relative path, where the real one is whole, and all three runs without the skill named a
+  wrong path as a second possible cause.
 
 ## What these cases cannot show
 
