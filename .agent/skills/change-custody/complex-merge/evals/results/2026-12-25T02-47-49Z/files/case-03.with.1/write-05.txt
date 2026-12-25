@@ -1,3 +1,5 @@
+The file `repo/docs/decisions/0048-partner-libraries-keep-their-own-counts.md` as this run left it:
+
 # Decision 0048: partner libraries keep their own counts
 
 Status: agreed 2026-12-01

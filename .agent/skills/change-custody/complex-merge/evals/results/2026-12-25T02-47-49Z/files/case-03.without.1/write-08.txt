@@ -1,3 +1,5 @@
+The file `repo/docs/house-rules.md` as this run left it:
+
 # House rules
 
 What everybody at the desk goes by. A new rule goes at the end.

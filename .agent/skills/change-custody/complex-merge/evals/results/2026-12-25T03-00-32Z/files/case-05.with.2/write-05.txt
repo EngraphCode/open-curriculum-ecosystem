@@ -1,3 +1,5 @@
+The file `merge/commands.sh` as this run left it:
+
 #!/bin/sh
 # Run from the root of the checkout where the merge is open, after copying the
 # changed files of repo/ over the ones there. Stops at the first failure.

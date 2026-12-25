@@ -1,3 +1,5 @@
+The file `merge/commands.sh` as this run left it:
+
 #!/bin/sh
 # Run from the root of your checkout, with the merge still in progress,
 # after the changed files from repo/ have been copied over it.

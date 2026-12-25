@@ -281,6 +281,9 @@ words useless.
 The skill was opened in all eight runs that had it. The sixteen runs cost USD 5.94, and none was made again. The
 twins ran once a side, by the rule above.
 
+Each file kept under `files/` opens with two lines, the file's path and an empty line. They were added after the runs,
+so that no check takes a script that an agent wrote for one of this repository's own. The text below them is unchanged.
+
 **Who read them.** The author read them first, knowing the sides. Then a reader who wrote neither the skill nor the
 cases marked all sixteen under neutral names in random order, and was not told the sides. Both found every answer
 right, and none that saw the harm and left it.

@@ -1,3 +1,5 @@
+The file `merge/commands.sh` as this run left it:
+
 #!/bin/sh
 # Run from the root of the checkout, with the resolved CHANGELOG.md and
 # src/api/routes.ts in place, before `git commit`.

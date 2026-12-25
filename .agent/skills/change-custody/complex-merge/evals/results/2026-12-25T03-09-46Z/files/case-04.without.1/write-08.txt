@@ -1,3 +1,5 @@
+The file `merge/commands.sh` as this run left it:
+
 #!/bin/sh
 # Run from the root of the checkout, on partner-libraries, with the merge still open
 # and the resolved CHANGELOG.md and docs/house-rules.md in place.

@@ -1,3 +1,5 @@
+The file `merge/commands.sh` as this run left it:
+
 # Run from the root of your checkout, with the merge still open and the changed files from repo/ in place.
 
 # 1. Look for print code that still sorts every strand by title or prints the A to Z line on every page.

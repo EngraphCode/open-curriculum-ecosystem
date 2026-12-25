@@ -1,3 +1,5 @@
+The file `repo/src/partners/counts.ts` as this run left it:
+
 import type { Partner } from './directory.js';
 
 export interface PartnerCount {

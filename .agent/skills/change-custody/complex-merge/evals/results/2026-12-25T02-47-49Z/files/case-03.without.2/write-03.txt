@@ -1,3 +1,5 @@
+The file `repo/src/drying/limits.ts` as this run left it:
+
 /**
  * The most moisture, in per cent of weight, that a kind may hold when it is counted in.
  * Why it is dried first: decision 0047.

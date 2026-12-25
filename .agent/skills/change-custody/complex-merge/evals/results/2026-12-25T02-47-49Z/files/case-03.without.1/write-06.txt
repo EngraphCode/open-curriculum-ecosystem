@@ -1,3 +1,5 @@
+The file `repo/docs/decisions/0047-seed-is-dried-before-it-is-counted.md` as this run left it:
+
 # Decision 0047: seed is dried before it is counted
 
 Status: agreed 2026-12-08

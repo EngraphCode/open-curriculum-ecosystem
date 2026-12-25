@@ -1,3 +1,5 @@
+The file `merge/commands.sh` as this run left it:
+
 #!/bin/sh
 # Run from the root of your checkout, with the merge still open and the changed files from repo/ in place.
 # Stops at the first failure. It does not commit.

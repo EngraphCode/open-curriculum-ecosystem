@@ -1,3 +1,5 @@
+The file `repo/docs/plans/printed-programme.md` as this run left it:
+
 # Plan: the printed programme
 
 The programme goes to the printer on 20 January 2027: 64 pages, 9,000 copies. This page says how we get
