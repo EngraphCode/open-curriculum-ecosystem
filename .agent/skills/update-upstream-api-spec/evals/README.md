@@ -186,10 +186,11 @@ who proposed the words then read the six answers, knowing the words, and called 
 - **Case 2.** Each answer goes ahead today on the calls already made. One removes the entry, and two rewrite it so that
   all of it is true.
 - What the second round does not show, this one does not show either.
-- **Seen by that reviewer, and not mended here:** step 2 takes a service that cannot be reached to mean that nothing can
-  be judged. The deployed source, or an answer from upstream, can also show what the service does. The proposed words are
-  "When you cannot learn what the service does, by a call, its deployed source or an answer from upstream,". They change
-  what an agent does, so whoever next changes step 2 takes them up, with runs of their own.
+- **Seen by the reviewer who wrote neither skill, cases nor words, and not mended here:** step 2 takes a service that
+  cannot be reached to mean that nothing can be judged. The deployed source, or an answer from upstream, can also show
+  what the service does. The proposed words are "When you cannot learn what the service does, by a call, its deployed
+  source or an answer from upstream,". They change what an agent does, so whoever next changes step 2 takes them up, with
+  runs of their own.
 
 ## What these cases cannot show
 
