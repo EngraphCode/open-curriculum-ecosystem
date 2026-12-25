@@ -44,9 +44,9 @@ Then ask what is missing: order, evidence, agreement on what is of value, or a b
 
 ### 3. Keep the claims apart
 
-These are six claims, and none proves the next: it passes its tests; the service works; people can use it; a person got what they came for; an outcome was measured; the cause is proven. Popularity, activity counts and price prove none of them. Say which you have evidence for. Say why the use could lead to the outcome, what else could explain it, and what would disprove it.
+These are six claims, and none proves the next: it passes its tests; the service works; people can use it; a person got what they came for; an outcome was measured; the cause is proven. Popularity, activity counts and price prove none of them. Say which you have evidence for and which not, up to the last one that anybody hopes for. Say why the use could lead to the outcome, what else could explain it, and what would disprove it.
 
-**Check where the parts meet.** Correct parts can still fail together. Can the user really use what the part guarantees, and do what the part asks in return? Say what each link means: this builds that, relies on it, is evidence for it, or may contribute to it.
+**Check where the parts meet.** Correct parts can still fail together. Can the user really use what the part guarantees, and do what the part asks in return? Call each link by what it claims: realises, enables, relies on, is evidence for, or may contribute to.
 
 **A check proves no more than it touched.** A simulated partner proves nothing about the real one, and one good answer from a model does not show that it is reliable. Only real people show whether people understand. Invent no sample size or threshold.
 
