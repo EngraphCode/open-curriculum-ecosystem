@@ -9,7 +9,7 @@ The job **connect** of the [`specification`](../SKILL.md) skill. Two things that
 3. **Hold each assumption against the guarantee that it rests on, in the setting they share.** "A trusts B and B trusts A" is no ground: something outside the circle has to hold first.
 4. **Look at what appears only when they are joined:** a retry that acts twice; order, and things that happen at once; a limit or a delay that both share; a half-finished or cancelled step; versions that never met; a permission passed on too far; one cause that stops both; recovery. Checks of two at a time miss a circle of three.
 5. **Look at what crosses:**
-   - **Meaning:** what must be kept, what loss is allowed, what is refused.
+   - **Meaning, identity and units:** what must be kept, what loss is allowed, what is refused.
    - **Power:** who gave it, to whom, for what, until when, how it is taken back, and where that is enforced.
    - **Work for people:** a receiver who has accepted it and has room for it, and a way to reach them that works. "Sent" is not "received", and "received" is not "done".
    - **Evidence:** the exact claim that it supports. Two reports from one source are one piece of evidence.
