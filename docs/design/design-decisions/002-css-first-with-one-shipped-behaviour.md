@@ -19,12 +19,14 @@ edges:
 
 ## Context
 
-Design systems commonly ship JavaScript-heavy component runtimes. This
-system's consumers include server-rendered HTML surfaces
-([ADR-217](../../architecture/architectural-decisions/217-server-rendered-html-in-the-mcp-app.md))
-where a scripting dependency would be a structural mismatch, and the
-reference source's styled-components runtime is exactly the coupling being
-avoided (DDR-006).
+Design systems commonly ship JavaScript-heavy component runtimes. When this
+was decided, the system's consumers included HTML pages that the MCP app
+rendered on its server
+([ADR-217](../../architecture/architectural-decisions/217-server-rendered-html-in-the-mcp-app.md)),
+where a scripting dependency would have been a structural mismatch. Those
+pages were taken out of the app on 20 August 2026. The other reason still
+holds: the reference source's styled-components runtime is exactly the
+coupling being avoided (DDR-006).
 
 ## Decision
 
