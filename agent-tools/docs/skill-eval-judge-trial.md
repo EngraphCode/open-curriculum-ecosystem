@@ -31,6 +31,13 @@ A false fail is a claim that the answer meets and the judge fails. A false pass 
 An answer counts as a false fail when it meets all its claims and one is failed, and as a false pass when it misses a
 claim and all are passed. The change meets the rule in both halves.
 
+Most of the gain is in one skill. On the 18 answers of `planning/plan`, some of them chosen because the earlier judge
+had failed them, false fails went from 19 of 45 to 0 of 45. On the other five skills they went from 4 of 43 to 2 of 43,
+too few for the rule to show a mend there, and false passes from 3 of 31 to 0 of 31.
+
+Answers A08 and B09 were first shown to the reader under the claims of a twin case, and were marked again under their
+own. Answer A26 was graded by the present judge in a later run than the rest of half A.
+
 ## What was ruled out
 
 These were tried on half A with the earlier judge, and none did as well as the other model:
@@ -41,7 +48,8 @@ These were tried on half A with the earlier judge, and none did as well as the o
 | Other words: what is not done, or is given in other words, need not be said | 7 of 49             | 1 of 19              |
 | Both                                                                        | 7 of 49             | 3 of 19              |
 
-The request alone does not meet the rule. The other words do, with more false fails than the model has.
+The request alone does not meet the rule. The other words do, alone and together with the request, with more false fails
+than the model has.
 
 "The reply" in a claim, beside "the final response" in the rubric, is not the cause: in the round that raised the
 question all 11 failed claims speak of the reply, and so do 22 of the 25 that passed.
@@ -53,17 +61,18 @@ question all 11 failed claims speak of the reply, and so do 22 of the 25 that pa
 - **The judge still errs.** Its two false fails (A22, claim 4, and B01, claim 1) were failed in their own rounds too,
   and all three votes agreed each time. In none of its 125 marks here did its votes differ, so a second run of it is no
   second opinion.
-- **Old marks do not compare with new ones,** since the judge is another. A kept mark names its judge in the manifest of
-  its run, under `runner.judge_model`; "the runner default" there means that no judge was named.
+- **Marks of another judge do not compare with new ones.** A kept mark names its judge in the manifest of its run, under
+  `runner.judge_model`; "the runner default" there means that no judge was named. A round that names `claude-sonnet-5-6`
+  had the present judge.
 - **The expected outcome** has a judge of its own, which the blind reader did not mark. On half A, against the older
   readings, the new judge made no error in 25 answers, and the earlier one passed 1 of 11 wrong ones. On half B it was
   not graded.
 
 ## What it costs
 
-In kept rounds a judgement cost 0.0009 dollars with the earlier judge, and 0.010 to 0.015 with the present one. At
-3.4 judgements a run, as in the round of 15, that adds 3 to 5 cents to a run of about 36 cents. In this trial both judges
-cost three to four times as much for a judgement as in kept rounds, and the cause was not found.
+In kept rounds a judgement cost 0.0009 dollars with the earlier judge, and 0.010 to 0.022 with the present one. At
+3.4 judgements a run, as in the round of 15, that adds 3 to 7 cents to a run of about 36 cents. In this trial both judges
+cost on average three to four times as much for a judgement as in kept rounds, and the cause was not found.
 
 The whole trial cost 7.69 dollars. On half A the runs went over their agreed limit of 5 dollars by 0.33, because the
 runner reads its ceiling only before it starts a case; `grade.py` now sends four answers at a time and adds up between.

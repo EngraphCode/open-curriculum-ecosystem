@@ -4,7 +4,7 @@ A stand-in for the API on 127.0.0.1 keeps the body of each request and nothing o
 the session under test with a kept answer, and each judge with PASS. The runner is given a made-up key and
 an empty configuration folder, so no sign-in is used and nothing leaves this computer.
 
-usage: probe.py <empty work folder> <kept answer .md> <criterion .txt>
+usage: python3 show_judge_text.py <empty work folder> <kept answer .md> <criterion .txt>
 """
 import json, os, subprocess, sys, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

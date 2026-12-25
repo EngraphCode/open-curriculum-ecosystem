@@ -758,7 +758,7 @@ grader, the assertion is not recorded)`.
 
 The judge is the model that `JUDGE_MODEL` in `src/skill-evals/args.ts` names, unless `--judge-model` names another; the
 manifest records which (`runner.judge_model`). It was measured against a reader's marks on kept answers, beside the lighter judge used before it, which
-failed about a quarter of the claims that an answer met: [the trial](docs/skill-eval-judge-trial.md). So a result whose
+failed 23 of the 88 claims that an answer met, 19 of them in one skill: [the trial](docs/skill-eval-judge-trial.md). So a result whose
 manifest says `the runner default`, or names another judge, does not compare with a new one, and its failed claims are
 no evidence until somebody reads the answers. The measured judge errs too: a person still reads the answers that
 decide something. Trigger results have no judge, so none of this applies to them.
