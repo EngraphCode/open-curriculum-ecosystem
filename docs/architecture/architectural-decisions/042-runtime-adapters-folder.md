@@ -1,6 +1,12 @@
 # ADR-042: Adopt `packages/runtime-adapters/` for runtime integrations
 
-Status: Accepted
+> **Superseded in part**, 25 December 2026. The folder `packages/runtime-adapters/` no
+> longer holds as the home for platform code:
+> [ADR-041](041-workspace-structure-option-a.md) took its place, and adapters go in
+> `packages/libs/`. One part still holds: adapter implementations are kept apart from the
+> core contracts.
+
+Status: Superseded in part by [ADR-041](041-workspace-structure-option-a.md)
 
 ## Context
 

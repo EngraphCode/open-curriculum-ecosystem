@@ -11,7 +11,8 @@ feedback to no action unless action is critically determined as
 worthwhile" — with the explicit constraint that auto-merge is not the
 answer, because "that just ignores feedback"; and, on sufficiency, the
 PR skill must correct its own loops without out-of-band skill pokes;
-amended 2026-09-07, 2026-09-26, 2026-10-01 and 2026-10-24 — see Amendment Log).
+amended 2026-09-07, 2026-09-26, 2026-10-01, 2026-10-24 and 2026-12-25 — see
+Amendment Log).
 **Date**: 2026-08-31
 
 ## Context
@@ -98,9 +99,10 @@ scope widens by dated amendment, never by improvisation.
    verified finding is **routing to a named home** or **rejection with
    rationale** — never a cure-push. A routing disposition is valid only
    when the home takes a **durable write that its consuming step
-   reads**: a finding routed to a plan's pickup lands a ledger line in
-   the plan artefact itself (batched into the next settlement push, at
-   zero marginal push cost) or in the plan's linked ticket; a finding
+   reads**: a finding routed to a plan is written in the plan that will
+   do the work, or in the ledger of an older plan that still has one
+   (batched into the next settlement push, at zero marginal push cost),
+   or in that plan's linked ticket; a finding
    routed to a ticket lands the ticket. A resolved PR thread or a
    session's working notes is never the sole carrier. A cure in the PR
    lands only over the worthiness bar (clause 2).
@@ -394,3 +396,14 @@ exhaustion exactly as before. The instance, 24 October: a coordination pull
 request with two settlement rounds spent (its opening head and a hand-resolved
 merge of the default branch, which the sync exemption could not cover), the
 refused push carrying the comms-log render-at-write cure.
+
+### 2026-12-25 — a routed finding goes into the plan that will do the work
+
+Decision 1 sent such a finding to a ledger line in the plan. In a host with a planning
+ontology a plan has no ledger: the finding is written in the plan that will do it, as
+work, or as an issue with the role that will judge it, or in that plan's linked ticket.
+An older plan keeps its `## Review dispositions` section until it ends. Where another
+clause, the falsifier or "Consequences" speaks of a plan's ledger, a ledger write or a
+plan's `## Review dispositions` section, read this place where the plan has no ledger.
+Every finding is still checked, answered and settled as before, and the bar for a cure
+and the number of pushes do not change.

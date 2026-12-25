@@ -124,8 +124,8 @@ failure scenario or its verified absence. Truth-verification and cure-placement 
 separate questions (amended 2026-08-31 with PDR-140): the compensating-layer ban governs
 the first — a finding is never refuted by assuming a downstream layer catches it; a
 downstream verification point is a valid cure-placement HOME only when the verifying
-property is cited from the artefact's own acceptance criteria or disposition ledger,
-quoted in the disposition — a verified property, never an assumed one. The test
+property is cited from the artefact's own acceptance criteria, or from the ledger of an
+older plan that still has one, and quoted in the disposition — a verified property, never an assumed one. The test
 discriminates in both
 directions: the estate errs both by over-curing style findings (each
 cure-push mints a fresh review round) and by under-curing real ones behind

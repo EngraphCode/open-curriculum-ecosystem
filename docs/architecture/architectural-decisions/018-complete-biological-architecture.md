@@ -1,8 +1,14 @@
 # ADR-018: Complete Biological Architecture
 
+> **Superseded in part**, 25 December 2026. The biological levels, from substrate to
+> ecosystem, and the folders named after them no longer hold:
+> [ADR-041](041-workspace-structure-option-a.md) took their place. Three parts still
+> hold: a module has a clear boundary, its `index.ts`; the smallest functions are pure;
+> and each application has its own workspace, and none imports another.
+
 ## Status
 
-Accepted
+Superseded in part by [ADR-041](041-workspace-structure-option-a.md)
 
 ## Context
 

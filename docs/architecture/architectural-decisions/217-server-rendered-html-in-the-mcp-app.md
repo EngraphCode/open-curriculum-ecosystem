@@ -1,6 +1,13 @@
 # ADR-217: Server-Rendered HTML in the MCP App
 
-**Status**: Accepted
+> **Superseded in part**, 25 December 2026. Serving HTML pages no longer holds: by the
+> ruling in
+> [static-content.ts](../../../apps/oak-curriculum-mcp-streamable-http/src/app/static-content.ts),
+> which took its place, this app is the MCP server and nothing else. Still holding:
+> sections 2 and 3, on copying, serving and testing the design system's files, and
+> section 5's rule that a mechanism ships only with its control.
+
+**Status**: Superseded in part by [static-content.ts](../../../apps/oak-curriculum-mcp-streamable-http/src/app/static-content.ts)
 **Date**: 2026-07-26
 **Related**: [ADR-213](213-design-system-integration-and-component-architecture.md) — the design
 system is the estate's design source of truth, and static/content UI composes from its class

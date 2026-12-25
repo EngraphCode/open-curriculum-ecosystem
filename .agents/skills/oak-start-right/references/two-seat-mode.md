@@ -16,8 +16,8 @@ Part of [the `start-right` skill](../SKILL.md). Read this when the team has exac
 In short: **drop** the heartbeat cron and periodic/standby heartbeats (the
 PDR-078 §4 consumer-absent exemption — at n=2 chat-visibility makes the
 async-detection consumer absent), the directed events between the two agents,
-the 120s message-sweep, and the multi-section team-start ceremony (one concise
-registration broadcast suffices); **keep the state line**: during a long turn
+and the multi-section team-start ceremony (one concise registration broadcast
+suffices); **keep the state line**: during a long turn
 each seat sends its partner one state line at least every 120 seconds and the
 lead reads silence past that as unknown, never as work (PDR-082 §Amendment
 Log, 2026-09-14); **retain** identity preflight, the

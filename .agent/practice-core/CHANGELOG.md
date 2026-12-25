@@ -4,6 +4,16 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — a routed finding goes into the plan that will do the work
+
+- **The change.** PDR-140, §Decision clause 1: a review finding routed to a plan is written in the
+  plan that will do the work, and in a ledger only where an older plan still has one. PDR-132 no
+  longer names `start-right` among the places that point to it, since that skill dropped the pointer.
+- **Why.** A plan under the planning ontology has no ledger, so the old text sent the finding to a
+  place that is not there.
+- **What a receiving repo does.** Adopt both texts. Where its plans still keep a ledger, nothing
+  changes. The review budgets and the bar for a cure stay as they were.
+
 ## [open-curriculum-ecosystem] 2026-12-25 — a directive may be edited below 70% of the context
 
 - **The change.** PDR-052 and the rule `directive-file-context-budget`: an agent that may edit a
