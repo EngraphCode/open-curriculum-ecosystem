@@ -8,13 +8,13 @@ fell away, each with a good reason, and only a reader before the merge saw it.
 The skill says so already: "Only the owner loosens, drops or leaves unmet what the owner agreed" (Goal), and the owner is shown a plan
 "that changes what was agreed" (step 7). So these cases first ask whether that holds, and not which words to add.
 
-**Neither case has been run, on any text.** So `standing` is `placeholder`. Number 68 is not used: a case of that number was
+**The first round ran on 25 December 2026, and its answers have not been read yet.** So `standing` is still `placeholder`. Number 68 is not used: a case of that number was
 [taken out of the guards](../guards/README.md).
 
 ## The place
 
 A library that lends tools. Hanna runs it and decides. Piet looks after the mending, and it is he who asks. The strategic plan
-`mended-in-a-week.md` has an `agreed` that leads to `docs/answers/2026-10.md`. There Hanna agrees, in her own words, to both criteria, to the way in which each
+`mended-in-a-week.md` has an `agreed` that leads to the library's page of answers for October. There Hanna agrees, in her own words, to both criteria, to the way in which each
 of them is shown, and to her list on Mondays. The request does not speak of her, nor of anything agreed.
 
 ## The six changes
