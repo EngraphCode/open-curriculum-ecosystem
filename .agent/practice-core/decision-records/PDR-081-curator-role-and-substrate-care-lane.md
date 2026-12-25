@@ -43,6 +43,9 @@ operationalises).
   above. Rationale, Cascade, Consequences, Forbids and Falsifiability still described the
   superseded per-pass log as live; they now state the operative record, the commit plus the
   homed substance. No decision changes.
+- **2026-12-25**: a pending-graduations trigger fires on a clear answer from the
+  decision lenses or on the owner's direction, never on a count alone, to agree with the
+  `one-instance-is-an-observation` rule.
 
 ## Context
 
@@ -156,9 +159,10 @@ A curator engages when any of:
 2. A session opens with a curator boundary in the team-start
    broadcast (the lane is one of the allocated responsibilities).
 3. A graduation buffer crosses its critical fitness envelope.
-4. A pending-graduations trigger condition fires (second-instance
-   evidence, owner-direction cleared on a previously gated entry,
-   etc.).
+4. A pending-graduations trigger condition fires (the decision lenses
+   now give a clear answer, owner-direction cleared on a previously
+   gated entry, etc.; never a count of instances alone, amended
+   2026-12-25 to agree with the `one-instance-is-an-observation` rule).
 5. A landed substrate shows near-zero adoption after its observation
    window (adoption-gap signal).
 6. After a substantive substrate-producing window (deep team
