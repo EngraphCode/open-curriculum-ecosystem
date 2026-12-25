@@ -4,6 +4,19 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — a directive may be edited below 70% of the context
+
+- **The change.** PDR-052 and the rule `directive-file-context-budget`: an agent that may edit a
+  directive does so while its context is below 70%, no longer below 30%. PDR-065 and PDR-124 now
+  name the limit without its figure.
+- **Why.** The owner, 2026-12-25: "The 30% rule is old and no longer applicable, agent behaviour has
+  changed for the better since then, and our instruction load has increased, under 70% is probably a
+  better fit these days". It is a judgement, not a measurement.
+- **What stays.** Who may edit a directive; reading it whole first; directives last in a
+  consolidation pass; a reading taken just before; and, at the limit or above, the edit waits for the
+  next compaction while the seat goes on with other work.
+- **What a receiving repo does.** Adopt the figure, or have its own owner set one.
+
 ## [open-curriculum-ecosystem] 2026-12-25 — a pending lesson waits for a clear answer, not for a count
 
 - **The change.** PDR-014, §Routing decision step 7: a pending entry no longer waits for a second or

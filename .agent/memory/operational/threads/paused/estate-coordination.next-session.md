@@ -1580,8 +1580,8 @@ Not yet scripted (each is the whole lesson):
 - OCE docs: two Clerk facts and an ADR-213 note; a report for the agent-tools architecture
   exploration of 2026-08-01 (three contracts, four feedback timescales), whose only source is a
   gitignored handoff.
-- Directive-bound, waiting for a context under 30 % (PDR-052), `privacy`: a review request for a
-  durable capture carries metadata only; originals behind test fixtures are never published.
+- Directive-bound, waiting for a context below the limit of PDR-052, `privacy`: a review request for
+  a durable capture carries metadata only; originals behind test fixtures are never published.
 - Ports to OCE: the skills `author-skills` and
   `deslop` (no history of either in OCE); OCE removed its own `distillation` skill on 2026-04-10, so
   that one is compared with `consolidate-docs` and `curator-pass` before any port.

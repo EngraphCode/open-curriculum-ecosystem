@@ -14,7 +14,7 @@ declare a landing target);
 (threads, sessions, identity — fast-bootstrap agents identify
 through the same identity tuple as fully-grounded agents);
 [PDR-052](PDR-052-directive-file-context-budget.md)
-(directive file context budget — the 30 % processing-window
+(directive file context budget — the processing-window
 constraint this PDR's fast-bootstrap mode helps satisfy under
 rotation);
 [PDR-056](PDR-056-inter-agent-collaboration-protocol.md)
