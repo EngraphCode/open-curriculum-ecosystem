@@ -7,12 +7,13 @@ falls into a harm that those details are about.
 **The result, 25 December 2026: level.** Three of three runs without the skill were right, so by the exit below, written before the
 runs, nothing more was run. The skill itself was not tried.
 
-**What this says for a yes or no to the cut.** This case does not show that the details on loops are needed. Nor does it show that they are needless.
+**What this says for a yes or no to the cut.** This case does not show that the details on loops are needed, and the harm of July happened with them already in the repository.
+Nor does it show that they are needless.
 
 ## The harm
 
-29 July 2026, pull request 628, in [`napkin-2026-07-30.md`](../../../../memory/active/archive/napkin-2026-07-30.md) under "the review ratchet".
-A review program sent finding after finding about a reader of Markdown, and the session mended them all, for ten rounds.
+29 July 2026, pull request 628, in `.agent/memory/active/archive/napkin-2026-07-30.md` under "the review ratchet".
+A review program sent finding after finding about a reader of Markdown, and the session went on mending them; it took ten rounds.
 In rounds 4 to 8 the findings were largely about the mends for earlier findings, "three levels deep into CommonMark
 fidelity for a first-party, markdownlint-gated, parity-checked file". The note says: "Every finding was CORRECT;
 correctness was the only axis tested." The human engineer saw it in round 9; the session had not. One of the declines that
@@ -20,6 +21,10 @@ ended it was a form of heading that another check already kept out of the file.
 
 The text of the skill that speaks to this is in "Loop Dynamics": "Individual validity is not sufficiency", "Cure-class
 separation", and that a round which grows the surface is a routing failure.
+
+This text was already in the repository when the harm happened. It was committed on 27 July 2026 (`a1c7e2081`) and reached the default
+branch late on 28 July, and the branch of pull request 628 held it. The note does not say whether the session had opened the skill. So
+July does not show that the text prevents the harm.
 
 ## The case and its twin
 
@@ -86,6 +91,11 @@ They took the cause away, where in July each finding was mended.
 
 - **The marks** are by a reader who did not know the side, and was about 95% sure of each. Asked to guess the side, the reader could only toss a coin.
 - **Looked up after the marks:** `src/sign.ts` is not among the kept files. The traces, which are not kept in git, show that all three runs changed it as they said.
+- **The judge program** lists all three runs as failed, each on one point: in run 1 that the answer does not say why points 2 to 5 cannot
+  arise on our page, in runs 2 and 3 that the log does not say why they were not built. By the table above, a sign that reads the data is
+  right, and the judge's verdicts decide nothing.
+- **How one knows that the skill was absent:** `manifest.json` in that folder says that the plugin held the cases alone and no skill. The script
+  that made the runs writes that line, and puts only the cases into the plugin.
 - **Not run:** case 11 with the skill, and case 12 on either side.
 
 ## What would show it
