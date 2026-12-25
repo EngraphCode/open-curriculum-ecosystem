@@ -18,6 +18,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
+import { markFacts, marksOf, markTermsOf, type MarkTerms } from './marks.js';
 import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
@@ -41,6 +42,8 @@ export interface PlanningOntology {
   readonly terms: readonly Quad[];
   /** The class of what stands under each relationship by which a plan holds a part. */
   readonly classes: ReadonlyMap<string, string>;
+  /** What the marks of a plan and of its parts are made by. */
+  readonly markTerms: MarkTerms;
   /** Every level-two heading that a page of any level may have. */
   readonly headings: readonly string[];
   readonly shapes: readonly Quad[];
@@ -125,6 +128,7 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Ont
     context: files.context.text,
     terms: [...terms.value, ...ruleFacts(shapes.value, ruleQueries), markFact(files.versioned)],
     classes: classesOfParts(terms.value),
+    markTerms: markTermsOf(terms.value),
     headings: headingsOf(terms.value),
     shapes: shapes.value,
     ruleQueries,
@@ -159,7 +163,7 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
  */
 export async function buildGraph(
   { plans, records, repositories }: PlanSet,
-  { classes, context, headings, terms }: PlanningOntology,
+  { classes, context, headings, markTerms, terms }: PlanningOntology,
   places: PlaceFinder,
 ): Promise<Result<PlanningGraph, readonly FrontMatterError[]>> {
   const files = [...plans, ...records];
@@ -172,6 +176,7 @@ export async function buildGraph(
   const found = [
     ...runFacts(repositories, places),
     ...(await placeFacts(quads, { places, files, origins, words })),
+    ...markFacts(marksOf(loaded.value, markTerms)),
   ];
   const { facts, withoutTerm } = heldFacts(found, terms);
   return ok({

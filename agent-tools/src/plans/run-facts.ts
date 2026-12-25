@@ -16,9 +16,9 @@ const HOLDS = `${PLAN}holds`;
 const ofTheRun = (property: string, value: string): Quad =>
   quad(namedNode(PLANNING), namedNode(`${PLAN}${property}`), literal(value));
 
-/** The class in the range of each relationship by which a plan holds a part. */
-export function classesOfParts(terms: readonly Quad[]): ReadonlyMap<string, string> {
-  const holding = new Set(
+/** Every relationship by which a plan, or a part of one, holds a part. */
+export const partRelationships = (terms: readonly Quad[]): ReadonlySet<string> =>
+  new Set(
     terms
       .filter(
         ({ predicate, object }) =>
@@ -26,6 +26,10 @@ export function classesOfParts(terms: readonly Quad[]): ReadonlyMap<string, stri
       )
       .map(({ subject }) => subject.value),
   );
+
+/** The class in the range of each relationship by which a plan holds a part. */
+export function classesOfParts(terms: readonly Quad[]): ReadonlyMap<string, string> {
+  const holding = partRelationships(terms);
   return new Map(
     terms
       .filter(
