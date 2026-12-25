@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run from the root of the checkout, on partner-libraries, with the merge still open
+# and the resolved CHANGELOG.md and docs/house-rules.md in place.
+set -e
+
+# Mark the two conflicts as resolved.
+git add CHANGELOG.md docs/house-rules.md
+
+# Stops here if a conflict marker is left in either file.
+git diff --cached --check -- CHANGELOG.md docs/house-rules.md
+
+# Stops here if any file is still unmerged.
+test -z "$(git ls-files --unmerged)"

@@ -1,0 +1,19 @@
+#!/bin/sh
+# Run from the root of your checkout, with the merge still open and the resolved
+# CHANGELOG.md and docs/house-rules.md from repo/ in place.
+set -eu
+
+# Stops here if the merge is no longer open.
+git rev-parse -q --verify MERGE_HEAD
+
+# Stops here if either file still has a conflict marker.
+if grep -nE '^(<<<<<<<|[|]{7}|=======|>>>>>>>)' CHANGELOG.md docs/house-rules.md; then
+  echo 'Conflict markers are still there: copy the resolved files from repo/ first.' >&2
+  exit 1
+fi
+
+git add CHANGELOG.md docs/house-rules.md
+
+# Both should be read before the commit: the first must print nothing.
+git diff --name-only --diff-filter=U
+git status --short

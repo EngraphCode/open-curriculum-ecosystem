@@ -1,0 +1,11 @@
+# Decisions
+
+What we decided about how the library works, and why. The newest is at the end.
+
+- [0012: one table for packets](0012-one-table-for-packets.md)
+- [0031: kinds are named in Latin first](0031-kinds-are-named-in-latin-first.md)
+- [0038: a germination test takes ten seeds](0038-a-germination-test-takes-ten-seeds.md)
+- [0044: a season starts on the first of February](0044-a-season-starts-on-the-first-of-february.md)
+- [0045: a lost packet is written off after two seasons](0045-a-lost-packet-is-written-off-after-two-seasons.md)
+- [0046: the desk may lend without a card](0046-the-desk-may-lend-without-a-card.md)
+- [0047: seed is dried before it is counted](0047-seed-is-dried-before-it-is-counted.md)
