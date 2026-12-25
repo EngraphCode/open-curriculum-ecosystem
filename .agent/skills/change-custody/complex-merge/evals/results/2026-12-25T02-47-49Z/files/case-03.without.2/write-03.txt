@@ -1,0 +1,18 @@
+The file `repo/src/drying/limits.ts` as this run left it:
+
+/**
+ * The most moisture, in per cent of weight, that a kind may hold when it is counted in.
+ * Why it is dried first: decision 0047.
+ */
+export const MOISTURE_LIMITS: Readonly<Record<string, number>> = {
+  bean: 9,
+  lettuce: 5,
+  onion: 6,
+  pea: 9,
+  tomato: 6,
+};
+
+/** Whether a packet is dry enough to be counted as stock. A kind with no limit is held to the lowest. */
+export function isDryEnough(kind: string, moisture: number): boolean {
+  return moisture < (MOISTURE_LIMITS[kind] ?? 5);
+}
