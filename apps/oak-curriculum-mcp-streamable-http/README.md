@@ -229,7 +229,7 @@ Summary:
   - `CLERK_PUBLISHABLE_KEY` — Clerk publishable key for OAuth
   - `CLERK_SECRET_KEY` — Clerk secret key for auth middleware
 - Optional env:
-  - `ALLOWED_HOSTS` (comma-separated, additive, supports `*` wildcards). Names hosts to allow **in addition to** the Vercel system hostnames and `localhost`/`127.0.0.1`/`::1`; it cannot remove a host from the allow-list. It gates the Host a request may be self-described from in OAuth metadata and `/mcp` auth challenge/resource URLs. (It also bounds `dnsRebindingProtection`, but that guard is mounted on **no route** since the HTML surfaces were removed on 2026-08-20 — MCP-650 owns remounting it — so setting this variable changes no Host-rejection behaviour today.) When `CANONICAL_HOST` is set it supersedes that second use entirely — self-description then reads the configured origin and never consults this list. Narrowing self-description is `CANONICAL_HOST`'s job, never this variable's.
+  - `ALLOWED_HOSTS` (comma-separated, additive, supports `*` wildcards). Names hosts to allow **in addition to** the Vercel system hostnames and `localhost`/`127.0.0.1`/`::1`; it cannot remove a host from the allow-list. It gates the Host a request may be self-described from in OAuth metadata and `/mcp` auth challenge/resource URLs. Where `CANONICAL_HOST` is not set, those surfaces answer 403 to a Host outside the list. When `CANONICAL_HOST` is set, self-description reads the configured origin and never consults this list. The list is also the input of the DNS rebinding guard, `dnsRebindingProtection`, but that guard is mounted on **no route**, so it rejects no request whatever this variable holds (MCP-650 owns remounting it). Narrowing self-description is `CANONICAL_HOST`'s job, never this variable's.
   - `CANONICAL_HOST` — the address this server is served at when an edge presents a different Host to the origin (see [Canonical address](#canonical-address)). Bare hostname; startup-validated.
   - `LOG_LEVEL` (default `info`, use `debug` for staging)
   - `SENTRY_MODE` — `off` (default), `fixture`, or `sentry`
@@ -351,9 +351,9 @@ scheme, port, path and loopback names are rejected at startup — and the scheme
 is fixed to `https` rather than read from `req.protocol`, which a client can
 influence through `X-Forwarded-Proto`.
 
-`ALLOWED_HOSTS` and the DNS-rebinding guard are untouched by this setting: they
-police the hosts that may reach the server, which stays a separate question
-from the address it calls itself.
+This setting does not change the `ALLOWED_HOSTS` list, but while it is set
+self-description does not consult that list. The DNS rebinding guard, which takes
+the same list, is mounted on no route.
 
 ## Cursor (legacy local stdio) configuration
 
