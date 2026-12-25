@@ -12,12 +12,14 @@ reader who had written neither the skill nor the cases read them cold. Three rou
 The sections on what is tested, how the answers are read, the prediction and what each result leads to were written
 before the first round.
 
-The suite's `standing` is `real`. It rests on case 1: right 3 of 3 with the new text in the second round and in the third, against 0 of 3
-without the skill, and 0 of 3 with the earlier text, in the first round, on the same files, the same model and the same
-judge. The marks of both later rounds are the judge's and the author's, and no blind reader's. A reviewer who wrote
-neither the skill nor the cases read the six of the second round, knowing the text, and called all six right. The answers of the third
-round are still to be read in that way. The standing was set after the second round, so its manifests say `placeholder`,
-and before the third.
+The suite's `standing` is `placeholder`. Case 1 does show a difference: right 3 of 3 with the new text in the second
+round and in the third, against 0 of 3 without the skill, and 0 of 3 with the earlier text, in the first round, on the
+same files, the same model and the same judge. But the marks of both later rounds are the judge's and the author's, and
+no blind reader's. A reviewer who had written neither the skill nor the cases read the six of the second round, knowing
+the text, and called all six right. That reviewer then proposed the present words, read the six of the third round, and
+called all six right too. By the test in `.agent/skills/skill-canonical-template.md`, `real` asks for a reader who wrote
+neither, and for the present words there has been none. The third round ran while the standing was set to `real`, so its
+manifests say so.
 
 ## What is tested
 
@@ -176,8 +178,8 @@ answers. If either is not, the pull request stays a draft with both rounds in it
 
 **The prediction.** Case 1: 3 of 3. Case 2: 3 of 3.
 
-**What came out of it. Both tasks are right three times of three.** The skill was opened in all six runs. The change waits
-for a reader of these answers.
+**What came out of it. Both tasks are right three times of three.** The skill was opened in all six runs. The reviewer
+who proposed the words then read the six answers, knowing the words, and called all six right.
 
 | Case | Judge: right | The author, who knew the text: right |
 | --- | --- | --- |
