@@ -488,13 +488,15 @@ The Read / `UserPromptSubmit` secrets-scan hooks (via
 `.claude/hooks/_lib/log-hook-errors.sh`) hand what they are given to the
 SonarQube CLI, `sonar analyze secrets`: the Read hook the file that a Read
 names, the prompt hook the prompt's text. A secret found (exit code 51) refuses
-the read or the prompt, and a clean scan (exit code 0) passes in silence.
+the read or the prompt, and exit code 0, the CLI's "No secrets found", passes in
+silence.
 
-They are deliberately **best-effort / fail-open**: a scan that cannot run lets
-the read or the prompt go on, so a missing optional tool never stops a session,
-and it says so in one line that names the cure. The person sees the line
-(`systemMessage`) and the agent reads it (`additionalContext`); it carries no
-permission decision, so the harness's own permission flow still applies
+They are deliberately **best-effort / fail-open**: where `sonar` is missing or
+its scan ends in an error, the read or the prompt goes on, so a missing optional
+tool never stops a session, and the hook says so in one line that names the
+cure. The person sees the line (`systemMessage`) and the agent reads it
+(`additionalContext`); it carries no permission decision, so the harness's own
+permission flow still applies
 ([hooks reference](https://code.claude.com/docs/en/hooks), read 2026-12-24).
 `.claude/hooks/_lib/warn-not-scanned.sh` prints it:
 
