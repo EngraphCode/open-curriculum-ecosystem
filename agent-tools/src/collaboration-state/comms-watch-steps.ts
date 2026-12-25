@@ -9,6 +9,7 @@
 import {
   runWithDeadline,
   WatcherTimeoutError,
+  type ScheduleDeadline,
   type WatcherErrorKind,
 } from './comms-watch-errors.js';
 /** Per-iteration liveness snapshot passed to the heartbeat tick. */
@@ -27,9 +28,13 @@ export async function runStep<TValue>(
   kind: WatcherErrorKind,
   fn: () => Promise<TValue>,
   timeoutMs: number | undefined,
+  scheduleDeadline?: ScheduleDeadline,
 ): Promise<StepResult<TValue>> {
   try {
-    const value = timeoutMs === undefined ? await fn() : await runWithDeadline(kind, fn, timeoutMs);
+    const value =
+      timeoutMs === undefined
+        ? await fn()
+        : await runWithDeadline(kind, fn, timeoutMs, scheduleDeadline);
     return { status: 'ok', value };
   } catch (error) {
     if (error instanceof WatcherTimeoutError) {

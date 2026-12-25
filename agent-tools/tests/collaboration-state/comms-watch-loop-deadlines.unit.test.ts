@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { watcherExitLine } from '../../src/collaboration-state/comms-watch-errors';
 import {
@@ -7,6 +7,7 @@ import {
   type WatcherErrorKind,
 } from '../../src/collaboration-state/comms-watch-loop';
 import { type DrainResult } from '../../src/collaboration-state/types';
+import { fakeDeadlines } from './fake-deadlines';
 
 /** A step that never settles — models the hang-but-run failure mode (2026-06-10). */
 function neverResolves<T>(): Promise<T> {
@@ -38,20 +39,14 @@ const EXIT_LINE = watcherExitLine;
 describe('watchCommsLoop — per-step deadlines fail loud (Luminous c1, hang-but-run cure 2026-06-10)', () => {
   const STEP_TIMEOUT_MS = 60_000;
 
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('rejects with a kind=timeout diagnostic naming the step when DRAIN hangs, within the deadline', async () => {
     const emitted: string[] = [];
 
+    const deadlines = fakeDeadlines();
     const loop = watchCommsLoop({
       maxEventsPerDrain: 1,
       stepTimeoutMs: STEP_TIMEOUT_MS,
+      scheduleDeadline: deadlines.schedule,
       drain: () => neverResolves<DrainResult>(),
       waitForChange: async () => undefined,
       emit: async (text) => {
@@ -61,7 +56,7 @@ describe('watchCommsLoop — per-step deadlines fail loud (Luminous c1, hang-but
     });
 
     const rejection = expect(loop).rejects.toThrow(WatcherTimeoutError);
-    await vi.advanceTimersByTimeAsync(STEP_TIMEOUT_MS);
+    expect(await deadlines.fireNext()).toBe(STEP_TIMEOUT_MS);
     await rejection;
 
     const errorLine = emitted.find((text) => text.includes('--- WATCHER ERROR ---'));
@@ -73,9 +68,11 @@ describe('watchCommsLoop — per-step deadlines fail loud (Luminous c1, hang-but
   });
 
   it('rejects naming the EMIT step when emit hangs — fail-loud even when the diagnostic channel is the hung one', async () => {
+    const deadlines = fakeDeadlines();
     const loop = watchCommsLoop({
       maxEventsPerDrain: 1,
       stepTimeoutMs: STEP_TIMEOUT_MS,
+      scheduleDeadline: deadlines.schedule,
       drain: async () => ONE_PAYLOAD,
       waitForChange: async () => undefined,
       // The emit channel is permanently hung, so BOTH the payload emit and the
@@ -90,16 +87,19 @@ describe('watchCommsLoop — per-step deadlines fail loud (Luminous c1, hang-but
     const rejection = expect(loop).rejects.toThrow(/step "emit"/u);
     // Worst case is 2x the deadline: one for the hung emit step, one for the
     // hung error report bounded by reportTimeout.
-    await vi.advanceTimersByTimeAsync(STEP_TIMEOUT_MS * 2);
+    expect(await deadlines.fireNext()).toBe(STEP_TIMEOUT_MS);
+    expect(await deadlines.fireNext()).toBe(STEP_TIMEOUT_MS);
     await rejection;
   });
 
   it('rejects with a kind=timeout diagnostic naming the step when MARKSEEN hangs, within the deadline', async () => {
     const emitted: string[] = [];
 
+    const deadlines = fakeDeadlines();
     const loop = watchCommsLoop({
       maxEventsPerDrain: 1,
       stepTimeoutMs: STEP_TIMEOUT_MS,
+      scheduleDeadline: deadlines.schedule,
       drain: async () => ONE_PAYLOAD,
       waitForChange: async () => undefined,
       emit: async (text) => {
@@ -109,7 +109,7 @@ describe('watchCommsLoop — per-step deadlines fail loud (Luminous c1, hang-but
     });
 
     const rejection = expect(loop).rejects.toThrow(WatcherTimeoutError);
-    await vi.advanceTimersByTimeAsync(STEP_TIMEOUT_MS);
+    expect(await deadlines.fireNext()).toBe(STEP_TIMEOUT_MS);
     await rejection;
 
     const errorLine = emitted.find((text) => text.includes('--- WATCHER ERROR ---'));
@@ -124,6 +124,7 @@ describe('watchCommsLoop — per-step deadlines fail loud (Luminous c1, hang-but
     await watchCommsLoop({
       maxEventsPerDrain: 1,
       stepTimeoutMs: STEP_TIMEOUT_MS,
+      scheduleDeadline: fakeDeadlines().schedule,
       drain: async () => ({ output: 'ok\n', eventCount: 1, eventIds: ['evt-ok'] }),
       waitForChange: async () => undefined,
       emit: async (text) => {
@@ -139,9 +140,11 @@ describe('watchCommsLoop — per-step deadlines fail loud (Luminous c1, hang-but
   it('a timed-out step is fatal regardless of onError (timeout is always non-recoverable)', async () => {
     const onErrorKinds: WatcherErrorKind[] = [];
 
+    const deadlines = fakeDeadlines();
     const loop = watchCommsLoop({
       maxEventsPerDrain: 1,
       stepTimeoutMs: STEP_TIMEOUT_MS,
+      scheduleDeadline: deadlines.schedule,
       drain: () => neverResolves<DrainResult>(),
       waitForChange: async () => undefined,
       emit: async () => undefined,
@@ -154,7 +157,7 @@ describe('watchCommsLoop — per-step deadlines fail loud (Luminous c1, hang-but
     });
 
     const rejection = expect(loop).rejects.toThrow(WatcherTimeoutError);
-    await vi.advanceTimersByTimeAsync(STEP_TIMEOUT_MS);
+    expect(await deadlines.fireNext()).toBe(STEP_TIMEOUT_MS);
     await rejection;
 
     // The timeout path is fatal-by-construction and never consults onError —
