@@ -18,10 +18,11 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { TextFile } from './file-system.js';
 import type { PlaceFinder } from './find-places.js';
+import { placeFacts } from './place-facts.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
 import { markFact, ruleFacts, rulesInShapes } from './rule-facts.js';
-import { classesOfParts, partFacts, runFacts } from './run-facts.js';
+import { classesOfParts, heldFacts, partFacts, runFacts } from './run-facts.js';
 import {
   PLAN,
   PLAN_BASE,
@@ -62,6 +63,11 @@ export interface PlanningGraph {
   readonly wholes: ReadonlySet<string>;
   /** The word that a plan has for a property, by the property's address. */
   readonly words: ReadonlyMap<string, string>;
+  /**
+   * The terms that the ontology does not have yet, by name. What the program found out in these
+   * terms is not in the graph, and no rule can ask for it.
+   */
+  readonly withoutTerm: readonly string[];
 }
 
 /** Read each file by itself, as Turtle, and put their statements together. The first that is not Turtle is the error. */
@@ -162,19 +168,21 @@ export async function buildGraph(
     return loaded;
   }
   const { quads, origins } = loaded.value;
+  const words = wordsOf(context);
+  const found = [
+    ...runFacts(repositories, places),
+    ...(await placeFacts(quads, { places, files, origins, words })),
+  ];
+  const { facts, withoutTerm } = heldFacts(found, terms);
   return ok({
-    quads: [
-      ...terms,
-      ...(await runFacts(quads, repositories, places)),
-      ...quads,
-      ...partFacts(quads, classes),
-    ],
+    quads: [...terms, ...facts, ...quads, ...partFacts(quads, classes)],
     origins,
     wholes: new Set(
       quads
         .filter(({ predicate }) => predicate.value === `${PLAN}readFrom`)
         .map(({ subject }) => subject.value),
     ),
-    words: wordsOf(context),
+    words,
+    withoutTerm,
   });
 }

@@ -39,6 +39,7 @@ const graph = {
     quad(lastCell, namedNode(RDF_FIRST), literal('the last stage')),
   ],
   wholes: new Set([one.value, two.value]),
+  withoutTerm: [],
   origins: new Map([
     [one.value, { repository: 'alpha', path: 'one.md' }],
     [criterion.value, { repository: 'alpha', path: 'one.md' }],

@@ -4,7 +4,7 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { unwrap } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { buildGraph, readOntology } from './build-graph.js';
+import { buildGraph, readOntology, type PlanningGraph } from './build-graph.js';
 import type { PlaceFinder } from './find-places.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
@@ -61,6 +61,9 @@ async function graphOf(
 const themeListOf = (repository: string): string =>
   `https://example.org/oce/themes/${repository} ${PLAN}themesOf ${repository}`;
 
+const saysWhoseFiles = ({ quads }: PlanningGraph): boolean =>
+  quads.some(({ predicate }) => predicate.value === `${PLAN}readsFilesOf`);
+
 describe('the graph', () => {
   it('holds the plans, the terms, the themes and the rules of the ontology', async () => {
     const graph = await graphOf(SAMPLES);
@@ -113,5 +116,24 @@ describe('the graph', () => {
       `${PLANNING} ${PLAN}readsRepository empty`,
       `${PLANNING} ${PLAN}readsFilesOf alpha`,
     ]);
+  });
+
+  it('leaves out what the ontology has no term for, and names the terms that are waited for', async () => {
+    const { terms } = ontologyFiles;
+    const without = terms.map(({ path, text }) => ({
+      path,
+      text: text.replace(/^plan:readsFilesOf .*$/mu, ''),
+    }));
+    const places = { ...NO_PLACES, repositories: ['alpha'] };
+    const build = async (files: typeof terms): Promise<PlanningGraph> =>
+      unwrap(
+        await buildGraph(SAMPLES, unwrap(readOntology({ ...ontologyFiles, terms: files })), places),
+      );
+    const [whole, part] = [await build(terms), await build(without)];
+
+    expect(saysWhoseFiles(whole)).toBe(true);
+    expect(whole.withoutTerm).not.toContain('readsFilesOf');
+    expect(saysWhoseFiles(part)).toBe(false);
+    expect(part.withoutTerm).toContain('readsFilesOf');
   });
 });

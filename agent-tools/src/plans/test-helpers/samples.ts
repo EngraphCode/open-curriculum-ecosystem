@@ -131,6 +131,9 @@ const TERMS = `${PREFIXES}
 <${PLANNING}> a owl:Ontology ;
   owl:versionIRI <${PLANNING}/version/none> .
 plan:WorkPlan a owl:Class .
+plan:readsRepository a owl:DatatypeProperty .
+plan:readsFilesOf a owl:DatatypeProperty .
+plan:findsPlace a owl:DatatypeProperty .
 plan:intent rdfs:label "Intent"@en ; rdfs:subPropertyOf plan:section .
 plan:hasCriterion rdfs:subPropertyOf plan:holds ; rdfs:range plan:Criterion .
 `;
