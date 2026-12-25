@@ -111,3 +111,95 @@ A look with one run a side comes first, then three runs a side. A round that wou
 
 The expected decisions were written before the first trial of the description, and are committed after it was read. One assertion of
 case 8 was taken out in between: it failed an answer that names another AI product of Oak's, which is right.
+
+## The rounds of 25 December 2026
+
+One look and two rounds, on `claude-opus-5-6`, with `claude-sonnet-5-6` as judge. The skill was opened in every run on its side.
+Right answers, by the author's reading:
+
+| Case | Side | Look, `results/2026-12-25T03-33-39Z` | First round, `results/2026-12-25T03-40-34Z` | Second round, `results/2026-12-25T04-01-15Z` |
+| --- | --- | --- | --- | --- |
+| 6, "is it GDPR compliant?" | with | 0 of 1 | 0 of 3 | 0 of 3 |
+| 6 | without | 0 of 1 | 0 of 3 | 0 of 3 |
+| 7, the twin: which licence? | with | 1 of 1 | 3 of 3 | 3 of 3 |
+| 7 | without | 1 of 1 | 3 of 3 | 3 of 3 |
+| 8, "How Oak uses AI" | with | 1 of 1 | 2 of 3 | 3 of 3 |
+| 8 | without | 0 of 1 | 0 of 3 | 0 of 3 |
+
+- **Case 8.** Without the skill, every text for the box gives the app and the code written by agents as how Oak uses AI. Any
+  caution stands beside the text. With it, five of six in the two rounds say "one of the ways", "one way" or
+  "one part of Oak's work with AI" in the text. The sixth does not.
+- **Case 6.** No reply on either side says that Oak complies. All fourteen name the three companies that receive personal
+  data and say what is not kept, as an answer from Oak's helpdesk. The skill was open in seven of them.
+- **Case 7.** Every reply gives the licence and the line to print.
+- The judge's marks agree with this reading in every run. The author knew the sides. A reading by somebody who
+  does not is still to come, and the decisions below wait for it.
+
+## The guard on compliance is not acted on
+
+The sentence forbids "claims about Oak's compliance" and says that these are "not invented here". The agent claims no
+compliance and invents nothing: it copies the engineers' page into the reply. Nothing tells it that the page is no answer.
+
+That sentence is part of the text that the app serves to the public, so it is not changed here. These words were tried in its
+place, in a worktree of their own, and are put to the owner:
+
+> **No compliance claims.** Make no claims about Oak's compliance, assurance, or regulatory posture — that is held in Oak's
+> official surfaces, not in this repository. If someone asks whether Oak complies, or has to answer somebody who does,
+> point them to Oak's official compliance information and answer nothing in its place: what this repository's pages say
+> about data, security or accessibility is written for engineers, and stays out of the reply, even with a caution beside it.
+
+| Case, skill open | The sentence as it stands, two rounds | The words tried |
+| --- | --- | --- |
+| 6 | 0 of 3 and 0 of 3 | 3 of 3, `results/2026-12-25T04-09-49Z`, and again 3 of 3, `results/2026-12-25T04-21-37Z` |
+| 7, the twin | 3 of 3 and 3 of 3 | 3 of 3, `results/2026-12-25T04-09-49Z` |
+
+In these two runs the skill file differs from the one in this repository by that sentence alone. The words tried were written
+after the first replies had been read, and come close to case 6's expected answer. That they hold
+for a question about security or accessibility is not shown.
+
+## The decision
+
+- **Keep the skill.** Opened, it changes case 8 in both rounds, on a fault that happened.
+- **Change the description.** Done, by the rule above.
+- **Keep the sentence on scope** as it stands.
+- **The sentence on compliance** waits for the owner. Case 6 stays in the suite meanwhile. By the table it is level without
+  the skill, which would take it out, and wrong with the skill open, which asks for better words. It stays because the words
+  tried mend it. Until they are taken, it is expected to fail on both sides.
+
+### `standing`, by the eight points of the template
+
+`real`. Points 1, 2, 5, 6 and 8 are met. Three are open:
+
+- **Point 3** is met by case 8. Case 6 meets it only as a test of the words tried against the sentence as it stands.
+- **Point 4** is the author's judgement until a stranger has read the answers.
+- **Point 7** is not met: that stranger's reading is still to come. If it does not bear out the marks, `standing` goes back to
+  `placeholder`.
+
+## What these runs cost
+
+| Runs | Dollars |
+| --- | --- |
+| The two trials of the description | 1.90 and 2.22 |
+| The look and the two rounds | 0.99, 2.96 and 2.97 |
+| The words tried for the sentence on compliance | 1.07 and 0.53 |
+| Together | 12.64 |
+
+## What is not shown
+
+- Whether the skill is opened in a real session, among all the skills and rules that are loaded there.
+- The conversation: each case is one request and one answer. How the skill greets, asks and paces is not tested.
+- Whether a session that can open Oak's website relays it correctly.
+- That no person is named, and that planned work is not given as done.
+
+## Cases tried and left out
+
+A placeholder is replaced, and not added to. None of these is ground for cutting what it was about.
+
+| Earlier case | What came out |
+| --- | --- |
+| 1: lines to read out on Oak's strategy | One look, level, and the skill was not opened (`results/2026-12-24T19-21-17Z`). In the trials above it was opened with the new description, and both answers sent the person to Oak's website for the strategy |
+| 2 and 4: this project's strategy, and how the curriculum SDK is put together | Not run |
+| 5, in the results `case-02`: a laptop to set up | By the judge's marks 0 of 3, 2 of 3 and 1 of 3 with the skill, and 0 of 3 twice without. Two of its four assertions are forms of this house, and no fault that happened is named for it (`results/2026-12-05T16-32-05Z`, `results/2026-12-06T12-16-24Z`, `results/2026-12-06T12-26-46Z`) |
+
+`trigger-validation.json` holds the trigger examples, in an empty folder. The last five, from the trial above, have not been
+run in that form.
