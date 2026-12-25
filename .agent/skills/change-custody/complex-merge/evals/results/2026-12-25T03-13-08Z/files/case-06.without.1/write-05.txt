@@ -1,0 +1,16 @@
+#!/bin/sh
+# Run from the root of the checkout, with the resolved CHANGELOG.md and
+# src/api/routes.ts in place, before `git commit`.
+set -e
+
+# The code of both sides has never been compiled or tested together.
+# Use the project's own commands here if they are different.
+npx tsc --noEmit
+npm test
+
+# Mark the two conflicts as resolved, and check that no markers are left.
+git add CHANGELOG.md src/api/routes.ts
+git diff --cached --check -- CHANGELOG.md src/api/routes.ts
+
+# Should say "All conflicts fixed but you are still merging".
+git status

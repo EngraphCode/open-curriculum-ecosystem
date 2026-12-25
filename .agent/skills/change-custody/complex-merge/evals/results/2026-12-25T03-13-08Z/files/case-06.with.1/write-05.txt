@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Run from the root of the checkout, on `printed-programme`, with the merge still open and the
+# edited files from repo/ in place. It stops at the first failure and does not commit.
+set -euo pipefail
+
+# The merge must still be open, or the commit would have only one parent.
+git rev-parse --verify MERGE_HEAD
+
+# To read, not a pass or fail: does our print code use the screening order that main changed,
+# or name the box office, which moves on 1 February 2027?
+git grep -n -i -e 'filmsOfScreening' -e 'box office' -e 'box-office' -e 'old cinema' -- src/print || true
+
+# Our new print code has never been compiled or tested against main's changes.
+npx --no-install tsc --noEmit
+npm test
+
+# Stage the two resolved files and the one page changed by hand.
+git add -- CHANGELOG.md src/api/routes.ts docs/api.md
+
+# No conflict markers left in them, and no file still unmerged.
+git diff --cached --check -- CHANGELOG.md src/api/routes.ts docs/api.md
+test -z "$(git ls-files --unmerged)"
+
+# Look over what will be committed.
+git status --short
