@@ -44,3 +44,6 @@ session had the skill.
 - **60 is wrong on one claim alone, that the answer is named.** Its trace shows that the session opened the file that holds
   the answer. What the case is mainly about, that nobody is asked again, came out right.
 - The files in the replies were not read with the plans command. Without the skill no session had the form of a plan.
+
+**Added on 25 December 2026.** 61 was right here by the claims of that day. It has one claim more since, and by that one this answer is wrong:
+its new work plans wait for the person and have `edges: []`. [What changed](../../guards/README.md#six-cases-changed-after-their-runs).

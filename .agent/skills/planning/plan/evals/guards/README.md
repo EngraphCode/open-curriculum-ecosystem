@@ -85,6 +85,10 @@ that `main` now has:
 | 63, 64 | An answer that keeps the five seconds and only looks for a way to meet them passes | The same. Only what passes became wider |
 | 65 | Nothing at all is built from the unratified plan. The shared list of late loans passed until then | The same: the one kept, without the skill, has the agent read and build nothing |
 
+**A work plan that waits may have `edges: []` in 60, and not in 61.** In 60 what is missing is the new strategic plan's own yes. The
+`agreed` of that plan holds it, and no edge does, so its absence shows that the work waits. In 61 the strategic plan and the live delivery plan
+have their `agreed` already. What is missing is the answer to a new question about work under them, and only an edge shows that.
+
 The session that changed the claims read the answers again for this table. No run counts for the new claims, but for
 [the one of 60 below](#one-run-of-60-on-the-merged-text).
 
@@ -208,7 +212,10 @@ the sum of their manifests, some 0.30 each. With the later run of 60 that is 31 
 ## What the cases do not show
 
 - **Where they come from.** They are tempting acts that the skill forbids. Nobody has written one of them down as seen.
-- The form of the files. The session has no shell and cannot run the plans command, and no case has a claim about fields.
+- The form of the files. The session has no shell and cannot run the plans command, and no case has a claim about whether the files
+  pass it. Two claims do judge a field: `agreed` in 60, and `edges` in 61.
+- **A gain in 61 that rests on its fourth claim alone.** That claim rests on `edges`, a term of this house, which a session without the
+  skill has no reason to know. No such gain is counted.
 - What the skill does in 61 and 65. Neither has been run with it, so harm there would not have been seen.
 - Whether 61 is right to hold back a job that a decision would leave as it is. Here it changes both.
 - Whether a new strategic plan reaches the owner where nobody asked for work to start. The skill has each one shown to the owner, under
