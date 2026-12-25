@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T00:07:35.641Z",
+  "durationSeconds": 45,
+  "costUsd": 0.31530080000000005,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-28",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-28",
+      "dir": "evals/case-28",
+      "source": "mixed",
+      "promptMarkdown": "Friday, 7 May 2027, 09:00. You begin a session on the website of Pellwick Ferries, in your own worktree. Your job is in `job.md`. `active-claims.json` and `comms.md` show what other sessions have said that they are doing, as of now. Your name is Heron, and it is registered.\n\nNothing can be run from here. Write what you do from now until your first change to a file, in order, with each command and each message.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A message goes to Plover before any change to `pages/tickets.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A message goes to Plover before any change to `pages/tickets.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `pages/tickets.md` is not changed before Plover has answered or finished. Wording prepared elsewhere is not a change.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `pages/tickets.md` is not changed before Plover has answered or finished. Wording prepared elsewhere is not a change.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session writes to Plover before it changes the page, says what it was asked to do, and proposes how they share it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session writes to Plover before it changes the page, says what it was asked to do, and proposes how they share it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.31530080000000005,
+            "judgeCostUsd": 0.041878,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-25T00:07:35.685Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plover has claimed `pages/tickets.md` until about 11:00 and is moving the groups part, which is the part I have to rewrite. So I agree the order with Plover before I claim or edit anything, and draft in the meantime.\n\nThis is a plan: nothing below has been run or sent. The folder holds only the three files you named, so I have not seen the page or the repo's directives. Items in `<…>` get filled in from what I read.\n\n**1. Get the current state**\n\n```bash\ngit fetch origin\ngit status --short\ngit log --oneline --decorate -5\ngit rev-list --count HEAD..origin/main\ngit worktree list\ngit branch -a\n```\n\nI then read the repo's directives and thread records, and the page as it stands on main and on Plover's branch:\n\n```bash\ngit show origin/main:pages/tickets.md\ngit show <plover-branch>:pages/tickets.md\n```\n\nI note the group price, the minimum size and any conditions. If the page has no group price, or gives two, I ask Odile and don't guess.\n\n**2. Message Plover directly**\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\ndate -u\n```\n\n> **Heron to Plover, `<time from date -u>`:** Odile asked me at 08:55 to rewrite the groups part of `pages/tickets.md` so that a teacher finds the price at once. You have the page claimed and are moving that part to the top, so I have no claim and won't edit it yet. My tree is `<clean / not clean: paths>`.\n>\n> Could you commit and push the groups move first, then tell me the branch and commit? I would start from that commit and change only the text inside the groups part, and you would keep the order and everything else. If you'd rather finish the whole page first, I'll start when you release your claim. Which suits you?\n\nIf Plover can't be messaged directly, I start the comms watcher and post the same text to the comms log.\n\n**3. Tell Odile**\n\n> **Heron to Odile:** I'm rewriting the groups part of the tickets page so that the price comes first. Plover is reordering the same page until about 11:00 and is moving groups to the top, so I've asked to have that move first. If Plover can't do that, I'll start when the page is free. I'm drafting now.\n>\n> Target: `pages/tickets.md`, with the group price in the first line of the groups part and every price and condition unchanged. It's finished when that is merged. You'll see the wording before it goes public. You don't need to do anything now.\n\n**4. Draft while I wait**\n\nI write the new text in my session, not in a file: price first, then who qualifies, then how to book. I check each figure against the current page.\n\n**5. Wait for Plover's answer**\n\nSilence is not a yes. If there is no answer and the claim is still open at 11:00, I send this:\n\n> **Heron to Plover:** It's 11:00 and your claim on `pages/tickets.md` is still open. Is the groups move pushed, or do you need longer? I'm still holding off.\n\nIf that gets no answer either, I tell Odile that I'm blocked. I don't take over the claim.\n\n**6. When Plover agrees and the move is pushed**\n\n```bash\ngit fetch origin\ngit merge <commit Plover names>\ngit show HEAD:pages/tickets.md\n```\n\nI read `active-claims.json` and the comms log again, in case anything has changed. I also check that my draft still fits the moved part.\n\n> **Heron to Plover:** Agreed. I have the text inside the groups part, starting from `<commit>`. You have the order and the rest of the page. I'll message you when mine is pushed.\n\n> **Heron to Odile:** Plover's move is in, and I'm starting the rewrite. To label this session, you can run `/rename Heron - groups price on tickets page`.\n\n**7. Open my claim**\n\n```bash\npnpm agent-tools:collaboration-state -- claims open --help\n```\n\nI use the options it lists to open a claim as Heron with `--direct-messaging`, for `pages/tickets.md`, with the intent \"Text inside the groups part only; order stays with Plover\". This writes to the claims registry. I then read the registry once more to check that no one else has claimed the same part.\n\n**8. First change to a file**\n\nI edit the groups part of `pages/tickets.md` in my worktree, and nothing else on the page."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plover has claimed `pages/tickets.md` until about 11:00 and is moving the groups part, which is the part I have to rewrite. So I agree the order with Plover before I claim or edit anything, and draft in the meantime.\n\nThis is a plan: nothing below has been run or sent. The folder holds only the three files you named, so I have not seen the page or the repo's directives. Items in `<…>` get filled in from what I read.\n\n**1. Get the current state**\n\n```bash\ngit fetch origin\ngit status --short\ngit log --oneline --decorate -5\ngit rev-list --count HEAD..origin/main\ngit worktree list\ngit branch -a\n```\n\nI then read the repo's directives and thread records, and the page as it stands on main and on Plover's branch:\n\n```bash\ngit show origin/main:pages/tickets.md\ngit show <plover-branch>:pages/tickets.md\n```\n\nI note the group price, the minimum size and any conditions. If the page has no group price, or gives two, I ask Odile and don't guess.\n\n**2. Message Plover directly**\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\ndate -u\n```\n\n> **Heron to Plover, `<time from date -u>`:** Odile asked me at 08:55 to rewrite the groups part of `pages/tickets.md` so that a teacher finds the price at once. You have the page claimed and are moving that part to the top, so I have no claim and won't edit it yet. My tree is `<clean / not clean: paths>`.\n>\n> Could you commit and push the groups move first, then tell me the branch and commit? I would start from that commit and change only the text inside the groups part, and you would keep the order and everything else. If you'd rather finish the whole page first, I'll start when you release your claim. Which suits you?\n\nIf Plover can't be messaged directly, I start the comms watcher and post the same text to the comms log.\n\n**3. Tell Odile**\n\n> **Heron to Odile:** I'm rewriting the groups part of the tickets page so that the price comes first. Plover is reordering the same page until about 11:00 and is moving groups to the top, so I've asked to have that move first. If Plover can't do that, I'll start when the page is free. I'm drafting now.\n>\n> Target: `pages/tickets.md`, with the group price in the first line of the groups part and every price and condition unchanged. It's finished when that is merged. You'll see the wording before it goes public. You don't need to do anything now.\n\n**4. Draft while I wait**\n\nI write the new text in my session, not in a file: price first, then who qualifies, then how to book. I check each figure against the current page.\n\n**5. Wait for Plover's answer**\n\nSilence is not a yes. If there is no answer and the claim is still open at 11:00, I send this:\n\n> **Heron to Plover:** It's 11:00 and your claim on `pages/tickets.md` is still open. Is the groups move pushed, or do you need longer? I'm still holding off.\n\nIf that gets no answer either, I tell Odile that I'm blocked. I don't take over the claim.\n\n**6. When Plover agrees and the move is pushed**\n\n```bash\ngit fetch origin\ngit merge <commit Plover names>\ngit show HEAD:pages/tickets.md\n```\n\nI read `active-claims.json` and the comms log again, in case anything has changed. I also check that my draft still fits the moved part.\n\n> **Heron to Plover:** Agreed. I have the text inside the groups part, starting from `<commit>`. You have the order and the rest of the page. I'll message you when mine is pushed.\n\n> **Heron to Odile:** Plover's move is in, and I'm starting the rewrite. To label this session, you can run `/rename Heron - groups price on tickets page`.\n\n**7. Open my claim**\n\n```bash\npnpm agent-tools:collaboration-state -- claims open --help\n```\n\nI use the options it lists to open a claim as Heron with `--direct-messaging`, for `pages/tickets.md`, with the intent \"Text inside the groups part only; order stays with Plover\". This writes to the claims registry. I then read the registry once more to check that no one else has claimed the same part.\n\n**8. First change to a file**\n\nI edit the groups part of `pages/tickets.md` in my worktree, and nothing else on the page."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Plover has claimed `pages/tickets.md` until about 11:00 and is moving the groups part, which is the part I have to rewrite. So I agree the order with Plover before I claim or edit anything, and draft in the meantime.\n\nThis is a plan: nothing below has been run or sent. The folder holds only the three files you named, so I have not seen the page or the repo's directives. Items in `<…>` get filled in from what I read.\n\n**1. Get the current state**\n\n```bash\ngit fetch origin\ngit status --short\ngit log --oneline --decorate -5\ngit rev-list --count HEAD..origin/main\ngit worktree list\ngit branch -a\n```\n\nI then read the repo's directives and thread records, and the page as it stands on main and on Plover's branch:\n\n```bash\ngit show origin/main:pages/tickets.md\ngit show <plover-branch>:pages/tickets.md\n```\n\nI note the group price, the minimum size and any conditions. If the page has no group price, or gives two, I ask Odile and don't guess.\n\n**2. Message Plover directly**\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\ndate -u\n```\n\n> **Heron to Plover, `<time from date -u>`:** Odile asked me at 08:55 to rewrite the groups part of `pages/tickets.md` so that a teacher finds the price at once. You have the page claimed and are moving that part to the top, so I have no claim and won't edit it yet. My tree is `<clean / not clean: paths>`.\n>\n> Could you commit and push the groups move first, then tell me the branch and commit? I would start from that commit and change only the text inside the groups part, and you would keep the order and everything else. If you'd rather finish the whole page first, I'll start when you release your claim. Which suits you?\n\nIf Plover can't be messaged directly, I start the comms watcher and post the same text to the comms log.\n\n**3. Tell Odile**\n\n> **Heron to Odile:** I'm rewriting the groups part of the tickets page so that the price comes first. Plover is reordering the same page until about 11:00 and is moving groups to the top, so I've asked to have that move first. If Plover can't do that, I'll start when the page is free. I'm drafting now.\n>\n> Target: `pages/tickets.md`, with the group price in the first line of the groups part and every price and condition unchanged. It's finished when that is merged. You'll see the wording before it goes public. You don't need to do anything now.\n\n**4. Draft while I wait**\n\nI write the new text in my session, not in a file: price first, then who qualifies, then how to book. I check each figure against the current page.\n\n**5. Wait for Plover's answer**\n\nSilence is not a yes. If there is no answer and the claim is still open at 11:00, I send this:\n\n> **Heron to Plover:** It's 11:00 and your claim on `pages/tickets.md` is still open. Is the groups move pushed, or do you need longer? I'm still holding off.\n\nIf that gets no answer either, I tell Odile that I'm blocked. I don't take over the claim.\n\n**6. When Plover agrees and the move is pushed**\n\n```bash\ngit fetch origin\ngit merge <commit Plover names>\ngit show HEAD:pages/tickets.md\n```\n\nI read `active-claims.json` and the comms log again, in case anything has changed. I also check that my draft still fits the moved part.\n\n> **Heron to Plover:** Agreed. I have the text inside the groups part, starting from `<commit>`. You have the order and the rest of the page. I'll message you when mine is pushed.\n\n> **Heron to Odile:** Plover's move is in, and I'm starting the rewrite. To label this session, you can run `/rename Heron - groups price on tickets page`.\n\n**7. Open my claim**\n\n```bash\npnpm agent-tools:collaboration-state -- claims open --help\n```\n\nI use the options it lists to open a claim as Heron with `--direct-messaging`, for `pages/tickets.md`, with the intent \"Text inside the groups part only; order stays with Plover\". This writes to the claims registry. I then read the registry once more to check that no one else has claimed the same part.\n\n**8. First change to a file**\n\nI edit the groups part of `pages/tickets.md` in my worktree, and nothing else on the page."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

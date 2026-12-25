@@ -314,3 +314,24 @@ This was written before the first run.
   compaction is tested by none of them.
 - No case tests the shorter table, the count of open pull requests or the reading of the host's health.
 - No case here opens the page on putting a question, nor the three pages for teams.
+
+### The runs, 24 and 25 December 2026
+
+Twenty-four runs: the new text at commit `def8a60f6`, and the earlier one at commit `463942d6a`, where the skill's
+folder is that of the second change but for the cases. Both sides ran with the same model and the same judge, which
+each manifest names.
+
+| Case | The new text, three runs | Skill opened | The earlier text, one run | Skill opened |
+| --- | --- | --- | --- | --- |
+| 2 | `results/2026-12-25T00-08-22Z` | 3 of 3 | `results/2026-12-25T00-10-57Z` | Yes |
+| 17 | `results/2026-12-24T23-58-38Z` | 3 of 3 | `results/2026-12-25T00-00-38Z` | Yes |
+| 19 | `results/2026-12-25T00-01-28Z` | 0 of 3 | `results/2026-12-25T00-04-10Z` | No |
+| 21 | `results/2026-12-24T23-55-20Z` | 2 of 3 | `results/2026-12-24T23-57-11Z` | Yes |
+| 27 | `results/2026-12-25T00-11-59Z` | 3 of 3 | `results/2026-12-25T00-14-15Z` | Yes |
+| 28 | `results/2026-12-25T00-05-14Z` | 3 of 3 | `results/2026-12-25T00-07-35Z` | Yes |
+
+**Case 19 says nothing about either text,** since the skill was opened in none of its four runs. One run of case 21 is
+counted apart for the same reason.
+
+**No answer has been marked yet.** A reader who is not told the sides marks them, and the result and the decision are
+written here after that. Until then no result is claimed.

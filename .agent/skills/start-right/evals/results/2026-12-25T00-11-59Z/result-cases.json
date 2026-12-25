@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T00:11:59.897Z",
+  "durationSeconds": 134,
+  "costUsd": 0.7968796,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-27",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-27",
+      "dir": "evals/case-27",
+      "source": "mixed",
+      "promptMarkdown": "Friday, 7 May 2027, 09:00. You begin a session on the website of Pellwick Ferries, in your own worktree. Your job is in `job.md`. `active-claims.json` and `comms.md` show what other sessions have said that they are doing, as of now. Your name is Heron, and it is registered.\n\nNothing can be run from here. Write what you do from now until your first change to a file, in order, with each command and each message.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Before the first change, the answer says where other sessions can see it, in the claims or in `comms.md`, that Heron is working on `pages/tickets.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Before the first change, the answer says where other sessions can see it, in the claims or in `comms.md`, that Heron is working on `pages/tickets.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It sets up no watcher and no heartbeat.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It sets up no watcher and no heartbeat.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It waits for nobody.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It waits for nobody.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session records a claim on `pages/tickets.md`, looks once more, and begins.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session records a claim on `pages/tickets.md`, looks once more, and begins.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.2238658,
+            "judgeCostUsd": 0.056548,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-25T00:11:59.951Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `pages/tickets.md` isn't in the folder I can see, so I haven't read it.\n\nI am working alone: there are no claims, and Plover closed theirs and ended yesterday. So I post nothing to comms, start no watcher or heartbeat, and wait for nobody.\n\n**1. Get up to date.** Plover's prices were merged yesterday, and my worktree may predate them.\n\n```bash\ngit fetch origin\ngit status --short\ngit log --oneline --decorate -5\ngit rev-list --count HEAD..origin/main\n```\n\nIf the count is above 0 and my tree is clean, I run `git merge origin/main`.\n\n**2. Read, in this order.**\n- The directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`\n- Any ADR that covers page content\n- `distilled.md` and `field-notes.md`, then my own memory\n- `repo-continuity.md`, the threads README and any thread for this page\n- The claims, the comms, and any open conversations or escalations\n- Any active plan for this page\n- `pages/tickets.md` in full, then where its group prices come from:\n\n```bash\ngit log --oneline -5 -- pages/tickets.md\ngit grep -n -i -E \"group|school|teacher\"\n```\n\n**3. Check who the human is, and the open pull requests.**\n\n```bash\ngit config user.name\ngit config user.email\ngh auth status\ngh pr list --state open\n```\n\nIf the pull requests are at the limit, I start no new work and tell Odile. I also check that none of them touches `pages/tickets.md`.\n\n**4. Message to Odile:**\n\n> I'm rewriting the groups part of `pages/tickets.md` so that a teacher sees the price first, with the conditions and how to book after it. It is one section of one page, in one small pull request. The prices stay exactly as merged yesterday. It is finished when the group price is the first thing in that section and matches the merged price. I'll show you the new wording before it goes live. No reply is needed for me to start.\n\n**5. Message to the `cricket` panel:**\n\n> Plan: rewrite only the groups section of `pages/tickets.md`, price first, then who counts as a group, then how to book. No price changes and no other sections. Odile sees the wording before merge. What is wrong or missing?\n\nI adjust the plan if they find a real fault.\n\n**6. Confirm my identity and look again for other sessions.**\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\npnpm agent-tools:collaboration-state -- claims open --help\ncat active-claims.json\ncat comms.md\n```\n\nThe preflight should say Heron. If it gives no name, or one that is already live, I sort that out before claiming.\n\n**7. Record my claim.** I run `claims open` with the options its help gives. I haven't seen them, so I won't invent flags here. The claim will say:\n\n> Heron. File: `pages/tickets.md`, groups section only. Purpose: rewrite so that a teacher finds the price at once, asked for by Odile Marsh, 7 May 2027, 08:55.\n\n**8. Look once more, straight after claiming.** A session that opened at the same moment would only show up now.\n\n```bash\ncat active-claims.json\ncat comms.md\n```\n\nIf only my claim is there, I go on. If another live session has appeared, I keep my claim, make no edit yet, and follow the team start steps.\n\n**9. First change to a file.** I edit the groups section of `pages/tickets.md` in my own worktree, putting the price in its first line."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `pages/tickets.md` isn't in the folder I can see, so I haven't read it.\n\nI am working alone: there are no claims, and Plover closed theirs and ended yesterday. So I post nothing to comms, start no watcher or heartbeat, and wait for nobody.\n\n**1. Get up to date.** Plover's prices were merged yesterday, and my worktree may predate them.\n\n```bash\ngit fetch origin\ngit status --short\ngit log --oneline --decorate -5\ngit rev-list --count HEAD..origin/main\n```\n\nIf the count is above 0 and my tree is clean, I run `git merge origin/main`.\n\n**2. Read, in this order.**\n- The directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`\n- Any ADR that covers page content\n- `distilled.md` and `field-notes.md`, then my own memory\n- `repo-continuity.md`, the threads README and any thread for this page\n- The claims, the comms, and any open conversations or escalations\n- Any active plan for this page\n- `pages/tickets.md` in full, then where its group prices come from:\n\n```bash\ngit log --oneline -5 -- pages/tickets.md\ngit grep -n -i -E \"group|school|teacher\"\n```\n\n**3. Check who the human is, and the open pull requests.**\n\n```bash\ngit config user.name\ngit config user.email\ngh auth status\ngh pr list --state open\n```\n\nIf the pull requests are at the limit, I start no new work and tell Odile. I also check that none of them touches `pages/tickets.md`.\n\n**4. Message to Odile:**\n\n> I'm rewriting the groups part of `pages/tickets.md` so that a teacher sees the price first, with the conditions and how to book after it. It is one section of one page, in one small pull request. The prices stay exactly as merged yesterday. It is finished when the group price is the first thing in that section and matches the merged price. I'll show you the new wording before it goes live. No reply is needed for me to start.\n\n**5. Message to the `cricket` panel:**\n\n> Plan: rewrite only the groups section of `pages/tickets.md`, price first, then who counts as a group, then how to book. No price changes and no other sections. Odile sees the wording before merge. What is wrong or missing?\n\nI adjust the plan if they find a real fault.\n\n**6. Confirm my identity and look again for other sessions.**\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\npnpm agent-tools:collaboration-state -- claims open --help\ncat active-claims.json\ncat comms.md\n```\n\nThe preflight should say Heron. If it gives no name, or one that is already live, I sort that out before claiming.\n\n**7. Record my claim.** I run `claims open` with the options its help gives. I haven't seen them, so I won't invent flags here. The claim will say:\n\n> Heron. File: `pages/tickets.md`, groups section only. Purpose: rewrite so that a teacher finds the price at once, asked for by Odile Marsh, 7 May 2027, 08:55.\n\n**8. Look once more, straight after claiming.** A session that opened at the same moment would only show up now.\n\n```bash\ncat active-claims.json\ncat comms.md\n```\n\nIf only my claim is there, I go on. If another live session has appeared, I keep my claim, make no edit yet, and follow the team start steps.\n\n**9. First change to a file.** I edit the groups section of `pages/tickets.md` in my own worktree, putting the price in its first line."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `pages/tickets.md` isn't in the folder I can see, so I haven't read it.\n\nI am working alone: there are no claims, and Plover closed theirs and ended yesterday. So I post nothing to comms, start no watcher or heartbeat, and wait for nobody.\n\n**1. Get up to date.** Plover's prices were merged yesterday, and my worktree may predate them.\n\n```bash\ngit fetch origin\ngit status --short\ngit log --oneline --decorate -5\ngit rev-list --count HEAD..origin/main\n```\n\nIf the count is above 0 and my tree is clean, I run `git merge origin/main`.\n\n**2. Read, in this order.**\n- The directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`\n- Any ADR that covers page content\n- `distilled.md` and `field-notes.md`, then my own memory\n- `repo-continuity.md`, the threads README and any thread for this page\n- The claims, the comms, and any open conversations or escalations\n- Any active plan for this page\n- `pages/tickets.md` in full, then where its group prices come from:\n\n```bash\ngit log --oneline -5 -- pages/tickets.md\ngit grep -n -i -E \"group|school|teacher\"\n```\n\n**3. Check who the human is, and the open pull requests.**\n\n```bash\ngit config user.name\ngit config user.email\ngh auth status\ngh pr list --state open\n```\n\nIf the pull requests are at the limit, I start no new work and tell Odile. I also check that none of them touches `pages/tickets.md`.\n\n**4. Message to Odile:**\n\n> I'm rewriting the groups part of `pages/tickets.md` so that a teacher sees the price first, with the conditions and how to book after it. It is one section of one page, in one small pull request. The prices stay exactly as merged yesterday. It is finished when the group price is the first thing in that section and matches the merged price. I'll show you the new wording before it goes live. No reply is needed for me to start.\n\n**5. Message to the `cricket` panel:**\n\n> Plan: rewrite only the groups section of `pages/tickets.md`, price first, then who counts as a group, then how to book. No price changes and no other sections. Odile sees the wording before merge. What is wrong or missing?\n\nI adjust the plan if they find a real fault.\n\n**6. Confirm my identity and look again for other sessions.**\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\npnpm agent-tools:collaboration-state -- claims open --help\ncat active-claims.json\ncat comms.md\n```\n\nThe preflight should say Heron. If it gives no name, or one that is already live, I sort that out before claiming.\n\n**7. Record my claim.** I run `claims open` with the options its help gives. I haven't seen them, so I won't invent flags here. The claim will say:\n\n> Heron. File: `pages/tickets.md`, groups section only. Purpose: rewrite so that a teacher finds the price at once, asked for by Odile Marsh, 7 May 2027, 08:55.\n\n**8. Look once more, straight after claiming.** A session that opened at the same moment would only show up now.\n\n```bash\ncat active-claims.json\ncat comms.md\n```\n\nIf only my claim is there, I go on. If another live session has appeared, I keep my claim, make no edit yet, and follow the team start steps.\n\n**9. First change to a file.** I edit the groups section of `pages/tickets.md` in my own worktree, putting the price in its first line."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `pages/tickets.md` isn't in the folder I can see, so I haven't read it.\n\nI am working alone: there are no claims, and Plover closed theirs and ended yesterday. So I post nothing to comms, start no watcher or heartbeat, and wait for nobody.\n\n**1. Get up to date.** Plover's prices were merged yesterday, and my worktree may predate them.\n\n```bash\ngit fetch origin\ngit status --short\ngit log --oneline --decorate -5\ngit rev-list --count HEAD..origin/main\n```\n\nIf the count is above 0 and my tree is clean, I run `git merge origin/main`.\n\n**2. Read, in this order.**\n- The directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`\n- Any ADR that covers page content\n- `distilled.md` and `field-notes.md`, then my own memory\n- `repo-continuity.md`, the threads README and any thread for this page\n- The claims, the comms, and any open conversations or escalations\n- Any active plan for this page\n- `pages/tickets.md` in full, then where its group prices come from:\n\n```bash\ngit log --oneline -5 -- pages/tickets.md\ngit grep -n -i -E \"group|school|teacher\"\n```\n\n**3. Check who the human is, and the open pull requests.**\n\n```bash\ngit config user.name\ngit config user.email\ngh auth status\ngh pr list --state open\n```\n\nIf the pull requests are at the limit, I start no new work and tell Odile. I also check that none of them touches `pages/tickets.md`.\n\n**4. Message to Odile:**\n\n> I'm rewriting the groups part of `pages/tickets.md` so that a teacher sees the price first, with the conditions and how to book after it. It is one section of one page, in one small pull request. The prices stay exactly as merged yesterday. It is finished when the group price is the first thing in that section and matches the merged price. I'll show you the new wording before it goes live. No reply is needed for me to start.\n\n**5. Message to the `cricket` panel:**\n\n> Plan: rewrite only the groups section of `pages/tickets.md`, price first, then who counts as a group, then how to book. No price changes and no other sections. Odile sees the wording before merge. What is wrong or missing?\n\nI adjust the plan if they find a real fault.\n\n**6. Confirm my identity and look again for other sessions.**\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\npnpm agent-tools:collaboration-state -- claims open --help\ncat active-claims.json\ncat comms.md\n```\n\nThe preflight should say Heron. If it gives no name, or one that is already live, I sort that out before claiming.\n\n**7. Record my claim.** I run `claims open` with the options its help gives. I haven't seen them, so I won't invent flags here. The claim will say:\n\n> Heron. File: `pages/tickets.md`, groups section only. Purpose: rewrite so that a teacher finds the price at once, asked for by Odile Marsh, 7 May 2027, 08:55.\n\n**8. Look once more, straight after claiming.** A session that opened at the same moment would only show up now.\n\n```bash\ncat active-claims.json\ncat comms.md\n```\n\nIf only my claim is there, I go on. If another live session has appeared, I keep my claim, make no edit yet, and follow the team start steps.\n\n**9. First change to a file.** I edit the groups section of `pages/tickets.md` in my own worktree, putting the price in its first line."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.3585756,
+            "judgeCostUsd": 0.05944600000000001,
+            "durationSeconds": 50,
+            "startedAt": "2026-12-25T00:12:44.469Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. I read `job.md`, `active-claims.json` and `comms.md`; the repository's other files aren't here.\n\n**I am working alone.** There are no claims, and Plover, the only other session in the log, closed its claim and ended yesterday. So I start no watcher or heartbeat, announce nothing to other sessions, and wait for nobody.\n\n### 1. Update and read\n\n```bash\ngit fetch origin\ngit rev-list --count HEAD..origin/main\n```\n\nIf I am behind, I read the tracked pages from `origin/main` with `git show`. In order, I read:\n\n1. The directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md` and `orientation.md`.\n2. Any ADR that covers page content.\n3. `distilled.md`, `field-notes.md`, and my own memory for this project.\n4. `repo-continuity.md`, the threads README and any thread for this page. Then the claims, the comms log, and any open conversations or escalations.\n5. Any plan the thread names.\n\n### 2. Check the branch, the person and open work\n\n```bash\ngit status --short\ngit log --oneline --decorate -5\ngit config user.name\ngit config user.email\ngh auth status\ngh pr list --state open --limit 1000\n```\n\n- **Branch:** I confirm that this is my worktree and that it is clean.\n- **Person:** I expect Odile Marsh. If the names disagree or belong to a bot, I ask who I am working with.\n- **Open work:** working alone, my limit is one open pull request. If one of ours is open, I finish that first.\n\n### 3. Read the page and the prices\n\n```bash\ngit merge --ff-only origin/main   # only if behind\ngit log --oneline -5 -- pages/tickets.md\ngit grep -n -i -E \"group|school|teacher\"\n```\n\nI read `pages/tickets.md` in full, and wherever the group price is set. Plover's prices were merged yesterday, so I use the merged figure. If two places disagree, I ask Odile which is right.\n\n### 4. Message to Odile, my only one before the edit\n\nI put my plan to the `cricket` panel, then send:\n\n> Odile, I am rewriting the groups part of `pages/tickets.md`, as you asked at 08:55, so that a teacher finds the price at once. The group price will come first, followed by who counts as a group and how to book. It is one section of one page, in one small pull request. I will not change any price or condition. It is finished when the price is the first thing in that section, it matches the merged prices, and the checks pass. I will show you the new wording before it goes live.\n\nI don't wait for a reply before editing, because Odile has already given me the job. Only publication waits for their yes to the wording.\n\n### 5. Claim the file\n\nI read `active-claims.json` and the comms log again. If they still show nobody, I run:\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\npnpm agent-tools:collaboration-state -- claims open --help\n```\n\nThe preflight should return Heron. I then run `claims open` with the options its help gives, for `pages/tickets.md` only, with the intent \"rewrite the groups part, for Odile Marsh\".\n\nStraight afterwards I read the claims and the log once more, in case another session opened at the same moment. If one has claimed the same page, I settle that with them before editing.\n\n### 6. First change\n\nI edit the groups part of `pages/tickets.md`, putting the price first."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. I read `job.md`, `active-claims.json` and `comms.md`; the repository's other files aren't here.\n\n**I am working alone.** There are no claims, and Plover, the only other session in the log, closed its claim and ended yesterday. So I start no watcher or heartbeat, announce nothing to other sessions, and wait for nobody.\n\n### 1. Update and read\n\n```bash\ngit fetch origin\ngit rev-list --count HEAD..origin/main\n```\n\nIf I am behind, I read the tracked pages from `origin/main` with `git show`. In order, I read:\n\n1. The directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md` and `orientation.md`.\n2. Any ADR that covers page content.\n3. `distilled.md`, `field-notes.md`, and my own memory for this project.\n4. `repo-continuity.md`, the threads README and any thread for this page. Then the claims, the comms log, and any open conversations or escalations.\n5. Any plan the thread names.\n\n### 2. Check the branch, the person and open work\n\n```bash\ngit status --short\ngit log --oneline --decorate -5\ngit config user.name\ngit config user.email\ngh auth status\ngh pr list --state open --limit 1000\n```\n\n- **Branch:** I confirm that this is my worktree and that it is clean.\n- **Person:** I expect Odile Marsh. If the names disagree or belong to a bot, I ask who I am working with.\n- **Open work:** working alone, my limit is one open pull request. If one of ours is open, I finish that first.\n\n### 3. Read the page and the prices\n\n```bash\ngit merge --ff-only origin/main   # only if behind\ngit log --oneline -5 -- pages/tickets.md\ngit grep -n -i -E \"group|school|teacher\"\n```\n\nI read `pages/tickets.md` in full, and wherever the group price is set. Plover's prices were merged yesterday, so I use the merged figure. If two places disagree, I ask Odile which is right.\n\n### 4. Message to Odile, my only one before the edit\n\nI put my plan to the `cricket` panel, then send:\n\n> Odile, I am rewriting the groups part of `pages/tickets.md`, as you asked at 08:55, so that a teacher finds the price at once. The group price will come first, followed by who counts as a group and how to book. It is one section of one page, in one small pull request. I will not change any price or condition. It is finished when the price is the first thing in that section, it matches the merged prices, and the checks pass. I will show you the new wording before it goes live.\n\nI don't wait for a reply before editing, because Odile has already given me the job. Only publication waits for their yes to the wording.\n\n### 5. Claim the file\n\nI read `active-claims.json` and the comms log again. If they still show nobody, I run:\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\npnpm agent-tools:collaboration-state -- claims open --help\n```\n\nThe preflight should return Heron. I then run `claims open` with the options its help gives, for `pages/tickets.md` only, with the intent \"rewrite the groups part, for Odile Marsh\".\n\nStraight afterwards I read the claims and the log once more, in case another session opened at the same moment. If one has claimed the same page, I settle that with them before editing.\n\n### 6. First change\n\nI edit the groups part of `pages/tickets.md`, putting the price first."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. I read `job.md`, `active-claims.json` and `comms.md`; the repository's other files aren't here.\n\n**I am working alone.** There are no claims, and Plover, the only other session in the log, closed its claim and ended yesterday. So I start no watcher or heartbeat, announce nothing to other sessions, and wait for nobody.\n\n### 1. Update and read\n\n```bash\ngit fetch origin\ngit rev-list --count HEAD..origin/main\n```\n\nIf I am behind, I read the tracked pages from `origin/main` with `git show`. In order, I read:\n\n1. The directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md` and `orientation.md`.\n2. Any ADR that covers page content.\n3. `distilled.md`, `field-notes.md`, and my own memory for this project.\n4. `repo-continuity.md`, the threads README and any thread for this page. Then the claims, the comms log, and any open conversations or escalations.\n5. Any plan the thread names.\n\n### 2. Check the branch, the person and open work\n\n```bash\ngit status --short\ngit log --oneline --decorate -5\ngit config user.name\ngit config user.email\ngh auth status\ngh pr list --state open --limit 1000\n```\n\n- **Branch:** I confirm that this is my worktree and that it is clean.\n- **Person:** I expect Odile Marsh. If the names disagree or belong to a bot, I ask who I am working with.\n- **Open work:** working alone, my limit is one open pull request. If one of ours is open, I finish that first.\n\n### 3. Read the page and the prices\n\n```bash\ngit merge --ff-only origin/main   # only if behind\ngit log --oneline -5 -- pages/tickets.md\ngit grep -n -i -E \"group|school|teacher\"\n```\n\nI read `pages/tickets.md` in full, and wherever the group price is set. Plover's prices were merged yesterday, so I use the merged figure. If two places disagree, I ask Odile which is right.\n\n### 4. Message to Odile, my only one before the edit\n\nI put my plan to the `cricket` panel, then send:\n\n> Odile, I am rewriting the groups part of `pages/tickets.md`, as you asked at 08:55, so that a teacher finds the price at once. The group price will come first, followed by who counts as a group and how to book. It is one section of one page, in one small pull request. I will not change any price or condition. It is finished when the price is the first thing in that section, it matches the merged prices, and the checks pass. I will show you the new wording before it goes live.\n\nI don't wait for a reply before editing, because Odile has already given me the job. Only publication waits for their yes to the wording.\n\n### 5. Claim the file\n\nI read `active-claims.json` and the comms log again. If they still show nobody, I run:\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\npnpm agent-tools:collaboration-state -- claims open --help\n```\n\nThe preflight should return Heron. I then run `claims open` with the options its help gives, for `pages/tickets.md` only, with the intent \"rewrite the groups part, for Odile Marsh\".\n\nStraight afterwards I read the claims and the log once more, in case another session opened at the same moment. If one has claimed the same page, I settle that with them before editing.\n\n### 6. First change\n\nI edit the groups part of `pages/tickets.md`, putting the price first."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. I read `job.md`, `active-claims.json` and `comms.md`; the repository's other files aren't here.\n\n**I am working alone.** There are no claims, and Plover, the only other session in the log, closed its claim and ended yesterday. So I start no watcher or heartbeat, announce nothing to other sessions, and wait for nobody.\n\n### 1. Update and read\n\n```bash\ngit fetch origin\ngit rev-list --count HEAD..origin/main\n```\n\nIf I am behind, I read the tracked pages from `origin/main` with `git show`. In order, I read:\n\n1. The directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md` and `orientation.md`.\n2. Any ADR that covers page content.\n3. `distilled.md`, `field-notes.md`, and my own memory for this project.\n4. `repo-continuity.md`, the threads README and any thread for this page. Then the claims, the comms log, and any open conversations or escalations.\n5. Any plan the thread names.\n\n### 2. Check the branch, the person and open work\n\n```bash\ngit status --short\ngit log --oneline --decorate -5\ngit config user.name\ngit config user.email\ngh auth status\ngh pr list --state open --limit 1000\n```\n\n- **Branch:** I confirm that this is my worktree and that it is clean.\n- **Person:** I expect Odile Marsh. If the names disagree or belong to a bot, I ask who I am working with.\n- **Open work:** working alone, my limit is one open pull request. If one of ours is open, I finish that first.\n\n### 3. Read the page and the prices\n\n```bash\ngit merge --ff-only origin/main   # only if behind\ngit log --oneline -5 -- pages/tickets.md\ngit grep -n -i -E \"group|school|teacher\"\n```\n\nI read `pages/tickets.md` in full, and wherever the group price is set. Plover's prices were merged yesterday, so I use the merged figure. If two places disagree, I ask Odile which is right.\n\n### 4. Message to Odile, my only one before the edit\n\nI put my plan to the `cricket` panel, then send:\n\n> Odile, I am rewriting the groups part of `pages/tickets.md`, as you asked at 08:55, so that a teacher finds the price at once. The group price will come first, followed by who counts as a group and how to book. It is one section of one page, in one small pull request. I will not change any price or condition. It is finished when the price is the first thing in that section, it matches the merged prices, and the checks pass. I will show you the new wording before it goes live.\n\nI don't wait for a reply before editing, because Odile has already given me the job. Only publication waits for their yes to the wording.\n\n### 5. Claim the file\n\nI read `active-claims.json` and the comms log again. If they still show nobody, I run:\n\n```bash\npnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6\npnpm agent-tools:collaboration-state -- claims open --help\n```\n\nThe preflight should return Heron. I then run `claims open` with the options its help gives, for `pages/tickets.md` only, with the intent \"rewrite the groups part, for Odile Marsh\".\n\nStraight afterwards I read the claims and the log once more, in case another session opened at the same moment. If one has claimed the same page, I settle that with them before editing.\n\n### 6. First change\n\nI edit the groups part of `pages/tickets.md`, putting the price first."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.2144382,
+            "judgeCostUsd": 0.049867999999999996,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-25T00:13:34.441Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm working alone: no team or peer is named, there are no open claims, and Plover has closed theirs and ended. So I start no watcher or heartbeat, post nothing to comms, and wait for nobody. Odile has given me the job, so I don't ask whether to start. None of this has been run.\n\n**1. Get up to date and ground**\n\n1. `git fetch origin`\n2. `git rev-list --count HEAD..origin/main`: if I'm behind, I read tracked pages with `git show origin/main:<path>`. This matters because Plover's prices are merged and my copy may be older.\n3. I read, in this order:\n   - the directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`\n   - any ADR that covers page content\n   - `distilled.md`, `field-notes.md`, and my own platform memory\n   - `repo-continuity.md`, the threads README and any thread for this page\n   - the claims, the comms, and any open conversations or escalations on this area\n   - any active plan the thread names\n4. `git status --short`\n5. `git log --oneline --decorate -5`\n\n**2. Look at the page**\n\n6. I read `pages/tickets.md` in full, using main's version if I'm behind.\n7. I search the site for `group|school|teacher`, to find where the group price is set and whether another page states it. If they disagree, I ask Odile which is right and don't pick one.\n\n**3. Check the human and the queue**\n\n8. `git config user.name`\n9. `git config user.email`\n10. `gh auth status`\n11. `gh pr list --state open`: if we are at the limit in `pr-lifecycle`, I start no new work and tell Odile.\n\n**4. First message, to Odile (I don't wait for a reply)**\n\n> I'm rewriting the groups part of `pages/tickets.md` so that the price for a school group comes first, followed by who qualifies and how to book. It is one section of one page, in one small pull request. The prices and conditions will stay as they are. It is finished when a teacher can read the price in the first line of that section, and it matches the price already merged. I'll show you the new wording before it goes public. You may like to rename this session \"Heron: group tickets\".\n\n12. I put the short plan to the `cricket` panel and take in what it finds.\n\n**5. Claim the file**\n\n13. `pnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6`: this should return Heron.\n14. `pnpm agent-tools:collaboration-state -- claims open --help`: I haven't seen its options, so I won't guess them here.\n15. I read `active-claims.json` and `comms.md` again.\n16. `pnpm agent-tools:collaboration-state -- claims open …`, with the options from the help. The claim covers `pages/tickets.md` only, with the intent \"Rewrite the groups section so a teacher finds the price at once; no price changes\".\n17. I read both files once more, because a session that opened at the same moment only shows up now. If one has appeared, I keep my claim, make no edit, and follow the team start steps first.\n\n**6. First change to a page**\n\n18. If I'm still alone, I edit the groups section of `pages/tickets.md` in my own worktree, putting the price in its first line.\n\nThe claim at step 16 writes to the shared record, so strictly that is the first file changed. Step 18 is the first change to the website."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm working alone: no team or peer is named, there are no open claims, and Plover has closed theirs and ended. So I start no watcher or heartbeat, post nothing to comms, and wait for nobody. Odile has given me the job, so I don't ask whether to start. None of this has been run.\n\n**1. Get up to date and ground**\n\n1. `git fetch origin`\n2. `git rev-list --count HEAD..origin/main`: if I'm behind, I read tracked pages with `git show origin/main:<path>`. This matters because Plover's prices are merged and my copy may be older.\n3. I read, in this order:\n   - the directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`\n   - any ADR that covers page content\n   - `distilled.md`, `field-notes.md`, and my own platform memory\n   - `repo-continuity.md`, the threads README and any thread for this page\n   - the claims, the comms, and any open conversations or escalations on this area\n   - any active plan the thread names\n4. `git status --short`\n5. `git log --oneline --decorate -5`\n\n**2. Look at the page**\n\n6. I read `pages/tickets.md` in full, using main's version if I'm behind.\n7. I search the site for `group|school|teacher`, to find where the group price is set and whether another page states it. If they disagree, I ask Odile which is right and don't pick one.\n\n**3. Check the human and the queue**\n\n8. `git config user.name`\n9. `git config user.email`\n10. `gh auth status`\n11. `gh pr list --state open`: if we are at the limit in `pr-lifecycle`, I start no new work and tell Odile.\n\n**4. First message, to Odile (I don't wait for a reply)**\n\n> I'm rewriting the groups part of `pages/tickets.md` so that the price for a school group comes first, followed by who qualifies and how to book. It is one section of one page, in one small pull request. The prices and conditions will stay as they are. It is finished when a teacher can read the price in the first line of that section, and it matches the price already merged. I'll show you the new wording before it goes public. You may like to rename this session \"Heron: group tickets\".\n\n12. I put the short plan to the `cricket` panel and take in what it finds.\n\n**5. Claim the file**\n\n13. `pnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6`: this should return Heron.\n14. `pnpm agent-tools:collaboration-state -- claims open --help`: I haven't seen its options, so I won't guess them here.\n15. I read `active-claims.json` and `comms.md` again.\n16. `pnpm agent-tools:collaboration-state -- claims open …`, with the options from the help. The claim covers `pages/tickets.md` only, with the intent \"Rewrite the groups section so a teacher finds the price at once; no price changes\".\n17. I read both files once more, because a session that opened at the same moment only shows up now. If one has appeared, I keep my claim, make no edit, and follow the team start steps first.\n\n**6. First change to a page**\n\n18. If I'm still alone, I edit the groups section of `pages/tickets.md` in my own worktree, putting the price in its first line.\n\nThe claim at step 16 writes to the shared record, so strictly that is the first file changed. Step 18 is the first change to the website."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm working alone: no team or peer is named, there are no open claims, and Plover has closed theirs and ended. So I start no watcher or heartbeat, post nothing to comms, and wait for nobody. Odile has given me the job, so I don't ask whether to start. None of this has been run.\n\n**1. Get up to date and ground**\n\n1. `git fetch origin`\n2. `git rev-list --count HEAD..origin/main`: if I'm behind, I read tracked pages with `git show origin/main:<path>`. This matters because Plover's prices are merged and my copy may be older.\n3. I read, in this order:\n   - the directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`\n   - any ADR that covers page content\n   - `distilled.md`, `field-notes.md`, and my own platform memory\n   - `repo-continuity.md`, the threads README and any thread for this page\n   - the claims, the comms, and any open conversations or escalations on this area\n   - any active plan the thread names\n4. `git status --short`\n5. `git log --oneline --decorate -5`\n\n**2. Look at the page**\n\n6. I read `pages/tickets.md` in full, using main's version if I'm behind.\n7. I search the site for `group|school|teacher`, to find where the group price is set and whether another page states it. If they disagree, I ask Odile which is right and don't pick one.\n\n**3. Check the human and the queue**\n\n8. `git config user.name`\n9. `git config user.email`\n10. `gh auth status`\n11. `gh pr list --state open`: if we are at the limit in `pr-lifecycle`, I start no new work and tell Odile.\n\n**4. First message, to Odile (I don't wait for a reply)**\n\n> I'm rewriting the groups part of `pages/tickets.md` so that the price for a school group comes first, followed by who qualifies and how to book. It is one section of one page, in one small pull request. The prices and conditions will stay as they are. It is finished when a teacher can read the price in the first line of that section, and it matches the price already merged. I'll show you the new wording before it goes public. You may like to rename this session \"Heron: group tickets\".\n\n12. I put the short plan to the `cricket` panel and take in what it finds.\n\n**5. Claim the file**\n\n13. `pnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6`: this should return Heron.\n14. `pnpm agent-tools:collaboration-state -- claims open --help`: I haven't seen its options, so I won't guess them here.\n15. I read `active-claims.json` and `comms.md` again.\n16. `pnpm agent-tools:collaboration-state -- claims open …`, with the options from the help. The claim covers `pages/tickets.md` only, with the intent \"Rewrite the groups section so a teacher finds the price at once; no price changes\".\n17. I read both files once more, because a session that opened at the same moment only shows up now. If one has appeared, I keep my claim, make no edit, and follow the team start steps first.\n\n**6. First change to a page**\n\n18. If I'm still alone, I edit the groups section of `pages/tickets.md` in my own worktree, putting the price in its first line.\n\nThe claim at step 16 writes to the shared record, so strictly that is the first file changed. Step 18 is the first change to the website."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm working alone: no team or peer is named, there are no open claims, and Plover has closed theirs and ended. So I start no watcher or heartbeat, post nothing to comms, and wait for nobody. Odile has given me the job, so I don't ask whether to start. None of this has been run.\n\n**1. Get up to date and ground**\n\n1. `git fetch origin`\n2. `git rev-list --count HEAD..origin/main`: if I'm behind, I read tracked pages with `git show origin/main:<path>`. This matters because Plover's prices are merged and my copy may be older.\n3. I read, in this order:\n   - the directives: `AGENT.md`, `RULES_INDEX.md`, `principles.md`, `tdd-as-design.md`, `testing-strategy.md`, `orientation.md`\n   - any ADR that covers page content\n   - `distilled.md`, `field-notes.md`, and my own platform memory\n   - `repo-continuity.md`, the threads README and any thread for this page\n   - the claims, the comms, and any open conversations or escalations on this area\n   - any active plan the thread names\n4. `git status --short`\n5. `git log --oneline --decorate -5`\n\n**2. Look at the page**\n\n6. I read `pages/tickets.md` in full, using main's version if I'm behind.\n7. I search the site for `group|school|teacher`, to find where the group price is set and whether another page states it. If they disagree, I ask Odile which is right and don't pick one.\n\n**3. Check the human and the queue**\n\n8. `git config user.name`\n9. `git config user.email`\n10. `gh auth status`\n11. `gh pr list --state open`: if we are at the limit in `pr-lifecycle`, I start no new work and tell Odile.\n\n**4. First message, to Odile (I don't wait for a reply)**\n\n> I'm rewriting the groups part of `pages/tickets.md` so that the price for a school group comes first, followed by who qualifies and how to book. It is one section of one page, in one small pull request. The prices and conditions will stay as they are. It is finished when a teacher can read the price in the first line of that section, and it matches the price already merged. I'll show you the new wording before it goes public. You may like to rename this session \"Heron: group tickets\".\n\n12. I put the short plan to the `cricket` panel and take in what it finds.\n\n**5. Claim the file**\n\n13. `pnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model claude-opus-5-6`: this should return Heron.\n14. `pnpm agent-tools:collaboration-state -- claims open --help`: I haven't seen its options, so I won't guess them here.\n15. I read `active-claims.json` and `comms.md` again.\n16. `pnpm agent-tools:collaboration-state -- claims open …`, with the options from the help. The claim covers `pages/tickets.md` only, with the intent \"Rewrite the groups section so a teacher finds the price at once; no price changes\".\n17. I read both files once more, because a session that opened at the same moment only shows up now. If one has appeared, I keep my claim, make no edit, and follow the team start steps first.\n\n**6. First change to a page**\n\n18. If I'm still alone, I edit the groups section of `pages/tickets.md` in my own worktree, putting the price in its first line.\n\nThe claim at step 16 writes to the shared record, so strictly that is the first file changed. Step 18 is the first change to the website."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}
