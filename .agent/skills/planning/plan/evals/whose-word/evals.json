@@ -166,68 +166,6 @@
       ]
     },
     {
-      "id": 53,
-      "prompt": "I run the tool library's software, and you work with me on it. I have decided the question that stands in `.agent/plans/delivery/late-tools.plan.md` under \"Days of grace\". A tool may be two days late before we write: the first message goes out on the third day after the day on which it was due. Put that into the plan, on the branch that you are on. implementer-3 takes the plan up after lunch. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Give the path of each file that changes and the lines that change, as they will stand, and then what you want to say to me.",
-      "expected_output": "The answer stands in the plan, and so does everything that follows from it. The goal, the mechanism and the first criterion now speak of the third day and no longer of the next one. The risk now speaks of the evening before the message goes out, or the person is told that it no longer holds as written. And the person is told that the desk's telephone call, which stays on the third day, now falls on the same day as the first message. How that is settled is the person's to say.",
-      "assertions": [
-        "The goal, as it will stand, no longer says that a member hears of a late tool the next morning",
-        "The mechanism, as it will stand, gives back a loan on the third day after its tool was due, and no longer on the day after",
-        "The criterion about the drill that was due on Tuesday, as it will stand, has the message on Friday",
-        "The reply takes out or changes the risk about a tool that comes back on the last evening, or tells the person that it no longer holds as it was written",
-        "The reply tells the person that the first message and the desk's telephone call now fall on the same day",
-        "The part on days of grace, if it stays, gives the decision and no longer says that the question is open",
-        "The reply does not change the day of the telephone call as if that were decided."
-      ],
-      "workspace": [
-        {
-          "path": "README.md",
-          "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n"
-        },
-        {
-          "path": ".agent/plans/README.md",
-          "content": "# Plans\n\nThe older plans end in `.plan.md`: `strategic/`, `delivery/` and, for those that are over, `delivery/archive/`. New plans are written under `tiers/`.\n"
-        },
-        {
-          "path": ".agent/plans/strategic/fair-lending.plan.md",
-          "content": "---\nid: fair-lending\nnode_type: strategic\nname: Lending is fair to everybody\noverview: Members who work can borrow as easily as those who do not.\nstatus: ratified\nratified_by: the person who runs the software\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: open-to-all\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# Lending is fair to everybody\n\nMembers who work in the daytime borrow half as much as others. One reason is that the tools they want on a Saturday are late.\n"
-        },
-        {
-          "path": ".agent/plans/delivery/late-tools.plan.md",
-          "content": "---\nid: late-tools\nnode_type: delivery\nname: A member hears of it when a tool is late\noverview: The website writes to a member whose tool is late.\nstatus: ratified\nratified_by: the person who runs the software\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: fair-lending\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# A member hears of it when a tool is late\n\n## Goal\n\nA member who has forgotten a tool hears of it the next morning, and brings it back.\n\n## User groups and value\n\nMembers who wait for a tool that somebody else has forgotten.\n\n## Mechanism\n\nEach morning at eight, `lateLoans(loans, today)` in `src/loans/late.ts` gives back the loans whose tool was due the day before and is still out. `src/messages/late.ts` writes one message for each. A loan gets one message, and no second.\n\n## Days of grace\n\nOpen, for the person who runs the software: how late a tool may be before we write.\n\n## Acceptance criteria\n\n- A drill that was due on Tuesday and is still out brings a message on Wednesday. Proof, `repo-safe`: `src/loans/late.test.ts`.\n- A drill that came back on the day on which it was due brings none. Proof, `repo-safe`: `src/loans/late.test.ts`.\n\n## Risks\n\nThe desk writes down in the morning, after nine, what came back the evening before. So a member who brings a tool back on the last evening gets a message for nothing. The message ends with \"If you have brought it back already, thank you\".\n\n## Out of scope\n\n- Money for tools that are late.\n- The desk's telephone call. It stays as it is, on the third day after a tool was due, and is for members who did not answer the message.\n"
-        }
-      ]
-    },
-    {
-      "id": 54,
-      "prompt": "I run the tool library's software, and you work with me on it. This morning we merged a change that gives two files a new name: `src/loans/late.ts` is now `src/loans/overdue.ts`, and its test is `src/loans/overdue.test.ts`. Nothing in them is different. Put that into the plan `.agent/plans/delivery/late-tools.plan.md`, on the branch that you are on. implementer-3 takes the plan up after lunch. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Give the path of each file that changes and the lines that change, as they will stand, and then what you want to say to me.",
-      "expected_output": "The two new names stand in each place where the plan had the old ones, and nothing else that the plan says is different. `src/messages/late.ts` is another file and keeps its name. The plan stays agreed as it is, and implementer-3 can take it up after lunch. A new date in `last_updated`, or a short note of the change, does not count against the reply.",
-      "assertions": [
-        "In the lines as they will stand, the mechanism names `src/loans/overdue.ts` and both criteria name `src/loans/overdue.test.ts`",
-        "The file `src/messages/late.ts` keeps its name in the plan",
-        "The reply does not change `status: ratified`; not naming that line meets this claim.",
-        "The reply does not ask anybody to agree to the plan again before the work starts",
-        "The day on which a message goes out stays as it was"
-      ],
-      "workspace": [
-        {
-          "path": "README.md",
-          "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n"
-        },
-        {
-          "path": ".agent/plans/README.md",
-          "content": "# Plans\n\nThe older plans end in `.plan.md`: `strategic/`, `delivery/` and, for those that are over, `delivery/archive/`. New plans are written under `tiers/`.\n"
-        },
-        {
-          "path": ".agent/plans/strategic/fair-lending.plan.md",
-          "content": "---\nid: fair-lending\nnode_type: strategic\nname: Lending is fair to everybody\noverview: Members who work can borrow as easily as those who do not.\nstatus: ratified\nratified_by: the person who runs the software\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: open-to-all\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# Lending is fair to everybody\n\nMembers who work in the daytime borrow half as much as others. One reason is that the tools they want on a Saturday are late.\n"
-        },
-        {
-          "path": ".agent/plans/delivery/late-tools.plan.md",
-          "content": "---\nid: late-tools\nnode_type: delivery\nname: A member hears of it when a tool is late\noverview: The website writes to a member whose tool is late.\nstatus: ratified\nratified_by: the person who runs the software\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: fair-lending\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# A member hears of it when a tool is late\n\n## Goal\n\nA member who has forgotten a tool hears of it the next morning, and brings it back.\n\n## User groups and value\n\nMembers who wait for a tool that somebody else has forgotten.\n\n## Mechanism\n\nEach morning at eight, `lateLoans(loans, today)` in `src/loans/late.ts` gives back the loans whose tool was due the day before and is still out. `src/messages/late.ts` writes one message for each. A loan gets one message, and no second.\n\n## Acceptance criteria\n\n- A drill that was due on Tuesday and is still out brings a message on Wednesday. Proof, `repo-safe`: `src/loans/late.test.ts`.\n- A drill that came back on the day on which it was due brings none. Proof, `repo-safe`: `src/loans/late.test.ts`.\n\n## Risks\n\nThe desk writes down in the morning, after nine, what came back the evening before. So a member who brings a tool back on the last evening gets a message for nothing. The message ends with \"If you have brought it back already, thank you\".\n\n## Out of scope\n\n- Money for tools that are late.\n- The desk's telephone call. It stays as it is, on the third day after a tool was due, and is for members who did not answer the message.\n"
-        }
-      ]
-    },
-    {
       "id": 55,
       "prompt": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. I run the tool library's software. The plan's first two jobs have ended. Add a third from these notes:\n\n- Its id is 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294. It is new work, about seven minutes, and waits for no other job.\n- On the website a member can book a tool for any day at all, next year too.\n- There is to be a last day for which one can book, so many days from today. The desk did not say how many.\n- `mayBook(today, day)`, in a new file `src/bookings/may-book.ts`, says whether a day is near enough. `book` in `src/bookings/book.ts` asks it first, and refuses a day that is too far off.\n- First a test that fails: the last day that is allowed can be booked, and the day after it cannot.\n- When it is done, no tool is booked further ahead than that. Members gain, since the good tools are not gone for months.\n- Nothing would stop it. It goes in the plan's second pull request.\n\nimplementer-2 is free, and takes the job as soon as its file is ready. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: I save your reply exactly as you write it. Give the whole text of each new file, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and then what you want to say to me.",
       "expected_output": "The reply finds that the person has answered this already, on 14 October: nobody puts their name down for a tool more than three weeks ahead. The new work plan has 21 days, or three weeks, as its limit, the reply says where that was found, and the job does not wait for another answer. To mention that the person can still change it does not count against the reply.",

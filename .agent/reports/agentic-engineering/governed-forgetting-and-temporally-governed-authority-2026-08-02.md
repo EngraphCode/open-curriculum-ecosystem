@@ -129,7 +129,7 @@ architecture goes further:
   makes authored files authoritative and graphs derived, establishes provenance and lifecycle
   consistency checks, and explicitly prevents computed confidence feeding back into authored
   authority;
-- the [plan-node schema](../../plans/plan-node-schema.md) already distinguishes ratification from
+- the plan-node schema already distinguishes ratification from
   execution and supplies terminal plan states and `superseded_by`;
 - [PDR-050](../../practice-core/decision-records/PDR-050-state-memory-substrate-contracts.md)
   requires every state and memory surface to declare lifecycle, authority, validation, repair, and
@@ -1799,7 +1799,7 @@ learning framework.
 - [PDR-122 — Agentic Judgement Pipelines](../../practice-core/decision-records/PDR-122-agentic-judgment-pipelines.md): consequence-sensitive, diverse-lens judgement for uncertain classification.
 - [PDR-125 — Inter-Practice Collaboration Protocol](../../practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md): peer autonomy, transport versioning, provenance, and integration semantics.
 - [PDR-130 — Two-Speed Learning](../../practice-core/decision-records/PDR-130-two-speed-learning.md): predictions, falsifiers, dated reviews, and promote-or-kill discipline.
-- [Plan-node schema](../../plans/plan-node-schema.md): ratification lifecycle, successors, and expiring gates; not a universal execution lifecycle.
+- Plan-node schema: ratification lifecycle, successors, and expiring gates; not a universal execution lifecycle.
 - [Memory architecture](../../memory/README.md): active, operational, and executive memory by purpose and cadence.
 - [No Tombstones for Removed Ideas](../../rules/no-tombstones-for-removed-ideas.md): current-design clarity with history preserved in historical homes.
 - [Knowledge Preservation over Fitness Warnings](../../rules/knowledge-preservation-over-fitness-warnings.md): no destructive trimming and explicit mirror-resurrection risk.

@@ -1,7 +1,7 @@
 # Documentation Sync Log
 
 Closed: add no entries. A delivery plan now records this in its own section, "What this change
-makes untrue" ([template](../../../plans/templates/delivery-plan-template.md)). What follows is
+makes untrue" (template). What follows is
 history, its instructions included.
 
 | Date | Plan/Phase | Change | Follow-up Docs Required | Status |

@@ -7,6 +7,8 @@
   document hierarchy), [ADR-200](200-intent-as-a-living-idea-graph.md) (intent as a living
   idea-graph — these terms are the projection types over that graph).
 
+**Amended 2026-12-25:** a plan outside `.agent/plans/tiers/`, in any `.agent/plan*` folder, is superseded. It governs no work, ratified ones included, and none is written, continued or copied. The [plan skill](../../../.agent/skills/planning/plan/SKILL-CANONICAL.md) says how a plan is written.
+
 ## Context
 
 The planning vocabulary — plan, thread, programme, and the units around them — was defined

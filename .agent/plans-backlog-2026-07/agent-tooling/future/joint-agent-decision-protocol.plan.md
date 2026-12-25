@@ -193,7 +193,7 @@ mechanical refusal semantics.
 
 ## Lifecycle Triggers
 
-> See [Lifecycle Triggers component](../../../plans/templates/components/lifecycle-triggers.md)
+> See Lifecycle Triggers component
 
 This was multi-session, Practice-domain, schema-changing work touching:
 

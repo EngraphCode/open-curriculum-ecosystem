@@ -896,7 +896,7 @@ ADR amending ADR-117 rather than merely applying it.
 
 ## Lifecycle Triggers
 
-See [`templates/components/lifecycle-triggers.md`](../../plans/templates/components/lifecycle-triggers.md).
+See `templates/components/lifecycle-triggers.md`.
 This file is the session-entry and work-shape surface for the thread; register the
 claim on touched files before editing; run the consolidation workflow at each body
 closure; refresh the thread record as state changes, keeping scope authority here.

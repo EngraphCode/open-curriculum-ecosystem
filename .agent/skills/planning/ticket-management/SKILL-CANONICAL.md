@@ -22,8 +22,8 @@ What a skill sends to a ticket goes here instead:
 
 | What the ticket would hold | Where it goes on the fork |
 | --- | --- |
-| A review finding that its pull request does not cure | In the plan that will do the work, as work, or as an issue with the role that will judge it. An older plan that still has a `## Review dispositions` section takes a dated row there. Where no plan owns the work, the thread record takes it. The reply on the thread names that place, and [PDR-140](../../../practice-core/decision-records/PDR-140-review-response-pricing.md) says which push carries it; for a route that comes after the ledger push of a records-class pull request, its clause 9(c) names another home, and the reply names that one |
-| Work to be done later, such as a class D major version | The plan node that owns it, or a new sketch node where none does; its order is a `depends_on` edge |
+| A review finding that its pull request does not cure | In the plan that will do the work, as work, or as an issue with the role that will judge it. Where no plan owns the work, the thread record takes it. The reply on the thread names that place, and [PDR-140](../../../practice-core/decision-records/PDR-140-review-response-pricing.md) says which push carries it; for a route that comes after the ledger push of a records-class pull request, its clause 9(c) names another home, and the reply names that one |
+| Work to be done later, such as a class D major version | The plan under `.agent/plans/tiers/` that owns it, or, where none does, a new one written by the `plan` skill |
 | Dates, milestones, versions, delivery state, public deployment addresses, the record of a ratification | The lane's thread record. A plan under `.agent/plans/tiers/` states its own delivery state and holds the record of what was `agreed` |
 | Anything internal | No file of this public repository. Give it to the coordinator, or to the owner where there is none |
 

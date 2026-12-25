@@ -10,8 +10,9 @@ last_reviewed: 2026-12-23
 
 **Status: accepted, wording open until tried on one `merge-bot` command.** The owner accepted these
 21 rules on 23 December 2026 as the standard that every agent tool must end up meeting. The tools do
-not meet it today, and accepting it started no conversion. The plan is
-[Agent tools that cost no wrong turns](../../.agent/plans/strategic/agent-tools-that-cost-no-wrong-turns.plan.md).
+not meet it today, and accepting it started no conversion. An earlier plan,
+[Agent tools that cost no wrong turns](../../.agent/plans/strategic/agent-tools-that-cost-no-wrong-turns.plan.md),
+is superseded and governs no work.
 
 They hold for every command that an agent runs in this repository: the topics of `agent-tools`, the
 scripts that run on their own, the validators, the hooks, and `oaksearch`. Hooks answer to rules 7, 10

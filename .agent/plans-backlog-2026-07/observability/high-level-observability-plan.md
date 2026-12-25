@@ -244,7 +244,7 @@ canonical lifecycle entry remains in the table above; this section
 makes the substrate role visible.
 
 Convention defined by
-[`templates/components/substrate-vs-axis-plans.md`](../../plans/templates/components/substrate-vs-axis-plans.md);
+`templates/components/substrate-vs-axis-plans.md`;
 implements ADR-162 §"Closure Property and Test Gate" cross-axis
 infrastructure.
 

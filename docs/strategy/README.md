@@ -78,35 +78,27 @@ scoped demonstrations and the evidence discipline that lets their learning compo
 
 ## Strategic choices (the traceability spine)
 
-Every strategic and delivery `*.plan.md` node traces to a **strategic choice** here: each
-strategic node serves exactly one published choice, and each delivery plan serves one
-strategic node, inheriting its upward trace. A strategic plan under `.agent/plans/tiers/`
-serves an initiative instead. Every choice traces to a vision element, and every vision element to one
-of Oak's goals — so the choices are an enumerable, stable set with IDs, and the spine reads
-upward for coherence.
+A strategic plan under `.agent/plans/tiers/` serves an initiative, and every choice traces to a vision element,
+and every vision element to one of Oak's goals — so the choices are an enumerable, stable set with IDs.
 
 **Granularity: per-stream choices** (owner-set). Each stream names a small set of durable
 strategic choices (`APP-1`, `TOOLS-1`, `FRAME-1`, `KIT-1`, …; the ecosystem may decompose to SDK /
-search / graph / EEF). A strategic node resolves to exactly one choice, which rolls up to its
-stream and Oak goal; a `*.plan.md` delivery plan resolves to exactly one strategic node. Threads
+search / graph / EEF). Each choice rolls up to its
+stream and Oak goal. Threads
 collect plans and serve goals selectively, so the map is a graph, not a strict tree.
 
 **Streams and threads are different axes.** A _stream_ is an end-to-end flow of value governed
 by a durable strategic front (the organising principle of this strategy); a _thread_ is a
 continuity unit — a named line of work
-that persists across sessions. They relate through plans, many-to-many: a `*.plan.md` node
-follows one typed `serves` edge upward (delivery → strategic node → choice → stream → Oak goal), while a
+that persists across sessions. They relate through plans, many-to-many: a
 thread collects whatever plans advance its line of work and so may touch several streams;
 equally, one stream is advanced by several threads. Neither contains the other.
 
 The first three streams' strategic choices were **signed off** by the owner (2026-06-20).
 The owner declared the Innovation Kit the fourth stream on 2026-08-30; its `KIT-*` choices are
 the repository's initial articulation of that direction and remain subject to the living-strategy
-discipline. The ID **contract** — how IDs behave (stable, additive, resolvable), the typed
-`serves` field, and the validator — is governance machinery defined by the current
-[plan-node schema](../../.agent/plans/plan-node-schema.md). This strategy lists the choices and
-is the current governing index for its detail pages; the plan estate owns plan-node
-conformance rather than strategy content.
+discipline. The IDs are stable, additive and resolvable. This strategy lists the choices and is the current
+governing index for its detail pages.
 
 | Stream             | Choice IDs                                                            | Status                                                |
 | ------------------ | --------------------------------------------------------------------- | ----------------------------------------------------- |
@@ -141,8 +133,6 @@ conformance rather than strategy content.
 - [Dynamic, interactive graph-experience research](../../.agent/research/innovation-kit/dynamic-interactive-graph-experience-landscape-2026-08-30.md) —
   one bounded evidence landscape for a peer demonstration, not strategy authority or an
   implementation choice.
-- [Plan-node schema](../../.agent/plans/plan-node-schema.md) — the current typed
-  edge contract of `*.plan.md` nodes; it does not replace this strategy's authority over published choices.
 - [Launch-readiness framework](../../.agent/plans-backlog-2026-07/curriculum-mcp-path-to-ga/launch-readiness-framework.md)
   — the app's K1–K3 and Groups A–D readiness catalogue.
 - [Compliance roadmap](../../.agent/plans-backlog-2026-07/compliance/roadmap.md) — the production-blocking

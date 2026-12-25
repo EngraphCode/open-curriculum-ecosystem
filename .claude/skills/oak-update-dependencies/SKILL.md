@@ -44,7 +44,7 @@ dependency on an authentication, privacy or request-path boundary is class C
 whatever its size: a specialist reviews it first, and then it waits for the
 owner's go-ahead on its own pull request.
 A major on a production path is class D: raise it on a ticket (on the Engraph
-fork, a plan node, as
+fork, a plan under `.agent/plans/tiers/`, as
 [`ticket-management`](../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
 says) with the evidence and do not start it.
 

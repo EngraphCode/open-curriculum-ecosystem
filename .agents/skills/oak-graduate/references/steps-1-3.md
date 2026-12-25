@@ -46,20 +46,3 @@ done. Before a plan is marked complete or archived, move all its documentation t
      path. What is of use across platforms goes to the field notes, to `distilled.md`, or straight to its home if
      stable.
    - **Entry points:** `CLAUDE.md`, `AGENTS.md`, `skills.md` and their like, swept again after `session-handoff`.
-
-## Plan supersession discipline
-
-This section is for `*.plan.md` nodes. A plan under `.agent/plans/tiers/` is replaced and keeps no map: git holds the
-old text.
-
-When a `*.plan.md` node is narrowed, reframed or superseded, the same change set MUST also land a mapping. For every
-dropped scope item it records:
-
-1. **Item moved:** the verbatim frontmatter id or section heading.
-2. **New owner plan:** the path of the plan that now owns the scope.
-3. **Acceptance lane:** the named todo or section there.
-4. **Rationale for move:** one sentence.
-
-The mapping is an appendix on the plan that was narrowed, reframed or superseded, **never a standalone plan**. That plan
-keeps its place; a superseded node also names its successor in `superseded_by`
-([`plan-node-schema.md`](../../../../.agent/plans/plan-node-schema.md)).

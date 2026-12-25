@@ -18,7 +18,7 @@ import { validateCorpus } from './validate-plan-corpus-helpers.js';
 
 /**
  * Plan-corpus validator: every `*.plan.md` under the live corpus root
- * conforms to the plan-node contract (`.agent/plans/plan-node-schema.md`,
+ * conforms to the plan-node contract (of the superseded `*.plan.md` files,
  * the D23 structure), and the corpus coheres as a whole — `serves`
  * edges resolve (strategic → the published strategic-choice registry;
  * delivery/runbook → a strategic node in the corpus), `impact_areas`

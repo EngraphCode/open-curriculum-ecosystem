@@ -16,7 +16,7 @@ offer the rest — do not dump all five at once):
 3. **What is distinctive** — the Headline Invariants (below), condensed to the few
    that land hardest for this reader; name the rest in a line.
 4. **Where it is now** — the newest progress report, resolved live.
-5. **Where it is going** — the strategic plans (`.agent/plans/strategic/`).
+5. **Where it is going** — the plans under `.agent/plans/tiers/`.
 
 For an area-scoped overview, draw the same shape from that area's docs (the
 document map below pairs topics with sources). Close with one line offering
@@ -60,8 +60,8 @@ recited from memory):
   `VISION.md` → `docs/domain/curriculum-guide.md` → the newest progress report
   (resolved live), with a pointer to where future reports land.
 - **The planning corpus** starts at `.agent/plans/README.md` — the planning
-  estate's own index, which names the plan types and the layout — then the
-  strategic plans in `.agent/plans/strategic/` for where the work is going,
+  estate's own index, which names the layout — then the
+  plans under `.agent/plans/tiers/` for where the work is going,
   with `docs/README.md` for the documentation set.
 - **The data and technical architecture** (engineers, integrators, data analysts
   and scientists) draws on the architecture, SDK, and graph rows in the document

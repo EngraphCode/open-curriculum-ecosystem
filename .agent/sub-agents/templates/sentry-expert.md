@@ -178,7 +178,6 @@ Load only the documents relevant to the work area:
 
 | Document | Load when |
 |----------|-----------|
-| `.agent/plans/strategic/first-major-release.plan.md` | Reviewing or planning release gates or blockers; milestone state is in Linear |
 | `docs/operations/sentry-deployment-runbook.md` | Reviewing or planning alerting, releases or source maps |
 | `docs/architecture/architectural-decisions/207-dora-delivery-metrics-as-a-structural-property.md` | Reviewing or planning delivery metrics |
 | `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Reviewing or planning discoverability or capability rollout |

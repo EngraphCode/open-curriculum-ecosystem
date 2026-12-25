@@ -1,7 +1,7 @@
 ---
 name: plan
 classification: active
-description: 'Write a valid plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs a plan, or a plan or planning rule is revised, split or closed. Not for usefulness (user-value).'
+description: 'Write a valid plan: vision, initiative, strategic, delivery or work plan, or job card. Use when work needs a plan, or a plan or planning rule is revised, split or closed. Not for usefulness (user-value).'
 ---
 
 # Plan
@@ -20,7 +20,7 @@ The plan is committed where it belongs, its check finds no error in it, and the 
 These hold while the work runs. "The owner" is the human engineer whom the work is for.
 
 - **Work under a plan in `tiers/` starts only when that plan, or one that it serves in turn, has `agreed`,** or when it is upkeep of a thing in use. An agreed initiative is not enough for a new strategic plan.
-- **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, or has ratified the strategic node that names it and leaves its writing to the Implementer, where that node or the design it serves fixes the mechanism.
+- **A plan outside `tiers/`, in any `.agent/plan*` folder, is superseded.** It governs no work, ratified ones included. None is written, continued or copied. An idea in one comes over as a concept, in new words, into a plan written from the need. A standing procedure is a guide under `docs/operations/`, and not a plan. The six runbooks may still be used as procedures until each is a guide.
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate. The owner is told.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met.
 - **Upkeep goes to the owner** when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
@@ -48,11 +48,9 @@ These hold while the work runs. "The owner" is the human engineer whom the work 
 
 ### 2. Find where the work belongs
 
-Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and put the question of its place to the owner.** Ask only that, and say what you looked at and where the work might belong. Small work may need no plan file: `start-right` says when, under "Work Shape and Simple Plan". A standing runbook needs no parent. Nor do a vision and an initiative, but **a new one is written only at the owner's word.**
+Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and put the question of its place to the owner.** Ask only that, and say what you looked at and where the work might belong. Small work may need no plan file: `start-right` says when, under "Work Shape and Simple Plan". A vision and an initiative need no parent, but **a new one is written only at the owner's word.**
 
-A plan goes where the plan it serves is: under `tiers/` if that is there, else as an older node. A vision, an initiative, and a plan that `restores` something go under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
-
-**For an older node, [its own page](references/older-plans.md) takes the place of steps 3, 6 and 7, and says how it ends.** For every other plan, the tier gives the folder under `tiers/`:
+The tier gives the folder under `tiers/`:
 
 | Tier | What it is | Folder, and a file name | Most |
 | --- | --- | --- | --- |
@@ -111,7 +109,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 When a decision changes a plan, change the plan in the pull request that carries the decision, and never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself: rewritten from its own claims, a plan keeps their errors.
 
-**To end a plan, or loosen a criterion, follow [the page on ending](references/ending-a-plan.md),** or for an older node its own page. Put any design that other work will rest on, such as a boundary or a contract, in a decision record that the plan cites. A plan under `tiers/` stays where it is.
+**To end a plan, or loosen a criterion, follow [the page on ending](references/ending-a-plan.md).** Put any design that other work will rest on, such as a boundary or a contract, in a decision record that the plan cites. The plan's file stays where it is.
 
 ## Invariants
 
@@ -123,7 +121,7 @@ When a decision changes a plan, change the plan in the pull request that carries
 
 ## Done When
 
-- **Written or changed:** it is committed, and its check names no error in it: the plans command, or for an older node the estate validator. Each new work plan that `serves` a delivery plan stands in its lists.
+- **Written or changed:** it is committed, and its check names no error in it: the plans command. Each new work plan that `serves` a delivery plan stands in its lists.
 - **Made live:** its `state` says so, and the Goal lets its work start.
 - **Ended:** its file says how, and names each criterion that is not met. For a delivery plan under `tiers/`, the step back is written down.
 - **No file:** whoever asked has the place where it is settled, the Coordinator knows that the plan is full, or the owner has the question of its place.
@@ -132,6 +130,5 @@ When a decision changes a plan, change the plan in the pull request that carries
 
 - **The plans command** is `pnpm agent-tools:plans`, run in this checkout. It needs `pnpm agent-tools:build` first, and again after a pull.
 - **For another repository's plans,** give `--root <repository>=<path>`: its name without its owner, and the whole path of its `tiers` folder, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
-- **The estate validator** is `pnpm --filter @oaknational/agent-tools validate-plan-corpus`.
 - **Where the table of tiers differs** from `.agent/ontologies/planning/planning.ttl`, that file is right.
 - **In `.agent/`:** `tiers/` is in `plans/`; `principles.md` and the two strategies in `directives/`; the rules in `rules/`.

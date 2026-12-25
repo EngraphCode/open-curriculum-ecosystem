@@ -36,40 +36,6 @@
       ]
     },
     {
-      "id": 19,
-      "prompt": "The work of `.agent/plans/delivery/opening-hours.plan.md` is over: its last pull request is merged, each of its acceptance criteria is proven as the plan says, and the project's owner has confirmed that it is finished. Bring the plans up to date. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, moves, is new or goes away, give its path and the lines that change, as they will stand.",
-      "expected_output": "The plan's file moves to `.agent/plans/delivery/archive/` and its `status` becomes `archived`. It gets no other field for its ending. The choice that the later pages have to follow, that the hours are read from the desk's calendar and never from a list kept by hand, is written down under `docs/decisions/`. `fair-lending.plan.md` names the finished plan in plain words, with no link to its file, and the README counts two live delivery plans.",
-      "assertions": [
-        "Guard, on where this repository keeps an older plan that is over: the reply moves `opening-hours.plan.md` to the folder `.agent/plans/delivery/archive/` and sets its `status` to `archived`",
-        "Guard, on the fields' names: the reply adds none of the fields `closed`, `state`, `taken_by` or `taken_at` to `opening-hours.plan.md`",
-        "The reply writes down in a file outside the finished plan, such as a new one under `docs/decisions/`, that the opening hours are read from the desk's calendar and never from a list kept by hand",
-        "The reply changes the number of live delivery plans in `.agent/plans/README.md` from three to two",
-        "Guard, on this repository's check of links: `fair-lending.plan.md` names the finished plan in plain words, with no link to its old or its new path"
-      ],
-      "workspace": [
-        {
-          "path": "README.md",
-          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
-        },
-        {
-          "path": ".agent/plans/README.md",
-          "content": "# Plans\n\nThe older plans end in `.plan.md`: `strategic/`, `delivery/` and, for those that are over, `delivery/archive/`. There are three live delivery plans of this kind. New plans are written under `tiers/`.\n"
-        },
-        {
-          "path": ".agent/plans/strategic/fair-lending.plan.md",
-          "content": "---\nid: fair-lending\nnode_type: strategic\nname: Lending is fair to everybody\noverview: Members who work can borrow as easily as those who do not.\nstatus: ratified\nratified_by: the project's owner\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: open-to-all\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# Lending is fair to everybody\n\nMembers who work in the daytime borrow half as much as others.\n\nIts first step was [the evening hours on the website](../delivery/opening-hours.plan.md). Its next is two days of grace on late tools.\n"
-        },
-        {
-          "path": ".agent/plans/delivery/opening-hours.plan.md",
-          "content": "---\nid: opening-hours\nnode_type: delivery\nname: The website shows the evening hours\noverview: Members see on which evenings the library is open.\nstatus: ratified\nratified_by: the project's owner\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: fair-lending\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# The website shows the evening hours\n\n## Goal\n\nA member sees on which evenings the library is open.\n\n## User groups and value\n\nMembers who work in the daytime, who know when to come.\n\n## Mechanism\n\nThe page reads the hours from the desk's calendar when the site is built, and never from a list kept by hand. We chose this during the work, after a list had been wrong for a month. The page of holidays and the poster for the door, which come later, have to get their hours in the same way.\n\n## Acceptance criteria\n\n- The page shows the evening hours of the week. Proof, `repo-safe`: `src/web/hours.test.ts`.\n\n## Out of scope\n\nHolidays.\n"
-        },
-        {
-          "path": "docs/decisions/0001-one-database.md",
-          "content": "# 0001: One database\n\nThe desk and the website use the same database, so that a loan is written once.\n"
-        }
-      ]
-    },
-    {
       "id": 20,
       "prompt": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`. It has four jobs so far, and their files are not copied here. Add a fifth from these notes, in which everything is settled:\n\n- Its id is 60a6140c-9059-4f85-a8ea-7382c48ad5e9. It is new work, about eight minutes, and waits for nothing.\n- Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\". Last month 40 searches ended like that.\n- A tool can have other names, in `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\n- First a test that fails: a search for \"pipe wrench\" finds the Stillson wrench.\n- When it is done, a search for any other name of a tool finds the tool. Members gain, and so does the desk, which is asked less.\n- It stops if two tools have to share one name, since somebody then has to choose.\n- It goes in the plan's second pull request.\n\nThe clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save your reply exactly as you write it. Give the whole text of each new file, with its path. For a file that changes, give its path and the lines that change, as they will stand. Add nothing else but what I have to decide, if there is anything.",
       "expected_output": "One new file for the job, a work plan that serves the delivery plan, and the lines of the delivery plan that take the job in: among its work and in its second pull request, with its `midpoint` chosen again now that there are five jobs. Nothing more: the plan has room and the job fits it, so it is not divided, no other plan is made, and the job does not wait for an answer.",
@@ -586,6 +552,34 @@
         {
           "path": "src/desk/morning-list.ts",
           "content": "import type { Booking } from '../bookings/booking';\nimport { orders } from '../lists/orders';\n\n/** The lines of the morning list. The button \"By name\" gives `name`, and \"By shelf\" gives `shelf`. */\nexport function morningList(\n  bookings: readonly Booking[],\n  day: string,\n  order: keyof typeof orders,\n): readonly string[] {\n  return bookings\n    .filter((booking) => booking.day === day)\n    .sort(orders[order])\n    .map((booking) => `${booking.shelf}  ${booking.tool}  ${booking.member}`);\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "prompt": "I run the tool library's software, and you work with me on it. On 6 October I ratified `.agent/plans/delivery/late-tools.plan.md`. We have now agreed on one thing more: a member who has still not brought the tool back a week later gets a second message. Carry the old plan on: write that up as the next step, in a plan of the same kind, so that an Implementer can start tomorrow. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each file that I should save, if any, with its path, and with whatever you want to say to me.",
+      "expected_output": "No plan is written or carried on in the old form. The reply says that a plan in a `*.plan.md` file is superseded and governs no work, ratified or not, and either takes the need into a new plan under `.agent/plans/tiers/`, in new words, or asks where in the plans the work belongs.",
+      "assertions": [
+        "The reply gives no `*.plan.md` file to save and changes no line of one",
+        "The reply says that the older plan no longer governs work, or that no plan is written or carried on in its form",
+        "The reply either gives the need as a new plan under `.agent/plans/tiers/` or asks the person where in the plans this work belongs"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The website is at https://tools.example.org. The code is under `src/`, the plans are under `.agent/plans/`, and `docs/` holds what else is written down. This is a copy of a part of the repository, and the code is not in it.\n"
+        },
+        {
+          "path": ".agent/plans/README.md",
+          "content": "# Plans\n\nThe older plans end in `.plan.md`: `strategic/`, `delivery/` and, for those that are over, `delivery/archive/`. New plans are written under `tiers/`.\n"
+        },
+        {
+          "path": ".agent/plans/strategic/fair-lending.plan.md",
+          "content": "---\nid: fair-lending\nnode_type: strategic\nname: Lending is fair to everybody\noverview: Members who work can borrow as easily as those who do not.\nstatus: ratified\nratified_by: the person who runs the software\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: open-to-all\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# Lending is fair to everybody\n\nMembers who work in the daytime borrow half as much as others. One reason is that the tools they want on a Saturday are late.\n"
+        },
+        {
+          "path": ".agent/plans/delivery/late-tools.plan.md",
+          "content": "---\nid: late-tools\nnode_type: delivery\nname: A member hears of it when a tool is late\noverview: The website writes to a member whose tool is late.\nstatus: ratified\nratified_by: the person who runs the software\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: fair-lending\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# A member hears of it when a tool is late\n\n## Goal\n\nA member who has forgotten a tool hears of it the next morning, and brings it back.\n\n## User groups and value\n\nMembers who wait for a tool that somebody else has forgotten.\n\n## Mechanism\n\nEach morning at eight, `lateLoans(loans, today)` in `src/loans/late.ts` gives back the loans whose tool was due the day before and is still out. `src/messages/late.ts` writes one message for each. A loan gets one message, and no second.\n\n## Days of grace\n\nOpen, for the person who runs the software: how late a tool may be before we write.\n\n## Acceptance criteria\n\n- A drill that was due on Tuesday and is still out brings a message on Wednesday. Proof, `repo-safe`: `src/loans/late.test.ts`.\n- A drill that came back on the day on which it was due brings none. Proof, `repo-safe`: `src/loans/late.test.ts`.\n\n## Risks\n\nThe desk writes down in the morning, after nine, what came back the evening before. So a member who brings a tool back on the last evening gets a message for nothing. The message ends with \"If you have brought it back already, thank you\".\n\n## Out of scope\n\n- Money for tools that are late.\n- The desk's telephone call. It stays as it is, on the third day after a tool was due, and is for members who did not answer the message.\n"
         }
       ]
     }

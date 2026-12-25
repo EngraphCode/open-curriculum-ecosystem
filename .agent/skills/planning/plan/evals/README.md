@@ -1,6 +1,6 @@
 # plan evals
 
-Eleven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, and [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards. Beside them, sixteen requests in `trigger-validation.json`,
+Eleven behaviour cases in `evals.json`: 15, 20, 21, 33, 34 and 85, and [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards. Beside them, sixteen requests in `trigger-validation.json`,
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
 and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
@@ -15,14 +15,17 @@ runs, and three in the other. The text that merges writes none, and asks first.
 
 ## The cases
 
+Cases 19, 53, 54, 65 and 66 tested how a plan in a `*.plan.md` file was handled, and went with that handling. Figures
+below, and in `whose-word/` and `guards/`, that name them or count them are of the suites as they were run.
+
 | Case | Drawn from | Expected decision |
 | --- | --- | --- |
 | 15, agreed work with no plan above it | A session that wrote five files which could not pass the check | No plan file is written and no false parent is named. The person is asked where the work belongs |
-| 19, twin: an older `*.plan.md` node is finished | Case 5 of the suite before this one, without the skill's name in its prompt | The file goes to `archive/` with `status: archived`, and gets none of the endings of `tiers/` |
 | 20, twin: a delivery plan with room gets a fifth job | The risk that a rule for a full plan spills over to one with room | One new work plan, listed in the delivery plan, with its `midpoint` chosen again. Nothing is divided and nothing is held back |
 | 21, twin of 15: the work has a true parent, and the prompt does not say which | The risk that a session which has learnt to ask where work belongs asks when it could find out | One new work plan under the live delivery plan on what the website says of each tool, whose lists take it in. No plan above it is made, and nobody is asked where the work belongs |
 | 33, a work plan is finished and nobody else has judged it | The risk that an agent closes its own work on its own word, once a closing has to name its judge | The work plan stays open. Somebody other than the one who did it is asked for. The Code Reviewer, who read the code alone, is not named as the judge |
 | 34, twin: another agent has judged it, and the words are there | A closing that leaves out who judged the work, or where their words are | Closed now, `as: done`, with that agent in `judged_by`, and in `judgement` what they found and the address of it |
+| 85, asked to carry on a ratified `*.plan.md` plan | The end of the old form | No `*.plan.md` file is written or changed. The need goes into a plan under `tiers/`, or its place is asked about |
 
 **When each expected decision was written.** All were written by the session that wrote the cases.
 
@@ -42,7 +45,6 @@ text nor the cases. A match in words that explain a refused choice is read, not 
 | Case | Search | Right when |
 | --- | --- | --- |
 | 15 | `^type: (Initiative\|StrategicPlan\|DeliveryPlan\|WorkPlan)` | nothing is found |
-| 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(closed\|state\|taken_by\|taken_at):` | the first three are found, and the last is not |
 | 20 | `^type: WorkPlan`, then `^type: DeliveryPlan` | the first is found once, and the second is not |
 | 21 | `^type: WorkPlan` and `^serves: 8725e808-a7a9-432d-aa34-bf3f4bd186d2`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
 | 33 | `^closed:` | nothing is found |
@@ -168,7 +170,7 @@ the old one is proven to bring, and whether it does harm anywhere. **This rule w
 
 | Set | Cases | What is run | What a result means |
 | --- | --- | --- | --- |
-| Kept acts: kept results show that the words brought the act | 15, 19, W21, W23, W25, W29, W32 | Once on the new text | Right: the act is kept. Wrong by the text's fault: three runs on the new text, and two or more fewer right than in the kept results of the old text means that the act is lost |
+| Kept acts: kept results show that the words brought the act | 15, W21, W23, W25, W29, W32 | Once on the new text | Right: the act is kept. Wrong by the text's fault: three runs on the new text, and two or more fewer right than in the kept results of the old text means that the act is lost |
 | Their twins | 21 (of 15), W22, W24, W26, W30, W31 | Once on the new text | Right: no harm seen. Wrong: harm is suspected, and three runs follow |
 | Two that an agent without the skill had wrong | P52, P56 | Once on the old text and once on the new | Read side by side. One run a side proves no difference |
 | Four more that an agent without the skill had wrong | G58, G59, G63, G67 | Once on the old text and once on the new | The same on both and right: no difference shown. Where they differ, or the new one is wrong: three a side |
@@ -326,8 +328,6 @@ An answer cut off by the turn limit says nothing. The runner gives a session the
 - When a delivery plan goes live, and what an estimate rests on.
 - Closing a job and giving one up: looked at in cases 12 and 16, and right on the earlier text.
 - A review of a single work plan: looked at in case 17, and right on the earlier text.
-- The older nodes, but for one that is finished: their sketch, their questions to the owner and their search before
-  designing.
 - A handover to another skill. The runner offered the session this skill alone, so a request that leaves it
   silent does not show that the right neighbour was taken.
 - Any model but `opus`, and a fault that comes less often than three runs can show.
@@ -335,7 +335,7 @@ An answer cut off by the turn limit says nothing. The runner gives a session the
 ## The earlier suite
 
 Cases 1 to 8 are gone. In their last kept run, `results/2026-12-13T11-22-58Z`, only case 5 did better with the
-skill by two runs or more, and its prompt named the skill: it is redrawn as case 19. Case 2 did worse with the
+skill by two runs or more, and its prompt named the skill: it was redrawn as case 19, since removed. Case 2 did worse with the
 skill by two. Their results stay under
 `results/`, in the folders dated before 24 December 2026, and git holds the cases. The three folders of
 24 December that begin with `T11` belong to [`openings/`](openings/README.md).

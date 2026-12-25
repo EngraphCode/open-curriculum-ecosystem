@@ -152,7 +152,7 @@ Directory-complexity-related enforcement work is now split by disruption profile
 
 Apply the shared documentation-propagation contract:
 
-- [Documentation Propagation component](../../../plans/templates/components/documentation-propagation.md)
+- Documentation Propagation component
 - [documentation-sync-log.md](../../../memory/operational/documentation-sync-logs/agentic-engineering-enhancements.md) (collection tracking)
 
 ## 4. Success Metrics

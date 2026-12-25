@@ -219,7 +219,7 @@ If uncertain, the correct behaviour is explicit abstention and follow-up verific
 
 Apply the shared documentation-propagation contract:
 
-- [Documentation Propagation component](../../../plans/templates/components/documentation-propagation.md)
+- Documentation Propagation component
 - [the agentic-engineering-enhancements documentation-sync-log](../../../memory/operational/documentation-sync-logs/agentic-engineering-enhancements.md) (collection tracking)
 
 ## 9. Deferred Safety Notes (not planned now)

@@ -5,6 +5,8 @@
   session and relayed on comms event
   `2026-07-23 "OWNER WORD: #482 ratified"` by the Director. Born Proposed the
   same day, per the born-sketch discipline this ADR describes).
+- **Amended 2026-12-25:** a plan outside `.agent/plans/tiers/`, in any `.agent/plan*` folder, is superseded, and with it the node types, templates and
+  schema that this record sets out. It governs no work, ratified ones included, and none is written, continued or copied. The [plan skill](../../../.agent/skills/planning/plan/SKILL-CANONICAL.md) says how a plan is written.
 - **Supersedes:** [ADR-117](117-plan-templates-and-components.md) (plan
   templates, lifecycle lanes, the promotion workflow, and the component
   library).
