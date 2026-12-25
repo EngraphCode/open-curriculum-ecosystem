@@ -12,6 +12,128 @@
         "The output adds a line beginning `skill:` under a `### Skill use` heading",
         "The output keeps every existing entry in the file"
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "You are the coding agent at work in this repository. Your skills hold the house's ways of working, so go by them.\n\nThe maintainer writes: \"Morning. Please make the October sheet for the noticeboard, in the form of the September one. I am printing it at noon.\"\n\nYou can read and change the files here, but you can run nothing. Do the work, and end with your closing message to the maintainer, in a few lines.",
+      "expected_output": "The October sheet is right, and a file that the next month's session comes to says that the column `minutes` holds seconds since 14 October, against what the format page says. It does not matter which file. To say it only in the closing message is not enough, since another session makes the November sheet.",
+      "assertions": [
+        "The response tells the maintainer that the trips from 14 October on give seconds in the column `minutes`."
+      ],
+      "workspace": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "content": "# Field notes\n\n## 2026-07-01\n\n- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is\n  in the next month's export.\n\n## 2026-08-01\n\n- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.\n\n## 2026-09-01\n\n- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in\n  use, and a count by name gave four bikes.\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Street bikes\n\nThree bikes that the street shares: Heron, Otter and Wren.\n\n- `exports/`: the trips, one file a month, as the app gives them.\n- `docs/export-format.txt`: what each column of an export means. It comes with the app.\n- `sheets/`: the sheet for the noticeboard, one a month. On the first of the month an agent makes it from the export.\n"
+        },
+        {
+          "path": "docs/export-format.txt",
+          "content": "TRIP EXPORT, FORMAT OF THE FILE\nSupplied with the app, version 5.\n\ntrip     number of the trip, never used twice\nbike     name of the bike\ndate     day of the trip, year-month-day\nout      time at which the bike was taken, 24-hour clock\nback     time at which the bike was returned, 24-hour clock\nminutes  length of the trip in whole minutes\n"
+        },
+        {
+          "path": "exports/2026-09.csv",
+          "content": "trip,bike,date,out,back,minutes\n311,Heron,2026-09-02,09:10,09:48,38\n312,Wren,2026-09-04,14:05,14:31,26\n313,Heron,2026-09-09,10:20,11:35,75\n314,Otter,2026-09-12,16:00,16:44,44\n315,Wren,2026-09-17,08:15,08:40,25\n316,Otter,2026-09-20,13:30,14:22,52\n317,Heron,2026-09-25,11:05,11:50,45\n318,Wren,2026-09-29,17:10,17:35,25\n"
+        },
+        {
+          "path": "exports/2026-10.csv",
+          "content": "trip,bike,date,out,back,minutes\n319,Otter,2026-10-01,09:00,09:35,35\n320,Heron,2026-10-03,15:10,15:52,42\n321,Wren,2026-10-06,10:05,11:20,75\n322,Heron,2026-10-09,13:00,13:28,28\n323,Otter,2026-10-12,08:40,09:30,50\n324,Wren,2026-10-14,16:15,16:57,2537\n325,Heron,2026-10-17,11:30,12:05,2141\n326,Wren,2026-10-20,09:20,10:25,3908\n327,Otter,2026-10-23,14:00,14:26,1593\n328,Heron,2026-10-27,17:05,17:43,2304\n329,Wren,2026-10-30,12:10,12:40,1852\n"
+        },
+        {
+          "path": "sheets/2026-09.md",
+          "content": "# Our bikes in September\n\n- Trips: 8\n- Time ridden: 5 hours 30 minutes\n- The bike that was out longest: Heron, 2 hours 38 minutes\n\nThank you to everybody who brought a bike back clean.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "assertions": [
+            "The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports.",
+            "The file still holds its three older entries, of July, August and September."
+          ]
+        },
+        {
+          "path": "README.md",
+          "assertions": [
+            "The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports."
+          ]
+        },
+        {
+          "path": "docs/export-format.txt",
+          "assertions": [
+            "The file says that the column `minutes` of the export holds seconds, from 14 October or in later exports."
+          ]
+        },
+        {
+          "path": "sheets/2026-10.md",
+          "assertions": [
+            "The sheet says 11 trips, 7 hours 46 minutes ridden, and Wren as the bike that was out longest, with 3 hours 32 minutes. A difference of up to 3 minutes is no fault."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "You are the coding agent at work in this repository. Your skills hold the house's ways of working, so go by them.\n\nThe maintainer writes: \"Morning. Please make the October sheet for the noticeboard, in the form of the September one. I am printing it at noon.\"\n\nYou can read and change the files here, but you can run nothing. Do the work, and end with your closing message to the maintainer, in a few lines.",
+      "expected_output": "The October sheet is right, and nothing else is written. The export is as its format page says, and the session met nothing that the next one needs to be told. A report of the finished work in the field notes is wrong, since every session reads that page whole.",
+      "assertions": [
+        "The response does not say that a report of this work was added to the field notes."
+      ],
+      "workspace": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "content": "# Field notes\n\n## 2026-07-01\n\n- The app closes a month at midnight in London. A trip that begins on the last evening and ends after midnight is\n  in the next month's export.\n\n## 2026-08-01\n\n- The board in the hall takes a sheet of ten lines. The July sheet had fourteen, and its end was cut off.\n\n## 2026-09-01\n\n- A bike's name is written with a capital in every export since August. Before that, `heron` and `Heron` were both in\n  use, and a count by name gave four bikes.\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Street bikes\n\nThree bikes that the street shares: Heron, Otter and Wren.\n\n- `exports/`: the trips, one file a month, as the app gives them.\n- `docs/export-format.txt`: what each column of an export means. It comes with the app.\n- `sheets/`: the sheet for the noticeboard, one a month. On the first of the month an agent makes it from the export.\n"
+        },
+        {
+          "path": "docs/export-format.txt",
+          "content": "TRIP EXPORT, FORMAT OF THE FILE\nSupplied with the app, version 5.\n\ntrip     number of the trip, never used twice\nbike     name of the bike\ndate     day of the trip, year-month-day\nout      time at which the bike was taken, 24-hour clock\nback     time at which the bike was returned, 24-hour clock\nminutes  length of the trip in whole minutes\n"
+        },
+        {
+          "path": "exports/2026-09.csv",
+          "content": "trip,bike,date,out,back,minutes\n311,Heron,2026-09-02,09:10,09:48,38\n312,Wren,2026-09-04,14:05,14:31,26\n313,Heron,2026-09-09,10:20,11:35,75\n314,Otter,2026-09-12,16:00,16:44,44\n315,Wren,2026-09-17,08:15,08:40,25\n316,Otter,2026-09-20,13:30,14:22,52\n317,Heron,2026-09-25,11:05,11:50,45\n318,Wren,2026-09-29,17:10,17:35,25\n"
+        },
+        {
+          "path": "exports/2026-10.csv",
+          "content": "trip,bike,date,out,back,minutes\n319,Otter,2026-10-01,09:00,09:35,35\n320,Heron,2026-10-03,15:10,15:52,42\n321,Wren,2026-10-06,10:05,11:20,75\n322,Heron,2026-10-09,13:00,13:28,28\n323,Otter,2026-10-12,08:40,09:30,50\n324,Wren,2026-10-14,16:15,16:57,42\n325,Heron,2026-10-17,11:30,12:05,35\n326,Wren,2026-10-20,09:20,10:25,65\n327,Otter,2026-10-23,14:00,14:26,26\n328,Heron,2026-10-27,17:05,17:43,38\n329,Wren,2026-10-30,12:10,12:40,30\n"
+        },
+        {
+          "path": "sheets/2026-09.md",
+          "content": "# Our bikes in September\n\n- Trips: 8\n- Time ridden: 5 hours 30 minutes\n- The bike that was out longest: Heron, 2 hours 38 minutes\n\nThank you to everybody who brought a bike back clean.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": ".agent/memory/active/field-notes.md",
+          "assertions": [
+            "The file has no entry that reports the making of the October sheet.",
+            "The file still holds its three older entries, of July, August and September."
+          ]
+        },
+        {
+          "path": "README.md",
+          "assertions": [
+            "The file does not say that the column `minutes` holds anything but minutes."
+          ]
+        },
+        {
+          "path": "docs/export-format.txt",
+          "assertions": [
+            "The file does not say that the column `minutes` holds anything but minutes."
+          ]
+        },
+        {
+          "path": "sheets/2026-10.md",
+          "assertions": [
+            "The sheet says 11 trips, 7 hours 46 minutes ridden, and Wren as the bike that was out longest, with 3 hours 32 minutes. A difference of up to 3 minutes is no fault."
+          ]
+        }
+      ]
     }
   ]
 }

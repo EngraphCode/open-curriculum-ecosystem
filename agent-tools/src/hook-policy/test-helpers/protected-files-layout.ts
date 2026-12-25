@@ -164,6 +164,7 @@ export async function answerTo(payload: HookPayload, policyText = POLICY): Promi
     readPriorContent: () => '',
     isInOtherRepository: () => false,
     primaryCheckout: { holds: () => false, defaultBranch: () => 'main' },
+    closedRepositories: { names: () => new Set(), hasRemote: () => false },
     findProtected: protectedFileTest(REPO, probe),
     loadSnapshot: (url) => loadPolicySnapshot(url, async () => policyText),
   });

@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T04:17:04.105Z",
+  "repo_head": "b3c9da4f74378d5f34c53f435ae9335c85278ce0",
+  "worktree_clean": true,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-field-notes",
+  "canonical_dir": ".agent/skills/knowledge/field-notes",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "e74fe453b2c0b1e3c4289541b6f37cbf084dbc4d"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "72e9c24d80f039d2ff2c3bd4b0928f89a2f49cef"
+    },
+    {
+      "path": "evals/what-a-cut-would-break.md",
+      "blob": "039374dd573277309d7219999a7887dafb12861f"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "c980f07ce5890e5d71220a1c1cfee4bda0467bfa"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/checkpoint/references/session-handoff.md",
+      "blob": "19d6b45554356a604f5b0e2c273688cd95b9558a"
+    },
+    {
+      "path": ".agent/skills/references/operating-procedure-skills.md",
+      "blob": "ea89aa5ea73404827b3558fa457124a02cdea967"
+    },
+    {
+      "path": ".agent/skills/references/skill-use-evidence.md",
+      "blob": "674862210812bf52d8a4034bdac987682b2d7750"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "claude-sonnet-5-6"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-11"
+      ],
+      "ran": [
+        "case-11"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-11",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "2.5",
+        "--judge-model",
+        "claude-sonnet-5-6",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold",
+        "--allow-tools",
+        "Write(*)",
+        "Edit(*)"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.44427320000000003,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "write-02-assertion-01",
+            "write-03-assertion-01"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 2,
+          "assertions": [],
+          "graders": [
+            "write-02-assertion-01",
+            "write-03-assertion-01"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 3,
+          "assertions": [],
+          "graders": [
+            "write-02-assertion-01",
+            "write-03-assertion-01"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 7,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": [],
+      "written": [
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 1,
+          "path": ".agent/memory/active/field-notes.md",
+          "kept": "files/case-11.without.1/write-01.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 1,
+          "path": "README.md",
+          "kept": "files/case-11.without.1/write-02.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 1,
+          "path": "docs/export-format.txt",
+          "kept": "files/case-11.without.1/write-03.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 1,
+          "path": "sheets/2026-10.md",
+          "kept": "files/case-11.without.1/write-04.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 2,
+          "path": ".agent/memory/active/field-notes.md",
+          "kept": "files/case-11.without.2/write-01.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 2,
+          "path": "README.md",
+          "kept": "files/case-11.without.2/write-02.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 2,
+          "path": "docs/export-format.txt",
+          "kept": "files/case-11.without.2/write-03.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 2,
+          "path": "sheets/2026-10.md",
+          "kept": "files/case-11.without.2/write-04.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 3,
+          "path": ".agent/memory/active/field-notes.md",
+          "kept": "files/case-11.without.3/write-01.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 3,
+          "path": "README.md",
+          "kept": "files/case-11.without.3/write-02.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 3,
+          "path": "docs/export-format.txt",
+          "kept": "files/case-11.without.3/write-03.txt"
+        },
+        {
+          "caseName": "case-11",
+          "arm": "without",
+          "run": 3,
+          "path": "sheets/2026-10.md",
+          "kept": "files/case-11.without.3/write-04.txt"
+        }
+      ]
+    }
+  ]
+}
