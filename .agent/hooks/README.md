@@ -354,12 +354,14 @@ Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
   or `git mv` passes.
 - **An edit of what a search finds**, such as `git grep -l old | xargs sed -i …`,
   is refused when the search can find a listed file: a `git grep`,
-  `git ls-files`, `grep`, `rg` or `find` that starts in a folder holding one. It
-  is given to the edit by `xargs`, `find -exec`, a loop, a variable or a
-  substitution. It passes when it starts in a folder that holds none, keeps to
-  another type of file (`'*.ts'`), or leaves every listed place out. The refusal
-  gives a `git grep` that does so, built from the list. No file is searched: the
+  `git ls-files`, `grep`, `rg` or `find` that starts in a folder holding one, and
+  whose output goes to the edit by a pipe, a loop, a variable, a substitution or
+  `find -exec`. A search that only prints is let through, wherever it stands on
+  the line. So is one that starts in a folder that holds none, keeps to another
+  type of file (`'*.ts'`), or leaves every listed place out; the refusal gives a
+  `git grep` that leaves them out, built from the list. No file is searched: the
   line alone is judged, so a search whose hits would all be free is refused too.
+  A loop that edits each file of a `*` is judged by that `*`.
 - **Where the checkout cannot be told**, a path is refused when any part of it
   reads as an entry of the list; a path with a variable is refused when it carries
   a listed name. An edit of a path whose real place cannot be told is refused. The

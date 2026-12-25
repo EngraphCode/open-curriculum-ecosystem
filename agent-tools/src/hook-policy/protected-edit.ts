@@ -1,8 +1,9 @@
 import { readingsOf, type PlacedCommand } from './command-place.js';
 import { commandOf } from './command-reading.js';
-import { GIVES_PATTERN, IN_PLACE_EDITORS } from './env-file-print.js';
+import { EDITS_IN_PLACE, GIVES_PATTERN, IN_PLACE_EDITORS } from './env-file-print.js';
 import type { ActAt } from './protected-files.js';
 import { searchOf, type Search } from './file-search.js';
+import { loopFrom, namesVariable, outputGoesTo } from './output-flow.js';
 import { receivedWords } from './received-words.js';
 
 /**
@@ -12,8 +13,6 @@ import { receivedWords } from './received-words.js';
  * @packageDocumentation
  */
 
-/** The option that edits in place, alone or after the options it can be written together with. */
-const EDITS_IN_PLACE = /^(?:-[Enprslw0-9]*i|--in-place)/u;
 /** An option whose next word is the script. */
 const SCRIPT_IS_NEXT = /^(?:-[a-hj-zA-Z0-9]*[ef]|--(?:expression|file))$/u;
 /** The parts of an operand that the shell, `xargs` or `find` fills in. */
@@ -53,21 +52,35 @@ function editsWhatIsFound(command: PlacedCommand): boolean {
 }
 
 /**
- * The searches of a line that can give an in-place edit its files. The line is
- * judged as a whole: a search counts where it stands before the edit or in it, or
- * where a loop reads it (`done < <(…)`), and not where it only looks afterwards.
+ * The files that a line edits in place one by one, named after the `in` of a loop
+ * (`for f in .agent/rules/*.md; do sed -i … "$f"; done`).
  */
-export function searchesFeedingEdits(commands: readonly PlacedCommand[]): readonly Search[] {
-  const last = commands.findLastIndex(editsWhatIsFound);
-  const edit = commands[last];
-  if (edit === undefined) {
+export function loopedEditsOf(line: readonly PlacedCommand[]): readonly ActAt[] {
+  return line
+    .filter(({ name }) => name === 'for')
+    .flatMap((loop) => {
+      const [variable = '', , ...places] = loop.args.map(({ text }) => text);
+      const isEdited = (file: string): boolean => namesVariable(file.split('/')[0] ?? '', variable);
+      return loopFrom(line, loop).some((run) => editedFiles(run)?.some(isEdited) === true)
+        ? places.flatMap((place) => readingsOf(place, loop.folder))
+        : [];
+    })
+    .map((path) => ({ path, act: 'write' }));
+}
+
+/** The searches of a line whose output goes to an in-place edit; one that only prints feeds none. */
+export function searchesFeedingEdits(line: readonly PlacedCommand[]): readonly Search[] {
+  const edits = new Set<PlacedCommand | undefined>(line.filter(editsWhatIsFound));
+  if (edits.size === 0) {
     return [];
   }
-  const isGivenTo = (before: PlacedCommand | undefined): boolean =>
-    before === edit
-      ? before.words.some(({ nested }) => nested.length > 0)
-      : before?.name === 'done' && before.words.some(({ text }) => text.startsWith('<'));
-  return commands
-    .filter((_, index) => index <= last || isGivenTo(commands[index - 1]))
-    .flatMap((command) => searchOf(command) ?? []);
+  // A set also gives what is added while it is read: each command that holds an edit.
+  for (const edit of edits) {
+    edits.add(edit?.within);
+  }
+  const feedsEdit = outputGoesTo(line, (command) => edits.has(command));
+  return line.flatMap((command) => {
+    const search = searchOf(command);
+    return search !== undefined && feedsEdit(command) ? [search] : [];
+  });
 }

@@ -53,8 +53,12 @@ function entryAgainst(name: string, entry: string): ProtectedFinding | undefined
 
 /** What the list holds against a path from the top of a checkout. */
 export function listAgainst(name: string, paths: readonly string[]): ProtectedFinding | undefined {
-  const found = paths.flatMap((entry) => entryAgainst(name, entry) ?? []);
-  return found.find(({ kind }) => kind === 'listed') ?? found[0];
+  // A shell's `**` also stands for no folder at all.
+  const readings = [name, name.replaceAll('**/', '')];
+  const found = paths.flatMap(
+    (entry) => readings.map((reading) => entryAgainst(reading, entry)).find(Boolean) ?? [],
+  );
+  return found.some(({ kind }) => kind === 'listed') ? { kind: 'listed', name } : found[0];
 }
 
 /** The part of a path that reads as an entry of the list, for a path whose checkout cannot be told. */

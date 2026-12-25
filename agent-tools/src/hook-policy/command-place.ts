@@ -19,6 +19,8 @@ export interface PlacedCommand {
   readonly name: string;
   readonly args: readonly ShellWord[];
   readonly folder: string | undefined;
+  /** The command in whose words this one is nested. */
+  readonly within?: PlacedCommand;
 }
 
 /** The folder that a word names, read from another folder. */
@@ -60,11 +62,14 @@ function commandsIn(
   segments: readonly (readonly ShellWord[])[],
   start: string | undefined,
   depth = 0,
+  within?: PlacedCommand,
 ): readonly PlacedCommand[] {
-  return placedCommands(segments, start).flatMap((command) => [
+  const placed = placedCommands(segments, start);
+  const commands = within === undefined ? placed : placed.map((run) => ({ ...run, within }));
+  return commands.flatMap((command) => [
     command,
     ...(depth < MAX_NESTED_SCAN_DEPTH ? nestedCommands(command.words) : []).flatMap((body) =>
-      commandsIn(segmentCommand(body), command.folder, depth + 1),
+      commandsIn(segmentCommand(body), command.folder, depth + 1, command),
     ),
   ]);
 }

@@ -54,6 +54,7 @@ const REFUSED: readonly (readonly [string, string])[] = [
   ['git rm -r .', 'AGENTS.md'],
   ['mv .agent/sub-agents docs/', '.agent/sub-agents/roles.md'],
   ['rm *.md', '*.md'],
+  ['rm **/*.md', '**/*.md'],
   ['rm .agent/rules/*', '.agent/rules/*'],
   ['rm -r .agent/*', '.agent/*'],
   ['rm .agent/ru*/x.md', '.agent/ru*/x.md'],

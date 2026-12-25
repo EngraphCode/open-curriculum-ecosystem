@@ -54,11 +54,10 @@ export function reachedBy(
   findProtected: FindProtected,
 ): string | undefined {
   const without = search.without.map((name) => name.replace(/^(?:\.|\*{1,2})\//u, ''));
-  if (without.includes('*.md')) {
-    return undefined;
-  }
   const left = paths.filter(
-    (entry) => !without.some((name) => leavesOut(name, entry, search, findProtected)),
+    (entry) =>
+      !(without.includes('*.md') && entry.endsWith('.md')) &&
+      !without.some((name) => leavesOut(name, entry, search, findProtected)),
   );
   const only = search.only.length === 0 ? [''] : search.only;
   const starts = search.places

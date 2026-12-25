@@ -26,18 +26,51 @@ export interface Search {
 /** An option of a search, with the word it takes. */
 type Option = readonly [name: string, value: string];
 
-/** The long options of the searches that take the next word where no `=` gives the value. */
-const LONG_WITH_VALUE =
-  /^--(?:regexp|file|i?glob|type(?:-not)?|include|exclude(?:-dir)?|max-(?:count|depth)|(?:after-|before-)?context)$/u;
-
 /** The options with which no operand is the pattern. */
-const GIVES_PATTERN = /^(?:-[ef]|--(?:regexp|file|files))$/u;
+const LEAVES_NO_PATTERN = /^(?:-[ef]|--(?:regexp|file|files))$/u;
 
-/** The short options of each search that take a value, glued or as the next word. */
-const SHORT_WITH_VALUE: ReadonlyMap<string, RegExp> = new Map([
-  ['git', /^-[^-ABCefmxX]*([ABCefmxX])(.*)$/u],
-  ['grep', /^-[^-ABCDdefm]*([ABCDdefm])(.*)$/u],
-  ['rg', /^-[^-ABCEMTdefgjmrt]*([ABCEMTdefgjmrt])(.*)$/u],
+/** The options of a search that take a value, glued or as the next word. */
+interface OptionTable {
+  readonly short: RegExp;
+  readonly long: ReadonlySet<string>;
+}
+
+/** The long options of every text search that take a value. */
+const LONG = '--regexp --file --max-count --max-depth --after-context --before-context --context';
+
+const longOptions = (names: string): ReadonlySet<string> => new Set(names.split(' '));
+
+const TABLES: ReadonlyMap<string, OptionTable> = new Map([
+  ['git grep', { short: /^-[^-ABCefm]*([ABCefm])(.*)$/u, long: longOptions(`${LONG} --threads`) }],
+  [
+    'git ls-files',
+    {
+      short: /^-[^-xX]*([xX])(.*)$/u,
+      long: longOptions('--exclude --exclude-from --exclude-per-directory --with-tree --format'),
+    },
+  ],
+  [
+    'grep',
+    {
+      short: /^-[^-ABCDdefm]*([ABCDdefm])(.*)$/u,
+      long: longOptions(
+        `${LONG} --include --exclude --exclude-dir --exclude-from --label --devices --directories --binary-files`,
+      ),
+    },
+  ],
+  [
+    'rg',
+    {
+      short: /^-[^-ABCEMTdefgjmrt]*([ABCEMTdefgjmrt])(.*)$/u,
+      long: longOptions(
+        `${LONG} --glob --iglob --type --type-not --type-add --type-clear --sort --sortr --color ` +
+          '--colors --max-columns --max-filesize --threads --ignore-file --encoding --engine ' +
+          '--replace --pre --pre-glob --context-separator --path-separator --field-match-separator ' +
+          '--field-context-separator --regex-size-limit --dfa-size-limit --hostname-bin ' +
+          '--hyperlink-format --generate',
+      ),
+    },
+  ],
 ]);
 
 /** An option as its word gives it, and whether its value is the next word. */
@@ -46,17 +79,17 @@ interface GivenOption {
   readonly takesNext: boolean;
 }
 
-function longOption(text: string, next: string): GivenOption {
+function longOption(text: string, next: string, table: OptionTable | undefined): GivenOption {
   const equals = text.indexOf('=');
   if (equals !== -1) {
     return { option: [text.slice(0, equals), text.slice(equals + 1)], takesNext: false };
   }
-  const takesNext = LONG_WITH_VALUE.test(text);
+  const takesNext = table?.long.has(text) === true;
   return { option: [text, takesNext ? next : ''], takesNext };
 }
 
-function shortOption(text: string, next: string, withValue: RegExp | undefined): GivenOption {
-  const [, letter, glued = ''] = withValue?.exec(text) ?? [];
+function shortOption(text: string, next: string, table: OptionTable | undefined): GivenOption {
+  const [, letter, glued = ''] = table?.short.exec(text) ?? [];
   if (letter === undefined) {
     return { option: [text, ''], takesNext: false };
   }
@@ -66,8 +99,9 @@ function shortOption(text: string, next: string, withValue: RegExp | undefined):
 /** The operands and the options of a search. */
 function readSearch(
   texts: readonly string[],
-  short: RegExp | undefined,
+  command: string,
 ): { readonly operands: readonly string[]; readonly options: readonly Option[] } {
+  const table = TABLES.get(command);
   const operands: string[] = [];
   const options: Option[] = [];
   for (let index = 0; index < texts.length; index += 1) {
@@ -78,8 +112,8 @@ function readSearch(
     if (text.startsWith('-')) {
       const next = texts[index + 1] ?? '';
       const { option, takesNext } = text.startsWith('--')
-        ? longOption(text, next)
-        : shortOption(text, next, short);
+        ? longOption(text, next, table)
+        : shortOption(text, next, table);
       options.push(option);
       index += takesNext ? 1 : 0;
     } else {
@@ -129,8 +163,8 @@ function gitSearch(git: PlacedCommand): Search | undefined {
     return undefined;
   }
   const texts = receivedWords(args).map(({ text }) => text);
-  const { operands, options } = readSearch(texts, SHORT_WITH_VALUE.get('git'));
-  const hasPattern = name === 'grep' && !options.some(([option]) => GIVES_PATTERN.test(option));
+  const { operands, options } = readSearch(texts, `git ${name}`);
+  const hasPattern = name === 'grep' && !options.some(([option]) => LEAVES_NO_PATTERN.test(option));
   const specs = hasPattern ? operands.slice(1) : operands;
   return {
     folder,
@@ -144,17 +178,15 @@ function gitSearch(git: PlacedCommand): Search | undefined {
 function filtersOf(options: readonly Option[]): Pick<Search, 'only' | 'without'> {
   const valuesOf = (names: RegExp): readonly string[] =>
     options.filter(([name]) => names.test(name)).map(([, value]) => value);
-  const typesOf = (names: RegExp): readonly string[] => valuesOf(names).map((type) => `*.${type}`);
   const globs = valuesOf(/^(?:-g|--i?glob)$/u);
   return {
     only: [
       ...valuesOf(/^--include$/u),
-      ...typesOf(/^(?:-t|--type)$/u),
+      ...valuesOf(/^(?:-t|--type)$/u).map((type) => `*.${type}`),
       ...globs.filter((glob) => !glob.startsWith('!')),
     ].map(anywhere),
     without: [
       ...valuesOf(/^--exclude(?:-dir)?$/u),
-      ...typesOf(/^(?:-T|--type-not)$/u),
       ...globs.filter((glob) => glob.startsWith('!')).map((glob) => glob.slice(1)),
     ],
   };
@@ -163,8 +195,8 @@ function filtersOf(options: readonly Option[]): Pick<Search, 'only' | 'without'>
 /** What `grep` and `rg` search; a `grep` that is given no place and does not recurse reads its input. */
 function textSearch({ name, args, folder }: PlacedCommand): Search | undefined {
   const texts = receivedWords(args).map(({ text }) => text);
-  const { operands, options } = readSearch(texts, SHORT_WITH_VALUE.get(name));
-  const hasPattern = !options.some(([option]) => GIVES_PATTERN.test(option));
+  const { operands, options } = readSearch(texts, name);
+  const hasPattern = !options.some(([option]) => LEAVES_NO_PATTERN.test(option));
   const places = hasPattern ? operands.slice(1) : operands;
   const recurses =
     name === 'rg' || texts.some((text) => /^-(?:[a-zA-Z]*[rR]|-(?:dereference-)?rec)/u.test(text));

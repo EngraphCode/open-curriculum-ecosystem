@@ -29,7 +29,7 @@ const SEARCHERS: ReadonlySet<string> = new Set(['grep', 'egrep', 'fgrep', 'rg'])
 const PRINTS_NO_LINE = /^(?:-[HFhinosvwx]*[lcq]+|--count|--files-with-matches|--quiet)$/u;
 /** Editors that rewrite the file in place and print nothing. */
 export const IN_PLACE_EDITORS: ReadonlySet<string> = new Set(['sed', 'gsed', 'perl']);
-const EDITS_IN_PLACE = /^(?:-[Enprs]*i|--in-place)/u;
+export const EDITS_IN_PLACE = /^(?:-[Enprslw0-9]*i|--in-place)/u;
 /** The pattern or script given by an option, so that every operand is a file. */
 export const GIVES_PATTERN = /^(?:-[A-Za-z]*[ef]|--(?:regexp|file|expression))/u;
 

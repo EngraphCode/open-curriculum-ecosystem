@@ -8,7 +8,7 @@ import { commandsOfLine } from './command-place.js';
 import type { Search } from './file-search.js';
 import { unwrapPolicySection } from './policy-snapshot.js';
 import type { ActAt } from './protected-files.js';
-import { editsOf, searchesFeedingEdits } from './protected-edit.js';
+import { editsOf, loopedEditsOf, searchesFeedingEdits } from './protected-edit.js';
 import { removalsOf } from './protected-removal.js';
 import { reachedBy } from './search-reach.js';
 import type { ContentChange, ProtectedFiles } from './types.js';
@@ -93,7 +93,10 @@ export async function subagentCommandRefusal(
     return undefined;
   }
   const lines = commandsOfLine(command, folder);
-  const acts = lines.flat().flatMap((run) => [...removalsOf(run), ...editsOf(run)]);
+  const acts = lines.flatMap((line) => [
+    ...line.flatMap((run) => [...removalsOf(run), ...editsOf(run)]),
+    ...loopedEditsOf(line),
+  ]);
   const searches = lines.flatMap(searchesFeedingEdits);
   if (acts.length + searches.length === 0) {
     return undefined;
