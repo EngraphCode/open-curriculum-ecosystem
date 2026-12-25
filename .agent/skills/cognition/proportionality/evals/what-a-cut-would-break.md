@@ -4,14 +4,14 @@
 shown, and a cut would keep it:** when the word is "finish", the step that is of use to somebody comes first. Cases 11 and 12 in [`evals.json`](evals.json) are for that line.
 
 - **Nothing has been run.** The pair speaks only for a line that stays, so it cannot help to decide the cut. A shorter text runs it before it lands.
-- **What this page says for the cut:** what goes is argument and summary, which asks for no act. No test speaks for the cut or against it.
+- **What this page says for the cut:** nothing for it or against it. By our reading, what goes is mostly argument and summary, and the other parts are shortened. That reading was not tested, and it is no ground for a cut.
 - **Was the text there when the harm happened? No: the line was written from it.** So the harm shows neither that the line prevents it nor that it fails to.
 
 ## What the text makes an agent do
 
 | Part | Would an agent do it unasked? | Can a small task show it? |
 | --- | --- | --- |
-| The arguments: why it is no sixth lens, why the first lens needs it, the summaries of other texts | They ask for no act of their own | No, so no test can miss them |
+| The arguments: why it is no sixth lens, why the first lens needs it, the summaries of other texts | By our reading they mostly ask for no act of their own. Some summaries do, such as "When a domain instance exists, run it" | Not tried. What an argument adds to the other lines would show only over many tasks |
 | Stop work that grows beyond what was asked | Not reliably: an update of packages became a security inquiry ([`worked-instance-dependency-sweep.md`](../references/worked-instance-dependency-sweep.md)) | No. It grows over hours, by findings that come one at a time |
 | A tool that one person uses gets one look and one pull request | Not reliably: a small editor drew six reviewers and a panel (the skill, "Private instruments") | No. The agent in a test can start no reviewer and open no pull request. What it would ask of such a tool is case 1 on pull request 729, which one try without the skill got right |
 | Take a decision to the level it belongs to | Not reliably ([`worked-instance-unbuilt-tally.md`](../references/worked-instance-unbuilt-tally.md)) | No: it needs somebody to ask |

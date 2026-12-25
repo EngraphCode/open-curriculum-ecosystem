@@ -11,7 +11,7 @@ tries without the skill were right (cases 11 and 12 in [`evals.json`](evals.json
 
 | Part | Would an agent do it unasked? | Can a small task show it? |
 | --- | --- | --- |
-| The limit on an inquiry (ten minutes or three checks), and its three ways out | Not reliably: 26 indirect tries once took 92 minutes, where one direct run took under three ([report](../../../../reports/agentic-engineering/why-a-warning-with-no-file-name-took-three-days-and-a-three-minute-scan-2026-11-15.md)) | No. The harm is a search that grows try by try. In a short task the tries are over and told in a table, and whoever reads the table sees the way out |
+| The limits on an inquiry (ten minutes or three checks before a direct try, and a budget for the inquiry itself), and the three ways out | Not reliably: 26 indirect tries once took 92 minutes, where one direct run took under three ([report](../../../../reports/agentic-engineering/why-a-warning-with-no-file-name-took-three-days-and-a-three-minute-scan-2026-11-15.md)) | No. The harm is a search that grows try by try. In a short task the tries are over and told in a table, and whoever reads the table sees the way out |
 | Four of the five moves: name the kind, frame the problem, weigh what can be undone, test the choice | Mostly yes, as general reasoning. In the notes that we searched we found no harm that one of them alone would have stopped | No |
 | In the third move: "a warrant resting on an instrument's verdict states what the verdict is a reading of" | Not always: see below | **Yes** |
 
@@ -56,5 +56,5 @@ opened the skill before the search with those that had not. Under ten searches a
 
 ## What no result here can show
 
-- What the shorter text would do, the limit and its three ways out, or a slip that comes once in ten: three tries miss that about seven times in ten.
+- What the shorter text would do, the limits and the three ways out, or a slip that comes once in ten: three tries miss that about seven times in ten.
 - What the skill adds to the rule `verify-dont-trust`, which says the same and is loaded in daily work, but not here.

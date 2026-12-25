@@ -1,9 +1,9 @@
 # What a cut to `cricket` would break
 
 **Can a small task show what this skill is for? No.** It is for a second opinion from eight judges who start fresh, asked at the right moment, and a test agent can start none.
-**For one part, which a cut would take out, we tried, and the case is level:** how the question to the judges is written. Three of three tries without the skill were right (cases 11 and 12 in [`evals.json`](evals.json)).
+**For one part, which the cut would keep, we tried, and the case is level:** how a hold is passed on in the question to the judges. Three of three tries without the skill were right (cases 11 and 12 in [`evals.json`](evals.json)).
 
-- **What this says for the cut:** in this task an agent found the hold and passed it on unasked.
+- **What this says for the cut:** nothing for it or against it, since the case speaks for a line that stays. In this task an agent found the hold and passed it on unasked, in its own words. None of the three quoted it word for word, which the line asks for and the case does not mark.
 - **What it does not say:** anything about the panel, or that the text is of no use. No run with the skill was made, and level is no ground for a cut.
 - **Was the text there when the harm happened? The general text was, and did not prevent it.** The explicit words on holds came from this harm.
 
@@ -13,13 +13,13 @@
 | --- | --- | --- |
 | Ask the panel at a boundary, all eight judges, in two stances. Where a smaller panel gives opposite answers, run the rest before acting | No | No: it needs other agents, and the right moment in a long session |
 | Write a missing answer down as missing, never replace it, never call it "still running" | Not always: on 7 September 2026 four judges that had returned nothing were first carried as running (`.agent/memory/active/archive/napkin-2026-09-07.md`, "Cricket, honestly") | Only the house form. We found no record of a harm that came of it, so it has no case |
-| Quote the sources in the question, each hold word for word | Not always: see below | **Yes** |
+| Quote the sources in the question, each hold word for word | Not always: see below | **That a hold is passed on: yes.** The case does not mark the quoting |
 
-The proposed cut keeps the first two rows. It takes out the third, and points to the judges' own instructions, which hold it too.
+The proposed cut keeps the first two rows, and of the third the rule that each hold is quoted word for word. The rest of what the skill says on framing the question goes, with a pointer to the judges' own instructions, which hold most of it. They do not hold the rule on quoting each hold, or the one to name what will show that a hold is released.
 
 ## The harm
 
-**The question left out a hold, so the judges were asked about a step that was not free.** In a session of 10 November 2026 it said "No holds",
+**The question said that nothing was on hold, and something was.** In a session of 10 November 2026 it said "No holds",
 while the human engineer's opening message carried one: a file that was not to be opened until a condition was met. Four of the eight judges named the
 omission (`.agent/memory/active/archive/napkin-2026-11-19.md`, "a read-only study of an external codebase"). By then the skill already said to quote the sources word for
 word and to name the holds (`77ffef065`, 24 September). That each hold is quoted, "never summarised as 'no holds'", was written from this harm (`43a3ad6d6`, 19 November).
