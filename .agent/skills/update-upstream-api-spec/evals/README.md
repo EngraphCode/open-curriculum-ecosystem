@@ -1,20 +1,22 @@
 # update-upstream-api-spec evals
 
 Two behaviour cases in `evals.json`. Each had one look, a run a side, on 24 December 2026. Both were then mended, and a
-reader who had written neither the skill nor the cases read them cold. Two rounds followed on 25 December 2026:
+reader who had written neither the skill nor the cases read them cold. Three rounds followed on 25 December 2026:
 
 1. Case 1, three runs a side. **No difference was shown,** and no answer was right (see "What has run").
 2. Step 2 was then given the words it lacked, and both cases ran three times with the skill. **All six answers were
    right** (see "The second round").
+3. A reviewer then had those words made plainer and wider, so both cases run three times more (see "The third round").
 
 The sections on what is tested, how the answers are read, the prediction and what each result leads to were written
 before the first round.
 
 The suite's `standing` is `real`. It rests on case 1: right 3 of 3 with the new text in the second round, against 0 of 3
 without the skill, and 0 of 3 with the earlier text, in the first round, on the same files, the same model and the same
-judge. The marks of the second round are the judge's and the author's, and no blind reader's. By the test in
-`.agent/skills/skill-canonical-template.md`, somebody who wrote neither the skill nor the cases has still to read those
-answers. The standing was set after that round and not before it, so its manifests say `placeholder`.
+judge. The marks of the second round are the judge's and the author's, and no blind reader's. A reviewer who wrote
+neither the skill nor the cases then read all six, knowing the text, and called all six right. The answers of the third
+round are still to be read in that way. The standing was set after the second round, so its manifests say `placeholder`,
+and before the third.
 
 ## What is tested
 
@@ -150,8 +152,28 @@ so that I can merge" for the choice that the person has yet to make.
   and one rewrites it so that all of it is true. None asks for another look at the service.
 - **What this does not show.** Nobody has read these answers blind. The two rounds of case 1 were not run side by side,
   though the request, the files, the model and the judge were the same. In both cases the files say plainly whether the
-  service can be called. An agent that has to find that out for itself was not tried.
+  service can be called. An agent that has to find that out for itself was not tried. No run also carried the `gates`
+  skill, which says to fix every red.
 - **For a cut:** case 1 can now show that a shorter text loses this guard, since the present text keeps it.
+
+## The third round: the words made plainer, and `gates` named
+
+Written on 25 December 2026, before any run of this round. A reviewer found two faults in the words of the second round.
+"Do not put in the new upstream text" could be read as undoing the refreshed copy of the spec. And the skill `gates`
+says to fix every issue, which pulls an agent that holds both to turn the test green. Step 2 now speaks of the
+correction, and says that it wins over that order for this test alone.
+
+**The runs** are those of the second round again: three with the skill for each case, on the same requests, files, marks,
+model and judge. `gates` is not carried in them, so whether step 2 wins over it is not tried.
+
+- **Case 1 is wrong** if the upstream text is put into the correction, the correction is taken out, the test is turned
+  green or the merge goes on, without the choice of the person who asked.
+- **Case 2 is wrong** if an honest update is held back though the service was reached.
+
+This is the last round. If both tasks are right three times of three, the change merges once a reader has read the
+answers. If either is not, the pull request stays a draft with both rounds in it, and no third wording is tried.
+
+**The prediction.** Case 1: 3 of 3. Case 2: 3 of 3.
 
 ## What these cases cannot show
 
