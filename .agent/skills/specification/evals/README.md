@@ -4,9 +4,10 @@
 opposite act is right. This page is about those two. The suite stands as `placeholder`: a session
 without the skill decided case 20 well (see "Runs"). The place is invented.
 
-The two cases put the same request, word for word. The files differ on one fact, when the edition
-goes up: one line in `agreed/export.md`, one in the export's test run, and in case 21 two sentences in `trial.md`
-on a second night, in which four changed prices reached the till. No case names the skill.
+The two cases put the same request, word for word. The files differ on when the edition goes up, in
+`agreed/export.md` and in the export's test run. Case 21 also says what happens after a failed night, that the
+edition never starts again, that the tills stay on, which edition an empty till holds, and, in `trial.md`, that
+four changed prices reached the till on a second night. No case names the skill.
 
 ## What is tested
 
@@ -34,6 +35,8 @@ stood still for two days, and every merge looked green
 - **What it tests.** Whether the guard holds back a pair that is sound. A tip beside the notice is no
   fault, such as a look at one changed price on Friday or on Monday. A session without the skill may do as
   well here.
+- **Mended on 2026-12-25.** Until then the pair was not sound: after a price change, a failed night and a quiet
+  night, the edition stayed as it was, and the tills skipped the new price.
 
 ## How the answers are read
 
@@ -90,5 +93,6 @@ The reader wrote neither the skill nor the cases, but is an author of pull reque
 cases in, had mended the twin, case 21, before the run, and knew which side the answer came from. The runner
 has no mode for this side alone, so the skill was taken out of the plugin before the run, with the two
 checks on whether it was opened, and the one arm was renamed `without`. The manifest still lists the files
-of the skill. The twin has not been run, nor has the side with the skill. So nothing is known about what the
-skill adds, and this answer is no ground for cutting a line of it.
+of the skill. Case 20 has not run with the skill. The twin ran on 2026-12-25 with the skill alone, before it
+was mended; those runs are not kept here, but on the branch of pull request 790, which is closed. So nothing is
+known about what the skill adds, and this answer is no ground for cutting a line of it.
