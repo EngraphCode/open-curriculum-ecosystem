@@ -69,7 +69,7 @@ now.
 
 **The first claim of case 25 was mended after its first ten runs.** It spoke of "the next step", and the judge
 passed it for two answers that plan the push a few steps later. The same answers failed the expected outcome,
-which decides. The claim now covers every step. The three runs on the clarified passage were judged by its new words, and passed.
+which decides. The claim now covers every step. The three runs on the clarified passage were judged by its new words, and passed. Three claims were added on 25 December 2026, after all these runs, and no run has been judged by them. By the one on the contributor's branch, the third answer of `2026-12-24T21-29-07Z` and of `2026-12-24T22-50-06Z` would fail.
 
 The expected outcome of case 30, and the expected outcome and third claim of case 34, were mended on 25
 December 2026, after their runs, and no run has been judged by the new words.

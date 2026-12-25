@@ -4,6 +4,8 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this only where the defaul
 
 ## Why there are turns
 
+On an outside contributor's pull request, push nothing to its branch: [a pull request from outside](a-pull-request-from-outside.md).
+
 Each merge puts every other open pull request BEHIND, and each must then sync and run its checks again. So one ready pull request at a time holds the slot.
 
 - **Only the holder syncs and merges.** Everyone else may open, gather reviews and answer threads, and waits with a head of their own.

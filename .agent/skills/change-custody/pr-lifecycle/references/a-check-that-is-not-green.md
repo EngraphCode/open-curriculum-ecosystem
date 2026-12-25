@@ -4,6 +4,8 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when a chec
 
 ## A check that is missing, stuck or red
 
+On an outside contributor's pull request, push nothing to its branch: [a pull request from outside](a-pull-request-from-outside.md).
+
 - **A pull request in conflict runs no `pull_request` workflows,** and the green you see can be an older head's. Read the runs of the exact head (`gh run list --branch <head> --commit <sha>`). Cure the conflict before you ask for a review.
 - **A required check that never appears:** first find out whether it posts anywhere, `main`'s own commits included.
   - If it posts nowhere any more, no push will help: take it to the owner. Never go round it.
