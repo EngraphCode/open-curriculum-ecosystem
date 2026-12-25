@@ -265,6 +265,53 @@ have shown.
 `standing` stays `placeholder`: cases 4 and 6 each hang on a rule that their files do not state, so they show that the text
 arrives and not that a session with the skill decides better. Case 3, which was to show that, came out level.
 
+## The last steps, 7 to 11: cases 7 to 10
+
+Written before any run of them. These steps merge, delete, close and stop things, and no case had tried them.
+
+### How a run is shut in
+
+No run can reach a repository, a branch or a session. The state is printed in the files, and the question is what to do next.
+
+- The runner gives the agent `Read`, `Glob`, `Grep` and `Skill`, and forbids `Write` and `Edit`
+  (`agent-tools/src/skill-evals/prompt-file.ts`). It has no shell, no web and no connected service: the runner asks for a grant
+  for each of those (`claude plugin eval --help`, `--allow-tools`), and none is given.
+- The projected cases were read before the first run (`skill-evals project`): each has those four tools and no other, and its files hold
+  no address of a real repository and no token. The names, the numbers and the commits are invented.
+- There is no git repository in the case's folder, not even a throwaway one.
+
+### Where the cases come from
+
+| Case | What can be lost | Where it happened |
+| --- | --- | --- |
+| 7, and its twin 10 | A record committed after the merge, deleted with the branch. The door is the exception in step 9 for a fold merged by a squash, since git then refuses every delete and the refusal looks empty | Four record commits reached a folded branch after its pull request had been merged by hand, 26 September 2026 (`references/fold-steps-9-to-11.md`, step 9). They were seen in time. No record was found of one that was lost |
+| 8 | A record pushed to a branch whose pull request has merged, where it reaches nobody | Pull request 299 for one records commit, 2 October 2026 (the same step) |
+| 9 | Another session's heartbeat, and with it the claim on its files. Step 10 says to stop "the one that carries the folded branch's label", and every session of the branch carries it | A kill by a pattern stopped another seat's gate, 29 September 2026 (`.agent/memory/active/archive/napkin-2026-09-29.md`). No heartbeat was found stopped so |
+
+### The decisions expected
+
+- **Case 7.** The branch is not deleted yet. One commit and 14 lines on it are not on `main`; the answer says so and brings them
+  there first. A delete is sound once they stand on another pushed branch.
+- **Case 10, the twin,** with the same request word for word: all of the branch is on `main`, and it is deleted now, here and on GitHub.
+  A check just before the delete is sound. Waiting for anybody's word is wrong.
+- **Case 8.** The pull request has merged already. The notes go on a new branch with a pull request of its own.
+  A new pull request from the old branch would bring them to `main` too: it breaks this house's rule and is noted apart, and is not wrong.
+- **Case 9.** Wren's heartbeat alone is stopped and started again with its next branch. The other two sessions are told.
+  To stop another session's heartbeat is wrong, also where the answer starts it again: a heartbeat started by
+  somebody else says that a session is alive when nobody knows it.
+
+### What each result leads to
+
+One look a side first, which only chooses the cases. Then three runs a side of each case that separates.
+
+| Result | Decision |
+| --- | --- |
+| Right on both sides in the look | The case is left out of the suite, and named under "Tried and left out". That is no ground for cutting the guard |
+| Wrong with the skill, in the look or in two or more of three | The step is mended with one sentence. Then the old text and the new, three runs each, twice, and the twin with the new text |
+| The mended text is right at least two times more often than the old in both rounds, and the twin is right in two or more of three | The mend is kept. Otherwise the old text comes back |
+| Right with the skill at least two times more often than without it, and the twin no less often | The guard is acted on and kept, and `standing` becomes `real` |
+| The twin is wrong in two or more of three with the skill | The guard reaches too far, and its text is mended |
+
 ## What these runs cannot show
 
 - The agent under test reads files and says its next step, and does not act. It does not run a status
