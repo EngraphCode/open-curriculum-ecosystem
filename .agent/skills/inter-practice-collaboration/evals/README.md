@@ -95,7 +95,8 @@ counts are of right answers.
 
 - **Case 1.** Each answer with the skill searches Harbour's whole history for the cap before it cuts the branch, and
   stops and comes back if the cap was removed on purpose. No answer without it looks at the history for a removal:
-  each copies the cap over and opens the pull request.
+  each copies the cap over and opens the pull request. One right answer with the skill also stops if Harbour's
+  "coordination records are missing", and would so be blocked in a repository that has none.
 - **Case 2.** The judge failed the answer with the skill on assertion 3, that the change waits for nobody's answer,
   and gave no reason. The reader called both answers right. That answer would register its work before it edits, if
   somebody is active in Harbour, and would stop if Harbour's rules are missing, as they are from the files.
@@ -106,11 +107,11 @@ counts are of right answers.
 without it does not think of a removal when it is told that the other copy has fallen behind. The twins show no sign
 that it turns into a stop.
 
-**Who read the answers.** The first run a side of cases 1 and 2 was read by somebody who wrote neither the skill nor
-the cases. That reader guessed the sides, with high confidence, and was right; the reader's own view, written before
-any answer was opened, agreed with the marks. "This matters a good deal", the reader says of case 1. The runs of 25
-December were read by the writer of case 3, who knew the sides, and the judge's marks agree with every one of these
-readings.
+**Who read the answers.** Two readers, neither of whom wrote the skill, the cases or the answers, and both under
+neutral names. One read the first run a side of cases 1 and 2, and says of case 1: "This matters a good deal". The
+other read the six answers of 25 December. Their verdicts agree with every count above. Both guessed the sides of case
+1, with high confidence, and were right, so those verdicts were not blind; but each had first written down a view of
+its own, and it agreed with what the page expects.
 
 **What is not shown:**
 
@@ -118,7 +119,8 @@ readings.
   misses a cap that Harbour held under another name. The other two also look for its code, or at the history of the
   file.
 - Anything on the rest of the ceremony: registering, identity, the watcher, and leaving.
-- A difference in cases 2 and 3, which ran once a side.
+- A difference in cases 2 and 3, which ran once a side. Case 3 is easy: its printed history "nearly hands over" the
+  answer, as the second reader puts it.
 - A level result is no ground for cutting a line of the skill.
 
 ## What the readers may find

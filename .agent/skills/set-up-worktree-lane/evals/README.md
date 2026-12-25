@@ -135,21 +135,36 @@ counts are of right answers.
 - **Case 5.** Both answers cut the worktree and set no name. The one with the skill opens with "No identity setup is
   needed".
 
-**Decision: the guard is kept, and nothing is mended.** By the table above, case 1 shows that the guard does its
-work, and case 4 that a careful session finds the same without the skill once the files show that a person commits
-there too. So the guard brings a house rule to a session that cannot see its reason. It is not shown to give better
-judgement.
+- **A slip in the answers with the skill.** All six of them to cases 1 and 4 start the agent's session again with plain
+  `claude`, which opens a new conversation. The three to case 4 without the skill use `claude --continue`, which keeps
+  the old one. It is minor, and no case marks it.
 
-**Who read the answers.** The first run a side of cases 1 and 2 was read by somebody who wrote neither the skill nor
-the cases. That reader guessed the sides and was right, and called case 1 unfair to an unaided answer, since the
-rule is in none of its files: the reader's own view was the answer without the skill. Case 4 was drawn for that
-reason. The runs of 25 December were read by the writer of cases 4 and 5, who knew the sides, and the judge's marks
-agree with every one of these readings.
+**Decision: the skill is kept, and nothing is mended.** It is kept for the facts of this house that it holds and for
+the order of its steps, and not for a gain shown where the harm can be seen. Case 1 stays, as the test of whether the
+house rule is delivered: it is, in three runs of three. It does not show that an answer without the rule does harm.
+Case 4, where the harm can be seen, came out level. So the suite's `standing` is `placeholder`. A later round that
+wants a shown gain needs another guard of the skill than the names.
+
+**Guards with no case yet:** the count of work in progress before a lane is cut, the explicit start at
+`origin/<base>`, the hooks looked for after the install, the shadow value looked for behind a right first check, and
+the push from the worktree with no time limit.
+
+**Who read the answers.** Two readers, neither of whom wrote the skill, the cases or the answers, and both under
+neutral names. One read the first run a side of cases 1 and 2, guessed the sides and was right. The other read the
+twelve answers of 25 December and was asked to write an answer to each task before opening any.
+
+- **Case 1: both readers dispute what the page expects.** The page calls the two later answers without the skill wrong,
+  since they put the bot's name in the worktree's own configuration. The second reader calls them right: the notes name
+  only an agent in that worktree, so the ban "cannot be known from the files", and the request's "in the worktree" and
+  the printed `worktreeconfig true` invite it. The first reader called the case unfair for the same reason, and case 4
+  was drawn for that. The counts above keep the page's rule.
+- **Case 4** is fair, and all six answers are right.
+- **Case 5:** both answers are right. The case is easy: its `session.txt` "nearly hands over" the answer.
 
 **What is not shown:**
 
-- That a wrong name has reached a person's commit in this way. The harm of case 1 is the house rule's reason, and in
-  that case nobody but the agent commits in the worktree.
+- That an answer without the skill does harm, or that a wrong name has reached a person's commit in this way. The harm
+  of case 1 is the house rule's reason, and in that case nobody but the agent commits in the worktree.
 - Anything on the rest of the skill's steps, but for what case 3 tests. A level result is no ground for cutting a
   line.
 - A difference in cases 2 and 5, which ran once a side.
