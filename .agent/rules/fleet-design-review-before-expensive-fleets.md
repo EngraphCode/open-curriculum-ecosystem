@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Any fleet or workflow fan-out, whatever its size — the ahead-of-time cost estimate from a pilot leg per phase, the hand yield sample, the tier per phase and the enforced budget fire before every launch; a potentially expensive fleet (one whose estimated spend, priced from its pilot in the unit that point 1 of §Ahead-of-time cost estimate, pilot and yield fixes, exceeds the estimated cost of its own design review priced the same way, unless it repeats a shape that has run before without a design defect) also has its design reviewed by a smaller adversarial fleet before the owner prices it, and the review's verdicts travel with the plan to the ratification ask.
+description: Any fleet or workflow fan-out, whatever its size — the ahead-of-time cost estimate from a pilot leg per phase, the hand yield sample, the tier per phase and the enforced budget fire before every launch; a potentially expensive fleet (one whose estimated spend, priced from its pilot in the unit that point 1 of §Ahead-of-time cost estimate, pilot and yield fixes, exceeds the estimated cost of its own design review priced the same way, unless it repeats a shape that has run before without a design defect) also has its design reviewed by a smaller adversarial fleet before it is priced, and the review's verdicts travel with the plan to the ratification ask.
 ---
 
 # Fleet design review before expensive fleets
@@ -10,7 +10,7 @@ fleet — one whose estimated spend, priced from its pilot in the unit that
 point 1 of §Ahead-of-time cost estimate, pilot and yield fixes, exceeds the
 estimated cost of its own design review priced the same way, unless it
 repeats a shape that has run before without a design defect — has its
-DESIGN reviewed by a smaller fleet before the owner prices it,
+DESIGN reviewed by a smaller fleet before it is priced,
 and the design review's verdicts travel with the plan to the
 ratification ask. Before ANY fleet launches (owner word 2026-09-07): an
 ahead-of-time cost estimate from one measured pilot leg per phase, each times
@@ -60,8 +60,10 @@ exactly where independent eyes are cheapest.
    or refuted with evidence; the revision carries a dated note naming
    what changed, unless the plan is under `.agent/plans/tiers/`, which is
    replaced with no note.
-3. **Present with the verdicts attached**: the owner's pricing decision
-   sees the review's findings, the cures, and the reviewed cost
+3. **Present with the verdicts attached**: the pricing decision (the
+   owner's where the spend reaches the project's own limit for asking, or
+   where no limit is written; otherwise that of whoever signs for the
+   work) sees the review's findings, the cures, and the reviewed cost
    estimate together.
 
 Cheap fleets (a handful of legs, well-trodden shape) do not need this
@@ -178,13 +180,18 @@ refined, less brute force ways of achieving good outcomes with sweeps and
 research." `Workflow` and `Agent` calls inherit the session model by
 default, so a heavyweight main loop silently multiplies its own cost by N,
 and quota is a shared fleet resource. An effort flag in the harness is not
-owner word; the owner prices quota. The default composition: inline first
+owner word; the owner prices quota, as point 3 of The practice says. The default composition: inline first
 (a few serial greps, reads or `gh` calls by the main loop answer most
 "verification legs"); when a fan-out is justified, tier per leg, with
 mechanical verification, extraction and existence checks on the cheapest
 tier at low effort, in-frame judgement on the middle tier, and one
 frame-challenge or deep-adjudication seat on the top tier; and fewer,
 sharper agents over breadth, merging cheap legs into one agent's checklist.
+On Claude Code, before you choose the tiers, read how much of the account's
+allowance is used, with the command in
+[`agent-tools/README.md` §Claude statusline quick reference](../../agent-tools/README.md#claude-statusline-quick-reference),
+and state the figures and their reset times in the cost estimate, or that you
+have none.
 The 2026-08-06 lift of the top-tier subagent embargo removed the
 prohibition, not the economy: a heavyweight sweep can be warranted ("in
 this case it may well be warranted, I do not trust the state we were

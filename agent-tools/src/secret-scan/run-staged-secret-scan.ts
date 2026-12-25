@@ -9,13 +9,13 @@ import { z } from 'zod';
 
 import { parseJsonTextResult } from '../core/json.js';
 import { type PathExists } from '../core/path-exists.js';
-import { type GitleaksRun } from './gitleaks-run.js';
+import { EVERY_FILE_AS_TEXT, type GitleaksRun } from './gitleaks-run.js';
 
 /** What the staged scan needs from its host. */
 export interface StagedSecretScan {
   /** The index git names in `GIT_INDEX_FILE`, or undefined when the scan is run by hand. */
   readonly indexFile: string | undefined;
-  /** Existence probe for the index. */
+  /** Existence probe for the index and for the attributes file. */
   readonly exists: PathExists;
   /** Runs gitleaks with these arguments. */
   readonly run: (args: readonly string[]) => GitleaksRun;
@@ -23,12 +23,17 @@ export interface StagedSecretScan {
   readonly say: (message: string) => void;
 }
 
-/** The report goes to standard output as JSON, which holds the file, line and rule of each finding. */
+/**
+ * The report goes to standard output as JSON, which holds the file, line and rule of each finding.
+ * Name the configuration as `./.gitleaks.toml`, in exactly that form; the tests hold it.
+ */
 const STAGED_SCAN_ARGS = [
   'git',
   '--staged',
   '--redact=100',
   '--log-level=debug',
+  '--ignore-gitleaks-allow',
+  '--config=./.gitleaks.toml',
   '--report-format=json',
   '--report-path=-',
   '.',
@@ -51,13 +56,20 @@ function findingLines(report: string): string[] {
 }
 
 /**
- * Scan what is staged. A finding, an error of the scanner and an index that is
- * not there each refuse the commit: git reads a missing index as an empty one,
- * in which there would be nothing to find.
+ * Scan what is staged. A finding, an error of the scanner, and an index or an
+ * attributes file that is not there each refuse the commit: git reads a missing
+ * index as an empty one, and says nothing of a missing attributes file.
  *
  * @returns the process exit code: 0 when the scan is clean, 1 otherwise.
  */
 export function runStagedSecretScan({ indexFile, exists, run, say }: StagedSecretScan): number {
+  if (!exists(EVERY_FILE_AS_TEXT)) {
+    say(
+      `The secret scan did not run: ${EVERY_FILE_AS_TEXT} is missing. ` +
+        'Restore it from git, then commit again.\n',
+    );
+    return 1;
+  }
   if (indexFile !== undefined && !exists(indexFile)) {
     say(`The secret scan cannot read what is staged: there is no index at ${indexFile}.\n`);
     return 1;
@@ -73,6 +85,8 @@ export function runStagedSecretScan({ indexFile, exists, run, say }: StagedSecre
           'The lines above say why.\n'
       : `What looks like a secret is staged:\n${lines.join('')}` +
           'Nothing is committed. Take the value out, stage the file again, then commit again.\n' +
+          'If the value is a git commit id (`git cat-file -t <its first nine characters>` ' +
+          'prints `commit`), it is no secret: write those nine characters.\n' +
           'Use a placeholder in an example, and keep real credentials only in .env files.\n',
   );
   return 1;

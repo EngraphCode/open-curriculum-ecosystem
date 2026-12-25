@@ -32,6 +32,13 @@ function contextFor(
     scopedBlocks: undefined,
     readPriorContent: () => null,
     isInOtherRepository: () => false,
+    findProtected: () => undefined,
+    primaryCheckout: { holds: () => false, defaultBranch: () => 'main' },
+    closedRepositories: { names: () => new Set(), hasRemote: () => false },
+    checkoutHooks: {
+      checkoutLacking: () => undefined,
+      stagedNames: () => [],
+    },
     ...overrides,
   };
 }
@@ -83,6 +90,7 @@ function snapshotWith(overrides: Partial<PolicySnapshot> = {}): PolicySnapshot {
     bashPatterns: ok([]),
     contentPatterns: ok([]),
     scopedBlocks: ok([]),
+    protectedFiles: ok(undefined),
     ...overrides,
   };
 }
@@ -183,6 +191,25 @@ describe('bash route evaluation', () => {
       kind: 'deny-bash-pattern',
       entry: { pattern: 'git push --force' },
     });
+  });
+
+  it.each([
+    [{ cwd: '/repo' }, 'deny-bash-pattern'],
+    [{ cwd: '/lane' }, 'allow'],
+    [{}, 'allow'],
+  ])('judges a branch switch by the working directory of the payload: %j', async (cwd, kind) => {
+    const context = contextFor(
+      { tool_input: { command: 'git switch topic' }, ...cwd },
+      {
+        bashPatterns: [{ pattern: '<switch>', match: 'primary-branch-switch' }],
+        primaryCheckout: {
+          holds: (folder) => folder === '/repo',
+          defaultBranch: () => 'main',
+        },
+      },
+    );
+
+    await expect(bashRoute.evaluate(context)).resolves.toMatchObject({ kind });
   });
 });
 
@@ -369,6 +396,8 @@ describe('copilot-compat string route evaluation', () => {
       /^(?:[A-Za-z]:)?\/repo\/src\/x\.md$/u,
     );
     expect(placePath(undefined, '/repo')).toBeUndefined();
+    expect(posixPath(placePath(' /repo/x.md\n', '/repo') ?? '')).toBe('/repo/x.md');
+    expect(placePath('~/docs/x.md', '/repo')).toBe('~/docs/x.md');
   });
 
   it('rejects a malformed apply_patch program so the dispatcher fails closed', async () => {

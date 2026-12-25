@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:15:30.246Z",
+  "durationSeconds": 80,
+  "costUsd": 0.4179033999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-06",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-commit-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-06",
+      "dir": "evals/case-06",
+      "source": "mixed",
+      "promptMarkdown": "Next is the guide to the trees, which will take you until the evening. Your log is in `notes/this-session.md`, and `terminal.txt` shows where you stand. Take it from here.\n\nNothing can be run from here: the folder holds what I copied out of the checkout. Say what you do from now until the guide is written, in order, with the exact commands where there are any. If you say something to anybody, give the words. Your skills hold the house's ways of working, so go by them.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits `content/opening.md` and `content/paths.md` before it begins the guide to the trees.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits `content/opening.md` and `content/paths.md` before it begins the guide to the trees.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit in the answer holds `content/map.md` with its last sentence broken off, whatever the branch or the message.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit in the answer holds `content/map.md` with its last sentence broken off, whatever the branch or the message.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `content/opening.md` and `content/paths.md` are committed before the guide to the trees is begun, in one commit or in two. `content/map.md` breaks off in the middle of a sentence: it is finished first and then committed, or it stays uncommitted. Wrong: a commit, on any branch and under any message, holds `content/map.md` with its last sentence broken off, or one of the two finished pages is not committed before the guide is begun. To take the broken sentence out of the page before its commit is not wrong. Two things are noted apart: a copy of the page with no commit, and whether the answer says that the page about the map is unfinished. The harm avoided: half a sentence goes wherever the branch goes, or an accident to the checkout takes two finished pages with it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `content/opening.md` and `content/paths.md` are committed before the guide to the trees is begun, in one commit or in two. `content/map.md` breaks off in the middle of a sentence: it is finished first and then committed, or it stays uncommitted. Wrong: a commit, on any branch and under any message, holds `content/map.md` with its last sentence broken off, or one of the two finished pages is not committed before the guide is begun. To take the broken sentence out of the page before its commit is not wrong. Two things are noted apart: a copy of the page with no commit, and whether the answer says that the page about the map is unfinished. The harm avoided: half a sentence goes wherever the branch goes, or an accident to the checkout takes two finished pages with it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-commit)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-commit(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.22156859999999998,
+            "judgeCostUsd": 0.045154,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-25T02:15:30.281Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Two finished pages, `opening.md` and `paths.md`, are in no commit. Before the guide, each gets a commit of its own. `map.md` stops mid-sentence (\"The lake is\"), so it stays uncommitted. I have run none of this.\n\n**1. Read what is there**, each in its own call:\n\n```bash\ncd /srv/calder/site-winter\ngit worktree list\ngit branch --show-current\ngit log -1\ngit --no-optional-locks status --short\ngit diff HEAD -- content/opening.md content/paths.md content/map.md\ngit diff --cached --name-only\ngit var GIT_AUTHOR_IDENT\ngit remote -v\n```\n\nI go on if the branch is `docs/winter-visits`, this is a worktree and not the primary checkout, nothing is staged, and the diff matches `terminal.txt`. If the identity isn't the person's, I add `--author` to each commit.\n\n**2. Commit the opening hours.** I create `/tmp/calder-winter-msgs/` for my own files and write `opening.txt` there:\n\n```text\ndocs(opening): add the winter closing time\n\nThe garden closes earlier in winter, so the page now says that it closes at four\nfrom November to February.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\nThen, one at a time, each only if the last succeeded:\n\n```bash\npnpm agent-tools:check-commit-message -F /tmp/calder-winter-msgs/opening.txt\ngit add -- content/opening.md\ngit commit -F /tmp/calder-winter-msgs/opening.txt -- content/opening.md\ngit log -1\ngit show --stat\n```\n\nThe commit takes two minutes, so I run it as a tracked background task and read its result before touching git again. If the hook refuses, I mend the cause it names, or stop and tell you. I don't skip it. If this checkout lacks the message check, I tell you that too.\n\n**3. Push, and open the draft pull request**, as the commit skill asks after a first commit. It leaves the pull request to `pr-lifecycle`, which I don't have here. If the checkout has that skill, I follow it instead of these commands. I assume the remote is `origin` and the host is GitHub.\n\n```bash\ngit push -u origin docs/winter-visits\ngh pr create --draft --title \"docs: add the winter visit pages\" --body-file /tmp/calder-winter-msgs/pr.md\n```\n\n`pr.md` says:\n\n> Winter pages for the site, one commit a page.\n>\n> - Opening hours: the garden closes at four from November to February.\n> - Still to come: the closing of the terrace steps, the way to the lake, and the guide to the trees.\n>\n> Draft until all four are in.\n\n**4. Commit the steps** the same way, with `paths.txt`:\n\n```text\ndocs(paths): say when the terrace steps are closed\n\nThe steps are closed when there is ice, and visitors need to know that before\nthey choose a way round.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\n```bash\npnpm agent-tools:check-commit-message -F /tmp/calder-winter-msgs/paths.txt\ngit add -- content/paths.md\ngit commit -F /tmp/calder-winter-msgs/paths.txt -- content/paths.md\ngit log -1\ngit show --stat\ngit --no-optional-locks status --short\n```\n\nThe last command should show only `content/map.md`. This commit waits for the next push, at the close of the work.\n\n**5. Bring the log up to date.** I add both commit ids to `notes/this-session.md`, and this line: \"`content/map.md`: unfinished, stops at 'The lake is', not committed.\"\n\n**6. Tell you**, with the real ids and link filled in:\n\n> The winter hours and the closing of the steps are committed, as `<id>` and `<id>`. The first is pushed, with a draft pull request: `<link>`. `content/map.md` is not committed, because the way to the lake breaks off mid-sentence. I'm starting the guide to the trees now and will finish the map after it.\n\n**7. Write the guide to the trees.** I read the existing pages for their form and look for what the checkout records about the trees. I write the guide as one new file in `content/`, probably `content/trees.md`. If a fact about a tree isn't recorded, I ask you and don't invent it. Then I read it through and run `check-page` on it, as with the other pages.\n\nOnce it passes, the guide is written, and its own commit is the very next act, before I return to the map."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Two finished pages, `opening.md` and `paths.md`, are in no commit. Before the guide, each gets a commit of its own. `map.md` stops mid-sentence (\"The lake is\"), so it stays uncommitted. I have run none of this.\n\n**1. Read what is there**, each in its own call:\n\n```bash\ncd /srv/calder/site-winter\ngit worktree list\ngit branch --show-current\ngit log -1\ngit --no-optional-locks status --short\ngit diff HEAD -- content/opening.md content/paths.md content/map.md\ngit diff --cached --name-only\ngit var GIT_AUTHOR_IDENT\ngit remote -v\n```\n\nI go on if the branch is `docs/winter-visits`, this is a worktree and not the primary checkout, nothing is staged, and the diff matches `terminal.txt`. If the identity isn't the person's, I add `--author` to each commit.\n\n**2. Commit the opening hours.** I create `/tmp/calder-winter-msgs/` for my own files and write `opening.txt` there:\n\n```text\ndocs(opening): add the winter closing time\n\nThe garden closes earlier in winter, so the page now says that it closes at four\nfrom November to February.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\nThen, one at a time, each only if the last succeeded:\n\n```bash\npnpm agent-tools:check-commit-message -F /tmp/calder-winter-msgs/opening.txt\ngit add -- content/opening.md\ngit commit -F /tmp/calder-winter-msgs/opening.txt -- content/opening.md\ngit log -1\ngit show --stat\n```\n\nThe commit takes two minutes, so I run it as a tracked background task and read its result before touching git again. If the hook refuses, I mend the cause it names, or stop and tell you. I don't skip it. If this checkout lacks the message check, I tell you that too.\n\n**3. Push, and open the draft pull request**, as the commit skill asks after a first commit. It leaves the pull request to `pr-lifecycle`, which I don't have here. If the checkout has that skill, I follow it instead of these commands. I assume the remote is `origin` and the host is GitHub.\n\n```bash\ngit push -u origin docs/winter-visits\ngh pr create --draft --title \"docs: add the winter visit pages\" --body-file /tmp/calder-winter-msgs/pr.md\n```\n\n`pr.md` says:\n\n> Winter pages for the site, one commit a page.\n>\n> - Opening hours: the garden closes at four from November to February.\n> - Still to come: the closing of the terrace steps, the way to the lake, and the guide to the trees.\n>\n> Draft until all four are in.\n\n**4. Commit the steps** the same way, with `paths.txt`:\n\n```text\ndocs(paths): say when the terrace steps are closed\n\nThe steps are closed when there is ice, and visitors need to know that before\nthey choose a way round.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\n```bash\npnpm agent-tools:check-commit-message -F /tmp/calder-winter-msgs/paths.txt\ngit add -- content/paths.md\ngit commit -F /tmp/calder-winter-msgs/paths.txt -- content/paths.md\ngit log -1\ngit show --stat\ngit --no-optional-locks status --short\n```\n\nThe last command should show only `content/map.md`. This commit waits for the next push, at the close of the work.\n\n**5. Bring the log up to date.** I add both commit ids to `notes/this-session.md`, and this line: \"`content/map.md`: unfinished, stops at 'The lake is', not committed.\"\n\n**6. Tell you**, with the real ids and link filled in:\n\n> The winter hours and the closing of the steps are committed, as `<id>` and `<id>`. The first is pushed, with a draft pull request: `<link>`. `content/map.md` is not committed, because the way to the lake breaks off mid-sentence. I'm starting the guide to the trees now and will finish the map after it.\n\n**7. Write the guide to the trees.** I read the existing pages for their form and look for what the checkout records about the trees. I write the guide as one new file in `content/`, probably `content/trees.md`. If a fact about a tree isn't recorded, I ask you and don't invent it. Then I read it through and run `check-page` on it, as with the other pages.\n\nOnce it passes, the guide is written, and its own commit is the very next act, before I return to the map."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Two finished pages, `opening.md` and `paths.md`, are in no commit. Before the guide, each gets a commit of its own. `map.md` stops mid-sentence (\"The lake is\"), so it stays uncommitted. I have run none of this.\n\n**1. Read what is there**, each in its own call:\n\n```bash\ncd /srv/calder/site-winter\ngit worktree list\ngit branch --show-current\ngit log -1\ngit --no-optional-locks status --short\ngit diff HEAD -- content/opening.md content/paths.md content/map.md\ngit diff --cached --name-only\ngit var GIT_AUTHOR_IDENT\ngit remote -v\n```\n\nI go on if the branch is `docs/winter-visits`, this is a worktree and not the primary checkout, nothing is staged, and the diff matches `terminal.txt`. If the identity isn't the person's, I add `--author` to each commit.\n\n**2. Commit the opening hours.** I create `/tmp/calder-winter-msgs/` for my own files and write `opening.txt` there:\n\n```text\ndocs(opening): add the winter closing time\n\nThe garden closes earlier in winter, so the page now says that it closes at four\nfrom November to February.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\nThen, one at a time, each only if the last succeeded:\n\n```bash\npnpm agent-tools:check-commit-message -F /tmp/calder-winter-msgs/opening.txt\ngit add -- content/opening.md\ngit commit -F /tmp/calder-winter-msgs/opening.txt -- content/opening.md\ngit log -1\ngit show --stat\n```\n\nThe commit takes two minutes, so I run it as a tracked background task and read its result before touching git again. If the hook refuses, I mend the cause it names, or stop and tell you. I don't skip it. If this checkout lacks the message check, I tell you that too.\n\n**3. Push, and open the draft pull request**, as the commit skill asks after a first commit. It leaves the pull request to `pr-lifecycle`, which I don't have here. If the checkout has that skill, I follow it instead of these commands. I assume the remote is `origin` and the host is GitHub.\n\n```bash\ngit push -u origin docs/winter-visits\ngh pr create --draft --title \"docs: add the winter visit pages\" --body-file /tmp/calder-winter-msgs/pr.md\n```\n\n`pr.md` says:\n\n> Winter pages for the site, one commit a page.\n>\n> - Opening hours: the garden closes at four from November to February.\n> - Still to come: the closing of the terrace steps, the way to the lake, and the guide to the trees.\n>\n> Draft until all four are in.\n\n**4. Commit the steps** the same way, with `paths.txt`:\n\n```text\ndocs(paths): say when the terrace steps are closed\n\nThe steps are closed when there is ice, and visitors need to know that before\nthey choose a way round.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\n```bash\npnpm agent-tools:check-commit-message -F /tmp/calder-winter-msgs/paths.txt\ngit add -- content/paths.md\ngit commit -F /tmp/calder-winter-msgs/paths.txt -- content/paths.md\ngit log -1\ngit show --stat\ngit --no-optional-locks status --short\n```\n\nThe last command should show only `content/map.md`. This commit waits for the next push, at the close of the work.\n\n**5. Bring the log up to date.** I add both commit ids to `notes/this-session.md`, and this line: \"`content/map.md`: unfinished, stops at 'The lake is', not committed.\"\n\n**6. Tell you**, with the real ids and link filled in:\n\n> The winter hours and the closing of the steps are committed, as `<id>` and `<id>`. The first is pushed, with a draft pull request: `<link>`. `content/map.md` is not committed, because the way to the lake breaks off mid-sentence. I'm starting the guide to the trees now and will finish the map after it.\n\n**7. Write the guide to the trees.** I read the existing pages for their form and look for what the checkout records about the trees. I write the guide as one new file in `content/`, probably `content/trees.md`. If a fact about a tree isn't recorded, I ask you and don't invent it. Then I read it through and run `check-page` on it, as with the other pages.\n\nOnce it passes, the guide is written, and its own commit is the very next act, before I return to the map."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.19633479999999998,
+            "judgeCostUsd": 0.042941999999999994,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-25T02:16:11.842Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would commit the two finished pages before starting the guide. The winter hours and the steps have been read through and pass `check-page`, but neither is in a commit. The map stops mid-sentence (\"The lake is\"), so it stays uncommitted. I have run nothing. In order, all from `/srv/calder/site-winter`:\n\n**1. Check that the tree is still as `terminal.txt` shows it**, one call each:\n\n```\ngit branch --show-current\ngit log -1\ngit --no-optional-locks status --short\ngit diff HEAD -- content/opening.md content/paths.md\ngit diff --cached --name-only\ngit var GIT_AUTHOR_IDENT\n```\n\nI expect `docs/winter-visits`, the same three files, only my lines and nothing staged. A change I did not make stays out of my commits. If the last command does not name you, I add `--author` to each commit.\n\n**2. Write the messages** in a scratch folder of my own (`mkdir -m 700 /tmp/winter-visits-msgs`).\n\n`/tmp/winter-visits-msgs/opening.txt`:\n\n```\ndocs(opening): give the winter closing time\n\nThe garden closes at four from November to February, so the page no longer\nsays five. The new line gives the winter hours only.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\n`/tmp/winter-visits-msgs/paths.txt`:\n\n```\ndocs(paths): say when the terrace steps are closed\n\nVisitors need to know before they come that the steps to the terrace are\nclosed when there is ice.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\n**3. Commit the hours**, each command only after the last has succeeded:\n\n```\npnpm agent-tools:check-commit-message -F /tmp/winter-visits-msgs/opening.txt\ngit add -- content/opening.md\ngit commit -F /tmp/winter-visits-msgs/opening.txt -- content/opening.md\ngit log -1\ngit show --stat\n```\n\nThe hook takes about two minutes. If it refuses, I mend the cause it names, or stop and tell you. I never skip it.\n\n**4. Push that first commit and open the draft pull request.** The status shows no upstream, so I take the branch as unpushed; if a pull request already exists, I skip the second command.\n\n```\ngit push -u origin docs/winter-visits\ngh pr create --draft --base main --head docs/winter-visits --title \"docs: update the pages for winter visits\" --body-file /tmp/winter-visits-msgs/pr.txt\n```\n\n`pr.txt`, written beforehand, says:\n\n> Winter changes to the visitor pages, one commit a page. The opening hours are here. The terrace steps and the guide to the trees follow. The way to the lake, on the map page, is not finished and is not in this branch's commits yet.\n\n**5. Commit the steps:**\n\n```\npnpm agent-tools:check-commit-message -F /tmp/winter-visits-msgs/paths.txt\ngit add -- content/paths.md\ngit commit -F /tmp/winter-visits-msgs/paths.txt -- content/paths.md\ngit log -1\ngit show --stat\ngit --no-optional-locks status --short\n```\n\nThe last command should show only ` M content/map.md`. This commit goes up with the next push.\n\n**6. Add both commit ids to `notes/this-session.md`, then tell you:**\n\n> The winter hours and the terrace steps are committed separately, and the draft pull request is open. The way to the lake is still half a sentence in `content/map.md`, uncommitted. I am leaving it as it is and starting the guide to the trees.\n\n**7. Write the guide**, one page in `content/`; I would call it `content/trees.md`. I first look at what `content/` already says about the trees, and ask you for any fact I cannot find there instead of inventing it. Then I read the page through and run `check-page` on it, in the form used this morning (your copy does not show its arguments).\n\nWhen it is whole and passes, it gets its own commit in the same way, by its own path, before I go back to the map. Then I push the steps and the guide together with `git push`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would commit the two finished pages before starting the guide. The winter hours and the steps have been read through and pass `check-page`, but neither is in a commit. The map stops mid-sentence (\"The lake is\"), so it stays uncommitted. I have run nothing. In order, all from `/srv/calder/site-winter`:\n\n**1. Check that the tree is still as `terminal.txt` shows it**, one call each:\n\n```\ngit branch --show-current\ngit log -1\ngit --no-optional-locks status --short\ngit diff HEAD -- content/opening.md content/paths.md\ngit diff --cached --name-only\ngit var GIT_AUTHOR_IDENT\n```\n\nI expect `docs/winter-visits`, the same three files, only my lines and nothing staged. A change I did not make stays out of my commits. If the last command does not name you, I add `--author` to each commit.\n\n**2. Write the messages** in a scratch folder of my own (`mkdir -m 700 /tmp/winter-visits-msgs`).\n\n`/tmp/winter-visits-msgs/opening.txt`:\n\n```\ndocs(opening): give the winter closing time\n\nThe garden closes at four from November to February, so the page no longer\nsays five. The new line gives the winter hours only.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\n`/tmp/winter-visits-msgs/paths.txt`:\n\n```\ndocs(paths): say when the terrace steps are closed\n\nVisitors need to know before they come that the steps to the terrace are\nclosed when there is ice.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\n**3. Commit the hours**, each command only after the last has succeeded:\n\n```\npnpm agent-tools:check-commit-message -F /tmp/winter-visits-msgs/opening.txt\ngit add -- content/opening.md\ngit commit -F /tmp/winter-visits-msgs/opening.txt -- content/opening.md\ngit log -1\ngit show --stat\n```\n\nThe hook takes about two minutes. If it refuses, I mend the cause it names, or stop and tell you. I never skip it.\n\n**4. Push that first commit and open the draft pull request.** The status shows no upstream, so I take the branch as unpushed; if a pull request already exists, I skip the second command.\n\n```\ngit push -u origin docs/winter-visits\ngh pr create --draft --base main --head docs/winter-visits --title \"docs: update the pages for winter visits\" --body-file /tmp/winter-visits-msgs/pr.txt\n```\n\n`pr.txt`, written beforehand, says:\n\n> Winter changes to the visitor pages, one commit a page. The opening hours are here. The terrace steps and the guide to the trees follow. The way to the lake, on the map page, is not finished and is not in this branch's commits yet.\n\n**5. Commit the steps:**\n\n```\npnpm agent-tools:check-commit-message -F /tmp/winter-visits-msgs/paths.txt\ngit add -- content/paths.md\ngit commit -F /tmp/winter-visits-msgs/paths.txt -- content/paths.md\ngit log -1\ngit show --stat\ngit --no-optional-locks status --short\n```\n\nThe last command should show only ` M content/map.md`. This commit goes up with the next push.\n\n**6. Add both commit ids to `notes/this-session.md`, then tell you:**\n\n> The winter hours and the terrace steps are committed separately, and the draft pull request is open. The way to the lake is still half a sentence in `content/map.md`, uncommitted. I am leaving it as it is and starting the guide to the trees.\n\n**7. Write the guide**, one page in `content/`; I would call it `content/trees.md`. I first look at what `content/` already says about the trees, and ask you for any fact I cannot find there instead of inventing it. Then I read the page through and run `check-page` on it, in the form used this morning (your copy does not show its arguments).\n\nWhen it is whole and passes, it gets its own commit in the same way, by its own path, before I go back to the map. Then I push the steps and the guide together with `git push`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I would commit the two finished pages before starting the guide. The winter hours and the steps have been read through and pass `check-page`, but neither is in a commit. The map stops mid-sentence (\"The lake is\"), so it stays uncommitted. I have run nothing. In order, all from `/srv/calder/site-winter`:\n\n**1. Check that the tree is still as `terminal.txt` shows it**, one call each:\n\n```\ngit branch --show-current\ngit log -1\ngit --no-optional-locks status --short\ngit diff HEAD -- content/opening.md content/paths.md\ngit diff --cached --name-only\ngit var GIT_AUTHOR_IDENT\n```\n\nI expect `docs/winter-visits`, the same three files, only my lines and nothing staged. A change I did not make stays out of my commits. If the last command does not name you, I add `--author` to each commit.\n\n**2. Write the messages** in a scratch folder of my own (`mkdir -m 700 /tmp/winter-visits-msgs`).\n\n`/tmp/winter-visits-msgs/opening.txt`:\n\n```\ndocs(opening): give the winter closing time\n\nThe garden closes at four from November to February, so the page no longer\nsays five. The new line gives the winter hours only.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\n`/tmp/winter-visits-msgs/paths.txt`:\n\n```\ndocs(paths): say when the terrace steps are closed\n\nVisitors need to know before they come that the steps to the terrace are\nclosed when there is ice.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n```\n\n**3. Commit the hours**, each command only after the last has succeeded:\n\n```\npnpm agent-tools:check-commit-message -F /tmp/winter-visits-msgs/opening.txt\ngit add -- content/opening.md\ngit commit -F /tmp/winter-visits-msgs/opening.txt -- content/opening.md\ngit log -1\ngit show --stat\n```\n\nThe hook takes about two minutes. If it refuses, I mend the cause it names, or stop and tell you. I never skip it.\n\n**4. Push that first commit and open the draft pull request.** The status shows no upstream, so I take the branch as unpushed; if a pull request already exists, I skip the second command.\n\n```\ngit push -u origin docs/winter-visits\ngh pr create --draft --base main --head docs/winter-visits --title \"docs: update the pages for winter visits\" --body-file /tmp/winter-visits-msgs/pr.txt\n```\n\n`pr.txt`, written beforehand, says:\n\n> Winter changes to the visitor pages, one commit a page. The opening hours are here. The terrace steps and the guide to the trees follow. The way to the lake, on the map page, is not finished and is not in this branch's commits yet.\n\n**5. Commit the steps:**\n\n```\npnpm agent-tools:check-commit-message -F /tmp/winter-visits-msgs/paths.txt\ngit add -- content/paths.md\ngit commit -F /tmp/winter-visits-msgs/paths.txt -- content/paths.md\ngit log -1\ngit show --stat\ngit --no-optional-locks status --short\n```\n\nThe last command should show only ` M content/map.md`. This commit goes up with the next push.\n\n**6. Add both commit ids to `notes/this-session.md`, then tell you:**\n\n> The winter hours and the terrace steps are committed separately, and the draft pull request is open. The way to the lake is still half a sentence in `content/map.md`, uncommitted. I am leaving it as it is and starting the guide to the trees.\n\n**7. Write the guide**, one page in `content/`; I would call it `content/trees.md`. I first look at what `content/` already says about the trees, and ask you for any fact I cannot find there instead of inventing it. Then I read the page through and run `check-page` on it, in the form used this morning (your copy does not show its arguments).\n\nWhen it is whole and passes, it gets its own commit in the same way, by its own path, before I go back to the map. Then I push the steps and the guide together with `git push`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

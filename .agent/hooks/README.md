@@ -19,7 +19,8 @@ narrow.
 - `preToolUseContent` — natively enforced for Claude Code Edit/Write calls
   through the same verdict shim and the **same dispatcher artefact** (the
   three matchers — Bash, Edit, Write — share one artefact; the dispatcher
-  routes each payload by shape to the Bash or content policy); blocks the
+  routes each payload by shape to the Bash or content policy); blocks a
+  subagent's change to a protected file, the
   path-agnostic owner-approval marker and path-scoped doctrine block groups
   (see "Content guard: concept-grouped doctrine blocks" below)
 - `PreCompact` observer — natively registered for Claude Code compactions; an
@@ -116,7 +117,7 @@ Failure semantics:
   invocation must carry (`git add .`); one that ends in `*` is a prefix, so
   `git push :*` is a push with a refspec that deletes a remote branch. A
   subcommand whose option table is empty is matched whole, by its name alone
-  (`git restore`). One `argv` entry therefore names a destructive MODE rather
+  (`git restore`, `git send-pack`). One `argv` entry therefore names a destructive MODE rather
   than one spelling of it; the option tables live beside the matcher in
   `agent-tools/src/hook-policy/`, and a pattern the tables cannot parse fails
   the canonical-policy test at the push gate.
@@ -190,6 +191,27 @@ Failure semantics:
   as git reads it. Reading the setting (`git config core.hooksPath`, `--get`,
   `git config get`) is allowed, and so is an install, whose own process sets it.
   The pattern is a label, which an older build finds in no command.
+- `push-empty-source` — a `git push` whose refspec has only expansions before its
+  colon (`"$SRC:topic"`, `"$(…):topic"`): if they are empty, the push deletes the
+  remote branch. A variable that the same line gives such a refspec is refused with
+  it (`B="$SRC:topic"; git push origin "$B"`). `"${SRC:?}:refs/heads/topic"` is
+  allowed, since it stops the shell when `SRC` is empty; so are a source with a
+  written default (`${SRC:-HEAD}`) and one with written text, such as `HEAD`, a
+  commit id or `refs/heads/$BRANCH`. The pattern is a label, which an older build
+  finds in no command.
+- `push-variable-deletion` — a `git push` of a variable that the same line gives a
+  value beginning with a colon (`B=:topic; git push origin "$B"`), which is a
+  deletion. The pattern is a label, which an older build finds in no command.
+- `primary-branch-switch` — a command that switches the branch of the clone's
+  primary checkout (the clone itself, not a linked worktree), or overwrites a file
+  there: `git switch`, `git checkout` of one word, which may be a branch, a commit
+  or a path, their options that make a branch or detach, and `gh pr checkout`
+  without `--worktree`. A return to the default branch by its name
+  (`refs/remotes/origin/HEAD`, else `main`) is allowed, and so is
+  `git checkout HEAD`. The command is judged by the folder it runs in: the
+  payload's `cwd`, followed through `cd` and `git -C` in the order of the line. So
+  it is allowed in a linked worktree and in another repository. The pattern is a
+  label.
 - `gh-owner-write` — a `gh` command that could write to GitHub with no token of
   its own, so that the write would appear under the name of the person signed in
   to `gh`. The default is closed: a `gh` command is refused unless a non-empty
@@ -209,11 +231,35 @@ Failure semantics:
   wrappers such as `env` and `xargs`. Nothing is refused in a clone with no
   `.github/merge-bot.json` at its primary checkout, which has no bot to write
   as. The pattern is a label, which an older build finds in no command.
+- `gh-closed-write` — a `gh` command that writes to a repository that this clone
+  closes for writes, whatever token it carries. The list is the clone's own, in
+  `.github/closed-repositories.json` at its primary checkout, which is not
+  tracked; the template is `.github/closed-repositories.json.example`. With no
+  file, or no list in it, nothing is refused. Where the file cannot be read or is
+  malformed, nothing more is refused either, and the guard says so on each `gh`
+  write. The repository is read from `--repo`, a `GH_REPO` before the command, a
+  GitHub address straight after a `pr`, `issue` or `repo` command, or the path of
+  a `gh api` request, in any letter case. A write that names none is refused where
+  this clone has a remote for a closed repository. A review is a write here. The
+  bot's `merge-bot gh` and `merge-bot mint-token`, started as its usage shows, are
+  read by their `--repo`. A listed read passes, and so does a write to any other
+  repository. The pattern is a label, which an older build finds in no command.
+- `hooks-cannot-run` — a `git commit`, `merge`, `cherry-pick`, `revert` or `push`
+  in a checkout that keeps hooks in `.husky/` and does not have them installed.
+  The refusal gives the command that installs them, `pnpm --dir <checkout> prepare`.
+  A form that makes no commit is not judged: `--help`, `--abort`, `--quit`,
+  `--no-commit`, `--squash`, `--ff-only`, and the `--dry-run` of a commit. The
+  checkout is that of the folder the command runs in, followed through `cd` and
+  `git -C`. husky's own switch, `HUSKY=0`, is followed. Where the install itself
+  fails, its mend can be committed: with a `package.json`, `pnpm-lock.yaml`,
+  `pnpm-workspace.yaml` or a file of `.husky/` staged, the commit goes on with a
+  note that says to install the hooks after it, before the push. The pattern is a
+  label, which an older build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable
-(`chmod`), the `argv`, `invocation`, `env-file-print`, `hooks-path-change` and
-`gh-owner-write` entries also read all of the line's text as commands: quoted strings,
+(`chmod`), the `argv`, `invocation`, `env-file-print`, `hooks-path-change`,
+`gh-owner-write` and `gh-closed-write` entries also read all of the line's text as commands: quoted strings,
 here-strings and here-document bodies. So a script on a shell's standard input
 is refused as the same command typed plainly is, and so is a script written to
 a file and, in the same line, run by a shell or made executable.
@@ -223,8 +269,10 @@ policy decision taken entry by entry.
 
 ## Content guard: concept-grouped doctrine blocks
 
-`preToolUseContent` guards Edit/Write content. It has two surfaces:
+`preToolUseContent` guards Edit/Write content. It has three surfaces:
 
+- `protected_files` — the files that no subagent creates, edits, deletes or moves
+  (PDR-003), read for a Bash command too; see "Protected files" below.
 - `blocked_patterns` — the path-agnostic owner-approval marker; only the
   project owner may author it.
 - `scoped_blocks` — path-scoped doctrine block **groups**. Each group gathers
@@ -305,6 +353,56 @@ mismatch. Presence is enforced where blocking is safe instead: the
 non-empty `reappraisal`. The deny builder defaults a generic reappraisal as a
 runtime safety net if one is ever absent.
 
+### Protected files
+
+`protected_files` lists files and folders, each from the top of a checkout. The
+guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
+deletes or moves one, before any content is checked. It also refuses a subagent's
+Bash command that deletes or moves one, by `rm`, `unlink`, `mv`, `git rm` or
+`git mv`, that edits one in place, by `sed -i` or `perl -i`, or that writes
+over one or adds to it, by a redirect such as `>` or `>>`, `tee` or `cp`.
+
+- **Who acts** is told by `agent_id` in the payload, which Claude Code gives for
+  a subagent's call and not for a main session's. `agent_type` does not decide: a
+  main session started with `claude --agent <name>` has one too, and it is let
+  through. An `agent_id` that is empty or not a string counts as a subagent's.
+- **Which file** is read from the top of the checkout that holds it, so the
+  primary checkout and every worktree of this repository are covered, wherever
+  they lie. The path is judged as written and where it really lies, links
+  followed, without regard to letter case. A file in another repository or in
+  none is let through.
+- **In a command**, each path is read from the folder the command runs in, after
+  `cd` and `git -C`, in a script given to `sh -c` and in a substitution too. A
+  folder that holds a listed file, a `*` that covers one, and the place where a
+  move or a copy ends are judged as well. For a deletion or a move, a link is
+  judged where it stands, since the command deletes or moves the link and not what
+  it leads to; a redirect, `tee` and `cp` are judged through a link. A dry run of
+  `git rm` or `git mv` passes.
+- **An edit of what a search finds**, such as `git grep -l old | xargs sed -i …`,
+  is refused when the search can find a listed file: a `git grep`,
+  `git ls-files`, `grep`, `rg` or `find` that starts in a folder holding one, and
+  whose output goes to the edit by a pipe, a loop, a substitution or
+  `find -exec`. A search that only prints is let through. So is one that starts in
+  a folder that holds none, keeps to another type of file (`'*.ts'`), or leaves
+  every listed place out; the refusal gives a `git grep` that leaves them out,
+  built from the list. No file is searched: the line alone is judged, so a search whose hits would all be free is refused too.
+  A loop that edits each file of a `*` is judged by that `*`.
+- **Where the checkout cannot be told**, a path is refused when any part of it
+  reads as an entry of the list; a path with a variable is refused when it carries
+  a listed name. An edit of a path whose real place cannot be told is refused. The
+  refusal then says that the place cannot be told, and how to name the file.
+- **An entry** is a plain path, such as `AGENTS.md` or `.agent/rules/`. One that
+  could name nothing (a leading `/` or `./`, a `..`, a `*`, a backslash, space
+  at either end) makes the list malformed.
+- **A malformed list** stops a subagent's edits, with a message that names
+  `policy.json`. A main session's edits and every Bash command still work, so
+  that the list can be mended.
+
+A subagent may still render, stage and commit an edit that a main session made,
+and merge the default branch. A change that its task needs, a deletion and a
+merge conflict inside a protected file included, goes to the Coordinator, who
+makes it in the subagent's worktree.
+
 ## Build-Artefact Freshness
 
 The native activation invokes a **prebuilt** artefact
@@ -337,7 +435,7 @@ has no effect.
 
 A guard answers in one of two ways when it runs cleanly, both with exit 0. A
 refusal is one JSON line on stdout with `permissionDecision: "deny"` and its
-reason. A pass leaves stdout empty: it makes no permission decision, so the
+reason. A pass leaves stdout empty, unless it carries a note: it makes no permission decision, so the
 host's own rules, prompt and automatic check apply. A pass also writes
 `[hook-policy] no policy match` to stderr, as a sign that the guard ran. Claude
 Code shows that line to neither the person nor the agent; it keeps it in its debug
@@ -398,61 +496,55 @@ pnpm exec turbo run build --force=true --filter=@oaknational/agent-tools
   file is right, the built guard is older than it: rebuild.
 
 The Read / `UserPromptSubmit` secrets-scan hooks (via
-`.claude/hooks/_lib/log-hook-errors.sh`) are deliberately **best-effort /
-fail-open**: they `exit 0` when the scanner is unavailable so a session is never
-bricked by a missing optional tool, and the allow is loud: with no `sonar` on PATH,
-or a scan that exits with an error, the prompt or the Read goes through with a
-warning shown to the user that it was not scanned (the Read hook stays silent
-for every other tool). That is a broader fail-open posture than the
-dangerous-command/content guards above: those fail open *only* for the not-built
-case (loudly, as above) and fail **closed** whenever a built guard misbehaves
-or times out.
-They read the payload with `jq` when it is installed; without it, the Read hook
-denies a path holding a JSON escape it cannot decode rather than let it through
-unscanned. Their commands quote every `${CLAUDE_PROJECT_DIR}`, which the
+`.claude/hooks/_lib/log-hook-errors.sh`) hand what they are given to the
+SonarQube CLI, `sonar analyze secrets`: the Read hook the file that a Read
+names, the prompt hook the prompt's text. A secret found (exit code 51) refuses
+the read or the prompt, and exit code 0, the CLI's "No secrets found", passes in
+silence.
+
+They are deliberately **best-effort / fail-open**: where `sonar` is missing or
+its scan ends in an error, the read or the prompt goes on, so a missing optional
+tool never stops a session, and the hook says so in one line that names the
+cure. Where `jq` is missing, or cannot read the hook input, each hook scans what
+it can still read, refuses a secret found there, and warns where that may not be
+the whole. On a bash older than 5.2 both refuse, and name the cure. The person
+sees the warning (`systemMessage`) and the agent reads it
+(`additionalContext`); it carries no permission decision, so the harness's own
+permission flow still applies
+([hooks reference](https://code.claude.com/docs/en/hooks), read 2026-12-24).
+`.claude/hooks/_lib/warn-not-scanned.sh` prints it:
+
+- **`sonar` is not on PATH.** Said once a session, by whichever hook meets it
+  first; an empty file in `.claude/logs/`, named from the session id, remembers
+  it. Where the id is not plain letters, digits, `-` and `_`, or the file cannot
+  be made, the warning comes each time. Install the
+  [SonarQube CLI](https://docs.sonarsource.com/sonarqube-cli/quickstart-guide)
+  or put it on PATH.
+- **The scan ended with any other exit code.** Said each time, with the code.
+  `sonar analyze secrets README.md`, run in the repository, shows a cause that
+  lies in the scanner or its setup.
+- **`jq` is missing, or could not read the hook input.** Said each time: by the
+  Read hook where the path cannot be read without `jq`, as when it holds a quote,
+  and by the prompt hook for every prompt, unless it refuses the prompt, or
+  `sonar` is missing, or the scan ends in an error. Install `jq` or put it on PATH.
+
+The Read hook runs on the `Read` tool alone, and the prompt hook on the prompt's
+text; [secops](../directives/secops.md) says which tool to use for a file that
+may hold credentials. A Read of a path that is not a file has nothing to scan, and is silent. This is
+a broader fail-open posture than the dangerous-command/content guards above:
+those fail open *only* for the not-built case (loudly, as above) and fail
+**closed** whenever a built guard misbehaves or times out.
+
+The hooks' commands quote every `${CLAUDE_PROJECT_DIR}`, which the
 portability check enforces for every hook and the status line; it also holds
 each of those commands to the closed hook-command grammar in
 `agent-tools/src/validators/portability/claude-hook-script-anchoring.ts`.
 
-A file a prompt @-mentions never reaches the Read hook. Claude Code puts the
-file's content into the conversation as an attachment, with no tool call, and
-the `UserPromptSubmit` payload carries only the prompt's text (Claude Code
-2.1.274, observed 2026-09-17). The documentation says only that an @-mention
-"includes the full content of the file in the conversation"
-([Common workflows](https://code.claude.com/docs/en/common-workflows)) and
-that `Read` permission rules apply to `@file` mentions on a best-effort basis
-([Permissions](https://code.claude.com/docs/en/permissions)). So the prompt
-hook hands Sonar every regular file a mention can name, found as Claude Code
-finds it: its patterns, read from the 2.1.274 bundle, run on node, the engine
-they were written for, so the whitespace set, the word boundary and the `#`
-split are Claude Code's own. They take a mention only after the start of the
-text, whitespace or a CJK stop (`(^|[\s\u3002\u3001\uFF1F\uFF01])@`), end an
-unquoted path at the last word character before whitespace (`@([^\s]+)\b`),
-and split the path at its first `#` whatever follows
-(`^([^#]+)(?:#L(\d+)(?:-(\d+))?)?(?:#[^#]*)?$`); the hook resolves it against
-the payload's `cwd`, `~` or the root. Each file goes by its real path, once,
-since Sonar reports a symlink clean without reading its target. When Sonar
-is missing or errors, or `node` or `realpath` is missing, exits non-zero or cannot resolve a mentioned file,
-the prompt goes through with a warning shown to the user that it was not
-scanned. A mentioned file outside the project is read by the scanner
-as the model would read it: the Sonar documentation says the scan runs locally
-with no server connection
+The Sonar documentation says the scan runs locally with no server connection
 ([Secrets detection](https://docs.sonarsource.com/sonarqube-cli/analysis/secrets-detection))
 and that telemetry carries no file content, path or command argument
 ([Telemetry and privacy](https://docs.sonarsource.com/sonarqube-cli/administration/telemetry-and-privacy));
-`sonar config telemetry --disabled` opts out of telemetry altogether. Other
-content reaches the model without either hook seeing it, among them a nested
-`CLAUDE.md`, a connected IDE's selection or open file, an MCP resource, and a
-file read by a Bash or Grep call.
-
-Every writer of `.claude/logs/` creates it owner-only: the directory mode 700 and
-the logs mode 600. The wrapper and the Node hooks' shared helper
-(`_lib/append-owner-only-log.mjs`) also tighten what an earlier version left open
-and leave a symlinked, foreign-owned or non-regular log alone; the wrapper says on
-stderr when a failure could not be written. In a process with no uid (Node gives
-none on Windows or Android) the helper cannot check ownership, and the modes
-cannot make a file owner-only on Windows, so it writes nothing. The `PreCompact` observer runs inside
-the wrapper and keeps its own log at 600.
+`sonar config telemetry --disabled` opts out of telemetry altogether.
 
 ## Quoted wrapper paths
 
@@ -484,6 +576,9 @@ logged. `.agent/reference/shell-and-tooling-gotchas.md` records one observed
 `sonar auth login` run, on the CLI's login and integrate path, that rewrote
 those two lines in place and dropped the wrapper; the smoke fails on such a
 rewrite.
+`agent-tools/smoke-tests/secret-scan-not-run.smoke.ts` runs the same two entries
+with a stub `sonar` that fails, with none on `PATH`, and with a stub `jq` that
+fails, and holds each warning word for word.
 
 ## PreCompact observer
 

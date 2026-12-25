@@ -12,11 +12,11 @@ If you find a security issue:
 - Real credentials are only allowed in untracked local files (`.env` and `.env.local`).
 - `.env.example` and other tracked files must contain placeholders only.
 - `.env` and `.env.local` must never be committed to git.
-- Line-specific exceptions to secret scanning must be explicit and justified.
+- Every exception to secret scanning, beyond what a rule itself states in `.rules.gitleaks.toml`, is in `.gitleaks.toml` or `.gitleaksignore`, explicit and justified. No comment in a file makes one.
 
 ## Secret Scanning in Repo Hygiene
 
-- `pnpm check` runs `pnpm secrets:scan` before quality checks. It reads every commit reachable from `HEAD`, a branch or a tag, and what each two-parent merge commit itself changed.
+- `pnpm check` runs `pnpm secrets:scan` before quality checks. It reads every commit reachable from `HEAD`, a branch or a tag, and what each two-parent merge commit itself changed. Each scan of commits refuses a merge of three or more parents.
 - CI runs the same scan on each push to `main` and each pull request, and fails when it meets an error or reads no commit.
 - Pre-commit hook scans what is staged and refuses the commit when a leak is detected or the scan meets an error.
 - Pre-push hook scans the pushed commits and blocks the push when a leak is detected or the scan meets an error.

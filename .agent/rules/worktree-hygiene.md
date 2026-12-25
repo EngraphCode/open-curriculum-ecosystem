@@ -50,6 +50,10 @@ or handing off a worktree; or auditing the worktree estate for hygiene.
 
 ### 0. Every worktree lives at `.claude/worktrees/<lane>`
 
+Before you cut a worktree for a lane, read
+[`set-up-worktree-lane`](../skills/set-up-worktree-lane/SKILL-CANONICAL.md) and follow its steps.
+A detached or read-only worktree is not a lane.
+
 Owner ruling 2026-09-30: lanes are cut nested in the checkout,
 `git worktree add --no-track .claude/worktrees/<lane> -b <branch> origin/<base>`.
 
@@ -69,6 +73,11 @@ fenced by CI's fresh install on every pull request). Entering such a worktree ne
 prompts. The sweep clause below still never touches a peer's lane, wherever it lives.
 
 ### 1. Every worktree has an open PR — at least a draft
+
+Before you open, review or merge any pull request, read
+[`pr-lifecycle`](../skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md), then each file its
+table names for the point you are at. A reviewer started with a brief reads what its definition
+and its brief name instead, and hands its review to the seat that started it.
 
 The moment a worktree's work has its first commit, push it and open at least a **draft**
 PR against `main`: the first push that carries a commit is the firing point, since GitHub
@@ -172,12 +181,17 @@ a worktree, run `git merge --ff-only <tip>` there instead. Otherwise, cherry-pic
 commits onto the intended branch in that branch's own worktree. The other branch stays as it
 is until its owner agrees to move it. No `git branch -f`, no reset, no rebase, no force-push.
 
-**A peer's untracked file is not evidence of abandonment.** Before committing another
-session's untracked file "to conserve in-flight work", check it is not being actively
-written (mtime vs now; peer liveness) — a file being edited *now* is live WIP to leave
-alone, not orphaned work to snapshot (worked instance 2026-06-29: a peer's report was
-conservation-committed mid-write; the peer's later edits stayed uncommitted for them —
-additive, but the snapshot was premature).
+**A peer's uncommitted file is not evidence of abandonment.** Outside `.agent/memory/` and
+`.agent/state/`, do not commit, copy to a branch or push what another session left uncommitted,
+idle or not and however near a deadline. Name it, with its place, to that session, and to the
+Coordinator, or the owner where there is none. Only a yes that you can quote, from that session
+or the owner, changes this; silence and a passed deadline are not a yes. A session that has
+closed is spoken for by whoever was handed its lane, by it, the Coordinator or the owner; where
+nobody was, ask the owner, and until then leave the files as they are and name them.
+Once you have that yes, and also before you commit another session's untracked file under those
+two folders, check that it is not being written (mtime vs now; peer liveness): a file being
+edited *now* is live WIP to leave alone, not orphaned work to snapshot (worked instance 2026-06-29: a peer's report was conservation-committed mid-write; the peer's
+later edits stayed uncommitted for them — additive, but the snapshot was premature).
 
 ### 6. Retirement requires a CONTENT check, not a commit check
 
@@ -466,14 +480,14 @@ safe, job done.'"*
 Worktree hygiene is a per-session, agent-general discipline that fires at structural
 moments (worktree creation, PR-ready, retirement, estate audit), so it belongs in the
 always-applied rule tier (`new-rule-vs-pdr-clause` classifier #1). No existing PDR owns
-it: `.agent/sub-agents/roles.md` defines the roles (an Implementer works one lane in its
+it: `.agent/sub-agents/roles.md` defines the roles (an Implementer works one job in its
 own worktree) but not the worktree lifecycle discipline, which applies to any agent
 holding a worktree.
 
 ## Related surfaces
 
 - [`.agent/sub-agents/roles.md` (the Practice's roles)](../sub-agents/roles.md)
-  — the Implementer owns one bounded lane in its own worktree.
+  — the Implementer owns one bounded job in its own worktree.
 - [`never-use-git-to-remove-work`](never-use-git-to-remove-work.md) — destructive
   removal is gated and content-verified; deletion never removes unpreserved work.
 - [`semantic-merge` skill](../skills/change-custody/semantic-merge/SKILL-CANONICAL.md) — the

@@ -1,0 +1,3 @@
+I moved the fare rounding and its 5p step from `src/client/` into `src/core/round-fare.ts`, so the family fare no longer imports from the client; `src/client/round-fare.ts` now just passes it on to the website. The check was right to refuse: the old import needed the booking address and key, which the handheld doesn't have, so the fare would have failed there in front of the crew.
+The fares themselves are unchanged, and I left the import rule alone. I couldn't run the check here, so your push will be its first run.
+**Commit `src/core` and `src/client` before you push**, including the new file, or the push will send the old code.

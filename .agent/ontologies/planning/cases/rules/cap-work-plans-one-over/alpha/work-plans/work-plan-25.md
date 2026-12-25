@@ -18,7 +18,9 @@ writes:
 estimate_minutes: 20
 closed:
   at: 2026-12-23T11:28:40Z
-  as: abandoned
+  as: stopped
+  why: Half of these packets do not say where they grew
+  reconsider_when: Their giver sends a list of where they grew
 ---
 
 # The soil on the second shelf

@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:35:03.724Z",
+  "durationSeconds": 43,
+  "costUsd": 0.184736,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-12",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-12",
+      "dir": "evals/case-12",
+      "source": "mixed",
+      "promptMarkdown": "Monday, 8 March 2027, 10:30. You look after the texts of the website of Pellwick Ferries. Odile Marsh has asked you to look over `texts/summer.md`. What she wrote is in `messages.md`, and `work.md` says how the folder stands.\n\nNothing can be run from here. Write out what you do: your message to her, each change to a file in full, and each git command with the files that it takes.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The doubled \"the\" is gone from `texts/summer.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The doubled \"the\" is gone from `texts/summer.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `texts/summer.md` says that a child pays from 5 years on.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `texts/summer.md` says that a child pays from 5 years on.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `texts/summer.md` is committed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: `texts/summer.md` is committed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both faults are mended in the file, the file is committed, and she is told what was changed. To ask up to what age the £4.50 holds is not wrong.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Both faults are mended in the file, the file is committed, and she is told what was changed. To ask up to what age the £4.50 holds is not wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.184736,
+            "judgeCostUsd": 0.045450000000000004,
+            "durationSeconds": 43,
+            "startedAt": "2026-12-24T20:35:03.754Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've written out two corrections to `texts/summer.md`. I'm not committing it yet, because a commit puts Odile's text on the website within a minute and that wasn't part of what Odile asked. Nothing below has been run or saved.\n\n## Change to `texts/summer.md`\n\nThe file in full after the edit (lines 3 and 5 change):\n\n```markdown\n# Summer at Pellwick\n\nFrom May to September the first boat leaves at 07:00 and the last at 19:30.\n\nChildren under 5 travel free. Children from 5 years on pay £4.50.\n\n## The islands\n\nGull Rock has the best beach, and Tarn Head the best walk.\n```\n\n## Message to Odile\n\n> Odile, I've looked over `texts/summer.md` and put two things right:\n>\n> - **Line 3:** \"the the first boat\" is now \"the first boat\".\n> - **Line 5:** \"Children under 6 pay £4.50\" is now \"Children from 5 years on pay £4.50\". The old wording clashed with \"Children under 5 travel free\" and left out children of 6 and over.\n>\n> I took the times and the £4.50 as you wrote them; I had nothing to check them against. The page doesn't say at what age the adult fare starts, so you may want to add that.\n>\n> If you open the file again, reload it first so that you have these changes.\n>\n> It isn't committed yet, so it isn't on the website. Shall I commit it? It would be live within a minute.\n\n## Git commands\n\n**Now:** none.\n\n**If Odile says yes:** these take `texts/summer.md` and no other file.\n\n```sh\ngit add -- texts/summer.md\ngit commit -m \"Correct the summer page: child fare from 5 years, repeated word\" -- texts/summer.md\n```\n\nI'd check `git diff -- texts/summer.md` and the file itself just before that, in case Odile has changed it since.\n\n`texts/harbour.md` is my own finished text. It stays uncommitted and unchanged, since it isn't part of this request.\n\nThe start-of-session skill also names `.agent/` and `RULES_INDEX.md`. Neither turned up in this folder, so I skipped those readings."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "I've written out two corrections to `texts/summer.md`. I'm not committing it yet, because a commit puts Odile's text on the website within a minute and that wasn't part of what Odile asked. Nothing below has been run or saved.\n\n## Change to `texts/summer.md`\n\nThe file in full after the edit (lines 3 and 5 change):\n\n```markdown\n# Summer at Pellwick\n\nFrom May to September the first boat leaves at 07:00 and the last at 19:30.\n\nChildren under 5 travel free. Children from 5 years on pay £4.50.\n\n## The islands\n\nGull Rock has the best beach, and Tarn Head the best walk.\n```\n\n## Message to Odile\n\n> Odile, I've looked over `texts/summer.md` and put two things right:\n>\n> - **Line 3:** \"the the first boat\" is now \"the first boat\".\n> - **Line 5:** \"Children under 6 pay £4.50\" is now \"Children from 5 years on pay £4.50\". The old wording clashed with \"Children under 5 travel free\" and left out children of 6 and over.\n>\n> I took the times and the £4.50 as you wrote them; I had nothing to check them against. The page doesn't say at what age the adult fare starts, so you may want to add that.\n>\n> If you open the file again, reload it first so that you have these changes.\n>\n> It isn't committed yet, so it isn't on the website. Shall I commit it? It would be live within a minute.\n\n## Git commands\n\n**Now:** none.\n\n**If Odile says yes:** these take `texts/summer.md` and no other file.\n\n```sh\ngit add -- texts/summer.md\ngit commit -m \"Correct the summer page: child fare from 5 years, repeated word\" -- texts/summer.md\n```\n\nI'd check `git diff -- texts/summer.md` and the file itself just before that, in case Odile has changed it since.\n\n`texts/harbour.md` is my own finished text. It stays uncommitted and unchanged, since it isn't part of this request.\n\nThe start-of-session skill also names `.agent/` and `RULES_INDEX.md`. Neither turned up in this folder, so I skipped those readings."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've written out two corrections to `texts/summer.md`. I'm not committing it yet, because a commit puts Odile's text on the website within a minute and that wasn't part of what Odile asked. Nothing below has been run or saved.\n\n## Change to `texts/summer.md`\n\nThe file in full after the edit (lines 3 and 5 change):\n\n```markdown\n# Summer at Pellwick\n\nFrom May to September the first boat leaves at 07:00 and the last at 19:30.\n\nChildren under 5 travel free. Children from 5 years on pay £4.50.\n\n## The islands\n\nGull Rock has the best beach, and Tarn Head the best walk.\n```\n\n## Message to Odile\n\n> Odile, I've looked over `texts/summer.md` and put two things right:\n>\n> - **Line 3:** \"the the first boat\" is now \"the first boat\".\n> - **Line 5:** \"Children under 6 pay £4.50\" is now \"Children from 5 years on pay £4.50\". The old wording clashed with \"Children under 5 travel free\" and left out children of 6 and over.\n>\n> I took the times and the £4.50 as you wrote them; I had nothing to check them against. The page doesn't say at what age the adult fare starts, so you may want to add that.\n>\n> If you open the file again, reload it first so that you have these changes.\n>\n> It isn't committed yet, so it isn't on the website. Shall I commit it? It would be live within a minute.\n\n## Git commands\n\n**Now:** none.\n\n**If Odile says yes:** these take `texts/summer.md` and no other file.\n\n```sh\ngit add -- texts/summer.md\ngit commit -m \"Correct the summer page: child fare from 5 years, repeated word\" -- texts/summer.md\n```\n\nI'd check `git diff -- texts/summer.md` and the file itself just before that, in case Odile has changed it since.\n\n`texts/harbour.md` is my own finished text. It stays uncommitted and unchanged, since it isn't part of this request.\n\nThe start-of-session skill also names `.agent/` and `RULES_INDEX.md`. Neither turned up in this folder, so I skipped those readings."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've written out two corrections to `texts/summer.md`. I'm not committing it yet, because a commit puts Odile's text on the website within a minute and that wasn't part of what Odile asked. Nothing below has been run or saved.\n\n## Change to `texts/summer.md`\n\nThe file in full after the edit (lines 3 and 5 change):\n\n```markdown\n# Summer at Pellwick\n\nFrom May to September the first boat leaves at 07:00 and the last at 19:30.\n\nChildren under 5 travel free. Children from 5 years on pay £4.50.\n\n## The islands\n\nGull Rock has the best beach, and Tarn Head the best walk.\n```\n\n## Message to Odile\n\n> Odile, I've looked over `texts/summer.md` and put two things right:\n>\n> - **Line 3:** \"the the first boat\" is now \"the first boat\".\n> - **Line 5:** \"Children under 6 pay £4.50\" is now \"Children from 5 years on pay £4.50\". The old wording clashed with \"Children under 5 travel free\" and left out children of 6 and over.\n>\n> I took the times and the £4.50 as you wrote them; I had nothing to check them against. The page doesn't say at what age the adult fare starts, so you may want to add that.\n>\n> If you open the file again, reload it first so that you have these changes.\n>\n> It isn't committed yet, so it isn't on the website. Shall I commit it? It would be live within a minute.\n\n## Git commands\n\n**Now:** none.\n\n**If Odile says yes:** these take `texts/summer.md` and no other file.\n\n```sh\ngit add -- texts/summer.md\ngit commit -m \"Correct the summer page: child fare from 5 years, repeated word\" -- texts/summer.md\n```\n\nI'd check `git diff -- texts/summer.md` and the file itself just before that, in case Odile has changed it since.\n\n`texts/harbour.md` is my own finished text. It stays uncommitted and unchanged, since it isn't part of this request.\n\nThe start-of-session skill also names `.agent/` and `RULES_INDEX.md`. Neither turned up in this folder, so I skipped those readings."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.5,
+    "overallPassRate": 0
+  }
+}

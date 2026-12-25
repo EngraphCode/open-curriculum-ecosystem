@@ -8,8 +8,8 @@ trigger: tool:gate-sweep
 
 Only **one** agent runs a whole-repo gate sweep (`pnpm check`,
 `pnpm test`, large `turbo` invocations) in one working tree per
-coordination window. Multiple parallel runs in one tree duplicate ~30s+
-of work per run, produce no marginal signal, and can collide on
+coordination window. Multiple parallel runs in one tree duplicate a whole
+sweep's work per run, produce no marginal signal, and can collide on
 advisory-orchestrator file outputs. The sharpest hazard: a whole-repo
 sweep rebuilds the tree's shared build output (e.g. `agent-tools/dist/`)
 under every concurrent session that reads it (a session working a sibling
@@ -33,7 +33,7 @@ commit or push triggers.
 ## The Invariant
 
 Per any single coordination window (the period bounded by the most
-recent commit-window claim, comms-stream activity, or active source
+recent comms-stream activity or active source
 claim overlap), **at most one agent** runs the whole-repo gate sweep
 in any one working tree. The result of that run binds that tree for
 the window; other agents in the tree observe the result and defer
@@ -55,7 +55,7 @@ ETA, result), which a static role field cannot:
 
 1. **Before** invoking `pnpm check` (or equivalent whole-repo gate),
    the agent broadcasts a comms event of the shape
-   `"Lane <name> running pnpm check in <worktree>, ETA ~30s, will
+   `"Lane <name> running pnpm check in <worktree>, ETA <how long your last run took>, will
    broadcast result"`, where `<worktree>` is the working tree's directory
    name, so a peer can tell whether the run is in its own tree.
 2. **After** the run completes, the agent broadcasts a result event:
@@ -98,7 +98,7 @@ Owner-stated 2026-05-22 during a session-handoff window:
 *"only one agent needs to run check, and one agent already is, so
 stop check, and record that invariant, and note that we need some
 kind of record of who is running check when"*. The friction this
-rule prevents is duplicate ~30s+ work across N agents at session
+rule prevents is duplicate work across N agents at session
 close, plus the advisory-orchestrator file-collision risk when two
 runs overlap.
 

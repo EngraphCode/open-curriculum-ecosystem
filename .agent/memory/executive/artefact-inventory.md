@@ -20,7 +20,7 @@ and the [cross-platform matrix](./cross-platform-agent-surface-matrix.md).
 | `.agent/directives/*.md`                  | Policy documents (AGENT.md, principles.md, etc.)                  |
 | `.agent/sub-agents/templates/*.md` | Canonical sub-agent prompts (PDR-009), each carrying its declaration in frontmatter: the one source of the adapter surfaces, which are generated outputs and never hand-authored |
 | `.agent/memory/active/patterns/`          | Reusable solutions ([README](../active/patterns/README.md))       |
-| `.agent/plans/`                           | Plan nodes: strategic, delivery and runbook (`plan-node-schema.md`) |
+| `.agent/plans/`                           | Plans, under `tiers/` (the skill `plan`), and the older plan nodes (`plan-node-schema.md`) |
 
 ## Host-Local, Non-Practice Surfaces
 
@@ -41,6 +41,7 @@ host-local.
 | Location                                | Purpose                                                    |
 | --------------------------------------- | ---------------------------------------------------------- |
 | `AGENTS.md` / `CLAUDE.md` / `skills.md` | Thin platform entrypoints that point agents into `.agent/` |
+| `.github/copilot-instructions.md`       | Points GitHub Copilot into `.agent/`, and holds its code-review instructions; kept by hand, no command renders it |
 
 ## Platform Adapters (Layer 2)
 
@@ -114,11 +115,15 @@ command surfaces are retired (2026-05-10, recorded in OCE's ADR-125).
 ### New Sub-agent
 
 1. **Canonical**: `.agent/sub-agents/templates/<name>.md`, with a frontmatter declaration
-   (a description and, per platform, only what deviates from the standard adapter body;
+   (its node, its role, a description and, per platform, only what deviates from the standard adapter body;
    `.agent/sub-agents/README.md` §Declarations)
 2. **The adapters**: `pnpm portability:fix` renders `.claude/agents/<name>.md` and
    `.codex/agents/<name>.toml` with its `.codex/config.toml` block from the declaration;
    `pnpm portability:check` recomputes them, so none is written by hand.
+3. **What changes together**: a sub-agent's template, its adapters, its roster row and any
+   rule or skill that names it are one unit. When one changes, trace the change through the
+   others. `.agent/sub-agents/templates/subagent-architect.md` §Current Agent Ecosystem has
+   the whole list of what must agree.
 
 Each pointer adapter reads the canonical template as its first action; an inline-prompt
 role's Claude adapter (PDR-009) carries the template's System prompt block instead.

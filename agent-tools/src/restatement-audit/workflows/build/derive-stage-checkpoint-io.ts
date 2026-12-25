@@ -24,7 +24,7 @@ async function readJson(
   filePath: string,
   containment: Containment,
 ): Promise<Result<unknown, Error>> {
-  // Containment before I/O (the render-ledger-cli.ts precedent, AIP-126 item 7): a
+  // Containment before I/O (the write-ledger.ts precedent, AIP-126 item 7): a
   // checkpoint flag must never read/inline JSON from outside the repository. Relative
   // flags DELIBERATELY resolve against the repo root, not process.cwd(): pnpm pins the
   // script cwd to the agent-tools workspace wherever the operator stands, so a cwd base

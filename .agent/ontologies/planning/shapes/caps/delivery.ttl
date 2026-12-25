@@ -11,9 +11,8 @@
 # live.
 #
 # Four rules, and the `-by-two` of each cap among them, are queries in ../../queries/rules/. cap-appetite and
-# appetite-reached compare a count with a field, and cap-work-plans counts over two fields at once, which no
-# shape here can do. cap-live-in-all names the plans that it counted, which the fixed message of a shape
-# cannot.
+# appetite-reached compare a count with a field, which no shape here can do. cap-work-plans and
+# cap-live-in-all name the plans that they counted, which the fixed message of a shape cannot.
 
 # ================================================================ in one strategic plan
 
@@ -23,7 +22,7 @@ rule:cap-delivery-plans a sh:PropertyShape ;
   sh:qualifiedValueShape [ sh:class plan:DeliveryPlan ] ;
   sh:qualifiedMaxCount 4 ;
   sh:severity sh:Warning ;
-  sh:message "More than 4 delivery plans serve this strategic plan, whatever their `state`. Take out one that is only named, join two, or move work to another strategic plan." .
+  sh:message "More than 4 delivery plans serve this strategic plan, whatever their `state`. First say what the whole plan is for, and what each delivery plan makes possible. Then split it into at least two strategic plans, each with a result that somebody can use, or that shows whether to go on, before the next is done. Lose no criterion, and rewrite the old result." .
 
 rule:cap-delivery-plans-by-two a sh:PropertyShape ;
   sh:targetClass plan:StrategicPlan ;
@@ -31,7 +30,7 @@ rule:cap-delivery-plans-by-two a sh:PropertyShape ;
   sh:qualifiedValueShape [ sh:class plan:DeliveryPlan ] ;
   sh:qualifiedMaxCount 5 ;
   sh:severity sh:Violation ;
-  sh:message "At least 6 delivery plans serve this strategic plan, whatever their `state`, and the cap is 4. Take out those that are only named, join some, or move work to another strategic plan." .
+  sh:message "At least 6 delivery plans serve this strategic plan, whatever their `state`, and the cap is 4. First say what the whole plan is for, and what each delivery plan makes possible. Then split it into at least two strategic plans, each with a result that somebody can use, or that shows whether to go on, before the next is done. Lose no criterion, and rewrite the old result." .
 
 rule:cap-written-ahead a sh:PropertyShape ;
   sh:targetClass plan:StrategicPlan ;
@@ -88,7 +87,6 @@ rule:sketch-with-delivery-plans a sh:NodeShape ;
   ) ;
   sh:message "A strategic plan with `state: sketch` has no delivery plans yet, and at least one serves this one. Take that delivery plan out, or make the strategic plan `active` once it is agreed." .
 
-# A work plan that takes a slot of a named plan is the fault of work-plan-takes-slot-of.
 rule:named-with-work-plans a sh:NodeShape ;
   sh:targetClass plan:DeliveryPlan ;
   sh:or (

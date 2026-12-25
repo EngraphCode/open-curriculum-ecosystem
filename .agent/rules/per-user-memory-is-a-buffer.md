@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Platform-specific per-user memory (Claude Code and Codex per-user stores, and any other harness's) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/distilled/rules/PDRs), not a personal accumulator. Sweep own platform at session-handoff and graduate; cross-platform ingestion is consolidation-time.
+description: Platform-specific per-user memory (Claude Code and Codex per-user stores, and any other harness's) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/distilled/skills/PDRs), not a personal accumulator. Sweep own platform at session-handoff and graduate; cross-platform ingestion is consolidation-time.
 ---
 
 # Platform-Specific Per-User Memory Is a Buffer
@@ -14,7 +14,7 @@ Vendor-managed per-user memory surfaces — Claude Code
 and any other harness's equivalent store — are
 **platform-specific buffers** with a drainage contract into the
 in-repo canonical surfaces. They are not personal accumulators and
-not a substitute for `field-notes.md` / `distilled.md` / rules / PDRs.
+not a substitute for `field-notes.md` / `distilled.md` / skills / rules / PDRs.
 
 ## The Invariant
 
@@ -119,8 +119,8 @@ and the cross-platform sweep produces value rather than noise.
 
 When per-user memory entries are graduated to in-repo homes:
 
-1. Land the graduation (new rule / check / PDR / SKILL
-   amendment).
+1. Land the graduation (new skill / check / PDR, or an amendment
+   of one or of an existing rule; no new rule file).
 2. Update the per-user memory file's body with a "Graduated to
    <repo-path>" marker; keep the original substance as audit
    trail.
@@ -147,7 +147,7 @@ does not depend on agent recall.
   names.
 - [`directive-file-context-budget`](directive-file-context-budget.md) —
   the sibling context-economy rule (directive-file *editing* below
-  30% context, per PDR-052). Cross-platform per-user sweeps are
+  the context limit of PDR-052). Cross-platform per-user sweeps are
   session-open-budget work deferred to consolidation per PDR-124.
 - [`executive-memory-drift-capture`](executive-memory-drift-capture.md) —
   when executive-memory drift surfaces, the corrective capture

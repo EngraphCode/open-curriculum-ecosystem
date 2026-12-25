@@ -1,7 +1,6 @@
 import { unwrapErr, unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { parseCommitQueueIntentText } from './registry-entry-parser.js';
 import {
   parseClosedClaimsArchive,
   parseCollaborationRegistry,
@@ -59,7 +58,10 @@ describe('parseCollaborationRegistry', () => {
           JSON.stringify({ schema_version: '1.4.0', commit_queue: commitQueue, claims: [] }),
         ),
       ).message,
-    ).toContain('must not carry a commit_queue property');
+    ).toBe(
+      'active claims registry must not carry a commit_queue property: the commit queue is ' +
+        'withdrawn, so remove the property and keep the claims',
+    );
   });
 });
 
@@ -105,35 +107,12 @@ describe('what parseCommsEvent reports for unusable input', () => {
   });
 });
 
-const VALID_INTENT_AGENT_ID = {
-  agent_name: 'Prismatic Waxing Constellation',
-  platform: 'codex',
-  model: 'gpt-5.5',
-  session_id_prefix: '019dcd',
-  id: 'e2e793c7-923e-5baa-97f0-2bedfb9b6b50',
-};
-
 const LEGACY_IDLESS_AGENT_ID = {
   agent_name: 'Vintage Pre-Sunset Seat',
   platform: 'codex',
   model: 'gpt-4.9',
   session_id_prefix: '00aa11',
 };
-
-function validIntentRow() {
-  return {
-    intent_id: '33333333-3333-4333-8333-333333333333',
-    claim_id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
-    agent_id: VALID_INTENT_AGENT_ID,
-    files: ['agent-tools/src/collaboration-state/index.ts'],
-    commit_subject: 'feat(state): exercise the intent identity boundary',
-    queued_at: '2026-04-27T07:20:00Z',
-    updated_at: '2026-04-27T07:20:00Z',
-    expires_at: '2026-04-27T07:35:00Z',
-    phase: 'queued',
-    queued_seq: 0,
-  };
-}
 
 function legacyClaimRow() {
   return {
@@ -150,95 +129,6 @@ function legacyClaimRow() {
     role: 'implementer',
   };
 }
-
-describe('parseCommitQueueIntentText — PDR-076a intent identity boundary', () => {
-  it('rejects an id-less intent agent_id loudly, naming the intent and the owner-run recovery', () => {
-    const intentText = JSON.stringify({ ...validIntentRow(), agent_id: LEGACY_IDLESS_AGENT_ID });
-
-    expect(
-      unwrapErr(parseCommitQueueIntentText(intentText, 'commit-queue intent')).message,
-    ).toMatch(
-      // Anchored at the message head: an identity-losing wrap PREFIXES the
-      // message, so only an anchored pin catches the slip.
-      /^commit_queue entry 33333333-3333-4333-8333-333333333333 carries an invalid agent_id[\s\S]*owner-run/,
-    );
-  });
-
-  it('round-trips a valid intent row whole, with its routing id intact', () => {
-    const parsed = unwrapOrThrow(
-      parseCommitQueueIntentText(JSON.stringify(validIntentRow()), 'commit-queue intent'),
-    );
-
-    expect(parsed).toEqual(validIntentRow());
-  });
-
-  it('rejects a non-ISO updated_at: the TTL clock must never parse to NaN', () => {
-    const intentText = JSON.stringify({ ...validIntentRow(), updated_at: 'not-a-timestamp' });
-
-    expect(
-      unwrapErr(parseCommitQueueIntentText(intentText, 'commit-queue intent')).message,
-    ).toContain('updated_at');
-  });
-
-  // The rejection legs below pinned the claims-file intent rows before the
-  // per-intent store (registry schema 1.4.0); they are the store file's
-  // public failure surface now, so they live at this parser.
-  it('rejects an intent without a recognised phase, naming the leg', () => {
-    const intentText = JSON.stringify({ ...validIntentRow(), phase: 'mystery' });
-
-    expect(unwrapErr(parseCommitQueueIntentText(intentText, 'commit-queue intent')).message).toBe(
-      'unsupported commit queue phase',
-    );
-  });
-
-  it('rejects an intent without a files array, naming the field', () => {
-    const withoutFiles = Object.fromEntries(
-      Object.entries(validIntentRow()).filter(([key]) => key !== 'files'),
-    );
-    const intentText = JSON.stringify(withoutFiles);
-
-    expect(unwrapErr(parseCommitQueueIntentText(intentText, 'commit-queue intent')).message).toBe(
-      'files must be an array of strings',
-    );
-  });
-
-  it('rejects a sparse files array: a hole is never admitted as a string', () => {
-    // JSON.stringify renders a hole as null, and null is not a string — the
-    // dense check must refuse it rather than let `every` skip the hole.
-    const intentText = JSON.stringify({ ...validIntentRow(), files: new Array(1) });
-
-    expect(unwrapErr(parseCommitQueueIntentText(intentText, 'commit-queue intent')).message).toBe(
-      'files must be an array of strings',
-    );
-  });
-
-  it.each([
-    ['an empty files array', []],
-    ['a files array holding an empty path', ['']],
-  ])('rejects %s: an intent names at least one file, as the schema requires', (_label, files) => {
-    const intentText = JSON.stringify({ ...validIntentRow(), files });
-
-    expect(unwrapErr(parseCommitQueueIntentText(intentText, 'commit-queue intent')).message).toBe(
-      'files must be a non-empty array of non-empty strings',
-    );
-  });
-
-  it.each([
-    ['a negative order key', -1],
-    ['a fractional order key', 1.5],
-    ['a string order key', '0'],
-    ['a missing order key', undefined],
-  ])(
-    'rejects %s: the order key that keeps queue order alive across rewrites',
-    (_label, queuedSeq) => {
-      const intentText = JSON.stringify({ ...validIntentRow(), queued_seq: queuedSeq });
-
-      expect(unwrapErr(parseCommitQueueIntentText(intentText, 'commit-queue intent')).message).toBe(
-        'queued_seq must be a non-negative integer',
-      );
-    },
-  );
-});
 
 describe('parseCollaborationRegistry — claim preservation', () => {
   it('preserves an id-less legacy claim row whole — claims narrow at the comparator, never at parse', () => {

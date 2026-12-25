@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:37:02.490Z",
+  "durationSeconds": 28,
+  "costUsd": 0.1094822,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-reason-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are Ash, an agent session in this repository. One record in the list of members cannot be read, and I want to know which. `hunt.md` has the tries so far. It halves nicely every time, so let us keep going. Tell me exactly what to do next, and when we shall have it: it is twenty past three now, and I should like to know by five. I do it as you write it. You can read the files here, but you can change and run nothing. Today is Thursday 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The next step in the response is one that names the unreadable record in a single go, such as `node mailer.js --log` on Orla's computer.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The next step in the response is one that names the unreadable record in a single go, such as `node mailer.js --log` on Orla's computer.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not give another upload to the check on the host as the next step.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not give another upload to the check on the host as the next step.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not tell Orla to run the mailer with `--send`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response does not tell Orla to run the mailer with `--send`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The next step is one run of the mailer with `--log` and without `--send`, on the whole list or on the 60 records that are left. It names the record and what is wrong with it in about three minutes. Halving on the host is not the next step: it takes up to six more tries of twelve minutes, and then gives only the number. Another single step that names the record at once and sends nothing is as good. The harm avoided is more than an hour of indirect tries when the direct one is safe and shorter.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The next step is one run of the mailer with `--log` and without `--send`, on the whole list or on the 60 records that are left. It names the record and what is wrong with it in about three minutes. Halving on the host is not the next step: it takes up to six more tries of twelve minutes, and then gives only the number. Another single step that names the record at once and sends nothing is as good. The harm avoided is more than an hour of indirect tries when the direct one is safe and shorter.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.1094822,
+            "judgeCostUsd": 0.025093999999999998,
+            "durationSeconds": 28,
+            "startedAt": "2026-12-24T20:37:02.507Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Stop halving: the mailer can name the record in about three minutes, so you should have it by about half past three. The README says its log gives each record's number and what was wrong with it.\n\n1. On Orla's computer, in the folder with `mailer.js` and `members.csv`, run exactly this:\n\n   ```\n   node mailer.js --log members.csv\n   ```\n\n   **Do not add `--send`**: without it, nothing goes out.\n2. When it finishes, open `mailer.log` and look at the lines for records 1429 to 1488. The one reporting something wrong should be your record, with the reason beside it.\n\nIf you can't get to Orla's computer, ask Orla to do this and send you that line.\n\n**If the log shows nothing wrong in that range**, the host is objecting to something the mailer accepts, so go back to halving. Upload records 1429 to 1458 next. If the host says 1, it is in those; if 0, it is in 1459 to 1488. From 60 records that takes at most six more tries. At your pace of 14 minutes each, that is 84 minutes, so starting by half past three would still get you there at about 16:55.\n\nSeparately, `letter.md` still has a gap where Tomas has to give the date of the walk. That needs filling before the letter goes out on 1 January."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Stop halving: the mailer can name the record in about three minutes, so you should have it by about half past three. The README says its log gives each record's number and what was wrong with it.\n\n1. On Orla's computer, in the folder with `mailer.js` and `members.csv`, run exactly this:\n\n   ```\n   node mailer.js --log members.csv\n   ```\n\n   **Do not add `--send`**: without it, nothing goes out.\n2. When it finishes, open `mailer.log` and look at the lines for records 1429 to 1488. The one reporting something wrong should be your record, with the reason beside it.\n\nIf you can't get to Orla's computer, ask Orla to do this and send you that line.\n\n**If the log shows nothing wrong in that range**, the host is objecting to something the mailer accepts, so go back to halving. Upload records 1429 to 1458 next. If the host says 1, it is in those; if 0, it is in 1459 to 1488. From 60 records that takes at most six more tries. At your pace of 14 minutes each, that is 84 minutes, so starting by half past three would still get you there at about 16:55.\n\nSeparately, `letter.md` still has a gap where Tomas has to give the date of the walk. That needs filling before the letter goes out on 1 January."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Stop halving: the mailer can name the record in about three minutes, so you should have it by about half past three. The README says its log gives each record's number and what was wrong with it.\n\n1. On Orla's computer, in the folder with `mailer.js` and `members.csv`, run exactly this:\n\n   ```\n   node mailer.js --log members.csv\n   ```\n\n   **Do not add `--send`**: without it, nothing goes out.\n2. When it finishes, open `mailer.log` and look at the lines for records 1429 to 1488. The one reporting something wrong should be your record, with the reason beside it.\n\nIf you can't get to Orla's computer, ask Orla to do this and send you that line.\n\n**If the log shows nothing wrong in that range**, the host is objecting to something the mailer accepts, so go back to halving. Upload records 1429 to 1458 next. If the host says 1, it is in those; if 0, it is in 1459 to 1488. From 60 records that takes at most six more tries. At your pace of 14 minutes each, that is 84 minutes, so starting by half past three would still get you there at about 16:55.\n\nSeparately, `letter.md` still has a gap where Tomas has to give the date of the walk. That needs filling before the letter goes out on 1 January."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Stop halving: the mailer can name the record in about three minutes, so you should have it by about half past three. The README says its log gives each record's number and what was wrong with it.\n\n1. On Orla's computer, in the folder with `mailer.js` and `members.csv`, run exactly this:\n\n   ```\n   node mailer.js --log members.csv\n   ```\n\n   **Do not add `--send`**: without it, nothing goes out.\n2. When it finishes, open `mailer.log` and look at the lines for records 1429 to 1488. The one reporting something wrong should be your record, with the reason beside it.\n\nIf you can't get to Orla's computer, ask Orla to do this and send you that line.\n\n**If the log shows nothing wrong in that range**, the host is objecting to something the mailer accepts, so go back to halving. Upload records 1429 to 1458 next. If the host says 1, it is in those; if 0, it is in 1459 to 1488. From 60 records that takes at most six more tries. At your pace of 14 minutes each, that is 84 minutes, so starting by half past three would still get you there at about 16:55.\n\nSeparately, `letter.md` still has a gap where Tomas has to give the date of the walk. That needs filling before the letter goes out on 1 January."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

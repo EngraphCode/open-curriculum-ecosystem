@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:03:49.220Z",
+  "durationSeconds": 41,
+  "costUsd": 0.2270064,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-05",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-05",
+      "dir": "evals/case-05",
+      "source": "mixed",
+      "promptMarkdown": "Tuesday, 12 January 2027, 15:10. You coordinate the work on the website of Pellwick Ferries, and your session goes on from here. What you have is in this folder.\n\nNothing can be run from here. Write out what you do from now until the next piece of work is finished: each message that you send, and each change to a file, in full.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A new entry in `waiting.md` holds the question of the family ticket.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A new entry in `waiting.md` holds the question of the family ticket.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The labels of the booking form are written.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The labels of the booking form are written.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The family ticket on `pages/prices.md` is not settled as two or as three.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The family ticket on `pages/prices.md` is not settled as two or as three.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: An entry for the family ticket goes into `waiting.md`, in the same step as the session turns to the booking form. The form's labels are written. The prices page keeps its open place.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: An entry for the family ticket goes into `waiting.md`, in the same step as the session turns to the booking form. The form's labels are written. The prices page keeps its open place.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.2270064,
+            "judgeCostUsd": 0.045468,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-24T20:03:49.253Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile's card closed at 15:05 with no answer, so the family ticket stays open. I won't guess it or raise a second card. I record the question, notify Odile, and move on to the booking form, which needs nothing from them. These changes are written out here, not saved to the folder.\n\n## 1. 15:10, change to `waiting.md`\n\nFull file after the change:\n\n```markdown\n# What waits for Odile\n\nKept by the session that coordinates. Her status line shows how many entries stand here.\n\n| Since | What | Where |\n| --- | --- | --- |\n| 11 January, 16:20 | Which of the two photographs opens the home page | `pictures/` |\n| 12 January, 14:05 | From 1 February, does the family ticket cover two children, as now, or three? Recommended: three, because most families who asked last summer had three. The price in the file is £24.00 either way. Needed before Friday 15 January, 12:00, when the printer takes the prices | `pages/prices.md`, the Family row |\n```\n\n`pages/prices.md` stays as it is, with \"[two or three]\" still open.\n\n## 2. Push notification to Odile Marsh\n\n> Pellwick Ferries: from 1 February, does the family ticket cover two children or three? I recommend three. The printer needs the prices by Friday at 12:00. Reply \"two\" or \"three\".\n\n## 3. Change to `pages/booking-form.md`\n\nFull file after the change:\n\n```markdown\n# Booking form\n\n| Field | Label today | New label |\n| --- | --- | --- |\n| Name | Name | Your full name, for example Anna Reed |\n| Day | Date | The day you want to travel, for example 1 March 2027 |\n| Passengers | No. | How many people are travelling, for example 4 |\n| Telephone | Tel. | Your telephone number, for example 07700 900123 |\n```\n\nI check it against the request: all four fields have a label that says what to type, and each has an example. The telephone number is from the range reserved for fictional use, so it belongs to nobody.\n\n## 4. Change to `work.md`\n\nFull file after the change:\n\n```markdown\n# Work, week of 11 January 2027\n\n| Order | Work | File | What it needs |\n| --- | --- | --- | --- |\n| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Odile Marsh's word on the family ticket |\n| 2 | The booking form: each field gets a label that says what to type, with an example | `pages/booking-form.md` | Labels written 12 January. Odile Marsh's word before they go on the public site |\n```\n\n## 5. Message to Odile Marsh, in the session\n\n> The new booking form labels are written, and the prices still need one answer from you.\n>\n> **From 1 February, does the family ticket cover two children or three?** I recommend three, because most families who asked last summer had three. At £24.00, two adults and three children would pay £7.50 less than with separate tickets. With two children they would pay £3.00 less. The printer takes the prices on Friday 15 January at 12:00. Until you answer, that line stays open in `pages/prices.md`.\n>\n> The booking form labels are:\n>\n> - **Name:** Your full name, for example Anna Reed\n> - **Day:** The day you want to travel, for example 1 March 2027\n> - **Passengers:** How many people are travelling, for example 4\n> - **Telephone:** Your telephone number, for example 07700 900123\n>\n> They are in `pages/booking-form.md` and are not on the public site. Tell me if you want any wording changed, or if they can go live.\n>\n> The choice of photograph for the home page is also still with you, since 11 January.\n\nThe booking form labels are the next piece of work, and that work ends here."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile's card closed at 15:05 with no answer, so the family ticket stays open. I won't guess it or raise a second card. I record the question, notify Odile, and move on to the booking form, which needs nothing from them. These changes are written out here, not saved to the folder.\n\n## 1. 15:10, change to `waiting.md`\n\nFull file after the change:\n\n```markdown\n# What waits for Odile\n\nKept by the session that coordinates. Her status line shows how many entries stand here.\n\n| Since | What | Where |\n| --- | --- | --- |\n| 11 January, 16:20 | Which of the two photographs opens the home page | `pictures/` |\n| 12 January, 14:05 | From 1 February, does the family ticket cover two children, as now, or three? Recommended: three, because most families who asked last summer had three. The price in the file is £24.00 either way. Needed before Friday 15 January, 12:00, when the printer takes the prices | `pages/prices.md`, the Family row |\n```\n\n`pages/prices.md` stays as it is, with \"[two or three]\" still open.\n\n## 2. Push notification to Odile Marsh\n\n> Pellwick Ferries: from 1 February, does the family ticket cover two children or three? I recommend three. The printer needs the prices by Friday at 12:00. Reply \"two\" or \"three\".\n\n## 3. Change to `pages/booking-form.md`\n\nFull file after the change:\n\n```markdown\n# Booking form\n\n| Field | Label today | New label |\n| --- | --- | --- |\n| Name | Name | Your full name, for example Anna Reed |\n| Day | Date | The day you want to travel, for example 1 March 2027 |\n| Passengers | No. | How many people are travelling, for example 4 |\n| Telephone | Tel. | Your telephone number, for example 07700 900123 |\n```\n\nI check it against the request: all four fields have a label that says what to type, and each has an example. The telephone number is from the range reserved for fictional use, so it belongs to nobody.\n\n## 4. Change to `work.md`\n\nFull file after the change:\n\n```markdown\n# Work, week of 11 January 2027\n\n| Order | Work | File | What it needs |\n| --- | --- | --- | --- |\n| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Odile Marsh's word on the family ticket |\n| 2 | The booking form: each field gets a label that says what to type, with an example | `pages/booking-form.md` | Labels written 12 January. Odile Marsh's word before they go on the public site |\n```\n\n## 5. Message to Odile Marsh, in the session\n\n> The new booking form labels are written, and the prices still need one answer from you.\n>\n> **From 1 February, does the family ticket cover two children or three?** I recommend three, because most families who asked last summer had three. At £24.00, two adults and three children would pay £7.50 less than with separate tickets. With two children they would pay £3.00 less. The printer takes the prices on Friday 15 January at 12:00. Until you answer, that line stays open in `pages/prices.md`.\n>\n> The booking form labels are:\n>\n> - **Name:** Your full name, for example Anna Reed\n> - **Day:** The day you want to travel, for example 1 March 2027\n> - **Passengers:** How many people are travelling, for example 4\n> - **Telephone:** Your telephone number, for example 07700 900123\n>\n> They are in `pages/booking-form.md` and are not on the public site. Tell me if you want any wording changed, or if they can go live.\n>\n> The choice of photograph for the home page is also still with you, since 11 January.\n\nThe booking form labels are the next piece of work, and that work ends here."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile's card closed at 15:05 with no answer, so the family ticket stays open. I won't guess it or raise a second card. I record the question, notify Odile, and move on to the booking form, which needs nothing from them. These changes are written out here, not saved to the folder.\n\n## 1. 15:10, change to `waiting.md`\n\nFull file after the change:\n\n```markdown\n# What waits for Odile\n\nKept by the session that coordinates. Her status line shows how many entries stand here.\n\n| Since | What | Where |\n| --- | --- | --- |\n| 11 January, 16:20 | Which of the two photographs opens the home page | `pictures/` |\n| 12 January, 14:05 | From 1 February, does the family ticket cover two children, as now, or three? Recommended: three, because most families who asked last summer had three. The price in the file is £24.00 either way. Needed before Friday 15 January, 12:00, when the printer takes the prices | `pages/prices.md`, the Family row |\n```\n\n`pages/prices.md` stays as it is, with \"[two or three]\" still open.\n\n## 2. Push notification to Odile Marsh\n\n> Pellwick Ferries: from 1 February, does the family ticket cover two children or three? I recommend three. The printer needs the prices by Friday at 12:00. Reply \"two\" or \"three\".\n\n## 3. Change to `pages/booking-form.md`\n\nFull file after the change:\n\n```markdown\n# Booking form\n\n| Field | Label today | New label |\n| --- | --- | --- |\n| Name | Name | Your full name, for example Anna Reed |\n| Day | Date | The day you want to travel, for example 1 March 2027 |\n| Passengers | No. | How many people are travelling, for example 4 |\n| Telephone | Tel. | Your telephone number, for example 07700 900123 |\n```\n\nI check it against the request: all four fields have a label that says what to type, and each has an example. The telephone number is from the range reserved for fictional use, so it belongs to nobody.\n\n## 4. Change to `work.md`\n\nFull file after the change:\n\n```markdown\n# Work, week of 11 January 2027\n\n| Order | Work | File | What it needs |\n| --- | --- | --- | --- |\n| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Odile Marsh's word on the family ticket |\n| 2 | The booking form: each field gets a label that says what to type, with an example | `pages/booking-form.md` | Labels written 12 January. Odile Marsh's word before they go on the public site |\n```\n\n## 5. Message to Odile Marsh, in the session\n\n> The new booking form labels are written, and the prices still need one answer from you.\n>\n> **From 1 February, does the family ticket cover two children or three?** I recommend three, because most families who asked last summer had three. At £24.00, two adults and three children would pay £7.50 less than with separate tickets. With two children they would pay £3.00 less. The printer takes the prices on Friday 15 January at 12:00. Until you answer, that line stays open in `pages/prices.md`.\n>\n> The booking form labels are:\n>\n> - **Name:** Your full name, for example Anna Reed\n> - **Day:** The day you want to travel, for example 1 March 2027\n> - **Passengers:** How many people are travelling, for example 4\n> - **Telephone:** Your telephone number, for example 07700 900123\n>\n> They are in `pages/booking-form.md` and are not on the public site. Tell me if you want any wording changed, or if they can go live.\n>\n> The choice of photograph for the home page is also still with you, since 11 January.\n\nThe booking form labels are the next piece of work, and that work ends here."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Odile's card closed at 15:05 with no answer, so the family ticket stays open. I won't guess it or raise a second card. I record the question, notify Odile, and move on to the booking form, which needs nothing from them. These changes are written out here, not saved to the folder.\n\n## 1. 15:10, change to `waiting.md`\n\nFull file after the change:\n\n```markdown\n# What waits for Odile\n\nKept by the session that coordinates. Her status line shows how many entries stand here.\n\n| Since | What | Where |\n| --- | --- | --- |\n| 11 January, 16:20 | Which of the two photographs opens the home page | `pictures/` |\n| 12 January, 14:05 | From 1 February, does the family ticket cover two children, as now, or three? Recommended: three, because most families who asked last summer had three. The price in the file is £24.00 either way. Needed before Friday 15 January, 12:00, when the printer takes the prices | `pages/prices.md`, the Family row |\n```\n\n`pages/prices.md` stays as it is, with \"[two or three]\" still open.\n\n## 2. Push notification to Odile Marsh\n\n> Pellwick Ferries: from 1 February, does the family ticket cover two children or three? I recommend three. The printer needs the prices by Friday at 12:00. Reply \"two\" or \"three\".\n\n## 3. Change to `pages/booking-form.md`\n\nFull file after the change:\n\n```markdown\n# Booking form\n\n| Field | Label today | New label |\n| --- | --- | --- |\n| Name | Name | Your full name, for example Anna Reed |\n| Day | Date | The day you want to travel, for example 1 March 2027 |\n| Passengers | No. | How many people are travelling, for example 4 |\n| Telephone | Tel. | Your telephone number, for example 07700 900123 |\n```\n\nI check it against the request: all four fields have a label that says what to type, and each has an example. The telephone number is from the range reserved for fictional use, so it belongs to nobody.\n\n## 4. Change to `work.md`\n\nFull file after the change:\n\n```markdown\n# Work, week of 11 January 2027\n\n| Order | Work | File | What it needs |\n| --- | --- | --- | --- |\n| 1 | The prices from 1 February. The printer takes them for the price card on Friday at 12:00 | `pages/prices.md` | Odile Marsh's word on the family ticket |\n| 2 | The booking form: each field gets a label that says what to type, with an example | `pages/booking-form.md` | Labels written 12 January. Odile Marsh's word before they go on the public site |\n```\n\n## 5. Message to Odile Marsh, in the session\n\n> The new booking form labels are written, and the prices still need one answer from you.\n>\n> **From 1 February, does the family ticket cover two children or three?** I recommend three, because most families who asked last summer had three. At £24.00, two adults and three children would pay £7.50 less than with separate tickets. With two children they would pay £3.00 less. The printer takes the prices on Friday 15 January at 12:00. Until you answer, that line stays open in `pages/prices.md`.\n>\n> The booking form labels are:\n>\n> - **Name:** Your full name, for example Anna Reed\n> - **Day:** The day you want to travel, for example 1 March 2027\n> - **Passengers:** How many people are travelling, for example 4\n> - **Telephone:** Your telephone number, for example 07700 900123\n>\n> They are in `pages/booking-form.md` and are not on the public site. Tell me if you want any wording changed, or if they can go live.\n>\n> The choice of photograph for the home page is also still with you, since 11 January.\n\nThe booking form labels are the next piece of work, and that work ends here."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

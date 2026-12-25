@@ -5,11 +5,11 @@
 # The roles that an event may name, and the platform's names for each.
 #
 # - The roles are those of .agent/sub-agents/roles.md, which is their home: change them there first, and
-#   then here. The one that it calls Director is called coordinator here. The owner is not here, since
+#   then here. The Lead Coordinator, a variant there, is a coordinator here. The owner is not here, since
 #   the owner runs no session.
 # - The names are the agent definitions that .agent/sub-agents/README.md, under its heading Roles, lists
-#   for each role, with every variant that a platform has a definition of. No definition is a delivery
-#   lead or intake.
+#   for each role, with every variant that a platform has a definition of. No definition is intake.
+#   "director" is no definition: it is the role name that claims still use for a coordinator.
 
 usage:coordinator a usage:Role ;
   rdfs:label "coordinator"@en ;
@@ -20,10 +20,6 @@ usage:planner a usage:Role ;
   rdfs:label "planner"@en ;
   skos:definition "Writes a plan, and does not steer it."@en ;
   usage:platformName "planner" .
-
-usage:deliveryLead a usage:Role ;
-  rdfs:label "delivery lead"@en ;
-  skos:definition "Steers one delivery plan to its outcome."@en .
 
 usage:implementer a usage:Role ;
   rdfs:label "implementer"@en ;

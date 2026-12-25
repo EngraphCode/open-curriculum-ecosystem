@@ -45,7 +45,7 @@ The pieces, each with the route by which it lands:
    split at the dated sections. It gives each a verdict (graduated, duplicate or rejected) and
    lands each home on this branch. Open.
 2. **The one pending graduation**, the fold that cuts no successor. It goes to the
-   `coordination-fold` skill's ceremony reference, steps 9 and 10. Open.
+   `coordination-fold` skill's `fold-steps-9-to-11.md`, steps 9 and 10. Open.
 3. **The per-user platform memory.** For the Claude store under the earlier checkout's path:
    each index line added since the drain of 2026-11-29. Also the Codex store. Each line is
    decided and its OCE substance is homed. Done, 2026-12-13. Of the 29 entry files changed since
@@ -95,8 +95,8 @@ The pieces, each with the route by which it lands:
    added there after this pass's window, other than ones this pass carries; the first slice of
    the pass merges before the rotation, so the base is the merged state, not the pass's first
    base. Open.
-6. **Directive edits**, if the pieces above produce any. They are made only below 30 % of
-   context (`directive-file-context-budget`); otherwise they are queued here for the next
+6. **Directive edits**, if the pieces above produce any. They are made only below the context
+   limit of `directive-file-context-budget`; otherwise they are queued here for the next
    context.
    Queued for the first act of the next context, from the field notes of 2026-11-30:
    - a rule: a sentence that cites the owner keeps his words, and a seat's reconciling
@@ -703,7 +703,7 @@ draft #156 is merged once at the end) and to include the large memory files afte
 buffers, before development work. The measure stated first in every report is the register's
 count and the buffers' undrained items; a fold, a review round or a record that does not move
 it is named as not moving it. The general lesson the step-back drew (a consolidation's doctrine
-is a work product with its own review contract) is in `coordination-fold` precondition 3; this
+is a work product with its own review contract) is in `coordination-fold`, "What rides the branch"; this
 context's single-branch shape is the owner's specific word for this session.
 
 **The owner's next order (2026-09-19 ~19:5xZ, verbatim).** "once the buffers are fully drained,
@@ -883,10 +883,10 @@ register's remaining lines are live entries and stay. Dynamo turns Temper closed
 (their handover absorbed, comms event `63305b31`); the napkin carries their observations,
 committed with this branch, and this seat's passes block.
 
-Rulings that hold: directive edits below 30 % context; the 24-hour branch lifetime (the live
-branch is the one the resume point above names and falls due at 00:00Z the day after its stamp;
-it carries records, never doctrine); the commit is the gate; archiving happens only after full
-processing.
+Rulings that hold: directive edits below the context limit of PDR-052; the 24-hour branch
+lifetime (the live branch is the one the resume point above names and falls due at 00:00Z the day
+after its stamp; it carries records, never doctrine); the commit is the gate; archiving happens
+only after full processing.
 
 ## Standing decisions this thread carries forward
 
@@ -901,7 +901,7 @@ processing.
   "critically assess subagent results" on 2026-07-03 while the entry sat in
   the buffer; recurrence treatment, not silent duplicate-retire.
 - **PDR-052 guard**: graduations editing `.agent/directives/*` defer to a
-  fresh-context moment with the <30% check.
+  moment when the context is below PDR-052's limit.
 
 ## Promotion watchlist (Stratum C forward notes)
 
@@ -959,6 +959,8 @@ organisation's spend limit leaves a partial verdict that is not folded; every cl
 first-hand and the fact is surfaced to the owner (2026-07-05).
 
 ## Participating agent identities
+
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
 
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |

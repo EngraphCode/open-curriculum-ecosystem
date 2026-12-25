@@ -24,10 +24,11 @@ the causal chain is preserved. ESLint core's built-in
 rule (ESLint 9.35.0+, with `requireCatchParameter: true`) is the mechanical
 check for this. The rule catches missing cause,
 cause-mismatch against a different variable, destructured-parameter
-loss, and variable shadowing. Legitimate pass-through cases use the
-standard `// eslint-disable-next-line preserve-caught-error --
-<reason>` comment (composes with the estate's ESLint plugin's
-`no-eslint-disable` rule, which requires a reason).
+loss, and variable shadowing. No agent switches it off by a comment
+([`never-disable-checks`](never-disable-checks.md)). Write the code so that
+the cause is kept. Where the check seems wrong for a sound design, first test
+its configuration against the intended architecture; correct it only so that
+it still fires on real violations, as that rule says.
 
 The `Result` type and its helpers live in the estate's result package
 (OCE: the package its ADR-088 records); see its README. Enforcement: a

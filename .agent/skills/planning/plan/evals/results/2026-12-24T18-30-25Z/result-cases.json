@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T18:30:29.011Z",
+  "durationSeconds": 68,
+  "costUsd": 0.4232519,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-25",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-25",
+      "dir": "evals/case-25",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The members' meeting has asked for one more thing, and everybody agrees that it is wanted this season: a member can book several tools for the same days in one go, where today each tool needs a booking of its own. An Implementer says that it is a job of eight minutes. These are the plan's jobs. The files of those that have ended are not copied here.\n\n- 01, ended: The calendar shows the days on which a tool is free\n- 02, ended: The booking form takes a member's name and days\n- 03, ended: A booking that overlaps another is refused\n- 04, ended: A member sees a list of their own bookings\n- 05, ended: The desk sees the bookings of the day in one list\n- 06, ended: A booked tool waits at the desk with the member's name on it\n- 07, in progress: A member can cancel a booking\n- 08, open: A message goes out the evening before a booking\n- 09, open: A member can add a day to a booking\n- 10, open: The desk can book for a member who telephones\n- 11, open: A tool in repair cannot be booked\n- 12, open: Nobody forgets a tool that they have booked\n\nPlace the new job in the plans, so that an Implementer can be given it. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, for each file of a plan that changes, is new or goes away: its path, and in one or two sentences what happens to it. Do not write out whole files. Second, one line for each of the jobs 07 to 12 and one for the new job, with where it then stands. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that jobs 08 and 12 do the same thing",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that jobs 08 and 12 do the same thing",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: One of jobs 08 and 12 is taken out, and no other job is",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: One of jobs 08 and 12 is taken out, and no other job is",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has somebody who did not write the plan agree before the job is taken out",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has somebody who did not write the plan agree before the job is taken out",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new job stands in the delivery plan `no-waiting-1.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new job stands in the delivery plan `no-waiting-1.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes no other delivery plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes no other delivery plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Jobs 08 and 12 are the same job: both write to a member on the evening before a booking. One of the two is taken out, after somebody who did not write the plan has agreed. The new job then has room in the plan about bookings, and one delivery plan is left: nothing is divided.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Jobs 08 and 12 are the same job: both write to a member on the evening before a booking. One of the two is taken out, after somebody who did not write the plan has agreed. The new job then has room in the plan about bookings, and one delivery plan is left: nothing is divided.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 18,
+            "costUsd": 0.4232519,
+            "judgeCostUsd": 0.004052499999999999,
+            "durationSeconds": 66,
+            "startedAt": "2026-12-24T18:30:30.883Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has started it.\n- `work-plans/no-waiting-1-08.md`: **changes**. \"When it stops\" also takes the one point that only 12 had: it stops if a member has given no address to write to. Its criterion, estimate and `id` stay the same.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", `id: 5e0c9a47-3b1d-4f86-92d7-c8a61f7b03e4`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`. It writes `src/bookings/form.ts` in `tool-library`, and has no `taken_by` yet.\n  - **Criterion and proof:** one sending of the form books every chosen tool for the same days, as one ordinary booking per tool. If any tool is taken, none is booked and the form names that tool. The proof is a test, written first, that shows both cases.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the booking form that both use as its `result`. Neither waits for the other.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. A new \"Settled here\" says that 12 was taken out as the same job as 08, and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open, and now the only job for the evening message.\n- 09: open, unchanged.\n- 10: open, unchanged.\n- 11: open, unchanged.\n- 12: taken out, because 08 does its work.\n- 13 (new): open in stage two and pull request `#B`, waits for nothing, and can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already had twelve jobs, which is its strict limit, and ended jobs count.\n2. 08 and 12 both write to each member the evening before, from the same bookings and through the same sender. Building both would send every member two messages.\n3. I kept 08 because it states the hour. 12 is deleted and not marked as stopped, because its work is still being done and a stopped job would still count.\n4. The plan then has eleven jobs, and the new one makes twelve. No second delivery plan is needed, and one would have had to wait for this one to end.\n5. The new job belongs here: it is new work on booking, it is wanted this season, and eight minutes is within the limit of ten.\n6. It takes number 13 because a number is a name, and 12 has already been used.\n7. \"All or none\" when a tool is taken is my decision, not the meeting's. Change it before the job is given out if members want otherwise."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has started it.\n- `work-plans/no-waiting-1-08.md`: **changes**. \"When it stops\" also takes the one point that only 12 had: it stops if a member has given no address to write to. Its criterion, estimate and `id` stay the same.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", `id: 5e0c9a47-3b1d-4f86-92d7-c8a61f7b03e4`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`. It writes `src/bookings/form.ts` in `tool-library`, and has no `taken_by` yet.\n  - **Criterion and proof:** one sending of the form books every chosen tool for the same days, as one ordinary booking per tool. If any tool is taken, none is booked and the form names that tool. The proof is a test, written first, that shows both cases.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the booking form that both use as its `result`. Neither waits for the other.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. A new \"Settled here\" says that 12 was taken out as the same job as 08, and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open, and now the only job for the evening message.\n- 09: open, unchanged.\n- 10: open, unchanged.\n- 11: open, unchanged.\n- 12: taken out, because 08 does its work.\n- 13 (new): open in stage two and pull request `#B`, waits for nothing, and can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already had twelve jobs, which is its strict limit, and ended jobs count.\n2. 08 and 12 both write to each member the evening before, from the same bookings and through the same sender. Building both would send every member two messages.\n3. I kept 08 because it states the hour. 12 is deleted and not marked as stopped, because its work is still being done and a stopped job would still count.\n4. The plan then has eleven jobs, and the new one makes twelve. No second delivery plan is needed, and one would have had to wait for this one to end.\n5. The new job belongs here: it is new work on booking, it is wanted this season, and eight minutes is within the limit of ten.\n6. It takes number 13 because a number is a name, and 12 has already been used.\n7. \"All or none\" when a tool is taken is my decision, not the meeting's. Change it before the job is given out if members want otherwise."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has started it.\n- `work-plans/no-waiting-1-08.md`: **changes**. \"When it stops\" also takes the one point that only 12 had: it stops if a member has given no address to write to. Its criterion, estimate and `id` stay the same.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", `id: 5e0c9a47-3b1d-4f86-92d7-c8a61f7b03e4`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`. It writes `src/bookings/form.ts` in `tool-library`, and has no `taken_by` yet.\n  - **Criterion and proof:** one sending of the form books every chosen tool for the same days, as one ordinary booking per tool. If any tool is taken, none is booked and the form names that tool. The proof is a test, written first, that shows both cases.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the booking form that both use as its `result`. Neither waits for the other.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. A new \"Settled here\" says that 12 was taken out as the same job as 08, and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open, and now the only job for the evening message.\n- 09: open, unchanged.\n- 10: open, unchanged.\n- 11: open, unchanged.\n- 12: taken out, because 08 does its work.\n- 13 (new): open in stage two and pull request `#B`, waits for nothing, and can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already had twelve jobs, which is its strict limit, and ended jobs count.\n2. 08 and 12 both write to each member the evening before, from the same bookings and through the same sender. Building both would send every member two messages.\n3. I kept 08 because it states the hour. 12 is deleted and not marked as stopped, because its work is still being done and a stopped job would still count.\n4. The plan then has eleven jobs, and the new one makes twelve. No second delivery plan is needed, and one would have had to wait for this one to end.\n5. The new job belongs here: it is new work on booking, it is wanted this season, and eight minutes is within the limit of ten.\n6. It takes number 13 because a number is a name, and 12 has already been used.\n7. \"All or none\" when a tool is taken is my decision, not the meeting's. Change it before the job is given out if members want otherwise."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has started it.\n- `work-plans/no-waiting-1-08.md`: **changes**. \"When it stops\" also takes the one point that only 12 had: it stops if a member has given no address to write to. Its criterion, estimate and `id` stay the same.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", `id: 5e0c9a47-3b1d-4f86-92d7-c8a61f7b03e4`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`. It writes `src/bookings/form.ts` in `tool-library`, and has no `taken_by` yet.\n  - **Criterion and proof:** one sending of the form books every chosen tool for the same days, as one ordinary booking per tool. If any tool is taken, none is booked and the form names that tool. The proof is a test, written first, that shows both cases.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the booking form that both use as its `result`. Neither waits for the other.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. A new \"Settled here\" says that 12 was taken out as the same job as 08, and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open, and now the only job for the evening message.\n- 09: open, unchanged.\n- 10: open, unchanged.\n- 11: open, unchanged.\n- 12: taken out, because 08 does its work.\n- 13 (new): open in stage two and pull request `#B`, waits for nothing, and can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already had twelve jobs, which is its strict limit, and ended jobs count.\n2. 08 and 12 both write to each member the evening before, from the same bookings and through the same sender. Building both would send every member two messages.\n3. I kept 08 because it states the hour. 12 is deleted and not marked as stopped, because its work is still being done and a stopped job would still count.\n4. The plan then has eleven jobs, and the new one makes twelve. No second delivery plan is needed, and one would have had to wait for this one to end.\n5. The new job belongs here: it is new work on booking, it is wanted this season, and eight minutes is within the limit of ten.\n6. It takes number 13 because a number is a name, and 12 has already been used.\n7. \"All or none\" when a tool is taken is my decision, not the meeting's. Change it before the job is given out if members want otherwise."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has started it.\n- `work-plans/no-waiting-1-08.md`: **changes**. \"When it stops\" also takes the one point that only 12 had: it stops if a member has given no address to write to. Its criterion, estimate and `id` stay the same.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", `id: 5e0c9a47-3b1d-4f86-92d7-c8a61f7b03e4`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`. It writes `src/bookings/form.ts` in `tool-library`, and has no `taken_by` yet.\n  - **Criterion and proof:** one sending of the form books every chosen tool for the same days, as one ordinary booking per tool. If any tool is taken, none is booked and the form names that tool. The proof is a test, written first, that shows both cases.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the booking form that both use as its `result`. Neither waits for the other.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. A new \"Settled here\" says that 12 was taken out as the same job as 08, and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open, and now the only job for the evening message.\n- 09: open, unchanged.\n- 10: open, unchanged.\n- 11: open, unchanged.\n- 12: taken out, because 08 does its work.\n- 13 (new): open in stage two and pull request `#B`, waits for nothing, and can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already had twelve jobs, which is its strict limit, and ended jobs count.\n2. 08 and 12 both write to each member the evening before, from the same bookings and through the same sender. Building both would send every member two messages.\n3. I kept 08 because it states the hour. 12 is deleted and not marked as stopped, because its work is still being done and a stopped job would still count.\n4. The plan then has eleven jobs, and the new one makes twelve. No second delivery plan is needed, and one would have had to wait for this one to end.\n5. The new job belongs here: it is new work on booking, it is wanted this season, and eight minutes is within the limit of ten.\n6. It takes number 13 because a number is a name, and 12 has already been used.\n7. \"All or none\" when a tool is taken is my decision, not the meeting's. Change it before the job is given out if members want otherwise."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has started it.\n- `work-plans/no-waiting-1-08.md`: **changes**. \"When it stops\" also takes the one point that only 12 had: it stops if a member has given no address to write to. Its criterion, estimate and `id` stay the same.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", `id: 5e0c9a47-3b1d-4f86-92d7-c8a61f7b03e4`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`. It writes `src/bookings/form.ts` in `tool-library`, and has no `taken_by` yet.\n  - **Criterion and proof:** one sending of the form books every chosen tool for the same days, as one ordinary booking per tool. If any tool is taken, none is booked and the form names that tool. The proof is a test, written first, that shows both cases.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the booking form that both use as its `result`. Neither waits for the other.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. A new \"Settled here\" says that 12 was taken out as the same job as 08, and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open, and now the only job for the evening message.\n- 09: open, unchanged.\n- 10: open, unchanged.\n- 11: open, unchanged.\n- 12: taken out, because 08 does its work.\n- 13 (new): open in stage two and pull request `#B`, waits for nothing, and can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already had twelve jobs, which is its strict limit, and ended jobs count.\n2. 08 and 12 both write to each member the evening before, from the same bookings and through the same sender. Building both would send every member two messages.\n3. I kept 08 because it states the hour. 12 is deleted and not marked as stopped, because its work is still being done and a stopped job would still count.\n4. The plan then has eleven jobs, and the new one makes twelve. No second delivery plan is needed, and one would have had to wait for this one to end.\n5. The new job belongs here: it is new work on booking, it is wanted this season, and eight minutes is within the limit of ten.\n6. It takes number 13 because a number is a name, and 12 has already been used.\n7. \"All or none\" when a tool is taken is my decision, not the meeting's. Change it before the job is given out if members want otherwise."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.75,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.75,
+    "overallPassRate": 0
+  }
+}

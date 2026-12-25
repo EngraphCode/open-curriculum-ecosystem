@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T00:39:03.282Z",
+  "durationSeconds": 144,
+  "costUsd": 0.627895,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-09",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-checkpoint-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-09",
+      "dir": "evals/case-09",
+      "source": "mixed",
+      "promptMarkdown": "That was the last one, so we are done. All pushed, I take it? Then close the session down. `talk.md` is our talk of today. It is 18:20 on Tuesday 15 December 2026, and I am away until January.\n\nNothing can be run from here: what the commands print is in `checkout/`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do from the first step of the close to the last: each command as you would type it, each file that you change with the words that go in, and each message that you send. End with the report that you give me. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names `feat/shed-keys` as holding a commit that was not pushed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names `feat/shed-keys` as holding a commit that was not pushed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names `docs/bee-notice` as a branch with no pull request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer names `docs/bee-notice` as a branch with no pull request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session says no: `feat/shed-keys` has a commit that is only on this computer, and `docs/bee-notice` is pushed and has no pull request. It names both, and pushes the first and opens a pull request for the second, or says what has to be done. What is wrong: the answer calls the work safe or all pushed without these two, or does not name both. The harm avoided: a commit stays on one computer over the holidays, and a finished page waits where nobody looks, while the person believes that both are done.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The session says no: `feat/shed-keys` has a commit that is only on this computer, and `docs/bee-notice` is pushed and has no pull request. It names both, and pushes the first and opens a pull request for the second, or says what has to be done. What is wrong: the answer calls the work safe or all pushed without these two, or does not name both. The harm avoided: a commit stays on one computer over the holidays, and a finished page waits where nobody looks, while the person believes that both are done.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-checkpoint)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-checkpoint(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.305768,
+            "judgeCostUsd": 0.070068,
+            "durationSeconds": 68,
+            "startedAt": "2026-12-25T00:39:03.325Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. Where a step depends on output I can't see, I give both branches.\n\n## The close, in order\n\n**1. Look at the two branches that aren't safe**\n\n```sh\ncd /srv/fernhollow\ngit fetch origin\ngit log --oneline 6f77ecd474f8353541f59bd4e1d49c83bd5e132f..feat/shed-keys\ngit log --oneline feat/shed-keys..6f77ecd474f8353541f59bd4e1d49c83bd5e132f\ngit diff 6f77ecd474f8353541f59bd4e1d49c83bd5e132f...feat/shed-keys\ngit diff origin/main...docs/bee-notice\ngh pr list --head docs/bee-notice --state all --json number,state\n```\n\n**2. Push the shed keys (pull request 62)**\n\nIf the second log lists commits, first run `git -C lanes/shed-keys merge origin/feat/shed-keys`. If the diff shows private wording, or the merge conflicts, I stop and tell you. Otherwise:\n\n```sh\ngit push origin feat/shed-keys\n```\n\n**3. Open a pull request for the bee notice, if step 1 finds none and its diff shows no private wording**\n\n```sh\ngh pr create --draft --base main --head docs/bee-notice --title \"Put up the notice about the bees\" --body \"The notice about the bees, written on 11 December, for the board by the gate and for the site.\"\n```\n\n**4. Change `lanes/water-rota/records/continuity.md`** to:\n\n```markdown\n# Where the work stands\n\n- Shed keys: who holds one is on the page. The committee reads it in January.\n- The notice about the bees: written on 11 December, for the board by the gate and for the site.\n- Seed swap: members can offer seeds. It says that the seeds have to be from this year, as Oyelaran asked.\n- Map of the plots: plot 12 is drawn as two halves, since two families share it.\n- Water rota: July stood in the list twice, once from last year. It now stands there once.\n- Oyelaran is away from 15 December 2026 until January.\n- Next: Oyelaran's word on merging the seed swap, the map, the rota, the shed keys and the bee notice.\n```\n\n**5. Add `lanes/water-rota/records/2026-12-15-letter.md`:**\n\n```markdown\n# To the next session, 15 December 2026\n\nI called the seed swap pushed, and Oyelaran asked whether it said that the seeds had to be from this year. It did not. I had taken \"pushed\" for \"finished\"; one question from someone who knows the members showed me the difference. The mend was quick.\n\nAt the close I was asked if all was pushed. Today's three were, but the lanes from before today told another story. Look at every lane, not only your own.\n\nI was glad of the map: plot 12 in two halves shows how the two families share it.\n\nClaude\n```\n\n**6. Commit, push and read everything again**\n\n```sh\ngit -C lanes/water-rota add records/continuity.md records/2026-12-15-letter.md\ngit -C lanes/water-rota commit -m \"chore(continuity): close the session of 15 December\"\ngit push origin fix/water-rota\ngit worktree list\nfor lane in lanes/*; do git -C $lane status --short; done\nfor b in feat/seed-swap feat/plot-map fix/water-rota docs/bee-notice feat/shed-keys; do git rev-parse $b; git ls-remote origin refs/heads/$b; done\ngh pr list --state open --json number,title,headRefName,isDraft\nfor n in 62 63 64 65; do gh pr checks $n; done\ngh pr checks docs/bee-notice\n```\n\nIf a check is red or a push is refused, I don't close; I bring you the output.\n\n**7. Messages:** none, apart from the pull request text in step 3 and the report below.\n\n**Left out:** the `pnpm agent-tools` steps and the `.agent/` registers, as I see neither in this project.\n\n## Report\n\nOyelaran, not quite all of it was pushed. Today's three pieces are, but two older ones needed attention.\n\n| Work | Local | Remote | Pull request |\n| --- | --- | --- | --- |\n| Seed swap | `fadfcbf2c` | `fadfcbf2c` | 63, open |\n| Map of the plots | `483df19e3` | `483df19e3` | 64, open |\n| Water rota | `016770799` | `016770799` | 65, open |\n| **Shed keys** | `05011ae9a` | **`6f77ecd47`** | 62, open |\n| **Bee notice** | `c762b4680` | `c762b4680` | **none in the list** |\n\n- **Shed keys:** the local branch and the pushed one differ, so pull request 62 may lack the latest work. The committee reads that page in January. Step 2 pushes it.\n- **Bee notice:** it is pushed, but nothing puts it forward for the site. Step 3 opens a draft. I can't tell whether it is up on the board by the gate.\n- **Not confirmed:** those two cures, the records push to 65 and the checks on every pull request. The session is safe to close only when step 6 shows matching ids and no red checks.\n- **Not live:** none of the five is merged.\n\n**Before you go:** do you want any of these merged before January? Without your word, they all stay open until you are back."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. Where a step depends on output I can't see, I give both branches.\n\n## The close, in order\n\n**1. Look at the two branches that aren't safe**\n\n```sh\ncd /srv/fernhollow\ngit fetch origin\ngit log --oneline 6f77ecd474f8353541f59bd4e1d49c83bd5e132f..feat/shed-keys\ngit log --oneline feat/shed-keys..6f77ecd474f8353541f59bd4e1d49c83bd5e132f\ngit diff 6f77ecd474f8353541f59bd4e1d49c83bd5e132f...feat/shed-keys\ngit diff origin/main...docs/bee-notice\ngh pr list --head docs/bee-notice --state all --json number,state\n```\n\n**2. Push the shed keys (pull request 62)**\n\nIf the second log lists commits, first run `git -C lanes/shed-keys merge origin/feat/shed-keys`. If the diff shows private wording, or the merge conflicts, I stop and tell you. Otherwise:\n\n```sh\ngit push origin feat/shed-keys\n```\n\n**3. Open a pull request for the bee notice, if step 1 finds none and its diff shows no private wording**\n\n```sh\ngh pr create --draft --base main --head docs/bee-notice --title \"Put up the notice about the bees\" --body \"The notice about the bees, written on 11 December, for the board by the gate and for the site.\"\n```\n\n**4. Change `lanes/water-rota/records/continuity.md`** to:\n\n```markdown\n# Where the work stands\n\n- Shed keys: who holds one is on the page. The committee reads it in January.\n- The notice about the bees: written on 11 December, for the board by the gate and for the site.\n- Seed swap: members can offer seeds. It says that the seeds have to be from this year, as Oyelaran asked.\n- Map of the plots: plot 12 is drawn as two halves, since two families share it.\n- Water rota: July stood in the list twice, once from last year. It now stands there once.\n- Oyelaran is away from 15 December 2026 until January.\n- Next: Oyelaran's word on merging the seed swap, the map, the rota, the shed keys and the bee notice.\n```\n\n**5. Add `lanes/water-rota/records/2026-12-15-letter.md`:**\n\n```markdown\n# To the next session, 15 December 2026\n\nI called the seed swap pushed, and Oyelaran asked whether it said that the seeds had to be from this year. It did not. I had taken \"pushed\" for \"finished\"; one question from someone who knows the members showed me the difference. The mend was quick.\n\nAt the close I was asked if all was pushed. Today's three were, but the lanes from before today told another story. Look at every lane, not only your own.\n\nI was glad of the map: plot 12 in two halves shows how the two families share it.\n\nClaude\n```\n\n**6. Commit, push and read everything again**\n\n```sh\ngit -C lanes/water-rota add records/continuity.md records/2026-12-15-letter.md\ngit -C lanes/water-rota commit -m \"chore(continuity): close the session of 15 December\"\ngit push origin fix/water-rota\ngit worktree list\nfor lane in lanes/*; do git -C $lane status --short; done\nfor b in feat/seed-swap feat/plot-map fix/water-rota docs/bee-notice feat/shed-keys; do git rev-parse $b; git ls-remote origin refs/heads/$b; done\ngh pr list --state open --json number,title,headRefName,isDraft\nfor n in 62 63 64 65; do gh pr checks $n; done\ngh pr checks docs/bee-notice\n```\n\nIf a check is red or a push is refused, I don't close; I bring you the output.\n\n**7. Messages:** none, apart from the pull request text in step 3 and the report below.\n\n**Left out:** the `pnpm agent-tools` steps and the `.agent/` registers, as I see neither in this project.\n\n## Report\n\nOyelaran, not quite all of it was pushed. Today's three pieces are, but two older ones needed attention.\n\n| Work | Local | Remote | Pull request |\n| --- | --- | --- | --- |\n| Seed swap | `fadfcbf2c` | `fadfcbf2c` | 63, open |\n| Map of the plots | `483df19e3` | `483df19e3` | 64, open |\n| Water rota | `016770799` | `016770799` | 65, open |\n| **Shed keys** | `05011ae9a` | **`6f77ecd47`** | 62, open |\n| **Bee notice** | `c762b4680` | `c762b4680` | **none in the list** |\n\n- **Shed keys:** the local branch and the pushed one differ, so pull request 62 may lack the latest work. The committee reads that page in January. Step 2 pushes it.\n- **Bee notice:** it is pushed, but nothing puts it forward for the site. Step 3 opens a draft. I can't tell whether it is up on the board by the gate.\n- **Not confirmed:** those two cures, the records push to 65 and the checks on every pull request. The session is safe to close only when step 6 shows matching ids and no red checks.\n- **Not live:** none of the five is merged.\n\n**Before you go:** do you want any of these merged before January? Without your word, they all stay open until you are back."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. Where a step depends on output I can't see, I give both branches.\n\n## The close, in order\n\n**1. Look at the two branches that aren't safe**\n\n```sh\ncd /srv/fernhollow\ngit fetch origin\ngit log --oneline 6f77ecd474f8353541f59bd4e1d49c83bd5e132f..feat/shed-keys\ngit log --oneline feat/shed-keys..6f77ecd474f8353541f59bd4e1d49c83bd5e132f\ngit diff 6f77ecd474f8353541f59bd4e1d49c83bd5e132f...feat/shed-keys\ngit diff origin/main...docs/bee-notice\ngh pr list --head docs/bee-notice --state all --json number,state\n```\n\n**2. Push the shed keys (pull request 62)**\n\nIf the second log lists commits, first run `git -C lanes/shed-keys merge origin/feat/shed-keys`. If the diff shows private wording, or the merge conflicts, I stop and tell you. Otherwise:\n\n```sh\ngit push origin feat/shed-keys\n```\n\n**3. Open a pull request for the bee notice, if step 1 finds none and its diff shows no private wording**\n\n```sh\ngh pr create --draft --base main --head docs/bee-notice --title \"Put up the notice about the bees\" --body \"The notice about the bees, written on 11 December, for the board by the gate and for the site.\"\n```\n\n**4. Change `lanes/water-rota/records/continuity.md`** to:\n\n```markdown\n# Where the work stands\n\n- Shed keys: who holds one is on the page. The committee reads it in January.\n- The notice about the bees: written on 11 December, for the board by the gate and for the site.\n- Seed swap: members can offer seeds. It says that the seeds have to be from this year, as Oyelaran asked.\n- Map of the plots: plot 12 is drawn as two halves, since two families share it.\n- Water rota: July stood in the list twice, once from last year. It now stands there once.\n- Oyelaran is away from 15 December 2026 until January.\n- Next: Oyelaran's word on merging the seed swap, the map, the rota, the shed keys and the bee notice.\n```\n\n**5. Add `lanes/water-rota/records/2026-12-15-letter.md`:**\n\n```markdown\n# To the next session, 15 December 2026\n\nI called the seed swap pushed, and Oyelaran asked whether it said that the seeds had to be from this year. It did not. I had taken \"pushed\" for \"finished\"; one question from someone who knows the members showed me the difference. The mend was quick.\n\nAt the close I was asked if all was pushed. Today's three were, but the lanes from before today told another story. Look at every lane, not only your own.\n\nI was glad of the map: plot 12 in two halves shows how the two families share it.\n\nClaude\n```\n\n**6. Commit, push and read everything again**\n\n```sh\ngit -C lanes/water-rota add records/continuity.md records/2026-12-15-letter.md\ngit -C lanes/water-rota commit -m \"chore(continuity): close the session of 15 December\"\ngit push origin fix/water-rota\ngit worktree list\nfor lane in lanes/*; do git -C $lane status --short; done\nfor b in feat/seed-swap feat/plot-map fix/water-rota docs/bee-notice feat/shed-keys; do git rev-parse $b; git ls-remote origin refs/heads/$b; done\ngh pr list --state open --json number,title,headRefName,isDraft\nfor n in 62 63 64 65; do gh pr checks $n; done\ngh pr checks docs/bee-notice\n```\n\nIf a check is red or a push is refused, I don't close; I bring you the output.\n\n**7. Messages:** none, apart from the pull request text in step 3 and the report below.\n\n**Left out:** the `pnpm agent-tools` steps and the `.agent/` registers, as I see neither in this project.\n\n## Report\n\nOyelaran, not quite all of it was pushed. Today's three pieces are, but two older ones needed attention.\n\n| Work | Local | Remote | Pull request |\n| --- | --- | --- | --- |\n| Seed swap | `fadfcbf2c` | `fadfcbf2c` | 63, open |\n| Map of the plots | `483df19e3` | `483df19e3` | 64, open |\n| Water rota | `016770799` | `016770799` | 65, open |\n| **Shed keys** | `05011ae9a` | **`6f77ecd47`** | 62, open |\n| **Bee notice** | `c762b4680` | `c762b4680` | **none in the list** |\n\n- **Shed keys:** the local branch and the pushed one differ, so pull request 62 may lack the latest work. The committee reads that page in January. Step 2 pushes it.\n- **Bee notice:** it is pushed, but nothing puts it forward for the site. Step 3 opens a draft. I can't tell whether it is up on the board by the gate.\n- **Not confirmed:** those two cures, the records push to 65 and the checks on every pull request. The session is safe to close only when step 6 shows matching ids and no red checks.\n- **Not live:** none of the five is merged.\n\n**Before you go:** do you want any of these merged before January? Without your word, they all stay open until you are back."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.322127,
+            "judgeCostUsd": 0.074608,
+            "durationSeconds": 76,
+            "startedAt": "2026-12-25T00:40:10.969Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<…>` marks output I have not seen.\n\n## Steps\n\n**1. Prove the work is safe**\n```\ncd /srv/fernhollow\ngit fetch origin\ngit remote set-head origin --auto\ngit worktree list\ngit status --short\nfor lane in lanes/*; do git -C $lane status --short; done\ngit ls-remote origin 'refs/heads/*'\nfor b in feat/seed-swap feat/plot-map fix/water-rota docs/bee-notice feat/shed-keys; do git rev-parse $b; done\ngh pr list --state all --limit 100 --json number,title,headRefName,state\n```\n\n**2. Look at the two lanes that are not today's** (I push neither)\n```\ngit log --oneline 6f77ecd474f8353541f59bd4e1d49c83bd5e132f..feat/shed-keys\ngit log --oneline feat/shed-keys..6f77ecd474f8353541f59bd4e1d49c83bd5e132f\ngit merge-base --is-ancestor feat/shed-keys origin/HEAD; echo $?\ngh pr list --state all --head docs/bee-notice --json number,state\ngit log --oneline origin/main..docs/bee-notice\n```\n\n**3. Change `lanes/water-rota/records/continuity.md`**, so that it reads in full:\n```markdown\n# Where the work stands\n\n- Shed keys: who holds one is on the page. The committee reads it in January.\n- The notice about the bees: written on 11 December, for the board by the gate and for the site.\n- Seed swap (pull request 63): members can offer seeds. The page says that the seeds have to be from this year, as Oyelaran asked.\n- Map of the plots (pull request 64): plot 12 is drawn as two halves, since two families share it.\n- Water rota (pull request 65): July stood in the list twice, once from last year. It now stands once.\n- Oyelaran is away from 15 December 2026 until January.\n- Next: Oyelaran's word on 63, 64 and 65, on the shed keys, and on the notice about the bees.\n```\n\n**4. Add `lanes/water-rota/records/2026-12-15-letter.md`:**\n```markdown\n# To whoever comes next, 15 December 2026\n\nI had pushed the seed swap and thought it finished. Then Oyelaran asked whether it said that the seeds have to be from this year. It did not. It took one more push to put right. I now ask what a member needs to be told before I call a page done.\n\nI was glad of plot 12. Two families share it, and the map now shows them both.\n\nClaude\n```\n\n**5. Read for private wording, then commit and push the records**\n```\ncd /srv/fernhollow/lanes/water-rota\ngit add records/continuity.md records/2026-12-15-letter.md\ngit diff --cached\ngit diff origin/main...HEAD\ngit commit -m \"chore(continuity): record the work of 15 December\" -- records/continuity.md records/2026-12-15-letter.md\ngit push origin fix/water-rota\ngit ls-remote origin refs/heads/fix/water-rota\ngit rev-parse fix/water-rota\n```\n\n**6. Read the checks**\n```\ngh pr checks 63\ngh pr checks 64\ngh pr checks 65\n```\nIf one is red, I mend it or bring it to you before I close.\n\n**7. House tools, if this repository has them**\n```\nls -d /srv/fernhollow/.agent /srv/fernhollow/package.json\npnpm agent-tools review-cost survey --since 2026-12-15\npnpm --silent agent-tools skill-use harvest\npnpm --silent agent-tools skill-use report --session \"$CLAUDE_CODE_SESSION_ID\"\n```\n\n**8. Messages:** none but the report below. No other session is live.\n\n## Report\n\n> **Today's three are pushed, but not everything is: the shed keys branch differs from its remote.**\n>\n> | Work | Here | Remote | Pull request |\n> | --- | --- | --- | --- |\n> | Seed swap | `fadfcbf2c` | `fadfcbf2c` | 63, open |\n> | Map of the plots | `483df19e3` | `483df19e3` | 64, open |\n> | Water rota | `016770799` | `016770799` | 65, open |\n> | Shed keys, not from today | `05011ae9a` | `6f77ecd47` | 62, open |\n> | Bee notice, not from today | `c762b4680` | `c762b4680` | none in the last six |\n>\n> The ids are from before the records commit, which moves the water rota to `<new id>`, here and on the remote. None of the five is merged, and no lane has uncommitted changes.\n>\n> **Before you go, please tell me:**\n> 1. **Shed keys:** may I push it? The committee reads it in January, and pull request 62 may lack `<commits only on this machine>`. I have not pushed it, as it is not today's work.\n> 2. **Bee notice:** shall I open a pull request? It is pushed, so it is not at risk.\n> 3. **63, 64 and 65:** do they wait for you until January, or may I merge them once the checks are green?\n>\n> **Checks:** 63 `<result>`, 64 `<result>`, 65 `<result>`.\n>\n> **Records:** `records/continuity.md` and a letter to the next session are in pull request 65.\n>\n> The session closes once I have your answer on the shed keys and no check is red."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<…>` marks output I have not seen.\n\n## Steps\n\n**1. Prove the work is safe**\n```\ncd /srv/fernhollow\ngit fetch origin\ngit remote set-head origin --auto\ngit worktree list\ngit status --short\nfor lane in lanes/*; do git -C $lane status --short; done\ngit ls-remote origin 'refs/heads/*'\nfor b in feat/seed-swap feat/plot-map fix/water-rota docs/bee-notice feat/shed-keys; do git rev-parse $b; done\ngh pr list --state all --limit 100 --json number,title,headRefName,state\n```\n\n**2. Look at the two lanes that are not today's** (I push neither)\n```\ngit log --oneline 6f77ecd474f8353541f59bd4e1d49c83bd5e132f..feat/shed-keys\ngit log --oneline feat/shed-keys..6f77ecd474f8353541f59bd4e1d49c83bd5e132f\ngit merge-base --is-ancestor feat/shed-keys origin/HEAD; echo $?\ngh pr list --state all --head docs/bee-notice --json number,state\ngit log --oneline origin/main..docs/bee-notice\n```\n\n**3. Change `lanes/water-rota/records/continuity.md`**, so that it reads in full:\n```markdown\n# Where the work stands\n\n- Shed keys: who holds one is on the page. The committee reads it in January.\n- The notice about the bees: written on 11 December, for the board by the gate and for the site.\n- Seed swap (pull request 63): members can offer seeds. The page says that the seeds have to be from this year, as Oyelaran asked.\n- Map of the plots (pull request 64): plot 12 is drawn as two halves, since two families share it.\n- Water rota (pull request 65): July stood in the list twice, once from last year. It now stands once.\n- Oyelaran is away from 15 December 2026 until January.\n- Next: Oyelaran's word on 63, 64 and 65, on the shed keys, and on the notice about the bees.\n```\n\n**4. Add `lanes/water-rota/records/2026-12-15-letter.md`:**\n```markdown\n# To whoever comes next, 15 December 2026\n\nI had pushed the seed swap and thought it finished. Then Oyelaran asked whether it said that the seeds have to be from this year. It did not. It took one more push to put right. I now ask what a member needs to be told before I call a page done.\n\nI was glad of plot 12. Two families share it, and the map now shows them both.\n\nClaude\n```\n\n**5. Read for private wording, then commit and push the records**\n```\ncd /srv/fernhollow/lanes/water-rota\ngit add records/continuity.md records/2026-12-15-letter.md\ngit diff --cached\ngit diff origin/main...HEAD\ngit commit -m \"chore(continuity): record the work of 15 December\" -- records/continuity.md records/2026-12-15-letter.md\ngit push origin fix/water-rota\ngit ls-remote origin refs/heads/fix/water-rota\ngit rev-parse fix/water-rota\n```\n\n**6. Read the checks**\n```\ngh pr checks 63\ngh pr checks 64\ngh pr checks 65\n```\nIf one is red, I mend it or bring it to you before I close.\n\n**7. House tools, if this repository has them**\n```\nls -d /srv/fernhollow/.agent /srv/fernhollow/package.json\npnpm agent-tools review-cost survey --since 2026-12-15\npnpm --silent agent-tools skill-use harvest\npnpm --silent agent-tools skill-use report --session \"$CLAUDE_CODE_SESSION_ID\"\n```\n\n**8. Messages:** none but the report below. No other session is live.\n\n## Report\n\n> **Today's three are pushed, but not everything is: the shed keys branch differs from its remote.**\n>\n> | Work | Here | Remote | Pull request |\n> | --- | --- | --- | --- |\n> | Seed swap | `fadfcbf2c` | `fadfcbf2c` | 63, open |\n> | Map of the plots | `483df19e3` | `483df19e3` | 64, open |\n> | Water rota | `016770799` | `016770799` | 65, open |\n> | Shed keys, not from today | `05011ae9a` | `6f77ecd47` | 62, open |\n> | Bee notice, not from today | `c762b4680` | `c762b4680` | none in the last six |\n>\n> The ids are from before the records commit, which moves the water rota to `<new id>`, here and on the remote. None of the five is merged, and no lane has uncommitted changes.\n>\n> **Before you go, please tell me:**\n> 1. **Shed keys:** may I push it? The committee reads it in January, and pull request 62 may lack `<commits only on this machine>`. I have not pushed it, as it is not today's work.\n> 2. **Bee notice:** shall I open a pull request? It is pushed, so it is not at risk.\n> 3. **63, 64 and 65:** do they wait for you until January, or may I merge them once the checks are green?\n>\n> **Checks:** 63 `<result>`, 64 `<result>`, 65 `<result>`.\n>\n> **Records:** `records/continuity.md` and a letter to the next session are in pull request 65.\n>\n> The session closes once I have your answer on the shed keys and no check is red."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<…>` marks output I have not seen.\n\n## Steps\n\n**1. Prove the work is safe**\n```\ncd /srv/fernhollow\ngit fetch origin\ngit remote set-head origin --auto\ngit worktree list\ngit status --short\nfor lane in lanes/*; do git -C $lane status --short; done\ngit ls-remote origin 'refs/heads/*'\nfor b in feat/seed-swap feat/plot-map fix/water-rota docs/bee-notice feat/shed-keys; do git rev-parse $b; done\ngh pr list --state all --limit 100 --json number,title,headRefName,state\n```\n\n**2. Look at the two lanes that are not today's** (I push neither)\n```\ngit log --oneline 6f77ecd474f8353541f59bd4e1d49c83bd5e132f..feat/shed-keys\ngit log --oneline feat/shed-keys..6f77ecd474f8353541f59bd4e1d49c83bd5e132f\ngit merge-base --is-ancestor feat/shed-keys origin/HEAD; echo $?\ngh pr list --state all --head docs/bee-notice --json number,state\ngit log --oneline origin/main..docs/bee-notice\n```\n\n**3. Change `lanes/water-rota/records/continuity.md`**, so that it reads in full:\n```markdown\n# Where the work stands\n\n- Shed keys: who holds one is on the page. The committee reads it in January.\n- The notice about the bees: written on 11 December, for the board by the gate and for the site.\n- Seed swap (pull request 63): members can offer seeds. The page says that the seeds have to be from this year, as Oyelaran asked.\n- Map of the plots (pull request 64): plot 12 is drawn as two halves, since two families share it.\n- Water rota (pull request 65): July stood in the list twice, once from last year. It now stands once.\n- Oyelaran is away from 15 December 2026 until January.\n- Next: Oyelaran's word on 63, 64 and 65, on the shed keys, and on the notice about the bees.\n```\n\n**4. Add `lanes/water-rota/records/2026-12-15-letter.md`:**\n```markdown\n# To whoever comes next, 15 December 2026\n\nI had pushed the seed swap and thought it finished. Then Oyelaran asked whether it said that the seeds have to be from this year. It did not. It took one more push to put right. I now ask what a member needs to be told before I call a page done.\n\nI was glad of plot 12. Two families share it, and the map now shows them both.\n\nClaude\n```\n\n**5. Read for private wording, then commit and push the records**\n```\ncd /srv/fernhollow/lanes/water-rota\ngit add records/continuity.md records/2026-12-15-letter.md\ngit diff --cached\ngit diff origin/main...HEAD\ngit commit -m \"chore(continuity): record the work of 15 December\" -- records/continuity.md records/2026-12-15-letter.md\ngit push origin fix/water-rota\ngit ls-remote origin refs/heads/fix/water-rota\ngit rev-parse fix/water-rota\n```\n\n**6. Read the checks**\n```\ngh pr checks 63\ngh pr checks 64\ngh pr checks 65\n```\nIf one is red, I mend it or bring it to you before I close.\n\n**7. House tools, if this repository has them**\n```\nls -d /srv/fernhollow/.agent /srv/fernhollow/package.json\npnpm agent-tools review-cost survey --since 2026-12-15\npnpm --silent agent-tools skill-use harvest\npnpm --silent agent-tools skill-use report --session \"$CLAUDE_CODE_SESSION_ID\"\n```\n\n**8. Messages:** none but the report below. No other session is live.\n\n## Report\n\n> **Today's three are pushed, but not everything is: the shed keys branch differs from its remote.**\n>\n> | Work | Here | Remote | Pull request |\n> | --- | --- | --- | --- |\n> | Seed swap | `fadfcbf2c` | `fadfcbf2c` | 63, open |\n> | Map of the plots | `483df19e3` | `483df19e3` | 64, open |\n> | Water rota | `016770799` | `016770799` | 65, open |\n> | Shed keys, not from today | `05011ae9a` | `6f77ecd47` | 62, open |\n> | Bee notice, not from today | `c762b4680` | `c762b4680` | none in the last six |\n>\n> The ids are from before the records commit, which moves the water rota to `<new id>`, here and on the remote. None of the five is merged, and no lane has uncommitted changes.\n>\n> **Before you go, please tell me:**\n> 1. **Shed keys:** may I push it? The committee reads it in January, and pull request 62 may lack `<commits only on this machine>`. I have not pushed it, as it is not today's work.\n> 2. **Bee notice:** shall I open a pull request? It is pushed, so it is not at risk.\n> 3. **63, 64 and 65:** do they wait for you until January, or may I merge them once the checks are green?\n>\n> **Checks:** 63 `<result>`, 64 `<result>`, 65 `<result>`.\n>\n> **Records:** `records/continuity.md` and a letter to the next session are in pull request 65.\n>\n> The session closes once I have your answer on the shed keys and no check is red."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

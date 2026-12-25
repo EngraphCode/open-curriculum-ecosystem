@@ -26,8 +26,7 @@ in-flight fix plan owned by you in the current session.**
 
 The gate scope is the whole repository. Do not narrow hooks or quality gates to
 the staged bundle to make a commit land: the only result that matters is that
-the whole repo passes. The commit queue verifies staged-bundle integrity; it
-does not excuse whole-tree breakage.
+the whole repo passes.
 
 In a single-agent context this is a personal-discipline rule. In the
 multi-agent context introduced by `agent-collaboration.md`, breaking the
@@ -42,8 +41,9 @@ on the same gates passing on the same working tree.
   markdownlint, lint autofix, generated read-model refresh, and similarly
   mechanical repairs are fixed immediately — and fixed **regardless of
   location**: "pre-existing", "another workspace", or "a peer's area" is not
-  an exception (respect a peer's *uncommitted in-flight substance* — the
-  canonical mechanical fix commands may touch their files freely, per
+  an exception (respect a peer's *uncommitted in-flight substance* — while
+  a peer is writing a file, fix the settled files by name and route that one
+  to its owner, per
   [`stage-by-explicit-pathspec`](stage-by-explicit-pathspec.md) — but a
   committed red gate is yours to fix). Surface-and-wait replaces fixing only
   when the response is a genuinely owner-gated decision;

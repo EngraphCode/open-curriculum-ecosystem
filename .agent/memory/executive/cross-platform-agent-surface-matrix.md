@@ -85,7 +85,9 @@ the tool call (exit 2), while a not-built artefact fails open (exit 0) with a
 logged warning, shown to the person and given to the agent, so a fresh checkout
 is not bricked — well within the per-tool-call hook timeout. Each of the three registrations carries
 `"onFailure": "block"`, so a guard that cannot start or times out blocks the
-tool call too. The same file registers a never-blocking
+tool call too. The content guard also refuses a subagent's Edit or Write of a
+protected file (`protected_files` in the policy), told by the `agent_id` that Claude
+Code gives. The same file registers a never-blocking
 `PreCompact` observer (`agent-tools`' `claude-pre-compact-observe-hook`, through
 the `.claude/hooks/_lib/log-hook-errors.sh` wrapper, from the prebuilt `dist`
 artefact). It is an

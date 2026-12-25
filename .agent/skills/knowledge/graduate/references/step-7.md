@@ -1,105 +1,96 @@
 # Graduate: step 7, graduating settled content
 
-Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 7, before any entry is graduated, deferred or left distilled: 7a the ADR and PDR scan, 7b the outcomes, 7b.1 the open-questions register; and before a rule or skill is written or amended.
+Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 7, before any entry is graduated, deferred or
+left distilled: 7a the ADR and PDR scan, 7b the outcomes, 7b.1 the open-questions register; and before a rule is
+amended, or a skill is written or amended.
 
-7. **Graduate settled content.** This is the "enforce" edge of the knowledge loop (ADR-131 §Interaction Points, ADR-150 §Decision §5 — capture → distil → **graduate → enforce**). Treat it as a structural step, not a pass-through.
+7. **Graduate settled content.** This is the enforce edge of the loop (ADR-131, ADR-150), and the point of the pass.
 
-   **Graduating a learned lesson into its doctrine home is non-deferrable — it is the point of the pass.** Learning from a captured note (a Director brief's standing lessons, a session's distilled entry, a curator-pass finding) and writing it into its permanent home (rule / PDR / ADR / skill / role template / check / code / governance doc) IS consolidation; "owner-routed", "owner-gated", or "deferred to a future/synthesis session" is valid *only* for a genuinely owner-constitutive **decision** (a verdict, a product-scope call) — never for the **homing** of an already-settled lesson. Do not let an adjacent owner-gated decision's gating bleed onto a graduation: the model *verdict* may be owner-routed while the *craft lessons* graduate now. The one legitimate graduation-time deferral is **collision avoidance** — when the home is owned by an *active mid-flight thread* (see 7b), defer to that thread rather than author a colliding standalone artefact; a stable doctrine surface (a PDR, a governance doc) is never "mid-flight", so that exemption does not license parking a homing there. Deferring a homing as "owner-routed" when the home is a stable surface is the deferral-dressed-as-deference failure (`patterns/legitimate-principle-as-avoidance-cover.md`).
+   **Homing a settled lesson is never deferred.** "Owner-routed", "owner-gated" and "for a later session" are valid only
+   for a **decision** that is the owner's to make (a verdict, a product scope), never for writing down a lesson that is
+   already settled. Where one note holds both, the decision waits and the lesson goes home now. The one exception is a
+   home that an **active thread is changing right now**: defer to that thread, and search the plans as well as the
+   register for it before you write a separate artefact. A stable surface, such as a PDR or a governance doc, is never
+   "mid-flight".
 
-   **Graduation is where a note's local facts are taken out.** A note is written from one checkout, by one seat, and carries what is true there: which bot pushes, or that there is one; which credential; which named model a subscription offers; what a remote or a branch is called. A tracked rule, skill, prompt, plan or reference page states what is true of every checkout of the repository (`principles.md` §Any User, Any Machine), so the home names the role and the route ("the route this checkout's identity configuration names: a bot where one is configured, otherwise the operator's own identity"; "the default branch"; "the most capable model available"), and the instance fact goes to untracked per-checkout configuration or the operator profile. The test: would the sentence be true, and useful, for someone who cloned the repository into another organisation with no bot and other tools? A dated record of what happened in one checkout (a field-notes line, a thread record, a dated tool fact) is not guidance and is left as written. The same step separates voices: a per-user memory entry holds the owner's words and a seat's reading of them side by side, each marked, and a rule or skill carries no such marks. The home carries the owner's words as the owner's, carries a seat's reading as a reading or not at all, and says so when the words were given in another repository.
+   **Take the local facts out.** A note says what is true of one checkout: which bot pushes, which credential, which
+   model, what a branch is called. A tracked page says what is true of every checkout (`principles.md` §Any User, Any
+   Machine).
+   - Name the role and the route: "the default branch", "the most capable model available". The local fact goes to
+     untracked configuration or the operator profile.
+   - Test: is the sentence true and useful for somebody who cloned the repository into another organisation, with no bot
+     and other tools?
+   - A dated record of what happened in one checkout is no guidance, and stays as written.
+   - The home gives the owner's words as the owner's, and a seat's reading as a reading or not at all. It says so when
+     the words were given in another repository. A home says no more than its sources, taken together, support.
 
-   **Inputs to the graduation scan**:
+   **Inputs:**
+   - `.agent/memory/active/distilled.md` and `.agent/memory/active/field-notes.md`.
+   - [`pending-graduations.md`](../../../../memory/operational/pending-graduations.md). Items `due` or `overdue` come
+     first; for a `pending` one, see whether its trigger has fired. One that has lingered is `overdue`. **Every item is
+     decided in the pass:** graduated, rejected, or confirmed a duplicate. The landed artefact and the commit record it.
+   - [`open-questions.md`](../../../../memory/operational/open-questions.md), at 7b.1. These are no candidates for
+     graduation.
 
-   - `.agent/memory/active/distilled.md` — refined cross-session entries from prior field-notes rotations.
-   - `.agent/memory/active/field-notes.md` — recent surprises and candidate tags.
-   - **[`.agent/memory/operational/pending-graduations.md`](../../../../memory/operational/pending-graduations.md) (the pending-graduations register)** — the structured list of captured candidates with per-item `captured`, `source`, `target`, `trigger`, `size` and `status`. Items with `status: due` or `status: overdue` are the primary graduation candidates for this pass. Items with `status: pending` are reviewed to see whether their trigger condition has fired since last consolidation. The empty buffer is the target, so any item that has lingered is `overdue`, and every item is **decided in the pass** — graduate it, reject it, or confirm it duplicate. The disposition is recorded by the landed artefact and the commit, not a ledger; the decision-debt count metric (ADR-144) reports the live count and gates nothing. The register was split out from `repo-continuity.md § Deep consolidation status` on 2026-04-30; older references to that location route here.
-   - **[`.agent/memory/operational/open-questions.md`](../../../../memory/operational/open-questions.md) (the open-questions register)** — the structured list of non-urgent unresolved decision-shapes with `Q-NNN` identity, context, deferral reason, suggested resolution path, status, and links. Open entries are not graduation candidates by default; they are consolidation-time questions to answer, surface to owner, withdraw, or leave open with deferral-honesty.
+   **7a. Scan for ADR-shaped and PDR-shaped doctrine,** before 7b. Ask of every `distilled.md` entry and recent field
+   note:
 
-   **7a. Scan for ADR-shaped and PDR-shaped doctrine** (do this *before* applying the three outcomes below). Walk every entry in `distilled.md` and every recent field-notes surprise and ask two questions:
+   | | ADR | PDR |
+   | --- | --- | --- |
+   | It names | An architectural constraint, trade-off or boundary | A decision about how the Practice itself works |
+   | Who would derive it again without a record | The next contributor to this repo | The next repo that takes the Practice Core (PDR-019) |
+   | It has no home yet in | An ADR, governance doc or README | A PDR or the trinity |
 
-   **Is this ADR-shaped?** An entry is ADR-shaped when:
+   Either must also be **settled**: validated by implementation, or by surviving one later session uncorrected, or by an
+   owner correction. Any one is enough, and a first instance is not held back for a second. Governance shaped like a
+   pattern is a PDR with `pdr_kind: pattern` (PDR-007).
 
-   - It names an **architectural constraint, trade-off, or boundary** (not just an operational convention);
-   - It is **settled**: validated by implementation, by surviving at least one later session uncorrected, or by an owner correction ([`pending-graduations.md`](../../../../memory/operational/pending-graduations.md) §What belongs here). Any one of the three is enough, and a first instance is not held back for a second ([`distilled.md`](../../../../memory/active/distilled.md));
-   - It has **no existing governance home** (no ADR, no host reference or governance doc, no README section that already covers it);
-   - It shapes **this repo's product architecture** (the next contributor in this repo would re-derive this decision without an ADR).
+   Give the user two numbered lists, ADR and PDR candidates, with one line of justification each; where there is none,
+   say so. **Never leave such doctrine unpromoted in silence.**
+   - **PDRs, in a dedicated pass:** the seat that [step 8](step-8.md), item 3, names writes them on best effort. The
+     list is for the owner to read, and no approval gate (PDR-104).
+   - **ADRs, and everything in any other pass:** the user decides which to promote, which to send elsewhere, and which
+     to leave.
 
-   **Is this PDR-shaped?** An entry is PDR-shaped when:
+   **7b. Graduate each distilled entry.** Is it stable (not contradicted by recent work)? Has it a natural home?
+   - **Both:** write the home first, then remove the entry. Before the passage lands, read it against the home's other
+     sections and against every rule it cites, for a contradiction.
+   - **Stable, and no home found:** this is a finding. Classify it again, or make the missing home. It does not stay in
+     `distilled.md`.
+   - **Not yet stable:** leave it for further validation.
 
-   - It names a **decision about how the Practice itself operates** (review discipline, planning discipline, knowledge-loop discipline, reviewer authority, consolidation discipline, agent infrastructure, cross-platform architecture, etc.) — substance about the Practice as a system, not about a specific repo's product;
-   - It is **settled**, in the same sense;
-   - It has **no existing Practice-governance home** (no PDR in `.agent/practice-core/decision-records/`, no section in the trinity that already covers it);
-   - It would be **re-derived across repos** in the Practice network if not recorded. The adopter scope test: ADR adopter = next contributor in this repo; PDR adopter = next Practice-bearing repo that hydrates the Core. Decisions that would be re-derived across repos are PDRs; decisions re-derived within this repo are ADRs. See PDR-019 for the full reusability test.
+   "Stable and useful enough to place" is the bar. Pressure on the target file never defers a graduation. The homes are
+   in [`ephemeral-to-permanent-homing.md`](../../../../memory/operational/ephemeral-to-permanent-homing.md). Where that
+   table names a rule file, it means a rule that already stands. Beside them:
+   - tooling goes to `docs/engineering/build-system.md` or its equivalent;
+   - a principle of the Practice itself goes to a PDR, or to `practice.md` §Meta-Principles when it is intrinsic to the
+     Practice's structure;
+   - a recurring named idea goes in as a `candidate` or `working` concept node (ADR-221, PDR-134), and the curator role
+     keeps the scheme.
 
-   Pattern-shaped governance (e.g. reviewer dispatch patterns, review-discipline patterns) takes the PDR shape with `pdr_kind: pattern` frontmatter, not a memory/patterns entry. See PDR-007.
+   When a home is in doubt, run the homing questions of PDR-134.
 
-   Surface ADR candidates and PDR candidates explicitly to the user as two separate numbered lists, with a one-line justification each. In a dedicated pass, the seat that [step 8](step-8.md), item 3, names then writes the PDRs on best effort: the list is for the owner to read, not an approval gate ([PDR-104](../../../../practice-core/decision-records/PDR-104-best-effort-doctrine-authoring-in-consolidation.md)). For ADRs, and in any other pass, the user decides which to promote, which to send to other governance surfaces, and which to leave distilled for further validation. **Do not silently leave ADR- or PDR-shaped doctrine unpromoted** — that is the enforce-edge failure mode ADR-131 §Self-Referential Property warns about. If nothing qualifies in a given category, say so and move on.
+   **The directives, the rules and the Practice Core, its PDRs included, are edited only by the seat that [step
+   8](step-8.md), item 3, names.** Read that item before you touch one, and for how any other seat hands the lesson
+   over. A structural change of the Core needs the user's approval.
 
-   **7b. Apply graduation to each distilled entry.** For each entry, apply two criteria:
+   **7b.1. Drain the open-questions register.** For every entry whose `Status` begins with `open`:
+   - **answered:** a durable artefact or repo evidence settles it. Write the answer into its permanent home if it is not
+     there, verify it there, then remove the entry.
+   - **withdrawn:** overtaken by events. Remove it, with a one-line reason in the commit message.
+   - **open:** only while a named constraint prevents an answer, recorded with deferral-honesty.
 
-   a. **Stable?** — not contradicted by recent work.
-   b. **Natural home?** — an existing permanent doc (ADR, governance doc, README, TSDoc) where it belongs.
+   **In a dedicated pass the register goes to zero** (the owner's directive). Every entry is answered, withdrawn,
+   re-homed into the artefact that owns it, or **explicitly kept open by the user, live, in this pass**. An agent's own
+   `open` does not do, and neither does a recorded `keep-open granted by user, <date>`: that is a claim to check with
+   the owner again, never standing authority. Ask with `AskUserQuestion`. A question that will live long is better
+   re-homed (a plan, a PDR's open questions, a thread record).
 
-   A fired trigger is not "graduate standalone now". When a pending-graduation's
-   trigger fires, the next check is WHERE its permanent home lives. If that home
-   (an ADR, contract, doc section) is owned by an active mid-flight thread,
-   authoring a standalone artefact collides and duplicates — defer to the owning
-   thread, and survey the plan estate (not just the register) before authoring.
+   Make no pending-graduations entry of a question unless it has become a candidate doctrine, ADR or PDR. Where both
+   surfaces matter, cross-link.
 
-   Three outcomes:
-
-   - **Both met** — create the permanent doc entry first, then remove from `distilled.md`.
-     Read the new passage against the home's other sections and against every rule it
-     cites before it lands: two slices of 2026-10-02 drew nine review findings, each a
-     contradiction between an added passage and a contract the same file or a cited rule
-     already stated. Prediction: a graduation pull request draws no such finding;
-     falsifier: one on a graduation pull request whose passages were read this way.
-   - **Stable, no home found** — a finding: either the substance was classified wrongly, and it is classified again, or its home is missing, and the home is made (`.agent/memory/operational/ephemeral-to-permanent-homing.md`). It does not stay in distilled.md.
-   - **Not yet stable** — leave in distilled.md for further validation.
-
-   Always graduate useful understanding — fitness pressure on the target doc is handled in step 9 via the three-zone scale, never by deferring graduation. The barrier is "stable and useful enough to place," not "no longer agent-operational." Common destinations (the directives, the rules and the Practice Core, its PDRs included, are edited only by the seat that [step 8](step-8.md), item 3, names; that item also says how any other seat hands such a lesson over):
-
-   - **Rules / principles** codified in `.agent/directives/principles.md`.
-   - **Host-repo architectural decisions** → ADRs in the host's decision-record directory.
-   - **Practice-governance decisions** → PDRs in `.agent/practice-core/decision-records/` (portable; travels with Core). Pattern-shaped governance uses `pdr_kind: pattern` frontmatter.
-   - **General abstract engineering patterns** (ecosystem-agnostic, synthesised from ≥2 instances) → PDRs in `.agent/practice-core/decision-records/` with `pdr_kind: pattern` (portable; travels with Core; authored fresh via synthesis — existing instances stay in `memory/active/patterns/`).
-   - **Specific engineering lessons** (ecosystem-grounded) → the skill, role template, check or code that is open when it matters; `.agent/memory/active/patterns/` is closed to new patterns.
-   - **Tooling documentation** → `docs/engineering/build-system.md` or equivalent.
-   - **Workspace-specific gotchas** → workspace READMEs.
-   - **Meta-principles about the Practice itself** → a dedicated PDR in `.agent/practice-core/decision-records/` (portable governance), or `practice.md` §Meta-Principles when intrinsic to the Practice's structure.
-
-   Practice Core structural changes (new sections, reorganisation, new artefact types, new Core directories) are rare but valid — they require user approval and are typically captured as PDRs against the Core contract. This **closes the loop** on the knowledge gained from sessions.
-
-   **7b.1. Drain the open-questions register.** Walk every entry in
-   [`.agent/memory/operational/open-questions.md`](../../../../memory/operational/open-questions.md)
-   whose `Status` begins with `open`. For each entry, choose one outcome:
-
-   - **answered** — a clear answer has emerged from repo evidence,
-     comments, a landed plan, an ADR, a PDR, or another durable artefact; write it
-     into its permanent home if it is not there yet, verify it there, then remove
-     the entry.
-   - **withdrawn** — the question has been overtaken by events or no longer
-     applies; remove the entry, with a one-line reason in the commit message.
-   - **open** — only when a named constraint still prevents resolution; record
-     deferral-honesty evidence and falsifiability in the entry or closeout.
-
-   **In a DEDICATED consolidation, drive this register to zero exactly as
-   pending-graduations is driven** (owner directive 2026-06-28). Every entry must be
-   *decided* this pass — answered, withdrawn, re-homed into its owning artefact, or
-   **explicitly kept open by the user, LIVE, in this pass**. `open` as an agent default
-   ("deferral-honesty") does NOT satisfy a dedicated pass, and neither does a recorded
-   `keep-open granted by user, <date>` note from a prior session — a recorded grant is
-   a claim to re-verify with the owner, never standing authority
-   (`precedence-is-not-approval`; owner correction 2026-07-02 after two recorded grants
-   were found not to carry the owner's agreement). Keep-open is a USER-ONLY grant,
-   surfaced via `AskUserQuestion`, consumed by the pass it is given in. For genuinely
-   long-lived questions, prefer re-homing into the owning artefact (a plan, a PDR's
-   open-questions section, a thread record) over holding them here under a grant.
-   (Outside a dedicated pass, the lighter answer/withdraw/leave-open disposition above
-   applies.)
-
-   Do not convert open questions into pending-graduations entries unless the
-   question has become a candidate doctrine, ADR, or PDR. When both
-   surfaces are relevant, cross-link rather than duplicate.
-
-   **Every new or amended rule in `.agent/rules/`** MUST cite the ADR(s) AND/OR PDR(s) it operationalises at the top of the file. Every new or amended skill in `.agent/skills/`** SHOULD cite its establishing ADR(s) and/or PDR(s). A surface that cannot name its source decision cannot evolve with it. Before a rule against a habit is written, search the tools and scripts that act for agents for the same habit, and mend them in the same change. Rules operationalising Practice-governance substance (review discipline, planning discipline, etc.) cite the relevant PDR — they do not need to cite a host ADR if the substance lives only as Practice governance.
+   **Rules and skills.** No new rule is written. Before you write or amend a skill, read and apply
+   [`author-skills`](../../../lever-authoring/author-skills/SKILL-CANONICAL.md). Every amended rule MUST cite, at its
+   top, the ADRs or PDRs it carries out; a rule on Practice governance needs only the PDR. A new or amended skill SHOULD
+   cite its own. Before you write guidance against a habit, search the tools and scripts that act for agents for the
+   same habit, and mend them in the same change.

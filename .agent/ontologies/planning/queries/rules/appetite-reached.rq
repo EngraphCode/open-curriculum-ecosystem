@@ -27,7 +27,7 @@ WHERE {
         ?plan a plan:DeliveryPlan ;
           plan:serves ?subject ;
           plan:state ?ended .
-        FILTER(?ended IN (plan:done, plan:abandoned))
+        FILTER(?ended IN (plan:done, plan:stopped))
         OPTIONAL {
           ?plan plan:title ?title .
           FILTER(!isBlank(?title))
@@ -49,7 +49,7 @@ WHERE {
   BIND(sh:Warning AS ?severity)
   BIND(CONCAT(
     "The appetite of this strategic plan, ", STR(?appetite), ", is reached: ", STR(?count),
-    " of its delivery plans are done or abandoned (", ?names,
-    "), and at least one of its `criteria` still has `accepted: false`. Close the strategic plan with `state: closed`, and put what is still wanted in a new one."
+    " of its delivery plans are done or stopped (", ?names,
+    "), and at least one of its `criteria` still has `accepted: false`. First say what the whole plan is for, what it has taken, and whether it is still worth it. Then close it, and put only what is still wanted in new ones."
   ) AS ?message)
 }

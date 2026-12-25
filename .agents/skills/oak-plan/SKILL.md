@@ -1,6 +1,6 @@
 ---
 name: oak-plan
-description: "Author a plan node in the plan estate: strategic, delivery or runbook, born as a sketch and valid against the plan-node schema. Use when work needs sequencing before it starts, or a plan needs revising. Not for usefulness (user-value)."
+description: "Write a valid plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs a plan, or a plan or planning rule is revised, split or closed. Not for usefulness (user-value)."
 ---
 
 <!-- Generated from `.agent/skills/planning/plan/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -9,233 +9,130 @@ description: "Author a plan node in the plan estate: strategic, delivery or runb
 
 ## Applicability
 
-Create a plan node aligned with the foundation documents, the planning
-discipline in
-[PDR-018](../../../.agent/practice-core/decision-records/PDR-018-planning-discipline.md),
-and the plan-node estate.
-The machine-enforced contract of a `*.plan.md` node is the
-[plan-node schema](../../../.agent/plans/plan-node-schema.md); the estate validator
-runs at the push hook and in CI. A plan under `.agent/plans/tiers/` is governed
-by the shapes and rule queries in `.agent/ontologies/planning/`.
+- **Use when**: work, a repair included, needs a plan before it starts; or a plan is changed, made live, full or ended.
+- **Not for**: what a thing is good for, and to whom (`user-value`); what a thing must do or can promise (`specification`); tickets (`ticket-management`).
+- **Right looks like**: a new file that truly serves its parent or restores something, and from which a stranger to it can start; a changed plan that nowhere says the old thing; an ended plan that says how; or no file, and the reason told.
+- **Wrong looks like**: an initiative invented so that a job can have a file; a choice of design left to whoever builds.
 
-A plan goes where the plan it serves is: under `tiers/` if that is there, else as
-a `*.plan.md` node. A vision, an initiative, and a plan that `restores` something
-go under `tiers/`. A work plan serves only a delivery plan under `tiers/`: a
-`*.plan.md` delivery node has none, and lists any slices of its work in its own
-body, as Todos.
+## Goal
 
-Before you write in another repository, read its own rules, in its `AGENTS.md` or
-`CLAUDE.md`: they decide whether you may, and how. Where they do not let you,
-write nothing there. To write or change a plan under `tiers/`:
+The plan is committed where it belongs, its check finds no error in it, and the agent who takes it up can work from it alone.
 
-1. For a new plan, copy its tier's template from `assets/`, the folder beside this
-   file, into the tier's folder, and fill it in. The
-   [table of tiers](../../../.agent/skills/planning/plan/references/planning-ontology.md#tiers) gives the folder and the
-   size, and [Writing a plan's file](../../../.agent/skills/planning/plan/references/planning-ontology.md#writing-a-plans-file)
-   the name. In the front matter, links go by `id`, never by file name; in the text, by an
-   ordinary link. A closed plan stays where it is.
+These hold while the work runs. "The owner" is the human engineer whom the work is for.
 
-   **A work plan gets its file only when each thing that it waits for can be named
-   by an edge**, as [Links](../../../.agent/skills/planning/plan/references/planning-ontology.md#links) says.
+- **Work under a plan in `tiers/` starts only when that plan, or one that it serves in turn, has `agreed`,** or when it is upkeep of a thing in use. An agreed initiative is not enough for a new strategic plan.
+- **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, or has ratified the strategic node that names it and leaves its writing to the Implementer, where that node or the design it serves fixes the mechanism.
+- **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate. The owner is told.
+- **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met.
+- **Upkeep goes to the owner** when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
+- **Whoever runs the work keeps its limits:** four agents at once, and two fixes and reruns. A mend that ends harm to people never waits for the count.
 
-   A new work plan that `serves` a delivery plan takes that plan's file name and
-   the next free `number` in it, such as `library-hours-2-03.md`. Add its `id`
-   there: in `stages`, to the stage it is built in; in `pull_requests`, to the one
-   it is built in, or to a new entry of its own. A delivery plan of one stage that
-   lists more than one work plan, and no other, also has `midpoint`: the `id` of
-   the listed work plan whose end is the middle of the work. Choose it again when
-   you add one. Where the delivery plan already has twelve work plans, counting
-   those closed and those that take its slot, add none: stop, and tell the
-   Coordinator who runs it.
-2. Before each commit that changes a plan, stage every change under that
-   repository's `.agent/plans/tiers/`. Then run `pnpm agent-tools:plans` in this
-   checkout: it checks this repository's plans and prints what is ready. To check
-   those of another in their place, give `--root <repository>=<whole path>`: its
-   bare name, with no owner, and the path of its `tiers` folder, not of its root,
-   such as `--root seed-library=/work/seed-library/.agent/plans/tiers`. It needs
-   `pnpm agent-tools:build` first, and again after a pull. Mend each error, and
-   read the warnings.
+## Before You Start
 
-**Before choosing a tier, read the
-[planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md) whole.** An author whose
-tier is given reads of it that tier's part, the limits, "Links" and "Writing a
-plan's file".
+- **Is anybody being harmed now?** Ending that comes before any plan. Whoever must approve a change to the live thing still does.
+- **New to the framework, or about to run the work under a plan?** Read [the planning ontology's page](../../../.agent/skills/planning/plan/references/planning-ontology.md): its first part for the one, its limits for the other.
+- **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they decide whether you may write there, and how.
+- **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan that work like any other, and make the change by [its own page](../../../.agent/skills/planning/plan/references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word.
 
-## Where the rest is
+## Workflow
 
-Read the file for the point you are at, in full, before acting.
+### 1. Look for what is settled already
 
-| Read | When |
-| --- | --- |
-| [`references/design-gate.md`](../../../.agent/skills/planning/plan/references/design-gate.md) | Before putting a question or options to the owner (Before Writing, steps 1 and 5), and when "plan X" spans altitudes. Also before rewriting a plan stack that has drifted from the implementation |
-| [`references/frontmatter.md`](../../../.agent/skills/planning/plan/references/frontmatter.md) | For a `*.plan.md` node only: when filling its frontmatter, or listing its delivery plans. Also when it awaits a decision from the owner |
-| [`references/node-body.md`](../../../.agent/skills/planning/plan/references/node-body.md) | For a `*.plan.md` node only: before writing or revising its body. Also when slicing its work at pickup, and when a fresh session is to implement it |
-| [`references/data-pages-rulings.md`](../../../.agent/skills/planning/plan/references/data-pages-rulings.md) | When the deliverable is data; when the plan amends a permanent page or a criterion names one; when an owner ruling or a boundary move lands on a node already authored |
-| [`references/vendor-shape.md`](../../../.agent/skills/planning/plan/references/vendor-shape.md) | Before committing a plan that integrates with a vendor. Also when an ADR names commands or argv shapes, and when a third signal fires against the solution's shape |
-| [`references/ledger-runbook.md`](../../../.agent/skills/planning/plan/references/ledger-runbook.md) | When the plan's input is "apply all of X". Also when a runbook step changes a live setting, when a procedure touches shared state, and when executing a plan written earlier |
-| [`references/readiness.md`](../../../.agent/skills/planning/plan/references/readiness.md) | Before presenting a plan for ratification: reviewers, the stamp, and each criterion read against the directives. Also before stating or revising an estimate, when two outputs must be the same bytes, and when a ruling widens a ratified scope |
-| [`references/completion.md`](../../../.agent/skills/planning/plan/references/completion.md) | Before claiming a plan complete, and before archiving, superseding or closing one; when a family of plans tests a boundary |
+**A repair, an advisory or maintenance goes by [the page on upkeep](../../../.agent/skills/planning/plan/references/upkeep.md) first.**
 
-## Before Writing
+**For a work plan under a given delivery plan, or a job card under a given work plan,** read what that plan links to, and no more. Where a fact that the work needs is not there, look for it as below, the record of the owner's answers first, before you ask. Then go to step 2. For all other work:
 
-When use value, needs, capabilities, journeys or delivery boundaries still
-need defining, define them with a use-value pass (the `user-value` skill,
-where the estate carries it) before treating those inputs as settled. That
-pass owns their structure and traceability; this skill owns implementation
-planning. Use it for local engineering contracts when their consumer,
-usefulness or wider contribution is unresolved.
+1. Search the plans, ended ones too, the decision records, the skills, the rules and the record of the owner's answers for the plan's central noun, not for your own words for the idea. **If the thing is there already, was declined, or stopped and what would reopen it has not happened, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
+2. For a vision, an initiative or a strategic plan, and for any request that names a solution ("we need X"), first write down the gap, whom it harms, why you think it happens, and what success looks like.
+3. Where it is not settled what the work is good for, go to `user-value`; where it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
+4. Take each question that is left through the decision lenses of `principles.md`, and write the answer into the plan with the lens that gave it. Ask the owner only what they leave open, or what is the owner's alone.
 
-A contract a step depends on is no different: hand the question to the skill
-that owns it, never plan around it or invent it. "What must this thing do,
-preserve or permit?", "can these individually defined things work
-together?" and "does this evidence justify this use of this
-specification?" all go to
-[`specification`](../../../.agent/skills/specification/SKILL-CANONICAL.md), which answers
-each in its own mode: write, connect or assess.
-Invoke the owning skill before scheduling the steps that depend on its
-answer. The return is a named obligation or gap, never a certificate for
-the dependent steps; it gates only those steps, and settled steps proceed.
-Authority stays where it is: a dispute over who owns a contract is
-preserved for the authority that holds it, never decided by the plan.
-Settled work takes no compulsory value or specification pass; reopen a
-definition only at a consequential gap.
+### 2. Find where the work belongs
 
-The five steps below bind the author of a `*.plan.md` node. Under
-`.agent/plans/tiers/` they bind the author of a vision, an initiative or a
-strategic plan; the author of a delivery plan takes steps 4 and 5. In place of the
-steps, the author of a work plan that `serves` a delivery plan reads what that plan
-links to, and the author of a job card what its work plan links to, beside the
-template and those parts of the planning ontology, and no more. The author of a work
-plan that `restores` something reads what it restores and takes steps 4 and 5.
+Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and put the question of its place to the owner.** Ask only that, and say what you looked at and where the work might belong. Small work may need no plan file: `start-right` says when, under "Work Shape and Simple Plan". A standing runbook needs no parent. Nor do a vision and an initiative, but **a new one is written only at the owner's word.**
 
-1. **Design gate**: Has the design intent been explored and confirmed
-   with the project owner? If the scope is ambiguous or the approach
-   has multiple valid paths, run `metacognition` first to explore
-   intent, constraints, and trade-offs before committing to a plan
-   structure. Do not skip this step for non-trivial work.
+A plan goes where the plan it serves is: under `tiers/` if that is there, else as an older node. A vision, an initiative, and a plan that `restores` something go under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
 
-   When "plan X" spans **altitudes**, surface the fork BEFORE drafting, as
-   `references/design-gate.md` says.
+**For an older node, [its own page](../../../.agent/skills/planning/plan/references/older-plans.md) takes the place of steps 3, 6 and 7, and says how it ends.** For every other plan, the tier gives the folder under `tiers/`:
 
-   **Frame the problem, not the solution.** Before choosing a structure,
-   state the problem as gap + who it harms + mechanism (your causal
-   hypothesis) + constraints + what success looks like. A statement that
-   already names a solution ("we need X") has skipped the framing. For
-   complex plans, rewrites, or high-stakes work, read the
-   [grammar of thinking](../../../.agent/reference/grammar-of-thinking.md) as the
-   yardstick, and use [`reason`](../../../.agent/skills/cognition/reason/SKILL-CANONICAL.md) to structure
-   the framing before committing to plan shape.
+| Tier | What it is | Folder, and a file name | Most |
+| --- | --- | --- | --- |
+| Vision | What the repository is for, changed by the owner | `vision.md` itself | 30; 1,500 |
+| Initiative | One change that is wanted, for named people | `initiatives/library-hours.md` | 40; 2,000 |
+| Strategic plan | One bet that can be finished, for an initiative | `strategic-plans/library-hours.md` | 130; 10,000 |
+| Delivery plan | Steers work plans to a usable result or evidence | `delivery-plans/library-hours-2.md` | 120; 15,000 |
+| Work plan | One Implementer's ten minutes, nothing undecided | `work-plans/library-hours-2-03.md` | 40; 4,500 |
+| Job card | Closed steps for the smallest model | `job-cards/mark-tools.md` | 60; 4,000 |
 
-2. Read the directives:
-   - `.agent/directives/principles.md`
-   - `.agent/directives/testing-strategy.md`
-   - `.agent/directives/validation-strategy.md`
+A **bet** is an outcome pursued because it is expected to serve the initiative. Its `appetite` is how many delivery plans it may start, and is never raised.
 
-3. For a plan under `tiers/`, read its tier's template in `assets/`. For a
-   `*.plan.md` node, read the estate contract and templates:
-   - `.agent/plans/plan-node-schema.md` (the contract)
-   - `.agent/plans/templates/README.md` (one template per node type)
-   - `.agent/plans/impact-areas.md` (the closed registry)
+A delivery plan takes the name of its strategic plan, with the next number that none has had. A work plan takes the name of its delivery plan, with its own `number`, the next unused there, in two digits. Every other plan, and one that `restores` something, is named by a few words. None is named `README.md`, which the command passes over. A file keeps its name for good. "Most" is lines and characters, without the front matter, and binds a plan until it ends.
 
-4. Search by the object before the design starts. List the plan directory
-   and read the names, then search the plans, the decision records, the
-   skills with their references and the rules for the plan's central noun,
-   not for the words the author would have used for the idea. A ratified or
-   agreed plan, an accepted record or a procedure a skill holds on the same
-   subject is read first; the new plan cites it and adds only what it lacks.
+A job card may ask for something to be recognised, and never for a choice. It is replaced, and not edited. No two cards write the same file.
 
-5. Resolve discoverable unknowns before asking the owner. Search the
-   repo, vendor docs or CLIs, and existing code first. Take each question
-   that remains through the decision lenses, as
-   `references/design-gate.md` says, and ask only what they leave open or
-   is the owner's alone. Do not guess scope, intent, or acceptance criteria.
-   In every plan, whoever writes it, owner silence is never converted into a
-   shipped decision; and where records disagree, name both in the plan, with their
-   places, and ask whoever may decide: settle nothing by yourself.
+Where a request could mean plans at two tiers, say which you take, and why. Never take the higher one by default.
 
-## Choose the Node Type First
+**Is there room?** Where the delivery plan already has twelve work plans, counting those closed, add none: stop, and tell the Coordinator who runs it. A fix or a rerun inside a work plan is not counted.
 
-This section is for a `*.plan.md` node only.
+### 3. Make the file
 
-Three node types, typed by directory — a node's type never changes and
-its file never moves while live:
+1. Copy the tier's template from `assets/`, beside this file, and fill it in, as its comments say. Add no field or heading: the command refuses them.
+2. **A delivery plan stays `named`,** with only a summary and its Intent on its page, until it is the next one and its first work plan can have a file. Then write it in full, and make that work plan with it.
+3. **A work plan gets its file only when each thing that it waits for can be named by an edge,** an entry in its `edges`. Otherwise the plans command prints it as ready while what it needs is not there. If it waits for anything, [what an edge can name](../../../.agent/skills/planning/plan/references/waiting.md) says how to write that, and where the work stands until then.
+4. **Where a new work plan `serves` a delivery plan, write its `id` there too:** in `stages`, and in `pull_requests` under the one that carries it, or a new one. Where there is one stage, choose the `midpoint` when the second work plan is added, and again at each later one. The command does not notice a work plan that is left out.
 
-| Node type | Purpose | Lives in |
-|-----------|---------|----------|
-| `strategic` | The outcome and the bet — long-lived, few | `.agent/plans/strategic/` |
-| `delivery` | One step of a lane, authored by its implementer at pickup | `.agent/plans/delivery/` |
-| `runbook` | A repeatable operational procedure | `.agent/plans/runbooks/` |
+### 4. Write what no check can see
 
-Milestones are **not** a plan type: they are named observable states of
-the product, held in Linear with tickets mapped. Delivery state is a Linear
-projection, never a repo field, and the state of any instance of the code is
-the external system's own record (plan-node schema,
-amendment 2026-09-08, and its sorting test).
+- **Ask the six questions** of the rule `plan-body-first-principles-check` before you write.
+- **Leave no choice of mechanism to the builder.** Design comes first, then the plan, then the building. A plan that would have to choose one goes back to the plan above it.
+- **Ask of each criterion what result would fail it.** If none would, it is a record and not a criterion. Read it against `testing-strategy.md` and `validation-strategy.md` too: one that a directive forbids is otherwise found after the work.
+- **Name no later phase, cycle or follow-on that nobody asked for.** One that was asked for cites where. "Later" stands only with a named event that somebody can observe.
+- **An open question** stands once, under the heading of what it holds up, and begins `Open, for the owner:`, or says who else answers it. If the work cannot start without the answer, it is also an edge.
+- **Once the plan exists, it is the source.** The page it was written from links to it, and keeps only what the plan has no place for.
 
-A delivery node is one step of a lane, never the lane: a node reframed as
-"the lane's design step" authors the per-step nodes rather than absorbing
-them (2026-09-02).
+**Some work needs [one thing more in its plan](../../../.agent/skills/planning/plan/references/special-cases.md):** work that builds something, joins with a vendor, delivers data, applies "all of" a list, or changes a live setting or shared state.
 
-Copy the skeleton from the [template of its type](../../../.agent/plans/templates/README.md),
-fill it, delete the guidance text.
+### 5. Estimate
 
-## Born-Sketch Ratification
+- **Base it on the working time of like work, waits left out:** a pace measured with its waits is not that of the work. A tested module copied with its tests is sized in minutes, not as fresh code. With no like work to go by, say so.
+- Count first the pull requests, and the files that use what is to change.
+- A work plan whose estimate is over ten minutes is split before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: the Coordinator who runs the work asks whether it still serves its purpose, and decides to go on, reshape it or stop.
+- The owner's guide to the time is a yardstick and never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work, since its shape is wrong, not its speed.
+- Where a decision widens work that is agreed, put the new cost to the owner. All of the work waits for the answer. Record it in the plan, with its bound.
 
-Work under a plan in `.agent/plans/tiers/` starts only when the line upwards
-from it reaches something that has `agreed` or, through a critical advisory,
-ends at a thing we run. The rest of this section is for a `*.plan.md` node only.
+### 6. Check it
 
-Every `*.plan.md` node is born `status: sketch` — however green its checks — and
-**governs no work** until it carries a complete owner ratification stamp
-(`ratified_by` + `ratified_date` + `ratified_where`, the last a
-traceable pointer to where the owner's word lives). Its `status` enum
-(`sketch | ratified | superseded | archived`) carries ratification state
-only; `superseded` requires a named `superseded_by` successor. Executed
-is not ratified. An owner gate that spans many items is presented as ONE
-numbered list taking one word, with declines by item number. A sketch delivery node's own stamp
-gates nothing when the ratified strategic node names the target and
-delegates the authoring to the implementer at pickup; writing a wait on that
-stamp rebuilds a gate on the owner that the ruling forbids (2026-10-02 and
-2026-10-03).
+Before each commit that changes a plan, stage every change under that repository's `tiers/`, so that what is checked is what is committed. Then run [the plans command](#only-in-this-repository). Mend each error, and read the warnings.
 
-## Body Requirements
+### 7. Have it agreed
 
-For a `*.plan.md` node they are in `references/node-body.md`. A plan under `tiers/`
-opens with its title and a summary, then has the headings of its template and no others.
-Nothing internal goes into any plan in a public repository.
+**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first, as the rule `invoke-code-experts` says. Write `agreed` only from the owner's answer. Work under a new strategic plan waits for it, under an agreed initiative too. Work under an agreed strategic or delivery plan, and upkeep, need no yes of their own.
 
-In every plan, ask of each acceptance criterion what result would fail it; if none would, it is a
-record, not a criterion.
+### 8. Change it, and end it
 
-## Authoring Disciplines
+When a decision changes a plan, change the plan in the pull request that carries the decision, and never in a later one. Search the whole plan for what rested on the old one, and tell whoever asked what else moved. Before you rewrite a plan that no longer matches what it describes, read the thing itself: rewritten from its own claims, a plan keeps their errors.
 
-### Pre-Author Scope-Vocabulary Check
+**To end a plan, or loosen a criterion, follow [the page on ending](../../../.agent/skills/planning/plan/references/ending-a-plan.md),** or for an older node its own page. Put any design that other work will rest on, such as a boundary or a contract, in a decision record that the plan cites. A plan under `tiers/` stays where it is.
 
-Before saving any forward-looking framing in a plan body (`Cycle N`,
-`Phase N`, `Round N`, `Wave N`, `Next session`, `Follow-on`), ask: *am I
-authoring vocabulary that implies scope or commitments the owner did not
-authorise?* A series that exists in no owner direction or ratified
-artefact is invented obligation. Strip it and use neutral language
-naming only what is authorised; where a future commitment IS authorised,
-cite the authorising source inline. The check runs at compose time,
-never left to review time.
+## Invariants
 
-### Schedule It, Sequence It — No Imaginary Flows
+- **A plan may be wrong, or no longer useful.** Whoever carries it out first tests what it rests on, and writes into it what they had to change.
+- **Work found on the way is done now, placed in a plan, or not done, with the reason.** The page on upkeep says when it may be done now.
+- **Never turn the owner's silence into a decision.**
+- **Two records that disagree are both named,** with their places, and whoever may decide is asked.
+- **Nothing internal goes into a plan in a public repository.**
 
-Plans commit to concrete sequence positions: a named gate, or a falsifiable
-tripwire that a later agent can observe ("when the schema migration lands"),
-never a vague conditional ("when we get to it", a bare "next phase"). Put
-genuine schedule uncertainty to the owner now, as a question. Automatic
-firing conditions for maintenance/meta items whose timing no owner should own,
-and `depends_on` ordering (which IS the definite-sequence shape), remain legitimate. A step that needs an
-obligation not yet returned from a specification handoff is sequenced
-after the return; when that handoff's work is carried by a plan node of
-its own, the dependency is a `blocking` `depends_on` edge on it. Under
-`tiers/`, a delivery plan or a work plan, and no other, has `edges` in place of
-`depends_on`, and a wait for somebody's answer is one of them, as "Waiting" in the
-[planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md#size-and-splitting-of-a-delivery-plan) says.
+## Done When
 
-## First Question
+- **Written or changed:** it is committed, and its check names no error in it: the plans command, or for an older node the estate validator. Each new work plan that `serves` a delivery plan stands in its lists.
+- **Made live:** its `state` says so, and the Goal lets its work start.
+- **Ended:** its file says how, and names each criterion that is not met. For a delivery plan under `tiers/`, the step back is written down.
+- **No file:** whoever asked has the place where it is settled, the Coordinator knows that the plan is full, or the owner has the question of its place.
 
-Before every decision in the plan: **could it be simpler
-without compromising quality or value or functionality?**
+## Only in this repository
+
+- **The plans command** is `pnpm agent-tools:plans`, run in this checkout. It needs `pnpm agent-tools:build` first, and again after a pull.
+- **For another repository's plans,** give `--root <repository>=<path>`: its name without its owner, and the whole path of its `tiers` folder, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
+- **The estate validator** is `pnpm --filter @oaknational/agent-tools validate-plan-corpus`.
+- **Where the table of tiers differs** from `.agent/ontologies/planning/planning.ttl`, that file is right.
+- **In `.agent/`:** `tiers/` is in `plans/`; `principles.md` and the two strategies in `directives/`; the rules in `rules/`.

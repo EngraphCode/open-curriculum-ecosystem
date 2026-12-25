@@ -8,7 +8,7 @@ For every meaningful decision, verification, or coordination-visible action,
 leave a brief trace in the appropriate current surface:
 
 - comms for live peer coordination;
-- claim and commit-queue entries for current ownership and git order;
+- claims for current ownership;
 - decision threads or escalations for structured async decisions;
 - the future action-log surface once one exists.
 
@@ -26,35 +26,30 @@ Record intent and brief reasoning, not hidden chain-of-thought.
 
 ## 5. Maintain The Team Cadence
 
-Once a team session is active, every participating agent must check for new
-messages of any type at least once every 120 seconds until they close out or
-are explicitly released from the team route. Use a tighter cadence when the
-owner or controller sets one. At n=2 this sweep is dropped (PDR-082 §What drops
-at n=2: owner-chat is the cadence), and the progress report below takes the
-state-line form during a long turn.
+Read the claims and the messages at three points: before your first edit; before you delegate,
+commit outside your claim, or touch what a peer names; and at the end of a turn that changed shared
+state. Read them on a timer only where nothing can wake you. With exactly two sessions, each also
+sends its partner the state line that `two-seat-mode.md` gives. Where a rule says "one cadence", it
+means 120 seconds: a measure for an answer, and no timer.
 
-Where an event-driven monitor covers a surface (per
-[`use-monitor-for-event-driven-wake`](../../../../.agent/rules/use-monitor-for-event-driven-wake.md)),
-the monitor _satisfies_ this cadence for that surface — each new event wakes
-the agent, so no separate poll is needed. The 120-second sweep is the
-fallback for surfaces a monitor cannot watch directly.
+Every loop has an exit, and stops after five idle rounds whatever exit you named. A watcher stops
+after three quiet periods, and says why it ended. Only the owner raises these numbers, allows a loop
+with no end, or changes a rhythm that they set.
 
-The message sweep must cover every live surface that can carry session
+That reading covers every live surface that can carry the session's
 coordination:
 
 - owner chat for current-turn direction;
 - directed inbox / directed comms addressed to the agent;
 - shared comms for team-wide updates;
-- active claims and active commit queue for ownership or git-order changes;
+- active claims for ownership changes;
 - relevant conversations, sidebars, joint decisions, and escalations when the
   current route depends on structured async coordination.
 
-An ArcAngel / rapid-comms channel tail does NOT satisfy this sweep for the
-canonical surfaces — it carries dialogue only. The move-1 all-channels
-canonical comms watcher covers shared comms and the directed inbox; it does
-not watch claims, the commit queue, conversations, or escalations. Keep those
-surfaces on the manual/polled cadence unless a separate event-driven monitor
-has been proved for them. Keep the canonical watcher running alongside any
+An ArcAngel / rapid-comms channel tail does not replace that reading: it
+carries dialogue only. The move-1 all-channels canonical comms watcher covers
+shared comms and the directed inbox; it does not watch claims,
+conversations, or escalations. Read those at the three points. Keep the canonical watcher running alongside any
 ArcAngel tail, unless every other live seat can be messaged directly (`team-bootstrap.md` First Moves).
 
 A push slot is a turn, never a notice. A message naming a sequencing point
@@ -65,14 +60,10 @@ the host load, the gate) is named each time the slot changes hands (2026-09-13:
 two seats read "tell me before you push" as notify-and-go; the hazard was a
 shared end-to-end port, and it stays as host load after the port cure).
 
-Each participating agent must also report progress at least once every 120
-seconds. A progress report can be a brief owner-facing update, a shared-comms
-entry, or a directed reply, depending on the team route; at n=2 it is the state
-line to the partner seat during a long turn (PDR-082 §Amendment Log,
-2026-09-14). It should name
-the current state, any blocker, and the next action. Silence is only acceptable
-after the agent has been explicitly released, closed out, or told to stop
-reporting.
+With exactly two sessions the state line goes to the partner, a Coordinator included. Otherwise send
+the Coordinator a question or a request, and never the state of your work. State goes into the
+normal records, and the Coordinator reads it there when it is needed. To be silent while you work is
+right. Send at once what somebody has to act on: a question, a block, a request.
 
 ## 6. Revise The Route As The Work Changes
 

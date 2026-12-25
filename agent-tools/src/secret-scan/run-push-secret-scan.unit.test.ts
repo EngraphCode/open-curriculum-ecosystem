@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import type { GitRunOutput } from '../core/repository-paths.js';
 import type { ConfiguredRemote } from './compute-push-scan-ranges.js';
 import { pushedRangeArgs, runPushSecretScan } from './run-push-secret-scan.js';
 
@@ -30,26 +31,44 @@ const CONFIGURED: readonly ConfiguredRemote[] = [
  */
 const UNKNOWN_URL = 'https://github.com/someone-else/gizmos.git';
 
+/** What a run of git that succeeds gives back. */
+function gitPrints(stdout: string): GitRunOutput {
+  return { status: 0, stdout, stderr: '' };
+}
+
 function run(args: {
   remoteName: string;
   refsText: string;
   configuredRemotes?: readonly ConfiguredRemote[];
+  /** What git prints for the merges of three or more parents in a range. */
+  wideMerges?: string;
+  gitFails?: boolean;
 }): {
   exit: number;
+  asked: (readonly string[])[];
   scanned: string[];
   warnings: string[];
 } {
+  const asked: (readonly string[])[] = [];
   const scanned: string[] = [];
   const warnings: string[] = [];
   const exit = runPushSecretScan(
     { ...args, configuredRemotes: args.configuredRemotes ?? CONFIGURED },
-    (range) => {
-      scanned.push(range);
-      return true;
+    {
+      git: (gitArgs) => {
+        asked.push(gitArgs);
+        return args.gitFails
+          ? { status: 128, stdout: '', stderr: 'fatal: Invalid revision range\n' }
+          : gitPrints(args.wideMerges ?? '');
+      },
+      scanRange: (range) => {
+        scanned.push(range);
+        return true;
+      },
+      say: (message) => warnings.push(message),
     },
-    (message) => warnings.push(message),
   );
-  return { exit, scanned, warnings };
+  return { exit, asked, scanned, warnings };
 }
 
 describe('pushedRangeArgs', () => {
@@ -60,7 +79,9 @@ describe('pushedRangeArgs', () => {
       expect.arrayContaining([
         '--redact=100',
         '--log-level=debug',
-        `--log-opts=--remerge-diff --no-color ${range}`,
+        '--ignore-gitleaks-allow',
+        '--config=./.gitleaks.toml',
+        `--log-opts=--remerge-diff --text --no-color ${range}`,
       ]),
     );
   });
@@ -149,10 +170,50 @@ describe('runPushSecretScan', () => {
         refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${REMOTE}`,
         configuredRemotes: CONFIGURED,
       },
-      () => false,
-      () => undefined,
+      { git: () => gitPrints(''), scanRange: () => false, say: () => undefined },
     );
 
     expect(exit).toBe(1);
+  });
+
+  it('asks git for the merges of three or more parents among the commits it scans', () => {
+    const result = run({
+      remoteName: 'origin',
+      refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${ZERO}`,
+    });
+
+    // The order counts: `--not` turns round what stands after it.
+    expect(result.asked).toEqual([
+      ['rev-list', '--min-parents=3', LOCAL, '--not', '--remotes=origin'],
+    ]);
+  });
+
+  it('refuses merges of three or more parents, names each by nine characters and says what to do', () => {
+    const result = run({
+      remoteName: 'origin',
+      refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${REMOTE}`,
+      wideMerges: `${'a'.repeat(40)}\n${'b'.repeat(40)}\n`,
+    });
+
+    expect(result.exit).toBe(1);
+    expect(result.scanned).toEqual([]);
+    expect(result.warnings.join('')).toContain(`${'a'.repeat(9)}, ${'b'.repeat(9)}.`);
+    expect(result.warnings.join('')).not.toContain('a'.repeat(10));
+    expect(result.warnings.join('')).toContain('merge the branches one at a time');
+  });
+
+  it("refuses when git cannot list the merges, and gives git's own reason", () => {
+    const result = run({
+      remoteName: 'origin',
+      refsText: `refs/heads/lane ${LOCAL} refs/heads/lane ${REMOTE}`,
+      gitFails: true,
+    });
+
+    expect(result.exit).toBe(1);
+    expect(result.scanned).toEqual([]);
+    expect(result.warnings.join('')).toContain('git could not list');
+    expect(result.warnings.join('')).toContain(
+      '\nfatal: Invalid revision range\nNothing is pushed.',
+    );
   });
 });

@@ -28,7 +28,6 @@ domain-specific flows:
 
 - `agent-identity`: derive deterministic agent display names from explicit stable seeds.
 - `collaboration-state`: safely mutate shared collaboration state with identity preflight, immutable comms events, transaction-guarded JSON writes, and TTL cleanup.
-- `commit-queue`: coordinate short-lived git index/head commit windows and verify staged bundles before commit.
 - `branch-touched-files`: report the files touched by a branch against a base ref.
 - `compare-env-examples`: show a person or an agent how the real `.env` and `.env.local` files differ from the committed `.env.example` beside each: names a real file lacks, holds in another order or section, or has that the example does not name (`pnpm agent-tools:compare-env-examples`). It shows no value and no comment of a real file, and shows a name only when an example, or the code or docs, holds it as a variable at `HEAD`; any other is given by its line number. Exit 0: every file was read whole, whether or not they differ. Exit 1: a file was not read, or was read only in part, and the report says which; or git could not read the committed files, and there is no report, only a line on stderr. A quote left open that a later line closes reads as one value; names inside it are not seen.
 - `context-cost`: estimate chars/4 token cost for an arbitrary fileset from repeatable glob inputs.
@@ -77,7 +76,7 @@ pnpm agent-tools:codex-reviewer-resolve code-expert
 
 `pnpm agent-tools <topic> <action> [options]` is the stable hot path for
 collaboration tooling. The package scripts for `agent-identity`,
-`collaboration-state`, `commit-queue`, `branch-touched-files`, and
+`collaboration-state`, `branch-touched-files`, and
 `context-cost` are thin
 shortcuts to the same built `dist/src/bin/agent-tools.js` file; they no longer
 run `pnpm -s build` before every invocation. After editing `agent-tools`
@@ -88,7 +87,6 @@ Examples:
 ```bash
 pnpm agent-tools agent-identity --seed example-session-id-001 --format json
 pnpm agent-tools collaboration-state claims list --active .agent/state/collaboration/active-claims.json
-pnpm agent-tools commit-queue status
 pnpm agent-tools branch-touched-files --json
 pnpm agent-tools context-cost --glob '.agent/rules/*.md'
 pnpm agent-tools --log-json agent-identity --seed example-session-id-001
@@ -101,9 +99,12 @@ long ago, more than 24 hours or at a time still to come, so that somebody asks;
 which work plans are ready, in the order in which to take them up; what blocks each of the
 others; and what is stated with nobody acting on it. `--map` adds what serves
 what. By itself it reads this repository's own plans. For another repository's,
-give `--root <repository>=<whole path>`, with the folder that holds them. Work
-is taken when the Coordinator who runs its delivery plan writes `taken_by` and
-`taken_at` in its file; until then it is ready to everybody who looks. It is a
+give `--root <repository>=<whole path>`, with the folder that holds them. The
+Coordinator who runs a delivery plan, or a repair that is in none, gives its work
+out. Work is taken when the
+agent that takes it writes `taken_by` and `taken_at` in its file, in its first
+commit. Until that commit reaches a checkout, the command there still counts the
+work as not taken. It is a
 command of its own, and no topic of the unified entrypoint, which would
 otherwise load the graph engines for every topic. It reads the rules from
 `.agent/ontologies/planning` in the checkout that it is run in, and it needs
@@ -129,10 +130,71 @@ would end the comment they stand in.
 
 `pnpm agent-tools:session-cost <session id> --project <folder>` prints what a Claude Code session has cost so far, at list price: the main session, each agent below it, and the sum. It writes no file and prints no text of a transcript. It needs `pnpm agent-tools:build` first. `--help` has the rest.
 
+### Is the human engineer here?
+
+`pnpm --silent agent-tools:presence` prints, on standard output, `here`, `away` or `unknown` on the
+first line and the reason on the next. It needs `pnpm agent-tools:build` first. The first rule that
+matches decides:
+
+1. They said "I'm away", and have not said "I'm back" since: `away`.
+2. The screen is locked: `away`.
+3. A session has waited for them for more than ten minutes, and they have written to no session
+   since it began to wait: `away`.
+4. A key or the mouse was used here in the last 15 minutes: `here`.
+5. Otherwise: `away`.
+
+If what they said, the lock or the idle time cannot be read, the answer is `away`. If the sessions
+cannot be told, or whether they wrote to one, rule 3 is passed over.
+
+It is a best guess, and only a Mac can be read: on another computer the answer is `unknown`, unless
+they said that they are away. Whether the idle time is right after the computer slept without a lock
+is not proven. No reason gives a measured time, so no record of a person builds up in the transcripts.
+
+When they say "I'm away" or "I'm back" to a session, that session runs
+`pnpm agent-tools:presence away` or `pnpm agent-tools:presence back`. What they said holds for the
+whole computer. `away` outranks what is measured, and `back` goes back to measuring.
+
+**The exit code gives the answer too**: 0 for `here`, 10 for `away`, 11 for `unknown`. Anything else
+is no answer. pnpm reports 10 and 11 as a failed command, which they are not.
+
+**From another program**, run the built file with Node, from any folder:
+`node <checkout>/agent-tools/dist/src/bin/presence.js`. It starts at most three programs, one
+after another, and stops each after one second.
+
+### Put lines into this computer's Claude Code settings
+
+`pnpm agent-tools:local-settings add <lines file>` puts the lines of a small JSON file into
+`.claude/settings.local.json` of the checkout it is run in, and `remove` takes the same lines out
+again. That file must exist; one that holds `{}` is enough. The human engineer runs the command, in
+their own terminal. It needs a terminal, which stops an accidental run and not a determined program.
+A lines file holds `env`, `hooks` or both, and
+nothing else. The command:
+
+- shows the settings file's name and the exact lines, and writes only when they type `yes`; any
+  character outside printable ASCII is shown as a `\u` escape;
+- shows nothing of the settings file, which can hold secrets;
+- changes nothing else in the file, and nothing at all if the lines are there already, or if a
+  variable is there with another value;
+- replaces the file whole, with the same access rights, and leaves no copy of it. Only a forced kill or
+  a loss of power in the middle of the write can leave one, `settings.local.json.<number>.tmp` beside
+  it: delete that, since it holds the same secrets.
+
+A hook can run any program, and can answer a permission prompt, so read the lines before you type
+`yes`.
+
+[`local-settings/presence-sound.json`](local-settings/presence-sound.json) is a short sound, played
+only when `presence` answers `here`. A question card or a permission prompt sounds once nothing has
+been typed in its session for about six seconds: each key press there puts the sound off.
+
+```bash
+pnpm agent-tools:local-settings add agent-tools/local-settings/presence-sound.json
+pnpm agent-tools:local-settings remove agent-tools/local-settings/presence-sound.json
+```
+
 ## CLI Norms
 
 Every agent-tools CLI command — top-level `agent-tools`, every topic
-subcommand (`agent-identity`, `collaboration-state`, `commit-queue`,
+subcommand (`agent-identity`, `collaboration-state`,
 `branch-touched-files`, `context-cost`, `claude-agent-ops`, etc.), and
 every action within those topics — MUST satisfy the following help
 contract. This is a hard requirement.
@@ -341,8 +403,7 @@ PRACTICE_AGENT_IDENTITY_OVERRIDE="Frolicking Toast" pnpm agent-tools agent-ident
 - `identity preflight` — emit the collaboration-state identity block with
   `agent_name`, `platform`, `model`, `session_id_prefix`, and seed source.
 - `comms watch` / `comms inbox` / `comms list` headings and summary lines,
-  `comms peer-liveness` identity labels, commit-queue entries and guard
-  messages, and active-agent routing summaries show the prefix as the
+  `comms peer-liveness` identity labels, and active-agent routing summaries show the prefix as the
   **visual-disambiguator token** — a display-only render-time derivation
   with a bare-prefix fallback for id-less blocks. Never type the token into
   a flag or an authored `session_id_prefix` cell; the join key stays the
@@ -368,7 +429,7 @@ PRACTICE_AGENT_IDENTITY_OVERRIDE="Frolicking Toast" pnpm agent-tools agent-ident
   when `--to-id` resolves to a fresh CLAIM row in the live registry — the
   prefix derives from that row; `comms direct --help` carries the full
   arm-by-arm contract (derivation source and provenance, exact-match where
-  derived, disagreement, queue-only, unresolvable). The worked examples
+  derived, disagreement, unresolvable). The worked examples
   below supply the flag because their example ids resolve nowhere. **`inbox` and `watch` default to all-channels
   behaviour**: every event relevant to the agent — broadcast narrative,
   narrative whose `audience` includes the agent, narrative `addressed_to` the
@@ -476,7 +537,6 @@ pnpm agent-tools collaboration-state comms watch \
   --max-events-per-drain 100
 pnpm agent-tools collaboration-state comms validate
 # watch emits all channels — broadcast, group, directed, observed, lifecycle
-pnpm agent-tools commit-queue status
 ```
 
 ## `coordination` quick reference
@@ -498,48 +558,6 @@ pnpm agent-tools commit-queue status
   error with stdout empty. The `coordination-fold` skill's step 10 pastes the line
   into the ledger row's Notes.
 
-## `commit-queue` quick reference
-
-- `enqueue` — register a commit intent against an active claim and print the
-  generated or supplied `intent_id`.
-- `guard` — pre-stage check that refuses path staging unless the current
-  identity has a fresh matching queue intent backed by a `git:index/head`
-  claim.
-- `phase` — move an intent through `queued`, `staging`, `pre_commit`, or
-  `abandoned`.
-- `record-staged` / `verify-staged` — capture and verify the exact staged
-  bundle before committing.
-- `complete` — remove a landed intent.
-- `status` — print the live entries as JSON from the per-intent store,
-  counted as active or abandoned (a TTL-expired file reads as absent, so it
-  never appears in any view).
-- `list [--prefix <intent-prefix>]
-[--phase <queued|staging|pre_commit|abandoned>]
-[--agent-name <prefix>] [--queue-status <active|abandoned>]` —
-  print matching queue entries only.
-- `show --intent-id <uuid>` — print one exact queue entry.
-
-Example:
-
-```bash
-pnpm agent-tools commit-queue guard \
-  --agent-name "Embered" \
-  --platform codex \
-  --model GPT-5 \
-  --session-id-prefix 019e1c \
-  --id 6f1a2c3d-4e5f-5a6b-8c7d-9e0f1a2b3c4d \
-  --file agent-tools/src/commit-queue/index.ts
-pnpm agent-tools commit-queue list --agent-name "Embered" --queue-status active
-pnpm agent-tools commit-queue show --intent-id 11111111-1111-4111-8111-111111111111
-```
-
-When `.agent/state/collaboration/active-claims.json` is part of the staged
-bundle, run `record-staged` once and do not re-stage that file afterwards.
-`record-staged` writes the staged fingerprint into the working tree so
-`verify-staged` can compare it with the already-staged payload. Re-staging the
-registry after that changes the payload being verified and `verify-staged`
-reports the recursion with corrective guidance.
-
 ## Claude statusline quick reference
 
 The Claude Code statusline is rendered by the built adapter
@@ -549,12 +567,17 @@ The Claude Code statusline is rendered by the built adapter
 Code passes on stdin and renders identity, coordination glyphs, model,
 context/usage percentages, and git location. Environment controls:
 
-- `PRACTICE_STATUSLINE_LOGO` — logo style: `braille-sharp` (default),
-  `braille-sharp-compact`, `braille`, `quad`, `sextant`, or `none`
-  (hides the logo column; every present row still renders).
+- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`,
+  `jcdotnet`, `engraph` or `practice`. Unset or blank, there is no logo. A name
+  that matches none shows no logo and a loud statusline warning.
+- `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` — `true` shows a holiday's logo while
+  the holiday lasts, in place of the organisation's if there is one: a
+  Christmas tree from 1 December to 6 January, by the computer's local date.
+  Unset, blank or `false`, there are none; any other value is a loud warning.
 - `PRACTICE_STATUSLINE_MOTION` — set to `off`, `static`, `none`, or
-  `reduce` (case-insensitive) to disable the logo animation cycle;
-  other values leave motion on.
+  `reduce` (case-insensitive) to hold a logo on its first frame; other
+  values leave motion on. A logo moves one frame at each redraw, and only
+  then; `engraph` has one frame, so it stays still.
 - `PRACTICE_STATUSLINE_LOG_FILE` — diagnosis logging: set to a path ending
   `.log` and the adapter appends one timestamped line per invocation
   carrying the stdin payload as received — terminal line breaks
@@ -574,6 +597,31 @@ context/usage percentages, and git location. Environment controls:
   `".logs/statusline.log"` — the repo's gitignored log directory) and
   restart the session; usage-segment diagnosis walkthrough:
   [troubleshooting §Statusline segments missing](../docs/operations/troubleshooting.md#statusline-segments-missing-or-payload-diagnosis).
+
+Each run that renders also saves the account's allowance figures that the
+harness sends it, to the session's own file,
+`<state home>/practice-statusline-allowance/<seed>.json` (the state home is
+`XDG_STATE_HOME`, or `~/.local/state`). The file holds each window that has a
+used share, its reset time where given, and `written_at`, and nothing else. A
+session reads its own with:
+
+```bash
+jq '{written_at, read_at: (now | todate), windows: (.rate_limits | map_values({used_percentage, resets_at_utc: (if .resets_at then (.resets_at | todate) else null end)}))}' "${XDG_STATE_HOME-$HOME/.local/state}/practice-statusline-allowance/$PRACTICE_AGENT_SESSION_ID_CLAUDE.json"
+```
+
+There is no figure where there is no file (an unset variable names none), where
+`written_at` is more than ten minutes before `read_at`, or for a window that is
+absent. The file holds no figure for any one model.
+
+Logos are data, in `src/claude/logos/`. To add one, or a holiday, write its
+data file there and list it in `src/claude/logos/index.ts`. A colour that no
+logo has used yet is one more line in `COLOURS`, in `src/claude/logo.ts`, which
+also says what a logo is.
+
+Every open session redraws its statusline every few seconds, so a redraw is kept
+cheap. `pnpm -C agent-tools statusline-cost [folder]` measures the built one: its
+processor time, its time by the clock and the git commands that it runs. Run it
+before and after a change to the statusline, on macOS or Linux.
 
 ## `claude-agent-ops` quick reference
 
@@ -649,18 +697,33 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
 - A case in `evals.json` may declare `workspace`, a list of `{ "path", "content" }` files the agent finds in its
   working directory when the case starts, for a method that reads a repository. Each path is relative, in letters,
   digits, `.`, `_` and `-`, with no dot segment, and names no session configuration (`.claude`, `.git`, `.mcp.json`,
-  `CLAUDE.md`, `CLAUDE.local.md`, at any depth, in any case); two paths of one case that are the same, differ only by
-  case, or are a file and a directory of it are refused. The files are projected as data under
+  `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, at any depth, in any case); two paths of one case that are the same,
+  differ only by case, or are a file and a directory of it are refused. The files are projected as data under
   `workspaces/<case>/` at the plugin root, outside the eval directory (the runner takes every `case.yaml` below that
   directory for a case), and each such case gets one `scaffold.sh` whose text is the same for every case and copies
   the directory named after its own; no path or content is ever written into shell. The runner is passed `--scaffold`
   only for a suite whose selected cases declare a workspace, and runs the script as the operator in the agent's
   working directory, once per arm, so both arms find the same files (observed on the runner on 2026-12-10)
+- A case may declare `writes`, a list of `{ "path", "assertions" }` files the agent is to leave in its working
+  directory, new or edited, for a skill that exists for an act and not for an answer. The rules for a `workspace` path
+  hold for each path, and a path may name a workspace file, which the agent then edits. Such a case is given Write and
+  Edit, and no other tool beyond those every case has. The runner takes its grant for a whole suite, so the tool passes
+  `--allow-tools 'Write(*)' 'Edit(*)'` only when a selected case declares `writes`, and every other case and every
+  trigger example has both tools disallowed by name. Each declared file is kept, every machine-local path scrubbed,
+  under `files/<case>.<arm>.<run>/` in the run's evidence, as `write-01.txt` for the first file, `write-02.txt` for the
+  second and so on. A copy opens with two lines of the tool's own, the file's declared path and an empty line, so that a
+  script the agent wrote is not taken for one of this repository's; the agent's text follows them. The judges read the
+  agent's file and not the copy. A copy without those lines was kept before the tool wrote them. The manifest lists
+  every one for every run that left a trace (`suites[].written`): the declared `path`, and in `kept` the copy, or
+  `null` for a file the run did not leave, whose judges the runner then fails (observed on runner 2.1.358). A result
+  kept under a manifest `schema_version` before 1.6.0 carries no such list. A file that was not declared is not kept.
+  Read the kept files before you commit them, as you read the answers. For a case that writes, a symlink in the
+  agent's working directory stops the run: the runner's folder is left in place and no manifest is written
 - `project --skill <canonical dir> --host-skill <name> --out <dir>` — write the same projection for inspection; nothing
   runs
 - `--suite all|cases|triggers`, `--case <glob>` (narrows within each suite; an emptied suite is not invoked; a glob that matches both a `case-` and a `trigger-` name is refused, and a suite whose result names a case it was not asked for fails before the next suite runs),
   `--ablation with-without|none`, `--runs <n>`, `--max-cost-usd <usd>` (the runner's ceiling; a run cut by it is
-  recorded PARTIAL), `--judge-model <m>`, `--model <m>`, `--max-turns <n>`, `--trigger-max-turns <n>`,
+  recorded PARTIAL), `--judge-model <m>` (another judge than the measured one), `--model <m>`, `--max-turns <n>`, `--trigger-max-turns <n>`,
   `--timeout-seconds <n>`, `--keep-plugin`, `--json`
 - Exit 0 done; exit 1 a named operational refusal (the kept plugin directory is named); exit 2 usage
 
@@ -677,7 +740,10 @@ threshold would exit 1 on any case below 1.0; the tool passes `--threshold 0` an
 result, which is the evidence.
 
 Each case is judged by one `llm` grader per assertion (`graders/assertion-01.md`, `assertion-02.md`, …, numbered in the
-fixture's order) and one for the expected outcome (`graders/expected-outcome.md`). A judge's result is a majority of
+fixture's order) and one for the expected outcome (`graders/expected-outcome.md`). An assertion about a written file has
+a judge of its own too (`graders/write-01-assertion-02.md` is the second assertion about the first file), which is shown
+that file and not the response; the judge of the expected outcome is shown the response and told which files it is not
+shown. A judge's result is a majority of
 pass or fail votes with no reason, so one judge over every assertion could not say which assertion failed. Every
 grader carries weight 1: the runner scores a run as the weight of its passed scored graders over the weight of all of
 them and passes it only at a score of 1 (read from the binary of runner 2.1.336), so a run passes only when every
@@ -705,12 +771,17 @@ scores are therefore not like-for-like with results retained under a manifest `s
 result carries one grader named `assertions`; it is read the same way and reported as `assertions (one combined
 grader, the assertion is not recorded)`.
 
-As of 2026-12-22, every judged verdict stored under a skill's `evals/results/` (in `result-cases.json`) was graded by a lighter judge model (`sonnet` or `claude-haiku-5-5`) or names no judge, and none has been re-graded by a stronger one: rely on none for a decision until it has been. Trigger results have no judge, so this does not apply to them.
+The judge is the model that `JUDGE_MODEL` in `src/skill-evals/args.ts` names, unless `--judge-model` names another; the
+manifest records which (`runner.judge_model`). It was measured against a reader's marks on kept answers, beside the lighter judge used before it, which
+failed 23 of the 88 claims that an answer met, 19 of them in one skill: [the trial](docs/skill-eval-judge-trial.md). So a result whose
+manifest says `the runner default`, or names another judge, does not compare with a new one, and its failed claims are
+no evidence until somebody reads the answers. The measured judge errs too: a person still reads the answers that
+decide something. Trigger results have no judge, so none of this applies to them.
 
 Examples:
 
 ```bash
-pnpm agent-tools:skill-evals run --skill .agent/skills/planning/user-value --host-skill oak-user-value --max-cost-usd 40 --judge-model sonnet
+pnpm agent-tools:skill-evals run --skill .agent/skills/planning/user-value --host-skill oak-user-value --max-cost-usd 40
 pnpm agent-tools:skill-evals run --skill .agent/skills/planning/user-value --host-skill oak-user-value --suite triggers
 pnpm agent-tools:skill-evals run --skill .agent/skills/planning/plan --host-skill oak-plan --also .agent/skills/planning/user-value=oak-user-value --case case-04 --max-turns 40
 pnpm agent-tools:skill-evals project --skill .agent/skills/planning/user-value --host-skill oak-user-value --out ../inspect
@@ -718,7 +789,7 @@ pnpm agent-tools:skill-evals project --skill .agent/skills/planning/user-value -
 
 The runner is a per-user install resolved by name on the operator's PATH: the run already loads the repository's own
 skills into an agent under `--trust-plugin`, so PATH resolution adds no trust boundary the run does not already cross;
-only suites the repository authored are run.
+only suites the repository authored are run, those that let the agent write files included.
 
 ## `codex-exec` quick reference
 

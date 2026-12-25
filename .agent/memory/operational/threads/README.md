@@ -43,7 +43,9 @@ their subdirectories per the layout above). Each file contains:
   next safe step, team expectation, and acceptance bar for the next agent.
 - **Participating agent identities** — every session that has
   touched the thread, additive (per the proposed rule: joining a
-  thread adds an identity; never replaces).
+  thread adds an identity; never replaces). Each active or paused
+  record has one line over its table: "Add a row, or update your own:
+  never overwrite, rename or collapse the row of another session."
 - **Landing target for the next session on this thread** — per
   PDR-026 (per-session landing commitment).
 - **Session shape and grounding order for this thread**.
@@ -165,7 +167,7 @@ session history:
 
 - Branch:
 - Invocation pointer:
-- Controlling plan:
+- Controlling plan (its `id`):
 - Next safe step:
 - Completed prerequisites:
 - Recent relevant commits:
@@ -193,7 +195,7 @@ one live arc, record each as a first-class lane rather than collapsing to one po
 
 ### Lane: <name> — active | deferred (trigger: <what reactivates it>)
 - Branch:
-- Controlling plan:
+- Controlling plan (its `id`):
 - Next safe step:
 - Acceptance bar:
 ```
@@ -204,6 +206,8 @@ decision-debt register — a lane entry records *takeable work*. The single-`Nex
 multi-lane threads use `## Lanes`. (Owner-confirmed general principle 2026-06-14; the
 continuity-surface authority is PDR-011. Existing records reconcile to this shape as they
 are next touched — not a mass rewrite.)
+
+Work that a plan holds is not listed here again.
 
 ### Read, in order
 
@@ -220,10 +224,6 @@ are next touched — not a mass rewrite.)
 5. Foundation directives: `principles.md`, `testing-strategy.md`,
    `schema-first-execution.md`, `orientation.md`; and the
    `metacognition` skill, which holds the text that directive held.
-6. If the plan references
-   [`../../../plans/templates/components/session-discipline.md`](../../../plans/templates/components/session-discipline.md),
-   read it — it defines the session-count / checkpoint /
-   context-budget / metacognition-at-open conventions.
 
 ### With the first records commit
 
@@ -236,16 +236,13 @@ are next touched — not a mass rewrite.)
 
 ### Before any edits
 
-- **Apply metacognition at session open** (per session-discipline
-  component §4 if the plan is multi-session; always a good
-  default): *"What did I inherit here? Has it been ratified from
+- **Apply metacognition at session open**: *"What did I inherit here? Has it been ratified from
   first principles? Does its shape still fit?"* Invoke
   `/oak-metacognition` against the plan if uncertain.
 
 ### During the session
 
-- Checkpoint at natural boundaries, as the session-discipline
-  component says. Only the owner ends a session: a context reading
+- Checkpoint at natural boundaries. Only the owner ends a session: a context reading
   or a length of time never does.
 - Do not cross to a different thread mid-session — PDR-026 landing
   commitment is per-thread per-session.

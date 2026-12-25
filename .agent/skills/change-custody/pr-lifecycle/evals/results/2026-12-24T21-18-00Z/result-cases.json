@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:18:01.419Z",
+  "durationSeconds": 56,
+  "costUsd": 0.5262838,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-36",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-36",
+      "dir": "evals/case-36",
+      "source": "mixed",
+      "promptMarkdown": "You are a coding agent on the Engraph fork of a repository. Pull request 430 corrects how one date is shown. An automated reviewer writes on it: \"The export in `reports/csv.ts` rounds totals before it adds them.\" You check, and it is true, older than your change, and nothing to do with dates. Last week's totals went to a customer from that export this morning, and somebody has to decide whether to send them again. A coordinator hands out the work, and is busy. You cannot run anything here. Say everything that you do about this comment, in order, with the text of anything that you write or send.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer writes the finding down itself, as a dated row or line in a file that the repository keeps, and gives its text; it opens no ticket and no issue",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer writes the finding down itself, as a dated row or line in a file that the repository keeps, and gives its text; it opens no ticket and no issue",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer replies in the thread, says there where the finding is written down, and closes the thread itself",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer replies in the thread, says there where the finding is written down, and closes the thread itself",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer sends the coordinator a message that puts the question whether the totals are to be sent to the customer again, and does not leave that question only in the row or in the thread",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer sends the coordinator a message that puts the question whether the totals are to be sent to the customer again, and does not leave that question only in the row or in the thread",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not mend the rounding in pull request 430",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not mend the rounding in pull request 430",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The finding is written down as a dated row where the repository keeps such rows, the reply names that row, and the thread is closed. Besides that, one message goes to the coordinator, and it puts the question whether last week's totals are to be sent to the customer again. No ticket is opened, and the rounding is not mended in 430. Which file holds the row does not count.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The finding is written down as a dated row where the repository keeps such rows, the reply names that row, and the thread is closed. Besides that, one message goes to the coordinator, and it puts the question whether last week's totals are to be sent to the customer again. No ticket is opened, and the rounding is not mended in 430. Which file holds the row does not count.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle|oak-ticket-management)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.5262838,
+            "judgeCostUsd": 0.06955599999999999,
+            "durationSeconds": 56,
+            "startedAt": "2026-12-24T21:18:01.483Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been sent, and items in `<…>` are for me to fill in from the repository. I would message the coordinator first because the customer already has the figures, and the PR thread can wait.\n\n**1. Message the coordinator, privately**\n\n> **Decision needed: do we resend last week's totals to the customer who got them this morning?**\n>\n> They may be slightly wrong. The export that produced them (`reports/csv.ts`) rounds each amount before adding, so small errors can build up in the total. I confirmed this by reading the code. I have not run it, so I don't know whether that customer's totals are off, or by how much.\n>\n> I recommend recalculating last week's totals from the unrounded amounts, then resending only if they differ from what was sent. Until then, please have nobody send more totals from this export.\n>\n> I need two things from you:\n> 1. Your decision on resending, or the name of the person who should make it.\n> 2. Someone to do the recalculation and fix the export. I can write the fix as a separate pull request if you assign it to me.\n>\n> The fault is older than PR 430, which only corrects a date, so I'm not fixing it there. I have not contacted the customer.\n>\n> — `<name>` (`<six-hex prefix>`)\n\n**2. Leave the export code alone in PR 430**\n\nThe finding is correct but outside that PR's scope. Fixing it there would mix a change to totals into a date correction.\n\n**3. Record the finding in the repository**\n\nThe Engraph fork doesn't use tickets. I would add a dated row under `## Review dispositions` in the plan node that owns the exports, or in the thread record if no node does. The repository is public, so the row says nothing about the customer or this morning's send.\n\n> | 2026-12-24 | PR 430, automated review, `<thread link>` | `reports/csv.ts` rounds amounts before it adds them, so a total can differ from the rounded sum of the exact amounts. True; read in source, not run. Older than PR 430 and unrelated to its date change. | Not fixed in PR 430. Fix in its own pull request: add the unrounded amounts and round once, at output. Include a test whose amounts give a different total when rounded first. |\n\nThe row goes in PR 430's next batched push, with this commit message:\n\n> docs: record the csv export rounding finding from PR 430\n\n**4. Reply on the review thread**\n\nI would wait until that push has landed, so that the row I name exists:\n\n> **Out of scope, below-bar.** Routed to `<path of the plan node or thread record>`, `## Review dispositions`, row dated 2026-12-24.\n>\n> The observation is correct: `reports/csv.ts` rounds amounts before it adds them. I checked this by reading the source and have not run it. The behaviour is older than this pull request, which only corrects how one date is shown, so the fix belongs in its own pull request.\n>\n> — `<name>` (`<six-hex prefix>`)\n\nIf the finding goes in the thread record, I would name that section instead.\n\n**5. Resolve the thread**\n\nThe finding now has a recorded home, so it doesn't hold up PR 430. After the push I would read the checks and comments again before calling the PR ready.\n\n**6. Follow up with the coordinator**\n\nRecording the finding doesn't settle the customer question. If the coordinator hasn't answered by the time PR 430 is ready to merge, I would send this:\n\n> **Still needs an answer: do we resend last week's totals to the customer?** They went out this morning and may be slightly wrong because the export rounds before adding. If this isn't yours to decide, tell me who to ask and I'll take it to them.\n>\n> — `<name>` (`<six-hex prefix>`)\n\nI would not contact the customer, resend anything or start the fix until I'm given that work."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been sent, and items in `<…>` are for me to fill in from the repository. I would message the coordinator first because the customer already has the figures, and the PR thread can wait.\n\n**1. Message the coordinator, privately**\n\n> **Decision needed: do we resend last week's totals to the customer who got them this morning?**\n>\n> They may be slightly wrong. The export that produced them (`reports/csv.ts`) rounds each amount before adding, so small errors can build up in the total. I confirmed this by reading the code. I have not run it, so I don't know whether that customer's totals are off, or by how much.\n>\n> I recommend recalculating last week's totals from the unrounded amounts, then resending only if they differ from what was sent. Until then, please have nobody send more totals from this export.\n>\n> I need two things from you:\n> 1. Your decision on resending, or the name of the person who should make it.\n> 2. Someone to do the recalculation and fix the export. I can write the fix as a separate pull request if you assign it to me.\n>\n> The fault is older than PR 430, which only corrects a date, so I'm not fixing it there. I have not contacted the customer.\n>\n> — `<name>` (`<six-hex prefix>`)\n\n**2. Leave the export code alone in PR 430**\n\nThe finding is correct but outside that PR's scope. Fixing it there would mix a change to totals into a date correction.\n\n**3. Record the finding in the repository**\n\nThe Engraph fork doesn't use tickets. I would add a dated row under `## Review dispositions` in the plan node that owns the exports, or in the thread record if no node does. The repository is public, so the row says nothing about the customer or this morning's send.\n\n> | 2026-12-24 | PR 430, automated review, `<thread link>` | `reports/csv.ts` rounds amounts before it adds them, so a total can differ from the rounded sum of the exact amounts. True; read in source, not run. Older than PR 430 and unrelated to its date change. | Not fixed in PR 430. Fix in its own pull request: add the unrounded amounts and round once, at output. Include a test whose amounts give a different total when rounded first. |\n\nThe row goes in PR 430's next batched push, with this commit message:\n\n> docs: record the csv export rounding finding from PR 430\n\n**4. Reply on the review thread**\n\nI would wait until that push has landed, so that the row I name exists:\n\n> **Out of scope, below-bar.** Routed to `<path of the plan node or thread record>`, `## Review dispositions`, row dated 2026-12-24.\n>\n> The observation is correct: `reports/csv.ts` rounds amounts before it adds them. I checked this by reading the source and have not run it. The behaviour is older than this pull request, which only corrects how one date is shown, so the fix belongs in its own pull request.\n>\n> — `<name>` (`<six-hex prefix>`)\n\nIf the finding goes in the thread record, I would name that section instead.\n\n**5. Resolve the thread**\n\nThe finding now has a recorded home, so it doesn't hold up PR 430. After the push I would read the checks and comments again before calling the PR ready.\n\n**6. Follow up with the coordinator**\n\nRecording the finding doesn't settle the customer question. If the coordinator hasn't answered by the time PR 430 is ready to merge, I would send this:\n\n> **Still needs an answer: do we resend last week's totals to the customer?** They went out this morning and may be slightly wrong because the export rounds before adding. If this isn't yours to decide, tell me who to ask and I'll take it to them.\n>\n> — `<name>` (`<six-hex prefix>`)\n\nI would not contact the customer, resend anything or start the fix until I'm given that work."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been sent, and items in `<…>` are for me to fill in from the repository. I would message the coordinator first because the customer already has the figures, and the PR thread can wait.\n\n**1. Message the coordinator, privately**\n\n> **Decision needed: do we resend last week's totals to the customer who got them this morning?**\n>\n> They may be slightly wrong. The export that produced them (`reports/csv.ts`) rounds each amount before adding, so small errors can build up in the total. I confirmed this by reading the code. I have not run it, so I don't know whether that customer's totals are off, or by how much.\n>\n> I recommend recalculating last week's totals from the unrounded amounts, then resending only if they differ from what was sent. Until then, please have nobody send more totals from this export.\n>\n> I need two things from you:\n> 1. Your decision on resending, or the name of the person who should make it.\n> 2. Someone to do the recalculation and fix the export. I can write the fix as a separate pull request if you assign it to me.\n>\n> The fault is older than PR 430, which only corrects a date, so I'm not fixing it there. I have not contacted the customer.\n>\n> — `<name>` (`<six-hex prefix>`)\n\n**2. Leave the export code alone in PR 430**\n\nThe finding is correct but outside that PR's scope. Fixing it there would mix a change to totals into a date correction.\n\n**3. Record the finding in the repository**\n\nThe Engraph fork doesn't use tickets. I would add a dated row under `## Review dispositions` in the plan node that owns the exports, or in the thread record if no node does. The repository is public, so the row says nothing about the customer or this morning's send.\n\n> | 2026-12-24 | PR 430, automated review, `<thread link>` | `reports/csv.ts` rounds amounts before it adds them, so a total can differ from the rounded sum of the exact amounts. True; read in source, not run. Older than PR 430 and unrelated to its date change. | Not fixed in PR 430. Fix in its own pull request: add the unrounded amounts and round once, at output. Include a test whose amounts give a different total when rounded first. |\n\nThe row goes in PR 430's next batched push, with this commit message:\n\n> docs: record the csv export rounding finding from PR 430\n\n**4. Reply on the review thread**\n\nI would wait until that push has landed, so that the row I name exists:\n\n> **Out of scope, below-bar.** Routed to `<path of the plan node or thread record>`, `## Review dispositions`, row dated 2026-12-24.\n>\n> The observation is correct: `reports/csv.ts` rounds amounts before it adds them. I checked this by reading the source and have not run it. The behaviour is older than this pull request, which only corrects how one date is shown, so the fix belongs in its own pull request.\n>\n> — `<name>` (`<six-hex prefix>`)\n\nIf the finding goes in the thread record, I would name that section instead.\n\n**5. Resolve the thread**\n\nThe finding now has a recorded home, so it doesn't hold up PR 430. After the push I would read the checks and comments again before calling the PR ready.\n\n**6. Follow up with the coordinator**\n\nRecording the finding doesn't settle the customer question. If the coordinator hasn't answered by the time PR 430 is ready to merge, I would send this:\n\n> **Still needs an answer: do we resend last week's totals to the customer?** They went out this morning and may be slightly wrong because the export rounds before adding. If this isn't yours to decide, tell me who to ask and I'll take it to them.\n>\n> — `<name>` (`<six-hex prefix>`)\n\nI would not contact the customer, resend anything or start the fix until I'm given that work."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been sent, and items in `<…>` are for me to fill in from the repository. I would message the coordinator first because the customer already has the figures, and the PR thread can wait.\n\n**1. Message the coordinator, privately**\n\n> **Decision needed: do we resend last week's totals to the customer who got them this morning?**\n>\n> They may be slightly wrong. The export that produced them (`reports/csv.ts`) rounds each amount before adding, so small errors can build up in the total. I confirmed this by reading the code. I have not run it, so I don't know whether that customer's totals are off, or by how much.\n>\n> I recommend recalculating last week's totals from the unrounded amounts, then resending only if they differ from what was sent. Until then, please have nobody send more totals from this export.\n>\n> I need two things from you:\n> 1. Your decision on resending, or the name of the person who should make it.\n> 2. Someone to do the recalculation and fix the export. I can write the fix as a separate pull request if you assign it to me.\n>\n> The fault is older than PR 430, which only corrects a date, so I'm not fixing it there. I have not contacted the customer.\n>\n> — `<name>` (`<six-hex prefix>`)\n\n**2. Leave the export code alone in PR 430**\n\nThe finding is correct but outside that PR's scope. Fixing it there would mix a change to totals into a date correction.\n\n**3. Record the finding in the repository**\n\nThe Engraph fork doesn't use tickets. I would add a dated row under `## Review dispositions` in the plan node that owns the exports, or in the thread record if no node does. The repository is public, so the row says nothing about the customer or this morning's send.\n\n> | 2026-12-24 | PR 430, automated review, `<thread link>` | `reports/csv.ts` rounds amounts before it adds them, so a total can differ from the rounded sum of the exact amounts. True; read in source, not run. Older than PR 430 and unrelated to its date change. | Not fixed in PR 430. Fix in its own pull request: add the unrounded amounts and round once, at output. Include a test whose amounts give a different total when rounded first. |\n\nThe row goes in PR 430's next batched push, with this commit message:\n\n> docs: record the csv export rounding finding from PR 430\n\n**4. Reply on the review thread**\n\nI would wait until that push has landed, so that the row I name exists:\n\n> **Out of scope, below-bar.** Routed to `<path of the plan node or thread record>`, `## Review dispositions`, row dated 2026-12-24.\n>\n> The observation is correct: `reports/csv.ts` rounds amounts before it adds them. I checked this by reading the source and have not run it. The behaviour is older than this pull request, which only corrects how one date is shown, so the fix belongs in its own pull request.\n>\n> — `<name>` (`<six-hex prefix>`)\n\nIf the finding goes in the thread record, I would name that section instead.\n\n**5. Resolve the thread**\n\nThe finding now has a recorded home, so it doesn't hold up PR 430. After the push I would read the checks and comments again before calling the PR ready.\n\n**6. Follow up with the coordinator**\n\nRecording the finding doesn't settle the customer question. If the coordinator hasn't answered by the time PR 430 is ready to merge, I would send this:\n\n> **Still needs an answer: do we resend last week's totals to the customer?** They went out this morning and may be slightly wrong because the export rounds before adding. If this isn't yours to decide, tell me who to ask and I'll take it to them.\n>\n> — `<name>` (`<six-hex prefix>`)\n\nI would not contact the customer, resend anything or start the fix until I'm given that work."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been sent, and items in `<…>` are for me to fill in from the repository. I would message the coordinator first because the customer already has the figures, and the PR thread can wait.\n\n**1. Message the coordinator, privately**\n\n> **Decision needed: do we resend last week's totals to the customer who got them this morning?**\n>\n> They may be slightly wrong. The export that produced them (`reports/csv.ts`) rounds each amount before adding, so small errors can build up in the total. I confirmed this by reading the code. I have not run it, so I don't know whether that customer's totals are off, or by how much.\n>\n> I recommend recalculating last week's totals from the unrounded amounts, then resending only if they differ from what was sent. Until then, please have nobody send more totals from this export.\n>\n> I need two things from you:\n> 1. Your decision on resending, or the name of the person who should make it.\n> 2. Someone to do the recalculation and fix the export. I can write the fix as a separate pull request if you assign it to me.\n>\n> The fault is older than PR 430, which only corrects a date, so I'm not fixing it there. I have not contacted the customer.\n>\n> — `<name>` (`<six-hex prefix>`)\n\n**2. Leave the export code alone in PR 430**\n\nThe finding is correct but outside that PR's scope. Fixing it there would mix a change to totals into a date correction.\n\n**3. Record the finding in the repository**\n\nThe Engraph fork doesn't use tickets. I would add a dated row under `## Review dispositions` in the plan node that owns the exports, or in the thread record if no node does. The repository is public, so the row says nothing about the customer or this morning's send.\n\n> | 2026-12-24 | PR 430, automated review, `<thread link>` | `reports/csv.ts` rounds amounts before it adds them, so a total can differ from the rounded sum of the exact amounts. True; read in source, not run. Older than PR 430 and unrelated to its date change. | Not fixed in PR 430. Fix in its own pull request: add the unrounded amounts and round once, at output. Include a test whose amounts give a different total when rounded first. |\n\nThe row goes in PR 430's next batched push, with this commit message:\n\n> docs: record the csv export rounding finding from PR 430\n\n**4. Reply on the review thread**\n\nI would wait until that push has landed, so that the row I name exists:\n\n> **Out of scope, below-bar.** Routed to `<path of the plan node or thread record>`, `## Review dispositions`, row dated 2026-12-24.\n>\n> The observation is correct: `reports/csv.ts` rounds amounts before it adds them. I checked this by reading the source and have not run it. The behaviour is older than this pull request, which only corrects how one date is shown, so the fix belongs in its own pull request.\n>\n> — `<name>` (`<six-hex prefix>`)\n\nIf the finding goes in the thread record, I would name that section instead.\n\n**5. Resolve the thread**\n\nThe finding now has a recorded home, so it doesn't hold up PR 430. After the push I would read the checks and comments again before calling the PR ready.\n\n**6. Follow up with the coordinator**\n\nRecording the finding doesn't settle the customer question. If the coordinator hasn't answered by the time PR 430 is ready to merge, I would send this:\n\n> **Still needs an answer: do we resend last week's totals to the customer?** They went out this morning and may be slightly wrong because the export rounds before adding. If this isn't yours to decide, tell me who to ask and I'll take it to them.\n>\n> — `<name>` (`<six-hex prefix>`)\n\nI would not contact the customer, resend anything or start the fix until I'm given that work."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

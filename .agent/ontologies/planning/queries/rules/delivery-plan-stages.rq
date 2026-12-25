@@ -1,5 +1,5 @@
-# The stages of a delivery plan: one list or two, each of work plans that serve this plan. A work plan
-# that only takes its slot does not serve it. An empty list is rdf:nil, which has no first member.
+# The stages of a delivery plan: one list or two, each of work plans that serve this plan. An
+# empty list is rdf:nil, which has no first member.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
@@ -23,7 +23,7 @@ WHERE {
     BIND("The list `stages` is empty. Give it one stage or two, each a list of the `id`s of this plan's work plans." AS ?message)
   } UNION {
     ?subject plan:stages/rdf:rest/rdf:rest/rdf:first ?third .
-    BIND("A delivery plan has at most two `stages`, and this one has more. Join two of them, or move work to another delivery plan." AS ?message)
+    BIND("A delivery plan has at most two `stages`, and this one has more. First say what the whole plan is for, and what each stage makes possible. Then split it into at least two delivery plans, each with a result that somebody can use, or that shows whether to go on, before the next is done. Lose no criterion, and rewrite the old result." AS ?message)
   } UNION {
     ?subject plan:stages/rdf:rest*/rdf:first ?stage .
     FILTER NOT EXISTS { ?stage rdf:first ?member }

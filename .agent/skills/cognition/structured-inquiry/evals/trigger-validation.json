@@ -282,5 +282,49 @@
   {
     "query": "Critique the proposed architecture before implementation",
     "should_trigger": true
+  },
+  {
+    "query": "Half of our visitors should see the new sign-up page and half the old one for two weeks. Work out how many visitors we need and when we may stop.",
+    "should_trigger": true
+  },
+  {
+    "query": "Forty schools will be given the new lesson plans or not, by chance. Design the study so that we can trust what it says about results in class.",
+    "should_trigger": true
+  },
+  {
+    "query": "We can only move whole towns to the new bus timetable, never single families. How do we find out whether the timetable made the difference?",
+    "should_trigger": true
+  },
+  {
+    "query": "In our test the new page got 4.1 sign-ups in a hundred and the old one 3.8. Is that enough to switch everybody over, or must we check something first?",
+    "should_trigger": true
+  },
+  {
+    "query": "Send the same ten old changes to both of our review instructions and see which one finds more.",
+    "should_trigger": false
+  },
+  {
+    "query": "Is the cheaper model good enough to write our summaries? Give it twenty of last month's and see how it does.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write down what the booking service must always do, what it may refuse, and what it promises to the pages that use it.",
+    "should_trigger": false
+  },
+  {
+    "query": "The nightly build got slower on Tuesday, when we changed the cache, the runner and one test. Think it through and tell me which to look at first.",
+    "should_trigger": false
+  },
+  {
+    "query": "Everybody says that this is a training problem. I am not so sure. Give me some quite different ways to see it before we spend a year's money on it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Some studies say that tutoring helps and some say that it does not. Weigh them, and write it up with sources.",
+    "should_trigger": true
+  },
+  {
+    "query": "Two surveys and our own logs disagree about why people stop using the service. Work out what we really know.",
+    "should_trigger": true
   }
 ]

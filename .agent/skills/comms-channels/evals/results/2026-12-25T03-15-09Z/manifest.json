@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.6.0",
+  "started_at": "2026-12-25T03:15:09.355Z",
+  "repo_head": "362cecd2519573cd74beb858f651739fcd9fe786",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "placeholder",
+  "host_skill": "oak-comms-channels",
+  "canonical_dir": ".agent/skills/comms-channels",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "590d85068ee9b997b55a4f145683710484c1f234"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "c07e7097b82589adbb4fc14351a207c5b5394cbc"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "5741363803dad07962b05f00d89227a90898c4b8"
+    },
+    {
+      "path": "references/comms-landscape.md",
+      "blob": "7598510cf04477e1652d3d223a71149c63409b10"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "beac49c440a04b2f1344de6df8384ba1152f8966"
+    },
+    {
+      "path": "references/comms-landscape.md",
+      "blob": "7598510cf04477e1652d3d223a71149c63409b10"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "judge_model": "sonnet"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 3,
+      "cases": [
+        "case-03"
+      ],
+      "ran": [
+        "case-03"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "3",
+        "--case",
+        "case-03",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "3",
+        "--judge-model",
+        "sonnet",
+        "--model",
+        "claude-opus-5-6",
+        "--scaffold"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.1026905999999999,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [],
+      "notes": [],
+      "written": []
+    }
+  ]
+}

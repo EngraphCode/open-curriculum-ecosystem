@@ -1,5 +1,5 @@
 Ready (4)
-- Send one message (beta/work-plans/work-plan-11.md)
 - Give back the soil of the older packets (alpha/work-plans/work-plan-6.md)
 - Follow the new size of the seed trays (alpha/work-plans/work-plan-5.md)
 - Labels that carry the soil (alpha/work-plans/work-plan-3.md)
+- Send one message (beta/work-plans/work-plan-11.md)

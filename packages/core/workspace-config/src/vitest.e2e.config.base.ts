@@ -17,7 +17,7 @@ import { defineConfig } from 'vitest/config';
  * setup arrives as a bare package specifier so it resolves identically
  * from any consumer, and it must stay FIRST in any `mergeConfig`
  * composition so later setups can restore the original fetch.
- * In-process E2E tests must use DI via `loadRuntimeConfig(isolatedEnv)`
+ * In-process E2E tests must use DI: they pass a `RuntimeConfig` literal
  * — see ADR-078.
  */
 export const baseE2EConfig = defineConfig({

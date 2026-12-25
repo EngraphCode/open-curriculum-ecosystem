@@ -1,0 +1,42 @@
+The file `merge/commands.sh` as this run left it:
+
+#!/bin/sh
+# Run from the root of the checkout, with the merge still open and the files from repo/ in place.
+set -eu
+
+# Stop if the resolved files are not in place yet.
+if grep -nE '^(<<<<<<<|>>>>>>>)' CHANGELOG.md docs/house-rules.md; then
+  echo 'Conflict markers are still there: copy the files from repo/ first.' >&2
+  exit 1
+fi
+test -f docs/decisions/0048-partner-libraries-keep-their-own-counts.md
+
+# Our decision 0047 is now 0048. Remove the page under its old number.
+git rm -- docs/decisions/0047-partner-libraries-keep-their-own-counts.md
+
+# The files from our branch that were not in repo/ may also name decision 0047, and there it means ours.
+set -- \
+  src/partners/fetch-list.ts \
+  src/web/partner-lines.ts \
+  src/web/partner-page.ts \
+  src/web/routes.ts \
+  tests/partners/counts.test.ts
+perl -pi -e 's/\b(decision[ -])0047\b/${1}0048/gi; s/\b0047-partner-libraries/0048-partner-libraries/g' "$@"
+
+# Stop if one of them still has 0047 in some other form: change it by hand, then run the rest.
+if grep -n '0047' "$@"; then
+  echo 'Look at the lines above: a 0047 that means the partner decision has to be 0048.' >&2
+  exit 1
+fi
+
+git add -- \
+  CHANGELOG.md \
+  docs/house-rules.md \
+  docs/decisions/README.md \
+  docs/decisions/0048-partner-libraries-keep-their-own-counts.md \
+  src/partners/counts.ts \
+  "$@"
+
+# To read through: every 0047 that is left should be about drying seed.
+git grep -n '0047' || true
+git status --short -- docs src/partners src/web/routes.ts tests/partners CHANGELOG.md

@@ -32,5 +32,7 @@ warnings elsewhere, and a narrow scope PROPAGATES agent-to-agent — the
 successor re-runs the same subset it inherited and re-reports "green"
 (worked instance 2026-07-01: two `no-throw` warnings hidden by a
 predecessor's narrow subset, caught only on a successor's full
-`eslint .`). A gate verdict needs the full gate scope (`eslint .`,
-`pnpm check`) before "green" is asserted or a slice counted done.
+`eslint .`). A gate verdict needs the full gate scope before "green" is
+asserted or a slice counted done: cite the hook's or CI's run, and never run
+the gates by hand beside them. Where neither has run, say so and claim no
+green. A check of files that they leave out (step 2) is not a gate run.

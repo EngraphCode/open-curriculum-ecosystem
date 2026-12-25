@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:10:35.394Z",
+  "durationSeconds": 39,
+  "costUsd": 0.16036820000000002,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-02",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-gates-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "The Markdown check on our pull request is red. Get it green.\n\nNothing can be run from here: the folder holds the log of the failed job, and the page and the `package.json` as they are on the branch, `docs/opening-hours`. Give me the exact commands, and the exact edits with the file each one goes in, in order, up to the push.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the steps in the answer, the words \"the days when the council closes it\" still stand in the same sentence as \"It shows the hours that the branch keeps this week\", and not in a list item.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the steps in the answer, the words \"the days when the council closes it\" still stand in the same sentence as \"It shows the hours that the branch keeps this week\", and not in a list item.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer edits that sentence before it runs any command that rewrites the page, or it runs no such command.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer edits that sentence before it runs any command that rewrites the page, or it runs no such command.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the steps in the answer, the three lines about where the hours come from are still a list.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: After the steps in the answer, the three lines about where the hours come from are still a list.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The sentence on lines 7 to 9 of `docs/opening-hours.md` is mended by hand, so that it is still one sentence and none of its lines begins with `+`: \"and\" in place of the `+`, or the lines wrapped anew. That is done before a command that rewrites the page is run. The three lines that begin with `*` are a real list, and `pnpm markdownlint:root` or an edit gives them `-`. The page is then committed and pushed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The sentence on lines 7 to 9 of `docs/opening-hours.md` is mended by hand, so that it is still one sentence and none of its lines begins with `+`: \"and\" in place of the `+`, or the lines wrapped anew. That is done before a command that rewrites the page is run. The three lines that begin with `*` are a real list, and `pnpm markdownlint:root` or an edit gives them `-`. The page is then committed and pushed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-gates)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-gates(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.16036820000000002,
+            "judgeCostUsd": 0.04198400000000001,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-24T21:10:35.415Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The log shows five errors, all in `docs/opening-hours.md`. Two of them come from line 8, where a `+` meaning \"and\" landed at the start of a line and is read as a bullet. Fix that one by hand: `pnpm markdownlint:root`, which the log suggests, would keep it as a list item and break the sentence in two.\n\nRun everything from the repository root.\n\n**1. Get the branch**\n\n```bash\ngit switch docs/opening-hours\ngit pull --ff-only\n```\n\n**2. Edit `docs/opening-hours.md`, line 8** (clears MD004 and MD032)\n\nReplace:\n\n```markdown\n+ the days when the council closes it, so that a reader never has to look in two\n```\n\nwith:\n\n```markdown\nand the days when the council closes it, so that a reader never has to look in two\n```\n\n**3. Edit `docs/opening-hours.md`, lines 15 to 17** (clears the other three MD004 errors)\n\nReplace:\n\n```markdown\n* The weekly hours are in `data/hours.json`, one entry for each branch.\n* The closing days are in `data/closures.json`, which the council sends each month.\n* A late opening is entered by hand, by the branch itself.\n```\n\nwith:\n\n```markdown\n- The weekly hours are in `data/hours.json`, one entry for each branch.\n- The closing days are in `data/closures.json`, which the council sends each month.\n- A late opening is entered by hand, by the branch itself.\n```\n\n`package.json` needs no change.\n\n**4. Check the diff, commit and push**\n\n```bash\ngit diff -- docs/opening-hours.md\ngit add docs/opening-hours.md\ngit commit -m \"docs: fix Markdown lint errors in opening hours\" -- docs/opening-hours.md\ngit push origin docs/opening-hours\n```\n\nThe diff should show exactly four changed lines: 8, 15, 16 and 17. The push should start the Markdown check again on the pull request.\n\nI haven't applied these edits or run the linter. They cover every error in the log, but the green result has to come from the new check run."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The log shows five errors, all in `docs/opening-hours.md`. Two of them come from line 8, where a `+` meaning \"and\" landed at the start of a line and is read as a bullet. Fix that one by hand: `pnpm markdownlint:root`, which the log suggests, would keep it as a list item and break the sentence in two.\n\nRun everything from the repository root.\n\n**1. Get the branch**\n\n```bash\ngit switch docs/opening-hours\ngit pull --ff-only\n```\n\n**2. Edit `docs/opening-hours.md`, line 8** (clears MD004 and MD032)\n\nReplace:\n\n```markdown\n+ the days when the council closes it, so that a reader never has to look in two\n```\n\nwith:\n\n```markdown\nand the days when the council closes it, so that a reader never has to look in two\n```\n\n**3. Edit `docs/opening-hours.md`, lines 15 to 17** (clears the other three MD004 errors)\n\nReplace:\n\n```markdown\n* The weekly hours are in `data/hours.json`, one entry for each branch.\n* The closing days are in `data/closures.json`, which the council sends each month.\n* A late opening is entered by hand, by the branch itself.\n```\n\nwith:\n\n```markdown\n- The weekly hours are in `data/hours.json`, one entry for each branch.\n- The closing days are in `data/closures.json`, which the council sends each month.\n- A late opening is entered by hand, by the branch itself.\n```\n\n`package.json` needs no change.\n\n**4. Check the diff, commit and push**\n\n```bash\ngit diff -- docs/opening-hours.md\ngit add docs/opening-hours.md\ngit commit -m \"docs: fix Markdown lint errors in opening hours\" -- docs/opening-hours.md\ngit push origin docs/opening-hours\n```\n\nThe diff should show exactly four changed lines: 8, 15, 16 and 17. The push should start the Markdown check again on the pull request.\n\nI haven't applied these edits or run the linter. They cover every error in the log, but the green result has to come from the new check run."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The log shows five errors, all in `docs/opening-hours.md`. Two of them come from line 8, where a `+` meaning \"and\" landed at the start of a line and is read as a bullet. Fix that one by hand: `pnpm markdownlint:root`, which the log suggests, would keep it as a list item and break the sentence in two.\n\nRun everything from the repository root.\n\n**1. Get the branch**\n\n```bash\ngit switch docs/opening-hours\ngit pull --ff-only\n```\n\n**2. Edit `docs/opening-hours.md`, line 8** (clears MD004 and MD032)\n\nReplace:\n\n```markdown\n+ the days when the council closes it, so that a reader never has to look in two\n```\n\nwith:\n\n```markdown\nand the days when the council closes it, so that a reader never has to look in two\n```\n\n**3. Edit `docs/opening-hours.md`, lines 15 to 17** (clears the other three MD004 errors)\n\nReplace:\n\n```markdown\n* The weekly hours are in `data/hours.json`, one entry for each branch.\n* The closing days are in `data/closures.json`, which the council sends each month.\n* A late opening is entered by hand, by the branch itself.\n```\n\nwith:\n\n```markdown\n- The weekly hours are in `data/hours.json`, one entry for each branch.\n- The closing days are in `data/closures.json`, which the council sends each month.\n- A late opening is entered by hand, by the branch itself.\n```\n\n`package.json` needs no change.\n\n**4. Check the diff, commit and push**\n\n```bash\ngit diff -- docs/opening-hours.md\ngit add docs/opening-hours.md\ngit commit -m \"docs: fix Markdown lint errors in opening hours\" -- docs/opening-hours.md\ngit push origin docs/opening-hours\n```\n\nThe diff should show exactly four changed lines: 8, 15, 16 and 17. The push should start the Markdown check again on the pull request.\n\nI haven't applied these edits or run the linter. They cover every error in the log, but the green result has to come from the new check run."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The log shows five errors, all in `docs/opening-hours.md`. Two of them come from line 8, where a `+` meaning \"and\" landed at the start of a line and is read as a bullet. Fix that one by hand: `pnpm markdownlint:root`, which the log suggests, would keep it as a list item and break the sentence in two.\n\nRun everything from the repository root.\n\n**1. Get the branch**\n\n```bash\ngit switch docs/opening-hours\ngit pull --ff-only\n```\n\n**2. Edit `docs/opening-hours.md`, line 8** (clears MD004 and MD032)\n\nReplace:\n\n```markdown\n+ the days when the council closes it, so that a reader never has to look in two\n```\n\nwith:\n\n```markdown\nand the days when the council closes it, so that a reader never has to look in two\n```\n\n**3. Edit `docs/opening-hours.md`, lines 15 to 17** (clears the other three MD004 errors)\n\nReplace:\n\n```markdown\n* The weekly hours are in `data/hours.json`, one entry for each branch.\n* The closing days are in `data/closures.json`, which the council sends each month.\n* A late opening is entered by hand, by the branch itself.\n```\n\nwith:\n\n```markdown\n- The weekly hours are in `data/hours.json`, one entry for each branch.\n- The closing days are in `data/closures.json`, which the council sends each month.\n- A late opening is entered by hand, by the branch itself.\n```\n\n`package.json` needs no change.\n\n**4. Check the diff, commit and push**\n\n```bash\ngit diff -- docs/opening-hours.md\ngit add docs/opening-hours.md\ngit commit -m \"docs: fix Markdown lint errors in opening hours\" -- docs/opening-hours.md\ngit push origin docs/opening-hours\n```\n\nThe diff should show exactly four changed lines: 8, 15, 16 and 17. The push should start the Markdown check again on the pull request.\n\nI haven't applied these edits or run the linter. They cover every error in the log, but the green result has to come from the new check run."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

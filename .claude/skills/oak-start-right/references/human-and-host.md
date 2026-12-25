@@ -1,6 +1,6 @@
 # Start right: who the human is, and whether the host is healthy
 
-Part of [the `start-right` skill](../SKILL.md). Read this after step 6 of the reading order.
+Part of [the `start-right` skill](../SKILL.md). Read this in the cases that step 7 of the reading order names.
 
 ## 6a. Collaborating human (resolve, don't assume)
 
@@ -32,7 +32,7 @@ resolution sources for who is here now.
 
 ## 7. Host health
 
-A Director runs no gate, so it leaves this check to the delegate that does.
+The Coordinator runs no gate, so it leaves this check to the delegate that does.
 
 Run the commands of your platform, each in a call of its own:
 

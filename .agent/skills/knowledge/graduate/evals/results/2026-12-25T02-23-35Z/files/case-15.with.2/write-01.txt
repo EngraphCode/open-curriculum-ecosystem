@@ -1,0 +1,46 @@
+---
+page: Water
+limit_lines: 40
+---
+
+# Water
+
+For whoever has the key to the pump this week.
+
+## The pump
+
+- Open the outlet before you switch the pump on. Against a shut outlet it burns out in about 4 minutes.
+- It runs at most 25 minutes, then rests for 10. The motor has no cut-out of its own.
+- The spare fuse is in the tin on the shelf, and it is the 13 A one.
+- A rattle in the first seconds is air. A rattle after that is the bearing: switch off and ring Tamsin.
+- A pump standing in water can be live to the touch. After a flood, do not switch it on for 48 hours.
+- Take the cover off and let it dry, then try it with the test lamp, and only then put it on the mains.
+
+## The tanks
+
+- Tank A is the only one for watering cans. It has no lead in its joints.
+- Tank B feeds the troughs. Its lid weighs 30 kg, so it takes two people.
+- Tank A is emptied and scrubbed in the second week of March.
+- Below the red line, 60 cm, tank B draws in mud, and the troughs are shut.
+- Top up tank B from the main only between 22:00 and 05:00, and by at most 2 cubic metres in a night.
+- Never top it up while tank A is being filled. Outside these limits the pressure drops and the cottages have no water.
+
+## Frost
+
+- The outside taps are shut at the stopcock from 1 November to 31 March.
+- When frost is forecast, the board by the gate says so.
+- After shutting it, open every tap once, or the water left in the pipe splits it.
+- The hoses are rolled up empty and hung in the shed. A full one cracks at the coupling.
+- At minus 6 or colder the stopcock itself freezes. Pack its box with straw, not foam: foam holds the wet, and that freezes.
+- Then look at the stopcock each morning until there have been two nights above zero.
+
+## The meter
+
+- Read it on the first of the month, before anybody waters. Write it in the green book.
+- More than 45 cubic metres in a month means a leak. Shut the stopcock and tell Tamsin the same day.
+
+## Who does what
+
+- The key goes on to the next plot on Sunday at six.
+- Tamsin sees to the pump, and Dov to the pipes. Dov does not answer on Fridays.
+- The water company's number is on the inside of the shed door.

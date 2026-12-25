@@ -1,6 +1,6 @@
 # ADR-124: Practice Propagation Model
 
-**Status**: Accepted
+**Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes.
 **Date**: 2026-03-02
 **Related**: [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md)
 
@@ -46,7 +46,7 @@ The Practice travels as a package in `.agent/practice-core/`, with one member, t
 | `practice-lineage.md`      | Agents   | Evolution record: provenance, exchange & merge, branching & transplanting (the **lineage**) |
 | `practice-bootstrap.md`    | Agents   | Blueprint: annotated templates for every artefact type (the **how**)                        |
 | `practice-verification.md` | Agents   | Verification checklist for hydration and operational fitness                                |
-| `../sub-agents/roles.md`   | Agents   | The Practice's roles, defined once: each role, the routing between seats, the Director      |
+| `../sub-agents/roles.md`   | Agents   | The Practice's roles, defined once: each role, the routing between seats, the Coordinator   |
 | `README.md`                | Humans   | Entry point: context and hydration how-to                                                   |
 | `index.md`                 | Agents   | Operational orientation and cold-start instructions                                         |
 | `CHANGELOG.md`             | Both     | Evolution log for Practice Core changes                                                     |
@@ -84,7 +84,7 @@ The practice-index carries navigable links to the local repo's:
 - **Tools and workflows** — commands, skills, rules
 - **Artefact directories** — `.agent/`, `.claude/`, `docs/`
 - **Live coordination state** — collaboration-state directories such as
-  shared logs, active claims, advisory commit queue, closed claim history,
+  shared logs, active claims, closed claim history,
   decision threads, sidebars, joint decisions, and escalations
 
 The format is specified by `practice-bootstrap.md` with a template

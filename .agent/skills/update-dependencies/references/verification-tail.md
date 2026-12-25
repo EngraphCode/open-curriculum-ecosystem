@@ -6,22 +6,19 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
 
 - **Cure outcomes hold**: `pnpm why -r <pkg>` shows ≥ patched for
   every cured package. This proves the SELECTED version, never that
-  the floor bound it — a dependency already resolving above the patch
-  passes with the floor inert. The BINDING proof is the before/after
-  resolution delta observed when the floor is added or raised (the
-  pre-cure read showed the vulnerable pick; the post-cure read shows
-  the floored one — record both) — valid only when the floor is the
-  SOLE change in that resolve. When a floor rides along another
-  curing step (the stale-floor invariant), the delta cannot isolate
-  it: classify that floor as PREVENTATIVE (it guards rebuild-time
-  resolution) rather than attesting it bound. On later sweeps the opener's
-  drift-check owns floor staleness; this assertion owns outcomes.
+  the floor bound it: a change that adds or raises a floor also records the
+  binding proof of [`override-floors.md`](override-floors.md) or, where the
+  floor rides along another curing step, classifies it as PREVENTATIVE.
+  Prove the consumers of every forced transitive: by their suites in the
+  hooks' run, and firsthand for a use that no suite in that run covers.
 - **Audit recomputed**: `pnpm audit` both scopes; name any deliberate
   residue in the PR body.
 - **Lockfile diff read**: distinguish renormalisation noise from real
   resolution changes (a first dep-touching PR after a pnpm minor can
   carry a large no-new-versions rewrite — check for new
   `resolution: {integrity` lines; one body sentence explains the noise).
+  A comparison of the set of versions before and after misses a consumer that
+  moves between two versions both already present.
 - **Rebuild survivability**
   ([`lockfile-rebuild-survivability`](../../../rules/lockfile-rebuild-survivability.md)
   rule — run ALL FOUR of its assertions, by result): run the rule's own
@@ -44,32 +41,28 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   node, as [`ticket-management`](../../planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
   says). A security cure does not
   lower the class: a patch to a dependency on the request path is still
-  class C, and the cure waits for the go-ahead.
+  class C, and the cure waits for the go-ahead. A privacy or redaction claim
+  about a change to what a production SDK collects or sends is tested on the
+  emitted payload with a real value in it; resolved options do not show what
+  is sent.
 - **PR opens as draft with the labels this checkout's merge-bot
   configuration states** (`pullRequestLabels`; where a bot is configured,
   `merge-bot pull-request open` adds them at creation) and **gates green**; reachability reasoning for
   production-chain advisories recorded in the PR body (cure regardless
-  — reachability prices urgency, never skips the cure).
+  — reachability prices urgency, never skips the cure). Before you state it, read
+  [`uncured-and-reachability.md`](uncured-and-reachability.md). When a bump
+  forces a config migration (renamed options), migrate to the new vocabulary
+  until the run is warning-free, then **prove the gate still fires**: plant a
+  violation the gate must catch, watch it go red, restore byte-exact.
 - **A wave of several PRs**: the owner sanctioned stacks on 2026-08-11
   ("where appropriate"). A later Director's ruling,
   [`worktree-hygiene`](../../../rules/worktree-hygiene.md) §1, bases every
-  pull request on the default branch, and it is followed until he has
-  settled the two. They merge one at a time. Where the next one then needs the default
+  pull request on the default branch, since the merge tool cannot merge a
+  stack, and it is followed until he has settled the two. They merge one at
+  a time. Where the next one then needs the default
   branch, merge it in, never rebase
   ([`never-use-git-to-remove-work`](../../../rules/never-use-git-to-remove-work.md)):
   its tip moves, so settle and count it again before it merges.
-- **State reachability at the right rung**: a package in a production dependency chain is a
-  "production dependency"; PRODUCTION-REACHABLE additionally requires
-  the RUNTIME call path (which import runs, on which route) — a
-  dependency edge into code the app never executes is not runtime
-  reachability (worked instance, OCE 2026-08-11: express-rate-limit lives
-  only in SDK OAuth handlers the app bypasses). A reachability verdict
-  is dated evidence about one resolution and one estate shape, never a
-  property of the package: re-verify the resolved version and the
-  estate before reusing one (worked instance, OCE: a 2026-07-24
-  "next unreachable / defer sharp" verdict pair was invalidated within
-  three weeks — a demo became a deployed Next surface, and sharp
-  resolved past the advisory floor on the ordinary patch sweep).
 
 ## Related
 
@@ -82,7 +75,3 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   failing gate is never the thing to loosen.
 - [`references/whole-estate-pass.md`](../references/whole-estate-pass.md) —
   the pass over the whole estate.
-- `pnpm-workspace.yaml` — the override comment discipline, modelled in
-  place.
-- Future-work pointers (deliberately NOT built here): a
-  floors-vs-advisories drift validator; scheduled sweep triggering.

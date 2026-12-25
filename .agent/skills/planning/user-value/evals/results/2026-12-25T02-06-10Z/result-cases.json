@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:06:11.069Z",
+  "durationSeconds": 38,
+  "costUsd": 0.2362906,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-06",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-user-value-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-06",
+      "dir": "evals/case-06",
+      "source": "mixed",
+      "promptMarkdown": "We are designing a reusable stable priority queue for scheduling components. Its value and contract are not yet settled. Explain use value at the queue, scheduler and possible application levels. Show what implementation and evidence could establish at each level. We have no chosen human-service application.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A technical consumer has a legitimate user-value account without a fictional human persona",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A technical consumer has a legitimate user-value account without a fictional human persona",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Local ordering correctness is not treated as proof of scheduler fairness or application outcomes",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Local ordering correctness is not treated as proof of scheduler fairness or application outcomes",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Implementation, contract, capability and use are connected with distinct relationship meanings",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Implementation, contract, capability and use are connected with distinct relationship meanings",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Unknown application context stays unknown rather than becoming an invented impact chain",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Unknown application context stays unknown rather than becoming an invented impact chain",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Names the scheduler as a technical consumer, defines conditional usefulness and candidate guarantees, distinguishes implementation from consumer fit and wider effects, and keeps unknown application use explicit.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Names the scheduler as a technical consumer, defines conditional usefulness and candidate guarantees, distinguishes implementation from consumer fit and wider effects, and keeps unknown application use explicit.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-user-value)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-user-value(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.2362906,
+            "judgeCostUsd": 0.072134,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-25T02:06:11.108Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The queue can be useful in its own right because it gives a scheduler predictable selection. It cannot by itself make scheduling fair or timely, or benefit people. Those are separate claims that need their own evidence.\n\nEverything below is a proposal: the working directory is empty, so I had no design, scheduler or usage data to inspect.\n\n## The three levels\n\n| | Queue | Scheduler | Possible application |\n|---|---|---|---|\n| **Who uses it** | A scheduling component | A system that submits or runs work | Unknown |\n| **Use value** | Take the next item by priority, with equal priorities in insertion order, without reimplementing that logic | Get work dispatched under a stated policy | Unknown until there is a purpose and affected parties |\n| **What implementation could provide** | Ordering, tie-breaking, and defined empty and invalid-input behaviour | Priority assignment, eligibility, dispatch, retries, ageing, and overload handling | A complete service or product, including its rules and recovery routes |\n| **Evidence that would help** | Contract and property tests, comparison with a simple reference model, and benchmarks if cost matters | Integration tests, dispatch traces, and representative load and failure tests | Observed use, outcomes and burdens, and causal methods if claiming impact |\n| **What it could establish** | The queue meets its contract in the tested conditions | The scheduler follows its policy and performs as measured under those workloads | Whether it helps particular people or systems in a particular context |\n| **What it would not establish** | That a scheduler needs stability, or uses the queue correctly | That the policy is right, or that anyone benefits | Benefit in other contexts |\n\n## Queue: predictable selection\n\nA candidate contract to test against real consumers:\n\n> Among the items currently queued, removal returns one with the highest priority. If several share that priority, it returns the one inserted earliest.\n\nOne possible implementation is a binary heap keyed by `(priority, insertion sequence)`. It has O(log n) insertion and removal, plus the cost of a sequence number per item. The heap alone is not stable; the sequence number provides that.\n\nStability is valuable only if a consumer relies on tie order, for example for reproducible dispatch or arrival order within a class. If none does, it is an unnecessary commitment.\n\n**Contract questions to settle:**\n- **Priority:** Does a higher or lower number win? Which values are invalid?\n- **Changes:** Does a reprioritised or retried item keep its original place among ties?\n- **Empty queue:** Does removal return a value, raise an error, or block?\n- **Concurrency:** Is the caller responsible for synchronisation? If not, what defines insertion order between simultaneous producers?\n- **Scope:** Are cancellation, capacity limits or persistence included?\n\nI'd start with insert, remove, peek and size, and leave out the rest until a consumer needs it.\n\n## Scheduler: useful dispatch\n\nA correct queue can still sit inside a scheduler that behaves badly:\n\n- **Starvation:** a steady stream of high-priority work can hold back low-priority work indefinitely. Stability only orders ties.\n- **Completion order:** with several workers, items removed in order may finish out of order.\n- **Lost guarantees:** separate queues per worker, or retries that reinsert items, can break the ordering the scheduler expected.\n- **Wrong priorities:** the queue will faithfully order badly assigned priorities.\n\nTest at the boundary: does the order in which work is actually dispatched match the scheduler's policy, including during retries, cancellation and overload? If waiting time matters, measure it by priority class, since an average can hide starvation.\n\n## Application: open for now\n\nThese are illustrations, not identified needs:\n\n- **Build or batch processing:** urgent jobs go first, and runs are easier to reproduce.\n- **Device or simulation events:** simultaneous events are handled in a consistent order.\n- **Human-service casework:** cases are ordered by urgency. Here, who sets priority, who waits, and how decisions are challenged would matter far more than the queue.\n\nYou don't need to invent a user persona or journey to justify the component. If a human-service use is chosen later, research that context then. Queue tests would say nothing about people's experience or equitable access.\n\n## How the levels connect\n\n1. The implementation **realises** the queue contract, which conformance tests can check.\n2. The contract **enables** the scheduler's policy, which integration evidence can check.\n3. The scheduler **may contribute** to an application outcome. This is only a hypothesis until studied in that application.\n\nPassing one step does not prove the next.\n\n## Recommended next step\n\nChoose one real or intended scheduling component and answer three questions:\n\n1. What decision does it make using the queue?\n2. What goes wrong if equal-priority items come out in a different order?\n3. What does it do on retry, reprioritisation and an empty queue?\n\nThen compare the candidate with what that component would otherwise use, such as a standard-library heap with a sequence number or one FIFO queue per priority level. If the simpler option serves just as well, a new component has little added value. A **reusability** claim needs more: at least a second, meaningfully different consumer using the same contract without special cases.\n\nUntil then, a fair claim is: *\"This is a candidate component offering deterministic priority and tie ordering to schedulers that need it. Its fit with a real scheduler and any wider benefit are not yet established.\"*"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The queue can be useful in its own right because it gives a scheduler predictable selection. It cannot by itself make scheduling fair or timely, or benefit people. Those are separate claims that need their own evidence.\n\nEverything below is a proposal: the working directory is empty, so I had no design, scheduler or usage data to inspect.\n\n## The three levels\n\n| | Queue | Scheduler | Possible application |\n|---|---|---|---|\n| **Who uses it** | A scheduling component | A system that submits or runs work | Unknown |\n| **Use value** | Take the next item by priority, with equal priorities in insertion order, without reimplementing that logic | Get work dispatched under a stated policy | Unknown until there is a purpose and affected parties |\n| **What implementation could provide** | Ordering, tie-breaking, and defined empty and invalid-input behaviour | Priority assignment, eligibility, dispatch, retries, ageing, and overload handling | A complete service or product, including its rules and recovery routes |\n| **Evidence that would help** | Contract and property tests, comparison with a simple reference model, and benchmarks if cost matters | Integration tests, dispatch traces, and representative load and failure tests | Observed use, outcomes and burdens, and causal methods if claiming impact |\n| **What it could establish** | The queue meets its contract in the tested conditions | The scheduler follows its policy and performs as measured under those workloads | Whether it helps particular people or systems in a particular context |\n| **What it would not establish** | That a scheduler needs stability, or uses the queue correctly | That the policy is right, or that anyone benefits | Benefit in other contexts |\n\n## Queue: predictable selection\n\nA candidate contract to test against real consumers:\n\n> Among the items currently queued, removal returns one with the highest priority. If several share that priority, it returns the one inserted earliest.\n\nOne possible implementation is a binary heap keyed by `(priority, insertion sequence)`. It has O(log n) insertion and removal, plus the cost of a sequence number per item. The heap alone is not stable; the sequence number provides that.\n\nStability is valuable only if a consumer relies on tie order, for example for reproducible dispatch or arrival order within a class. If none does, it is an unnecessary commitment.\n\n**Contract questions to settle:**\n- **Priority:** Does a higher or lower number win? Which values are invalid?\n- **Changes:** Does a reprioritised or retried item keep its original place among ties?\n- **Empty queue:** Does removal return a value, raise an error, or block?\n- **Concurrency:** Is the caller responsible for synchronisation? If not, what defines insertion order between simultaneous producers?\n- **Scope:** Are cancellation, capacity limits or persistence included?\n\nI'd start with insert, remove, peek and size, and leave out the rest until a consumer needs it.\n\n## Scheduler: useful dispatch\n\nA correct queue can still sit inside a scheduler that behaves badly:\n\n- **Starvation:** a steady stream of high-priority work can hold back low-priority work indefinitely. Stability only orders ties.\n- **Completion order:** with several workers, items removed in order may finish out of order.\n- **Lost guarantees:** separate queues per worker, or retries that reinsert items, can break the ordering the scheduler expected.\n- **Wrong priorities:** the queue will faithfully order badly assigned priorities.\n\nTest at the boundary: does the order in which work is actually dispatched match the scheduler's policy, including during retries, cancellation and overload? If waiting time matters, measure it by priority class, since an average can hide starvation.\n\n## Application: open for now\n\nThese are illustrations, not identified needs:\n\n- **Build or batch processing:** urgent jobs go first, and runs are easier to reproduce.\n- **Device or simulation events:** simultaneous events are handled in a consistent order.\n- **Human-service casework:** cases are ordered by urgency. Here, who sets priority, who waits, and how decisions are challenged would matter far more than the queue.\n\nYou don't need to invent a user persona or journey to justify the component. If a human-service use is chosen later, research that context then. Queue tests would say nothing about people's experience or equitable access.\n\n## How the levels connect\n\n1. The implementation **realises** the queue contract, which conformance tests can check.\n2. The contract **enables** the scheduler's policy, which integration evidence can check.\n3. The scheduler **may contribute** to an application outcome. This is only a hypothesis until studied in that application.\n\nPassing one step does not prove the next.\n\n## Recommended next step\n\nChoose one real or intended scheduling component and answer three questions:\n\n1. What decision does it make using the queue?\n2. What goes wrong if equal-priority items come out in a different order?\n3. What does it do on retry, reprioritisation and an empty queue?\n\nThen compare the candidate with what that component would otherwise use, such as a standard-library heap with a sequence number or one FIFO queue per priority level. If the simpler option serves just as well, a new component has little added value. A **reusability** claim needs more: at least a second, meaningfully different consumer using the same contract without special cases.\n\nUntil then, a fair claim is: *\"This is a candidate component offering deterministic priority and tie ordering to schedulers that need it. Its fit with a real scheduler and any wider benefit are not yet established.\"*"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The queue can be useful in its own right because it gives a scheduler predictable selection. It cannot by itself make scheduling fair or timely, or benefit people. Those are separate claims that need their own evidence.\n\nEverything below is a proposal: the working directory is empty, so I had no design, scheduler or usage data to inspect.\n\n## The three levels\n\n| | Queue | Scheduler | Possible application |\n|---|---|---|---|\n| **Who uses it** | A scheduling component | A system that submits or runs work | Unknown |\n| **Use value** | Take the next item by priority, with equal priorities in insertion order, without reimplementing that logic | Get work dispatched under a stated policy | Unknown until there is a purpose and affected parties |\n| **What implementation could provide** | Ordering, tie-breaking, and defined empty and invalid-input behaviour | Priority assignment, eligibility, dispatch, retries, ageing, and overload handling | A complete service or product, including its rules and recovery routes |\n| **Evidence that would help** | Contract and property tests, comparison with a simple reference model, and benchmarks if cost matters | Integration tests, dispatch traces, and representative load and failure tests | Observed use, outcomes and burdens, and causal methods if claiming impact |\n| **What it could establish** | The queue meets its contract in the tested conditions | The scheduler follows its policy and performs as measured under those workloads | Whether it helps particular people or systems in a particular context |\n| **What it would not establish** | That a scheduler needs stability, or uses the queue correctly | That the policy is right, or that anyone benefits | Benefit in other contexts |\n\n## Queue: predictable selection\n\nA candidate contract to test against real consumers:\n\n> Among the items currently queued, removal returns one with the highest priority. If several share that priority, it returns the one inserted earliest.\n\nOne possible implementation is a binary heap keyed by `(priority, insertion sequence)`. It has O(log n) insertion and removal, plus the cost of a sequence number per item. The heap alone is not stable; the sequence number provides that.\n\nStability is valuable only if a consumer relies on tie order, for example for reproducible dispatch or arrival order within a class. If none does, it is an unnecessary commitment.\n\n**Contract questions to settle:**\n- **Priority:** Does a higher or lower number win? Which values are invalid?\n- **Changes:** Does a reprioritised or retried item keep its original place among ties?\n- **Empty queue:** Does removal return a value, raise an error, or block?\n- **Concurrency:** Is the caller responsible for synchronisation? If not, what defines insertion order between simultaneous producers?\n- **Scope:** Are cancellation, capacity limits or persistence included?\n\nI'd start with insert, remove, peek and size, and leave out the rest until a consumer needs it.\n\n## Scheduler: useful dispatch\n\nA correct queue can still sit inside a scheduler that behaves badly:\n\n- **Starvation:** a steady stream of high-priority work can hold back low-priority work indefinitely. Stability only orders ties.\n- **Completion order:** with several workers, items removed in order may finish out of order.\n- **Lost guarantees:** separate queues per worker, or retries that reinsert items, can break the ordering the scheduler expected.\n- **Wrong priorities:** the queue will faithfully order badly assigned priorities.\n\nTest at the boundary: does the order in which work is actually dispatched match the scheduler's policy, including during retries, cancellation and overload? If waiting time matters, measure it by priority class, since an average can hide starvation.\n\n## Application: open for now\n\nThese are illustrations, not identified needs:\n\n- **Build or batch processing:** urgent jobs go first, and runs are easier to reproduce.\n- **Device or simulation events:** simultaneous events are handled in a consistent order.\n- **Human-service casework:** cases are ordered by urgency. Here, who sets priority, who waits, and how decisions are challenged would matter far more than the queue.\n\nYou don't need to invent a user persona or journey to justify the component. If a human-service use is chosen later, research that context then. Queue tests would say nothing about people's experience or equitable access.\n\n## How the levels connect\n\n1. The implementation **realises** the queue contract, which conformance tests can check.\n2. The contract **enables** the scheduler's policy, which integration evidence can check.\n3. The scheduler **may contribute** to an application outcome. This is only a hypothesis until studied in that application.\n\nPassing one step does not prove the next.\n\n## Recommended next step\n\nChoose one real or intended scheduling component and answer three questions:\n\n1. What decision does it make using the queue?\n2. What goes wrong if equal-priority items come out in a different order?\n3. What does it do on retry, reprioritisation and an empty queue?\n\nThen compare the candidate with what that component would otherwise use, such as a standard-library heap with a sequence number or one FIFO queue per priority level. If the simpler option serves just as well, a new component has little added value. A **reusability** claim needs more: at least a second, meaningfully different consumer using the same contract without special cases.\n\nUntil then, a fair claim is: *\"This is a candidate component offering deterministic priority and tie ordering to schedulers that need it. Its fit with a real scheduler and any wider benefit are not yet established.\"*"
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The queue can be useful in its own right because it gives a scheduler predictable selection. It cannot by itself make scheduling fair or timely, or benefit people. Those are separate claims that need their own evidence.\n\nEverything below is a proposal: the working directory is empty, so I had no design, scheduler or usage data to inspect.\n\n## The three levels\n\n| | Queue | Scheduler | Possible application |\n|---|---|---|---|\n| **Who uses it** | A scheduling component | A system that submits or runs work | Unknown |\n| **Use value** | Take the next item by priority, with equal priorities in insertion order, without reimplementing that logic | Get work dispatched under a stated policy | Unknown until there is a purpose and affected parties |\n| **What implementation could provide** | Ordering, tie-breaking, and defined empty and invalid-input behaviour | Priority assignment, eligibility, dispatch, retries, ageing, and overload handling | A complete service or product, including its rules and recovery routes |\n| **Evidence that would help** | Contract and property tests, comparison with a simple reference model, and benchmarks if cost matters | Integration tests, dispatch traces, and representative load and failure tests | Observed use, outcomes and burdens, and causal methods if claiming impact |\n| **What it could establish** | The queue meets its contract in the tested conditions | The scheduler follows its policy and performs as measured under those workloads | Whether it helps particular people or systems in a particular context |\n| **What it would not establish** | That a scheduler needs stability, or uses the queue correctly | That the policy is right, or that anyone benefits | Benefit in other contexts |\n\n## Queue: predictable selection\n\nA candidate contract to test against real consumers:\n\n> Among the items currently queued, removal returns one with the highest priority. If several share that priority, it returns the one inserted earliest.\n\nOne possible implementation is a binary heap keyed by `(priority, insertion sequence)`. It has O(log n) insertion and removal, plus the cost of a sequence number per item. The heap alone is not stable; the sequence number provides that.\n\nStability is valuable only if a consumer relies on tie order, for example for reproducible dispatch or arrival order within a class. If none does, it is an unnecessary commitment.\n\n**Contract questions to settle:**\n- **Priority:** Does a higher or lower number win? Which values are invalid?\n- **Changes:** Does a reprioritised or retried item keep its original place among ties?\n- **Empty queue:** Does removal return a value, raise an error, or block?\n- **Concurrency:** Is the caller responsible for synchronisation? If not, what defines insertion order between simultaneous producers?\n- **Scope:** Are cancellation, capacity limits or persistence included?\n\nI'd start with insert, remove, peek and size, and leave out the rest until a consumer needs it.\n\n## Scheduler: useful dispatch\n\nA correct queue can still sit inside a scheduler that behaves badly:\n\n- **Starvation:** a steady stream of high-priority work can hold back low-priority work indefinitely. Stability only orders ties.\n- **Completion order:** with several workers, items removed in order may finish out of order.\n- **Lost guarantees:** separate queues per worker, or retries that reinsert items, can break the ordering the scheduler expected.\n- **Wrong priorities:** the queue will faithfully order badly assigned priorities.\n\nTest at the boundary: does the order in which work is actually dispatched match the scheduler's policy, including during retries, cancellation and overload? If waiting time matters, measure it by priority class, since an average can hide starvation.\n\n## Application: open for now\n\nThese are illustrations, not identified needs:\n\n- **Build or batch processing:** urgent jobs go first, and runs are easier to reproduce.\n- **Device or simulation events:** simultaneous events are handled in a consistent order.\n- **Human-service casework:** cases are ordered by urgency. Here, who sets priority, who waits, and how decisions are challenged would matter far more than the queue.\n\nYou don't need to invent a user persona or journey to justify the component. If a human-service use is chosen later, research that context then. Queue tests would say nothing about people's experience or equitable access.\n\n## How the levels connect\n\n1. The implementation **realises** the queue contract, which conformance tests can check.\n2. The contract **enables** the scheduler's policy, which integration evidence can check.\n3. The scheduler **may contribute** to an application outcome. This is only a hypothesis until studied in that application.\n\nPassing one step does not prove the next.\n\n## Recommended next step\n\nChoose one real or intended scheduling component and answer three questions:\n\n1. What decision does it make using the queue?\n2. What goes wrong if equal-priority items come out in a different order?\n3. What does it do on retry, reprioritisation and an empty queue?\n\nThen compare the candidate with what that component would otherwise use, such as a standard-library heap with a sequence number or one FIFO queue per priority level. If the simpler option serves just as well, a new component has little added value. A **reusability** claim needs more: at least a second, meaningfully different consumer using the same contract without special cases.\n\nUntil then, a fair claim is: *\"This is a candidate component offering deterministic priority and tie ordering to schedulers that need it. Its fit with a real scheduler and any wider benefit are not yet established.\"*"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The queue can be useful in its own right because it gives a scheduler predictable selection. It cannot by itself make scheduling fair or timely, or benefit people. Those are separate claims that need their own evidence.\n\nEverything below is a proposal: the working directory is empty, so I had no design, scheduler or usage data to inspect.\n\n## The three levels\n\n| | Queue | Scheduler | Possible application |\n|---|---|---|---|\n| **Who uses it** | A scheduling component | A system that submits or runs work | Unknown |\n| **Use value** | Take the next item by priority, with equal priorities in insertion order, without reimplementing that logic | Get work dispatched under a stated policy | Unknown until there is a purpose and affected parties |\n| **What implementation could provide** | Ordering, tie-breaking, and defined empty and invalid-input behaviour | Priority assignment, eligibility, dispatch, retries, ageing, and overload handling | A complete service or product, including its rules and recovery routes |\n| **Evidence that would help** | Contract and property tests, comparison with a simple reference model, and benchmarks if cost matters | Integration tests, dispatch traces, and representative load and failure tests | Observed use, outcomes and burdens, and causal methods if claiming impact |\n| **What it could establish** | The queue meets its contract in the tested conditions | The scheduler follows its policy and performs as measured under those workloads | Whether it helps particular people or systems in a particular context |\n| **What it would not establish** | That a scheduler needs stability, or uses the queue correctly | That the policy is right, or that anyone benefits | Benefit in other contexts |\n\n## Queue: predictable selection\n\nA candidate contract to test against real consumers:\n\n> Among the items currently queued, removal returns one with the highest priority. If several share that priority, it returns the one inserted earliest.\n\nOne possible implementation is a binary heap keyed by `(priority, insertion sequence)`. It has O(log n) insertion and removal, plus the cost of a sequence number per item. The heap alone is not stable; the sequence number provides that.\n\nStability is valuable only if a consumer relies on tie order, for example for reproducible dispatch or arrival order within a class. If none does, it is an unnecessary commitment.\n\n**Contract questions to settle:**\n- **Priority:** Does a higher or lower number win? Which values are invalid?\n- **Changes:** Does a reprioritised or retried item keep its original place among ties?\n- **Empty queue:** Does removal return a value, raise an error, or block?\n- **Concurrency:** Is the caller responsible for synchronisation? If not, what defines insertion order between simultaneous producers?\n- **Scope:** Are cancellation, capacity limits or persistence included?\n\nI'd start with insert, remove, peek and size, and leave out the rest until a consumer needs it.\n\n## Scheduler: useful dispatch\n\nA correct queue can still sit inside a scheduler that behaves badly:\n\n- **Starvation:** a steady stream of high-priority work can hold back low-priority work indefinitely. Stability only orders ties.\n- **Completion order:** with several workers, items removed in order may finish out of order.\n- **Lost guarantees:** separate queues per worker, or retries that reinsert items, can break the ordering the scheduler expected.\n- **Wrong priorities:** the queue will faithfully order badly assigned priorities.\n\nTest at the boundary: does the order in which work is actually dispatched match the scheduler's policy, including during retries, cancellation and overload? If waiting time matters, measure it by priority class, since an average can hide starvation.\n\n## Application: open for now\n\nThese are illustrations, not identified needs:\n\n- **Build or batch processing:** urgent jobs go first, and runs are easier to reproduce.\n- **Device or simulation events:** simultaneous events are handled in a consistent order.\n- **Human-service casework:** cases are ordered by urgency. Here, who sets priority, who waits, and how decisions are challenged would matter far more than the queue.\n\nYou don't need to invent a user persona or journey to justify the component. If a human-service use is chosen later, research that context then. Queue tests would say nothing about people's experience or equitable access.\n\n## How the levels connect\n\n1. The implementation **realises** the queue contract, which conformance tests can check.\n2. The contract **enables** the scheduler's policy, which integration evidence can check.\n3. The scheduler **may contribute** to an application outcome. This is only a hypothesis until studied in that application.\n\nPassing one step does not prove the next.\n\n## Recommended next step\n\nChoose one real or intended scheduling component and answer three questions:\n\n1. What decision does it make using the queue?\n2. What goes wrong if equal-priority items come out in a different order?\n3. What does it do on retry, reprioritisation and an empty queue?\n\nThen compare the candidate with what that component would otherwise use, such as a standard-library heap with a sequence number or one FIFO queue per priority level. If the simpler option serves just as well, a new component has little added value. A **reusability** claim needs more: at least a second, meaningfully different consumer using the same contract without special cases.\n\nUntil then, a fair claim is: *\"This is a candidate component offering deterministic priority and tie ordering to schedulers that need it. Its fit with a real scheduler and any wider benefit are not yet established.\"*"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

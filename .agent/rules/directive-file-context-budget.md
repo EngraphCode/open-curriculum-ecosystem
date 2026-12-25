@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Editing any file under .agent/directives/ (AGENT.md, principles.md) requires session context-usage below 30%; at or above, finish the in-flight step, record the queued directive work in the continuity record, carry on with other work, and make the directive edit after the next compaction. Apply at consolidation open, not just when a directive file is touched — directives are the final step of the pass, and by the time one is open the budget is already spent. Not a bar on reading directives, only editing. Failure shape: \"I'll just be careful\" under context pressure — eager rounding-off that fills partial structures by inference and corrupts doctrine invisibly."
+description: "Editing any file under .agent/directives/ (AGENT.md, principles.md) requires session context-usage below 70%; at or above, finish the in-flight step, record the queued directive work in the continuity record, carry on with other work, and make the directive edit after the next compaction. Apply at consolidation open, not just when a directive file is touched — directives are the final step of the pass, and by the time one is open the budget is already spent. Not a bar on reading directives, only editing. Failure shape: \"I'll just be careful\" under context pressure — eager rounding-off that fills partial structures by inference and corrupts doctrine invisibly."
 trigger: surface:directive-files ∪ ceremony:consolidation
 globs:
   - .agent/directives/**
@@ -9,14 +9,14 @@ globs:
   - AGENTS.md
 ---
 
-# Directive-File Work Requires <30% Context Budget
+# Directive-File Work Requires <70% Context Budget
 
 Operationalises
 [PDR-052 (Directive-File Context Budget)](../practice-core/decision-records/PDR-052-directive-file-context-budget.md).
 
 Editing any file under `.agent/directives/` requires the agent's
-session context-usage to be below 30%. If context is at or above
-30%, finish current-step work, record the queued directive work in
+session context-usage to be below 70%. If context is at or above
+70%, finish current-step work, record the queued directive work in
 the continuity record, and carry on with other work; the directive
 step runs after the next compaction, with the check repeated
 immediately before it. The deferral never stops the seat (PDR-063
@@ -44,7 +44,7 @@ session reads the affected directive.
 
 The cure is structural, not behavioural: directive-file edits are
 sequenced as the **final step** of any consolidation pass, with the
-30% context-budget check at the boundary before directive work.
+70% context-budget check at the boundary before directive work.
 
 ## Sequencing Within a Consolidation Pass
 
@@ -54,10 +54,10 @@ A consolidation pass runs through capture surfaces in order:
 2. Other capture surfaces (comms events, plan bodies)
 3. `distilled.md` (refinement)
 4. `pending-graduations.md` (queue)
-5. **directives** (permanent doctrine) — gated on the 30% check
+5. **directives** (permanent doctrine) — gated on the 70% check
 
 Directive-file work is the final step. Earlier-stage work happens
-first; if the agent reaches the directive boundary at or above 30%
+first; if the agent reaches the directive boundary at or above 70%
 context, finish the in-flight step, record the queued directive
 edits, and make them after the next compaction.
 
@@ -71,7 +71,7 @@ does its job by being read.
 A context that carries other heavy work first (a branch fold with review rounds,
 a long raw-source read) reads the figure again after that work's last step and
 before its first directive edit; at or above the line, the edits belong to the
-next context. Worked instance (2026-09-17 to 2026-09-19): one seat read 13 % at
+next context. Worked instance (2026-09-17 to 2026-09-19, when the limit was 30 %): one seat read 13 % at
 open, declared "fold here, directives here", and stood at 51 % at the directive
 step with no edit made; the edits landed in a later context opened at 11 %. For a successor whose owed
 work opens with directive edits, the grounding and the directive session are one
@@ -93,37 +93,47 @@ one source). That report also proposes a cure, which nothing has ratified.
 session transcript, so the rule gates on a reading, not an estimate. The first
 reading after a compaction can be the compaction call's own usage line (69 %
 read, then 11 % one turn later, 2026-09-19); read it again after one more turn
-before acting on it, and write the reading with its comparison ("10.1 % < 30 %:
+before acting on it, and write the reading with its comparison ("52.3 % < 70 %:
 pass"): slips cluster at the start of the next act as well as at the finish, and
-one reading of 61 % was written as allowing directive edits (2026-09-28). Before
+one reading of 61 % was written as allowing directive edits when the limit was
+30 % (2026-09-28). Before
 an act that takes a slot, cites a number or a sha, or edits a directive, re-read
 the last stated rule and each source. A seat cannot compact itself: `/compact` is the user's
 command, no hook triggers a compaction or changes a running session's
 settings, and `PreCompact` cannot block. The auto-compact threshold is a
-token window (`autoCompactWindow`), not a percentage, so the reading above
-is the estate's own instrument and the only one; a context that reads over
+token window (`autoCompactWindow`), not a percentage. The reading above is a
+share of the auto-compact window that Claude Code gives the model by default,
+and is the one an agent can take; compaction runs a little before that window is
+full. The statusline shows Claude Code's own `used_percentage`: by its statusline
+documentation, a share of the auto-compact window in force since version 2.1.336,
+and of the model's whole window before that. So the two differ where a session's
+window is not the default, or where its Claude Code is older. A context that reads over
 the line keeps working in bounded pieces with its records current and makes
 the directive edits in the context after the compaction (2026-09-16). A seat
 left with only directive edits that the check holds reports the queued edit, the
 reading, and that the edit waits for the next compaction and the repeated reading
 below the threshold (PDR-052, corollary 2).
 
-## The 30% Threshold Is Load-Bearing
+## Why the Limit Is 70%
 
-30% is not a tidy number; it is the headroom required for:
+The owner set it on 2026-12-25: "The 30% rule is old and no longer
+applicable, agent behaviour has changed for the better since then, and
+our instruction load has increased, under 70% is probably a better fit
+these days". The figure is the owner's judgement, not a measurement.
 
-- Full-depth reading of the directive file end-to-end.
+The limit keeps room for three things, which an edit needs at any
+reading below it:
+
+- Full-depth reading of the directive file end-to-end, before the
+  first edit.
 - Comprehension of the existing structure and cross-references.
 - Editing without crowding-out (every Edit/Write call consumes
   context for the diff and the surrounding excerpt).
 
-Below 30%, all three are achievable. At or above 30%, one or more
-gets compressed, and rounding-off begins.
-
 ## Owner Direction Beats Plan, Not Standing Rules
 
 If owner direction asks for directive-file edits in a session that
-is over 30%, surface the conflict explicitly:
+is at or above 70%, surface the conflict explicitly:
 
 - Name the rule and the current context-usage estimate.
 - Offer to do all non-directive graduation work now and make the
@@ -139,4 +149,6 @@ rule.
 
 - principles.md §Owner Direction Beats Plan (conflict surfacing)
 - pattern: `eager-rounding-off-on-partial-structures`
-- Owner-stated standing authority: *"this is always true"* (2026-05-05)
+- Owner-stated standing authority: *"this is always true"* (2026-05-05),
+  said of the rule while its limit was 30%; the limit is the owner's of
+  2026-12-25

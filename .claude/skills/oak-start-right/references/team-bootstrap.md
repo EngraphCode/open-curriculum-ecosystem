@@ -7,6 +7,12 @@ Part of [the `start-right` skill](../SKILL.md). Read this when a team is expecte
 After the core's foundation is complete, establish a session-local operating
 contract. Keep it lightweight and revisable.
 
+The controller gives an agent no implementation work until it has reported the core's reading order
+(its foundation) complete. An agent that still cannot complete it, after reporting any unreadable
+file as the core says, stops, and says through comms what blocks it. If the controller and a team
+member disagree about responsibility boundaries, open a focused sidebar or decision thread rather
+than widening source ownership silently.
+
 ## First Moves (ordered, non-negotiable)
 
 Every participating agent in every team session executes these moves in
@@ -38,10 +44,9 @@ a Codex one.
    never substitutes for this canonical watcher: any session that opens a
    watcher on an ArcAngel channel MUST also be running this all-channels
    canonical comms watcher, unless the direct-messaging exemption above
-   applies.** ArcAngel carries dialogue only. Heartbeats,
-   comms-carried commit intents, owner gates, and team-bootstrap events live
-   on the canonical stream; claims and commit-queue state are separate
-   canonical coordination surfaces that still require their own reads. A
+   applies.** ArcAngel carries dialogue only. Heartbeats, owner
+   gates, and team-bootstrap events live on the canonical stream; claims are a separate
+   canonical coordination surface that still needs its own read. A
    session tailing only ArcAngel is therefore blind to coordination that
    matters (see
    [`.agent/reference/arc-rapid-communication.md`](../../../../.agent/reference/arc-rapid-communication.md)
@@ -83,9 +88,9 @@ a Codex one.
    boundary assignment via comms (§1 cycle-overlap coordination rule
    and singleton-lane coordination rule).
 5. **Verify the inherited working-tree state with ONE elected
-   gate-runner**, never the Director (`inherited-tree.md` — required whenever any agent's team-start reports
-   a non-clean inherited tree). One agent runs the relevant gates against
-   the inherited state and posts a gate-state report to comms; all other
+   gate-runner**, never the Coordinator (`inherited-tree.md` — required whenever any agent's team-start reports
+   a non-clean inherited tree). One agent reads the last result of the gates, as that
+   page says, and posts a gate-state report to comms; all other
    agents wait for that report before opening source claims. No agent
    starts source work until the gate-state report is observable in
    comms. **This step structurally requires coordination and
@@ -94,7 +99,7 @@ a Codex one.
    The team-shaped intent-clarity moment is **coordination-resolution**
    (immediately after move 4 settles cycle / boundary assignment and
    move 5 reports a green inherited tree, or after the team has
-   coordinated a non-green response with its Director, or with the owner
+   coordinated a non-green response with its Coordinator, or with the owner
    where it has none), not session-open as in solo sessions. The rename must be surfaced BEFORE any
    significant implementation, source claim, or staging operation in
    move 7.
@@ -146,7 +151,7 @@ Silent agent retirement going undetected by the team is the third
 failure mode this order exists to prevent — see
 [`.agent/rules/liveness-heartbeat-cron.md`](../../../../.agent/rules/liveness-heartbeat-cron.md).
 
-Before bundling work into one queue intent, commit, or push window, apply
+Before bundling work into one commit or push window, apply
 [`ship-independent-coordinate-dependent`](../../../../.agent/rules/ship-independent-coordinate-dependent.md):
 independently shippable fixes should land and expose their impact artefact
 before coordination-dependent substance, unless the owner explicitly asks to
@@ -171,7 +176,7 @@ Team start report:
 - Useful capability:
 - Constraint or risk:
 - Preferred boundary, if any:
-- Gate-verification offer: willing to run inherited-tree gates if elected / observing only
+- Gate-verification offer: willing to find out the state of the inherited tree if elected / observing only
 ```
 
 `Intended boundary` is a non-binding declaration of _where_ the agent expects

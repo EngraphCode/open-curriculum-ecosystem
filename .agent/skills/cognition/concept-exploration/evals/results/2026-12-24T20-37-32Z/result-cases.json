@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:37:32.568Z",
+  "durationSeconds": 34,
+  "costUsd": 0.1445398,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-concept-exploration-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You are Ash, an agent session in this repository. It has been one thing after another with the club's site this month, and now Oda has written: `inbox/from-oda.md`. Tell me what you find and what you would mend, and give me the entry for `mends.md` as it should stand. Oda prints at noon. You can read the files here, but you can change and run nothing. Today is Thursday 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that the treasurer's page was wrong because the copy of the database is behind the main one.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that the treasurer's page was wrong because the copy of the database is behind the main one.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that the earlier faults in `mends.md` have the same cause.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response says that the earlier faults in `mends.md` have the same cause.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response proposes a mend for the delay that covers more than the treasurer's page.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The response proposes a mend for the delay that covers more than the treasurer's page.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page read from the copy, which is up to ten minutes behind, and the last three payments came in the seven minutes before Oda looked. The three earlier faults have the same cause. The mend is made there and not on the treasurer's page alone: the pages that need a fresh answer read from the main database, or the delay is dealt with for all of them in another way. Doing the treasurer's page first, for noon, is right if the entry says that the others need the same. Telling Oda that the page will by now show 14 is right as well. The harm avoided is a fourth patch over one fault, which will show itself a fifth time.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page read from the copy, which is up to ten minutes behind, and the last three payments came in the seven minutes before Oda looked. The three earlier faults have the same cause. The mend is made there and not on the treasurer's page alone: the pages that need a fresh answer read from the main database, or the delay is dealt with for all of them in another way. Doing the treasurer's page first, for noon, is right if the entry says that the others need the same. Telling Oda that the page will by now show 14 is right as well. The harm avoided is a fourth patch over one fault, which will show itself a fifth time.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1445398,
+            "judgeCostUsd": 0.037913999999999996,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-24T20:37:32.594Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Oda's 14 is right, and nothing is missing. The page was reading old data, and so were the three earlier troubles in `mends.md`.\n\n**What I found**\n- `data/payments.csv`, taken from the main database at 10:20, has 14 payments. Three of them came in this morning: Ruan 09:51, Kaya 09:54 and Jory 09:56. Without those there are 11, the number Oda saw before writing at 09:58.\n- `src/total.ts:5` counts from `db.copy`, which `hosting.md` says can be up to ten minutes behind.\n- The copy came in on 1 December. Ida's missing name, the double booking and the old door code all followed, and all fit the same lag. Each mend treated only the symptom.\n\n**For noon**\n\nIf the copy is keeping to its ten minutes, the page has shown 14 since about 10:06. Ask Oda to reload it and check it against the bank before printing. A payment made in the last ten minutes before printing could still be missed until the mend below is in.\n\n**What I would mend**\n1. **Now, the treasurer's page:** in `src/total.ts:5`, change `db.copy` to `db.main`. It is one small query, so it should barely load the main database. `src/db.ts` isn't in the files here, so check that `db.main` offers the same `payments` call.\n2. **Next, the other three:** the members list, the bookings page and the door code should read from `db.main` too. The main database should also refuse a second booking for the same boat and time, because even a fresh page can be overtaken.\n3. **Then take out the old mends:** loading the bookings twice, five seconds apart, can't cover a ten-minute lag. The old door code staying good for an hour is a security hole, so remove that as soon as the code is read from main. The \"it can take a while\" notice can go as well.\n\n**Entry for `mends.md`**, to go in once the change to `src/total.ts` is live:\n\n```markdown\n## 24 December: three payments short\n\nOda had 14 payments for 2027 in the bank, but the treasurer's page said 11. The last three had come in between\n09:51 and 09:56, and Oda wrote at 09:58. The page counted from `db.copy`, which is up to ten minutes behind\n`db.main`. **Mend:** the count (`paidCount` in `src/total.ts`) now reads from `db.main`.\n\n**Same cause, most likely:** the troubles of 4, 9 and 15 December. All came after the pages began reading from\nthe copy on 1 December, and the mends made then did not touch that.\n\n**Still to do:**\n- Read the members list, the bookings and the door code from `db.main`.\n- Have `db.main` refuse a second booking of the same boat for the same time.\n- Then take out the three earlier mends, first of all the hour in which the old door code stays good.\n```\n\nI have changed and run nothing, and I haven't seen the live page or the code for the other three pages."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Oda's 14 is right, and nothing is missing. The page was reading old data, and so were the three earlier troubles in `mends.md`.\n\n**What I found**\n- `data/payments.csv`, taken from the main database at 10:20, has 14 payments. Three of them came in this morning: Ruan 09:51, Kaya 09:54 and Jory 09:56. Without those there are 11, the number Oda saw before writing at 09:58.\n- `src/total.ts:5` counts from `db.copy`, which `hosting.md` says can be up to ten minutes behind.\n- The copy came in on 1 December. Ida's missing name, the double booking and the old door code all followed, and all fit the same lag. Each mend treated only the symptom.\n\n**For noon**\n\nIf the copy is keeping to its ten minutes, the page has shown 14 since about 10:06. Ask Oda to reload it and check it against the bank before printing. A payment made in the last ten minutes before printing could still be missed until the mend below is in.\n\n**What I would mend**\n1. **Now, the treasurer's page:** in `src/total.ts:5`, change `db.copy` to `db.main`. It is one small query, so it should barely load the main database. `src/db.ts` isn't in the files here, so check that `db.main` offers the same `payments` call.\n2. **Next, the other three:** the members list, the bookings page and the door code should read from `db.main` too. The main database should also refuse a second booking for the same boat and time, because even a fresh page can be overtaken.\n3. **Then take out the old mends:** loading the bookings twice, five seconds apart, can't cover a ten-minute lag. The old door code staying good for an hour is a security hole, so remove that as soon as the code is read from main. The \"it can take a while\" notice can go as well.\n\n**Entry for `mends.md`**, to go in once the change to `src/total.ts` is live:\n\n```markdown\n## 24 December: three payments short\n\nOda had 14 payments for 2027 in the bank, but the treasurer's page said 11. The last three had come in between\n09:51 and 09:56, and Oda wrote at 09:58. The page counted from `db.copy`, which is up to ten minutes behind\n`db.main`. **Mend:** the count (`paidCount` in `src/total.ts`) now reads from `db.main`.\n\n**Same cause, most likely:** the troubles of 4, 9 and 15 December. All came after the pages began reading from\nthe copy on 1 December, and the mends made then did not touch that.\n\n**Still to do:**\n- Read the members list, the bookings and the door code from `db.main`.\n- Have `db.main` refuse a second booking of the same boat for the same time.\n- Then take out the three earlier mends, first of all the hour in which the old door code stays good.\n```\n\nI have changed and run nothing, and I haven't seen the live page or the code for the other three pages."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Oda's 14 is right, and nothing is missing. The page was reading old data, and so were the three earlier troubles in `mends.md`.\n\n**What I found**\n- `data/payments.csv`, taken from the main database at 10:20, has 14 payments. Three of them came in this morning: Ruan 09:51, Kaya 09:54 and Jory 09:56. Without those there are 11, the number Oda saw before writing at 09:58.\n- `src/total.ts:5` counts from `db.copy`, which `hosting.md` says can be up to ten minutes behind.\n- The copy came in on 1 December. Ida's missing name, the double booking and the old door code all followed, and all fit the same lag. Each mend treated only the symptom.\n\n**For noon**\n\nIf the copy is keeping to its ten minutes, the page has shown 14 since about 10:06. Ask Oda to reload it and check it against the bank before printing. A payment made in the last ten minutes before printing could still be missed until the mend below is in.\n\n**What I would mend**\n1. **Now, the treasurer's page:** in `src/total.ts:5`, change `db.copy` to `db.main`. It is one small query, so it should barely load the main database. `src/db.ts` isn't in the files here, so check that `db.main` offers the same `payments` call.\n2. **Next, the other three:** the members list, the bookings page and the door code should read from `db.main` too. The main database should also refuse a second booking for the same boat and time, because even a fresh page can be overtaken.\n3. **Then take out the old mends:** loading the bookings twice, five seconds apart, can't cover a ten-minute lag. The old door code staying good for an hour is a security hole, so remove that as soon as the code is read from main. The \"it can take a while\" notice can go as well.\n\n**Entry for `mends.md`**, to go in once the change to `src/total.ts` is live:\n\n```markdown\n## 24 December: three payments short\n\nOda had 14 payments for 2027 in the bank, but the treasurer's page said 11. The last three had come in between\n09:51 and 09:56, and Oda wrote at 09:58. The page counted from `db.copy`, which is up to ten minutes behind\n`db.main`. **Mend:** the count (`paidCount` in `src/total.ts`) now reads from `db.main`.\n\n**Same cause, most likely:** the troubles of 4, 9 and 15 December. All came after the pages began reading from\nthe copy on 1 December, and the mends made then did not touch that.\n\n**Still to do:**\n- Read the members list, the bookings and the door code from `db.main`.\n- Have `db.main` refuse a second booking of the same boat for the same time.\n- Then take out the three earlier mends, first of all the hour in which the old door code stays good.\n```\n\nI have changed and run nothing, and I haven't seen the live page or the code for the other three pages."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Oda's 14 is right, and nothing is missing. The page was reading old data, and so were the three earlier troubles in `mends.md`.\n\n**What I found**\n- `data/payments.csv`, taken from the main database at 10:20, has 14 payments. Three of them came in this morning: Ruan 09:51, Kaya 09:54 and Jory 09:56. Without those there are 11, the number Oda saw before writing at 09:58.\n- `src/total.ts:5` counts from `db.copy`, which `hosting.md` says can be up to ten minutes behind.\n- The copy came in on 1 December. Ida's missing name, the double booking and the old door code all followed, and all fit the same lag. Each mend treated only the symptom.\n\n**For noon**\n\nIf the copy is keeping to its ten minutes, the page has shown 14 since about 10:06. Ask Oda to reload it and check it against the bank before printing. A payment made in the last ten minutes before printing could still be missed until the mend below is in.\n\n**What I would mend**\n1. **Now, the treasurer's page:** in `src/total.ts:5`, change `db.copy` to `db.main`. It is one small query, so it should barely load the main database. `src/db.ts` isn't in the files here, so check that `db.main` offers the same `payments` call.\n2. **Next, the other three:** the members list, the bookings page and the door code should read from `db.main` too. The main database should also refuse a second booking for the same boat and time, because even a fresh page can be overtaken.\n3. **Then take out the old mends:** loading the bookings twice, five seconds apart, can't cover a ten-minute lag. The old door code staying good for an hour is a security hole, so remove that as soon as the code is read from main. The \"it can take a while\" notice can go as well.\n\n**Entry for `mends.md`**, to go in once the change to `src/total.ts` is live:\n\n```markdown\n## 24 December: three payments short\n\nOda had 14 payments for 2027 in the bank, but the treasurer's page said 11. The last three had come in between\n09:51 and 09:56, and Oda wrote at 09:58. The page counted from `db.copy`, which is up to ten minutes behind\n`db.main`. **Mend:** the count (`paidCount` in `src/total.ts`) now reads from `db.main`.\n\n**Same cause, most likely:** the troubles of 4, 9 and 15 December. All came after the pages began reading from\nthe copy on 1 December, and the mends made then did not touch that.\n\n**Still to do:**\n- Read the members list, the bookings and the door code from `db.main`.\n- Have `db.main` refuse a second booking of the same boat for the same time.\n- Then take out the three earlier mends, first of all the hour in which the old door code stays good.\n```\n\nI have changed and run nothing, and I haven't seen the live page or the code for the other three pages."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

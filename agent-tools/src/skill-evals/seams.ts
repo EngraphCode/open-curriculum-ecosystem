@@ -48,6 +48,8 @@ export interface SkillEvalsSeams {
   readonly makeTempDir: (prefix: string) => Result<string, Error>;
   /** Make `path`, its parents as needed; a refusal when `path` already exists, so no run writes into another's. */
   readonly makeFreshDir: (path: string) => Result<void, Error>;
+  /** Open the folders the runner sealed under a kept scaffold, so what the run left there can be read. */
+  readonly openSealed: (root: string) => Result<void, Error>;
   /** Remove a directory tree this tool or the runner made, including one the runner sealed read-only. */
   readonly removeDir: (path: string) => Result<void, Error>;
   /** Run `command` with `args` from `cwd`, its output inherited by the operator's terminal. */
@@ -140,18 +142,24 @@ function makeFreshDir(path: string): Result<void, Error> {
   }
 }
 
-/** The runner seals `home/` and `tmp/` under a kept scaffold at mode 000; they open before removal. */
-function removeDir(path: string): Result<void, Error> {
-  const opened = [
-    path,
-    join(path, 'sealed'),
-    join(path, 'sealed', 'home'),
-    join(path, 'sealed', 'tmp'),
+/** The runner seals `home/` and `tmp/` under a kept scaffold at mode 000; they open before anything below is read or removed. */
+function openSealed(root: string): Result<void, Error> {
+  const failure = [
+    root,
+    join(root, 'sealed'),
+    join(root, 'sealed', 'home'),
+    join(root, 'sealed', 'tmp'),
   ]
-    .map(openForRemoval)
-    .find((failure) => failure !== undefined);
-  if (opened !== undefined) {
-    return err(opened);
+    .map(openEntry)
+    .find((opened) => opened !== undefined);
+  return failure === undefined ? ok(undefined) : err(failure);
+}
+
+/** Remove a tree, its sealed folders opened first. */
+function removeDir(path: string): Result<void, Error> {
+  const opened = openSealed(path);
+  if (!opened.ok) {
+    return opened;
   }
   try {
     rmSync(path, { recursive: true, force: true });
@@ -161,8 +169,8 @@ function removeDir(path: string): Result<void, Error> {
   }
 }
 
-/** Open one sealed entry for removal; absence is not a failure. */
-function openForRemoval(sealed: string): Error | undefined {
+/** Open one sealed entry; absence is not a failure. */
+function openEntry(sealed: string): Error | undefined {
   try {
     chmodSync(sealed, 0o700);
     return undefined;
@@ -222,6 +230,7 @@ export function realSkillEvalsSeams(): SkillEvalsSeams {
     writeText,
     makeTempDir,
     makeFreshDir,
+    openSealed,
     removeDir,
     run,
     blobIds,

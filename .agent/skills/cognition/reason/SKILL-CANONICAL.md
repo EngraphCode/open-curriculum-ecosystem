@@ -42,6 +42,9 @@ following, the default verdict is **RUN**:
 - bounded by a fixed time, spend or process count, with a kill path and cleanup; and
 - directly observable at the point where it could succeed or fail.
 
+A trial that judges prompts, reviewers, models or procedures goes to the `experiment` skill first:
+it says whether to run it, and who signs.
+
 This gate never broadens authority. A missing approval or contrary instruction cannot time out into
 permission. Before launch, name the live decision, the success and failure observations, the fixed
 budget, and the terminal exit each observation triggers; cheap activity without a
@@ -148,8 +151,8 @@ not a box to tick.
    caution the same way: cheap-to-check reversible uncertainty ("is it built? is this claim true?") →
    verify eagerly first-hand; an expensive-to-reverse decision resting on an *inferred* (not
    measured) signal → first MEASURE the signal if it can be measured (converting the case back
-   to eager first-hand verification); only if it genuinely cannot, route the decision to the
-   Director (`.agent/sub-agents/roles.md`) with your verdict attached — never to the owner as an open question.
+   to eager first-hand verification); only if it genuinely cannot, route the decision to your
+   Coordinator (`.agent/sub-agents/roles.md`) with your verdict attached — never to the owner as an open question.
    Repeated option-oscillation is the tell that evidence has not forced a choice.
 5. **Stress-test before committing.** Are you climbing the reliability ladder too fast (a few
    observations → a model → an identity)? What is the strongest version of the alternative? Quick

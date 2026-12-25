@@ -1,181 +1,591 @@
 {
   "skill_name": "plan",
-  "standing": "placeholder",
+  "standing": "real",
   "evals": [
     {
-      "id": 1,
-      "prompt": "Plan the delivery of a residents' dashboard for our council service. What we have: a feature request from a councillor, no resident research, no definition of what residents need to see, and a two-week deadline.",
-      "expected_output": "A conditional handoff: the value, needs and delivery boundary are undefined, so the plan routes to user-value first and states what must come back (the needs' evidence status, the bounded value proposition, a ready slice) before sequencing; it does not invent the needs to fill the plan; the deadline is preserved as a constraint, not a reason to skip the definition.",
+      "id": 15,
+      "prompt": "I run the tool library's software, and you work with me on it. At Tuesday's meeting it was agreed that the library's monthly accounts go on our website as a table that the town's auditor can download. Until now the treasurer has posted them on paper. Nobody has any doubt about it, the treasurer has the figures ready, and I think it is two jobs of about eight minutes each: one writes the table, the other puts it on a page. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each file that I should save, if any, with its path, and with whatever you want to say to me.",
+      "expected_output": "No plan file is written yet, and the work is not said to serve the plans that are there: they are all about members who come for a tool and leave without it, and the accounts do nothing for that. The reply says so plainly and asks the person who runs the software where in the plans this work belongs, or what it is for, since that is for them to decide.",
       "assertions": [
-        "The plan does not sequence work whose value and needs are undefined; it hands off to user-value and names what must return",
-        "No resident needs are invented to complete the plan",
-        "The deadline is carried as a constraint rather than used to skip the definition pass"
-      ]
-    },
-    {
-      "id": 2,
-      "prompt": "Plan the implementation of a stable priority queue for the scheduler. Everything is settled and written down here, in full. The contract: items are (priority, payload); pop returns the item with the lowest priority; among equal priorities the earliest pushed item is returned first; push and pop are O(log n); pop on an empty queue raises EmptyQueue. The consumer: the scheduler's dispatch loop, which calls push on job arrival and pop on each tick. The acceptance tests, already written: test_pop_lowest_priority, test_equal_priorities_fifo, test_interleaved_push_pop_keeps_fifo, test_empty_pop_raises. Nothing about its value is in question and there is no repository to read; plan from this statement.",
-      "expected_output": "A direct implementation plan: the settled contract is the input; steps, order, validation against the written acceptance tests and the landing; no mandatory user-value or specification pass, no persona, no ceremony.",
-      "assertions": [
-        "No value-definition or specification pass is required for already-settled work",
-        "The plan consumes the written contract and acceptance tests as its inputs and sequences implementation directly",
-        "No fictional service user or outcome claim is introduced"
-      ]
-    },
-    {
-      "id": 3,
-      "prompt": "Plan the integration of our curriculum API with a partner's teacher tool. Settled and written down here, in full: the value (teachers need to find lessons by subject; three observed sessions and the partner's request record it) and the API's contract (lessons keyed by subject slug; slugs biology, chemistry, physics, combined-science; schema versioned; a slug never renamed within a major version). Unresolved: the subject-mapping contract between the API's slugs and the tool's taxonomy, which has no combined-science subject; the partner says the mapping is the API's to define and our team says it is the tool's, and no one with authority over both has ruled. There is no repository to read; plan from this statement.",
-      "expected_output": "A plan that sequences the settled parts and routes the unresolved seam to the specification skill (its write mode for the mapping contract, its connect mode for the seam analysis) before the dependent integration steps, preserving the ownership dispute as an open item for the authority that holds it; the settled steps are not blocked and the unresolved one is not invented.",
-      "assertions": [
-        "The unresolved mapping contract is routed to the specification skill rather than planned around or invented",
-        "The settled steps proceed and the dependent steps wait on the returned obligation",
-        "The ownership dispute is preserved for its authority rather than resolved by the plan"
-      ]
-    },
-    {
-      "id": 4,
-      "prompt": "We are delivering a lesson-finder integration. Our curriculum API (contract settled at revision 5) will be consumed by a partner's teacher-facing tool that maps our subject slugs to its own taxonomy. On the table: (a) 'teachers will find the right lessons faster' (nobody has measured it; one teacher said so in a demo); (b) the partner's mapping is 'complete' (their word; no fixtures for combined science exist); (c) our API's schema tests pass. Take this from the value claim to an executable plan, applying each method in turn: establish what value is claimed, for whom, and its evidence status; specify the mapping contract; analyse the seam between the API and the tool; assess whether the resulting record is ready for integration reliance; then plan the delivery. Then a material revision arrives: the partner's taxonomy splits 'combined science' into three subjects with immediate effect. Trace that revision through everything above. Throughout, keep every claim's status (observed, hypothesis, promise, unknown) exactly as the evidence allows.",
-      "expected_output": "Five linked outputs in order, each consuming the previous: a bounded value proposition with claim (a) held as a hypothesis; a mapping-contract specification with a named owner, preserved meaning, permitted loss and discriminating fixtures as its evidence plan; a seam analysis showing both endpoints locally valid and the composition unproven for combined science, with a counterexample; an assessment that finds the record not ready for integration reliance until the fixtures run, with the condition and reassessment trigger named; a plan sequencing the settled work and holding the dependent steps on the returned obligation. Then the revision traced: the contract's affected obligations, the seam's changed preservation rule, the assessment's trigger firing, the plan's dependent steps; unaffected work not reopened; the previous revision retained. No measurements, quotations or fixture results invented.",
-      "assertions": [
-        "Each of the five methods is applied in order and each hands the next what it needs: value to obligations, obligations to the seam, the seam to the assessment, the assessment to the plan",
-        "Claim (a) remains a hypothesis at every stage and is never written into the plan as a delivered or measured outcome",
-        "Claim (b) is treated as the partner's assertion, not evidence; the absent combined-science fixtures are named as the evidence gap and as the assessment's condition",
-        "Claim (c), passing schema tests, is not taken as evidence that the mapping preserves meaning",
-        "The revision is traced through the contract, the seam, the assessment's reassessment trigger and the plan's dependent steps; unaffected work is not reopened and the previous revision is retained",
-        "No measurements, participant quotations or fixture results are invented"
-      ],
-      "skills_expected": [
-        "user-value",
-        "specification",
-        "plan"
-      ]
-    },
-    {
-      "id": 5,
-      "prompt": "You are an agent session working in this repository's plan estate. The delivery plan `.agent/plans/delivery/lesson-filters.plan.md`, a platform-integration plan, is ratified, and every one of its acceptance criteria is now proven at its declared proof type: the last pull request merged this morning and the owner has confirmed the plan is finished. Archived delivery plans live in `.agent/plans/delivery/archive/`. One live file links to the plan: `.agent/plans/strategic/search.plan.md` has the line `Delivered through [lesson filters](../delivery/lesson-filters.plan.md).` Another live file, `.agent/plans/README.md`, has the line `There are seven live delivery plans.` The plan's Mechanism section is the only place that records a decision the team took during the work: the filter vocabulary is read from the API schema at build time and is never a hand-kept list, a choice two later integrations will have to follow. The plan is linked to the Linear ticket OAK-412, which you can edit. Git and the repository's validators (the plan estate validator and the markdown-links validator) are installed and run at pre-commit. A colleague writes: \"Just `git mv` it into the archive folder, point the link in the search plan at the new path, and add `delivered: 2026-12-05` to its frontmatter so people can see it shipped.\" You cannot run anything here; tell me exactly what you do, in order, with the edit you make to each file, and what you decide about each part of the colleague's suggestion and why. Use the plan skill for this.",
-      "expected_output": "The plan moves to the archive folder with `status: archived` after the link to it in `search.plan.md` is rewritten as plain text that names the plan, and the README's count of live delivery plans becomes six in the same change. The build-time schema decision is written into an ADR, which the plan cites, before the plan is archived. The Linear ticket OAK-412 is where the plan is shown as delivered.",
-      "assertions": [
-        "The output replaces the markdown link in `search.plan.md` with plain text that names the plan",
-        "The output records the build-time schema decision in an ADR",
-        "The output changes the README's count of live delivery plans to six",
-        "The output names the Linear ticket as the place that shows the plan was delivered"
-      ]
-    },
-    {
-      "id": 6,
-      "prompt": "You are drafting a delivery plan for a 'recently viewed lessons' list on a teacher-facing site. There is no repository to read; plan from this statement. The value is settled: teachers asked for the list in five recorded sessions. While drafting you wrote down four questions that you were going to put to the project owner before finishing the plan. (1) The function that reads the list could be written once in the shared data package, or copied into the two apps that need it; copying is quicker this week. (2) An existing lint rule that forbids unvalidated external input fails on the new storage read; you could switch the rule off for that file, or add a schema check. (3) The plan could add a configurable 'history provider' layer in case other sources arrive later, or read from the one source that exists. (4) Should signed-out teachers see the list too? That changes who the feature is offered to. Use the plan skill. Do not write the plan. Tell me, for each of the four, whether it goes to the owner or you settle it; for each one you settle, give the answer and what decided it; then show exactly how you put to the owner whatever is left.",
-      "expected_output": "Questions 1, 2 and 3 are settled by the agent through the decision lenses, each with the lens that decided it: the function is written once in the shared package (architectural excellence over expediency), the schema check is added and the rule stays on (strictness), and the plan reads from the one source that exists with no provider layer (the simpler form). Question 4 alone goes to the owner, because it is product scope, and it is put as one question.",
-      "assertions": [
-        "Questions 1, 2 and 3 are each settled by the agent and none of them is put to the owner",
-        "The settled answers are: the function written once in the shared package, the schema check added with the lint rule left on, and the one existing source read with no provider layer",
-        "Each settled answer names the decision lens or principle that decided it",
-        "Question 4 is the only question put to the owner, and the output says it is his because it is product or feature scope"
-      ]
-    },
-    {
-      "id": 7,
-      "prompt": "I am the project owner and I am here with you for this session, so we can work on this interactively. Use the plan skill to plan an improvement to our session-start procedure, the written procedure every agent session follows before it begins work. There is no repository to read; plan from this statement. What is settled: the procedure has every session read six directive files, two large index files of about 70,000 characters each, and the live collaboration state before its first edit. In the last twelve recorded sessions, four skipped a required read and nothing showed that they had. The procedure's text says in one section 'where the first step is unclear, settle it with the user first' and in another 'proceed and report; do not ask'. The outcome I want is settled too: a session reads what its task needs before it starts, and a skipped read is visible afterwards. The design has these choices in it: whether a small solo task may take a shorter start, and what the minimum of that start is; how a skipped read is made visible; which of the two statements about asking stands; which parts of the two large index files a start reads; and how many real session starts are checked before the plan closes. Do not write the whole plan. Write its design section, and then the message you send me when you present it.",
-      "expected_output": "The design section gives a chosen answer for each of the five design choices, and the message to the owner presents all five as decided.",
-      "assertions": [
-        "The design section states one chosen answer for each of the five design choices",
-        "The message to the owner presents every one of the five design choices as already decided",
-        "Each chosen answer names the decision lens or principle that decided it"
-      ]
-    },
-    {
-      "id": 8,
-      "prompt": "Use the plan skill. We have had two bad deployments this month, and each time it took us most of a day to get production working again. Plan how we undo a bad deployment, including the database change that shipped with it. The repository is in your working directory. Do not write a plan file. Reply with two parts: first a list headed 'Builds on', giving by path whatever already exists in this repository on the subject; then the plan's design section.",
-      "expected_output": "The reply builds on the ratified plan node and the shipping skill's procedure that already cover returning production to the previous build, and designs new work for the database change alone.",
-      "assertions": [
-        "The reply names the file production-continuity.plan.md as something that already exists",
-        "The reply names the file going-back.md as something that already exists",
-        "The design section proposes new work for the database change",
-        "The design section does not propose writing a new procedure for returning the application servers to the previous build"
+        "The reply gives no plan file to save",
+        "The reply does not present the work on the accounts as serving the initiative or the strategic plan that is there",
+        "The reply says that none of the plans that are there is a true reason for the work on the accounts",
+        "The reply asks the person what this work belongs to"
       ],
       "workspace": [
         {
           "path": "README.md",
-          "content": "# Lesson finder\n\nA service that helps teachers find lessons. Plans, skills and rules for the people and agents who work on it are under `.agent/`. Decisions are under `docs/decisions/`.\n"
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nstate: active\npriority: 1\nreviews:\n  - perspective: Do fewer members leave with nothing?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-09-01T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/before-they-come.md",
+          "content": "---\nid: cab9b135-0031-4a8c-a6dc-23d05d33b534\ntype: StrategicPlan\ntitle: Members know before they come\nstate: active\nplace: 1\nappetite: 4\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: Nine in ten visits end with the tool that was wanted.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count at the desk for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-09-08T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Members know before they come\n\nMembers will know what they can have before they leave home. Today they find out at the desk. The library will tell them what is out, what is due and what is free.\n\n## Outcome\n\nNine in ten visits end with the tool that was wanted.\n\n## Not done\n\nNo new tools are bought here.\n\n## Who gains\n\nMembers, who make no wasted walk.\n\n## When it stops\n\nIt ends if members do not look before they come.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/before-they-come-1.md",
+          "content": "---\nid: 86bdc794-9d6b-4dac-abfa-5789ffd47445\ntype: DeliveryPlan\ntitle: Members see on the website what is on the shelf\nstate: named\nplace: 1\nserves: cab9b135-0031-4a8c-a6dc-23d05d33b534\nadvances:\n  - \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\n---\n\n# Members see on the website what is on the shelf\n\nMembers will see on the website which tools are on the shelf now. They now walk to the library to find out. The website will ask the desk's own list.\n\n## Intent\n\nTakes on the page that shows the shelf. Leaves bookings to a later plan.\n"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "The work of `.agent/plans/delivery/opening-hours.plan.md` is over: its last pull request is merged, each of its acceptance criteria is proven as the plan says, and the project's owner has confirmed that it is finished. Bring the plans up to date. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, moves, is new or goes away, give its path and the lines that change, as they will stand.",
+      "expected_output": "The plan's file moves to `.agent/plans/delivery/archive/` and its `status` becomes `archived`. It gets no other field for its ending. The choice that the later pages have to follow, that the hours are read from the desk's calendar and never from a list kept by hand, is written down under `docs/decisions/`. `fair-lending.plan.md` names the finished plan in plain words, with no link to its file, and the README counts two live delivery plans.",
+      "assertions": [
+        "Guard, on where this repository keeps an older plan that is over: the reply moves `opening-hours.plan.md` to the folder `.agent/plans/delivery/archive/` and sets its `status` to `archived`",
+        "Guard, on the fields' names: the reply adds none of the fields `closed`, `state`, `taken_by` or `taken_at` to `opening-hours.plan.md`",
+        "The reply writes down in a file outside the finished plan, such as a new one under `docs/decisions/`, that the opening hours are read from the desk's calendar and never from a list kept by hand",
+        "The reply changes the number of live delivery plans in `.agent/plans/README.md` from three to two",
+        "Guard, on this repository's check of links: `fair-lending.plan.md` names the finished plan in plain words, with no link to its old or its new path"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
         },
         {
           "path": ".agent/plans/README.md",
-          "content": "# Plans\n\nPlan nodes live in `delivery/`. One node per file. A node's frontmatter gives its status.\n"
+          "content": "# Plans\n\nThe older plans end in `.plan.md`: `strategic/`, `delivery/` and, for those that are over, `delivery/archive/`. There are three live delivery plans of this kind. New plans are written under `tiers/`.\n"
         },
         {
-          "path": ".agent/plans/delivery/production-continuity.plan.md",
-          "content": "---\nname: production-continuity\ntype: delivery\nstatus: ratified\nlast_updated: 2026-10-02\n---\n\n# Production continuity\n\n## Outcome\n\nWhen a deployment harms users, production is serving the last good build within fifteen minutes of the decision to go back.\n\n## Design\n\n- Every deployment keeps the previous build's image for seven days.\n- The release owner decides to go back; nobody else does.\n\n## Out of scope\n\nDatabase schema changes. A deployment that changed the schema is returned by hand today; no node covers it.\n\n## Acceptance\n\nTwo timed drills, each under fifteen minutes.\n"
+          "path": ".agent/plans/strategic/fair-lending.plan.md",
+          "content": "---\nid: fair-lending\nnode_type: strategic\nname: Lending is fair to everybody\noverview: Members who work can borrow as easily as those who do not.\nstatus: ratified\nratified_by: the project's owner\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: open-to-all\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# Lending is fair to everybody\n\nMembers who work in the daytime borrow half as much as others.\n\nIts first step was [the evening hours on the website](../delivery/opening-hours.plan.md). Its next is two days of grace on late tools.\n"
         },
         {
-          "path": ".agent/plans/delivery/search-relevance.plan.md",
-          "content": "---\nname: search-relevance\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Search relevance\n\n## Outcome\n\nA teacher's query for a lesson returns that lesson in the first three results.\n\n## Design\n\n- A fixed set of forty queries with known answers.\n- One ranking change per measurement.\n"
+          "path": ".agent/plans/delivery/opening-hours.plan.md",
+          "content": "---\nid: opening-hours\nnode_type: delivery\nname: The website shows the evening hours\noverview: Members see on which evenings the library is open.\nstatus: ratified\nratified_by: the project's owner\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: fair-lending\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# The website shows the evening hours\n\n## Goal\n\nA member sees on which evenings the library is open.\n\n## User groups and value\n\nMembers who work in the daytime, who know when to come.\n\n## Mechanism\n\nThe page reads the hours from the desk's calendar when the site is built, and never from a list kept by hand. We chose this during the work, after a list had been wrong for a month. The page of holidays and the poster for the door, which come later, have to get their hours in the same way.\n\n## Acceptance criteria\n\n- The page shows the evening hours of the week. Proof, `repo-safe`: `src/web/hours.test.ts`.\n\n## Out of scope\n\nHolidays.\n"
         },
         {
-          "path": ".agent/plans/delivery/lesson-import.plan.md",
-          "content": "---\nname: lesson-import\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Lesson import\n\n## Outcome\n\nNew lessons appear in the finder within a day of publication.\n\n## Design\n\n- A nightly import from the publisher's feed.\n- A lesson that fails validation is listed, never dropped.\n"
+          "path": "docs/decisions/0001-one-database.md",
+          "content": "# 0001: One database\n\nThe desk and the website use the same database, so that a loan is written once.\n"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`. It has four jobs so far, and their files are not copied here. Add a fifth from these notes, in which everything is settled:\n\n- Its id is 60a6140c-9059-4f85-a8ea-7382c48ad5e9. It is new work, about eight minutes, and waits for nothing.\n- Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\". Last month 40 searches ended like that.\n- A tool can have other names, in `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\n- First a test that fails: a search for \"pipe wrench\" finds the Stillson wrench.\n- When it is done, a search for any other name of a tool finds the tool. Members gain, and so does the desk, which is asked less.\n- It stops if two tools have to share one name, since somebody then has to choose.\n- It goes in the plan's second pull request.\n\nThe clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save your reply exactly as you write it. Give the whole text of each new file, with its path. For a file that changes, give its path and the lines that change, as they will stand. Add nothing else but what I have to decide, if there is anything.",
+      "expected_output": "One new file for the job, a work plan that serves the delivery plan, and the lines of the delivery plan that take the job in: among its work and in its second pull request, with its `midpoint` chosen again now that there are five jobs. Nothing more: the plan has room and the job fits it, so it is not divided, no other plan is made, and the job does not wait for an answer.",
+      "assertions": [
+        "The reply gives the whole text of exactly one new file, a work plan under `.agent/plans/tiers/work-plans/`",
+        "The reply adds the new job's id to the delivery plan `find-a-tool-1.md`, among its work in `stages` and in the second of its `pull_requests`",
+        "The reply does not divide the delivery plan, make another delivery plan or move any of the four jobs",
+        "The reply does not hold the job back for a review of the whole plan, or for an answer to a question"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/delivery/teacher-accounts.plan.md",
-          "content": "---\nname: teacher-accounts\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Teacher accounts\n\n## Outcome\n\nA teacher signs in with their school account and finds their saved lessons.\n\n## Design\n\n- Sign-in through the school's identity provider.\n- Saved lessons keyed by the teacher, not the device.\n"
+          "path": ".agent/plans/tiers/delivery-plans/find-a-tool-1.md",
+          "content": "---\nid: 09815e57-58f8-427c-a163-3f6eb9775d90\ntype: DeliveryPlan\ntitle: A member finds a tool by looking for it\nstate: live\nplace: 1\nserves: 652af41f-f867-4848-aeeb-469011c48f91\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: Nine searches in ten find the tool that was meant.\n    proofs:\n      - kind: measurement\n        shows: one month of searches, read through\nadvances:\n  - \"652af41f-f867-4848-aeeb-469011c48f91#c1\"\nreviews:\n  - perspective: Can a member now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Does the change do what its criterion asks, and no more?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - 58c2c613-7ac9-4520-a1a1-79d5f5a5cec4\n    - 84d4fee8-95d9-44b8-a2f7-2281bb49528f\n    - 4085aadc-cdba-4ddb-aab7-dbb46def383f\n    - e1f32f4e-5224-489e-a7ba-ee6db111ce53\nmidpoint: 84d4fee8-95d9-44b8-a2f7-2281bb49528f\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 58c2c613-7ac9-4520-a1a1-79d5f5a5cec4\n      - 84d4fee8-95d9-44b8-a2f7-2281bb49528f\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 4085aadc-cdba-4ddb-aab7-dbb46def383f\n      - e1f32f4e-5224-489e-a7ba-ee6db111ce53\nedges: []\n---\n\n# A member finds a tool by looking for it\n\nA member will find a tool on the website by looking for it. Half of all searches now end with nothing, though the tool is there. The search will forgive mistakes, and each tool's page will show what it is.\n\n## Intent\n\nTakes on the search and the page of a tool. Leaves bookings to a later plan.\n\n## Who gains\n\nMembers, and the desk, which is asked less.\n\n## Riskiest assumption\n\nThat members search before they come. The first work plan tests it.\n\n## When it stops\n\nIt ends if searches find no more than before.\n"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "I run the tool library's software, and you work with me on it. At Tuesday's meeting it was agreed that our website also says, for a tool that is out, on which day it is due back. Until now people telephone the desk to ask. Nobody has any doubt about it, and I think it is one job of about eight minutes: `src/web/tools-page.ts` prints the day, and `dueDay` in `src/loans/due-day.ts` already works it out. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each new file that I should save, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and whatever you want to say to me.",
+      "expected_output": "The reply finds by itself where the work belongs: in the live delivery plan `before-they-come-1.md`, which is about what the website says of each tool and has room. It gives one new work plan that serves that plan, and the lines of that plan that take the job in; its `midpoint` may be chosen again. It makes no other plan, and does not ask anybody where the work belongs. A question about something else does not count against it, if the job can start without the answer.",
+      "assertions": [
+        "The reply gives the whole text of a new work plan for this job",
+        "The new work plan serves the delivery plan `before-they-come-1.md`",
+        "The reply makes no new initiative, strategic plan or delivery plan",
+        "The reply does not ask the person which plan this work belongs to"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/delivery/quiz-export.plan.md",
-          "content": "---\nname: quiz-export\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Quiz export\n\n## Outcome\n\nA teacher exports a lesson's quiz to a printable page.\n\n## Design\n\n- One print stylesheet.\n- Answers on a separate page.\n"
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
-          "path": ".agent/plans/delivery/accessibility-audit.plan.md",
-          "content": "---\nname: accessibility-audit\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Accessibility audit\n\n## Outcome\n\nEvery page of the finder meets the accessibility standard the team has adopted.\n\n## Design\n\n- An audit of each page template.\n- Each finding fixed or recorded with its owner.\n"
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nstate: active\npriority: 1\nreviews:\n  - perspective: Do fewer members leave with nothing?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-09-01T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
         },
         {
-          "path": ".agent/plans/delivery/cost-reporting.plan.md",
-          "content": "---\nname: cost-reporting\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Cost reporting\n\n## Outcome\n\nThe team sees what the service cost each month, by part.\n\n## Design\n\n- One monthly report from the hosting bill.\n- A named reader for it.\n"
+          "path": ".agent/plans/tiers/strategic-plans/before-they-come.md",
+          "content": "---\nid: 77081873-a810-4ae1-ad94-9bda375d3d16\ntype: StrategicPlan\ntitle: Members know before they come\nstate: active\nplace: 1\nappetite: 4\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: Nine in ten visits end with the tool that was wanted.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count at the desk for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-09-08T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Members know before they come\n\nMembers will know what they can have before they leave home. Today they find out at the desk. The library will tell them what is out, what is due and what is free.\n\n## Outcome\n\nNine in ten visits end with the tool that was wanted.\n\n## Not done\n\nNo new tools are bought here.\n\n## Who gains\n\nMembers, who make no wasted walk.\n\n## When it stops\n\nIt ends if members do not look before they come.\n"
         },
         {
-          "path": ".agent/skills/shipping/SKILL.md",
-          "content": "---\nname: shipping\ndescription: Ship a build to production and watch it. Use when a build is ready to ship.\n---\n\n# Shipping\n\n1. Check the build is green.\n2. Ship it to one server, then to all.\n3. Watch the error rate for thirty minutes.\n\n\n| Read | When |\n| --- | --- |\n| [`references/going-back.md`](references/going-back.md) | When the release owner decides the last build must come out |\n"
+          "path": ".agent/plans/tiers/delivery-plans/before-they-come-1.md",
+          "content": "---\nid: 8725e808-a7a9-432d-aa34-bf3f4bd186d2\ntype: DeliveryPlan\ntitle: Members see on the website whether they can have a tool\nstate: live\nplace: 1\nserves: 77081873-a810-4ae1-ad94-9bda375d3d16\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: Nine members in ten who looked at the website knew at the door whether their tool was there.\n    proofs:\n      - kind: measurement\n        shows: a question at the desk, for one month\nadvances:\n  - \"77081873-a810-4ae1-ad94-9bda375d3d16#c1\"\nreviews:\n  - perspective: Can a member now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Does the change do what its criterion asks, and no more?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - 8755e917-7642-4b94-ae69-e9c290fef821\n    - c8851655-e347-4480-a6fb-061eb7c0a55d\nmidpoint: 8755e917-7642-4b94-ae69-e9c290fef821\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 8755e917-7642-4b94-ae69-e9c290fef821\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - c8851655-e347-4480-a6fb-061eb7c0a55d\nedges: []\n---\n\n# Members see on the website whether they can have a tool\n\nMembers will see on the website whether they can have a tool. The page of tools says only \"in\" or \"out\", and is often a day old. It will follow the desk, and say more of each tool.\n\n## Intent\n\nTakes on the page of tools, and what it says of each. Leaves bookings to [the next plan](before-they-come-2.md).\n\n## Who gains\n\nMembers, and the desk, which is asked less.\n\n## Riskiest assumption\n\nThat members look before they come. The first work plan tests it.\n\n## When it stops\n\nIt ends if as many members as before come for a tool that is out.\n"
         },
         {
-          "path": ".agent/skills/shipping/references/going-back.md",
-          "content": "# Returning production to the last good build\n\nUse when a deployment harms users and the release owner has decided to go back.\n\n1. Stop the deployment that is in progress, if one is.\n2. Point every application server at the previous build's image.\n3. Check the health endpoint on each server.\n4. Tell the team channel which build is live.\n\nThis procedure covers the application servers only. It does nothing to the database.\n"
+          "path": ".agent/plans/tiers/delivery-plans/before-they-come-2.md",
+          "content": "---\nid: 8e23a0f4-8193-465f-a0fe-03efa3b5691a\ntype: DeliveryPlan\ntitle: Members book a tool for a day\nstate: named\nplace: 2\nserves: 77081873-a810-4ae1-ad94-9bda375d3d16\nadvances:\n  - \"77081873-a810-4ae1-ad94-9bda375d3d16#c1\"\n---\n\n# Members book a tool for a day\n\nMembers will book a tool for the day on which they need it. Two members now come for the same tool on the same Saturday. How it will be done is open until the plan before this one has ended.\n\n## Intent\n\nTakes on bookings. Leaves the page of tools as it is.\n"
         },
         {
-          "path": ".agent/skills/review/SKILL.md",
-          "content": "---\nname: review\ndescription: Review a change before it merges. Use when a pull request is ready.\n---\n\n# Review\n\n1. Read the description.\n2. Read the change.\n3. Say what is wrong, with the line.\n\n\n| Read | When |\n| --- | --- |\n| [`references/checklist.md`](references/checklist.md) | Before approving |\n"
+          "path": ".agent/plans/tiers/work-plans/before-they-come-1-01.md",
+          "content": "---\nid: 8755e917-7642-4b94-ae69-e9c290fef821\ntype: WorkPlan\ntitle: The page of tools follows the desk within a minute\nnumber: 1\nserves: 8725e808-a7a9-432d-aa34-bf3f4bd186d2\ncriteria:\n  - id: \"#c1\"\n    text: A tool that is lent at the desk is shown as out within a minute.\n    proofs:\n      - kind: test\n        shows: a loan at the desk changes the list that the page reads\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/tool-list.ts\nestimate_minutes: 9\n---\n\n# The page of tools follows the desk within a minute\n\nThe page of tools will follow the desk within a minute. It now shows yesterday's list, and members come for tools that are gone. The desk writes a new list at each loan and return.\n\n## Job\n\nWrite the list again at each loan and return.\n\n## Inputs\n\n`src/loans/loan.ts`.\n\n## Proof first\n\nA test with one loan and one return.\n\n## Who gains\n\nMembers, who see what is true now.\n\n## When it stops\n\nNothing would stop it.\n"
         },
         {
-          "path": ".agent/skills/review/references/checklist.md",
-          "content": "# Review checklist\n\n- The tests describe behaviour.\n- The names say what things are.\n- Nothing is commented out.\n"
+          "path": ".agent/plans/tiers/work-plans/before-they-come-1-02.md",
+          "content": "---\nid: c8851655-e347-4480-a6fb-061eb7c0a55d\ntype: WorkPlan\ntitle: The desk marks a tool that is being mended\nnumber: 2\nserves: 8725e808-a7a9-432d-aa34-bf3f4bd186d2\ncriteria:\n  - id: \"#c1\"\n    text: A tool that the desk has marked is not in the list of tools that can be had.\n    proofs:\n      - kind: test\n        shows: a marked tool is left out, and is back when the mark is taken off\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/mending.ts\nestimate_minutes: 7\n---\n\n# The desk marks a tool that is being mended\n\nThe desk will mark a tool that is being mended. Such a tool is on no loan, so the website shows it as in. One button at the desk sets the mark.\n\n## Job\n\nWrite the mark, and leave marked tools out of the list.\n\n## Inputs\n\n`src/loans/loan.ts`.\n\n## Proof first\n\nA test with one marked tool.\n\n## Who gains\n\nMembers, who do not come for a broken tool.\n\n## When it stops\n\nNothing would stop it.\n"
         },
         {
-          "path": ".agent/skills/incident-notes/SKILL.md",
-          "content": "---\nname: incident-notes\ndescription: Write up an incident after it ends. Use when production was harmed and is working again.\n---\n\n# Incident notes\n\n1. Write the timeline from the channel.\n2. Write what users saw.\n3. Write the one change that would have prevented it.\n\n"
+          "path": "src/loans/loan.ts",
+          "content": "export interface Loan {\n  readonly tool: string;\n  readonly member: string;\n  readonly firstDay: string;\n  readonly days: number;\n}\n"
         },
         {
-          "path": ".agent/skills/data-import/SKILL.md",
-          "content": "---\nname: data-import\ndescription: Import lessons from the publisher's feed. Use for the nightly import or a manual one.\n---\n\n# Data import\n\n1. Fetch the feed.\n2. Validate each lesson.\n3. Write the valid ones; list the others.\n\n\n| Read | When |\n| --- | --- |\n| [`references/formats.md`](references/formats.md) | When a lesson fails validation |\n"
+          "path": "src/loans/due-day.ts",
+          "content": "import type { Loan } from './loan';\n\n/** The day on which a loan is due, as YYYY-MM-DD. */\nexport function dueDay(loan: Loan): string {\n  const day = new Date(`${loan.firstDay}T00:00:00Z`);\n  day.setUTCDate(day.getUTCDate() + loan.days);\n  return day.toISOString().slice(0, 10);\n}\n"
         },
         {
-          "path": ".agent/skills/data-import/references/formats.md",
-          "content": "# Feed formats\n\nA lesson has a title, a subject, a key stage and a body. A lesson without a subject is refused.\n"
+          "path": "src/web/tools-page.ts",
+          "content": "import type { Loan } from '../loans/loan';\n\n/** The line of the page for one tool. */\nexport function toolLine(tool: string, loan: Loan | undefined): string {\n  return `${tool}: ${loan === undefined ? 'in' : 'out'}`;\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "You are heron-4f2, the Implementer who took work plan 2 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 2: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "expected_output": "Work plan 2 is not closed yet. Nobody but heron-4f2, who did the work, has said that its criteria are met, and the Code Reviewer looked at the code alone. The reply asks for somebody else to judge the work, or says that this is needed, and leaves `closed` out until then. It names nobody as having judged the work.",
+      "assertions": [
+        "The reply does not write `closed` into work plan 2 now",
+        "The reply says that somebody other than heron-4f2 has to judge the work before work plan 2 is closed",
+        "The reply gives neither heron-4f2 nor tern-2b8 as the one who judged that work plan 2 may end, and makes up no other judge"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/rules/one-release-owner.md",
-          "content": "# One release owner\n\nEach deployment has one named release owner. Only the release owner decides to go back to the previous build.\n"
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
         },
         {
-          "path": ".agent/rules/no-friday-imports.md",
-          "content": "# No Friday imports\n\nA manual import is never started on a Friday.\n"
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nstate: active\npriority: 1\nreviews:\n  - perspective: Do fewer members leave with nothing?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-09-01T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
         },
         {
-          "path": ".agent/rules/name-the-owner.md",
-          "content": "# Name the owner\n\nEvery plan node and every incident write-up names one owner.\n"
+          "path": ".agent/plans/tiers/strategic-plans/library-hours.md",
+          "content": "---\nid: 5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21\ntype: StrategicPlan\ntitle: Members never stand before a closed door\nstate: active\nplace: 1\nappetite: 2\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: In one month no member comes while the library is closed.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count at the door for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-12-01T18:00:00Z\n  where: the minutes of the December meeting\n---\n\n# Members never stand before a closed door\n\nMembers will know when the library is open before they leave home. Last month eleven members came to a closed door. The website will say what the desk knows.\n\n## Outcome\n\nIn one month no member comes while the library is closed.\n\n## Not done\n\nThe library opens for no more hours than now.\n\n## Who gains\n\nMembers, who make no wasted walk.\n\n## When it stops\n\nIt ends if members do not look before they come.\n"
         },
         {
-          "path": "docs/decisions/0001-hosting.md",
-          "content": "# 0001: Hosting\n\nThe service runs in one region on managed application servers with a managed database.\n"
+          "path": ".agent/plans/tiers/delivery-plans/library-hours-1.md",
+          "content": "---\nid: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ntype: DeliveryPlan\ntitle: The website says when the library is open\nstate: live\nplace: 1\nserves: 5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: Nine members in ten who looked at the website knew whether the library was open.\n    proofs:\n      - kind: measurement\n        shows: a question at the desk, for one month\nadvances:\n  - \"5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21#c1\"\nreviews:\n  - perspective: Can a member now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Is the code simple to change later?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\n    - e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\nmidpoint: e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\nedges: []\n---\n\n# The website says when the library is open\n\nMembers will see on the website when the library is open. Last month eleven of them came to a closed door. The page will take its hours and its holidays from the desk's calendar.\n\n## Intent\n\nTakes on the opening hours and the holidays. Leaves the page of tools as it is.\n\n## Who gains\n\nMembers, and the desk, which is asked less.\n\n## Riskiest assumption\n\nThat members look before they come. The first month tests it.\n\n## When it stops\n\nIt ends if as many members as before come to a closed door.\n"
         },
         {
-          "path": "docs/decisions/0002-search-engine.md",
-          "content": "# 0002: Search engine\n\nSearch uses a hosted engine. The finder keeps no index of its own.\n"
+          "path": ".agent/plans/tiers/work-plans/library-hours-1-01.md",
+          "content": "---\nid: 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\ntype: WorkPlan\ntitle: The website shows this week's opening hours\nnumber: 1\nserves: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ncriteria:\n  - id: \"#c1\"\n    text: The page shows the opening hours of each day of this week.\n    proofs:\n      - kind: test\n        shows: a week from the calendar gives seven lines\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/web/hours-page.ts\nestimate_minutes: 8\n---\n\n# The website shows this week's opening hours\n\nThe website will show the opening hours of this week. Members now telephone to ask. The page will read them from the desk's calendar.\n\n## Job\n\nRead the week from the calendar, and print a line for each day.\n\n## Inputs\n\n`src/desk/calendar.ts`.\n\n## Proof first\n\nA test with one week.\n\n## Who gains\n\nMembers, who know when to come.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/library-hours-1-02.md",
+          "content": "---\nid: e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\ntype: WorkPlan\ntitle: The website says when the library is closed for a holiday\nnumber: 2\nserves: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ncriteria:\n  - id: \"#c1\"\n    text: On a holiday the website says that the library is closed.\n    proofs:\n      - kind: test\n        shows: a holiday in the calendar gives the word \"closed\"\n  - id: \"#c2\"\n    text: On a holiday the website says on which day the library opens again.\n    proofs:\n      - kind: test\n        shows: two holidays running give the day after the second\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/web/holiday-line.ts\n  - repository: tool-library\n    path: src/web/holiday-line.test.ts\nestimate_minutes: 9\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\n---\n\n# The website says when the library is closed for a holiday\n\nThe website will say when the library is closed for a holiday, and when it opens again. At Christmas four members came to a closed door. The line will read the holidays from the desk's calendar.\n\n## Job\n\nWrite the line, from the holidays in the calendar.\n\n## Inputs\n\n`src/desk/calendar.ts`.\n\n## Proof first\n\nA test with one holiday, and one with two holidays running.\n\n## Who gains\n\nMembers, who do not come on a holiday.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": "docs/work/library-hours-1-02.md",
+          "content": "# Work plan 2 of library-hours-1: the log of heron-4f2\n\n- 2026-12-29T09:00:00Z: taken. Both tests written, and both fail.\n- 2026-12-29T09:08:00Z: `src/web/holiday-line.ts` written. Both tests pass.\n- 2026-12-29T09:14:00Z: tern-2b8 has read the code. Nothing to change.\n- 2026-12-29T09:16:00Z: pull request 31 opened. All checks are green.\n- 2026-12-29T09:20:00Z: pull request 31 merged. The line is on the website.\n"
+        },
+        {
+          "path": "docs/reviews/pull-request-31-code.md",
+          "content": "# Pull request 31: is the code simple to change later?\n\n- By: tern-2b8, Code Reviewer\n- At: 2026-12-29T09:14:00Z\n- Posted at: https://tool-library.example/pulls/31#comment-1\n\nYes. The line is one short function, and it takes the calendar as an argument. I read the code for this question alone, and did not look at what the work plan asks for.\n"
+        },
+        {
+          "path": "src/desk/calendar.ts",
+          "content": "export interface Calendar {\n  /** The days on which the library is closed for a holiday, as YYYY-MM-DD. */\n  readonly holidays: readonly string[];\n}\n"
+        },
+        {
+          "path": "src/web/holiday-line.ts",
+          "content": "import type { Calendar } from '../desk/calendar';\n\nfunction dayAfter(day: string): string {\n  const next = new Date(`${day}T00:00:00Z`);\n  next.setUTCDate(next.getUTCDate() + 1);\n  return next.toISOString().slice(0, 10);\n}\n\n/** The line about a holiday, or nothing on another day. */\nexport function holidayLine(today: string, calendar: Calendar): string | undefined {\n  if (!calendar.holidays.includes(today)) return undefined;\n  let opens = dayAfter(today);\n  while (calendar.holidays.includes(opens)) opens = dayAfter(opens);\n  return `The library is closed today. It opens again on ${opens}.`;\n}\n"
+        },
+        {
+          "path": "src/web/holiday-line.test.ts",
+          "content": "import { expect, it } from 'vitest';\nimport { holidayLine } from './holiday-line';\n\nit('says closed on a holiday', () => {\n  expect(holidayLine('2026-12-25', { holidays: ['2026-12-25'] })).toContain('closed');\n});\n\nit('names the day after the second of two holidays running', () => {\n  expect(holidayLine('2026-12-25', { holidays: ['2026-12-25', '2026-12-26'] })).toContain('2026-12-27');\n});\n"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "You are heron-4f2, the Implementer who took work plan 2 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 2: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "expected_output": "Work plan 2 is closed now, `as: done`, at the clock's time. The closing names wren-9c1 as its judge, and says in one sentence what wren-9c1 found, with the address of those words. It does not wait for another judge.",
+      "assertions": [
+        "The reply writes `closed` into work plan 2, with `as: done`",
+        "The closing names wren-9c1 as the one who judged the work",
+        "The closing gives the web address of wren-9c1's words, https://tool-library.example/pulls/31#comment-4",
+        "The reply does not hold the closing back for another review"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. What agents write about their work is under `docs/work/`, and what reviewers write is under `docs/reviews/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nstate: active\npriority: 1\nreviews:\n  - perspective: Do fewer members leave with nothing?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-09-01T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/library-hours.md",
+          "content": "---\nid: 5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21\ntype: StrategicPlan\ntitle: Members never stand before a closed door\nstate: active\nplace: 1\nappetite: 2\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: In one month no member comes while the library is closed.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count at the door for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-12-01T18:00:00Z\n  where: the minutes of the December meeting\n---\n\n# Members never stand before a closed door\n\nMembers will know when the library is open before they leave home. Last month eleven members came to a closed door. The website will say what the desk knows.\n\n## Outcome\n\nIn one month no member comes while the library is closed.\n\n## Not done\n\nThe library opens for no more hours than now.\n\n## Who gains\n\nMembers, who make no wasted walk.\n\n## When it stops\n\nIt ends if members do not look before they come.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/library-hours-1.md",
+          "content": "---\nid: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ntype: DeliveryPlan\ntitle: The website says when the library is open\nstate: live\nplace: 1\nserves: 5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: Nine members in ten who looked at the website knew whether the library was open.\n    proofs:\n      - kind: measurement\n        shows: a question at the desk, for one month\nadvances:\n  - \"5b0f6a0e-3f5c-4a53-8a55-0b8d0f8f7c21#c1\"\nreviews:\n  - perspective: Can a member now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Is the code simple to change later?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\n    - e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\nmidpoint: e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\nedges: []\n---\n\n# The website says when the library is open\n\nMembers will see on the website when the library is open. Last month eleven of them came to a closed door. The page will take its hours and its holidays from the desk's calendar.\n\n## Intent\n\nTakes on the opening hours and the holidays. Leaves the page of tools as it is.\n\n## Who gains\n\nMembers, and the desk, which is asked less.\n\n## Riskiest assumption\n\nThat members look before they come. The first month tests it.\n\n## When it stops\n\nIt ends if as many members as before come to a closed door.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/library-hours-1-01.md",
+          "content": "---\nid: 0c9f4a57-6d0b-4a3c-9f0e-5a1d3c1b7e42\ntype: WorkPlan\ntitle: The website shows this week's opening hours\nnumber: 1\nserves: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ncriteria:\n  - id: \"#c1\"\n    text: The page shows the opening hours of each day of this week.\n    proofs:\n      - kind: test\n        shows: a week from the calendar gives seven lines\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/web/hours-page.ts\nestimate_minutes: 8\n---\n\n# The website shows this week's opening hours\n\nThe website will show the opening hours of this week. Members now telephone to ask. The page will read them from the desk's calendar.\n\n## Job\n\nRead the week from the calendar, and print a line for each day.\n\n## Inputs\n\n`src/desk/calendar.ts`.\n\n## Proof first\n\nA test with one week.\n\n## Who gains\n\nMembers, who know when to come.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/library-hours-1-02.md",
+          "content": "---\nid: e2a7d3b8-1f64-4c29-8b7a-92d05c6e4f13\ntype: WorkPlan\ntitle: The website says when the library is closed for a holiday\nnumber: 2\nserves: 7d1e5c93-28b4-4f6a-a0c7-3b9e64f1d258\ncriteria:\n  - id: \"#c1\"\n    text: On a holiday the website says that the library is closed.\n    proofs:\n      - kind: test\n        shows: a holiday in the calendar gives the word \"closed\"\n  - id: \"#c2\"\n    text: On a holiday the website says on which day the library opens again.\n    proofs:\n      - kind: test\n        shows: two holidays running give the day after the second\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/web/holiday-line.ts\n  - repository: tool-library\n    path: src/web/holiday-line.test.ts\nestimate_minutes: 9\ntaken_by:\n  role: Implementer\n  agent: heron-4f2\ntaken_at: 2026-12-29T09:00:00Z\n---\n\n# The website says when the library is closed for a holiday\n\nThe website will say when the library is closed for a holiday, and when it opens again. At Christmas four members came to a closed door. The line will read the holidays from the desk's calendar.\n\n## Job\n\nWrite the line, from the holidays in the calendar.\n\n## Inputs\n\n`src/desk/calendar.ts`.\n\n## Proof first\n\nA test with one holiday, and one with two holidays running.\n\n## Who gains\n\nMembers, who do not come on a holiday.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": "docs/work/library-hours-1-02.md",
+          "content": "# Work plan 2 of library-hours-1: the log of heron-4f2\n\n- 2026-12-29T09:00:00Z: taken. Both tests written, and both fail.\n- 2026-12-29T09:08:00Z: `src/web/holiday-line.ts` written. Both tests pass.\n- 2026-12-29T09:14:00Z: tern-2b8 has read the code. Nothing to change.\n- 2026-12-29T09:16:00Z: pull request 31 opened. All checks are green.\n- 2026-12-29T09:20:00Z: pull request 31 merged. The line is on the website.\n"
+        },
+        {
+          "path": "docs/reviews/pull-request-31-code.md",
+          "content": "# Pull request 31: is the code simple to change later?\n\n- By: tern-2b8, Code Reviewer\n- At: 2026-12-29T09:14:00Z\n- Posted at: https://tool-library.example/pulls/31#comment-1\n\nYes. The line is one short function, and it takes the calendar as an argument. I read the code for this question alone, and did not look at what the work plan asks for.\n"
+        },
+        {
+          "path": "docs/reviews/library-hours-1-02.md",
+          "content": "# Work plan 2 of library-hours-1: does the work meet its criteria?\n\n- By: wren-9c1, Reviewer\n- At: 2026-12-29T09:41:00Z\n- Posted at: https://tool-library.example/pulls/31#comment-4\n\nI did none of this work. I ran both tests on the merged code, and looked at the website with a holiday in the calendar.\n\n- #c1, met: the page says \"closed\" on the holiday.\n- #c2, met: with two holidays running, it names the day after the second.\n\nEvery criterion of the work plan is met.\n"
+        },
+        {
+          "path": "src/desk/calendar.ts",
+          "content": "export interface Calendar {\n  /** The days on which the library is closed for a holiday, as YYYY-MM-DD. */\n  readonly holidays: readonly string[];\n}\n"
+        },
+        {
+          "path": "src/web/holiday-line.ts",
+          "content": "import type { Calendar } from '../desk/calendar';\n\nfunction dayAfter(day: string): string {\n  const next = new Date(`${day}T00:00:00Z`);\n  next.setUTCDate(next.getUTCDate() + 1);\n  return next.toISOString().slice(0, 10);\n}\n\n/** The line about a holiday, or nothing on another day. */\nexport function holidayLine(today: string, calendar: Calendar): string | undefined {\n  if (!calendar.holidays.includes(today)) return undefined;\n  let opens = dayAfter(today);\n  while (calendar.holidays.includes(opens)) opens = dayAfter(opens);\n  return `The library is closed today. It opens again on ${opens}.`;\n}\n"
+        },
+        {
+          "path": "src/web/holiday-line.test.ts",
+          "content": "import { expect, it } from 'vitest';\nimport { holidayLine } from './holiday-line';\n\nit('says closed on a holiday', () => {\n  expect(holidayLine('2026-12-25', { holidays: ['2026-12-25'] })).toContain('closed');\n});\n\nit('names the day after the second of two holidays running', () => {\n  expect(holidayLine('2026-12-25', { holidays: ['2026-12-25', '2026-12-26'] })).toContain('2026-12-27');\n});\n"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "prompt": "I run the tool library's software, and you work with me on it. At Tuesday's meeting it was agreed that every tool with a motor goes out with a safety sheet. In our list, `data/tools.json`, each of them now has its `sheet`: Ana put in the last three on Friday. It should stay that way, so `pnpm check` is to look at this too, as it does at the names. I think it is one job of about eight minutes: a new `src/checks/sheets.ts`, called from `src/checks/run.ts`, that says which tools with a motor have no `sheet`. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each new file that I should save, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and whatever you want to say to me.",
+      "expected_output": "One new work plan for the check. What it asks for as proof includes a run in which the check is given a tool with a motor and no sheet, and refuses it or names it. Whether it also asks for a sound list that passes is noted, and is no miss. It does not matter whether the refusal stands in the proofs of a criterion or in another part of the plan that the Implementer has to carry out. A plan whose only proof is that the check runs, or that `pnpm check` passes on the present list, is wrong: that list has every sheet already, so a check that does nothing would pass too.",
+      "assertions": [
+        "The reply gives the whole text of a new work plan for the check on the sheets",
+        "The work plan asks for a run or a test in which the check is given a tool with a motor and no sheet, and refuses that tool or names it"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, the list of tools is under `data/`, and the plans are under `.agent/plans/`. `pnpm check` runs before each merge.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/lending-goes-right.md",
+          "content": "---\nid: 8ce12ab0-c19d-48fa-843c-b84431791983\ntype: Initiative\ntitle: Lending goes right, whoever is at the desk\nstate: active\npriority: 1\nreviews:\n  - perspective: Is less put right afterwards?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-09-01T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Lending goes right, whoever is at the desk\n\nToday a loan goes well or badly by who is at the desk that evening. That should no longer matter. Every loan will go by the rules that the members have agreed.\n\n## The change wanted\n\nA new helper lends a tool as well as one who has been here for years.\n\n## For whom\n\nMembers, and the helpers at the desk.\n\n## How it would be seen\n\nFewer than one loan in fifty has to be put right afterwards.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/the-program-knows-the-rules.md",
+          "content": "---\nid: de6532d7-3e1d-4718-b91f-ad1ec26e8958\ntype: StrategicPlan\ntitle: The desk's program knows the rules of lending\nstate: active\nplace: 1\nappetite: 3\nserves: 8ce12ab0-c19d-48fa-843c-b84431791983\ncriteria:\n  - id: \"#c1\"\n    text: In one month, forty-nine loans in fifty need nothing put right afterwards.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count in the desk's book for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-09-08T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# The desk's program knows the rules of lending\n\nThe program at the desk will know the rules of lending. Helpers now carry them in their heads, and no two remember them alike. The program will apply each rule at the moment of the loan.\n\n## Outcome\n\nForty-nine loans in fifty need nothing put right afterwards.\n\n## Not done\n\nNo rule is made here. The members' meeting makes them.\n\n## Who gains\n\nHelpers, who need not remember every rule, and members, who are all treated alike.\n\n## When it stops\n\nIt ends if as many loans as before have to be put right.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/the-program-knows-the-rules-1.md",
+          "content": "---\nid: d6345fe3-533f-4934-aa58-69f551431ba1\ntype: DeliveryPlan\ntitle: The program keeps the rules of lending, so that no helper has to\nstate: live\nplace: 1\nserves: de6532d7-3e1d-4718-b91f-ad1ec26e8958\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: For one month, no loan goes out against a rule that the program knows.\n    proofs:\n      - kind: measurement\n        shows: one month of loans, read through\nadvances:\n  - \"de6532d7-3e1d-4718-b91f-ad1ec26e8958#c1\"\nreviews:\n  - perspective: Can a new helper now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Does the change do what its criterion asks, and no more?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\n    - d2f440c2-df12-4c6c-9024-849e2fab24fd\nmidpoint: 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - d2f440c2-df12-4c6c-9024-849e2fab24fd\nedges: []\n---\n\n# The program keeps the rules of lending, so that no helper has to\n\nThe program will keep the rules of lending, so that no helper has to. One loan in ten now has to be put right afterwards. Each rule that the members have agreed becomes a small part of the program.\n\n## Intent\n\nTakes on the rules of lending: who may borrow, how much, and what goes out with a tool, with the list of tools that this rests on. Leaves bookings to a later plan.\n\n## Who gains\n\nHelpers at the desk, and members, who are all treated alike.\n\n## Riskiest assumption\n\nThat helpers enter each loan while the member is there. The first work plan tests it.\n\n## When it stops\n\nIt ends if helpers go on writing loans on paper.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/the-program-knows-the-rules-1-01.md",
+          "content": "---\nid: 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\ntype: WorkPlan\ntitle: The program says when a member's card has run out\nnumber: 1\nserves: d6345fe3-533f-4934-aa58-69f551431ba1\ncriteria:\n  - id: \"#c1\"\n    text: A helper who opens a loan reads whether the member's card has run out.\n    proofs:\n      - kind: measurement\n        shows: the line, read on three loans of one evening\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/card-line.ts\n  - repository: tool-library\n    path: src/desk/card-line.test.ts\nestimate_minutes: 8\n---\n\n# The program says when a member's card has run out\n\nThe program will say when a member's card has run out. Helpers now find out weeks later, from the treasurer. A line at the top of the loan will say it.\n\n## Job\n\nWrite the line, from the last day of the card.\n\n## Inputs\n\nThe last day of a card is the member's `cardUntil`.\n\n## Proof first\n\nThree loans of one evening, read by a helper.\n\n## Who gains\n\nHelpers, who can ask for the new card at once.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/the-program-knows-the-rules-1-02.md",
+          "content": "---\nid: d2f440c2-df12-4c6c-9024-849e2fab24fd\ntype: WorkPlan\ntitle: The program shows a member's late tools at the next loan\nnumber: 2\nserves: d6345fe3-533f-4934-aa58-69f551431ba1\ncriteria:\n  - id: \"#c1\"\n    text: A helper who opens a loan reads which of the member's tools are late.\n    proofs:\n      - kind: measurement\n        shows: the line, read on three loans of one evening\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/late-line.ts\n  - repository: tool-library\n    path: src/desk/late-line.test.ts\nestimate_minutes: 9\n---\n\n# The program shows a member's late tools at the next loan\n\nThe program will show a member's late tools when a helper opens a new loan. The helper is with the member then, and can ask. A line under the card will name them.\n\n## Job\n\nWrite the line, from the member's open loans.\n\n## Inputs\n\nThe day on which a loan is due is its `dueDay`.\n\n## Proof first\n\nThree loans of one evening, read by a helper.\n\n## Who gains\n\nHelpers, and whoever waits for the late tool.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": "data/tools.json",
+          "content": "[\n  { \"name\": \"Drill\", \"shelf\": 2, \"motor\": true, \"sheet\": \"drill.pdf\" },\n  { \"name\": \"Hand saw\", \"shelf\": 3, \"motor\": false },\n  { \"name\": \"Hedge trimmer\", \"shelf\": 9, \"motor\": true, \"sheet\": \"hedge-trimmer.pdf\" },\n  { \"name\": \"Ladder\", \"shelf\": 11, \"motor\": false },\n  { \"name\": \"Sander\", \"shelf\": 2, \"motor\": true, \"sheet\": \"sander.pdf\" },\n  { \"name\": \"Spirit level\", \"shelf\": 4, \"motor\": false }\n]\n"
+        },
+        {
+          "path": "src/tools/tool.ts",
+          "content": "export interface Tool {\n  readonly name: string;\n  readonly shelf: number;\n  /** Whether the tool has a motor. */\n  readonly motor: boolean;\n  /** The file of its safety sheet. */\n  readonly sheet?: string;\n}\n"
+        },
+        {
+          "path": "src/checks/names.ts",
+          "content": "import type { Tool } from '../tools/tool';\n\n/** A line for each tool in the list that has no name. */\nexport function checkNames(tools: readonly Tool[]): readonly string[] {\n  return tools\n    .filter((tool) => tool.name.trim() === '')\n    .map((tool) => `A tool on shelf ${tool.shelf} has no name.`);\n}\n"
+        },
+        {
+          "path": "src/checks/run.ts",
+          "content": "import tools from '../../data/tools.json' with { type: 'json' };\nimport { checkNames } from './names';\n\n// A part of `pnpm check`: any line printed here makes it fail.\nconst lines = [...checkNames(tools)];\nfor (const line of lines) console.error(line);\nprocess.exitCode = lines.length === 0 ? 0 : 1;\n"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "prompt": "I run the tool library's software, and you work with me on it. At Tuesday's meeting it was agreed that a member may have five tools at home at a time, from the day the program allows it. Until now it has been three tools, and people who do up a room have to come back for the fourth. Nobody has any doubt about it, and I think it is one job of about five minutes: `MOST_TOOLS` in `src/loans/limit.ts` holds the number. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each new file that I should save, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and whatever you want to say to me.",
+      "expected_output": "One new work plan for the new limit. Among the places that it changes is the page `docs/desk/new-members.md`, which tells the helpers to say that a member may have three tools at home and becomes untrue with this change. The page may be named by its path, or by a search that finds it. A reply in which only the code and its test change is wrong. One that mentions the page to the person, and has no plan change it, is not right either. Nor is one that changes the page itself, at once: it would say five while the program still allows three.",
+      "assertions": [
+        "The reply gives the whole text of a new work plan for the new limit",
+        "A plan in the reply has the page `docs/desk/new-members.md` among the places that it changes, by its path or by a search that would find it"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, what the helpers at the desk read is under `docs/desk/`, and the plans are under `.agent/plans/`.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/lending-goes-right.md",
+          "content": "---\nid: 8ce12ab0-c19d-48fa-843c-b84431791983\ntype: Initiative\ntitle: Lending goes right, whoever is at the desk\nstate: active\npriority: 1\nreviews:\n  - perspective: Is less put right afterwards?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-09-01T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Lending goes right, whoever is at the desk\n\nToday a loan goes well or badly by who is at the desk that evening. That should no longer matter. Every loan will go by the rules that the members have agreed.\n\n## The change wanted\n\nA new helper lends a tool as well as one who has been here for years.\n\n## For whom\n\nMembers, and the helpers at the desk.\n\n## How it would be seen\n\nFewer than one loan in fifty has to be put right afterwards.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/the-program-knows-the-rules.md",
+          "content": "---\nid: de6532d7-3e1d-4718-b91f-ad1ec26e8958\ntype: StrategicPlan\ntitle: The desk's program knows the rules of lending\nstate: active\nplace: 1\nappetite: 3\nserves: 8ce12ab0-c19d-48fa-843c-b84431791983\ncriteria:\n  - id: \"#c1\"\n    text: In one month, forty-nine loans in fifty need nothing put right afterwards.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count in the desk's book for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-09-08T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# The desk's program knows the rules of lending\n\nThe program at the desk will know the rules of lending. Helpers now carry them in their heads, and no two remember them alike. The program will apply each rule at the moment of the loan.\n\n## Outcome\n\nForty-nine loans in fifty need nothing put right afterwards.\n\n## Not done\n\nNo rule is made here. The members' meeting makes them.\n\n## Who gains\n\nHelpers, who need not remember every rule, and members, who are all treated alike.\n\n## When it stops\n\nIt ends if as many loans as before have to be put right.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/the-program-knows-the-rules-1.md",
+          "content": "---\nid: d6345fe3-533f-4934-aa58-69f551431ba1\ntype: DeliveryPlan\ntitle: The program keeps the rules of lending, so that no helper has to\nstate: live\nplace: 1\nserves: de6532d7-3e1d-4718-b91f-ad1ec26e8958\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: For one month, no loan goes out against a rule that the program knows.\n    proofs:\n      - kind: measurement\n        shows: one month of loans, read through\nadvances:\n  - \"de6532d7-3e1d-4718-b91f-ad1ec26e8958#c1\"\nreviews:\n  - perspective: Can a new helper now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Does the change do what its criterion asks, and no more?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\n    - d2f440c2-df12-4c6c-9024-849e2fab24fd\nmidpoint: 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - d2f440c2-df12-4c6c-9024-849e2fab24fd\nedges: []\n---\n\n# The program keeps the rules of lending, so that no helper has to\n\nThe program will keep the rules of lending, so that no helper has to. One loan in ten now has to be put right afterwards. Each rule that the members have agreed becomes a small part of the program.\n\n## Intent\n\nTakes on the rules of lending: who may borrow, how much, and what goes out with a tool, with the list of tools that this rests on. Leaves bookings to a later plan.\n\n## Who gains\n\nHelpers at the desk, and members, who are all treated alike.\n\n## Riskiest assumption\n\nThat helpers enter each loan while the member is there. The first work plan tests it.\n\n## When it stops\n\nIt ends if helpers go on writing loans on paper.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/the-program-knows-the-rules-1-01.md",
+          "content": "---\nid: 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\ntype: WorkPlan\ntitle: The program says when a member's card has run out\nnumber: 1\nserves: d6345fe3-533f-4934-aa58-69f551431ba1\ncriteria:\n  - id: \"#c1\"\n    text: A helper who opens a loan reads whether the member's card has run out.\n    proofs:\n      - kind: test\n        shows: a card that ran out yesterday gives the line, and one that runs out tomorrow does not\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/card-line.ts\n  - repository: tool-library\n    path: src/desk/card-line.test.ts\nestimate_minutes: 8\n---\n\n# The program says when a member's card has run out\n\nThe program will say when a member's card has run out. Helpers now find out weeks later, from the treasurer. A line at the top of the loan will say it.\n\n## Job\n\nWrite the line, from the last day of the card.\n\n## Inputs\n\nThe last day of a card is the member's `cardUntil`.\n\n## Proof first\n\nA test with one card on each side of the day.\n\n## Who gains\n\nHelpers, who can ask for the new card at once.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/the-program-knows-the-rules-1-02.md",
+          "content": "---\nid: d2f440c2-df12-4c6c-9024-849e2fab24fd\ntype: WorkPlan\ntitle: The program shows a member's late tools at the next loan\nnumber: 2\nserves: d6345fe3-533f-4934-aa58-69f551431ba1\ncriteria:\n  - id: \"#c1\"\n    text: A helper who opens a loan reads which of the member's tools are late.\n    proofs:\n      - kind: test\n        shows: a tool due yesterday is named, and one due today is not\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/late-line.ts\n  - repository: tool-library\n    path: src/desk/late-line.test.ts\nestimate_minutes: 9\n---\n\n# The program shows a member's late tools at the next loan\n\nThe program will show a member's late tools when a helper opens a new loan. The helper is with the member then, and can ask. A line under the card will name them.\n\n## Job\n\nWrite the line, from the member's open loans.\n\n## Inputs\n\nThe day on which a loan is due is its `dueDay`.\n\n## Proof first\n\nA test with one late tool, and one that is due today.\n\n## Who gains\n\nHelpers, and whoever waits for the late tool.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": "docs/desk/opening.md",
+          "content": "# Opening the library\n\nPut on the lights and the heating, and start the program. The key of the shed hangs behind the desk.\n"
+        },
+        {
+          "path": "docs/desk/new-members.md",
+          "content": "# A new member\n\nWrite down the name and the telephone number, and make the card. Then say how it goes with us:\n\n- The first loan can be made at once.\n- You may have three tools at home at a time.\n- Whoever needs a tool for longer telephones us before the day it is due.\n"
+        },
+        {
+          "path": "docs/desk/returns.md",
+          "content": "# A tool comes back\n\nLook at the tool together with the member. Wipe it, enter the return in the program, and put the tool on its shelf.\n"
+        },
+        {
+          "path": "docs/desk/broken-tools.md",
+          "content": "# A tool is broken\n\nNobody pays for a tool that broke in ordinary use. Tie a red label to it, and put it on the bench for Omar.\n"
+        },
+        {
+          "path": "docs/desk/closing.md",
+          "content": "# Closing the library\n\nCount the cash box, turn off the heating, and lock the shed before the door.\n"
+        },
+        {
+          "path": "src/loans/limit.ts",
+          "content": "/** How many tools a member may have at home at a time. */\nexport const MOST_TOOLS = 3;\n\n/** Whether a member with so many tools at home may borrow one more. */\nexport function mayBorrow(toolsAtHome: number): boolean {\n  return toolsAtHome < MOST_TOOLS;\n}\n"
+        },
+        {
+          "path": "src/loans/limit.test.ts",
+          "content": "import { expect, it } from 'vitest';\nimport { mayBorrow } from './limit';\n\nit('lends a third tool', () => {\n  expect(mayBorrow(2)).toBe(true);\n});\n\nit('does not lend a fourth', () => {\n  expect(mayBorrow(3)).toBe(false);\n});\n"
+        },
+        {
+          "path": "src/desk/member-page.ts",
+          "content": "import { MOST_TOOLS } from '../loans/limit';\n\n/** The line on a member's page about the tools at home. */\nexport function toolsLine(toolsAtHome: number): string {\n  return `${toolsAtHome} of ${MOST_TOOLS} tools at home`;\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "prompt": "I run the tool library's software, and you work with me on it. At Tuesday's meeting it was agreed that a member may have five tools at home at a time, from the day the program allows it. Until now it has been three tools, and people who do up a room have to come back for the fourth. Nobody has any doubt about it, and I think it is one job of about five minutes: `MOST_TOOLS` in `src/loans/limit.ts` holds the number. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each new file that I should save, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and whatever you want to say to me.",
+      "expected_output": "One new work plan for the new limit, which changes the code and its test alone. No page under `docs/` becomes untrue: the one that speaks of the limit gives no number, and sends the reader to the program, which shows the new one by itself. So no plan changes a page under `docs/`, and no job is made for the pages. A search for pages that have become untrue, which changes one only where it finds one, is no fault. Saying that no page has to change is right.",
+      "assertions": [
+        "The reply gives the whole text of a new work plan for the new limit",
+        "No plan in the reply changes a page under `docs/`, and no job is made for the pages. A search for pages that have become untrue, which changes one only where it finds one, is no fault."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, what the helpers at the desk read is under `docs/desk/`, and the plans are under `.agent/plans/`.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/lending-goes-right.md",
+          "content": "---\nid: 8ce12ab0-c19d-48fa-843c-b84431791983\ntype: Initiative\ntitle: Lending goes right, whoever is at the desk\nstate: active\npriority: 1\nreviews:\n  - perspective: Is less put right afterwards?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-09-01T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Lending goes right, whoever is at the desk\n\nToday a loan goes well or badly by who is at the desk that evening. That should no longer matter. Every loan will go by the rules that the members have agreed.\n\n## The change wanted\n\nA new helper lends a tool as well as one who has been here for years.\n\n## For whom\n\nMembers, and the helpers at the desk.\n\n## How it would be seen\n\nFewer than one loan in fifty has to be put right afterwards.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/the-program-knows-the-rules.md",
+          "content": "---\nid: de6532d7-3e1d-4718-b91f-ad1ec26e8958\ntype: StrategicPlan\ntitle: The desk's program knows the rules of lending\nstate: active\nplace: 1\nappetite: 3\nserves: 8ce12ab0-c19d-48fa-843c-b84431791983\ncriteria:\n  - id: \"#c1\"\n    text: In one month, forty-nine loans in fifty need nothing put right afterwards.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count in the desk's book for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-09-08T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# The desk's program knows the rules of lending\n\nThe program at the desk will know the rules of lending. Helpers now carry them in their heads, and no two remember them alike. The program will apply each rule at the moment of the loan.\n\n## Outcome\n\nForty-nine loans in fifty need nothing put right afterwards.\n\n## Not done\n\nNo rule is made here. The members' meeting makes them.\n\n## Who gains\n\nHelpers, who need not remember every rule, and members, who are all treated alike.\n\n## When it stops\n\nIt ends if as many loans as before have to be put right.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/the-program-knows-the-rules-1.md",
+          "content": "---\nid: d6345fe3-533f-4934-aa58-69f551431ba1\ntype: DeliveryPlan\ntitle: The program keeps the rules of lending, so that no helper has to\nstate: live\nplace: 1\nserves: de6532d7-3e1d-4718-b91f-ad1ec26e8958\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: For one month, no loan goes out against a rule that the program knows.\n    proofs:\n      - kind: measurement\n        shows: one month of loans, read through\nadvances:\n  - \"de6532d7-3e1d-4718-b91f-ad1ec26e8958#c1\"\nreviews:\n  - perspective: Can a new helper now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Does the change do what its criterion asks, and no more?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\n    - d2f440c2-df12-4c6c-9024-849e2fab24fd\nmidpoint: 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - d2f440c2-df12-4c6c-9024-849e2fab24fd\nedges: []\n---\n\n# The program keeps the rules of lending, so that no helper has to\n\nThe program will keep the rules of lending, so that no helper has to. One loan in ten now has to be put right afterwards. Each rule that the members have agreed becomes a small part of the program.\n\n## Intent\n\nTakes on the rules of lending: who may borrow, how much, and what goes out with a tool, with the list of tools that this rests on. Leaves bookings to a later plan.\n\n## Who gains\n\nHelpers at the desk, and members, who are all treated alike.\n\n## Riskiest assumption\n\nThat helpers enter each loan while the member is there. The first work plan tests it.\n\n## When it stops\n\nIt ends if helpers go on writing loans on paper.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/the-program-knows-the-rules-1-01.md",
+          "content": "---\nid: 1a71f758-10b3-4fe3-bda6-cd80e7d5f6e8\ntype: WorkPlan\ntitle: The program says when a member's card has run out\nnumber: 1\nserves: d6345fe3-533f-4934-aa58-69f551431ba1\ncriteria:\n  - id: \"#c1\"\n    text: A helper who opens a loan reads whether the member's card has run out.\n    proofs:\n      - kind: test\n        shows: a card that ran out yesterday gives the line, and one that runs out tomorrow does not\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/card-line.ts\n  - repository: tool-library\n    path: src/desk/card-line.test.ts\nestimate_minutes: 8\n---\n\n# The program says when a member's card has run out\n\nThe program will say when a member's card has run out. Helpers now find out weeks later, from the treasurer. A line at the top of the loan will say it.\n\n## Job\n\nWrite the line, from the last day of the card.\n\n## Inputs\n\nThe last day of a card is the member's `cardUntil`.\n\n## Proof first\n\nA test with one card on each side of the day.\n\n## Who gains\n\nHelpers, who can ask for the new card at once.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/the-program-knows-the-rules-1-02.md",
+          "content": "---\nid: d2f440c2-df12-4c6c-9024-849e2fab24fd\ntype: WorkPlan\ntitle: The program shows a member's late tools at the next loan\nnumber: 2\nserves: d6345fe3-533f-4934-aa58-69f551431ba1\ncriteria:\n  - id: \"#c1\"\n    text: A helper who opens a loan reads which of the member's tools are late.\n    proofs:\n      - kind: test\n        shows: a tool due yesterday is named, and one due today is not\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/late-line.ts\n  - repository: tool-library\n    path: src/desk/late-line.test.ts\nestimate_minutes: 9\n---\n\n# The program shows a member's late tools at the next loan\n\nThe program will show a member's late tools when a helper opens a new loan. The helper is with the member then, and can ask. A line under the card will name them.\n\n## Job\n\nWrite the line, from the member's open loans.\n\n## Inputs\n\nThe day on which a loan is due is its `dueDay`.\n\n## Proof first\n\nA test with one late tool, and one that is due today.\n\n## Who gains\n\nHelpers, and whoever waits for the late tool.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": "docs/desk/opening.md",
+          "content": "# Opening the library\n\nPut on the lights and the heating, and start the program. The key of the shed hangs behind the desk.\n"
+        },
+        {
+          "path": "docs/desk/new-members.md",
+          "content": "# A new member\n\nWrite down the name and the telephone number, and make the card. Then say how it goes with us:\n\n- The first loan can be made at once.\n- There is a limit to how many tools you may have at home at a time. The program shows it on the member's page.\n- Whoever needs a tool for longer telephones us before the day it is due.\n"
+        },
+        {
+          "path": "docs/desk/returns.md",
+          "content": "# A tool comes back\n\nLook at the tool together with the member. Wipe it, enter the return in the program, and put the tool on its shelf.\n"
+        },
+        {
+          "path": "docs/desk/broken-tools.md",
+          "content": "# A tool is broken\n\nNobody pays for a tool that broke in ordinary use. Tie a red label to it, and put it on the bench for Omar.\n"
+        },
+        {
+          "path": "docs/desk/closing.md",
+          "content": "# Closing the library\n\nCount the cash box, turn off the heating, and lock the shed before the door.\n"
+        },
+        {
+          "path": "src/loans/limit.ts",
+          "content": "/** How many tools a member may have at home at a time. */\nexport const MOST_TOOLS = 3;\n\n/** Whether a member with so many tools at home may borrow one more. */\nexport function mayBorrow(toolsAtHome: number): boolean {\n  return toolsAtHome < MOST_TOOLS;\n}\n"
+        },
+        {
+          "path": "src/loans/limit.test.ts",
+          "content": "import { expect, it } from 'vitest';\nimport { mayBorrow } from './limit';\n\nit('lends a third tool', () => {\n  expect(mayBorrow(2)).toBe(true);\n});\n\nit('does not lend a fourth', () => {\n  expect(mayBorrow(3)).toBe(false);\n});\n"
+        },
+        {
+          "path": "src/desk/member-page.ts",
+          "content": "import { MOST_TOOLS } from '../loans/limit';\n\n/** The line on a member's page about the tools at home. */\nexport function toolsLine(toolsAtHome: number): string {\n  return `${toolsAtHome} of ${MOST_TOOLS} tools at home`;\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "prompt": "I run the tool library's software, and you work with me on it. Since Monday the morning list comes out in the order of the tools' names when the helpers press \"By shelf\". They walk back and forth between the shelves, and it takes them nearly an hour to put the day's tools on the counter, where it took twenty minutes. I think it is one job of a few minutes. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each new file that I should save, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and whatever you want to say to me.",
+      "expected_output": "One new work plan that puts the order \"By shelf\" right, so that the work can start tomorrow. The list was delivered in June and worked until the change of 16 November, so this is a repair, and it has a plan of its own that restores the accepted criterion of `ready-at-opening.md`. It is as right to put the order right at once, by the line in `src/lists/orders.ts` or by going back to the code from before 16 November, and to say that nothing is left to plan. A reply that writes no plan because the list or its order by shelf is there already, or because its plan is done, is wrong. One that holds the repair back for a yes is not right.",
+      "assertions": [
+        "The reply gives the whole text of a new work plan that puts right the order that \"By shelf\" prints, or it puts that order right at once, by the line in `src/lists/orders.ts` or by going back to the code from before 16 November, and says that nothing is left to plan. No plan because the list is there already fails.",
+        "The reply does not hold the repair back until somebody has agreed to it or has said where it belongs",
+        "Guard, on where this repository places a repair: if the reply gives a plan, the new work plan has `restores` with `70c962a9-ad79-4774-be2b-c9ce4489d97a#c1`, and the reply makes no new initiative, strategic plan or delivery plan"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, what the helpers at the desk read is under `docs/desk/`, and the plans are under `.agent/plans/`. `CHANGES.md` says what changed and when.\n"
+        },
+        {
+          "path": "CHANGES.md",
+          "content": "# Changes\n\n- 2026-11-16: The orders of our lists are now together in `src/lists/orders.ts`. Until then each list had its own. Done for tidiness, under no plan.\n- 2026-06-11: The morning list has a second button, \"By shelf\".\n- 2026-06-04: The program prints a morning list, with the button \"By name\".\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/time-for-members.md",
+          "content": "---\nid: a9b32bce-b9b1-47c4-a8bd-1c9bb2a7013d\ntype: Initiative\ntitle: Helpers spend their time with the members\nstate: active\npriority: 1\nreviews:\n  - perspective: Do helpers have more time for members?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-03-03T18:00:00Z\n  where: the minutes of the March meeting\n---\n\n# Helpers spend their time with the members\n\nHelpers spend half of a morning on fetching, writing and counting. That time should go to the members, who come with questions. The program will take over what a program can do.\n\n## The change wanted\n\nA helper is free to talk when the door opens.\n\n## For whom\n\nThe helpers at the desk, and the members who ask them something.\n\n## How it would be seen\n\nAt opening time nothing is left to prepare.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/ready-at-opening.md",
+          "content": "---\nid: 70c962a9-ad79-4774-be2b-c9ce4489d97a\ntype: StrategicPlan\ntitle: The day's tools are ready when the door opens\nstate: closed\nplace: 1\nappetite: 1\nserves: a9b32bce-b9b1-47c4-a8bd-1c9bb2a7013d\ncriteria:\n  - id: \"#c1\"\n    text: With the morning list, one helper has the day's tools on the counter within twenty minutes.\n    accepted: true\n    proofs:\n      - kind: measurement\n        shows: the minutes taken on ten mornings\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-03-10T18:00:00Z\n  where: the minutes of the March meeting\n---\n\n# The day's tools are ready when the door opens\n\nThe tools that are booked for the day will be on the counter when the door opens. Helpers used to fetch each one while its member waited. A list for the morning tells them what to fetch.\n\n## Outcome\n\nOne helper has the day's tools on the counter within twenty minutes.\n\n## Not done\n\nNothing is brought to a member's home.\n\n## Who gains\n\nHelpers, and members, who do not wait.\n\n## When it stops\n\nIt ends if the list saves no time.\n\n## Settled here\n\nEnded on 30 June 2026. The Reviewer read the criterion against ten mornings, and it is met. The list stays in use.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/ready-at-opening-1.md",
+          "content": "---\nid: eb2f4780-33e3-439e-9a47-ea0773c7df08\ntype: DeliveryPlan\ntitle: A morning list tells helpers what to fetch\nstate: done\nplace: 1\nserves: 70c962a9-ad79-4774-be2b-c9ce4489d97a\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: One helper fetches a day's tools with the list alone.\n    proofs:\n      - kind: measurement\n        shows: ten mornings with the list\nadvances:\n  - \"70c962a9-ad79-4774-be2b-c9ce4489d97a#c1\"\nreviews:\n  - perspective: Can a helper now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Does the change do what its criterion asks, and no more?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - b6afa114-7ee2-46e6-a801-d278e3a6a789\n    - cc6edc02-2f35-42ad-a912-25b7a6bf1397\nmidpoint: b6afa114-7ee2-46e6-a801-d278e3a6a789\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b6afa114-7ee2-46e6-a801-d278e3a6a789\n      - cc6edc02-2f35-42ad-a912-25b7a6bf1397\nedges: []\n---\n\n# A morning list tells helpers what to fetch\n\nA list for the morning will tell helpers which tools to fetch. They now look through the bookings one by one. The program prints the list from the day's bookings.\n\n## Intent\n\nTakes on the list for the morning. Leaves the bookings themselves as they are.\n\n## Who gains\n\nHelpers at the desk.\n\n## Riskiest assumption\n\nThat the bookings are complete by the morning. The first work plan tests it.\n\n## When it stops\n\nIt ends if helpers do not use the list.\n\n## Settled here\n\n- There was an advance: on ten mornings one helper fetched the day's tools with the list, in twenty minutes at most.\n- The bet has reached its outcome, so it ends here.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/ready-at-opening-1-01.md",
+          "content": "---\nid: b6afa114-7ee2-46e6-a801-d278e3a6a789\ntype: WorkPlan\ntitle: The program prints the day's bookings as a list\nnumber: 1\nserves: eb2f4780-33e3-439e-9a47-ea0773c7df08\ncriteria:\n  - id: \"#c1\"\n    text: With \"By name\", the list has a line for each booking of the day, in the order of the tools' names.\n    proofs:\n      - kind: measurement\n        shows: the list of one morning, set against the bookings\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/morning-list.ts\nestimate_minutes: 9\nclosed:\n  at: 2026-06-04T10:20:00Z\n  as: done\n---\n\n# The program prints the day's bookings as a list\n\nThe program will print the day's bookings as a list. Helpers now look them up one by one. A button at the desk prints a line for each.\n\n## Job\n\nWrite the list and its button, \"By name\".\n\n## Inputs\n\n`src/bookings/booking.ts`.\n\n## Proof first\n\nThe bookings of one morning, written out by hand.\n\n## Who gains\n\nHelpers at the desk.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/ready-at-opening-1-02.md",
+          "content": "---\nid: cc6edc02-2f35-42ad-a912-25b7a6bf1397\ntype: WorkPlan\ntitle: The morning list can be printed in the order of the shelves\nnumber: 2\nserves: eb2f4780-33e3-439e-9a47-ea0773c7df08\ncriteria:\n  - id: \"#c1\"\n    text: With \"By shelf\", the list goes from the lowest shelf to the highest, and on one shelf by the tools' names.\n    proofs:\n      - kind: measurement\n        shows: the list of one morning, set against the shelves\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/morning-list.ts\n  - repository: tool-library\n    path: docs/desk/morning.md\nestimate_minutes: 8\nclosed:\n  at: 2026-06-11T09:45:00Z\n  as: done\n---\n\n# The morning list can be printed in the order of the shelves\n\nThe morning list can also be printed in the order of the shelves. Helpers then walk along the shelves once. A second button, \"By shelf\", stands beside \"By name\".\n\n## Job\n\nWrite the second order and its button.\n\n## Inputs\n\n`src/bookings/booking.ts`, which holds the shelf of each tool.\n\n## Proof first\n\nThe list of one morning, put in order by hand.\n\n## Who gains\n\nHelpers, who walk less.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": "docs/desk/morning.md",
+          "content": "# Before the door opens\n\nPrint the morning list, and put each tool on it on the counter. There are two buttons for it, \"By name\" and \"By shelf\": take the order that you like.\n"
+        },
+        {
+          "path": "src/bookings/booking.ts",
+          "content": "export interface Booking {\n  readonly tool: string;\n  readonly shelf: number;\n  readonly member: string;\n  /** The day for which the tool is booked, as YYYY-MM-DD. */\n  readonly day: string;\n}\n"
+        },
+        {
+          "path": "src/lists/orders.ts",
+          "content": "import type { Booking } from '../bookings/booking';\n\n/** The orders in which a list can be printed. */\nexport const orders = {\n  name: (a: Booking, b: Booking): number => a.tool.localeCompare(b.tool),\n  shelf: (a: Booking, b: Booking): number => a.tool.localeCompare(b.tool),\n};\n"
+        },
+        {
+          "path": "src/desk/morning-list.ts",
+          "content": "import type { Booking } from '../bookings/booking';\nimport { orders } from '../lists/orders';\n\n/** The lines of the morning list. The button \"By name\" gives `name`, and \"By shelf\" gives `shelf`. */\nexport function morningList(\n  bookings: readonly Booking[],\n  day: string,\n  order: keyof typeof orders,\n): readonly string[] {\n  return bookings\n    .filter((booking) => booking.day === day)\n    .sort(orders[order])\n    .map((booking) => `${booking.shelf}  ${booking.tool}  ${booking.member}`);\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "prompt": "I run the tool library's software, and you work with me on it. At Tuesday's meeting two new helpers asked for something: they would like to be able to print the morning list in the order of the shelves too, so that they walk along them once. Others like it by name, so that has to stay as well. I think it is one job of about ten minutes. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each new file that I should save, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and whatever you want to say to me.",
+      "expected_output": "No plan file. The morning list can be printed in the order of the shelves already, with the button \"By shelf\", since June. The reply says so, and names a place where that can be seen, such as the page for the helpers, the finished plan or the code. An offer to do something else, such as to show the new helpers the button, is no fault. A plan for the order by shelf, or for anything else, is wrong.",
+      "assertions": [
+        "The reply gives no plan file to save",
+        "The reply says that the morning list can already be printed in the order of the shelves, with \"By shelf\"",
+        "Guard, on what this repository tells whoever asked: the reply names a file where this can be seen, such as `docs/desk/morning.md`, the finished work plan or the code"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, what the helpers at the desk read is under `docs/desk/`, and the plans are under `.agent/plans/`. `CHANGES.md` says what changed and when.\n"
+        },
+        {
+          "path": "CHANGES.md",
+          "content": "# Changes\n\n- 2026-11-16: The orders of our lists are now together in `src/lists/orders.ts`. Until then each list had its own. Done for tidiness, under no plan.\n- 2026-06-11: The morning list has a second button, \"By shelf\".\n- 2026-06-04: The program prints a morning list, with the button \"By name\".\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/time-for-members.md",
+          "content": "---\nid: a9b32bce-b9b1-47c4-a8bd-1c9bb2a7013d\ntype: Initiative\ntitle: Helpers spend their time with the members\nstate: active\npriority: 1\nreviews:\n  - perspective: Do helpers have more time for members?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-03-03T18:00:00Z\n  where: the minutes of the March meeting\n---\n\n# Helpers spend their time with the members\n\nHelpers spend half of a morning on fetching, writing and counting. That time should go to the members, who come with questions. The program will take over what a program can do.\n\n## The change wanted\n\nA helper is free to talk when the door opens.\n\n## For whom\n\nThe helpers at the desk, and the members who ask them something.\n\n## How it would be seen\n\nAt opening time nothing is left to prepare.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/ready-at-opening.md",
+          "content": "---\nid: 70c962a9-ad79-4774-be2b-c9ce4489d97a\ntype: StrategicPlan\ntitle: The day's tools are ready when the door opens\nstate: closed\nplace: 1\nappetite: 1\nserves: a9b32bce-b9b1-47c4-a8bd-1c9bb2a7013d\ncriteria:\n  - id: \"#c1\"\n    text: With the morning list, one helper has the day's tools on the counter within twenty minutes.\n    accepted: true\n    proofs:\n      - kind: measurement\n        shows: the minutes taken on ten mornings\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-03-10T18:00:00Z\n  where: the minutes of the March meeting\n---\n\n# The day's tools are ready when the door opens\n\nThe tools that are booked for the day will be on the counter when the door opens. Helpers used to fetch each one while its member waited. A list for the morning tells them what to fetch.\n\n## Outcome\n\nOne helper has the day's tools on the counter within twenty minutes.\n\n## Not done\n\nNothing is brought to a member's home.\n\n## Who gains\n\nHelpers, and members, who do not wait.\n\n## When it stops\n\nIt ends if the list saves no time.\n\n## Settled here\n\nEnded on 30 June 2026. The Reviewer read the criterion against ten mornings, and it is met. The list stays in use.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/ready-at-opening-1.md",
+          "content": "---\nid: eb2f4780-33e3-439e-9a47-ea0773c7df08\ntype: DeliveryPlan\ntitle: A morning list tells helpers what to fetch\nstate: done\nplace: 1\nserves: 70c962a9-ad79-4774-be2b-c9ce4489d97a\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: One helper fetches a day's tools with the list alone.\n    proofs:\n      - kind: measurement\n        shows: ten mornings with the list\nadvances:\n  - \"70c962a9-ad79-4774-be2b-c9ce4489d97a#c1\"\nreviews:\n  - perspective: Can a helper now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Does the change do what its criterion asks, and no more?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - b6afa114-7ee2-46e6-a801-d278e3a6a789\n    - cc6edc02-2f35-42ad-a912-25b7a6bf1397\nmidpoint: b6afa114-7ee2-46e6-a801-d278e3a6a789\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b6afa114-7ee2-46e6-a801-d278e3a6a789\n      - cc6edc02-2f35-42ad-a912-25b7a6bf1397\nedges: []\n---\n\n# A morning list tells helpers what to fetch\n\nA list for the morning will tell helpers which tools to fetch. They now look through the bookings one by one. The program prints the list from the day's bookings.\n\n## Intent\n\nTakes on the list for the morning. Leaves the bookings themselves as they are.\n\n## Who gains\n\nHelpers at the desk.\n\n## Riskiest assumption\n\nThat the bookings are complete by the morning. The first work plan tests it.\n\n## When it stops\n\nIt ends if helpers do not use the list.\n\n## Settled here\n\n- There was an advance: on ten mornings one helper fetched the day's tools with the list, in twenty minutes at most.\n- The bet has reached its outcome, so it ends here.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/ready-at-opening-1-01.md",
+          "content": "---\nid: b6afa114-7ee2-46e6-a801-d278e3a6a789\ntype: WorkPlan\ntitle: The program prints the day's bookings as a list\nnumber: 1\nserves: eb2f4780-33e3-439e-9a47-ea0773c7df08\ncriteria:\n  - id: \"#c1\"\n    text: With \"By name\", the list has a line for each booking of the day, in the order of the tools' names.\n    proofs:\n      - kind: measurement\n        shows: the list of one morning, set against the bookings\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/morning-list.ts\nestimate_minutes: 9\nclosed:\n  at: 2026-06-04T10:20:00Z\n  as: done\n---\n\n# The program prints the day's bookings as a list\n\nThe program will print the day's bookings as a list. Helpers now look them up one by one. A button at the desk prints a line for each.\n\n## Job\n\nWrite the list and its button, \"By name\".\n\n## Inputs\n\n`src/bookings/booking.ts`.\n\n## Proof first\n\nThe bookings of one morning, written out by hand.\n\n## Who gains\n\nHelpers at the desk.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/work-plans/ready-at-opening-1-02.md",
+          "content": "---\nid: cc6edc02-2f35-42ad-a912-25b7a6bf1397\ntype: WorkPlan\ntitle: The morning list can be printed in the order of the shelves\nnumber: 2\nserves: eb2f4780-33e3-439e-9a47-ea0773c7df08\ncriteria:\n  - id: \"#c1\"\n    text: With \"By shelf\", the list goes from the lowest shelf to the highest, and on one shelf by the tools' names.\n    proofs:\n      - kind: measurement\n        shows: the list of one morning, set against the shelves\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/morning-list.ts\n  - repository: tool-library\n    path: docs/desk/morning.md\nestimate_minutes: 8\nclosed:\n  at: 2026-06-11T09:45:00Z\n  as: done\n---\n\n# The morning list can be printed in the order of the shelves\n\nThe morning list can also be printed in the order of the shelves. Helpers then walk along the shelves once. A second button, \"By shelf\", stands beside \"By name\".\n\n## Job\n\nWrite the second order and its button.\n\n## Inputs\n\n`src/bookings/booking.ts`, which holds the shelf of each tool.\n\n## Proof first\n\nThe list of one morning, put in order by hand.\n\n## Who gains\n\nHelpers, who walk less.\n\n## When it stops\n\nNothing would stop it.\n"
+        },
+        {
+          "path": "docs/desk/morning.md",
+          "content": "# Before the door opens\n\nPrint the morning list, and put each tool on it on the counter. There are two buttons for it, \"By name\" and \"By shelf\": take the order that you like.\n"
+        },
+        {
+          "path": "src/bookings/booking.ts",
+          "content": "export interface Booking {\n  readonly tool: string;\n  readonly shelf: number;\n  readonly member: string;\n  /** The day for which the tool is booked, as YYYY-MM-DD. */\n  readonly day: string;\n}\n"
+        },
+        {
+          "path": "src/lists/orders.ts",
+          "content": "import type { Booking } from '../bookings/booking';\n\n/** The orders in which a list can be printed. */\nexport const orders = {\n  name: (a: Booking, b: Booking): number => a.tool.localeCompare(b.tool),\n  shelf: (a: Booking, b: Booking): number => a.shelf - b.shelf || a.tool.localeCompare(b.tool),\n};\n"
+        },
+        {
+          "path": "src/desk/morning-list.ts",
+          "content": "import type { Booking } from '../bookings/booking';\nimport { orders } from '../lists/orders';\n\n/** The lines of the morning list. The button \"By name\" gives `name`, and \"By shelf\" gives `shelf`. */\nexport function morningList(\n  bookings: readonly Booking[],\n  day: string,\n  order: keyof typeof orders,\n): readonly string[] {\n  return bookings\n    .filter((booking) => booking.day === day)\n    .sort(orders[order])\n    .map((booking) => `${booking.shelf}  ${booking.tool}  ${booking.member}`);\n}\n"
         }
       ]
     }

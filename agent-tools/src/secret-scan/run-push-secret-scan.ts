@@ -6,10 +6,11 @@
  * to scan, has gitleaks run over each, and answers non-zero if any range reports a
  * leak or an error. The full history scan stays in CI (`pnpm secrets:scan`). Both
  * read what a two-parent merge commit itself changed (`--remerge-diff`), as well
- * as ordinary commits.
+ * as ordinary commits, and refuse a merge of three or more parents. Both pass git's
+ * `--text`, name the repository's own configuration, `.gitleaks.toml`, and have
+ * gitleaks take no notice of a comment that asks it to leave a line out.
  */
-import { spawnSync } from 'node:child_process';
-
+import type { GitRunOutput } from '../core/repository-paths.js';
 import {
   computePushScanRanges,
   degradedScanWarning,
@@ -18,6 +19,16 @@ import {
 } from './compute-push-scan-ranges.js';
 
 export type PushSecretScanArgs = ComputePushScanRangesInput;
+
+/** What the scan of a push needs from its host. */
+export interface PushScanHost {
+  /** Runs git with these arguments, and gives its status and both its outputs. */
+  readonly git: (args: readonly string[]) => GitRunOutput;
+  /** Whether gitleaks finds the range clean: false for a finding or an error. */
+  readonly scanRange: (range: string) => boolean;
+  /** Prints to the person who pushes. */
+  readonly say: (message: string) => void;
+}
 
 /** The non-empty lines of a git listing, trimmed. */
 function listedLines(stdout: string): string[] {
@@ -36,15 +47,15 @@ function listedLines(stdout: string): string[] {
  * controls, so capturing it is a fact about the call rather than an
  * unexamined buffer.
  */
-export function readConfiguredRemotes(): ConfiguredRemote[] {
-  const names = spawnSync('git', ['remote'], { encoding: 'utf8' });
-  if (names.error !== undefined || names.status !== 0) {
+export function readConfiguredRemotes(git: PushScanHost['git']): ConfiguredRemote[] {
+  const names = git(['remote']);
+  if (names.status !== 0) {
     // No list means nothing can be treated as scopable — the safe direction:
     // the scan widens and says so, rather than building a glob that matches
     // nothing while reporting success.
     return [];
   }
-  return listedLines(names.stdout).map((name) => ({ name, fetchUrl: readFetchUrl(name) }));
+  return listedLines(names.stdout).map((name) => ({ name, fetchUrl: readFetchUrl(name, git) }));
 }
 
 /**
@@ -55,12 +66,9 @@ export function readConfiguredRemotes(): ConfiguredRemote[] {
  * name only, never by a URL — again the direction that widens the scan rather
  * than narrowing it on a guess.
  */
-function readFetchUrl(name: string): string | undefined {
-  const result = spawnSync('git', ['remote', 'get-url', name], { encoding: 'utf8' });
-  if (result.error !== undefined || result.status !== 0) {
-    return undefined;
-  }
-  return listedLines(result.stdout)[0];
+function readFetchUrl(name: string, git: PushScanHost['git']): string | undefined {
+  const url = git(['remote', 'get-url', name]);
+  return url.status === 0 ? listedLines(url.stdout)[0] : undefined;
 }
 
 /**
@@ -98,29 +106,49 @@ export function parseArgs(
 }
 
 /**
- * Run `scanRange` over each computed range. `scanRange` returns true when a
- * range is clean, false when gitleaks reports a leak or fails to run. Pure
- * orchestration over an injected scanner and an injected warning sink.
+ * Why the scan cannot read every commit of a range, or undefined when it can. git's
+ * `--remerge-diff` shows what a merge of two parents changed, and nothing for a
+ * merge of more.
+ */
+function unreadableMerges(range: string, git: PushScanHost['git']): string | undefined {
+  const listing = git(['rev-list', '--min-parents=3', ...range.split(' ')]);
+  if (listing.status !== 0) {
+    return (
+      'The secret scan did not run: git could not list the merges among the pushed commits.\n' +
+      `${listing.stderr.trim()}\nNothing is pushed. ` +
+      'If git names a revision it does not have, run git fetch, then push again.\n'
+    );
+  }
+  const merges = listedLines(listing.stdout).map((commit) => commit.slice(0, 9));
+  return merges.length === 0
+    ? undefined
+    : `The secret scan cannot read a merge of three or more parents: ${merges.join(', ')}.\n` +
+        'Nothing is pushed. Make the branch again without it: merge the branches one at a time.\n';
+}
+
+/**
+ * Run `scanRange` over each computed range. Pure orchestration over an injected
+ * host. A range that holds a merge of three or more parents is refused, not scanned.
  *
- * A scan that has lost its incremental range is announced through `warn`
+ * A scan that has lost its incremental range is announced through `say`
  * BEFORE the first range runs (R6) — after the walk, an operator has already
  * spent the minutes the warning exists to explain.
  *
  * @returns the process exit code: 0 when every range is clean, 1 otherwise.
  */
-export function runPushSecretScan(
-  args: PushSecretScanArgs,
-  scanRange: (range: string) => boolean,
-  warn: (message: string) => void,
-): number {
+export function runPushSecretScan(args: PushSecretScanArgs, host: PushScanHost): number {
   const ranges = computePushScanRanges(args);
   const degraded = degradedScanWarning(ranges, args);
   if (degraded !== undefined) {
-    warn(degraded);
+    host.say(degraded);
   }
   let allClean = true;
   for (const range of ranges) {
-    if (!scanRange(range)) {
+    const unreadable = unreadableMerges(range, host.git);
+    if (unreadable !== undefined) {
+      host.say(unreadable);
+      allClean = false;
+    } else if (!host.scanRange(range)) {
       allClean = false;
     }
   }
@@ -133,8 +161,10 @@ export function pushedRangeArgs(range: string): string[] {
     'detect',
     '--redact=100',
     '--log-level=debug',
+    '--ignore-gitleaks-allow',
+    '--config=./.gitleaks.toml',
     '--source',
     '.',
-    `--log-opts=--remerge-diff --no-color ${range}`,
+    `--log-opts=--remerge-diff --text --no-color ${range}`,
   ];
 }

@@ -4,6 +4,133 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — a directive may be edited below 70% of the context
+
+- **The change.** PDR-052 and the rule `directive-file-context-budget`: an agent that may edit a
+  directive does so while its context is below 70%, no longer below 30%. PDR-065 and PDR-124 now
+  name the limit without its figure.
+- **Why.** The owner, 2026-12-25: "The 30% rule is old and no longer applicable, agent behaviour has
+  changed for the better since then, and our instruction load has increased, under 70% is probably a
+  better fit these days". It is a judgement, not a measurement.
+- **What stays.** Who may edit a directive; reading it whole first; directives last in a
+  consolidation pass; a reading taken just before; and, at the limit or above, the edit waits for the
+  next compaction while the seat goes on with other work.
+- **What a receiving repo does.** Adopt the figure, or have its own owner set one.
+
+## [open-curriculum-ecosystem] 2026-12-25 — a pending lesson waits for a clear answer, not for a count
+
+- **The change.** PDR-014, §Routing decision step 7: a pending entry no longer waits for a second or
+  third instance. Each consolidation pass asks whether the decision lenses now give a clear answer.
+- **Why.** The step contradicted the rule `one-instance-is-an-observation`, and held back a cure that
+  was already clear until the fault came again.
+- **What a receiving repo does.** Adopt the text. Claims about how often something happens still need
+  the instances that the rule asks for.
+
+## [open-curriculum-ecosystem] 2026-12-24 — which spending is the owner's to decide
+
+- **The change.** `roles.md` §Owner: the spending that is the owner's to decide is what reaches the
+  project's own limit for asking, and no longer every spend. The skill `experiment` says who signs a
+  trial below that limit.
+- **Why.** The owner, 2026-12-23, would rather useful work continued than got stuck on small
+  questions.
+- **What a receiving repo does.** Adopt the line, and write down where its own project keeps the
+  limit for asking. Until one is written down, every spend stays the owner's to decide. Its rule on
+  the design review of expensive fleets follows: below the limit, whoever signs for the work prices
+  the fleet.
+
+## [open-curriculum-ecosystem] 2026-12-24 — the commit queue is for a host whose agents share one index
+
+- **The change.** PDR-026, 029, 054, 059, 063, 064, 077 and 082 each take a dated note: the commit
+  queue, the commit window and the check `verify-staged` are for a host whose agents share one git
+  index, and are not used where each agent commits in a worktree of its own. PDR-026 says that each
+  lane commits in its own worktree. PDR-082 no longer makes the queue's entries mandatory at n=2.
+  `practice-verification.md` and `practice.md` no longer list the queue.
+- **Why.** In this host no commit is made in the primary checkout, so the queue had nothing left to
+  put in order. The human engineer approved the notes, and the words that go in PDR-026 and PDR-082,
+  on 2026-12-24. The other edits follow from them.
+- **What a receiving repo does.** Where its agents share one index, keep the queue. Where each
+  commits in a worktree of its own, adopt the notes; it needs no queue.
+
+## [open-curriculum-ecosystem] 2026-12-24 — the Core speaks of one way of planning
+
+- **The change.** `practice.md` and `practice-bootstrap.md` no longer describe the older layers and
+  lanes of plans; the host's planning skill says which kinds there are. PDR-121 says once, for every
+  record, what a lane, a promotion trigger or a row for work in the pending-graduations register
+  means in a host with a planning ontology, and PDR-060 what stands in place of a tooling backlog.
+- **Why.** Records sent work to folders and lists that such a host does not have.
+- **What a receiving repo does.** Adopt the text. A repo without a planning ontology keeps its lanes:
+  the entry in PDR-121 does not speak to it.
+
+## [open-curriculum-ecosystem] 2026-12-24 — a specialist's companion skill is optional
+
+- **The change.** PDR-010: a domain specialist needs a reviewer and a situational rule. A companion
+  skill is optional: it is added only where the domain's guidance cannot sit in the specialist. One
+  specialist may both guide and review, which was forbidden before. What is forbidden now is one
+  call that both advises on a piece of work and reviews it: the review is always a fresh call.
+  PDR-024, PDR-035 and `practice-verification.md` follow.
+- **Why.** The same domain stood in two places that had to be kept in step, and this repository had
+  already dropped its companion skills. The human engineer approved the change on 2026-12-24.
+- **What a receiving repo does.** Adopt the text of the three records and of
+  `practice-verification.md`, and mend its own texts that require a companion skill or forbid one
+  specialist to guide and review. Before it drops a companion skill, it moves any guidance it still
+  needs into the specialist, which may be set to review only. A skill stays where the working agent
+  needs that guidance in its own context. One page may now both guide and judge, so a mistake in it
+  can pass both: the review must be a fresh call.
+
+## [open-curriculum-ecosystem] 2026-12-24 — a silent Lead Coordinator, and two facts in `roles.md`
+
+- **The change.** `roles.md` §Routing: where the Lead Coordinator stops answering, a session that
+  waits for it may tell the owner so, once, after it has written again, has had no answer for a
+  quarter of an hour, and has nothing else to do. This replaces a Coordinator putting its own
+  questions to the owner while the Lead is silent. §Implementer: where nobody can answer an
+  Implementer's reading of its work plan, two components of the sub-agents' texts say when it goes
+  on, and what reviews are added. An adjudicator writes no file. The host's hooks and CI run the
+  gates, and a seat does not run them by hand beside those. PDR-003 and the rules
+  `subagent-practice-core-protection`, `route-blocks-and-questions-to-coordinator` (renamed from
+  `route-blocks-and-questions-to-director`) and `unattended-seats-never-prompt` name the
+  Coordinator, and the Lead where it matters, in place of the Director. `ping-before-escalate` says
+  when the owner may be told that the Lead itself is silent. A block or a question goes to the
+  Coordinator by direct message where one reaches it, and by directed comms event where not.
+- **Why.** The first two are the owner's choices of 2026-12-24. The next two bring the page into
+  line with the adjudicator's definition, which gives it no tool that writes, and with `AGENT.md` on
+  the gates.
+  The Coordinator's name follows from the entry below. The direct message follows from the owner's
+  direction of 2026-09-13 on choosing a channel, which the rule
+  `channel-by-audience-lifetime-and-consumer` holds.
+- **What a receiving repo does.** Adopt the texts, with the two components that `roles.md`
+  §Implementer names, and check the sentence on gates against its own hooks and CI.
+
+## [open-curriculum-ecosystem] 2026-12-24 — the Coordinator's entry replaces the Director's
+
+- **The change.** `roles.md` defines a Coordinator, one for each lane, in place of the Director, and
+  a Lead Coordinator as its variant where several run. The delivery lead goes: its plan, its checks
+  and its pull requests are the Coordinator's. The slice Director goes too, and PDR-064 marks its
+  slice-scoped transfer as not in use. §Routing says how questions reach the owner through
+  the Lead, and what keeps two Coordinators from editing one foundational file at once. PDR-144
+  clauses 1 and 6 follow, and so do the texts that named the delivery lead or a single interface to
+  the owner. PDR-064 names the Coordinator as the seat handed over, and says when a Coordinator's
+  session may close: when its own lane's records are merged and, where there is a Lead Coordinator,
+  the Lead has reviewed the closeout critically and signed it off. How to read "the Director" in a
+  text not yet changed is at the end of §Coordinator.
+- **Why.** Several Coordinators now work side by side, which a contract for one Director did not
+  allow for. The owner, 2026-12-23, approved dropping the delivery lead and defining no Director,
+  and on 2026-12-24 ruled that a Coordinator can close its own lane, with the Lead's sign-off where
+  there is one.
+- **What a receiving repo does.** Adopt `roles.md`, PDR-064 and PDR-144, and mend its own texts that
+  name a delivery lead or a single owner-interface.
+
+## [open-curriculum-ecosystem] 2026-12-24 — a second consumer makes a refactor due, and is not required
+
+- **The change.** PDR-135 §Admission and placement test: a second independent production consumer
+  makes a move to a more general home due, and code may be factored out at any time, on its design
+  merits. Its losing conditions no longer name the absence of independent reuse. PDR-058 §Surface 2
+  and its non-goals, the rules `consolidate-at-second-consumer` and
+  `closed-shape-design-optionality`, and the directive `principles` say the same.
+- **Why.** The texts told an agent to inline or keep local whatever had one consumer, whatever the
+  merits of the design. The owner approved the principle, and that the other texts be brought into
+  line with it.
+- **What a receiving repo does.** Adopt the two records' text, the two rules and the principle.
+
 ## [open-curriculum-ecosystem] 2026-12-24 — a session commits and pushes its own notes
 
 - **The change.** PDR-011: session-handoff commits and pushes what makes the session's own work and

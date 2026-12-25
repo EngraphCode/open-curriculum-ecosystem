@@ -1,15 +1,15 @@
 # Start right: the commitments made before the first edit
 
-Part of [the `start-right` skill](../SKILL.md). Read this after the reading order and before the first edit, at every start.
+Part of [the `start-right` skill](../SKILL.md). Read this in the cases that step 7 of the reading order names, before the first edit.
 
-Every seat, the Director included, states the landing target and the finish
+Every seat, the Coordinator included, states the landing target and the finish
 condition in its first message, arms processes only for the gates on that path
 and stops them at the finish (the owner, 2026-10-02, verbatim: "you are working
 on a bounded task, not open ended, we must always understand the goal so that
 we are able to finish"). A lane carries its completion criterion, its sizing
 (files, commits, pushes, hours) and the ratified decision or owner word it
 serves before it starts; one that lacks any of the three is routed to the
-Director with the gap named (the owner, the same day: "NOTHING should be worked
+Coordinator with the gap named (the owner, the same day: "NOTHING should be worked
 on without clear completion criteria, sizing, and an unambiguous and provable
 statement of how it provides ratified value. Run a fully Cricket suite"). The
 Cricket panel runs on the seat's plan at seating and after each re-plan
@@ -24,8 +24,8 @@ for the doctrine; the ritual is:
 > Target: `<lane-id or artefact>` — `<specific outcome>`.
 
 A landing is a specific invariant achieved in code — a rule enabled,
-a test added, a file authored, a commit made, a deployment registered
-— not a plan edit or a "lane opened."
+a test added, a file authored, a pull request merged, a deployment registered
+— not a plan edit, an open pull request or a "lane opened."
 
 If no landing is appropriate:
 
@@ -77,27 +77,24 @@ artefact whose size matches the work:
 - **Bounded non-trivial work**: record a simple plan in chat or the
   touched thread record naming goal, scope, validation, and lifecycle
   touch points.
-- **Multi-session, architectural, Practice, cross-workspace, or high-risk
-  work**: use a plan node in the plan estate (`.agent/plans/`, authored with the `plan`
-  skill).
+- **Anything larger than one job, or that needs a new yes**: use a plan under
+  `.agent/plans/tiers/`, written with the `plan` skill, which says when work may start.
 
 This is a work-shape declaration, not a repo plan file for every edit.
 It operationalises PDR-026 without turning small fixes into plan theatre.
 
 ## Session Priority
 
-Apply session priority ordering:
-
-1. **Bugs first** — fix known defects before anything else
-2. **Unfinished planned work second** — complete in-progress items
-3. **New work last** — only start new items when the above are clear
+This order is for work that nobody gave you. Take work in the order of the planning ontology,
+["The order of priority"](../../../../.agent/skills/planning/plan/references/upkeep.md#the-order-of-priority).
+`pnpm agent-tools:plans` prints what is ready.
 
 Before new work starts, read the work-in-progress count:
 [the work-in-progress limit](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md), the bullet **The work-in-progress limit**.
 
 Research holds a **protected floor** under this ordering (owner standing
-guidance, 2026-07-25, "with some flex"): the full order is bugs >
-features > speculative research, but practice/meta research — the
+guidance, 2026-07-25, "with some flex"): speculative research comes
+after bugs and features, but practice/meta research — the
 improve-how-we-improve loop — keeps a protected minimum share of
 attention, because a pure strict ordering starves the meta-level
 permanently (there is always another feature) and the estate's

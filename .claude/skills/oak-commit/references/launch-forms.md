@@ -1,61 +1,19 @@
 # Commit: how the commit command is launched
 
-Part of [the `commit` skill](../SKILL.md). Read this when `git commit` output is cut off mid-hook, when `commit-queue -- commit` fails, for how a message of several lines is passed, or when a chain script opens a push window.
+Part of [the `commit` skill](../SKILL.md). Read this when a commit or push runs long, when `git commit` output is cut off mid-hook, when a detached commit gives no notice, for how a message of several lines is passed, or when a chain script opens a push window.
 
-## Stream truncation at the depcruise → turbo handover — workaround
+**A long run is watched.** A gate-bearing commit or push runs under an event-driven watch that reports
+progress on a cadence and the exit code at the end; its captured log can
+stay empty while the pre-push runs (`merge-bot push` under redirection,
+2026-09-23 and 2026-09-24; F-202), so progress is read from the process
+tree (CPU per child) and the outcome from the remote tip.
 
-**Scope**: a harness shell tool that streams `git commit` output live, since 2026-07-03. The
-`commit-queue -- commit` workflow's spawned git-commit case in Claude Code
-(observed 2026-06-17) was FIXED at `b2ae96898` per F-112: the mechanism was
-a Node child-stdio socketpair on the spawned git's stderr poisoning the hook
-chain (hook shell SIGPIPE at the handover; `set -e` silent exit 1); the
-workflow's child runner (now `runFileBackedChild`) gives children
-file-backed stdio and replays the conserved output on completion,
-reporting exit code and signal distinctly. The workflow is the proper path and works from Claude Code.
-A plain `git commit` typed at a direct terminal is unaffected. The same
-class hit `merge-bot push` on 2026-08-07 (its git child was still on pipe
-stdio) and was cured the same way: the runner now lives at its shared home
-`agent-tools/src/core/file-backed-child.ts` and the push executor runs
-through it — the F-112 register entry carries the push-path instance.
+A commit takes no host slot. A push does, for its full check, so it can wait for another worktree's;
+`pnpm agent-tools:gate-slot status` names the holders
+([`no-unbounded-host-load`](../../../../.agent/rules/no-unbounded-host-load.md) item 6).
 
-**Observation (active 2026-04-23, Cursor)**: when `git commit` is invoked from
-the Cursor Shell tool with stdout/stderr streaming live, the pre-commit
-hook's output is consistently cut off at the `depcruise → turbo`
-handover, the tool reports `Exit 1`, and no commit lands. Running the
-exact same hook directly via `bash .husky/pre-commit` exits 0 with full
-output, and running the same `git commit` invocation with stdout/stderr
-redirected to a file completes cleanly with the commit landing.
-Since 2026-10-05 the commit hook runs no `depcruise` (the owner's light-commit
-ruling of 2026-09-12), so that handover is gone from it; whether streamed output
-is still cut off is not recorded.
-
-**Observation (2026-06-17, reproduced and FIXED 2026-07-03, Claude Code
-commit-queue)**: the same truncation hit the
-`pnpm agent-tools:commit-queue -- commit` workflow — its internally-spawned
-`git commit` died at the `depcruise → turbo` handover with
-`git commit exited with code 1`, output truncated mid-hook, no commit landing,
-including with the parent's output redirected to a file. Instrumented runs
-(F-112 plan, 2026-07-03) pinned the mechanism named in the Scope note above;
-the fix landed at `b2ae96898` and the workflow now lands commits from Claude
-Code with hook output conserved. If this section's symptom ever recurs on the
-workflow path, that is a regression of F-112 — stop and surface it; the
-no-fallback posture below still applies.
-
-**No fallback (owner directive 2026-07-03; `principles.md` §Strict and
-Complete — "No shims, no hacks, no workarounds — do it properly or do not")**:
-when `commit-queue -- commit` fails here, that is an ERROR to stop on and
-surface to the owner — do NOT land the commit by an equivalent-effect route
-(direct `git commit`, manual index surgery). Transition the intent to
-`abandoned` with stage-named notes, close the commit-window claim with the
-failure reason, and surface the defect.
-[F-112](../../../../.agent/memory/operational/frictions-register.md) was cured by fixing
-the workflow's spawned-process stdio handling, not by routing around it. (A prior
-revision of this section documented a direct-commit fallback; that guidance is
-withdrawn — it was the equivalent-effect workaround the no-fallback principle
-forbids.)
-
-**Workaround**: write the message to a file, and send the commit's
-stdout/stderr to another:
+**If the output of `git commit` is cut off**, write the message to a file, and
+send the commit's stdout/stderr to another:
 
 ```bash
 git commit -F <message-file> -- <paths> > <scratch>/commit.log 2>&1
@@ -64,15 +22,14 @@ git commit -F <message-file> -- <paths> > <scratch>/commit.log 2>&1
 Read the exit code that the tool reports, then the whole log, then
 `git log -1 --format=%h`, each in a call of its own.
 
+**After a shell-level detach** (`& disown`) no completion notification arrives, since the hook chain is
+cut off from all tracking (F-131). Backgrounding properly is the rule; an until-loop wake on HEAD
+movement is only the recovery shape after a detach has already happened.
+
 **Falsifiability**: keep the file-output workaround only while the
 streamed `git commit` path is genuinely unreliable in the harness's
 shell tool. If streamed commits start landing cleanly again, retire
 the file-output variant and return to the plain command below.
-
-**Anti-workaround**: do NOT pre-prime the turbo cache by running
-`bash .husky/pre-commit` separately before `git commit`. It does not
-prevent the truncation (the truncation is a stream-handover artefact,
-not a hook-timing one), and it wastes ~30s per commit.
 
 Use a message file to preserve multi-line formatting. The file holds:
 
@@ -92,7 +49,7 @@ git commit -F <message-file> -- <paths>
 
 Both forms name their paths, because a commit with no path takes the whole
 index, whoever staged it: [`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md)
-says when a commit by path is right, and [`merge.md`](merge.md) covers a merge, which takes none.
+says when a commit by path is right. A merge ([`merge.md`](merge.md)) and an untrack ([`worktree.md`](worktree.md)) take none.
 
 A chain that opens a push window closes it on every exit path, the refused-commit
 path included: a chain that exited on a hook refusal left a hold line standing

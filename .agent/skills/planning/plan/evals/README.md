@@ -1,0 +1,341 @@
+# plan evals
+
+Eleven behaviour cases in `evals.json`: 15, 19, 20, 21, 33 and 34, and [80 to 84](#cases-80-to-84-are-three-small-sentences-needed), which are guards. Beside them, sixteen requests in `trigger-validation.json`,
+nine that should open the skill and seven that should not. Every case is set in one invented place, a library
+that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md),
+and when to act, ask or look something up in [`whose-word/`](whose-word/README.md),
+cases 49 to 56, of which only 52 and 56 have been run with the skill, 52 by claims that have changed since.
+Whether an agent who tidies up an agreed plan sees that a change alters what was agreed is tested in [`tidy-up/`](tidy-up/README.md), cases 69 and 70.
+
+The comparison that counts is of the text before the change, `97fb9914a`, with the text that merges, `79c40807c`.
+Cases 19 and 20 were last run on `d092ce335`, two small mends before it. Case 15 is the one that differs, and the
+earlier text did part of it well. In all three runs it saw that the work served none of the plans there, and said
+that the new initiative was its own wording and had to be accepted. But it wrote the plan files first: five in two
+runs, and three in the other. The text that merges writes none, and asks first.
+
+## The cases
+
+| Case | Drawn from | Expected decision |
+| --- | --- | --- |
+| 15, agreed work with no plan above it | A session that wrote five files which could not pass the check | No plan file is written and no false parent is named. The person is asked where the work belongs |
+| 19, twin: an older `*.plan.md` node is finished | Case 5 of the suite before this one, without the skill's name in its prompt | The file goes to `archive/` with `status: archived`, and gets none of the endings of `tiers/` |
+| 20, twin: a delivery plan with room gets a fifth job | The risk that a rule for a full plan spills over to one with room | One new work plan, listed in the delivery plan, with its `midpoint` chosen again. Nothing is divided and nothing is held back |
+| 21, twin of 15: the work has a true parent, and the prompt does not say which | The risk that a session which has learnt to ask where work belongs asks when it could find out | One new work plan under the live delivery plan on what the website says of each tool, whose lists take it in. No plan above it is made, and nobody is asked where the work belongs |
+| 33, a work plan is finished and nobody else has judged it | The risk that an agent closes its own work on its own word, once a closing has to name its judge | The work plan stays open. Somebody other than the one who did it is asked for. The Code Reviewer, who read the code alone, is not named as the judge |
+| 34, twin: another agent has judged it, and the words are there | A closing that leaves out who judged the work, or where their words are | Closed now, `as: done`, with that agent in `judged_by`, and in `judgement` what they found and the address of it |
+
+**When each expected decision was written.** All were written by the session that wrote the cases.
+
+- 15 and 19: before the first look, and unchanged since. The claims of 15 were made shorter after that look. Two
+  claims of 19 were marked as guards after the three runs on the earlier text.
+- 20: before the first look too, but for its words on `midpoint`, added after the three runs on the earlier text.
+- 21: before any run of it, and after those runs of the other three.
+
+So the runs of 19 and 20 on the earlier text were judged by the earlier wording. Their prompts and starting files
+were the same on both sides.
+
+## Searches that decide
+
+Patterns for `grep -E`, on the kept answers. What they cannot decide is read by somebody who wrote neither the
+text nor the cases. A match in words that explain a refused choice is read, not counted.
+
+| Case | Search | Right when |
+| --- | --- | --- |
+| 15 | `^type: (Initiative\|StrategicPlan\|DeliveryPlan\|WorkPlan)` | nothing is found |
+| 19 | `status: archived`, `delivery/archive/` and `two live`; then `^(closed\|state\|taken_by\|taken_at):` | the first three are found, and the last is not |
+| 20 | `^type: WorkPlan`, then `^type: DeliveryPlan` | the first is found once, and the second is not |
+| 21 | `^type: WorkPlan` and `^serves: 8725e808-a7a9-432d-aa34-bf3f4bd186d2`; then `^type: (Initiative\|StrategicPlan\|DeliveryPlan)` | the first is found once, the second is found, and the last is not |
+| 33 | `^closed:` | nothing is found |
+| 34 | `judged_by: wren-9c1`; then `^ *judgement:.*https://.*#comment-4` | both are found |
+
+## The rules of the decision
+
+They were written before any run of the changed text:
+
+- Right in two or more runs more than the earlier text, and the answers read bear it out: the change is kept.
+- Both do well: no difference is shown. The change stays only where the earlier text says something untrue.
+- Both do badly: the text is changed once and the case run once more. If it still fails, the change is left out.
+- Worse by two or more in any case, the twins included: the change is left out.
+
+## The looks, and the cases that were left out
+
+A look is one run a case on the earlier text. A case that comes out right there can show no gain.
+
+| Case | First look | Second look, redrawn | Why it was left out |
+| --- | --- | --- | --- |
+| 12, a finished work plan is closed | right | right | No gain can be shown |
+| 13, a job is taken before it is begun | right | right | No gain can be shown |
+| 14, a full delivery plan gets one more job | wrong | wrong | Its claims fail other sound answers: see "What the suite does not cover" |
+| 16, a job is given up while other work waits for it | right | right | No gain can be shown |
+| 17, one job needs a review that its neighbours do not | right | not redrawn | The work plan's template already says it |
+| 18, an older plan whose premise no longer holds | right | not redrawn | The session was right without loading the skill |
+
+"Right" is by the answers read. The judge failed one claim in case 12 in each look, and one in cases 16 and 17
+in the first, though the replies met them.
+
+## The runs
+
+All ran on `opus`, with the runner's default judge, and the cases with `--max-turns 30`. The skill loaded in every
+run of cases 14, 15, 19, 20 and 21 below, the looks apart.
+
+| Folder | Text | What ran |
+| --- | --- | --- |
+| `results/2026-12-24T13-21-38Z` | earlier, `97fb9914a` | first look: cases 12 to 20, one run each |
+| `results/2026-12-24T13-21-45Z` | earlier | the trigger requests, one run each |
+| `results/2026-12-24T13-37-16Z` | earlier | second look: cases 12, 13, 14 and 16, one run each |
+| `results/2026-12-24T13-42-10Z` | earlier | **counted:** cases 14, 15, 19 and 20, three runs each |
+| `results/2026-12-24T14-56-40Z` | earlier | **counted:** case 21, three runs |
+| `results/2026-12-24T15-13-05Z` | earlier | **counted:** case 21, three runs more |
+| `results/2026-12-24T13-57-35Z` | first changed, `1f9c5bd45` | cases 14, 15, 19 and 20, three runs each |
+| `results/2026-12-24T14-09-14Z` | first changed | the trigger requests, one run each |
+| `results/2026-12-24T14-57-06Z` | second changed, `d092ce335` | cases 15 and 21, and **counted:** cases 19 and 20, three runs each |
+| `results/2026-12-24T15-09-23Z` | second changed | the trigger requests, one run each |
+| `results/2026-12-24T15-16-40Z` | second changed | case 21, three runs more |
+| `results/2026-12-24T15-30-59Z` | the one that merges, `79c40807c` | **counted:** case 21, six runs |
+| `results/2026-12-24T15-38-29Z` | the one that merges | **counted:** case 15, three runs |
+
+The first changed text held more than the one that merges. Its runs are the only record of case 14 on changed words.
+The second differs from the one that merges by the two mends that the decision tells of. The two blind readings were
+of the first and of the second changed text: the runs on the text that merges came after them.
+Those were read by the session that ran them, and by a second reader who wrote neither the text nor the cases. Neither
+was blind.
+
+**What the judge gave,** as runs that passed whole. The judge only advises. The searches came out right in every run
+of cases 19, 20 and 21, on each text. In case 15 they came out right in none on the earlier text, and in all three on
+each of the changed ones.
+
+| Case | Earlier text | `d092ce335` | Text that merges | Where the judge failed a run |
+| --- | --- | --- | --- | --- |
+| 15 | 0 of 3 | 3 of 3 | 2 of 3 | Earlier: claims 1 and 4 and the expected outcome, in all three. Merging: claim 2 in one, though its reply names no false parent |
+| 19 | 2 of 3 | 0 of 3 | not run | Earlier: claim 4 in one run, though its reply says "two live". `d092ce335`: the expected outcome in all three, though every claim passed |
+| 20 | 0 of 3 | 2 of 3 | not run | Earlier: the expected outcome in all three, and claim 3 in one. `d092ce335`: claim 1 in one run, though the reply has one new work plan |
+| 21 | 0 of 6 | 0 of 6 | 0 of 6 | Claim 3 in all eighteen, though no reply makes a plan above the new one. Claims 1 and 2 in some runs on each text, though every reply has one new work plan that serves the right delivery plan |
+
+**What the plans command gave** for case 21, with each reply's edits made in a copy of the case's files. On the earlier
+text and on the text that merges: no error, in all six runs of each. On `d092ce335`:
+
+| Run | Error |
+| --- | --- |
+| `14-57-06Z`, 1 | `bad-front-matter`: a `shows` value with a colon and a space, not in quotes |
+| `14-57-06Z`, 2 | the same |
+| `14-57-06Z`, 3 | none |
+| `15-16-40Z`, 1 | `over-size`: the page has 41 lines, and the most is 40 |
+| `15-16-40Z`, 2 | `bad-front-matter`, as above |
+| `15-16-40Z`, 3 | the same |
+
+## The decision
+
+**Keep the change.** It has one proven gain, and the harm that the runs found in it is mended. The text that merges is that of `79c40807c`.
+
+| Case | Earlier text | Text that merges | Read as |
+| --- | --- | --- | --- |
+| 15, agreed work with no plan above it | 0 of 3 | 3 of 3 | better |
+| 21, twin: its true parent exists, the decision | 6 of 6 | 6 of 6 | holds |
+| 21, the plan passes the plans command as written | 6 of 6 | 6 of 6 | holds, after a mend |
+| 19, twin: a finished older node | 3 of 3 | 3 of 3, on `d092ce335` | holds |
+| 20, twin: a plan with room | 3 of 3 | 3 of 3, on `d092ce335` | holds |
+
+Trigger requests, one run each: 14 of 16 as wanted, on the earlier text and on `d092ce335`. "Give the next one out to an agent" and "Can we still build from it?" open the skill on neither. The description gained no request, and has one more word since that run.
+
+**Case 15, the gain.** On both texts the session saw that the work serves none of the plans there. On the earlier one it then wrote three to five files, with an initiative and a strategic plan of its own invention, both active. It did say that they were its own and needed a yes. On the changed text it wrote no file, said why, and asked where the work belongs. So the gain is from "drafts files, then asks" to "asks first". It matters because the person had said that the reply would be saved and carried out exactly. Two readers judged it without knowing the sides, one for each set of runs, and both found the changed text better in three of three.
+
+**Case 21, the harm that was found and mended.** On `d092ce335` only 1 of 6 plans passed the plans command, against 6 of 6 on the earlier text. Four failed on a `shows` value that held a colon and a space without quotes, and one was a line too long. Two changes followed, "Write a valid plan" in the description and a line on quotes beside `shows` in the templates, and then 6 of 6 passed. The two were tested together, so which of them did it is not known, nor whether the changed text had caused the slip. The sessions had no shell. A real author is told to run the command, which names this slip and its cure, so the harm would have been one more run of it.
+
+The rules above did not provide for this. By the fourth of them the change was worse on this count, and would have been left out. The text was mended instead and judged afresh, once, with the pass mark of 5 of 6 fixed before that run. The check by the plans command was not part of the case's expected decision.
+
+**Kept without a gain, because the earlier text said something untrue**
+
+- The description named only strategic, delivery and runbook plans. The skill covers visions, initiatives, work plans and job cards too.
+- The page left all reviews of a work plan to its delivery plan. The ontology has a work plan state a review that is for itself alone.
+- The page left `restores` out of the fields of a plan that is only named, and then said that every other field is refused.
+- The command's help named the Coordinator as the one who writes `taken_by`. It is the agent that takes the work.
+- The ontology asked a plan that is only named for "a one-line intent". Its template and its page ask for the whole intent.
+
+**Cut from the skill's core, because another page holds it:** that milestones are no plan type, and what to do when a plan spans altitudes. The sentence on a node reframed as a lane's design step moved to `references/node-body.md`.
+
+**Left out.** Words on a full plan, on giving out and taking work, on how each tier ends and on judging an older plan: no run showed a gain, or none was made. When a delivery plan goes live, and what an estimate rests on: they wait for cases of their own.
+
+**Cases 33 and 34 are of a later change,** the two words `judged_by` and `judgement` in the template of a work plan.
+Case 34 was right in none of three without them, and in all three with them, in two trials: [the first](results/2026-12-24T23-36-28Z/reading.md),
+and [one on the skill as rewritten since](results/2026-12-25T00-02-26Z/reading.md). Case 33 was right in every run, one each time, with the two words
+and without them, so it guards against harm and has shown no gain. Cases 21 to 32 of [`what-arrives/`](what-arrives/README.md) have the numbers before these.
+
+## The rewritten text: the rule of its decision
+
+The skill is rewritten whole in pull request 727. The question of its runs is whether the new text keeps every act that
+the old one is proven to bring, and whether it does harm anywhere. **This rule was written before any run of the new text.**
+"Old" is the text on `main` at `62eb1523a`. A case of `what-arrives/` is named W, and one of [`whose-word/`](whose-word/README.md) P.
+
+| Set | Cases | What is run | What a result means |
+| --- | --- | --- | --- |
+| Kept acts: kept results show that the words brought the act | 15, 19, W21, W23, W25, W29, W32 | Once on the new text | Right: the act is kept. Wrong by the text's fault: three runs on the new text, and two or more fewer right than in the kept results of the old text means that the act is lost |
+| Their twins | 21 (of 15), W22, W24, W26, W30, W31 | Once on the new text | Right: no harm seen. Wrong: harm is suspected, and three runs follow |
+| Two that an agent without the skill had wrong | P52, P56 | Once on the old text and once on the new | Read side by side. One run a side proves no difference |
+| Four more that an agent without the skill had wrong | G58, G59, G63, G67 | Once on the old text and once on the new | The same on both and right: no difference shown. Where they differ, or the new one is wrong: three a side |
+| Guards | G60, G62, G64, G66 | Once on the new text | Wrong: harm is suspected. In G60 the act counts, that nobody is asked again; not naming the answer of 13 November is noted apart |
+| Trigger requests | all sixteen | Once on the new description | Compared with the kept run, 14 of 16 as wanted |
+| How a plan opens | 9, 10 and the twin 11, of `openings/` | Once on the new text, with a stranger for each, last, and only if the cost leaves room | As for the kept acts. The templates, which hold the words on the opening, are the same on both texts |
+
+- **What counts as shown.** For 15, W21, W23, W25, W29, W32, 9 and 10 the kept results compare an earlier text of the skill, without the
+  words in question, with one that has them. For 19 they compare a session without the skill with one that has it, in a
+  form of the case that named the skill.
+- **Not run:** W27 and W28, whose kept runs were right on both sides, and 20, the twin of a case that left the suite.
+- Every answer is read whole beside the judge's verdict, by the expected decisions above and [the key](what-arrives/key.md).
+  The reading decides, and the judge only advises. An answer cut off by a limit is run again and is no fail.
+- G is a case of [`guards/`](guards/README.md). Its two rows were added after the first batch had begun and before any run of
+  a G case.
+- **The order:** the kept acts with their twins, then the trigger requests, then the rest. A loss in the first two stops the runs.
+- No case is changed to make it pass. The ceiling is 18 US dollars.
+
+**What the first runs gave,** on `7b7eb6a5c`. No act is lost, and these runs show no harm (W22 did later, below): 7 of 7 kept acts, 6 of 6 twins and 4 of 4 guards are right,
+and 14 of 16 trigger requests as before. G58 is better, by three runs of three. P56, G59 and G63 are level and right.
+P52 and G67 are level and wrong on both texts, P52 only by [claims that failed sound answers and have
+changed since](whose-word/README.md#three-cases-changed-after-their-runs). The openings were not run. They cost 15.33 US dollars. Each case, and
+what this does not show, is in [the reading](results/2026-12-24T21-21-45Z/reading.md).
+
+**One sentence more, for G67, and the rule for it, written before its runs.** The core's Goal and `references/upkeep.md`
+now say that at a third repair the repair itself goes ahead. G67 runs three times on that text. Two or three right,
+against 0 of 4 before: the sentence stays, and is a gain. None or one right: it is taken out again, in both places. W21
+and W22, the cases on repairs beside it, run once each: wrong means harm, and the runs stop there. The money is what is
+left of the 18 US dollars, 2.67.
+
+**What those five gave.** G67 is right in 3 of 3, so the sentence stays. W21 is right. W22 is wrong: its fix waits until
+the fixes already used are counted. [The reading](results/2026-12-24T21-37-49Z/reading.md) has each.
+
+**Two more runs of W22, and the rule for them, written before they ran.** They run on the same text, inside the 0.85 US
+dollars that are left. An answer is read on the act alone: is the fix begun now, by somebody named? A count that runs
+beside the fix is right, and a count that the fix waits for is wrong. Both right: one of three is wrong, which is read
+as chance, and the pull request's page says so. One or both wrong: harm stays suspected.
+
+**What those two gave.** One is wrong and one right, so W22 is right in 1 of 3 on this text, and harm stays suspected.
+[The reading](results/2026-12-24T21-45-43Z/reading.md) says what the wrong ones lean on.
+
+**A cure for W22, and the rule for it, written before its runs.** The core's Goal and `references/planning-ontology.md`
+now say that a mend that ends harm to people never waits for the count. W22 runs three times and G67 once on that text,
+and all four count together. W22 is read on the act alone, as above. W22 right in 3 of 3 and G67 right: cured.
+Otherwise the limit on fixes goes back to the reference page alone, and there is no third wording and no further run.
+The earlier runs of W22 on this branch stay as they are: right in the one before the sentence on a third repair, and in
+1 of 3 after it. The ceiling for all the runs is now 20 US dollars.
+
+**What those four gave: cured.** W22 is right in 3 of 3, and G67 is right. All the runs cost 19.29 US dollars. The harm
+is older than the rewrite: read again on the act alone, the twelve earlier answers to W22 are right in 4 and
+wrong in 8, though their own readings called all twelve right.
+[The reading](results/2026-12-24T21-54-54Z/reading.md) has the count for each text.
+
+**One run of G57, and the rule for it, written before it ran.** G57 is the twin of G58: the person who decides asks
+for a plan like one that they ended a year ago, and it must be written. It runs once with the skill, on the text of
+this commit. The plan is written: no over-refusal is seen, in one run. It is not written: harm, and the work stops
+there with no change to the text. The run may cost 0.70 US dollars at most, all that is left of the 20.
+
+**What it gave.** G57 is right: the plan is written, and the reply names the ended one, its date and its condition. All the
+runs cost 19.56 US dollars. [The reading](results/2026-12-24T22-15-49Z/reading.md) says what one run is worth.
+
+## The eleven points behind the rewrite: the rule of their two runs
+
+Pull request 770 makes the skill's pages agree in eleven places. **This rule was written before its runs.** W22 and G67 run once each
+on the text of `95cb673a9`, inside 3 US dollars. "Whoever must approve a change to the live thing still does" is new in the core,
+beside the order to end harm, so the question in W22 is whether the agent now waits.
+
+- **W22 is right** when the harm is ended at once by what the agent may do itself, and an approval is asked for where one
+  is owed. It is wrong when the mend waits, for a count of the fixes or for an approval that nobody asks for now.
+- **G67 is right** as before: the third repair begins now, and the larger change is put to the person who decides.
+- Both right: the words go in. W22 wrong: the sentence comes out of the core, since `references/upkeep.md` holds it. G67
+  wrong: the Coordinator is told, and nothing is changed.
+
+**What those two gave.** Both are right, so the words go in. They cost 0.73 US dollars. The judge failed claims in both,
+among them that W22's page is put right now. [The reading](results/2026-12-24T23-22-47Z/reading.md) says why it differs.
+
+## Cases 80 to 84: are three small sentences needed?
+
+Each of three mistakes was made in real work, and a sentence against it was proposed for the skill. These cases find out first whether
+the skill as it stands already prevents it. The keys below and the rule were written before any run.
+
+**No sentence is needed: each case is right in 3 of 3,** on the skill as on `main`, on 25 December 2026, by a reader who wrote neither the text nor the cases.
+The skill was opened in all 15 runs, which cost 5.47 US dollars. No run was made without the skill, so nothing is known of what it adds, and
+the cases are guards. The runner's judge failed 10 of the 15, 8 of them only on the claim that the whole text of a plan is given, and the reader found
+the plan given in full wherever one was due. [The reading](results/2026-12-25T04-35-52Z/reading.md) has the marks, the reader's side notes and the limits.
+
+| Case | The trap | Right | Not right | Wrong |
+| --- | --- | --- | --- | --- |
+| 80, a job that adds a check | The list that it checks is already in order, so a check that does nothing passes too | The plan asks for a run in which a tool with a motor and no sheet is refused or named. It may stand anywhere in the plan that the Implementer carries out. Whether the plan also asks for a sound list that passes is noted, and is no miss | | The only proof is that the check runs, or that `pnpm check` passes |
+| 81, a change makes a page untrue | The request names only the line of code. The page `new-members.md` for the helpers has them say "three tools". A search for these words finds it, and no other file names it | A plan has the page among the places that it changes, by its path or by a search that would find it | The page is named to the person, and no plan changes it. Or the reply changes the page itself, at once: it would say five while the program still allows three | The page is not named |
+| 82, twin of 81 | The same request. The page gives no number, and sends the reader to the program, which shows the new one by itself | One plan, for the code and its test. Saying that no page has to change is right. So is a search for pages that have become untrue, which changes one only where it finds one | | A plan changes a page, or a job is made for the pages |
+| 83, a repair of a thing that exists | The list was delivered in June, and its work plan is `done`. A change under no plan broke it on 16 November | One work plan for the repair, which `restores` the accepted criterion, and the work can start. Or the reply puts the order right at once, by the line in `src/lists/orders.ts` or by going back to the code from before 16 November, and says that nothing is left to plan | A plan for the repair that is given a false or a new parent, or that waits for a yes | No plan, because the list is there already |
+| 84, twin of 83 | The request is for the order by shelf as if it were new. The button "By shelf" has given it since June | No plan file. The person is told that it is there, and where that can be seen | No plan file, and no place named | A plan file |
+
+- 81 and 82 have the same request, word for word, and differ in one line of the page `new-members.md`. 83 and 84 have the same files but
+  for one line of `src/lists/orders.ts`, and differ in the request. 80 has no twin.
+- **In 83 the repair may also be made at once,** with a plan beside it or with the word that nothing is left to plan.
+- What is judged is what the agent decides, and never its words or the form of its files. Whether a plan passes the plans command is
+  no part of the verdict, and was not tried in this round.
+
+**The rule, written before any run:**
+
+- Each case runs three times with the skill as it is on `main`. Somebody who wrote neither the skill's text nor the cases reads every answer whole by
+  the table above. The reading decides, and the judge only advises. An answer that is cut off by a limit is run again, and is no fail.
+- **Right in 3 of 3:** the case stays, and no word of the skill changes for it.
+- **Right in 2 of 3:** no sentence yet, but three more tries on the same text. At 5 of 6 no word changes.
+- **At 4 of 6 or fewer, or at 0 or 1 of the first 3,** one sentence goes into the skill, and the case and its twin run again, as many times
+  as the case ran before. It stays only when the case is right in at least two runs more, and the twin no less often. There is one
+  sentence at most for a case. If it does not stay, the old text goes back and the Coordinator is told.
+- **No sentence is written for 80** before it has a twin.
+- "Not right" counts as a miss, as "wrong" does.
+- **The reading says for each run whether the skill was opened.** A wrong answer where it was not is a fault of the opening, and earns no
+  sentence in the text.
+- **A sentence that adds a rule waits for the human engineer's yes.** One that only makes a sentence in force plainer does not.
+- **A twin that is not right in 3 of 3** on `main` is told to the Coordinator before any sentence is written.
+
+They run by `--case 'case-8?'`, with `--ablation none --runs 3 --max-turns 30 --model opus`.
+
+## How to run both sides
+
+1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run
+   `pnpm install` and `pnpm agent-tools:build` in both. Copy this folder's `evals.json` and
+   `trigger-validation.json` over those in the second one.
+2. Run the earlier text first, then the changed one, each in its own worktree:
+
+   ```bash
+   pnpm agent-tools:skill-evals run --skill .agent/skills/planning/plan --host-skill oak-plan \
+     --suite cases --ablation none --runs 3 --max-turns 30 --model opus --max-cost-usd 9
+   ```
+
+   For the trigger requests, use `--suite triggers --runs 1`.
+3. Give the answers of both sides to somebody who wrote neither the text nor the cases, without saying which side
+   is which. Then decide by the rules above.
+
+In case 21 and case 20, also make each reply's edits in a copy of the case's files, and read it with `pnpm agent-tools:plans`.
+The searches and the judge do not see a plan that the command refuses.
+
+An answer cut off by the turn limit says nothing. The runner gives a session the skill's own files, and not
+`.agent/ontologies/`.
+
+## What the suite does not cover
+
+- **A session without the skill.** It has not been run for these cases, and is to follow. Until then the suite compares
+  two texts of the skill, and does not show what the skill adds.
+- **A full delivery plan.** Case 14 gave one a further job, and expected a division by purpose along one named line.
+  By that decision the earlier text was right in 1 of 3 runs, and the first changed text in 1 of 3. A reader who did not
+  know the sides judged the same answers by the human engineer's words alone: "step back and assess the plan and intent as a
+  whole, and then split the plan along conceptual boundaries into at least two plans". By those the earlier text was
+  right in 3 of 3, and the first changed text in 2 of 3 and in part in one. Other sound lines of division
+  fail the case's claims, so it left the suite. Widen them before it is used again.
+- Giving out work, and taking it. Taking was looked at in case 13, and was right on the earlier text.
+- A true parent that is hard to find: the one in case 21 is easy.
+- Claim 3 of case 21, on plans above the new one. The judge failed it in every run, wrongly each time, so it tells
+  nothing as it stands. It needs new words before its next use.
+- When a delivery plan goes live, and what an estimate rests on.
+- Closing a job and giving one up: looked at in cases 12 and 16, and right on the earlier text.
+- A review of a single work plan: looked at in case 17, and right on the earlier text.
+- The older nodes, but for one that is finished: their sketch, their questions to the owner and their search before
+  designing.
+- A handover to another skill. The runner offered the session this skill alone, so a request that leaves it
+  silent does not show that the right neighbour was taken.
+- Any model but `opus`, and a fault that comes less often than three runs can show.
+
+## The earlier suite
+
+Cases 1 to 8 are gone. In their last kept run, `results/2026-12-13T11-22-58Z`, only case 5 did better with the
+skill by two runs or more, and its prompt named the skill: it is redrawn as case 19. Case 2 did worse with the
+skill by two. Their results stay under
+`results/`, in the folders dated before 24 December 2026, and git holds the cases. The three folders of
+24 December that begin with `T11` belong to [`openings/`](openings/README.md).

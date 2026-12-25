@@ -65,6 +65,16 @@ state support, and deliberately drops what is absent.
 
 #### What the rows show
 
+- **The `needs you:` line** — above everything else, in yellow, and only when
+  it has something to say. It names the Claude Code sessions of this user on
+  this computer, in any repository, that wait for a person: with a question, a
+  permission prompt, a sandbox request or a worker's request. The longest wait
+  comes first. A name ends at its first bracket, and a session with no name shows
+  the first six characters of its id. A menu left open in a window is not named.
+  Names that do not fit in the window are counted: `needs you: Kestrel +3`.
+  `needs you: ?` means that it cannot be told whether anybody waits, and
+  `needs you: ? · Kestrel` that others may wait too: see
+  [Where the `needs you:` line comes from](#where-the-needs-you-line-comes-from).
 - **Identity row** — the session's derived agent name and join-key
   prefix, e.g. `Panther rides Midnight (7efb00)`, with coordination
   glyphs:
@@ -75,6 +85,13 @@ state support, and deliberately drops what is absent.
   - 👀 — others are active and this session is not registered
     (be collision-aware);
   - 🪶 — a live ArcAngel rapid-comms channel involves this session.
+
+  Two marks may follow the name: `Lead` on the
+  [Lead Coordinator's](../../.agent/sub-agents/roles.md) own session, and
+  `finished: <job>` on a session whose job the Lead Coordinator has signed
+  off. See
+  [Where the two marks come from](#where-the-two-marks-come-from).
+
 - **Model and usage row** — the model name, then the usage gauges:
   `ctx:` (context-window %), `s:` (session / five-hour usage %), `w:`
   (weekly / seven-day usage %); the two rate-limit gauges append a
@@ -98,8 +115,66 @@ state support, and deliberately drops what is absent.
   present; rendered only when the count is non-zero (silence is the
   honest default), and linked only when the register carries a
   `link:` header.
-- **The Oak logo column** — the acorn mark on the left (animated for
-  the default style; see the controls below).
+- **The logo column** — absent unless you ask for it in your own settings: one
+  organisation's logo, and a Christmas tree from 1 December to 6 January (see
+  the controls below). A logo with several frames moves one frame at each
+  redraw.
+
+#### Where the `needs you:` line comes from
+
+Claude Code keeps a small file for each running session, `<pid>.json` in the
+`sessions` folder of `~/.claude`, or of the folder that `CLAUDE_CONFIG_DIR`
+names. Each statusline reads those files itself at each redraw. It starts a
+program only when a session is about to be named, or when a file cannot be told:
+`ps` then says whether the process that wrote the file still runs, since a
+window that died can leave its file, and its process number can be used again.
+
+The line shows `?` when:
+
+- the folder cannot be read, as on a computer where Claude Code has never
+  written such files;
+- the file of the session whose statusline it is, is not there;
+- the file of a running process does not parse, does not say which process and
+  session wrote it, holds a status with no time to it, or holds a status or a
+  reason to wait that the code does not know;
+- a session still has no status in its file a minute after it started;
+- it cannot be looked up when a process started.
+
+**The files are Claude Code's own.** Its documentation says that they exist,
+and not what is in them, so a new version may change them. If the `?` stays
+after an update of Claude Code, that is the first thing to suspect: compare the
+files with `agent-tools/src/claude/claude-session-file.ts`. The way back is
+[`claude agents --json`](https://code.claude.com/docs/en/agent-view#list-sessions-as-json),
+which is documented and gives the same facts. It is slower, since it starts a
+program.
+
+#### Where the two marks come from
+
+The Lead Coordinator writes them by hand in
+`.agent/state/collaboration/lead.txt`, in the primary checkout of the
+repository that the sessions were started in. Git ignores the file, so it
+belongs to one computer:
+
+```text
+lead: a1b2c3 2026-12-24T16:30:00Z
+finished: d4e5f6 the new names of the roles
+```
+
+- `lead:` names the Lead's session, by the first six characters of its id, which
+  the statusline shows after the name, and gives the time of writing in UTC,
+  read from the clock. There is one such line; with two correct ones,
+  neither session is marked.
+- `finished:` names a session and its job. The line is added after the job is
+  signed off, and removed when that session gets a new job.
+
+The name of a long job is cut short to fit the window, and then ends in `…`. In a
+window too narrow even for that, the name of the session is cut as well, and then
+its id goes, so that the mark is still seen.
+
+The marks stay until the file is changed, however old it is. The file shows who
+the Lead is, and never decides it. Apart from spaces at either end, a line of any
+other form shows nothing, and so does one with a control character in it, or one
+that changes the direction of writing or breaks the line.
 
 #### Why a segment may be absent
 
@@ -113,20 +188,39 @@ placeholders (a genuine `0` is a value and renders as `0%`):
 - The **Director demark and team glyphs** need the collaboration
   registry to be readable from the primary checkout, and the demark
   needs the session's own director-role claim to be fresh.
+- The **`Lead` and `finished:` marks** need `lead.txt`. Where the file is
+  missing or cannot be read, no mark and no warning is shown.
 - **Cosmetic details** (dirty mark, worktree name, glyphs) degrade to
   absent on read failures; only the location facts fail loud.
 
 #### Environment controls
 
-Set per-machine in `.claude/settings.local.json` under `env`:
+Set per-machine in `.claude/settings.local.json` under `env`. This one shows
+the Oak National Academy logo, and holiday logos in their season:
 
-- `PRACTICE_STATUSLINE_LOGO` — logo style: `braille-sharp` (default),
-  `braille-sharp-compact`, `braille`, `quad`, `sextant`, or `none` to
-  hide the logo column (the identity, model/usage, and location rows
-  all still render).
+```json
+{
+  "env": {
+    "PRACTICE_STATUSLINE_ORG": "oak",
+    "PRACTICE_STATUSLINE_ENABLE_HOLIDAYS": "true"
+  }
+}
+```
+
+- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`
+  (Oak National Academy), `jcdotnet`, `engraph` or `practice` (the Practice).
+  Unset or blank, there is no logo. A name that matches none shows no logo
+  and a loud statusline warning that lists the names.
+- `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` — `true` (case-insensitive) shows a
+  holiday's logo while the holiday lasts, in place of the organisation's if
+  there is one. Christmas, from 1 December to 6 January by the computer's
+  local date, is the only holiday. Unset, blank or `false`, there are none;
+  any other value renders a loud statusline warning.
 - `PRACTICE_STATUSLINE_MOTION` — set to `off`, `static`, `none`, or
-  `reduce` (case-insensitive) to disable the logo animation cycle;
-  other values leave motion on.
+  `reduce` (case-insensitive) to hold the logo on its first frame; other
+  values leave motion on. The logo moves only when the statusline is
+  redrawn: on session events, and on the `refreshInterval` timer in
+  `.claude/settings.json`.
 - `PRACTICE_STATUSLINE_LOG_FILE` — the diagnosis log: a path ending `.log`
   (absolute, or relative to the project directory in `CLAUDE_PROJECT_DIR`)
   makes the adapter append one timestamped line per invocation carrying

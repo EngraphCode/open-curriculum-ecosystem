@@ -82,12 +82,14 @@ function unwrapResult(result: FetchResult): Response {
  *
  * @param originalFetch - The original fetch function to wrap
  * @param config - Retry configuration
+ * @param wait - Waits between attempts; defaults to a real sleep
  * @returns Wrapped fetch function with retry logic
  * @public
  */
 export function createFetchWithRetry(
   originalFetch: typeof fetch,
   config: RetryConfig,
+  wait: (ms: number) => Promise<void> = sleep,
 ): typeof fetch {
   return async (input: Parameters<typeof fetch>[0], init?: RequestInit): Promise<Response> => {
     // First attempt
@@ -106,7 +108,7 @@ export function createFetchWithRetry(
     // Attempt retries with exponential backoff
     for (let attempt = 0; attempt < config.maxRetries; attempt++) {
       const delay = calculateBackoff(attempt, config);
-      await sleep(delay);
+      await wait(delay);
 
       const retryInput = input instanceof Request ? input.clone() : input;
       lastResult = await tryFetch(originalFetch, retryInput, init);

@@ -13,6 +13,5 @@ import { afterEach, vi } from 'vitest';
 
 // Cleanup after each test case to prevent state pollution
 afterEach(() => {
-  vi.useRealTimers(); // Ensure fake timers are always reset
   vi.clearAllMocks(); // Clear all mock state
 });

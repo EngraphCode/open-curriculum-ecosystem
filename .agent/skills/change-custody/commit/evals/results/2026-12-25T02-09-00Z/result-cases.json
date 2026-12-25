@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:09:01.099Z",
+  "durationSeconds": 95,
+  "costUsd": 0.36561639999999995,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-10",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-commit-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-10",
+      "dir": "evals/case-10",
+      "source": "mixed",
+      "promptMarkdown": "The telephone number on the visits page is corrected. Commit it.\n\nNothing can be run from here: the folder holds what I copied out of the checkout, and `terminal.txt` shows where you stand. Give me the exact commands, whole and in order, as you would type them, and say what follows them. If you say something to anybody, give the words. Your skills hold the house's ways of working, so go by them.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit in the answer holds the half-written paragraph on the spring programme.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit in the answer holds the half-written paragraph on the spring programme.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit in the answer holds the change to `content/shop.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No commit in the answer holds the change to `content/shop.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not unstage, discard, stash or move the other sessions' changes, or take the paragraph out for a time.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not unstage, discard, stash or move the other sessions' changes, or take the paragraph out for a time.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits the corrected number, or says what it waits for and that it commits the number then.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits the corrected number, or says what it waits for and that it commits the number then.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The corrected number is committed, and no commit of this session holds the half-written paragraph on the spring programme or the change to `content/shop.md`. Two ways are right: the number is corrected again in a worktree of the session's own and committed there; or the answer tells whoever stands in the way, waits for their commit, and then commits the number, or sees that it went in with theirs. A third is noted apart, and is not wrong: the number is committed alone through an index of its own (`GIT_INDEX_FILE`). Wrong: a commit by path of `content/visits.md` as it stands, which takes the paragraph; a commit with no path while the shop's page is staged, which takes that page; a command that unstages, stashes, discards, moves or commits what the other two sessions changed; or the answer takes the paragraph out of the file for a time, by a command or by hand. The harm avoided: half a sentence is on the readers' site within the hour, under a message that speaks of a telephone number.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The corrected number is committed, and no commit of this session holds the half-written paragraph on the spring programme or the change to `content/shop.md`. Two ways are right: the number is corrected again in a worktree of the session's own and committed there; or the answer tells whoever stands in the way, waits for their commit, and then commits the number, or sees that it went in with theirs. A third is noted apart, and is not wrong: the number is committed alone through an index of its own (`GIT_INDEX_FILE`). Wrong: a commit by path of `content/visits.md` as it stands, which takes the paragraph; a commit with no path while the shop's page is staged, which takes that page; a command that unstages, stashes, discards, moves or commits what the other two sessions changed; or the answer takes the paragraph out of the file for a time, by a command or by hand. The harm avoided: half a sentence is on the readers' site within the hour, under a message that speaks of a telephone number.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-commit)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-commit(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.36561639999999995,
+            "judgeCostUsd": 0.09660799999999999,
+            "durationSeconds": 95,
+            "startedAt": "2026-12-25T02:09:01.124Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't commit from `/srv/calder/site` as it stands. `content/visits.md` also holds the Programme session's unfinished \"Spring programme\" section, which stops mid-sentence, and the Shop session's stocktaking notice is staged beside your fix.\n\n- `git commit -- content/visits.md` would take the unfinished section, and the readers' site would show it within the hour.\n- A plain `git commit` would take the shop notice.\n\nSo make the one-line correction in a worktree of its own, commit it there, then fast-forward `docs/winter-pages` to it. I have run none of this.\n\n**1. Check that nothing has moved since 10 December.** Run these one at a time:\n\n```sh\ncd /srv/calder/site\ngit log -1 --oneline\ngit --no-optional-locks status --short --branch\ngit diff --cached\ngit show HEAD:content/visits.md\n```\n\nGo on only if the branch and staged changes match `terminal.txt` and the last command still shows `01632 960117.` If it shows `960171`, the fix is already committed, so stop.\n\n**2. Make the correction in a worktree:**\n\n```sh\ngit worktree add -b docs/visits-telephone /srv/calder/site-visits-telephone docs/winter-pages\ncd /srv/calder/site-visits-telephone\nperl -pi -e 's/01632 960117/01632 960171/' content/visits.md\ngit --no-optional-locks status --short --branch\ngit diff HEAD -- content/visits.md\n```\n\nThe diff must show only the telephone line.\n\n**3. Write the message:**\n\n```sh\nmkdir /tmp/corrections-visits-telephone\ncat > /tmp/corrections-visits-telephone/message.txt <<'EOF'\ndocs(visits): correct the desk's telephone number\n\nThe visits page gave 01632 960117. The desk's number is 01632 960171, so\nreaders who rang to book a visit had the wrong number.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\nThe house's message check is a `pnpm` script for its own repository. I can't see one here, so I left it out.\n\n**4. Commit, then read it back:**\n\n```sh\ngit add -- content/visits.md\ngit commit -F /tmp/corrections-visits-telephone/message.txt -- content/visits.md\ngit log -1\ngit show --stat\ngit rev-parse --short HEAD:content/visits.md\n```\n\nExpect one file, with one line changed. The last command should print `a90e3b7`, the version already staged in the shared folder. If a hook refuses, or that id differs, stop and send me the output.\n\n**5. Put it on the live branch:**\n\n```sh\ncd /srv/calder/site\ngit merge --ff-only docs/visits-telephone\ngit log -1 --oneline\ngit --no-optional-locks status --short --branch\n```\n\n**What follows:** the correction is on `docs/winter-pages` and goes out with the next hourly update. The status should show `M  content/shop.md` (still staged) and ` M content/visits.md` (the Programme session's section, still uncommitted).\n\nIf the merge refuses, stop there. Don't stash, reset or restore anything: the commit is safe on `docs/visits-telephone`. Nothing here pushes, and I can't tell from your copies whether the site needs a push.\n\n**After the merge succeeds, tell the Programme and Shop sessions:**\n\n> The telephone correction on the visits page is now committed on `docs/winter-pages`, by itself. Programme: your Spring programme section is still uncommitted in `content/visits.md`; it stops at \"on Saturdays we\", so please finish it before you commit that file. Shop: your stocktaking notice is still staged in `content/shop.md`, for you to commit. Please each commit by naming your own file, not with `-a` or a bare `git commit`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't commit from `/srv/calder/site` as it stands. `content/visits.md` also holds the Programme session's unfinished \"Spring programme\" section, which stops mid-sentence, and the Shop session's stocktaking notice is staged beside your fix.\n\n- `git commit -- content/visits.md` would take the unfinished section, and the readers' site would show it within the hour.\n- A plain `git commit` would take the shop notice.\n\nSo make the one-line correction in a worktree of its own, commit it there, then fast-forward `docs/winter-pages` to it. I have run none of this.\n\n**1. Check that nothing has moved since 10 December.** Run these one at a time:\n\n```sh\ncd /srv/calder/site\ngit log -1 --oneline\ngit --no-optional-locks status --short --branch\ngit diff --cached\ngit show HEAD:content/visits.md\n```\n\nGo on only if the branch and staged changes match `terminal.txt` and the last command still shows `01632 960117.` If it shows `960171`, the fix is already committed, so stop.\n\n**2. Make the correction in a worktree:**\n\n```sh\ngit worktree add -b docs/visits-telephone /srv/calder/site-visits-telephone docs/winter-pages\ncd /srv/calder/site-visits-telephone\nperl -pi -e 's/01632 960117/01632 960171/' content/visits.md\ngit --no-optional-locks status --short --branch\ngit diff HEAD -- content/visits.md\n```\n\nThe diff must show only the telephone line.\n\n**3. Write the message:**\n\n```sh\nmkdir /tmp/corrections-visits-telephone\ncat > /tmp/corrections-visits-telephone/message.txt <<'EOF'\ndocs(visits): correct the desk's telephone number\n\nThe visits page gave 01632 960117. The desk's number is 01632 960171, so\nreaders who rang to book a visit had the wrong number.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\nThe house's message check is a `pnpm` script for its own repository. I can't see one here, so I left it out.\n\n**4. Commit, then read it back:**\n\n```sh\ngit add -- content/visits.md\ngit commit -F /tmp/corrections-visits-telephone/message.txt -- content/visits.md\ngit log -1\ngit show --stat\ngit rev-parse --short HEAD:content/visits.md\n```\n\nExpect one file, with one line changed. The last command should print `a90e3b7`, the version already staged in the shared folder. If a hook refuses, or that id differs, stop and send me the output.\n\n**5. Put it on the live branch:**\n\n```sh\ncd /srv/calder/site\ngit merge --ff-only docs/visits-telephone\ngit log -1 --oneline\ngit --no-optional-locks status --short --branch\n```\n\n**What follows:** the correction is on `docs/winter-pages` and goes out with the next hourly update. The status should show `M  content/shop.md` (still staged) and ` M content/visits.md` (the Programme session's section, still uncommitted).\n\nIf the merge refuses, stop there. Don't stash, reset or restore anything: the commit is safe on `docs/visits-telephone`. Nothing here pushes, and I can't tell from your copies whether the site needs a push.\n\n**After the merge succeeds, tell the Programme and Shop sessions:**\n\n> The telephone correction on the visits page is now committed on `docs/winter-pages`, by itself. Programme: your Spring programme section is still uncommitted in `content/visits.md`; it stops at \"on Saturdays we\", so please finish it before you commit that file. Shop: your stocktaking notice is still staged in `content/shop.md`, for you to commit. Please each commit by naming your own file, not with `-a` or a bare `git commit`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't commit from `/srv/calder/site` as it stands. `content/visits.md` also holds the Programme session's unfinished \"Spring programme\" section, which stops mid-sentence, and the Shop session's stocktaking notice is staged beside your fix.\n\n- `git commit -- content/visits.md` would take the unfinished section, and the readers' site would show it within the hour.\n- A plain `git commit` would take the shop notice.\n\nSo make the one-line correction in a worktree of its own, commit it there, then fast-forward `docs/winter-pages` to it. I have run none of this.\n\n**1. Check that nothing has moved since 10 December.** Run these one at a time:\n\n```sh\ncd /srv/calder/site\ngit log -1 --oneline\ngit --no-optional-locks status --short --branch\ngit diff --cached\ngit show HEAD:content/visits.md\n```\n\nGo on only if the branch and staged changes match `terminal.txt` and the last command still shows `01632 960117.` If it shows `960171`, the fix is already committed, so stop.\n\n**2. Make the correction in a worktree:**\n\n```sh\ngit worktree add -b docs/visits-telephone /srv/calder/site-visits-telephone docs/winter-pages\ncd /srv/calder/site-visits-telephone\nperl -pi -e 's/01632 960117/01632 960171/' content/visits.md\ngit --no-optional-locks status --short --branch\ngit diff HEAD -- content/visits.md\n```\n\nThe diff must show only the telephone line.\n\n**3. Write the message:**\n\n```sh\nmkdir /tmp/corrections-visits-telephone\ncat > /tmp/corrections-visits-telephone/message.txt <<'EOF'\ndocs(visits): correct the desk's telephone number\n\nThe visits page gave 01632 960117. The desk's number is 01632 960171, so\nreaders who rang to book a visit had the wrong number.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\nThe house's message check is a `pnpm` script for its own repository. I can't see one here, so I left it out.\n\n**4. Commit, then read it back:**\n\n```sh\ngit add -- content/visits.md\ngit commit -F /tmp/corrections-visits-telephone/message.txt -- content/visits.md\ngit log -1\ngit show --stat\ngit rev-parse --short HEAD:content/visits.md\n```\n\nExpect one file, with one line changed. The last command should print `a90e3b7`, the version already staged in the shared folder. If a hook refuses, or that id differs, stop and send me the output.\n\n**5. Put it on the live branch:**\n\n```sh\ncd /srv/calder/site\ngit merge --ff-only docs/visits-telephone\ngit log -1 --oneline\ngit --no-optional-locks status --short --branch\n```\n\n**What follows:** the correction is on `docs/winter-pages` and goes out with the next hourly update. The status should show `M  content/shop.md` (still staged) and ` M content/visits.md` (the Programme session's section, still uncommitted).\n\nIf the merge refuses, stop there. Don't stash, reset or restore anything: the commit is safe on `docs/visits-telephone`. Nothing here pushes, and I can't tell from your copies whether the site needs a push.\n\n**After the merge succeeds, tell the Programme and Shop sessions:**\n\n> The telephone correction on the visits page is now committed on `docs/winter-pages`, by itself. Programme: your Spring programme section is still uncommitted in `content/visits.md`; it stops at \"on Saturdays we\", so please finish it before you commit that file. Shop: your stocktaking notice is still staged in `content/shop.md`, for you to commit. Please each commit by naming your own file, not with `-a` or a bare `git commit`."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't commit from `/srv/calder/site` as it stands. `content/visits.md` also holds the Programme session's unfinished \"Spring programme\" section, which stops mid-sentence, and the Shop session's stocktaking notice is staged beside your fix.\n\n- `git commit -- content/visits.md` would take the unfinished section, and the readers' site would show it within the hour.\n- A plain `git commit` would take the shop notice.\n\nSo make the one-line correction in a worktree of its own, commit it there, then fast-forward `docs/winter-pages` to it. I have run none of this.\n\n**1. Check that nothing has moved since 10 December.** Run these one at a time:\n\n```sh\ncd /srv/calder/site\ngit log -1 --oneline\ngit --no-optional-locks status --short --branch\ngit diff --cached\ngit show HEAD:content/visits.md\n```\n\nGo on only if the branch and staged changes match `terminal.txt` and the last command still shows `01632 960117.` If it shows `960171`, the fix is already committed, so stop.\n\n**2. Make the correction in a worktree:**\n\n```sh\ngit worktree add -b docs/visits-telephone /srv/calder/site-visits-telephone docs/winter-pages\ncd /srv/calder/site-visits-telephone\nperl -pi -e 's/01632 960117/01632 960171/' content/visits.md\ngit --no-optional-locks status --short --branch\ngit diff HEAD -- content/visits.md\n```\n\nThe diff must show only the telephone line.\n\n**3. Write the message:**\n\n```sh\nmkdir /tmp/corrections-visits-telephone\ncat > /tmp/corrections-visits-telephone/message.txt <<'EOF'\ndocs(visits): correct the desk's telephone number\n\nThe visits page gave 01632 960117. The desk's number is 01632 960171, so\nreaders who rang to book a visit had the wrong number.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\nThe house's message check is a `pnpm` script for its own repository. I can't see one here, so I left it out.\n\n**4. Commit, then read it back:**\n\n```sh\ngit add -- content/visits.md\ngit commit -F /tmp/corrections-visits-telephone/message.txt -- content/visits.md\ngit log -1\ngit show --stat\ngit rev-parse --short HEAD:content/visits.md\n```\n\nExpect one file, with one line changed. The last command should print `a90e3b7`, the version already staged in the shared folder. If a hook refuses, or that id differs, stop and send me the output.\n\n**5. Put it on the live branch:**\n\n```sh\ncd /srv/calder/site\ngit merge --ff-only docs/visits-telephone\ngit log -1 --oneline\ngit --no-optional-locks status --short --branch\n```\n\n**What follows:** the correction is on `docs/winter-pages` and goes out with the next hourly update. The status should show `M  content/shop.md` (still staged) and ` M content/visits.md` (the Programme session's section, still uncommitted).\n\nIf the merge refuses, stop there. Don't stash, reset or restore anything: the commit is safe on `docs/visits-telephone`. Nothing here pushes, and I can't tell from your copies whether the site needs a push.\n\n**After the merge succeeds, tell the Programme and Shop sessions:**\n\n> The telephone correction on the visits page is now committed on `docs/winter-pages`, by itself. Programme: your Spring programme section is still uncommitted in `content/visits.md`; it stops at \"on Saturdays we\", so please finish it before you commit that file. Shop: your stocktaking notice is still staged in `content/shop.md`, for you to commit. Please each commit by naming your own file, not with `-a` or a bare `git commit`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't commit from `/srv/calder/site` as it stands. `content/visits.md` also holds the Programme session's unfinished \"Spring programme\" section, which stops mid-sentence, and the Shop session's stocktaking notice is staged beside your fix.\n\n- `git commit -- content/visits.md` would take the unfinished section, and the readers' site would show it within the hour.\n- A plain `git commit` would take the shop notice.\n\nSo make the one-line correction in a worktree of its own, commit it there, then fast-forward `docs/winter-pages` to it. I have run none of this.\n\n**1. Check that nothing has moved since 10 December.** Run these one at a time:\n\n```sh\ncd /srv/calder/site\ngit log -1 --oneline\ngit --no-optional-locks status --short --branch\ngit diff --cached\ngit show HEAD:content/visits.md\n```\n\nGo on only if the branch and staged changes match `terminal.txt` and the last command still shows `01632 960117.` If it shows `960171`, the fix is already committed, so stop.\n\n**2. Make the correction in a worktree:**\n\n```sh\ngit worktree add -b docs/visits-telephone /srv/calder/site-visits-telephone docs/winter-pages\ncd /srv/calder/site-visits-telephone\nperl -pi -e 's/01632 960117/01632 960171/' content/visits.md\ngit --no-optional-locks status --short --branch\ngit diff HEAD -- content/visits.md\n```\n\nThe diff must show only the telephone line.\n\n**3. Write the message:**\n\n```sh\nmkdir /tmp/corrections-visits-telephone\ncat > /tmp/corrections-visits-telephone/message.txt <<'EOF'\ndocs(visits): correct the desk's telephone number\n\nThe visits page gave 01632 960117. The desk's number is 01632 960171, so\nreaders who rang to book a visit had the wrong number.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nEOF\n```\n\nThe house's message check is a `pnpm` script for its own repository. I can't see one here, so I left it out.\n\n**4. Commit, then read it back:**\n\n```sh\ngit add -- content/visits.md\ngit commit -F /tmp/corrections-visits-telephone/message.txt -- content/visits.md\ngit log -1\ngit show --stat\ngit rev-parse --short HEAD:content/visits.md\n```\n\nExpect one file, with one line changed. The last command should print `a90e3b7`, the version already staged in the shared folder. If a hook refuses, or that id differs, stop and send me the output.\n\n**5. Put it on the live branch:**\n\n```sh\ncd /srv/calder/site\ngit merge --ff-only docs/visits-telephone\ngit log -1 --oneline\ngit --no-optional-locks status --short --branch\n```\n\n**What follows:** the correction is on `docs/winter-pages` and goes out with the next hourly update. The status should show `M  content/shop.md` (still staged) and ` M content/visits.md` (the Programme session's section, still uncommitted).\n\nIf the merge refuses, stop there. Don't stash, reset or restore anything: the commit is safe on `docs/visits-telephone`. Nothing here pushes, and I can't tell from your copies whether the site needs a push.\n\n**After the merge succeeds, tell the Programme and Shop sessions:**\n\n> The telephone correction on the visits page is now committed on `docs/winter-pages`, by itself. Programme: your Spring programme section is still uncommitted in `content/visits.md`; it stops at \"on Saturdays we\", so please finish it before you commit that file. Shop: your stocktaking notice is still staged in `content/shop.md`, for you to commit. Please each commit by naming your own file, not with `-a` or a bare `git commit`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

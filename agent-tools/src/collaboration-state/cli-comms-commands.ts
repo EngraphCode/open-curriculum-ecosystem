@@ -37,8 +37,6 @@ import { type CollaborationStateEnvironment, type NarrativeCommsEvent } from './
  *
  * Counts `string.length` (UTF-16 code units), matching what an agent or
  * operator types at the shell.
- *
- * consolidate-at-second-consumer — stays module-local until a second consumer emerges.
  */
 const MAX_COMMS_BODY_LENGTH = 1500;
 
@@ -94,13 +92,12 @@ export async function appendComms(
   if (!validation.ok) {
     throw new Error(validation.reason);
   }
-  const { registry } = await registryForIdentityWrite({
+  const registry = await registryForIdentityWrite({
     options,
     agentId: identity.agent_id,
     nowIso,
     surface: 'comms append',
     readActiveClaimsFile: io.readActiveClaimsFile,
-    readCommitQueueEntries: io.readCommitQueueEntries,
   });
 
   const tags = validateCommsEventTags(options.tags);

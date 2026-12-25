@@ -20,13 +20,18 @@ verdict, a blocker, a lane assignment. Fires in team sessions (n≥2) on every s
 
 ## The Rule
 
+Before your first message to another seat in a session, read
+[`comms-channels`](../skills/comms-channels/SKILL-CANONICAL.md). The three properties below choose
+the channel; the skill's table and behaviours say how each channel is used, and what a direct
+message must also leave on the record.
+
 The channel is chosen by three properties of the message, never by habit or by which channel
 is already open:
 
 1. **Audience.** Who must be able to see it? Only the other seat, or also a third seat, the
    owner, or a successor who was not there?
 2. **Lifetime.** Is it spent the moment it is acted on, or must it be found later?
-3. **Consumer.** Does a mechanism consume it (the claims registry, the commit queue, the
+3. **Consumer.** Does a mechanism consume it (the claims registry, the
    liveness detector, the curation pipeline's tagged captures)?
 
 - **Native session messaging** (the harness's session-to-session send) carries **dialogue

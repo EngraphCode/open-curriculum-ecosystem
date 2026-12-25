@@ -161,7 +161,7 @@ Practice-Core concept ↔ ADR map):
 | [PDR-023](PDR-023-documentation-structure-discipline.md) | Documentation Structure Discipline — README as Index | Accepted |
 | [PDR-024](PDR-024-vital-integration-surfaces.md) | Vital Integration Surfaces Between Repo and Practice Core | Accepted |
 | [PDR-025](PDR-025-quality-gate-dismissal-discipline.md) | Quality-Gate Dismissal Discipline | Accepted |
-| [PDR-026](PDR-026-per-session-landing-commitment.md) | Per-Session Landing Commitment | Accepted (amended 2026-04-21, 2026-04-22, 2026-04-26) |
+| [PDR-026](PDR-026-per-session-landing-commitment.md) | Per-Session Landing Commitment | Accepted (amended 2026-04-21, 2026-04-22, 2026-04-26, 2026-05-09, 2026-12-24) |
 | [PDR-027](PDR-027-threads-sessions-and-agent-identity.md) | Threads, Sessions, and Agent Identity | Accepted |
 | [PDR-028](PDR-028-executive-memory-feedback-loop.md) | Executive-Memory Feedback Loop | Accepted |
 | [PDR-029](PDR-029-perturbation-mechanism-bundle.md) | Perturbation-Mechanism Bundle | Accepted (amended 2026-04-25, 2026-04-27) |
@@ -199,7 +199,7 @@ Practice-Core concept ↔ ADR map):
 | [PDR-061](PDR-061-agent-pronoun-default-and-conduct-correction-graduation.md) | Agent Pronoun Default and Conduct-Correction Graduation | Accepted |
 | [PDR-062](PDR-062-absorption-adjacent-failure-modes.md) | Absorption-Adjacent Failure Modes | Accepted |
 | [PDR-063](PDR-063-mid-cycle-retirement-protocol.md) | Mid-Cycle Retirement Protocol for Token-Bounded Agents | Proposed |
-| [PDR-064](PDR-064-coordinator-handoff-two-moments.md) | Coordinator Handoff — Pre-Positioning vs Active-Acknowledgement | Proposed |
+| [PDR-064](PDR-064-coordinator-handoff-two-moments.md) | Coordinator Handoff — Pre-Positioning vs Active-Acknowledgement | Accepted |
 | [PDR-065](PDR-065-grounding-cost-amortisation-under-rotation.md) | Grounding-Cost Amortisation Under Rotating-Cast Operation | Proposed |
 | [PDR-066](PDR-066-comms-events-as-failure-mode-channel.md) | Comms-Events as Real-Time Failure-Mode Capture Channel | Proposed |
 | [PDR-067](PDR-067-surface-classification-for-fitness-response.md) | Surface Classification for Fitness-Response Routing | Proposed |

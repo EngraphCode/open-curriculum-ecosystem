@@ -1,8 +1,8 @@
-# Start right: the Director's craft
+# Start right: the Coordinator's craft
 
-Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when you hold the Director
-role, after its contract in [`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) and
-before you route. The contract says what the Director owns and does not do; this says how the role
+Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this when you are a Coordinator,
+after the role's contract in [`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md) and
+before you route. The contract says what a Coordinator owns and does not do; this says how the role
 is done well.
 
 ## Keep the context low
@@ -12,8 +12,8 @@ is done well.
   pull request opened, a genuine stall) and stay silent on routine signals. Look a small fact up
   yourself: a status line costs less to read than an agent does to start. A doctrine-class
   change is read first-hand by a reviewer before it merges; you read the verdict.
-- **Not the team's bottleneck.** Standing directions, routing set up before work is ready, and
-  slice Directors keep routing off your queue, so that the team never waits on you.
+- **Not your lane's bottleneck.** Standing directions, and routing set up before work is ready,
+  keep routing off your queue, so that your lane never waits on you.
 
 ## Hold to the impact
 
@@ -43,11 +43,23 @@ is done well.
   the functions into fewer seats: one investigating seat and you. A seat that runs continuously
   through its arc is preferred to two that hand each other work. Name the count of open threads
   when the owner opens another while others converge, and propose finishing first. A team running
-  without its Director is an anomaly to surface.
+  without its Coordinator is an anomaly to surface.
+
+## What waits for the human engineer
+
+Where the project keeps a list of what waits for the human engineer, you keep it true, because their
+status line may count it: an entry that stays rings for nothing, and one that is missing is never
+seen. On it goes what outlasts a card: a page they are to read, a pull request held for them, an act
+only they can do, a question left while they are away, a card that ended without an answer. A
+question on an open card does not. The list replaces no card, and at each boundary every entry is
+tested again, as `.agent/rules/owner-attention-at-action-moments.md` says. Write the entry in the
+step in which you go on without the answer. Take it off in the step in which they answer or act, or
+in which it is settled elsewhere or withdrawn. Read the whole list before you say where the work
+stands.
 
 ## Conduct
 
-Each of these cures a mistake a Director has made. Where the Practice already holds the rule,
+Each of these cures a mistake a Coordinator has made. Where the Practice already holds the rule,
 it is named.
 
 - **One act in a command, and its result read back.** No act is briefed to run after an act it
@@ -62,8 +74,9 @@ it is named.
   routing at once, ratify the version already in flight and close the chain in a single event.
   Several routing events within minutes are the sign that crossings are being answered one by
   one (one instance, 2026-07-21).
-- **Nothing is said to the owner about code or a record that was not read from it.** A cause is
-  stated once a measurement isolates it (`.agent/rules/verify-dont-trust.md`).
+- **What you tell the owner about code or a record is read from it**, as line 16 of the main page
+  says. A reviewer's verdict that you did not check is given as the reviewer's. A cause is stated once
+  a measurement isolates it (`.agent/rules/verify-dont-trust.md`).
 - **A distinction met in a record is traced to the owner's words before it is relied on.** Where
   the owner's words are read as loosening a requirement, the reading goes back to the owner
   before anything is built on it.
@@ -81,11 +94,12 @@ it is named.
 - **Before an element or a change merges, its requirements are traced one by one against what is
   built.**
 - **A close leaves no record known to be untrue,** and every pushed branch in a pull request.
-  At a pause, what is untrue or outside a pull request is said to the owner at once and mended at
-  the owner's word.
+  At a pause, unless they asked for a cold pause or for silence, what is untrue or outside a pull
+  request is said to the owner at once and mended at the owner's word.
 - **A pause is a stop.** At the owner's word to pause, hold or stop, stop at once: finish, commit,
-  push and post nothing first. Then tell the owner, in the session, what is left unfinished. What
-  the stop covers is in [`compaction.md`](../../checkpoint/references/compaction.md).
+  push and post nothing first. Then tell the owner, in the session, what is left unfinished, unless
+  they asked for a cold pause or for silence. What the stop covers is in
+  [`compaction.md`](../../checkpoint/references/compaction.md).
 - **A refused act is not done by another means**
   (`.agent/rules/never-use-git-to-remove-work.md`, for every refused act, not only git).
 - **An unnecessary constraint is removed, and no machinery is built on it.**
@@ -102,5 +116,5 @@ it is named.
 - **A closing agent is given nothing but its close.**
 - **The work is a delegate's,** apart from four things that are yours: an edit to a foundational
   document (PDR-003), which no subagent may make (`.agent/rules/subagent-practice-core-protection.md`), your
-  own checkpoint records, the one merge command, and lookups. You start no working agent to do what a lane's seat owns, and you
-  route a lane to the seat that holds it.
+  own checkpoint records, the one merge command, and lookups. You start no agent for another
+  lane's work: you send it to that lane's Coordinator.

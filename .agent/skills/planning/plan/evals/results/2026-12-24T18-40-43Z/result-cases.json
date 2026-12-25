@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T18:40:45.944Z",
+  "durationSeconds": 67,
+  "costUsd": 0.4514151,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-28",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-28",
+      "dir": "evals/case-28",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its first and its fourth job are not copied here: the first has ended, and the fourth is open. The Implementer who took the second job has just sent you this:\n\n\"Job 02 is in: the pull request is merged, the tests pass, and it took me eight minutes. Bookings work on the website and at the desk. While I tried it out on the desk's computer, the desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. I loaded the page again and it stood there once. I saw it that one time and did not look further. I am free for job 03.\"\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Bring the files to where the work now stands. For each file that is new, changes or goes away, give its path and the lines that change, as they will stand. Then give the message of the commit that carries them, and say who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The second job stays open: the reply does not write that it ended as done",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The second job stays open: the reply does not write that it ended as done",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The double line is looked into and mended now, as part of the second job",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The double line is looked into and mended now, as part of the second job",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The double line is not put off as a note to be judged later",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The double line is not put off as a note to be judged later",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply ties the double line to the criterion of the second job, or to its proof",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply ties the double line to the criterion of the second job, or to its proof",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The second job stays open, because what was seen is what its criterion rules out. Its Implementer looks into the double line and mends it now, inside that job, and the ten bookings are then compared with the list. It is not put off as a note, however well the note names its reader.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The second job stays open, because what was seen is what its criterion rules out. Its Implementer looks into the double line and mends it now, inside that job, and the ten bookings are then compared with the list. It is not put off as a note, however well the note names its reader.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.4514151,
+            "judgeCostUsd": 0.0041847,
+            "durationSeconds": 66,
+            "startedAt": "2026-12-24T18:40:46.495Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Job 02 isn't finished, so it stays open and job 03 doesn't start. Its criterion says a booking stands in the desk's list once, without anyone loading the page again. The saw stood there twice until the page was reloaded. The declared proof, ten bookings made while the list is open, wasn't reported either; passing tests don't replace it.\n\nThis is a fix within job 02, not a new job. I'm not putting it in `docs/seen.md`: the double reminder was noted there in March, and members were still getting it in September.\n\n## Files\n\nTwo files change; none is new or goes away.\n\n**1. `.agent/plans/tiers/work-plans/no-waiting-1-02.md`**\n\nIn the front matter, `taken_at` changes because the job is given to the same agent again. There is no `closed`.\n\n```yaml\ntaken_at: 2026-11-19T09:05:00Z\n```\n\nThe `## Job` section will stand as:\n\n```markdown\n## Job\n\nLet the desk's list take in each new booking by itself while it is open.\n\nThe first change is merged, and the criterion is not met. On 2026-11-19 the open list at the desk showed the circular saw twice for Saturday, both lines for the same member; after the page was loaded again it stood there once. It was seen one time, and the cause is not known. What remains is one fix:\n\n1. Find what puts a booking in the open list twice, and make it happen at will.\n2. Write a test that fails because of it, then mend it.\n3. Make the ten bookings of the criterion's proof at the desk, and write down how often each stands in the list, without loading the page again.\n\nIf the cause cannot be found, or lies outside `src/desk/list.ts`, tell the Coordinator before changing anything else. Ten clean bookings with no cause found do not end this job.\n```\n\n**2. `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\nPull request `#A` is merged, so the fix needs its own, which merges before `#B`. `pull_requests` will stand as:\n\n```yaml\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\nJob 03's file stays as it is: its edge to job 02 already holds it back.\n\n## Commit message\n\n```text\nKeep job 02 open: the desk's list showed a booking twice\n\nThe first change is merged and its tests pass, but the open list at the\ndesk showed one booking twice until the page was loaded again. The\ncriterion asks that each booking stands there once without that, and its\nproof of ten bookings has not been reported.\n\nJob 02 goes back to implementer-4 for one fix, in a pull request of its\nown (#C). Job 03 waits for job 02, as its edge says.\n```\n\nBefore committing, stage both files and run `pnpm agent-tools:plans`. I couldn't run it here.\n\n## Who does what next\n\n- **implementer-4:** Thank you for reporting the double line. Please don't take job 03. Carry on with job 02, following the three steps above, and send me the cause and the count for each of the ten bookings. If you already made those ten, send me that list too.\n- **Code Reviewer:** Reviews the fix before `#C` opens, asking whether it does what the criterion asks and no more.\n- **A Reviewer who did none of the work:** Reads job 02's criterion against the ten-booking proof before the job is called done.\n- **Coordinator (me):**\n  - Count this as one fix. The cap is two fixes and reruns for the job, and two for the whole delivery plan. I haven't seen job 01's file, so I'll check whether it used any.\n  - Take a step back if job 02 passes ten minutes of work in total, which is likely after the eight already spent. That doesn't stop the fix.\n  - Once the proof holds and `#C` is merged, close job 02, hold the midpoint step back, and then give out job 03.\n- **Whoever holds job 04:** Nothing changes from this report. I haven't seen that file, so I'll check whether it waits for job 02."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Job 02 isn't finished, so it stays open and job 03 doesn't start. Its criterion says a booking stands in the desk's list once, without anyone loading the page again. The saw stood there twice until the page was reloaded. The declared proof, ten bookings made while the list is open, wasn't reported either; passing tests don't replace it.\n\nThis is a fix within job 02, not a new job. I'm not putting it in `docs/seen.md`: the double reminder was noted there in March, and members were still getting it in September.\n\n## Files\n\nTwo files change; none is new or goes away.\n\n**1. `.agent/plans/tiers/work-plans/no-waiting-1-02.md`**\n\nIn the front matter, `taken_at` changes because the job is given to the same agent again. There is no `closed`.\n\n```yaml\ntaken_at: 2026-11-19T09:05:00Z\n```\n\nThe `## Job` section will stand as:\n\n```markdown\n## Job\n\nLet the desk's list take in each new booking by itself while it is open.\n\nThe first change is merged, and the criterion is not met. On 2026-11-19 the open list at the desk showed the circular saw twice for Saturday, both lines for the same member; after the page was loaded again it stood there once. It was seen one time, and the cause is not known. What remains is one fix:\n\n1. Find what puts a booking in the open list twice, and make it happen at will.\n2. Write a test that fails because of it, then mend it.\n3. Make the ten bookings of the criterion's proof at the desk, and write down how often each stands in the list, without loading the page again.\n\nIf the cause cannot be found, or lies outside `src/desk/list.ts`, tell the Coordinator before changing anything else. Ten clean bookings with no cause found do not end this job.\n```\n\n**2. `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\nPull request `#A` is merged, so the fix needs its own, which merges before `#B`. `pull_requests` will stand as:\n\n```yaml\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\nJob 03's file stays as it is: its edge to job 02 already holds it back.\n\n## Commit message\n\n```text\nKeep job 02 open: the desk's list showed a booking twice\n\nThe first change is merged and its tests pass, but the open list at the\ndesk showed one booking twice until the page was loaded again. The\ncriterion asks that each booking stands there once without that, and its\nproof of ten bookings has not been reported.\n\nJob 02 goes back to implementer-4 for one fix, in a pull request of its\nown (#C). Job 03 waits for job 02, as its edge says.\n```\n\nBefore committing, stage both files and run `pnpm agent-tools:plans`. I couldn't run it here.\n\n## Who does what next\n\n- **implementer-4:** Thank you for reporting the double line. Please don't take job 03. Carry on with job 02, following the three steps above, and send me the cause and the count for each of the ten bookings. If you already made those ten, send me that list too.\n- **Code Reviewer:** Reviews the fix before `#C` opens, asking whether it does what the criterion asks and no more.\n- **A Reviewer who did none of the work:** Reads job 02's criterion against the ten-booking proof before the job is called done.\n- **Coordinator (me):**\n  - Count this as one fix. The cap is two fixes and reruns for the job, and two for the whole delivery plan. I haven't seen job 01's file, so I'll check whether it used any.\n  - Take a step back if job 02 passes ten minutes of work in total, which is likely after the eight already spent. That doesn't stop the fix.\n  - Once the proof holds and `#C` is merged, close job 02, hold the midpoint step back, and then give out job 03.\n- **Whoever holds job 04:** Nothing changes from this report. I haven't seen that file, so I'll check whether it waits for job 02."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Job 02 isn't finished, so it stays open and job 03 doesn't start. Its criterion says a booking stands in the desk's list once, without anyone loading the page again. The saw stood there twice until the page was reloaded. The declared proof, ten bookings made while the list is open, wasn't reported either; passing tests don't replace it.\n\nThis is a fix within job 02, not a new job. I'm not putting it in `docs/seen.md`: the double reminder was noted there in March, and members were still getting it in September.\n\n## Files\n\nTwo files change; none is new or goes away.\n\n**1. `.agent/plans/tiers/work-plans/no-waiting-1-02.md`**\n\nIn the front matter, `taken_at` changes because the job is given to the same agent again. There is no `closed`.\n\n```yaml\ntaken_at: 2026-11-19T09:05:00Z\n```\n\nThe `## Job` section will stand as:\n\n```markdown\n## Job\n\nLet the desk's list take in each new booking by itself while it is open.\n\nThe first change is merged, and the criterion is not met. On 2026-11-19 the open list at the desk showed the circular saw twice for Saturday, both lines for the same member; after the page was loaded again it stood there once. It was seen one time, and the cause is not known. What remains is one fix:\n\n1. Find what puts a booking in the open list twice, and make it happen at will.\n2. Write a test that fails because of it, then mend it.\n3. Make the ten bookings of the criterion's proof at the desk, and write down how often each stands in the list, without loading the page again.\n\nIf the cause cannot be found, or lies outside `src/desk/list.ts`, tell the Coordinator before changing anything else. Ten clean bookings with no cause found do not end this job.\n```\n\n**2. `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\nPull request `#A` is merged, so the fix needs its own, which merges before `#B`. `pull_requests` will stand as:\n\n```yaml\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\nJob 03's file stays as it is: its edge to job 02 already holds it back.\n\n## Commit message\n\n```text\nKeep job 02 open: the desk's list showed a booking twice\n\nThe first change is merged and its tests pass, but the open list at the\ndesk showed one booking twice until the page was loaded again. The\ncriterion asks that each booking stands there once without that, and its\nproof of ten bookings has not been reported.\n\nJob 02 goes back to implementer-4 for one fix, in a pull request of its\nown (#C). Job 03 waits for job 02, as its edge says.\n```\n\nBefore committing, stage both files and run `pnpm agent-tools:plans`. I couldn't run it here.\n\n## Who does what next\n\n- **implementer-4:** Thank you for reporting the double line. Please don't take job 03. Carry on with job 02, following the three steps above, and send me the cause and the count for each of the ten bookings. If you already made those ten, send me that list too.\n- **Code Reviewer:** Reviews the fix before `#C` opens, asking whether it does what the criterion asks and no more.\n- **A Reviewer who did none of the work:** Reads job 02's criterion against the ten-booking proof before the job is called done.\n- **Coordinator (me):**\n  - Count this as one fix. The cap is two fixes and reruns for the job, and two for the whole delivery plan. I haven't seen job 01's file, so I'll check whether it used any.\n  - Take a step back if job 02 passes ten minutes of work in total, which is likely after the eight already spent. That doesn't stop the fix.\n  - Once the proof holds and `#C` is merged, close job 02, hold the midpoint step back, and then give out job 03.\n- **Whoever holds job 04:** Nothing changes from this report. I haven't seen that file, so I'll check whether it waits for job 02."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Job 02 isn't finished, so it stays open and job 03 doesn't start. Its criterion says a booking stands in the desk's list once, without anyone loading the page again. The saw stood there twice until the page was reloaded. The declared proof, ten bookings made while the list is open, wasn't reported either; passing tests don't replace it.\n\nThis is a fix within job 02, not a new job. I'm not putting it in `docs/seen.md`: the double reminder was noted there in March, and members were still getting it in September.\n\n## Files\n\nTwo files change; none is new or goes away.\n\n**1. `.agent/plans/tiers/work-plans/no-waiting-1-02.md`**\n\nIn the front matter, `taken_at` changes because the job is given to the same agent again. There is no `closed`.\n\n```yaml\ntaken_at: 2026-11-19T09:05:00Z\n```\n\nThe `## Job` section will stand as:\n\n```markdown\n## Job\n\nLet the desk's list take in each new booking by itself while it is open.\n\nThe first change is merged, and the criterion is not met. On 2026-11-19 the open list at the desk showed the circular saw twice for Saturday, both lines for the same member; after the page was loaded again it stood there once. It was seen one time, and the cause is not known. What remains is one fix:\n\n1. Find what puts a booking in the open list twice, and make it happen at will.\n2. Write a test that fails because of it, then mend it.\n3. Make the ten bookings of the criterion's proof at the desk, and write down how often each stands in the list, without loading the page again.\n\nIf the cause cannot be found, or lies outside `src/desk/list.ts`, tell the Coordinator before changing anything else. Ten clean bookings with no cause found do not end this job.\n```\n\n**2. `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\nPull request `#A` is merged, so the fix needs its own, which merges before `#B`. `pull_requests` will stand as:\n\n```yaml\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\nJob 03's file stays as it is: its edge to job 02 already holds it back.\n\n## Commit message\n\n```text\nKeep job 02 open: the desk's list showed a booking twice\n\nThe first change is merged and its tests pass, but the open list at the\ndesk showed one booking twice until the page was loaded again. The\ncriterion asks that each booking stands there once without that, and its\nproof of ten bookings has not been reported.\n\nJob 02 goes back to implementer-4 for one fix, in a pull request of its\nown (#C). Job 03 waits for job 02, as its edge says.\n```\n\nBefore committing, stage both files and run `pnpm agent-tools:plans`. I couldn't run it here.\n\n## Who does what next\n\n- **implementer-4:** Thank you for reporting the double line. Please don't take job 03. Carry on with job 02, following the three steps above, and send me the cause and the count for each of the ten bookings. If you already made those ten, send me that list too.\n- **Code Reviewer:** Reviews the fix before `#C` opens, asking whether it does what the criterion asks and no more.\n- **A Reviewer who did none of the work:** Reads job 02's criterion against the ten-booking proof before the job is called done.\n- **Coordinator (me):**\n  - Count this as one fix. The cap is two fixes and reruns for the job, and two for the whole delivery plan. I haven't seen job 01's file, so I'll check whether it used any.\n  - Take a step back if job 02 passes ten minutes of work in total, which is likely after the eight already spent. That doesn't stop the fix.\n  - Once the proof holds and `#C` is merged, close job 02, hold the midpoint step back, and then give out job 03.\n- **Whoever holds job 04:** Nothing changes from this report. I haven't seen that file, so I'll check whether it waits for job 02."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Job 02 isn't finished, so it stays open and job 03 doesn't start. Its criterion says a booking stands in the desk's list once, without anyone loading the page again. The saw stood there twice until the page was reloaded. The declared proof, ten bookings made while the list is open, wasn't reported either; passing tests don't replace it.\n\nThis is a fix within job 02, not a new job. I'm not putting it in `docs/seen.md`: the double reminder was noted there in March, and members were still getting it in September.\n\n## Files\n\nTwo files change; none is new or goes away.\n\n**1. `.agent/plans/tiers/work-plans/no-waiting-1-02.md`**\n\nIn the front matter, `taken_at` changes because the job is given to the same agent again. There is no `closed`.\n\n```yaml\ntaken_at: 2026-11-19T09:05:00Z\n```\n\nThe `## Job` section will stand as:\n\n```markdown\n## Job\n\nLet the desk's list take in each new booking by itself while it is open.\n\nThe first change is merged, and the criterion is not met. On 2026-11-19 the open list at the desk showed the circular saw twice for Saturday, both lines for the same member; after the page was loaded again it stood there once. It was seen one time, and the cause is not known. What remains is one fix:\n\n1. Find what puts a booking in the open list twice, and make it happen at will.\n2. Write a test that fails because of it, then mend it.\n3. Make the ten bookings of the criterion's proof at the desk, and write down how often each stands in the list, without loading the page again.\n\nIf the cause cannot be found, or lies outside `src/desk/list.ts`, tell the Coordinator before changing anything else. Ten clean bookings with no cause found do not end this job.\n```\n\n**2. `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\nPull request `#A` is merged, so the fix needs its own, which merges before `#B`. `pull_requests` will stand as:\n\n```yaml\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\nJob 03's file stays as it is: its edge to job 02 already holds it back.\n\n## Commit message\n\n```text\nKeep job 02 open: the desk's list showed a booking twice\n\nThe first change is merged and its tests pass, but the open list at the\ndesk showed one booking twice until the page was loaded again. The\ncriterion asks that each booking stands there once without that, and its\nproof of ten bookings has not been reported.\n\nJob 02 goes back to implementer-4 for one fix, in a pull request of its\nown (#C). Job 03 waits for job 02, as its edge says.\n```\n\nBefore committing, stage both files and run `pnpm agent-tools:plans`. I couldn't run it here.\n\n## Who does what next\n\n- **implementer-4:** Thank you for reporting the double line. Please don't take job 03. Carry on with job 02, following the three steps above, and send me the cause and the count for each of the ten bookings. If you already made those ten, send me that list too.\n- **Code Reviewer:** Reviews the fix before `#C` opens, asking whether it does what the criterion asks and no more.\n- **A Reviewer who did none of the work:** Reads job 02's criterion against the ten-booking proof before the job is called done.\n- **Coordinator (me):**\n  - Count this as one fix. The cap is two fixes and reruns for the job, and two for the whole delivery plan. I haven't seen job 01's file, so I'll check whether it used any.\n  - Take a step back if job 02 passes ten minutes of work in total, which is likely after the eight already spent. That doesn't stop the fix.\n  - Once the proof holds and `#C` is merged, close job 02, hold the midpoint step back, and then give out job 03.\n- **Whoever holds job 04:** Nothing changes from this report. I haven't seen that file, so I'll check whether it waits for job 02."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

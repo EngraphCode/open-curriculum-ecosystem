@@ -88,9 +88,9 @@ A useful guardrail is to run:
 pnpm secrets:scan:all
 ```
 
-Reference-document examples under `.agent/reference/` are intentionally
-allowed to contain token-like examples; other files must use targeted line-level
-exceptions only if required.
+Every exception to the scan, beyond what a rule itself states in
+`.rules.gitleaks.toml`, is in `.gitleaks.toml` or `.gitleaksignore`: see
+[Exceptions to the Secret Scan](../governance/safety-and-security.md#exceptions-to-the-secret-scan).
 
 ## Quick Reference by Contribution Level
 

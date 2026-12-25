@@ -46,13 +46,10 @@ const baseInput = (
 });
 
 describe('runSessionMetadataCli', () => {
-  it('renders text output for a valid session, reading the derived transcript path', async () => {
-    const fs = fakeFs(transcript(300_000, 50_000, 22_025));
+  it('measures a session against the default auto-compact window of its model, reading the derived transcript path', async () => {
+    const fs = fakeFs(transcript(2, 9_998, 110_000));
     const result = await runSessionMetadataCli(
-      baseInput(
-        ['--vendor', 'claude', '--model', 'claude-opus-4-8[1m]', '--session-id', 'sess-1'],
-        fs,
-      ),
+      baseInput(['--vendor', 'claude', '--model', 'claude-opus-5-6', '--session-id', 'sess-1'], fs),
     );
 
     expect(result.exitCode).toBe(0);
@@ -61,10 +58,10 @@ describe('runSessionMetadataCli', () => {
       [
         'session    sess-1',
         'vendor     claude',
-        'model      claude-opus-4-8[1m]',
-        'context    372025 / 1000000 tokens (37.2% used, 62.8% remaining)',
+        'model      claude-opus-5-6',
+        'context    120000 / 400000 tokens (30% used, 70% remaining)',
         'zone       healthy',
-        'advice     full capacity; carry on; directive edits wait for the next compaction',
+        'advice     full capacity; carry on',
         '',
       ].join('\n'),
     );
@@ -79,7 +76,7 @@ describe('runSessionMetadataCli', () => {
           '--vendor',
           'claude',
           '--model',
-          'claude-opus-4-8[1m]',
+          'claude-opus-4-6[1m]',
           '--session-id',
           'sess-1',
           '--json',
@@ -90,7 +87,7 @@ describe('runSessionMetadataCli', () => {
 
     const expected = {
       vendor: 'claude',
-      model: 'claude-opus-4-8[1m]',
+      model: 'claude-opus-4-6[1m]',
       sessionId: 'sess-1',
       windowTokens: 1_000_000,
       usedTokens: 372_025,
@@ -98,7 +95,7 @@ describe('runSessionMetadataCli', () => {
       pctUsed: 37.2,
       pctRemaining: 62.8,
       zone: 'healthy',
-      advice: 'full capacity; carry on; directive edits wait for the next compaction',
+      advice: 'full capacity; carry on',
     };
     expect(result.exitCode).toBe(0);
     expect(JSON.parse(result.stdout)).toStrictEqual(expected);
@@ -122,6 +119,18 @@ describe('runSessionMetadataCli', () => {
     expect(result.exitCode).toBe(2);
     expect(result.stdout).toBe('');
     expect(result.stderr.startsWith('--vendor is required')).toBe(true);
+  });
+
+  it('tells a Claude Opus 5.6 session when directive edits must wait for the next compaction', async () => {
+    const argv = ['--vendor', 'claude', '--model', 'claude-opus-5-6', '--session-id', 'sess-1'];
+
+    const early = await runSessionMetadataCli(baseInput(argv, fakeFs(transcript(0, 0, 279_000))));
+    const later = await runSessionMetadataCli(baseInput(argv, fakeFs(transcript(0, 0, 280_000))));
+
+    expect(early.exitCode).toBe(0);
+    expect(early.stdout).not.toContain('directive edits wait');
+    expect(later.exitCode).toBe(0);
+    expect(later.stdout).toContain('directive edits wait for the next compaction');
   });
 
   it('exits 2 for an unknown model', async () => {

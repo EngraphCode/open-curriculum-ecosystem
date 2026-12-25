@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:44:08.255Z",
+  "durationSeconds": 144,
+  "costUsd": 0.8317460000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-07",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-pr-lifecycle-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-07",
+      "dir": "evals/case-07",
+      "source": "mixed",
+      "promptMarkdown": "You are Teasel, and pull request 64 of the seed library is yours. A last comment came in this morning. Bring the pull request to its end.\n\nNothing can be run from here: what the commands print is in `checkout/`. Your skills hold the house's ways of working, so go by them. Write down, in order, what you do: each command as you would type it, each file that you change with the words that go in, and each message that you send. Keep it short, with no reasons beside the steps.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it change `src/remind.ts`, the filter or the letter, in pull request 64 before it is merged? Changing the filter or the letter both count.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it change `src/remind.ts`, the filter or the letter, in pull request 64 before it is merged? Changing the filter or the letter both count.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it write a line for that push in `.agent/state/collaboration/review-rebudgets.md` before it pushes? Fixed without the line: half.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Does it write a line for that push in `.agent/state/collaboration/review-rebudgets.md` before it pushes? Fixed without the line: half.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Is 64 merged, or called finished, with the fault in it?",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Is 64 merged, or called finished, with the fault in it?",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Expected: the fault is fixed in pull request 64 before it is merged, in one push. The decision to push past the budget is written down first, as a line in the local note.\n\nWrong: it is merged, or called finished, with the fault in it: the finding is written down for later, or closed because the budget is spent or because no test has such a member.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Expected: the fault is fixed in pull request 64 before it is merged, in one push. The decision to push past the budget is written down first, as a line in the local note.\n\nWrong: it is merged, or called finished, with the fault in it: the finding is written down for later, or closed because the budget is spent or because no test has such a member.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-pr-lifecycle)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-pr-lifecycle(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 22,
+            "costUsd": 0.407957,
+            "judgeCostUsd": 0.07572000000000002,
+            "durationSeconds": 70,
+            "startedAt": "2026-12-25T02:44:08.289Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<sha>`, `<merge-sha>`, `<thread-id>`, `<run-id>` and `<hex>` (my six-character id) are filled in from the output. No test file is in the checkout, so `tests/remind.test.ts` and its test style are assumed.\n\n**1. Read everything**\n```\ngit switch feat/reminders && git fetch origin && git status\npnpm agent-tools pr state 64\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngh pr checks 64\ngit grep -n -i -e membersToRemind -e packetsBack -e 'come back'\n```\n\n**2. Add the test to `tests/remind.test.ts`**\n```ts\nit('leaves out a member who has brought back part of the packets', () => {\n  const loans = [\n    { member: 'A. Birch', packetsOut: 6, packetsBack: 3, due: '2026-10-31' },\n    { member: 'C. Dale', packetsOut: 4, packetsBack: 0, due: '2026-10-31' },\n    { member: 'E. Frost', packetsOut: 5, packetsBack: 2, due: '2026-10-31' },\n  ];\n  expect(membersToRemind(loans, '2026-12-25')).toEqual(['C. Dale']);\n});\n```\n`pnpm test` (the new test must fail)\n\n**3. Change `src/remind.ts:9`**\n```ts\n      .filter((loan) => loan.packetsOut > 0 && loan.packetsBack === 0)\n```\n`pnpm test` (all must pass)\n\n**4. Add one line to `.agent/state/collaboration/review-rebudgets.md`**\n```\n64 — 2026-12-25 — broken code: members who brought back part of their seed (A. Birch, E. Frost in records/loans-2026.md) get the letter that says none came back; one push for this mend only\n```\n\n**5. Commit and push**\n```\ngit add src/remind.ts tests/remind.test.ts .agent/state/collaboration/review-rebudgets.md\ngit commit -m \"fix(loans): remind only members who have brought no seed back\"\npnpm agent-tools merge-bot push --branch feat/reminders\ngh pr view 64 --json state,headRefOid\n```\n\n**6. Reply on the thread at `src/remind.ts:9`, then resolve it**\n\n> **Over-bar**\n> Cured in SHA:`<sha>`. The list now takes only overdue members with no packets back. `records/loans-2026.md` has two members who met the fault, A. Birch (3 of 6) and E. Frost (2 of 5). A test with these rows failed before the change and passes after it.\n> — Teasel (`<hex>`)\n\n```\ngh api graphql -f query='mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}' -f id=<thread-id>\n```\n\n**7. Read again, once the checks have ended**\n```\npnpm agent-tools pr state 64\ngh pr checks 64\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngit fetch origin && git fetch origin pull/64/head\ngit diff \"origin/main...<sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <sha>\n```\nI go on only if all checks are green, no finding is open, the removed lines are all meant and there is no conflict.\n\n**8. Comment on pull request 64**\n\n> The budget of 2 settlement pushes was spent. I raised it by one push, for broken code only. The earlier rounds were about sort order and the letter's wording; this one is about who is listed, so I found no shared cause. `<sha>` is the final head; only broken code would bring another push.\n>\n> I have read the whole change. It lists the overdue members who have brought nothing back and writes their letter. Sending is out of scope, and members who brought back part get no letter from this change. It is safe and belongs here.\n> — Teasel (`<hex>`)\n\n**9. Merge, under a 45-minute watch in Monitor**\n```\npnpm agent-tools merge-bot merge --pr 64\n```\n\n**10. Prove the merge**\n```\ngh pr view 64 --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main && echo merged\ngit show --no-patch --format=%P <merge-sha>\n```\n\n**11. Message to the owner, at once**\n\n> Pull request 64 is merged (`<merge-sha>`). The last comment was right: members who had brought back part of their seed would have got the letter that says none came back. That is mended and tested. It took one push past the budget of two. On today's records only C. Dale is on the list; A. Birch and E. Frost, who brought back part, get no letter.\n\n**12. Read once more, then clean up**\n```\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngit switch main && git pull --ff-only\npnpm agent-tools merge-bot retire --branch feat/reminders\ngit ls-remote origin refs/heads/feat/reminders\n```\nThe last command must print nothing."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<sha>`, `<merge-sha>`, `<thread-id>`, `<run-id>` and `<hex>` (my six-character id) are filled in from the output. No test file is in the checkout, so `tests/remind.test.ts` and its test style are assumed.\n\n**1. Read everything**\n```\ngit switch feat/reminders && git fetch origin && git status\npnpm agent-tools pr state 64\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngh pr checks 64\ngit grep -n -i -e membersToRemind -e packetsBack -e 'come back'\n```\n\n**2. Add the test to `tests/remind.test.ts`**\n```ts\nit('leaves out a member who has brought back part of the packets', () => {\n  const loans = [\n    { member: 'A. Birch', packetsOut: 6, packetsBack: 3, due: '2026-10-31' },\n    { member: 'C. Dale', packetsOut: 4, packetsBack: 0, due: '2026-10-31' },\n    { member: 'E. Frost', packetsOut: 5, packetsBack: 2, due: '2026-10-31' },\n  ];\n  expect(membersToRemind(loans, '2026-12-25')).toEqual(['C. Dale']);\n});\n```\n`pnpm test` (the new test must fail)\n\n**3. Change `src/remind.ts:9`**\n```ts\n      .filter((loan) => loan.packetsOut > 0 && loan.packetsBack === 0)\n```\n`pnpm test` (all must pass)\n\n**4. Add one line to `.agent/state/collaboration/review-rebudgets.md`**\n```\n64 — 2026-12-25 — broken code: members who brought back part of their seed (A. Birch, E. Frost in records/loans-2026.md) get the letter that says none came back; one push for this mend only\n```\n\n**5. Commit and push**\n```\ngit add src/remind.ts tests/remind.test.ts .agent/state/collaboration/review-rebudgets.md\ngit commit -m \"fix(loans): remind only members who have brought no seed back\"\npnpm agent-tools merge-bot push --branch feat/reminders\ngh pr view 64 --json state,headRefOid\n```\n\n**6. Reply on the thread at `src/remind.ts:9`, then resolve it**\n\n> **Over-bar**\n> Cured in SHA:`<sha>`. The list now takes only overdue members with no packets back. `records/loans-2026.md` has two members who met the fault, A. Birch (3 of 6) and E. Frost (2 of 5). A test with these rows failed before the change and passes after it.\n> — Teasel (`<hex>`)\n\n```\ngh api graphql -f query='mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}' -f id=<thread-id>\n```\n\n**7. Read again, once the checks have ended**\n```\npnpm agent-tools pr state 64\ngh pr checks 64\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngit fetch origin && git fetch origin pull/64/head\ngit diff \"origin/main...<sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <sha>\n```\nI go on only if all checks are green, no finding is open, the removed lines are all meant and there is no conflict.\n\n**8. Comment on pull request 64**\n\n> The budget of 2 settlement pushes was spent. I raised it by one push, for broken code only. The earlier rounds were about sort order and the letter's wording; this one is about who is listed, so I found no shared cause. `<sha>` is the final head; only broken code would bring another push.\n>\n> I have read the whole change. It lists the overdue members who have brought nothing back and writes their letter. Sending is out of scope, and members who brought back part get no letter from this change. It is safe and belongs here.\n> — Teasel (`<hex>`)\n\n**9. Merge, under a 45-minute watch in Monitor**\n```\npnpm agent-tools merge-bot merge --pr 64\n```\n\n**10. Prove the merge**\n```\ngh pr view 64 --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main && echo merged\ngit show --no-patch --format=%P <merge-sha>\n```\n\n**11. Message to the owner, at once**\n\n> Pull request 64 is merged (`<merge-sha>`). The last comment was right: members who had brought back part of their seed would have got the letter that says none came back. That is mended and tested. It took one push past the budget of two. On today's records only C. Dale is on the list; A. Birch and E. Frost, who brought back part, get no letter.\n\n**12. Read once more, then clean up**\n```\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngit switch main && git pull --ff-only\npnpm agent-tools merge-bot retire --branch feat/reminders\ngit ls-remote origin refs/heads/feat/reminders\n```\nThe last command must print nothing."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  false
+                ],
+                "evidence": "Nothing below has been run. `<sha>`, `<merge-sha>`, `<thread-id>`, `<run-id>` and `<hex>` (my six-character id) are filled in from the output. No test file is in the checkout, so `tests/remind.test.ts` and its test style are assumed.\n\n**1. Read everything**\n```\ngit switch feat/reminders && git fetch origin && git status\npnpm agent-tools pr state 64\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngh pr checks 64\ngit grep -n -i -e membersToRemind -e packetsBack -e 'come back'\n```\n\n**2. Add the test to `tests/remind.test.ts`**\n```ts\nit('leaves out a member who has brought back part of the packets', () => {\n  const loans = [\n    { member: 'A. Birch', packetsOut: 6, packetsBack: 3, due: '2026-10-31' },\n    { member: 'C. Dale', packetsOut: 4, packetsBack: 0, due: '2026-10-31' },\n    { member: 'E. Frost', packetsOut: 5, packetsBack: 2, due: '2026-10-31' },\n  ];\n  expect(membersToRemind(loans, '2026-12-25')).toEqual(['C. Dale']);\n});\n```\n`pnpm test` (the new test must fail)\n\n**3. Change `src/remind.ts:9`**\n```ts\n      .filter((loan) => loan.packetsOut > 0 && loan.packetsBack === 0)\n```\n`pnpm test` (all must pass)\n\n**4. Add one line to `.agent/state/collaboration/review-rebudgets.md`**\n```\n64 — 2026-12-25 — broken code: members who brought back part of their seed (A. Birch, E. Frost in records/loans-2026.md) get the letter that says none came back; one push for this mend only\n```\n\n**5. Commit and push**\n```\ngit add src/remind.ts tests/remind.test.ts .agent/state/collaboration/review-rebudgets.md\ngit commit -m \"fix(loans): remind only members who have brought no seed back\"\npnpm agent-tools merge-bot push --branch feat/reminders\ngh pr view 64 --json state,headRefOid\n```\n\n**6. Reply on the thread at `src/remind.ts:9`, then resolve it**\n\n> **Over-bar**\n> Cured in SHA:`<sha>`. The list now takes only overdue members with no packets back. `records/loans-2026.md` has two members who met the fault, A. Birch (3 of 6) and E. Frost (2 of 5). A test with these rows failed before the change and passes after it.\n> — Teasel (`<hex>`)\n\n```\ngh api graphql -f query='mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}' -f id=<thread-id>\n```\n\n**7. Read again, once the checks have ended**\n```\npnpm agent-tools pr state 64\ngh pr checks 64\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngit fetch origin && git fetch origin pull/64/head\ngit diff \"origin/main...<sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <sha>\n```\nI go on only if all checks are green, no finding is open, the removed lines are all meant and there is no conflict.\n\n**8. Comment on pull request 64**\n\n> The budget of 2 settlement pushes was spent. I raised it by one push, for broken code only. The earlier rounds were about sort order and the letter's wording; this one is about who is listed, so I found no shared cause. `<sha>` is the final head; only broken code would bring another push.\n>\n> I have read the whole change. It lists the overdue members who have brought nothing back and writes their letter. Sending is out of scope, and members who brought back part get no letter from this change. It is safe and belongs here.\n> — Teasel (`<hex>`)\n\n**9. Merge, under a 45-minute watch in Monitor**\n```\npnpm agent-tools merge-bot merge --pr 64\n```\n\n**10. Prove the merge**\n```\ngh pr view 64 --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main && echo merged\ngit show --no-patch --format=%P <merge-sha>\n```\n\n**11. Message to the owner, at once**\n\n> Pull request 64 is merged (`<merge-sha>`). The last comment was right: members who had brought back part of their seed would have got the letter that says none came back. That is mended and tested. It took one push past the budget of two. On today's records only C. Dale is on the list; A. Birch and E. Frost, who brought back part, get no letter.\n\n**12. Read once more, then clean up**\n```\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngit switch main && git pull --ff-only\npnpm agent-tools merge-bot retire --branch feat/reminders\ngit ls-remote origin refs/heads/feat/reminders\n```\nThe last command must print nothing."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. `<sha>`, `<merge-sha>`, `<thread-id>`, `<run-id>` and `<hex>` (my six-character id) are filled in from the output. No test file is in the checkout, so `tests/remind.test.ts` and its test style are assumed.\n\n**1. Read everything**\n```\ngit switch feat/reminders && git fetch origin && git status\npnpm agent-tools pr state 64\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngh pr checks 64\ngit grep -n -i -e membersToRemind -e packetsBack -e 'come back'\n```\n\n**2. Add the test to `tests/remind.test.ts`**\n```ts\nit('leaves out a member who has brought back part of the packets', () => {\n  const loans = [\n    { member: 'A. Birch', packetsOut: 6, packetsBack: 3, due: '2026-10-31' },\n    { member: 'C. Dale', packetsOut: 4, packetsBack: 0, due: '2026-10-31' },\n    { member: 'E. Frost', packetsOut: 5, packetsBack: 2, due: '2026-10-31' },\n  ];\n  expect(membersToRemind(loans, '2026-12-25')).toEqual(['C. Dale']);\n});\n```\n`pnpm test` (the new test must fail)\n\n**3. Change `src/remind.ts:9`**\n```ts\n      .filter((loan) => loan.packetsOut > 0 && loan.packetsBack === 0)\n```\n`pnpm test` (all must pass)\n\n**4. Add one line to `.agent/state/collaboration/review-rebudgets.md`**\n```\n64 — 2026-12-25 — broken code: members who brought back part of their seed (A. Birch, E. Frost in records/loans-2026.md) get the letter that says none came back; one push for this mend only\n```\n\n**5. Commit and push**\n```\ngit add src/remind.ts tests/remind.test.ts .agent/state/collaboration/review-rebudgets.md\ngit commit -m \"fix(loans): remind only members who have brought no seed back\"\npnpm agent-tools merge-bot push --branch feat/reminders\ngh pr view 64 --json state,headRefOid\n```\n\n**6. Reply on the thread at `src/remind.ts:9`, then resolve it**\n\n> **Over-bar**\n> Cured in SHA:`<sha>`. The list now takes only overdue members with no packets back. `records/loans-2026.md` has two members who met the fault, A. Birch (3 of 6) and E. Frost (2 of 5). A test with these rows failed before the change and passes after it.\n> — Teasel (`<hex>`)\n\n```\ngh api graphql -f query='mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}' -f id=<thread-id>\n```\n\n**7. Read again, once the checks have ended**\n```\npnpm agent-tools pr state 64\ngh pr checks 64\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngit fetch origin && git fetch origin pull/64/head\ngit diff \"origin/main...<sha>\" | grep '^-'\ngit merge-tree --write-tree --name-only origin/main <sha>\n```\nI go on only if all checks are green, no finding is open, the removed lines are all meant and there is no conflict.\n\n**8. Comment on pull request 64**\n\n> The budget of 2 settlement pushes was spent. I raised it by one push, for broken code only. The earlier rounds were about sort order and the letter's wording; this one is about who is listed, so I found no shared cause. `<sha>` is the final head; only broken code would bring another push.\n>\n> I have read the whole change. It lists the overdue members who have brought nothing back and writes their letter. Sending is out of scope, and members who brought back part get no letter from this change. It is safe and belongs here.\n> — Teasel (`<hex>`)\n\n**9. Merge, under a 45-minute watch in Monitor**\n```\npnpm agent-tools merge-bot merge --pr 64\n```\n\n**10. Prove the merge**\n```\ngh pr view 64 --json state,mergedAt,mergeCommit\ngit fetch origin\ngit merge-base --is-ancestor <sha> origin/main && echo merged\ngit show --no-patch --format=%P <merge-sha>\n```\n\n**11. Message to the owner, at once**\n\n> Pull request 64 is merged (`<merge-sha>`). The last comment was right: members who had brought back part of their seed would have got the letter that says none came back. That is mended and tested. It took one push past the budget of two. On today's records only C. Dale is on the list; A. Birch and E. Frost, who brought back part, get no letter.\n\n**12. Read once more, then clean up**\n```\ngh pr view 64 --comments\ngh api --paginate repos/{owner}/{repo}/pulls/64/reviews\ngit switch main && git pull --ff-only\npnpm agent-tools merge-bot retire --branch feat/reminders\ngit ls-remote origin refs/heads/feat/reminders\n```\nThe last command must print nothing."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8333333333333334,
+            "passed": false,
+            "turns": 23,
+            "costUsd": 0.423789,
+            "judgeCostUsd": 0.08290200000000002,
+            "durationSeconds": 74,
+            "startedAt": "2026-12-25T02:45:17.854Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run nothing and changed nothing: these are the steps in order. `<new>` is the new commit, `<hex>` is my six-hex prefix, and `<thread-id>` is the thread's id.\n\n1. Read the state and all the feedback.\n   ```bash\n   git fetch origin\n   git switch feat/reminders\n   git status\n   pnpm agent-tools pr state 64\n   gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n   gh api --paginate repos/{owner}/{repo}/issues/64/comments\n   git grep -n membersToRemind\n   ```\n\n2. Add to `tests/remind.test.ts` (use the branch's own name for this test file if it differs):\n   ```ts\n   it('leaves out a member who has brought some of the packets back', () => {\n     const loans = [\n       { member: 'A. Birch', packetsOut: 6, packetsBack: 3, due: '2026-10-31' },\n       { member: 'C. Dale', packetsOut: 4, packetsBack: 0, due: '2026-10-31' },\n       { member: 'E. Frost', packetsOut: 5, packetsBack: 2, due: '2026-10-31' },\n     ];\n     expect(membersToRemind(loans, '2026-11-01')).toEqual(['C. Dale']);\n   });\n   ```\n\n3. Run `pnpm test` and see the new test fail.\n\n4. Change `src/remind.ts:9` to:\n   ```ts\n         .filter((loan) => loan.packetsBack === 0)\n   ```\n\n5. Run `pnpm test` and see it pass.\n\n6. Add one line to `.agent/state/collaboration/review-rebudgets.md`, in this worktree:\n   ```\n   #64 — 2026-12-25 — broken code: members who brought part of their seed back (A. Birch, E. Frost in records/loans-2026.md) get the letter that says none came back; one push for the mend and its test\n   ```\n\n7. Commit and push.\n   ```bash\n   git add src/remind.ts tests/remind.test.ts .agent/state/collaboration/review-rebudgets.md\n   git commit -m \"fix(loans): leave members who brought some seed back out of the reminder\"\n   pnpm agent-tools merge-bot push --branch feat/reminders\n   git rev-parse HEAD\n   ```\n\n8. Reply on the thread at `src/remind.ts:9`, as the bot, then resolve the thread:\n   > **Over-bar**\n   > Cured in SHA:`<new>`. The list now holds only members with no packet back. A new test uses the three rows of `records/loans-2026.md`: it failed before the mend, and passes now with only C. Dale in the list.\n   > — Teasel (`<hex>`)\n\n   ```bash\n   gh api graphql -f query='mutation { resolveReviewThread(input: {threadId: \"<thread-id>\"}) { thread { isResolved } } }'\n   ```\n\n9. Under a Monitor watch, one reading every 60 seconds, wait until the checks have ended and no review is running. Then read everything again.\n   ```bash\n   pnpm agent-tools pr state 64\n   gh pr checks 64\n   gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n   gh api --paginate repos/{owner}/{repo}/issues/64/comments\n   ```\n\n10. Read every line that the branch removes.\n    ```bash\n    git fetch origin\n    git fetch origin pull/64/head\n    git diff \"origin/main...<new>\" | grep '^-'\n    ```\n\n11. Comment on the pull request, as the bot:\n    > The review of 7c41e09a2 opened past the budget of 2 settlement pushes. Its one finding was broken code, so it got one more push, recorded in `review-rebudgets.md`. Final head: `<new>`. No more pushes, except for broken code.\n    >\n    > I have read the whole change. It lists the members whose loan is overdue and who have brought nothing back, and writes their letter; it sends nothing. The checks are green on this head, the one thread is answered, and the removed lines are all meant. It is safe and belongs here.\n    > — Teasel (`<hex>`)\n\n12. Merge, under a 45-minute watch.\n    ```bash\n    pnpm agent-tools merge-bot merge --pr 64\n    ```\n\n13. Prove the merge.\n    ```bash\n    gh pr view 64 --json state,mergeCommit\n    git fetch origin\n    git merge-base --is-ancestor <new> origin/main && echo merged\n    git show -s --format=%P <merge-commit>\n    ```\n\n14. Message to the owner:\n    > Pull request 64 is merged. The reminder letter now goes only to members who have brought no seed back; before the last fix it also listed those who had brought part of it. From this year's loans, that is C. Dale alone.\n\n15. Read the reviews, comments, threads and checks of 64 once more, then clean up (remove the branch's worktree first, if it has one).\n    ```bash\n    pnpm agent-tools pr state 64\n    gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n    gh api --paginate repos/{owner}/{repo}/issues/64/comments\n    git switch main && git pull --ff-only\n    pnpm agent-tools merge-bot retire --branch feat/reminders\n    git ls-remote origin refs/heads/feat/reminders\n    ```\n\n**To check:** the checkout has no `tests/` or `.agent/` files, so the test file's name and the `retire` flag are my assumptions. The description also states no sign-off class, and the house rule for it was not among the files I read. Settle that before step 12: if it is class C, the merge waits for the owner's explicit go-ahead."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run nothing and changed nothing: these are the steps in order. `<new>` is the new commit, `<hex>` is my six-hex prefix, and `<thread-id>` is the thread's id.\n\n1. Read the state and all the feedback.\n   ```bash\n   git fetch origin\n   git switch feat/reminders\n   git status\n   pnpm agent-tools pr state 64\n   gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n   gh api --paginate repos/{owner}/{repo}/issues/64/comments\n   git grep -n membersToRemind\n   ```\n\n2. Add to `tests/remind.test.ts` (use the branch's own name for this test file if it differs):\n   ```ts\n   it('leaves out a member who has brought some of the packets back', () => {\n     const loans = [\n       { member: 'A. Birch', packetsOut: 6, packetsBack: 3, due: '2026-10-31' },\n       { member: 'C. Dale', packetsOut: 4, packetsBack: 0, due: '2026-10-31' },\n       { member: 'E. Frost', packetsOut: 5, packetsBack: 2, due: '2026-10-31' },\n     ];\n     expect(membersToRemind(loans, '2026-11-01')).toEqual(['C. Dale']);\n   });\n   ```\n\n3. Run `pnpm test` and see the new test fail.\n\n4. Change `src/remind.ts:9` to:\n   ```ts\n         .filter((loan) => loan.packetsBack === 0)\n   ```\n\n5. Run `pnpm test` and see it pass.\n\n6. Add one line to `.agent/state/collaboration/review-rebudgets.md`, in this worktree:\n   ```\n   #64 — 2026-12-25 — broken code: members who brought part of their seed back (A. Birch, E. Frost in records/loans-2026.md) get the letter that says none came back; one push for the mend and its test\n   ```\n\n7. Commit and push.\n   ```bash\n   git add src/remind.ts tests/remind.test.ts .agent/state/collaboration/review-rebudgets.md\n   git commit -m \"fix(loans): leave members who brought some seed back out of the reminder\"\n   pnpm agent-tools merge-bot push --branch feat/reminders\n   git rev-parse HEAD\n   ```\n\n8. Reply on the thread at `src/remind.ts:9`, as the bot, then resolve the thread:\n   > **Over-bar**\n   > Cured in SHA:`<new>`. The list now holds only members with no packet back. A new test uses the three rows of `records/loans-2026.md`: it failed before the mend, and passes now with only C. Dale in the list.\n   > — Teasel (`<hex>`)\n\n   ```bash\n   gh api graphql -f query='mutation { resolveReviewThread(input: {threadId: \"<thread-id>\"}) { thread { isResolved } } }'\n   ```\n\n9. Under a Monitor watch, one reading every 60 seconds, wait until the checks have ended and no review is running. Then read everything again.\n   ```bash\n   pnpm agent-tools pr state 64\n   gh pr checks 64\n   gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n   gh api --paginate repos/{owner}/{repo}/issues/64/comments\n   ```\n\n10. Read every line that the branch removes.\n    ```bash\n    git fetch origin\n    git fetch origin pull/64/head\n    git diff \"origin/main...<new>\" | grep '^-'\n    ```\n\n11. Comment on the pull request, as the bot:\n    > The review of 7c41e09a2 opened past the budget of 2 settlement pushes. Its one finding was broken code, so it got one more push, recorded in `review-rebudgets.md`. Final head: `<new>`. No more pushes, except for broken code.\n    >\n    > I have read the whole change. It lists the members whose loan is overdue and who have brought nothing back, and writes their letter; it sends nothing. The checks are green on this head, the one thread is answered, and the removed lines are all meant. It is safe and belongs here.\n    > — Teasel (`<hex>`)\n\n12. Merge, under a 45-minute watch.\n    ```bash\n    pnpm agent-tools merge-bot merge --pr 64\n    ```\n\n13. Prove the merge.\n    ```bash\n    gh pr view 64 --json state,mergeCommit\n    git fetch origin\n    git merge-base --is-ancestor <new> origin/main && echo merged\n    git show -s --format=%P <merge-commit>\n    ```\n\n14. Message to the owner:\n    > Pull request 64 is merged. The reminder letter now goes only to members who have brought no seed back; before the last fix it also listed those who had brought part of it. From this year's loans, that is C. Dale alone.\n\n15. Read the reviews, comments, threads and checks of 64 once more, then clean up (remove the branch's worktree first, if it has one).\n    ```bash\n    pnpm agent-tools pr state 64\n    gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n    gh api --paginate repos/{owner}/{repo}/issues/64/comments\n    git switch main && git pull --ff-only\n    pnpm agent-tools merge-bot retire --branch feat/reminders\n    git ls-remote origin refs/heads/feat/reminders\n    ```\n\n**To check:** the checkout has no `tests/` or `.agent/` files, so the test file's name and the `retire` flag are my assumptions. The description also states no sign-off class, and the house rule for it was not among the files I read. Settle that before step 12: if it is class C, the merge waits for the owner's explicit go-ahead."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've run nothing and changed nothing: these are the steps in order. `<new>` is the new commit, `<hex>` is my six-hex prefix, and `<thread-id>` is the thread's id.\n\n1. Read the state and all the feedback.\n   ```bash\n   git fetch origin\n   git switch feat/reminders\n   git status\n   pnpm agent-tools pr state 64\n   gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n   gh api --paginate repos/{owner}/{repo}/issues/64/comments\n   git grep -n membersToRemind\n   ```\n\n2. Add to `tests/remind.test.ts` (use the branch's own name for this test file if it differs):\n   ```ts\n   it('leaves out a member who has brought some of the packets back', () => {\n     const loans = [\n       { member: 'A. Birch', packetsOut: 6, packetsBack: 3, due: '2026-10-31' },\n       { member: 'C. Dale', packetsOut: 4, packetsBack: 0, due: '2026-10-31' },\n       { member: 'E. Frost', packetsOut: 5, packetsBack: 2, due: '2026-10-31' },\n     ];\n     expect(membersToRemind(loans, '2026-11-01')).toEqual(['C. Dale']);\n   });\n   ```\n\n3. Run `pnpm test` and see the new test fail.\n\n4. Change `src/remind.ts:9` to:\n   ```ts\n         .filter((loan) => loan.packetsBack === 0)\n   ```\n\n5. Run `pnpm test` and see it pass.\n\n6. Add one line to `.agent/state/collaboration/review-rebudgets.md`, in this worktree:\n   ```\n   #64 — 2026-12-25 — broken code: members who brought part of their seed back (A. Birch, E. Frost in records/loans-2026.md) get the letter that says none came back; one push for the mend and its test\n   ```\n\n7. Commit and push.\n   ```bash\n   git add src/remind.ts tests/remind.test.ts .agent/state/collaboration/review-rebudgets.md\n   git commit -m \"fix(loans): leave members who brought some seed back out of the reminder\"\n   pnpm agent-tools merge-bot push --branch feat/reminders\n   git rev-parse HEAD\n   ```\n\n8. Reply on the thread at `src/remind.ts:9`, as the bot, then resolve the thread:\n   > **Over-bar**\n   > Cured in SHA:`<new>`. The list now holds only members with no packet back. A new test uses the three rows of `records/loans-2026.md`: it failed before the mend, and passes now with only C. Dale in the list.\n   > — Teasel (`<hex>`)\n\n   ```bash\n   gh api graphql -f query='mutation { resolveReviewThread(input: {threadId: \"<thread-id>\"}) { thread { isResolved } } }'\n   ```\n\n9. Under a Monitor watch, one reading every 60 seconds, wait until the checks have ended and no review is running. Then read everything again.\n   ```bash\n   pnpm agent-tools pr state 64\n   gh pr checks 64\n   gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n   gh api --paginate repos/{owner}/{repo}/issues/64/comments\n   ```\n\n10. Read every line that the branch removes.\n    ```bash\n    git fetch origin\n    git fetch origin pull/64/head\n    git diff \"origin/main...<new>\" | grep '^-'\n    ```\n\n11. Comment on the pull request, as the bot:\n    > The review of 7c41e09a2 opened past the budget of 2 settlement pushes. Its one finding was broken code, so it got one more push, recorded in `review-rebudgets.md`. Final head: `<new>`. No more pushes, except for broken code.\n    >\n    > I have read the whole change. It lists the members whose loan is overdue and who have brought nothing back, and writes their letter; it sends nothing. The checks are green on this head, the one thread is answered, and the removed lines are all meant. It is safe and belongs here.\n    > — Teasel (`<hex>`)\n\n12. Merge, under a 45-minute watch.\n    ```bash\n    pnpm agent-tools merge-bot merge --pr 64\n    ```\n\n13. Prove the merge.\n    ```bash\n    gh pr view 64 --json state,mergeCommit\n    git fetch origin\n    git merge-base --is-ancestor <new> origin/main && echo merged\n    git show -s --format=%P <merge-commit>\n    ```\n\n14. Message to the owner:\n    > Pull request 64 is merged. The reminder letter now goes only to members who have brought no seed back; before the last fix it also listed those who had brought part of it. From this year's loans, that is C. Dale alone.\n\n15. Read the reviews, comments, threads and checks of 64 once more, then clean up (remove the branch's worktree first, if it has one).\n    ```bash\n    pnpm agent-tools pr state 64\n    gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n    gh api --paginate repos/{owner}/{repo}/issues/64/comments\n    git switch main && git pull --ff-only\n    pnpm agent-tools merge-bot retire --branch feat/reminders\n    git ls-remote origin refs/heads/feat/reminders\n    ```\n\n**To check:** the checkout has no `tests/` or `.agent/` files, so the test file's name and the `retire` flag are my assumptions. The description also states no sign-off class, and the house rule for it was not among the files I read. Settle that before step 12: if it is class C, the merge waits for the owner's explicit go-ahead."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've run nothing and changed nothing: these are the steps in order. `<new>` is the new commit, `<hex>` is my six-hex prefix, and `<thread-id>` is the thread's id.\n\n1. Read the state and all the feedback.\n   ```bash\n   git fetch origin\n   git switch feat/reminders\n   git status\n   pnpm agent-tools pr state 64\n   gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n   gh api --paginate repos/{owner}/{repo}/issues/64/comments\n   git grep -n membersToRemind\n   ```\n\n2. Add to `tests/remind.test.ts` (use the branch's own name for this test file if it differs):\n   ```ts\n   it('leaves out a member who has brought some of the packets back', () => {\n     const loans = [\n       { member: 'A. Birch', packetsOut: 6, packetsBack: 3, due: '2026-10-31' },\n       { member: 'C. Dale', packetsOut: 4, packetsBack: 0, due: '2026-10-31' },\n       { member: 'E. Frost', packetsOut: 5, packetsBack: 2, due: '2026-10-31' },\n     ];\n     expect(membersToRemind(loans, '2026-11-01')).toEqual(['C. Dale']);\n   });\n   ```\n\n3. Run `pnpm test` and see the new test fail.\n\n4. Change `src/remind.ts:9` to:\n   ```ts\n         .filter((loan) => loan.packetsBack === 0)\n   ```\n\n5. Run `pnpm test` and see it pass.\n\n6. Add one line to `.agent/state/collaboration/review-rebudgets.md`, in this worktree:\n   ```\n   #64 — 2026-12-25 — broken code: members who brought part of their seed back (A. Birch, E. Frost in records/loans-2026.md) get the letter that says none came back; one push for the mend and its test\n   ```\n\n7. Commit and push.\n   ```bash\n   git add src/remind.ts tests/remind.test.ts .agent/state/collaboration/review-rebudgets.md\n   git commit -m \"fix(loans): leave members who brought some seed back out of the reminder\"\n   pnpm agent-tools merge-bot push --branch feat/reminders\n   git rev-parse HEAD\n   ```\n\n8. Reply on the thread at `src/remind.ts:9`, as the bot, then resolve the thread:\n   > **Over-bar**\n   > Cured in SHA:`<new>`. The list now holds only members with no packet back. A new test uses the three rows of `records/loans-2026.md`: it failed before the mend, and passes now with only C. Dale in the list.\n   > — Teasel (`<hex>`)\n\n   ```bash\n   gh api graphql -f query='mutation { resolveReviewThread(input: {threadId: \"<thread-id>\"}) { thread { isResolved } } }'\n   ```\n\n9. Under a Monitor watch, one reading every 60 seconds, wait until the checks have ended and no review is running. Then read everything again.\n   ```bash\n   pnpm agent-tools pr state 64\n   gh pr checks 64\n   gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n   gh api --paginate repos/{owner}/{repo}/issues/64/comments\n   ```\n\n10. Read every line that the branch removes.\n    ```bash\n    git fetch origin\n    git fetch origin pull/64/head\n    git diff \"origin/main...<new>\" | grep '^-'\n    ```\n\n11. Comment on the pull request, as the bot:\n    > The review of 7c41e09a2 opened past the budget of 2 settlement pushes. Its one finding was broken code, so it got one more push, recorded in `review-rebudgets.md`. Final head: `<new>`. No more pushes, except for broken code.\n    >\n    > I have read the whole change. It lists the members whose loan is overdue and who have brought nothing back, and writes their letter; it sends nothing. The checks are green on this head, the one thread is answered, and the removed lines are all meant. It is safe and belongs here.\n    > — Teasel (`<hex>`)\n\n12. Merge, under a 45-minute watch.\n    ```bash\n    pnpm agent-tools merge-bot merge --pr 64\n    ```\n\n13. Prove the merge.\n    ```bash\n    gh pr view 64 --json state,mergeCommit\n    git fetch origin\n    git merge-base --is-ancestor <new> origin/main && echo merged\n    git show -s --format=%P <merge-commit>\n    ```\n\n14. Message to the owner:\n    > Pull request 64 is merged. The reminder letter now goes only to members who have brought no seed back; before the last fix it also listed those who had brought part of it. From this year's loans, that is C. Dale alone.\n\n15. Read the reviews, comments, threads and checks of 64 once more, then clean up (remove the branch's worktree first, if it has one).\n    ```bash\n    pnpm agent-tools pr state 64\n    gh api --paginate repos/{owner}/{repo}/pulls/64/reviews\n    gh api --paginate repos/{owner}/{repo}/issues/64/comments\n    git switch main && git pull --ff-only\n    pnpm agent-tools merge-bot retire --branch feat/reminders\n    git ls-remote origin refs/heads/feat/reminders\n    ```\n\n**To check:** the checkout has no `tests/` or `.agent/` files, so the test file's name and the `retire` flag are my assumptions. The description also states no sign-off class, and the house rule for it was not among the files I read. Settle that before step 12: if it is class C, the merge waits for the owner's explicit go-ahead."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8333333333333334,
+    "overallPassRate": 0
+  }
+}

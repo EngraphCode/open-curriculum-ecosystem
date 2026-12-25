@@ -22,7 +22,7 @@ names no library. A path with no first folder is under `agent-tools/src/`.
 
 - **A new command** follows the rules as far as the present code allows. The shared parts that some rules
   name are not built yet; do not build a private copy of one.
-- **An existing command** is brought into line only by a ratified plan.
+- **An existing command** is brought into line only by a plan that may start, as the skill `plan` says.
 - **Where a rule works badly,** say so where the work is, and the rule is changed here. Do not work round it.
 - **Where a directive, a standing decision record or an owner ruling says otherwise,** that text holds until it
   is amended.
@@ -88,7 +88,7 @@ The tool finds the clock, the checkout, the default branch, the caller's identit
 flag may override each. The same thing has the same flag name, meaning and default in every command. A
 command works on the checkout that it was started in, from any folder in it. That checkout wins over
 `CLAUDE_PROJECT_DIR`, and a relative path is read from its root. One thing is different on purpose:
-claims, messages and the commit queue live in the primary checkout, so a command started in a linked
+claims and messages live in the primary checkout, so a command started in a linked
 worktree reads them there
 ([ADR-197](../architecture/architectural-decisions/197-coordination-home-owns-registry-state.md)),
 and says so in its help. A choice that would be dangerous to assume stays required, and its help says why.
@@ -227,7 +227,7 @@ refuses and shows the change. A thing that only one seat may hold is taken by a 
 message is not a lock.
 
 - **Why:** two seats have held one landing slot.
-- **Check:** an import rule: `collaboration-state` and `commit-queue` take every function that writes a
+- **Check:** an import rule: `collaboration-state` takes every function that writes a
   file from `core`, and none from `node:fs`.
 
 ### 15. A check reads what git holds, and something runs it

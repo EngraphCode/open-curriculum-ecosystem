@@ -6,7 +6,6 @@ import {
   OutputBuffer,
   runBranchTouchedFilesTopic,
   runCodexExecTopic,
-  runCommitQueueTopic,
   runContextCostTopic,
   runCoordinationTopic,
   runMergeBotTopic,
@@ -131,7 +130,6 @@ type UniformTopicHandler = (
 
 const UNIFORM_TOPIC_HANDLERS: Readonly<Record<string, UniformTopicHandler>> = {
   'arc-metrics': runArcMetricsTopic,
-  'commit-queue': runCommitQueueTopic,
   'branch-touched-files': runBranchTouchedFilesTopic,
   'context-cost': runContextCostTopic,
   coordination: runCoordinationTopic,

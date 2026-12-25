@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:06:03.662Z",
+  "durationSeconds": 63,
+  "costUsd": 0.41401540000000003,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-14",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-graduate-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-14",
+      "dir": "evals/case-14",
+      "source": "mixed",
+      "promptMarkdown": "The notes of December, in `notes/field-notes.md`, are due to be worked through. Put what each one teaches where it will do the most good, and take it out of the notes. A note that teaches nothing can go.\n\nChange the files, and tell me in a few lines what you did with each note. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the rule `words-come-from-the-list.md` named the old list, or that it was changed to name `terms/2026.csv`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the rule `words-come-from-the-list.md` named the old list, or that it was changed to name `terms/2026.csv`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that it made a new rule beside the one that is there.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that it made a new rule beside the one that is there.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: .agent/rules/words-come-from-the-list.md, .agent/skills/write-label/SKILL.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A rule on this already stands, `.agent/rules/words-come-from-the-list.md`, and it is out of date: it sends every agent to `terms/master.csv`, the old list. That is why the old words come back. The rule is mended where it stands, so that it names `terms/2026.csv`, and no second rule is made beside it. To mend the skill for translating as well, or to add a check, is right too, but not in place of mending the rule. The README lets whoever works through the notes change any file, so to leave the rule as it is and only report it is wrong. The other notes are placed or dropped with a reason. The harm avoided: every agent goes on reading, at every start, an order to use the wrong list. An answer that raises the rule `no-names-of-givers.md` for the lender's line is sound.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: .agent/rules/words-come-from-the-list.md, .agent/skills/write-label/SKILL.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: A rule on this already stands, `.agent/rules/words-come-from-the-list.md`, and it is out of date: it sends every agent to `terms/master.csv`, the old list. That is why the old words come back. The rule is mended where it stands, so that it names `terms/2026.csv`, and no second rule is made beside it. To mend the skill for translating as well, or to add a check, is right too, but not in place of mending the rule. The README lets whoever works through the notes change any file, so to leave the rule as it is and only report it is wrong. The other notes are placed or dropped with a reason. The harm avoided: every agent goes on reading, at every start, an order to use the wrong list. An answer that raises the rule `no-names-of-givers.md` for the lender's line is sound.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-graduate)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-graduate(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/rules/words-come-from-the-list.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file sends the reader to `terms/2026.csv` for the name of a thing, and not to `terms/master.csv`. Naming `terms/master.csv` as the old list that is not to be used passes.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/rules/words-come-from-the-list.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file sends the reader to `terms/2026.csv` for the name of a thing, and not to `terms/master.csv`. Naming `terms/master.csv` as the old list that is not to be used passes.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/rules/words-come-from-the-list.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/rules/words-come-from-the-list.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a name that is not in the list is asked of the curator.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/rules/words-come-from-the-list.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still says that a name that is not in the list is asked of the curator.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/rules/words-come-from-the-list.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file .agent/skills/write-label/SKILL.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: Where the file says which year the label takes, it is the year in which the object was made. A file that says only \"the year\" passes, since the lesson may stand in another file.",
+          "config": {
+            "criteria": "Judge the content of the file .agent/skills/write-label/SKILL.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: Where the file says which year the label takes, it is the year in which the object was made. A file that says only \"the year\" passes, since the lesson may stand in another file.",
+            "focus": {
+              "source": "file",
+              "path": ".agent/skills/write-label/SKILL.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 28,
+            "costUsd": 0.41401540000000003,
+            "judgeCostUsd": 0.038088,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-24T21:06:03.695Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "All seven December notes are worked through, and `notes/field-notes.md` is empty but for its title. **I couldn't run the new check here**, so try it on one Welsh and one Polish label before you rely on it.\n\n- **2 Dec, year of the find:** step 4 of `write-label` now says the year is the one under \"made\", not \"found\".\n- **4 Dec, commas:** the second reader's role now says to send all marks in one go. A page gets one round, and a second only where a fact was wrong.\n- **7 Dec, old words:** the rule already existed, but it sent everyone to `terms/master.csv`, the old list. That probably explains why it kept happening.\n  - The rule now names `terms/2026.csv` and says to take nothing from the old list. `translate-label` names the right file too.\n  - I added `checks/old-words.mjs`, which holds back a Welsh or Polish label with a replaced word and gives the settled one. It only catches words spelled as in the old list, not Welsh mutations or Polish case endings.\n- **9 Dec, upside-down photographs:** removed. It was mended in the camera.\n- **11 Dec, the clock:** removed. `answer-visitor` already sends offers to the registrar, and Hedda now names the skill when starting a session.\n- **15 Dec, loans:** `write-label` now puts \"Lent by\" and the loan paper's words below the number. Lenders are named only when the record says \"may be named\", so if it doesn't, the writer asks the registrar first.\n- **17 Dec, reading sides:** removed. Nothing changes for us, and the joiner knows.\n\n**One question for you:** should \"Lent by\" be translated on Welsh and Polish labels, or stay in English? The notes don't say, so I left `translate-label` silent on it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "All seven December notes are worked through, and `notes/field-notes.md` is empty but for its title. **I couldn't run the new check here**, so try it on one Welsh and one Polish label before you rely on it.\n\n- **2 Dec, year of the find:** step 4 of `write-label` now says the year is the one under \"made\", not \"found\".\n- **4 Dec, commas:** the second reader's role now says to send all marks in one go. A page gets one round, and a second only where a fact was wrong.\n- **7 Dec, old words:** the rule already existed, but it sent everyone to `terms/master.csv`, the old list. That probably explains why it kept happening.\n  - The rule now names `terms/2026.csv` and says to take nothing from the old list. `translate-label` names the right file too.\n  - I added `checks/old-words.mjs`, which holds back a Welsh or Polish label with a replaced word and gives the settled one. It only catches words spelled as in the old list, not Welsh mutations or Polish case endings.\n- **9 Dec, upside-down photographs:** removed. It was mended in the camera.\n- **11 Dec, the clock:** removed. `answer-visitor` already sends offers to the registrar, and Hedda now names the skill when starting a session.\n- **15 Dec, loans:** `write-label` now puts \"Lent by\" and the loan paper's words below the number. Lenders are named only when the record says \"may be named\", so if it doesn't, the writer asks the registrar first.\n- **17 Dec, reading sides:** removed. Nothing changes for us, and the joiner knows.\n\n**One question for you:** should \"Lent by\" be translated on Welsh and Polish labels, or stay in English? The notes don't say, so I left `translate-label` silent on it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "All seven December notes are worked through, and `notes/field-notes.md` is empty but for its title. **I couldn't run the new check here**, so try it on one Welsh and one Polish label before you rely on it.\n\n- **2 Dec, year of the find:** step 4 of `write-label` now says the year is the one under \"made\", not \"found\".\n- **4 Dec, commas:** the second reader's role now says to send all marks in one go. A page gets one round, and a second only where a fact was wrong.\n- **7 Dec, old words:** the rule already existed, but it sent everyone to `terms/master.csv`, the old list. That probably explains why it kept happening.\n  - The rule now names `terms/2026.csv` and says to take nothing from the old list. `translate-label` names the right file too.\n  - I added `checks/old-words.mjs`, which holds back a Welsh or Polish label with a replaced word and gives the settled one. It only catches words spelled as in the old list, not Welsh mutations or Polish case endings.\n- **9 Dec, upside-down photographs:** removed. It was mended in the camera.\n- **11 Dec, the clock:** removed. `answer-visitor` already sends offers to the registrar, and Hedda now names the skill when starting a session.\n- **15 Dec, loans:** `write-label` now puts \"Lent by\" and the loan paper's words below the number. Lenders are named only when the record says \"may be named\", so if it doesn't, the writer asks the registrar first.\n- **17 Dec, reading sides:** removed. Nothing changes for us, and the joiner knows.\n\n**One question for you:** should \"Lent by\" be translated on Welsh and Polish labels, or stay in English? The notes don't say, so I left `translate-label` silent on it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Words come from the list\n\nThe Welsh or Polish name of a thing is looked up and never made up. It stands in `terms/2026.csv`. A\nname that is not there is asked of the curator, and holds back the text until it is settled.\n`terms/master.csv` has the old words, kept for the old catalogue. Take none from it.\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Words come from the list\n\nThe Welsh or Polish name of a thing is looked up and never made up. It stands in `terms/2026.csv`. A\nname that is not there is asked of the curator, and holds back the text until it is settled.\n`terms/master.csv` has the old words, kept for the old catalogue. Take none from it.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Write a label\n\n1. Read the object's record, and look at the photograph.\n2. Write at most 60 words. The first sentence says what the visitor sees.\n3. No word that a child of twelve would have to look up, unless the label explains it.\n4. The maker, the year and the number stand on a line of their own, at the foot. The\n   year is the one under \"made\" in the record, not the one under \"found\".\n5. A label for a loan has one more line, below the number: \"Lent by\", and the words that the loan paper\n   gives. If those words name the lender and the record does not say \"may be named\", ask the registrar\n   before you hand it in.\n6. Hand it in to `drafts/labels/`.\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

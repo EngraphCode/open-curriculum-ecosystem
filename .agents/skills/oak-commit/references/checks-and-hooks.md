@@ -27,16 +27,17 @@ on this machine — it is never a standing per-commit step.)
 
 If a whole-repo hook fails on a minor issue such as formatting, markdown style,
 lint autofix, or generated shared-state read-model drift, fix the issue
-immediately and retry the commit protocol. This includes minor breakage in
+immediately and commit again. This includes minor breakage in
 a peer's settled files: log the repair, but do not leave the repo uncommittable.
 A file that a live peer is still writing goes to that peer for the cure, since
 your rewrite would race the peer's next write
 ([`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md)). If
-the hook failure is larger than a mechanical repair, abandon the queue entry,
-close the commit-window claim, and make the failing gate the highest-priority
-next item with a named plan or owner-visible escalation. Do not narrow hook
-scope, use `--no-verify` without fresh owner authorisation, or introduce
-compatibility layers to make the gate pass.
+the hook failure is larger than a mechanical repair, tell the Coordinator, who makes
+the failing gate the highest-priority next item; where there is none, tell the owner. Start no unrelated
+work before that. Do not narrow hook scope or propose checking only the staged files (owner-settled
+2026-05-22: the worst bugs emerge outside the changed files), use `--no-verify`
+without fresh owner authorisation, or introduce compatibility layers to make the
+gate pass.
 
 ## Tooling
 
@@ -47,8 +48,7 @@ These scripts make this skill actionable end-to-end:
   discipline-check sequence: practice fitness (`practice:fitness:strict-hard`),
   practice vocabulary (`practice:vocabulary`), then the commit-message check
   (`pnpm agent-tools:check-commit-message`). Exits with the first non-zero exit
-  code. **Run it by hand only when you want all three advisory signals before the
-  bundle is staged** (move 3 of the queue workflow runs it for you) — the exit is
+  code. Run it when you want all three signals on a draft. The exit is
   **advisory, not blocking**. The blocking commit-time enforcement is `.husky/pre-commit`,
   a separate enforcement surface (see "Quality Gates Are Always Blocking; the
   Orchestrator Is Advisory" below). Run via
@@ -69,17 +69,6 @@ These scripts make this skill actionable end-to-end:
   runs this check in its own process as the third (message) gate, so the
   message never travels on another command line; call it directly on the
   message file before the commit.
-- **`pnpm agent-tools:commit-queue --`** — runs the `agent-tools` TypeScript
-  commit-queue CLI for advisory commit-queue intents in the machine-local
-  per-intent store under `.agent/state/collaboration/commit-queue/`
-  (owner-ruled 2026-08-17: queue state is local ephemera with a 1-hour
-  TTL, never in version control; the store's schema is pinned by the
-  named constant in `agent-tools`, not by prose here; PDR-050
-  §Latest-schema-version-only). Use it to enqueue the intended file bundle
-  before staging, record the staged-bundle fingerprint after staging, verify
-  the staged set immediately before `git commit`, and clear the queue entry
-  after success. It is repo-owned and cross-vendor; no platform-native queue
-  feature is required.
 
 Commit-attempt logging is currently paused. Do not call or recreate a root
 `scripts/log-commit-attempt.sh` helper; root scripts have been retired. If the
@@ -88,10 +77,8 @@ workspace-owned tool surface and document the new command here.
 
 ## Advisory Orchestrator In Isolation
 
-The `commit-queue commit` workflow invokes the advisory orchestrator
-internally during move 3. Run the orchestrator directly only when
-you want all three advisory signals on a draft *before* the bundle is
-staged. It stops at its first failure, so check a message alone with
+Run the orchestrator when you want all three signals on a draft. It stops at its
+first failure, so check a message alone with
 `pnpm agent-tools:check-commit-message -F <message-file>`.
 For all three signals, write the draft to a file, its body wrapped at ~100 chars to satisfy `body-max-line-length`, then run the orchestrator on that file:
 

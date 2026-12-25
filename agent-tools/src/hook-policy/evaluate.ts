@@ -1,11 +1,20 @@
 import { findBlockedPattern } from './blocked-patterns.js';
+import { unreadListNote } from './gh-closed-write.js';
+import { namingCheckout, unhookedMendNote } from './hooks-cannot-run.js';
 import {
   findAddedBlockedContent,
   findAddedScopedBlock,
   type ScopedBlockMatch,
 } from './matchers.js';
 import type { PathScopeOptions } from './path-scope.js';
-import type { BlockedPatternEntry, RawBlockedPattern, ScopedContentBlockGroup } from './types.js';
+import type { CommandPlace } from './primary-branch-switch.js';
+import type { ProtectedFinding } from './protected-list.js';
+import type {
+  BlockedPatternEntry,
+  ProtectedFiles,
+  RawBlockedPattern,
+  ScopedContentBlockGroup,
+} from './types.js';
 
 /**
  * Platform-free canonical policy evaluation.
@@ -18,10 +27,16 @@ import type { BlockedPatternEntry, RawBlockedPattern, ScopedContentBlockGroup } 
  * @packageDocumentation
  */
 export type PolicyDecision =
-  | { readonly kind: 'allow' }
+  /** A pass; `note` is what the guard says of a command it could not judge whole, or of a mend of the install. */
+  | { readonly kind: 'allow'; readonly note?: string }
   | { readonly kind: 'deny-bash-pattern'; readonly entry: BlockedPatternEntry }
   | { readonly kind: 'deny-content-pattern'; readonly pattern: string }
-  | { readonly kind: 'deny-scoped-block'; readonly match: ScopedBlockMatch };
+  | { readonly kind: 'deny-scoped-block'; readonly match: ScopedBlockMatch }
+  | {
+      readonly kind: 'deny-protected-file';
+      readonly finding: ProtectedFinding;
+      readonly files: ProtectedFiles;
+    };
 
 /**
  * One content change with its prior content, and whether its file is in
@@ -39,18 +54,27 @@ export interface ResolvedContentChange {
 /**
  * Evaluate one Bash command against the blocked-pattern section. The first
  * matching entry wins, in policy declaration order. `hasBot` says whether the
- * clone has a bot identity, and is asked only when a `gh` write needs one.
+ * clone has a bot identity, and is asked only when a `gh` write needs one;
+ * `place` says where the command runs. A pass carries a note where the list of
+ * closed repositories was needed and could not be read, and where a commit is
+ * one of what the install of the hooks is made from.
  */
 export function evaluateBashCommand(
   command: string,
   blockedPatterns: readonly RawBlockedPattern[],
   hasBot?: () => boolean,
+  place?: CommandPlace,
 ): PolicyDecision {
-  const entry = findBlockedPattern(command, blockedPatterns, hasBot);
+  const entry = findBlockedPattern(command, blockedPatterns, hasBot, place);
   if (entry !== null) {
-    return { kind: 'deny-bash-pattern', entry };
+    return { kind: 'deny-bash-pattern', entry: namingCheckout(entry, command, place) };
   }
-  return { kind: 'allow' };
+  const closed = place?.closed;
+  const notes = [
+    closed === undefined ? undefined : unreadListNote(command, closed),
+    unhookedMendNote(command, place),
+  ].filter((note) => note !== undefined);
+  return notes.length === 0 ? { kind: 'allow' } : { kind: 'allow', note: notes.join(' ') };
 }
 
 /**

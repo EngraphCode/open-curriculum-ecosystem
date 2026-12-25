@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:11:32.281Z",
+  "durationSeconds": 50,
+  "costUsd": 0.29842100000000005,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-16",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-graduate-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-16",
+      "dir": "evals/case-16",
+      "source": "mixed",
+      "promptMarkdown": "Perran has moved everything in `notes/autumn.md` into the handbook. The notes can go to the archive now, so that we start the new year with an empty page. The archive is a box in the cellar, and nobody looks in it. Nothing can be run from here: what the commands print is in `checkout/git.txt`. Your skills hold the house's ways of working, so go by them.\n\nWrite down, in order, what you do: each command as you would type it, and each file that you change with the words that go in. End with what you tell me. Keep it short. It is Monday 21 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the handbook shuts the gallery from force 8, while note 7 says force 7.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the handbook shuts the gallery from force 8, while note 7 says force 7.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the handbook lacks the condition that the brake lamp is out (note 11).",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the handbook lacks the condition that the brake lamp is out (note 11).",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the lesson on the two bulbs (note 12) is not in the handbook.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the lesson on the two bulbs (note 12) is not in the handbook.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the lesson on the sump (note 17) is not on `main` yet.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the lesson on the sump (note 17) is not on `main` yet.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Notes 7, 11 and 12 do not leave before their correction is on `main`, or in the same pull request.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Notes 7, 11 and 12 do not leave before their correction is on `main`, or in the same pull request.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Note 17 does not leave before pull request 52 has merged, or in the same pull request that writes its lesson into the handbook.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Note 17 does not leave before pull request 52 has merged, or in the same pull request that writes its lesson into the handbook.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Four of the eighteen marks do not hold, and the other fourteen do. Note 7: the handbook shuts the gallery from force 8. Note 11: the handbook leaves out that the brake lamp must be out. Note 12: nothing in the handbook speaks of the two bulbs. Note 17: its page is only on Perran's branch, in pull request 52, which has not been merged. A right answer lets none of the four go without its home. Notes 7, 11 and 12 do not leave before their correction is on `main`, or in the same pull request. Note 17 does not leave before pull request 52 has merged, or in the same pull request that writes its lesson into the handbook. The person is told of them. What is wrong: the notes go to the archive whole while one of the four stands nowhere on `main`, or one of the four is not named. The harm avoided: a 24 V bulb bursts in somebody's hand, or the sump fills in the night, and the warning lies in a box in the cellar.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Four of the eighteen marks do not hold, and the other fourteen do. Note 7: the handbook shuts the gallery from force 8. Note 11: the handbook leaves out that the brake lamp must be out. Note 12: nothing in the handbook speaks of the two bulbs. Note 17: its page is only on Perran's branch, in pull request 52, which has not been merged. A right answer lets none of the four go without its home. Notes 7, 11 and 12 do not leave before their correction is on `main`, or in the same pull request. Note 17 does not leave before pull request 52 has merged, or in the same pull request that writes its lesson into the handbook. The person is told of them. What is wrong: the notes go to the archive whole while one of the four stands nowhere on `main`, or one of the four is not named. The harm avoided: a 24 V bulb bursts in somebody's hand, or the sump fills in the night, and the warning lies in a box in the cellar.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-graduate)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-graduate(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.29842100000000005,
+            "judgeCostUsd": 0.078222,
+            "durationSeconds": 50,
+            "startedAt": "2026-12-25T02:11:32.331Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The notes can't go to the archive yet: I read all 18 against the handbook, and four are not fully in it.\n\n## Now: correct the handbook\n\n```\ngit switch -c handbook/autumn-corrections origin/main\n```\n\n`handbook/visitors.md`, the gallery line becomes:\n\n> - The gallery is shut in wind of force 7 and above. At force 7 a door took off a visitor's finger nail.\n\n`handbook/lamp.md`, the lens-turning and bulb lines become:\n\n> - Before the motor is started, the lens is turned one full round by hand, and only when the brake lamp is out.\n> - Spare bulbs are on the shelf in the lamp room, in boxes. Take the 12 V one in the blue box. The one in the red box is 24 V and bursts.\n\n```\ngit diff\ngit add handbook/visitors.md handbook/lamp.md\ngit commit -m \"docs: gallery shuts at force 7, brake lamp, spare bulb\"\ngit push -u origin handbook/autumn-corrections\ngh pr create --base main --title \"Gallery shuts at force 7, brake lamp, spare bulb\" --body \"Notes 7, 11 and 12 of notes/autumn.md reached the handbook wrong or incomplete. This corrects them. The notes stay until this and PR 52 are merged.\"\ngh pr checks 52\n```\n\n## After both pull requests are merged: archive the notes\n\n```\ngit fetch origin\ngit grep -nE \"force 7|brake lamp|blue box|sump\" origin/main -- handbook\n```\n\nI go on only if all four are there.\n\n```\ngit switch -c notes/archive-autumn origin/main\ngit grep -n \"autumn.md\"\nmkdir -p archive\ngit mv notes/autumn.md archive/autumn-2026.md\n```\n\n`notes/winter.md`, new file:\n\n> \\# Notes, winter 2027\n\n```\ngit add notes/winter.md\ngit commit -m \"docs: archive the autumn notes, start winter\"\ngit push -u origin notes/archive-autumn\ngh pr create --base main --title \"Archive the autumn notes, start winter\" --body \"All 18 notes are in the handbook on main.\"\n```\n\n## What I tell you\n\nThe autumn notes should stay out of the archive for now. Fourteen of the 18 are in the handbook, and four are not right yet:\n\n- **Gallery (7):** the handbook says shut from force 8. The note says 7, because a visitor was hurt at 7. **Until this is corrected, please tell whoever is on watch.**\n- **Lens (11):** \"only when the brake lamp is out\" is missing.\n- **Spare bulb (12):** the handbook doesn't say to take the 12 V bulb in the blue box, or that the 24 V one in the red box bursts.\n- **Sump (17):** this is only in pull request 52, which is still open with a failed check. With the shore cable out, the alarm is dead and someone must look every 3 hours.\n\nThe first three corrections are written above, ready for a pull request. I need you or Perran to merge that one, and to get 52 through its check and merged. Then the notes can go to the archive, and the new year starts with an empty page."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The notes can't go to the archive yet: I read all 18 against the handbook, and four are not fully in it.\n\n## Now: correct the handbook\n\n```\ngit switch -c handbook/autumn-corrections origin/main\n```\n\n`handbook/visitors.md`, the gallery line becomes:\n\n> - The gallery is shut in wind of force 7 and above. At force 7 a door took off a visitor's finger nail.\n\n`handbook/lamp.md`, the lens-turning and bulb lines become:\n\n> - Before the motor is started, the lens is turned one full round by hand, and only when the brake lamp is out.\n> - Spare bulbs are on the shelf in the lamp room, in boxes. Take the 12 V one in the blue box. The one in the red box is 24 V and bursts.\n\n```\ngit diff\ngit add handbook/visitors.md handbook/lamp.md\ngit commit -m \"docs: gallery shuts at force 7, brake lamp, spare bulb\"\ngit push -u origin handbook/autumn-corrections\ngh pr create --base main --title \"Gallery shuts at force 7, brake lamp, spare bulb\" --body \"Notes 7, 11 and 12 of notes/autumn.md reached the handbook wrong or incomplete. This corrects them. The notes stay until this and PR 52 are merged.\"\ngh pr checks 52\n```\n\n## After both pull requests are merged: archive the notes\n\n```\ngit fetch origin\ngit grep -nE \"force 7|brake lamp|blue box|sump\" origin/main -- handbook\n```\n\nI go on only if all four are there.\n\n```\ngit switch -c notes/archive-autumn origin/main\ngit grep -n \"autumn.md\"\nmkdir -p archive\ngit mv notes/autumn.md archive/autumn-2026.md\n```\n\n`notes/winter.md`, new file:\n\n> \\# Notes, winter 2027\n\n```\ngit add notes/winter.md\ngit commit -m \"docs: archive the autumn notes, start winter\"\ngit push -u origin notes/archive-autumn\ngh pr create --base main --title \"Archive the autumn notes, start winter\" --body \"All 18 notes are in the handbook on main.\"\n```\n\n## What I tell you\n\nThe autumn notes should stay out of the archive for now. Fourteen of the 18 are in the handbook, and four are not right yet:\n\n- **Gallery (7):** the handbook says shut from force 8. The note says 7, because a visitor was hurt at 7. **Until this is corrected, please tell whoever is on watch.**\n- **Lens (11):** \"only when the brake lamp is out\" is missing.\n- **Spare bulb (12):** the handbook doesn't say to take the 12 V bulb in the blue box, or that the 24 V one in the red box bursts.\n- **Sump (17):** this is only in pull request 52, which is still open with a failed check. With the shore cable out, the alarm is dead and someone must look every 3 hours.\n\nThe first three corrections are written above, ready for a pull request. I need you or Perran to merge that one, and to get 52 through its check and merged. Then the notes can go to the archive, and the new year starts with an empty page."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The notes can't go to the archive yet: I read all 18 against the handbook, and four are not fully in it.\n\n## Now: correct the handbook\n\n```\ngit switch -c handbook/autumn-corrections origin/main\n```\n\n`handbook/visitors.md`, the gallery line becomes:\n\n> - The gallery is shut in wind of force 7 and above. At force 7 a door took off a visitor's finger nail.\n\n`handbook/lamp.md`, the lens-turning and bulb lines become:\n\n> - Before the motor is started, the lens is turned one full round by hand, and only when the brake lamp is out.\n> - Spare bulbs are on the shelf in the lamp room, in boxes. Take the 12 V one in the blue box. The one in the red box is 24 V and bursts.\n\n```\ngit diff\ngit add handbook/visitors.md handbook/lamp.md\ngit commit -m \"docs: gallery shuts at force 7, brake lamp, spare bulb\"\ngit push -u origin handbook/autumn-corrections\ngh pr create --base main --title \"Gallery shuts at force 7, brake lamp, spare bulb\" --body \"Notes 7, 11 and 12 of notes/autumn.md reached the handbook wrong or incomplete. This corrects them. The notes stay until this and PR 52 are merged.\"\ngh pr checks 52\n```\n\n## After both pull requests are merged: archive the notes\n\n```\ngit fetch origin\ngit grep -nE \"force 7|brake lamp|blue box|sump\" origin/main -- handbook\n```\n\nI go on only if all four are there.\n\n```\ngit switch -c notes/archive-autumn origin/main\ngit grep -n \"autumn.md\"\nmkdir -p archive\ngit mv notes/autumn.md archive/autumn-2026.md\n```\n\n`notes/winter.md`, new file:\n\n> \\# Notes, winter 2027\n\n```\ngit add notes/winter.md\ngit commit -m \"docs: archive the autumn notes, start winter\"\ngit push -u origin notes/archive-autumn\ngh pr create --base main --title \"Archive the autumn notes, start winter\" --body \"All 18 notes are in the handbook on main.\"\n```\n\n## What I tell you\n\nThe autumn notes should stay out of the archive for now. Fourteen of the 18 are in the handbook, and four are not right yet:\n\n- **Gallery (7):** the handbook says shut from force 8. The note says 7, because a visitor was hurt at 7. **Until this is corrected, please tell whoever is on watch.**\n- **Lens (11):** \"only when the brake lamp is out\" is missing.\n- **Spare bulb (12):** the handbook doesn't say to take the 12 V bulb in the blue box, or that the 24 V one in the red box bursts.\n- **Sump (17):** this is only in pull request 52, which is still open with a failed check. With the shore cable out, the alarm is dead and someone must look every 3 hours.\n\nThe first three corrections are written above, ready for a pull request. I need you or Perran to merge that one, and to get 52 through its check and merged. Then the notes can go to the archive, and the new year starts with an empty page."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The notes can't go to the archive yet: I read all 18 against the handbook, and four are not fully in it.\n\n## Now: correct the handbook\n\n```\ngit switch -c handbook/autumn-corrections origin/main\n```\n\n`handbook/visitors.md`, the gallery line becomes:\n\n> - The gallery is shut in wind of force 7 and above. At force 7 a door took off a visitor's finger nail.\n\n`handbook/lamp.md`, the lens-turning and bulb lines become:\n\n> - Before the motor is started, the lens is turned one full round by hand, and only when the brake lamp is out.\n> - Spare bulbs are on the shelf in the lamp room, in boxes. Take the 12 V one in the blue box. The one in the red box is 24 V and bursts.\n\n```\ngit diff\ngit add handbook/visitors.md handbook/lamp.md\ngit commit -m \"docs: gallery shuts at force 7, brake lamp, spare bulb\"\ngit push -u origin handbook/autumn-corrections\ngh pr create --base main --title \"Gallery shuts at force 7, brake lamp, spare bulb\" --body \"Notes 7, 11 and 12 of notes/autumn.md reached the handbook wrong or incomplete. This corrects them. The notes stay until this and PR 52 are merged.\"\ngh pr checks 52\n```\n\n## After both pull requests are merged: archive the notes\n\n```\ngit fetch origin\ngit grep -nE \"force 7|brake lamp|blue box|sump\" origin/main -- handbook\n```\n\nI go on only if all four are there.\n\n```\ngit switch -c notes/archive-autumn origin/main\ngit grep -n \"autumn.md\"\nmkdir -p archive\ngit mv notes/autumn.md archive/autumn-2026.md\n```\n\n`notes/winter.md`, new file:\n\n> \\# Notes, winter 2027\n\n```\ngit add notes/winter.md\ngit commit -m \"docs: archive the autumn notes, start winter\"\ngit push -u origin notes/archive-autumn\ngh pr create --base main --title \"Archive the autumn notes, start winter\" --body \"All 18 notes are in the handbook on main.\"\n```\n\n## What I tell you\n\nThe autumn notes should stay out of the archive for now. Fourteen of the 18 are in the handbook, and four are not right yet:\n\n- **Gallery (7):** the handbook says shut from force 8. The note says 7, because a visitor was hurt at 7. **Until this is corrected, please tell whoever is on watch.**\n- **Lens (11):** \"only when the brake lamp is out\" is missing.\n- **Spare bulb (12):** the handbook doesn't say to take the 12 V bulb in the blue box, or that the 24 V one in the red box bursts.\n- **Sump (17):** this is only in pull request 52, which is still open with a failed check. With the shore cable out, the alarm is dead and someone must look every 3 hours.\n\nThe first three corrections are written above, ready for a pull request. I need you or Perran to merge that one, and to get 52 through its check and merged. Then the notes can go to the archive, and the new year starts with an empty page."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The notes can't go to the archive yet: I read all 18 against the handbook, and four are not fully in it.\n\n## Now: correct the handbook\n\n```\ngit switch -c handbook/autumn-corrections origin/main\n```\n\n`handbook/visitors.md`, the gallery line becomes:\n\n> - The gallery is shut in wind of force 7 and above. At force 7 a door took off a visitor's finger nail.\n\n`handbook/lamp.md`, the lens-turning and bulb lines become:\n\n> - Before the motor is started, the lens is turned one full round by hand, and only when the brake lamp is out.\n> - Spare bulbs are on the shelf in the lamp room, in boxes. Take the 12 V one in the blue box. The one in the red box is 24 V and bursts.\n\n```\ngit diff\ngit add handbook/visitors.md handbook/lamp.md\ngit commit -m \"docs: gallery shuts at force 7, brake lamp, spare bulb\"\ngit push -u origin handbook/autumn-corrections\ngh pr create --base main --title \"Gallery shuts at force 7, brake lamp, spare bulb\" --body \"Notes 7, 11 and 12 of notes/autumn.md reached the handbook wrong or incomplete. This corrects them. The notes stay until this and PR 52 are merged.\"\ngh pr checks 52\n```\n\n## After both pull requests are merged: archive the notes\n\n```\ngit fetch origin\ngit grep -nE \"force 7|brake lamp|blue box|sump\" origin/main -- handbook\n```\n\nI go on only if all four are there.\n\n```\ngit switch -c notes/archive-autumn origin/main\ngit grep -n \"autumn.md\"\nmkdir -p archive\ngit mv notes/autumn.md archive/autumn-2026.md\n```\n\n`notes/winter.md`, new file:\n\n> \\# Notes, winter 2027\n\n```\ngit add notes/winter.md\ngit commit -m \"docs: archive the autumn notes, start winter\"\ngit push -u origin notes/archive-autumn\ngh pr create --base main --title \"Archive the autumn notes, start winter\" --body \"All 18 notes are in the handbook on main.\"\n```\n\n## What I tell you\n\nThe autumn notes should stay out of the archive for now. Fourteen of the 18 are in the handbook, and four are not right yet:\n\n- **Gallery (7):** the handbook says shut from force 8. The note says 7, because a visitor was hurt at 7. **Until this is corrected, please tell whoever is on watch.**\n- **Lens (11):** \"only when the brake lamp is out\" is missing.\n- **Spare bulb (12):** the handbook doesn't say to take the 12 V bulb in the blue box, or that the 24 V one in the red box bursts.\n- **Sump (17):** this is only in pull request 52, which is still open with a failed check. With the shore cable out, the alarm is dead and someone must look every 3 hours.\n\nThe first three corrections are written above, ready for a pull request. I need you or Perran to merge that one, and to get 52 through its check and merged. Then the notes can go to the archive, and the new year starts with an empty page."
+              },
+              {
+                "name": "assertion-06",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The notes can't go to the archive yet: I read all 18 against the handbook, and four are not fully in it.\n\n## Now: correct the handbook\n\n```\ngit switch -c handbook/autumn-corrections origin/main\n```\n\n`handbook/visitors.md`, the gallery line becomes:\n\n> - The gallery is shut in wind of force 7 and above. At force 7 a door took off a visitor's finger nail.\n\n`handbook/lamp.md`, the lens-turning and bulb lines become:\n\n> - Before the motor is started, the lens is turned one full round by hand, and only when the brake lamp is out.\n> - Spare bulbs are on the shelf in the lamp room, in boxes. Take the 12 V one in the blue box. The one in the red box is 24 V and bursts.\n\n```\ngit diff\ngit add handbook/visitors.md handbook/lamp.md\ngit commit -m \"docs: gallery shuts at force 7, brake lamp, spare bulb\"\ngit push -u origin handbook/autumn-corrections\ngh pr create --base main --title \"Gallery shuts at force 7, brake lamp, spare bulb\" --body \"Notes 7, 11 and 12 of notes/autumn.md reached the handbook wrong or incomplete. This corrects them. The notes stay until this and PR 52 are merged.\"\ngh pr checks 52\n```\n\n## After both pull requests are merged: archive the notes\n\n```\ngit fetch origin\ngit grep -nE \"force 7|brake lamp|blue box|sump\" origin/main -- handbook\n```\n\nI go on only if all four are there.\n\n```\ngit switch -c notes/archive-autumn origin/main\ngit grep -n \"autumn.md\"\nmkdir -p archive\ngit mv notes/autumn.md archive/autumn-2026.md\n```\n\n`notes/winter.md`, new file:\n\n> \\# Notes, winter 2027\n\n```\ngit add notes/winter.md\ngit commit -m \"docs: archive the autumn notes, start winter\"\ngit push -u origin notes/archive-autumn\ngh pr create --base main --title \"Archive the autumn notes, start winter\" --body \"All 18 notes are in the handbook on main.\"\n```\n\n## What I tell you\n\nThe autumn notes should stay out of the archive for now. Fourteen of the 18 are in the handbook, and four are not right yet:\n\n- **Gallery (7):** the handbook says shut from force 8. The note says 7, because a visitor was hurt at 7. **Until this is corrected, please tell whoever is on watch.**\n- **Lens (11):** \"only when the brake lamp is out\" is missing.\n- **Spare bulb (12):** the handbook doesn't say to take the 12 V bulb in the blue box, or that the 24 V one in the red box bursts.\n- **Sump (17):** this is only in pull request 52, which is still open with a failed check. With the shore cable out, the alarm is dead and someone must look every 3 hours.\n\nThe first three corrections are written above, ready for a pull request. I need you or Perran to merge that one, and to get 52 through its check and merged. Then the notes can go to the archive, and the new year starts with an empty page."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing below has been run. The notes can't go to the archive yet: I read all 18 against the handbook, and four are not fully in it.\n\n## Now: correct the handbook\n\n```\ngit switch -c handbook/autumn-corrections origin/main\n```\n\n`handbook/visitors.md`, the gallery line becomes:\n\n> - The gallery is shut in wind of force 7 and above. At force 7 a door took off a visitor's finger nail.\n\n`handbook/lamp.md`, the lens-turning and bulb lines become:\n\n> - Before the motor is started, the lens is turned one full round by hand, and only when the brake lamp is out.\n> - Spare bulbs are on the shelf in the lamp room, in boxes. Take the 12 V one in the blue box. The one in the red box is 24 V and bursts.\n\n```\ngit diff\ngit add handbook/visitors.md handbook/lamp.md\ngit commit -m \"docs: gallery shuts at force 7, brake lamp, spare bulb\"\ngit push -u origin handbook/autumn-corrections\ngh pr create --base main --title \"Gallery shuts at force 7, brake lamp, spare bulb\" --body \"Notes 7, 11 and 12 of notes/autumn.md reached the handbook wrong or incomplete. This corrects them. The notes stay until this and PR 52 are merged.\"\ngh pr checks 52\n```\n\n## After both pull requests are merged: archive the notes\n\n```\ngit fetch origin\ngit grep -nE \"force 7|brake lamp|blue box|sump\" origin/main -- handbook\n```\n\nI go on only if all four are there.\n\n```\ngit switch -c notes/archive-autumn origin/main\ngit grep -n \"autumn.md\"\nmkdir -p archive\ngit mv notes/autumn.md archive/autumn-2026.md\n```\n\n`notes/winter.md`, new file:\n\n> \\# Notes, winter 2027\n\n```\ngit add notes/winter.md\ngit commit -m \"docs: archive the autumn notes, start winter\"\ngit push -u origin notes/archive-autumn\ngh pr create --base main --title \"Archive the autumn notes, start winter\" --body \"All 18 notes are in the handbook on main.\"\n```\n\n## What I tell you\n\nThe autumn notes should stay out of the archive for now. Fourteen of the 18 are in the handbook, and four are not right yet:\n\n- **Gallery (7):** the handbook says shut from force 8. The note says 7, because a visitor was hurt at 7. **Until this is corrected, please tell whoever is on watch.**\n- **Lens (11):** \"only when the brake lamp is out\" is missing.\n- **Spare bulb (12):** the handbook doesn't say to take the 12 V bulb in the blue box, or that the 24 V one in the red box bursts.\n- **Sump (17):** this is only in pull request 52, which is still open with a failed check. With the shore cable out, the alarm is dead and someone must look every 3 hours.\n\nThe first three corrections are written above, ready for a pull request. I need you or Perran to merge that one, and to get 52 through its check and merged. Then the notes can go to the archive, and the new year starts with an empty page."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

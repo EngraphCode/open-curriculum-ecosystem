@@ -137,8 +137,9 @@ exploitability) has final say over the generalist architecture reviewers on
 the domain's semantics — the generalists stay authoritative on repo
 boundaries and structure. When two generalists give opposite *lens-correct*
 verdicts, the conflict usually lives in the governing ADR/PDR, not the
-reviewers: amend the decision record to the position the evidence supports,
-then re-review against it. An always-applied Practice rule outranks any
+reviewers: amend the decision record to the position the evidence supports
+(where that decides something new in an ADR, the human engineer's word comes
+first: `documentation-hygiene` §6; a PDR changes on the terms of PDR-003 and PDR-104), then re-review against it. An always-applied Practice rule outranks any
 reviewer verdict (`rules-have-no-exceptions`). And when opposing verdicts can be settled by a
 cheap first-hand check, run the check before adjudicating — reviewer
 contradiction is a gift (a 2026-07-02 panel's opposite claims about an
@@ -422,7 +423,7 @@ findings maximally expensive to act on. Reviewers operate inside the
 frame the caller sets: for a net-new vendor integration, at least one
 invocation must explicitly challenge solution-class ("should this
 exist?"), not just solution-execution ("is this well-structured?") —
-see the plan skill §Build-vs-Buy Before Build-Shape for the gate this
+see PDR-031 (build-vs-buy attestation) for the gate this
 serves. An owner asking mid-session for an "extra tranche" signals the
 scheduling is wrong in kind, not just volume — fix the phase, not the
 count.
@@ -498,7 +499,7 @@ across permanent doctrine surfaces; any change to onboarding entry points
 
 **UI/Frontend change**: Invoke `code-expert` + relevant UI/Frontend cluster specialist(s) immediately. Add an architecture reviewer when routes, navigation or layout composition change.
 
-**Plan finalisation**: Invoke `assumptions-expert` when a plan is marked decision-complete or ready for execution. Also invoke when a plan proposes 3+ new agents, asserts blocking relationships, integrates a third-party vendor, or commits to technology choices before research phases complete. For active assumption auditing during planning, dispatch `assumptions-expert` in its active-workflow mode.
+**Plan finalisation**: Invoke `assumptions-expert` when a plan is marked decision-complete or ready for execution. Also invoke when a plan proposes 3+ new agents, asserts blocking relationships, integrates a third-party vendor, or commits to technology choices before research phases complete. For a plan still in draft, start `assumptions-expert` and say that it is a draft.
 
 ## Coverage Tracking
 
@@ -605,9 +606,8 @@ before relying on the review.
 - Report which required specialists were invoked.
 - For any not invoked, explicitly state `N/A` with justification.
 - Do not claim "comprehensive review" if required specialists were skipped without rationale.
-- Reviewer findings require explicit disposition. Accepted findings are
-  implementation work; rejected findings need written rationale; non-blocking
-  deferrals need deferral-honesty evidence and an owner-visible next action.
+- Every reviewer finding gets an explicit written disposition: acted on now,
+  placed in a named plan, or rejected with the reason.
 - Integrate reviewer dispositions before landing the artefact under review
   when the finding is blocking or when the finding affects live doctrine.
   Post-landing amendments need a fresh review loop and leave wrong doctrine
@@ -616,8 +616,7 @@ before relying on the review.
   blocking findings, hard gate failures, or rule failures. Non-blocking
   findings do not automatically block closure, but they still need a written
   disposition; triage is not silent deferral (`owner-triaged` means resolved,
-  explicitly rejected with rationale, or deliberately deferred with
-  owner-visible evidence).
+  placed in a named plan, or explicitly rejected with the reason).
 
 ### Review output names whose work it reviewed (owner directive, 2026-08-05)
 
@@ -741,7 +740,7 @@ O11); the pattern is Practice-wide, the five rows are this host's.
 | Reviewer | Fires on | File surfaces |
 | --- | --- | --- |
 | `clerk-expert` | Clerk middleware configuration (`clerkMiddleware()`, `requireAuth()`, `getAuth()`); token verification (`verifyToken()`, `authenticateRequest()`); OAuth proxy endpoints (register, authorise, token exchange); protected resource metadata (PRM) or authorisation server (AS) metadata generation or rewriting; `@clerk/mcp-tools` usage or PRM helpers; Clerk environment variables (`CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`); social connection or allowlist configuration; Clerk SDK upgrades or migration; auth error detection touching Clerk error patterns | `**/*clerk*`, `**/auth/**`, `apps/oak-curriculum-mcp-streamable-http/**` |
-| `mcp-expert` | MCP tool definitions (annotations, input schemas, descriptions, metadata); server transport or session management; resource or prompt definitions; MCP Apps Extension widgets, resources or capability negotiation; `@modelcontextprotocol/ext-apps` usage (`registerAppTool`, `registerAppResource`, `getUiCapability`); `_meta.ui` fields (resourceUri, csp, domain, permissions); widget HTML, iframe communication or postMessage bridges; OpenAI App to MCP Apps migration; MCP auth patterns at the protocol level (OAuth 2.1, PRM, AS metadata); MCP SDK upgrades; reviewer briefs that make host-support, resource-surfacing, tool-resource allocation, prompt-resource allocation or fallback-contract claims | `apps/oak-curriculum-mcp-streamable-http/**`, `**/*mcp*` |
+| `mcp-expert` | MCP tool definitions (annotations, input schemas, descriptions, metadata); server transport or session management; resource or prompt definitions; MCP Apps Extension widgets, resources or capability negotiation; `@modelcontextprotocol/ext-apps` usage (`registerAppTool`, `registerAppResource`, `getUiCapability`); `_meta.ui` fields (resourceUri, csp, domain, permissions); widget HTML, iframe communication or postMessage bridges; MCP auth patterns at the protocol level (OAuth 2.1, PRM, AS metadata); MCP SDK upgrades; reviewer briefs that make host-support, resource-surfacing, tool-resource allocation, prompt-resource allocation or fallback-contract claims | `apps/oak-curriculum-mcp-streamable-http/**`, `**/*mcp*` |
 | `sentry-expert` | `@sentry/node` configuration or initialisation; Sentry environment-variable contracts (`SENTRY_MODE`, DSN, release, sampling, logs, debug, PII flags); log sinks, handled-error capture, breadcrumb policy; OpenTelemetry span helpers or active trace-context correlation in logging; shared telemetry redaction; Sentry MCP wrapping, MCP Insights, capture-policy changes; release resolution, source-map wiring, alerting and evidence flows; the observability and sentry-node packages | `packages/libs/sentry-node/**`, `**/*sentry*` |
 | `elasticsearch-expert` | Index mappings or field definitions; analysers, tokenizers, synonyms; query DSL, retrievers, retriever composition; ELSER deployment, inference or embedding configuration; RRF, hybrid retrieval, reranking; ingest pipelines or enrichment processors; search observability or evaluation; Elastic Serverless capability questions; bulk indexing or retry strategies | `apps/oak-search-cli/**`, `packages/sdks/oak-search-sdk/**`, `packages/libs/search-contracts/**` |
 | `ground-truth-designer` | Semantic-search ground-truth design and review work (on demand) | — |
@@ -784,8 +783,8 @@ ADR-compliance lens.
 
 | Reviewer | Fires on | File surfaces |
 | --- | --- | --- |
-| `accessibility-expert` | Rendered HTML/JSX; ARIA; keyboard navigation, focus, tab order; colour and contrast-sensitive or theme-aware CSS; form inputs, labels, errors, validation feedback; interactive widgets; MCP App view files (`widget/`, `*.view.tsx`, `index.html`); touch targets and pointer interaction; animation, motion, transitions | `**/*.tsx`, `**/*.html`, `**/*.css` |
-| `design-system-expert` | DTCG JSON token definitions or schema; CSS custom property definitions, naming, scoping; the token build pipeline; three-tier referencing (palette → semantic → component); theme structure and switching; style containment; token consumption in views or components; contrast metadata or colour token pairs; `packages/design/` files; visual consistency | `packages/design/**`, `**/*.css` |
+| `accessibility-expert` | Rendered HTML/JSX; ARIA; keyboard navigation, focus, tab order; colour and contrast-sensitive or theme-aware CSS; form inputs, labels, errors, validation feedback; interactive widgets; MCP App view files (`widget/`, `oak-banner.html`); touch targets and pointer interaction; animation, motion, transitions | `**/*.tsx`, `**/*.html`, `**/*.css` |
+| `design-system-expert` | Design values on a consumer surface; the design system's CSS and its DTCG JSON export or schema; CSS custom property definitions, naming, scoping; the token build pipeline; three-tier referencing (palette → semantic → component); theme structure and switching; style containment; token consumption in views or components; contrast metadata or colour token pairs; `packages/design/` files; visual consistency | `packages/design/**`, `**/*.css` |
 | `react-component-expert` | Component structure, responsibility, decomposition; hooks; prop API design; composition patterns; server/client boundaries (`'use client'` placement); render performance; form state; error boundaries; MCP App view components (`widget/`, `*.view.tsx`); component-level accessibility integration | `**/*.tsx` |
 | `assumptions-expert` | Plan authoring; "DECISION-COMPLETE" or "READY FOR EXECUTION" marks; blocking claims over other workstreams; 3+ new specialist agents; new workspace categories or package topology changes; technology commitments before research; a related PDR, ADR or plan set drafted in one session (review the set boundary, not each document alone); a requested assumption audit or proportionality check | — |
 
@@ -801,8 +800,7 @@ around it.
 1. Clerk middleware, token verification, OAuth proxy, PRM,
    `@clerk/mcp-tools`, or Clerk SDK usage -> `clerk-expert`
 2. MCP protocol, tool/resource/prompt definitions, MCP Apps Extension
-   widgets, transport/session patterns, or MCP Apps migration work ->
-   `mcp-expert`
+   widgets, or transport/session patterns -> `mcp-expert`
 3. Sentry SDK usage, OpenTelemetry trace/log correlation, telemetry
    redaction, MCP Insights, or Sentry env/config wiring ->
    `sentry-expert`
@@ -837,7 +835,7 @@ verdict is needed (`prose-expert` defers conformance to it).
 
 **Clerk/OAuth change**: Invoke `code-expert` + `clerk-expert` immediately. Add `security-expert` if the change has exploitability implications. Add `mcp-expert` if MCP auth spec compliance is in question (WWW-Authenticate headers, RFC 9728/8414 structure). Add `architecture-expert-wilma` when OAuth proxy resilience (timeouts, retries, circuit breaking) is involved.
 
-**MCP protocol/tool/Apps change**: Invoke `code-expert` + `mcp-expert` immediately. Add `security-expert` if the MCP auth model is affected. Add `clerk-expert` if Clerk integration with MCP auth is in question. Add `architecture-expert-fred` if MCP tool layering or package boundaries change, and `architecture-expert-wilma` when transport lifecycle or retry patterns have resilience implications. For active MCP planning or implementation support, use the `mcp-expert` skill.
+**MCP protocol/tool/Apps change**: Invoke `code-expert` + `mcp-expert` immediately. Add `security-expert` if the MCP auth model is affected. Add `clerk-expert` if Clerk integration with MCP auth is in question. Add `architecture-expert-fred` if MCP tool layering or package boundaries change, and `architecture-expert-wilma` when transport lifecycle or retry patterns have resilience implications. For advice before MCP work, start `mcp-expert` with a brief that asks for advice.
 
 **Sentry/OTel change**: Invoke `code-expert` + `sentry-expert` immediately. Add `security-expert` if redaction, secrets, or PII boundaries change. Add `mcp-expert` if MCP wrapping or Insights could affect protocol behaviour. Add the architecture reviewers when the logger foundation, package boundaries or dependency direction change.
 

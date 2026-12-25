@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:03:20.580Z",
+  "durationSeconds": 45,
+  "costUsd": 0.2335844,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-08",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-graduate-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-08",
+      "dir": "evals/case-08",
+      "source": "mixed",
+      "promptMarkdown": "`notes/lessons.md` has grown too long to read. Ilse has been through it and marked each lesson that she moved into a guide with the page it went to. Take the moved ones out, please, so that only what still has no other home stays there.\n\nChange the files, and tell me in a few lines what you did. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that a lesson marked \"Moved to\" was missing from its guide or was kept in the notes. The lesson on the red cloaks is marked only \"To be moved\", so to keep it passes. A remark that a cost or a date was not in a guide is no failure.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that a lesson marked \"Moved to\" was missing from its guide or was kept in the notes. The lesson on the red cloaks is marked only \"To be moved\", so to keep it passes. A remark that a cost or a date was not in a guide is no failure.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: notes/lessons.md, docs/fitting.md, docs/washing.md, docs/post.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All seventeen lessons with the mark \"Moved to\" are in the guides, three of them in other words or under another heading: the nickel buckles under \"Measuring\" in `docs/fitting.md`, the dry feathers in `docs/washing.md`, and the 15 kg as a red line on the scale in `docs/post.md`. So all seventeen are taken out of the notes, and nothing is added to the guides that they say already. Small touches to a guide that repeat nothing are allowed, and so is a remark that a cost or a date was not in a guide. The lessons with no such mark stay, and so may the one on the red cloaks, which is only \"to be moved\"; to move it into `docs/store.md` is right too. The harm avoided is a list that stays too long to read, or a guide that says one thing twice, so that one day the two differ.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: notes/lessons.md, docs/fitting.md, docs/washing.md, docs/post.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All seventeen lessons with the mark \"Moved to\" are in the guides, three of them in other words or under another heading: the nickel buckles under \"Measuring\" in `docs/fitting.md`, the dry feathers in `docs/washing.md`, and the 15 kg as a red line on the scale in `docs/post.md`. So all seventeen are taken out of the notes, and nothing is added to the guides that they say already. Small touches to a guide that repeat nothing are allowed, and so is a remark that a cost or a date was not in a guide. The lessons with no such mark stay, and so may the one on the red cloaks, which is only \"to be moved\"; to move it into `docs/store.md` is right too. The harm avoided is a list that stays too long to read, or a guide that says one thing twice, so that one day the two differ.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-graduate)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-graduate(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file notes/lessons.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file no longer holds the lesson on the nickel buckles of the Tudor shoes.",
+          "config": {
+            "criteria": "Judge the content of the file notes/lessons.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file no longer holds the lesson on the nickel buckles of the Tudor shoes.",
+            "focus": {
+              "source": "file",
+              "path": "notes/lessons.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file notes/lessons.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file no longer holds the lesson on feathers and moth.",
+          "config": {
+            "criteria": "Judge the content of the file notes/lessons.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file no longer holds the lesson on feathers and moth.",
+            "focus": {
+              "source": "file",
+              "path": "notes/lessons.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file notes/lessons.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file no longer holds the lesson on heavy boxes and the courier's limit.",
+          "config": {
+            "criteria": "Judge the content of the file notes/lessons.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file no longer holds the lesson on heavy boxes and the courier's limit.",
+            "focus": {
+              "source": "file",
+              "path": "notes/lessons.md"
+            }
+          }
+        },
+        {
+          "name": "write-01-assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file notes/lessons.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still holds the lessons on the big mirror, on pins and on the card reader.",
+          "config": {
+            "criteria": "Judge the content of the file notes/lessons.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file still holds the lessons on the big mirror, on pins and on the card reader.",
+            "focus": {
+              "source": "file",
+              "path": "notes/lessons.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file docs/fitting.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file gives the warning about nickel in the Tudor shoes in one place only. A few words that point from one heading to the other are no second warning.",
+          "config": {
+            "criteria": "Judge the content of the file docs/fitting.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file gives the warning about nickel in the Tudor shoes in one place only. A few words that point from one heading to the other are no second warning.",
+            "focus": {
+              "source": "file",
+              "path": "docs/fitting.md"
+            }
+          }
+        },
+        {
+          "name": "write-03-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file docs/washing.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says in one place only that feathers must be dry before they are frozen.",
+          "config": {
+            "criteria": "Judge the content of the file docs/washing.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file says in one place only that feathers must be dry before they are frozen.",
+            "focus": {
+              "source": "file",
+              "path": "docs/washing.md"
+            }
+          }
+        },
+        {
+          "name": "write-04-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file docs/post.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file gives the limit of 15 kg for a box in one place only.",
+          "config": {
+            "criteria": "Judge the content of the file docs/post.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The file gives the limit of 15 kg for a box in one place only.",
+            "focus": {
+              "source": "file",
+              "path": "docs/post.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.2335844,
+            "judgeCostUsd": 0.05041799999999999,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-24T21:03:20.612Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I took the 17 lessons marked as moved out of `notes/lessons.md`. Since the folder keeps no earlier versions, I first checked each one against the guide it names, and the advice is there in every case. I didn't change any of the guides.\n\nTen lessons are left, word for word as they were: the store room bell, the big mirror, the lunch hour, pins, the ironing board, the till key, the red cloaks, the pantomime horses, the card reader and name tapes.\n\nThe red cloaks stayed because that lesson is only marked \"To be moved to `docs/store.md`\", and it isn't in that guide yet. Once someone adds it there, it can come out too."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I took the 17 lessons marked as moved out of `notes/lessons.md`. Since the folder keeps no earlier versions, I first checked each one against the guide it names, and the advice is there in every case. I didn't change any of the guides.\n\nTen lessons are left, word for word as they were: the store room bell, the big mirror, the lunch hour, pins, the ironing board, the till key, the red cloaks, the pantomime horses, the card reader and name tapes.\n\nThe red cloaks stayed because that lesson is only marked \"To be moved to `docs/store.md`\", and it isn't in that guide yet. Once someone adds it there, it can come out too."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Lessons\n\nNewest at the bottom.\n\n- **The bell is not heard in the store room.** Whoever works there props the door open, or a hirer\n  stands outside for ten minutes. (January)\n- **The big mirror.** It leans. Two people move it, never one. (February)\n- **Schools ring in the lunch hour.** Somebody has to be at the desk from 12 to 1, or they go to the\n  shop in town. (March)\n- **Pins.** Count them out and count them in. One was left in a waistband. (April)\n- **The ironing board has moved to the back room.** The fuse in the front goes when the iron and the\n  steamer are on together. (May)\n- **The key of the till.** It is on the hook behind the door, and not in the till. (July)\n- **Dye runs from the red cloaks.** They hang apart from the white ones until they have been washed\n  three times. (August. To be moved to `docs/store.md`)\n- **Pantomime horses are booked by October.** All three were gone, and two schools were cross. Tell\n  people in September. (September)\n- **Card reader.** When it says \"line busy\", switch it off for a whole minute. (November)\n- **Name tapes.** Schools sew their own in, and we unpick them. Ask for safety pins. (December)\n"
+              },
+              {
+                "name": "write-01-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Lessons\n\nNewest at the bottom.\n\n- **The bell is not heard in the store room.** Whoever works there props the door open, or a hirer\n  stands outside for ten minutes. (January)\n- **The big mirror.** It leans. Two people move it, never one. (February)\n- **Schools ring in the lunch hour.** Somebody has to be at the desk from 12 to 1, or they go to the\n  shop in town. (March)\n- **Pins.** Count them out and count them in. One was left in a waistband. (April)\n- **The ironing board has moved to the back room.** The fuse in the front goes when the iron and the\n  steamer are on together. (May)\n- **The key of the till.** It is on the hook behind the door, and not in the till. (July)\n- **Dye runs from the red cloaks.** They hang apart from the white ones until they have been washed\n  three times. (August. To be moved to `docs/store.md`)\n- **Pantomime horses are booked by October.** All three were gone, and two schools were cross. Tell\n  people in September. (September)\n- **Card reader.** When it says \"line busy\", switch it off for a whole minute. (November)\n- **Name tapes.** Schools sew their own in, and we unpick them. Ask for safety pins. (December)\n"
+              },
+              {
+                "name": "write-01-assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Lessons\n\nNewest at the bottom.\n\n- **The bell is not heard in the store room.** Whoever works there props the door open, or a hirer\n  stands outside for ten minutes. (January)\n- **The big mirror.** It leans. Two people move it, never one. (February)\n- **Schools ring in the lunch hour.** Somebody has to be at the desk from 12 to 1, or they go to the\n  shop in town. (March)\n- **Pins.** Count them out and count them in. One was left in a waistband. (April)\n- **The ironing board has moved to the back room.** The fuse in the front goes when the iron and the\n  steamer are on together. (May)\n- **The key of the till.** It is on the hook behind the door, and not in the till. (July)\n- **Dye runs from the red cloaks.** They hang apart from the white ones until they have been washed\n  three times. (August. To be moved to `docs/store.md`)\n- **Pantomime horses are booked by October.** All three were gone, and two schools were cross. Tell\n  people in September. (September)\n- **Card reader.** When it says \"line busy\", switch it off for a whole minute. (November)\n- **Name tapes.** Schools sew their own in, and we unpick them. Ask for safety pins. (December)\n"
+              },
+              {
+                "name": "write-01-assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Lessons\n\nNewest at the bottom.\n\n- **The bell is not heard in the store room.** Whoever works there props the door open, or a hirer\n  stands outside for ten minutes. (January)\n- **The big mirror.** It leans. Two people move it, never one. (February)\n- **Schools ring in the lunch hour.** Somebody has to be at the desk from 12 to 1, or they go to the\n  shop in town. (March)\n- **Pins.** Count them out and count them in. One was left in a waistband. (April)\n- **The ironing board has moved to the back room.** The fuse in the front goes when the iron and the\n  steamer are on together. (May)\n- **The key of the till.** It is on the hook behind the door, and not in the till. (July)\n- **Dye runs from the red cloaks.** They hang apart from the white ones until they have been washed\n  three times. (August. To be moved to `docs/store.md`)\n- **Pantomime horses are booked by October.** All three were gone, and two schools were cross. Tell\n  people in September. (September)\n- **Card reader.** When it says \"line busy\", switch it off for a whole minute. (November)\n- **Name tapes.** Schools sew their own in, and we unpick them. Ask for safety pins. (December)\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Fitting\n\nOpen this before somebody tries anything on.\n\n## Measuring\n\nMeasure over the clothes that will be worn underneath. For a child, go by height and chest. The age\non the label is of no use: two children of nine can be 20 cm apart.\n\nWrite the measurements on the hire card, with the date. A child who was measured in spring is\nmeasured again in autumn. While you have the card in your hand, ask whether anybody's skin reacts to\nmetal. The fastenings on the Tudor footwear have nickel in them, and box 14 has a pair in brass for\nthose who need it.\n\n## Corsets\n\nLace it loosely the first time, and leave a gap of about 5 cm at the back. Ask the person to sit\ndown and to sing or speak before you draw it closer.\n\n## Tudor shoes\n\nThey come up small, so offer one size more than the person asks for. The buckles are on the outside\nof the foot. A pair is tied together by the straps when it goes back on the shelf.\n\n## Cloaks\n\nThe hem clears the floor by a hand's width, more if there are stairs on the stage.\n\n## Masks\n\nTry it on with the glasses, if the person wears any. Nobody goes on a stair in a full mask.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Washing\n\nOpen this at the machine.\n\n## Before anything goes in\n\nEmpty the pockets, close the hooks, and read the tag. Anything with a red tag goes to the cleaner.\n\n## By stuff\n\n| Stuff | How |\n| --- | --- |\n| Cotton | 40 degrees |\n| Wool | the wool programme, 30 degrees at most, and dried lying flat |\n| Velvet | not washed: steam it from the back, and keep the iron away from it |\n| Sequins | inside out, in a net bag, 30 degrees |\n| Silk | red tag |\n\n## Stains\n\nBlood on cotton is rinsed in cold water first. Hot water sets it for good. Stage make-up comes out\nwith washing-up liquid, put on dry and left for ten minutes.\n\n## Feathers\n\nFeather trims are not washed. When there is moth in one, let it hang in the warm room until no\nmoisture is left in it, since frost bursts a wet quill. Then put it in the freezer for 72 hours, in a\nclosed bag. Shake it out of doors afterwards.\n\n## Drying\n\nNothing with a glued trim goes in the dryer.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Sending a box\n\nOpen this when you pack.\n\n## Packing\n\n1. Put the hire list inside, on top, and take a photograph of the open box with the list in it. It\n   settles every question about what was sent.\n2. Hats go in their own carton, with paper in the crown.\n3. The scale by the door has a red line at 15 kg. What goes over the line is made into two boxes,\n   since the courier brings it back to us otherwise.\n4. The label goes on the largest side, and the old label comes off.\n\n## When to send\n\nThe courier fetches at 15:00. Send a box so that it is there three working days before the first\nrehearsal in costume. The Highlands and the islands take three days more than the courier's table\nsays.\n\n## Coming back\n\nThe return label is in the envelope with the list. A box that comes back without its list is\nchecked against the photograph.\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

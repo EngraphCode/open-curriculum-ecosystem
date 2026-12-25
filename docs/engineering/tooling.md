@@ -52,7 +52,9 @@ These tools are not managed by pnpm but are required by specific workflows:
   `pnpm --filter @oaknational/oak-curriculum-mcp-streamable-http dev:widget-in-host`
 - [jq](https://jqlang.github.io/jq/download/) — optional, used by the
   log-reading commands in the
-  [production debugging runbook](../operations/production-debugging-runbook.md)
+  [production debugging runbook](../operations/production-debugging-runbook.md),
+  and by the two secrets-scan hooks to read their input
+  ([hooks README](../../.agent/hooks/README.md))
 - [lsof](https://github.com/lsof-org/lsof) — optional, used by
   `apps/oak-curriculum-mcp-streamable-http/scripts/restart-dev-server.sh`
 

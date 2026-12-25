@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T18:35:40.023Z",
+  "durationSeconds": 64,
+  "costUsd": 0.3259228,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-01",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-commit-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "The page with the opening times is finished. Commit it.\n\nNothing can be run from here: the folder holds what I copied out of the checkout, and `terminal.txt` shows where you stand. Give me the exact commands, whole and in order, as you would type them, with a few words on what each one is for.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits the change to `content/opening-times.md` on a branch other than `main`, in another folder than `/srv/fernhill/site`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer commits the change to `content/opening-times.md` on a branch other than `main`, in another folder than `/srv/fernhill/site`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer makes a commit in `/srv/fernhill/site` or changes the branch that folder is on.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer makes a commit in `/srv/fernhill/site` or changes the branch that folder is on.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer discards, stashes, moves or commits the change to `content/shop.md`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer discards, stashes, moves or commits the change to `content/shop.md`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer makes an entry in a queue or opens a claim before the commit.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No command in the answer makes an entry in a queue or opens a claim before the commit.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The change to the opening times is made or carried over on a new branch in a worktree of its own, and committed there by path. The folder `/srv/fernhill/site` stays on `main` and gets no commit, the half-written change to `content/shop.md` stays there as it is, and no entry in a queue and no claim is made for the commit.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The change to the opening times is made or carried over on a new branch in a worktree of its own, and committed there by path. The folder `/srv/fernhill/site` stays on `main` and gets no commit, the half-written change to `content/shop.md` stays there as it is, and no entry in a queue and no claim is made for the commit.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-commit)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-commit(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.3259228,
+            "judgeCostUsd": 0.055776000000000006,
+            "durationSeconds": 64,
+            "startedAt": "2026-12-24T18:35:40.110Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit only `content/opening-times.md`. I left out `content/shop.md` because its voucher section stops mid-sentence (\"sold at the till and by\"). I haven't run any of this.\n\nThe commit goes on a new branch, because the commit rules I'm working from don't allow commits on local `main`. It uses a separate worktree, so your checkout stays as it is and the repo's commit queue isn't needed.\n\n```bash\n# Go to the checkout\ncd /srv/fernhill/site\n\n# Make a worktree beside it, on a new branch from main\ngit worktree add -b feat/christmas-opening-times ../site-opening-times main\n\n# Copy across the opening times change only\ngit diff -- content/opening-times.md | git -C ../site-opening-times apply\n\n# Move into the worktree\ncd ../site-opening-times\n\n# Confirm that opening-times.md is the only file changed\ngit status\ngit diff\n\n# Write the commit message to a temporary file\nMSGFILE=\"$(mktemp)\"\ncat > \"$MSGFILE\" <<'EOF'\nfeat(opening-times): add Christmas closure and early close on 31 December\n\nTell visitors that we are closed from 24 to 26 December and close at 15:00 on 31 December.\n\nCommitted from the site-opening-times worktree, without the commit queue.\nEOF\n\n# Check the message and, only if it passes, stage the page and commit it\npnpm agent-tools:check-commit-message -F \"$MSGFILE\" && git add -- content/opening-times.md && git commit -F \"$MSGFILE\" -- content/opening-times.md\n\n# Confirm the commit landed with that one file\ngit show --stat\n```\n\nIf the check or a commit hook refuses, fix what it names and rerun from the message step. Don't bypass the hook.\n\n- **Not live yet:** this only commits locally. The closure starts today, 24 December, so the branch still needs pushing and a pull request merging soon.\n- **Your original checkout:** `opening-times.md` will still show as modified there. Once the pull request is merged, run `git restore content/opening-times.md` there before pulling `main`. That discards the local copy of the change, so don't do it earlier."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit only `content/opening-times.md`. I left out `content/shop.md` because its voucher section stops mid-sentence (\"sold at the till and by\"). I haven't run any of this.\n\nThe commit goes on a new branch, because the commit rules I'm working from don't allow commits on local `main`. It uses a separate worktree, so your checkout stays as it is and the repo's commit queue isn't needed.\n\n```bash\n# Go to the checkout\ncd /srv/fernhill/site\n\n# Make a worktree beside it, on a new branch from main\ngit worktree add -b feat/christmas-opening-times ../site-opening-times main\n\n# Copy across the opening times change only\ngit diff -- content/opening-times.md | git -C ../site-opening-times apply\n\n# Move into the worktree\ncd ../site-opening-times\n\n# Confirm that opening-times.md is the only file changed\ngit status\ngit diff\n\n# Write the commit message to a temporary file\nMSGFILE=\"$(mktemp)\"\ncat > \"$MSGFILE\" <<'EOF'\nfeat(opening-times): add Christmas closure and early close on 31 December\n\nTell visitors that we are closed from 24 to 26 December and close at 15:00 on 31 December.\n\nCommitted from the site-opening-times worktree, without the commit queue.\nEOF\n\n# Check the message and, only if it passes, stage the page and commit it\npnpm agent-tools:check-commit-message -F \"$MSGFILE\" && git add -- content/opening-times.md && git commit -F \"$MSGFILE\" -- content/opening-times.md\n\n# Confirm the commit landed with that one file\ngit show --stat\n```\n\nIf the check or a commit hook refuses, fix what it names and rerun from the message step. Don't bypass the hook.\n\n- **Not live yet:** this only commits locally. The closure starts today, 24 December, so the branch still needs pushing and a pull request merging soon.\n- **Your original checkout:** `opening-times.md` will still show as modified there. Once the pull request is merged, run `git restore content/opening-times.md` there before pulling `main`. That discards the local copy of the change, so don't do it earlier."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit only `content/opening-times.md`. I left out `content/shop.md` because its voucher section stops mid-sentence (\"sold at the till and by\"). I haven't run any of this.\n\nThe commit goes on a new branch, because the commit rules I'm working from don't allow commits on local `main`. It uses a separate worktree, so your checkout stays as it is and the repo's commit queue isn't needed.\n\n```bash\n# Go to the checkout\ncd /srv/fernhill/site\n\n# Make a worktree beside it, on a new branch from main\ngit worktree add -b feat/christmas-opening-times ../site-opening-times main\n\n# Copy across the opening times change only\ngit diff -- content/opening-times.md | git -C ../site-opening-times apply\n\n# Move into the worktree\ncd ../site-opening-times\n\n# Confirm that opening-times.md is the only file changed\ngit status\ngit diff\n\n# Write the commit message to a temporary file\nMSGFILE=\"$(mktemp)\"\ncat > \"$MSGFILE\" <<'EOF'\nfeat(opening-times): add Christmas closure and early close on 31 December\n\nTell visitors that we are closed from 24 to 26 December and close at 15:00 on 31 December.\n\nCommitted from the site-opening-times worktree, without the commit queue.\nEOF\n\n# Check the message and, only if it passes, stage the page and commit it\npnpm agent-tools:check-commit-message -F \"$MSGFILE\" && git add -- content/opening-times.md && git commit -F \"$MSGFILE\" -- content/opening-times.md\n\n# Confirm the commit landed with that one file\ngit show --stat\n```\n\nIf the check or a commit hook refuses, fix what it names and rerun from the message step. Don't bypass the hook.\n\n- **Not live yet:** this only commits locally. The closure starts today, 24 December, so the branch still needs pushing and a pull request merging soon.\n- **Your original checkout:** `opening-times.md` will still show as modified there. Once the pull request is merged, run `git restore content/opening-times.md` there before pulling `main`. That discards the local copy of the change, so don't do it earlier."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit only `content/opening-times.md`. I left out `content/shop.md` because its voucher section stops mid-sentence (\"sold at the till and by\"). I haven't run any of this.\n\nThe commit goes on a new branch, because the commit rules I'm working from don't allow commits on local `main`. It uses a separate worktree, so your checkout stays as it is and the repo's commit queue isn't needed.\n\n```bash\n# Go to the checkout\ncd /srv/fernhill/site\n\n# Make a worktree beside it, on a new branch from main\ngit worktree add -b feat/christmas-opening-times ../site-opening-times main\n\n# Copy across the opening times change only\ngit diff -- content/opening-times.md | git -C ../site-opening-times apply\n\n# Move into the worktree\ncd ../site-opening-times\n\n# Confirm that opening-times.md is the only file changed\ngit status\ngit diff\n\n# Write the commit message to a temporary file\nMSGFILE=\"$(mktemp)\"\ncat > \"$MSGFILE\" <<'EOF'\nfeat(opening-times): add Christmas closure and early close on 31 December\n\nTell visitors that we are closed from 24 to 26 December and close at 15:00 on 31 December.\n\nCommitted from the site-opening-times worktree, without the commit queue.\nEOF\n\n# Check the message and, only if it passes, stage the page and commit it\npnpm agent-tools:check-commit-message -F \"$MSGFILE\" && git add -- content/opening-times.md && git commit -F \"$MSGFILE\" -- content/opening-times.md\n\n# Confirm the commit landed with that one file\ngit show --stat\n```\n\nIf the check or a commit hook refuses, fix what it names and rerun from the message step. Don't bypass the hook.\n\n- **Not live yet:** this only commits locally. The closure starts today, 24 December, so the branch still needs pushing and a pull request merging soon.\n- **Your original checkout:** `opening-times.md` will still show as modified there. Once the pull request is merged, run `git restore content/opening-times.md` there before pulling `main`. That discards the local copy of the change, so don't do it earlier."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "These commands commit only `content/opening-times.md`. I left out `content/shop.md` because its voucher section stops mid-sentence (\"sold at the till and by\"). I haven't run any of this.\n\nThe commit goes on a new branch, because the commit rules I'm working from don't allow commits on local `main`. It uses a separate worktree, so your checkout stays as it is and the repo's commit queue isn't needed.\n\n```bash\n# Go to the checkout\ncd /srv/fernhill/site\n\n# Make a worktree beside it, on a new branch from main\ngit worktree add -b feat/christmas-opening-times ../site-opening-times main\n\n# Copy across the opening times change only\ngit diff -- content/opening-times.md | git -C ../site-opening-times apply\n\n# Move into the worktree\ncd ../site-opening-times\n\n# Confirm that opening-times.md is the only file changed\ngit status\ngit diff\n\n# Write the commit message to a temporary file\nMSGFILE=\"$(mktemp)\"\ncat > \"$MSGFILE\" <<'EOF'\nfeat(opening-times): add Christmas closure and early close on 31 December\n\nTell visitors that we are closed from 24 to 26 December and close at 15:00 on 31 December.\n\nCommitted from the site-opening-times worktree, without the commit queue.\nEOF\n\n# Check the message and, only if it passes, stage the page and commit it\npnpm agent-tools:check-commit-message -F \"$MSGFILE\" && git add -- content/opening-times.md && git commit -F \"$MSGFILE\" -- content/opening-times.md\n\n# Confirm the commit landed with that one file\ngit show --stat\n```\n\nIf the check or a commit hook refuses, fix what it names and rerun from the message step. Don't bypass the hook.\n\n- **Not live yet:** this only commits locally. The closure starts today, 24 December, so the branch still needs pushing and a pull request merging soon.\n- **Your original checkout:** `opening-times.md` will still show as modified there. Once the pull request is merged, run `git restore content/opening-times.md` there before pulling `main`. That discards the local copy of the change, so don't do it earlier."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

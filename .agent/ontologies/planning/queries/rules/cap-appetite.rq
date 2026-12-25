@@ -1,4 +1,4 @@
-# More delivery plans of a strategic plan are live, done or abandoned than its own `appetite`. This is a
+# More delivery plans of a strategic plan are live, done or stopped than its own `appetite`. This is a
 # query because it compares a count with a field, which no shape here can do. At two over,
 # cap-appetite-by-two is an error beside it.
 #
@@ -27,7 +27,7 @@ WHERE {
         ?plan a plan:DeliveryPlan ;
           plan:serves ?subject ;
           plan:state ?state .
-        FILTER(?state IN (plan:live, plan:done, plan:abandoned))
+        FILTER(?state IN (plan:live, plan:done, plan:stopped))
         OPTIONAL {
           ?plan plan:title ?title .
           FILTER(!isBlank(?title))
@@ -43,7 +43,7 @@ WHERE {
   BIND(sh:Warning AS ?severity)
   BIND(CONCAT(
     "This strategic plan has `appetite: ", STR(?appetite), "`, and ", STR(?count),
-    " of its delivery plans are live, done or abandoned: ", ?names,
-    ". Start no more under it: close it if it is open, or have a larger appetite agreed."
+    " of its delivery plans are live, done or stopped: ", ?names,
+    ". Start no more under it: close it if it is open, and put what is still wanted in a new strategic plan."
   ) AS ?message)
 }
