@@ -99,7 +99,9 @@ When the agent IS at an action-moment, make it observable:
   you need the answer, since it goes stale in minutes. The printed word is the
   answer: `away` and `unknown` also end with an exit code other than 0, which
   is no failure. Where it prints `unknown`, or cannot run at all, only a
-  *recent actual owner message* counts. Monitor ticks, CI events, task notifications, and the
+  *recent actual owner message* counts: they are away if they have typed
+  nothing for fifteen minutes, write from another device, or have not answered
+  you for ten. Monitor ticks, CI events, task notifications, and the
   agent's own output are never presence evidence. When they say that they are
   away or back, record it with `pnpm agent-tools:presence away` or `back`:
   `away` outranks whatever is measured, and `back` goes back to measuring.

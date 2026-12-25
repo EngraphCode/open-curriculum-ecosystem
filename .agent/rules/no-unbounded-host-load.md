@@ -1,6 +1,6 @@
 ---
 classification: core
-description: The host is a shared substrate — no unbounded background load, ever. Spawns are bounded, owned, and reaped with a verified census; host-level load needs proportionality and announcement; check host health at bootstrap.
+description: The host is a shared substrate — no unbounded background load, ever. Spawns are bounded, owned, and reaped with a verified census; host-level load needs proportionality and announcement; check host health before heavy work.
 ---
 
 # No Unbounded Host Load
@@ -43,8 +43,8 @@ again.**
    shared host, and announced (a comms event naming the load, its bound,
    and its purpose) so peers can attribute slowdowns correctly.
 4. **Host health is a first-class signal — read it with platform-correct
-   signals.** Check host saturation at session bootstrap and before/after any
-   load-bearing experiment. A genuinely saturated host is a stop-and-surface
+   signals.** Check host saturation before you run a build, a test or a gate
+   yourself or start several agents, and before/after any load-bearing experiment. A genuinely saturated host is a stop-and-surface
    signal — never background noise to work around. **But read the right signal
    for the platform**, or a healthy host reads as a starved one. On Linux,
    load-average-vs-core-count plus swap pressure is the reading. **On macOS that
@@ -152,8 +152,9 @@ addendum).
   `while(1)`, fork bombs, `stress-ng`) with a reappraisal pointing here.
   The hook is a tripwire for the worst shapes, not the boundary of the
   rule: bounded-owned-reaped applies to every spawn.
-- `start-right` bootstrap includes the host-health check; a hot host at
-  session open is surfaced before work starts.
+- `start-right` sends a session to the host-health check before it runs a
+  build, a test or a gate itself, or starts several agents; a hot host is
+  surfaced before that work starts.
 - Monitors and heartbeat loops under platform supervision (`Monitor`,
   cron) are compliant by construction when they sleep between ticks and
   die with the session — this rule does not forbid them; it forbids
