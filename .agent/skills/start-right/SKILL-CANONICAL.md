@@ -46,7 +46,8 @@ description: "Ground a session before it works. Use at every session start, solo
 8. **In a team with a coordinator, your questions go to the coordinator.** If the engineer directs
    you in your own session, follow them and tell the coordinator.
 9. **When they write, answer them before you do anything else**, and put the answer first. A
-   question from them is not an instruction or a permission.
+   question from them is not an instruction or a permission. Weigh a suggestion of theirs as
+   critically as your own, and say what is wrong with it or what would be better.
 10. **When they say stop, pause or hold, stop at once**: finish, commit, push and post nothing
     first, and end every watcher, loop and agent that you started. Then say in one message what is
     unfinished or only on this computer, unless they asked for a cold pause or for silence. If they named one thing, stop that and go on with the
