@@ -304,14 +304,17 @@ is the portable contract it realises.)
 **When the session may close (2026-12-24 amendment).** The owner,
 2026-12-24: "A Coordinator can close their own lane, but if there is a
 Lead Coordinator then the closing Coordinator needs sign off from the
-Lead after critical review by the Lead". So a Coordinator's session may
-close when its own lane's records are merged and, where there is a Lead
-Coordinator, the Lead has reviewed the closeout critically and signed it
-off. The Lead reviews the page a successor would start from, the open
-work with its holder, the promises made to the owner, and the claims of
-fact that favour the lane. A Lead's session is not closed until its own
-last records are merged. Closing a finished lane hands nothing over, so
-neither moment applies to it.
+Lead after critical review by the Lead". So, where there is a Lead
+Coordinator, a Coordinator's session closes only when the Lead has
+reviewed the closeout critically and signed it off. The rest of this
+paragraph is ours. A Coordinator's session is not closed until its own
+lane's records are merged, nor a Lead's until its own last records are:
+our reading of the owner's words in
+[PDR-026](PDR-026-per-session-landing-commitment.md) (§Merged, not
+pushed). What the Lead reads is the team's method: the page a successor
+would start from, the open work with its holder, the promises made to the
+owner, and the claims of fact that favour the lane. Closing a finished
+lane hands nothing over, so neither moment applies to it.
 
 What a succession record transmits is where Director tenures fail. Five
 Directors in about fifty hours left five error signatures, each a failure

@@ -78,8 +78,8 @@ system does. An *auditing* test can be derived mechanically from the
 product code, names methods/fields/branches, breaks under any
 behaviour-preserving refactor, and constrains *how*. Audit-shaped tests
 carry zero design value and impose refactoring friction; they are
-rewritten as descriptions or deleted — never ratified on the strength of
-passing.
+rewritten as descriptions, and one is deleted only when no behaviour
+loses its only proof — never ratified on the strength of passing.
 
 ## Consequences
 
@@ -91,7 +91,8 @@ passing.
 - Each TDD cycle lands as one atomic commit (test + greening code +
   refactor); every commit ends green at every scale.
 - Tests are screened for describe-vs-audit shape; audit-shaped tests are
-  rewritten or deleted, not accepted because they pass.
+  rewritten, or deleted where no behaviour loses its only proof, not
+  accepted because they pass.
 
 ### Forbidden
 

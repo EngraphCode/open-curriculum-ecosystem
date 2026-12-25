@@ -4,6 +4,18 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-25 — six decision records agree with what already stands
+
+- **The change.** PDR-036, PDR-038 and PDR-081: a pending candidate waits for a clear answer from
+  the decision lenses or for the owner's direction, never for a count of instances alone. PDR-064:
+  the text on closing a session says which words are the owner's and which are ours. PDR-082 and the
+  rule `collaboration-is-value-contingent` no longer name a timed sweep of messages. PDR-087: an
+  audit-shaped test is rewritten, and deleted only where no behaviour loses its only proof.
+- **Why.** Each record contradicted a rule or a practice that already stands. PDR-087 keeps no
+  amendment log, so this entry is the record of its change.
+- **What a receiving repo does.** Adopt the texts. The state line that each of two agents sends
+  during a long turn stays.
+
 ## [open-curriculum-ecosystem] 2026-12-25 — a wait for one command, no count as a trigger, and whose words a closeout holds
 
 - **The change.** The rule `use-monitor-for-event-driven-wake`: an agent that waits only for one
