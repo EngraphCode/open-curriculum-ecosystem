@@ -17,7 +17,7 @@ impact_areas:
 tickets:
   - MCP-612
 depends_on: []
-last_updated: 2026-12-24
+last_updated: 2026-12-25
 ---
 
 # Commit queue as machine-local ephemera
@@ -26,8 +26,9 @@ last_updated: 2026-12-24
 
 Delivered on 2026-09-04 (PR #38), and since withdrawn: the withdrawal was approved. Every lane commits by path
 in a worktree with an index of its own. The command was removed, and then the store with its readers. The
-follow-ups below end with them, except 3, 4 and the scan home in 7: those concern the tests, a claims file
-that cannot be moved, and the scan from a linked worktree. They still hold, and have no plan of their own.
+follow-ups below end with them, except 2, 3, 4 and the scan home in 7: those concern a claims file met in its
+old form inside the lock, the tests, a claims file that cannot be moved, and the scan from a linked worktree.
+They still hold, and have no plan of their own.
 
 ## Why this node exists
 

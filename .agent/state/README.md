@@ -137,8 +137,8 @@ This directory is governed by:
 ## Lifecycle Discipline
 
 - **UTC is canonical for collaboration timestamps** — use UTC ISO 8601
-  timestamps with a trailing `Z` in shared log headings, claims, queue
-  entries, conversations, escalations, and archives. The owner is currently
+  timestamps with a trailing `Z` in shared log headings, claims,
+  conversations, escalations, and archives. The owner is currently
   in Europe/London; mention owner-local time in prose only when it helps
   human coordination. Freshness and stale calculations use UTC.
 - **Run identity preflight before shared-state writes** — when

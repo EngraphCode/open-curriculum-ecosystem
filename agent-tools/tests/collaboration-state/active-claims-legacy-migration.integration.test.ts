@@ -33,6 +33,23 @@ const LEGACY_CLAIM = {
   notes: 'unrecognised-content-preserved',
 };
 
+// A second claim, of another agent, area and shape.
+const SECOND_LEGACY_CLAIM = {
+  claim_id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+  agent_id: {
+    agent_name: 'Prismatic Waxing Constellation',
+    platform: 'claude',
+    model: 'claude-opus-5',
+    session_id_prefix: '019dcd',
+    id: 'e2e793c7-923e-5baa-97f0-2bedfb9b6b50',
+  },
+  thread: 'second-thread',
+  areas: [{ kind: 'plan', patterns: ['some-plan'] }],
+  claimed_at: '2026-08-17T11:10:00Z',
+  freshness_seconds: 7200,
+  intent: 'Second claim preserved through migration.',
+};
+
 // Queue rows as a 1.3.0 file could carry them: one whole, one that no parser
 // would accept. Neither may hold the claims back.
 const LEGACY_QUEUE = [
@@ -60,7 +77,7 @@ function legacyRegistry(): Record<string, unknown> {
   return {
     schema_version: '1.3.0',
     commit_queue: LEGACY_QUEUE,
-    claims: [LEGACY_CLAIM],
+    claims: [LEGACY_CLAIM, SECOND_LEGACY_CLAIM],
   };
 }
 
@@ -138,7 +155,7 @@ describe('legacy active-claims migration', () => {
 
     expect(registry).toStrictEqual({
       schema_version: ACTIVE_CLAIMS_SCHEMA_VERSION,
-      claims: [LEGACY_CLAIM],
+      claims: [LEGACY_CLAIM, SECOND_LEGACY_CLAIM],
     });
   });
 });

@@ -10,6 +10,8 @@ comms-seen/*
 *-seen.json
 *.heartbeat.json
 comms-draft/*
+# This folder may be left over from before the commit queue was withdrawn, and is safe to delete.
+commit-queue/*
 handoffs/*
 !handoffs/README.md
 active-claims.json

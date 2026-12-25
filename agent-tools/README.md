@@ -429,7 +429,7 @@ PRACTICE_AGENT_IDENTITY_OVERRIDE="Frolicking Toast" pnpm agent-tools agent-ident
   when `--to-id` resolves to a fresh CLAIM row in the live registry — the
   prefix derives from that row; `comms direct --help` carries the full
   arm-by-arm contract (derivation source and provenance, exact-match where
-  derived, disagreement, queue-only, unresolvable). The worked examples
+  derived, disagreement, unresolvable). The worked examples
   below supply the flag because their example ids resolve nowhere. **`inbox` and `watch` default to all-channels
   behaviour**: every event relevant to the agent — broadcast narrative,
   narrative whose `audience` includes the agent, narrative `addressed_to` the
