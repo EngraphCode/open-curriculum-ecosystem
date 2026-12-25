@@ -23,10 +23,6 @@ post-hook surface).
 > in a worktree of its own, there is no other agent's file in the index, and the check is not used. Where a worktree is shared, one
 > seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by the human
 > engineer's word.
->
-> **Note, 2026-12-25.** The rationale no longer rests on a third instance. By the human
-> engineer's decision of that day for the records on making a lesson permanent, applied here: a clear answer from the decision lenses, or
-> his word, decides, and no count of instances.
 
 ## Context
 
@@ -194,12 +190,14 @@ identity is the right framing because:
   manifest as a permission list with default-deny semantics, not a
   catalogue of all possible legitimate output.
 
-PDR-054 applies: a cure graduates to symmetric structural enforcement
-when the reasons are clear, and waits for no count of instances. The
-2026-05-10 Quiet Lurking Mask observation captured the second
-post-hook absorption with a diagnosis pointing at structural absence
-rather than behavioural slip. This PDR is justified by that
-structural reading and by the fact
+The third-instance-trigger principle from PDR-054 applies: at one
+post-hook absorption the cause may be a misconfigured hook; at two
+it may be coincidence; at three the post-hook surface is the cause
+and classification is the symmetric closure. The 2026-05-10 Quiet
+Lurking Mask observation captured the second instance with a
+diagnosis pointing at structural absence rather than behavioural
+slip; the pre-emptive landing of this PDR (before the third
+instance) is justified by the structural reading and by the fact
 that the post-hook surface is *contiguous* with the pre-hook surface
 the PDR-054 cure already closes — leaving the contiguous surface
 half-closed is itself the asymmetry shape PDR-054 forbids.
