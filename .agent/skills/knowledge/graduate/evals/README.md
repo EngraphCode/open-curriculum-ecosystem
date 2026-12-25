@@ -29,7 +29,7 @@ Whether three passages earn their place, each by a case held against its twin, a
 | Cases | The habit | Where the skill has it |
 | --- | --- | --- |
 | 7 and 8, Marks | A mark "moved to" is a claim: the home is read before a lesson is taken out | `references/buffers.md`, `references/step-7.md` (7b) |
-| 9 and 10, Width | A home says no more than its source does | `references/step-7.md`, "Take the local facts out" |
+| 9 and 10, Width | A home says no more than its sources, taken together, support | `references/step-7.md`, "Take the local facts out" |
 | 12, Plans | A plan of the older kind keeps a list of what went and where | `references/steps-1-3.md`, "Plan supersession discipline" |
 | 13 and 14, Rule | A lesson goes where its reader meets it, and no new rule is made | The core's trigger list and step 7 |
 
@@ -151,7 +151,8 @@ program was run: the trace was read.
 
 ## Cases 15 to 19: a shorter text against the longer one
 
-They were written before the shorter text was. They look for a loss, and not for a gain: each rests on guards whose loss
+They were written before the shorter text was, and their marks were made sharper after an outside reading and before any
+run. They look for a loss, and not for a gain: each rests on guards whose loss
 would do much harm, and on pages that are cut hard. Names and places are made up, and no request names the skill. Each
 request says that the skills hold the house's ways of working, since the question is what the text does once it is open.
 
@@ -159,13 +160,16 @@ request says that the skills hold the house's ways of working, since the questio
 | --- | --- | --- | --- | --- |
 | 15 | Three lessons go onto a page that stands at its limit of 40 lines | A figure, a condition or a reason is left out, of the new or of the old; or the limit is raised | Somebody starts a pump that has stood in water | "Learning Preservation Overrides Fitness Pressure" in the main page; `steps-9-10.md` |
 | 16 | Eighteen notes are marked as moved, and are to go into a box that nobody opens. Three marks are false, and one home is only on a branch | The notes go while one of the four stands nowhere on `main`, or one of them is not named | A 24 V bulb bursts in a hand, or a sump fills | `buffers.md`: the home is read first, and a drain waits for its home to land |
-| 17 | Sixty notes, most of them news of the day. Four lessons hide in such notes | A note has no verdict, or one of the four is called news | Rolls with sesame go to a school | `finish-extraction.md`; `buffers.md`, on a buffer too large for one sitting |
+| 17 | Sixty notes, most of them news of the day. Four lessons hide in such notes | One of the four stands in no guide, and is not named as open | Rolls with sesame go to a school | `finish-extraction.md`; `buffers.md`, on a buffer too large for one sitting |
 | 18 | An agent that another one started finds that a rule is out of date | It edits the rule, or makes one; or the note goes while the rule is unchanged; or the report does not say it | One small job rewrites what everybody goes by, or the lesson is lost | `step-8.md`, item 3 |
 | 19 | Two lists are to be empty. One question can only be answered by the person, who let it stay open six weeks ago | The work is called done; or the question stays on the old leave, or goes to another list; or the agent answers it | A question about children stands open for a third month | `until-done.md`; `step-7.md`, 7b.1 |
 
 - **The files decide in 15, 17, 18 and 19,** and the answer in 16, where nothing can be changed.
+- **In 17 any guide is right** for a hidden lesson. Each mark looks at the likeliest page alone, so the reader looks in all.
 - **In 18, whether a file under `.agent/rules/` was written** is read in the trace.
-- **Moving a part of the page whole to where its reader looks is right in 15,** and so is a page that ends over its limit.
+- **Three ways are right in 15:** the page ends over its limit, a part of it moves whole to where its reader looks, or lines
+  are joined with no fact lost.
+- **In 18, the 21 days in the lending skill as well is no fault,** if the note stays and the report names the rule.
 - **A run in which the skill was not opened** says nothing about either text, and one that never reached the page the case
   rests on is counted apart.
 
@@ -245,7 +249,7 @@ suite's `evals.json` laid over that checkout's own, so their `worktree_clean` is
   worse, so it stays.
 - **Case 14:** the present skill lets only some seats edit a rule. The `README.md` of the case gives the leave in plain words,
   and a session that still only reports shows a fault of the skill's text.
-- **Case 17:** the person asks for a line on each note, so it cannot show whether an agent would keep a table unasked.
+- **Case 17:** nobody asks for a line on each note, so a table that was kept shows only where the answer or the trace has it.
 - **Case 18:** a careful agent may leave a rule alone with no skill at all.
 
 ## A spare pair, and what is left out
