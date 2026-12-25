@@ -22,6 +22,16 @@ export type WatcherExitReason = 'supervisor-gone' | 'fatal-step';
  */
 export const WATCHER_EXIT_EMIT_DEADLINE_MS = 1000;
 
+/** Run `onDue` once `ms` have passed; the returned function cancels it. */
+export type ScheduleDeadline = (onDue: () => void, ms: number) => () => void;
+
+const scheduleOnTimer: ScheduleDeadline = (onDue, ms) => {
+  const timer = setTimeout(onDue, ms);
+  return () => {
+    clearTimeout(timer);
+  };
+};
+
 /**
  * Thrown when a watch-loop step exceeds its per-step deadline. Carries the
  * step name in `message` so the `kind=timeout` WATCHER ERROR line identifies
@@ -42,16 +52,18 @@ export class WatcherTimeoutError extends Error {
  * Race a step against its deadline. Resolves/rejects with the step's own
  * outcome if it settles first; rejects with a {@link WatcherTimeoutError}
  * (naming the step) if the deadline fires first. The timer is cleared on
- * settle so a fast step leaves no dangling timer.
+ * settle so a fast step leaves no dangling timer. `scheduleDeadline` defaults
+ * to the real timer.
  */
 export function runWithDeadline<TValue>(
   step: WatcherErrorKind,
   fn: () => Promise<TValue>,
   timeoutMs: number,
+  scheduleDeadline: ScheduleDeadline = scheduleOnTimer,
 ): Promise<TValue> {
   return new Promise<TValue>((resolve, reject) => {
     let settled = false;
-    const timer = setTimeout(() => {
+    const cancelDeadline = scheduleDeadline(() => {
       if (settled) {
         return;
       }
@@ -65,7 +77,7 @@ export function runWithDeadline<TValue>(
           return;
         }
         settled = true;
-        clearTimeout(timer);
+        cancelDeadline();
         resolve(value);
       },
       (error: unknown) => {
@@ -73,7 +85,7 @@ export function runWithDeadline<TValue>(
           return;
         }
         settled = true;
-        clearTimeout(timer);
+        cancelDeadline();
         reject(error instanceof Error ? error : new Error(String(error)));
       },
     );
@@ -95,6 +107,7 @@ export async function reportTimeout(
   emit: (text: string) => Promise<void>,
   error: WatcherTimeoutError,
   timeoutMs: number | undefined,
+  scheduleDeadline?: ScheduleDeadline,
 ): Promise<void> {
   const text = `--- WATCHER ERROR --- kind=timeout message=${error.message}\n`;
   try {
@@ -104,7 +117,7 @@ export async function reportTimeout(
       // Bound the report's own emit against the same deadline (it is itself an
       // emit). The `kind=timeout` classification above is a literal in the
       // output line, not a step kind.
-      await runWithDeadline('emit', () => emit(text), timeoutMs);
+      await runWithDeadline('emit', () => emit(text), timeoutMs, scheduleDeadline);
     }
   } catch {
     // Swallow — fail-loud is carried by the re-thrown error / non-zero exit.
@@ -159,10 +172,16 @@ export async function emitWatcherExit(
   emit: (text: string) => Promise<void>,
   reason: WatcherExitReason,
   emittedCount: number,
+  scheduleDeadline?: ScheduleDeadline,
 ): Promise<void> {
   const text = watcherExitLine(reason, emittedCount);
   try {
-    await runWithDeadline('emit', () => emit(text), WATCHER_EXIT_EMIT_DEADLINE_MS);
+    await runWithDeadline(
+      'emit',
+      () => emit(text),
+      WATCHER_EXIT_EMIT_DEADLINE_MS,
+      scheduleDeadline,
+    );
   } catch {
     // Swallow — the exit itself is the signal; a failed farewell must not
     // convert an orderly exit into a crash.

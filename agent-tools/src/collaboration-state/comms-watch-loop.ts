@@ -56,19 +56,19 @@ export async function watchCommsLoop(input: WatchCommsLoopInput): Promise<void> 
   try {
     for (;;) {
       if (await supervisorIsGone(input.supervisorAlive)) {
-        await emitWatcherExit(input.emit, 'supervisor-gone', state.emitted);
+        await emitWatcherExit(input.emit, 'supervisor-gone', state.emitted, input.scheduleDeadline);
         return;
       }
       const continued = await runOneIteration(input, state);
       if (!continued) {
-        await emitWatcherExit(input.emit, 'fatal-step', state.emitted);
+        await emitWatcherExit(input.emit, 'fatal-step', state.emitted, input.scheduleDeadline);
         return;
       }
     }
   } catch (error) {
     if (error instanceof WatcherTimeoutError) {
       state.lastErrorAt = new Date().toISOString();
-      await reportTimeout(input.emit, error, input.stepTimeoutMs);
+      await reportTimeout(input.emit, error, input.stepTimeoutMs, input.scheduleDeadline);
     }
     // Re-throw so the failure propagates to a non-zero process exit: a
     // timed-out step is fatal and must be visible to the supervisor.
