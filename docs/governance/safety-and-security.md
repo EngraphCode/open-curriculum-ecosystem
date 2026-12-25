@@ -49,10 +49,14 @@ The repo is scanned with `gitleaks` by the commit hook (what is staged, each
 file shown by git as text), by the push hook and in CI. An example in tracked docs holds a placeholder that does not
 look like a token, such as `your_oak_api_key_here`, and a test builds a token-like
 value when it runs. Broad allowlisting is not permitted. An exception that must
-remain is an entry of `.gitleaks.toml`, held as narrowly as it can be, by the rule,
-the path or the exact line it is for, or, for one finding in history that was read
-and is no secret, its exact fingerprint in `.gitleaksignore`. No comment in a file
-leaves its line out of the scan.
+remain, beyond what a rule itself states in `.rules.gitleaks.toml`, is an entry of
+`.gitleaks.toml`, held as narrowly as it can be, by the rule, the path or the exact
+line it is for, or, for one finding in history that was read and is no secret, its
+exact fingerprint in `.gitleaksignore`. No comment in a file
+leaves its line out of the scan. The rules are gitleaks's own, held in
+`.rules.gitleaks.toml`:
+[ADR-111](../architecture/architectural-decisions/111-secret-scanning-quality-gate.md#upgrading-gitleaks)
+says how they are upgraded.
 
 The scans of commits refuse a merge of three or more parents, and name it. Merge the
 branches one at a time.

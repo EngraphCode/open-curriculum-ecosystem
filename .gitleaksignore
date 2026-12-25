@@ -9,3 +9,6 @@
 
 # A run of the alphabet.
 2e35a7c1960ca71e571c5d4624b9bd91b7c8230d:agent-tools/src/validators/operator-profile/operator-profile-frontmatter.unit.test.ts:aws-access-token:123
+
+# The public OpenAI challenge token of .gitleaks.toml, in an earlier form of its entry.
+c6f9531bfe0e393164d8f5613e7bf54140988856:.gitleaks.toml:generic-api-key:111

@@ -12,7 +12,7 @@ If you find a security issue:
 - Real credentials are only allowed in untracked local files (`.env` and `.env.local`).
 - `.env.example` and other tracked files must contain placeholders only.
 - `.env` and `.env.local` must never be committed to git.
-- Every exception to secret scanning is in `.gitleaks.toml` or `.gitleaksignore`, explicit and justified. No comment in a file makes one.
+- Every exception to secret scanning, beyond what a rule itself states in `.rules.gitleaks.toml`, is in `.gitleaks.toml` or `.gitleaksignore`, explicit and justified. No comment in a file makes one.
 
 ## Secret Scanning in Repo Hygiene
 

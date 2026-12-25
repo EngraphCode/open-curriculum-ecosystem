@@ -87,6 +87,10 @@ jobs:
       - name: Install pinned gitleaks
         run: |
           version=8.30.0
+          if ! grep -qxF "# gitleaks ${version}" .rules.gitleaks.toml; then
+            echo "::error file=.rules.gitleaks.toml::The rules in .rules.gitleaks.toml are not those of gitleaks ${version}, which CI installs. Copy the rules of that version again, as ADR-111 says."
+            exit 1
+          fi
           asset="gitleaks_${version}_linux_x64.tar.gz"
           # SHA-256 of the v8.30.0 linux_x64 asset, pinned inline so integrity is
           # not verified against the same channel the bytes came from. gitleaks is
