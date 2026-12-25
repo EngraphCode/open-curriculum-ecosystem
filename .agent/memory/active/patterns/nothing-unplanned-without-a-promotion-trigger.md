@@ -87,8 +87,9 @@ For any item that lacks a trigger, pause and ask:
    planned — it's a speculation. Consider rejecting it with a written
    rationale rather than parking it.
 2. **Is the trigger just unknown?** If so, name the uncertainty — "no
-   trigger identified; re-evaluate if problem X recurs" — and track
-   the plan under an explicit watch status.
+   trigger identified; re-evaluate when Y is known" — and track
+   the plan under an explicit watch status. A plan that fixes a
+   problem does not wait for the problem to happen again.
 3. **Is the trigger actually known but vague?** Sharpen it until a
    future session can check it without interpretation.
 
