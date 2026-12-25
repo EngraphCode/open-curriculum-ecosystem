@@ -20,13 +20,12 @@ and what works or doesn't. Update it continuously as you work.
 
 ## When to Look in the Notes
 
-Do not read the notes at the start of a session (the human engineer, 2026-12-25). Search these two
-files, for the tool, file or message in question, when something surprises you, and before you try
-again what went wrong before:
+Do not read `.agent/memory/active/field-notes.md`, the recent session log, at the start of a session
+(the human engineer, 2026-12-25). Search it for the tool, file or message in question when something
+surprises you, and before you try again what went wrong before.
 
-1. **`.agent/memory/active/distilled.md`** — refined cross-session
-   lessons that wait for a permanent home.
-2. **`.agent/memory/active/field-notes.md`** — the recent session log.
+`.agent/memory/active/distilled.md` holds refined cross-session lessons that wait for a permanent
+home. `start-right`, step 3, says when to read it.
 
 A lesson that every session needs is therefore not safe here: `graduate` moves it to the text that is
 open when it matters.

@@ -111,8 +111,8 @@ a commit there.
 
 ## Knowledge-Loop Surfaces
 
-Write field notes as you work. Do not read them, or `distilled.md`, at the start: search both as the
-core's step 3 says. Before engaging with the work, scan:
+Write field notes as you work, and treat them and `distilled.md` as the core's step 3 says. Before
+engaging with the work, scan:
 
 - `.agent/memory/active/patterns/` — reusable patterns (the index README lists them)
 - Your own platform's per-user memory and session logs. Scan the

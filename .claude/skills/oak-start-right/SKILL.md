@@ -135,15 +135,15 @@ per-file editing operation or one plain command per shell call, never a compound
 1. @.agent/directives/AGENT.md
 2. @.agent/directives/principles.md
 
-Open each page below in full at its moment, before you act, and again after a compaction:
+Open each page below whole at its moment, before you act, and again after a compaction:
 
 - `tdd-as-design.md` and `testing-strategy.md`, in `.agent/directives/`: before you change what code
   does, or write, change, move, delete or judge a test.
-- `RULES_INDEX.md`, the list of rules and what calls for each: before a kind of act new to this
+- `RULES_INDEX.md`, the rules and what calls for each: before a kind of act new to this
   session.
 - `orientation.md`, beside those two: when you decide where a text belongs, or two pages disagree.
 
-**On Codex, or any platform that loads no rules itself,** read `RULES_INDEX.md` now, and the rules as
+**On Codex, or where no rules load unasked,** read `RULES_INDEX.md` now, and the rules as
 `AGENT.md` says.
 
 ### 2. ADRs for the workstream
@@ -153,8 +153,9 @@ ADR-029, ADR-030 and ADR-031.
 
 ### 3. Knowledge-loop surfaces (active memory)
 
-- **Write field notes as you work,** by the skill `field-notes`. Read neither them nor
-  `distilled.md` at the start: search both when something surprises you, or went wrong before.
+- **Write field notes as you work,** by the skill `field-notes`. Do not read them at the start:
+  search them when something surprises you or went wrong before.
+- `.agent/memory/active/distilled.md`: search it then too.
 - `.agent/memory/active/patterns/README.md`, the pattern index, when you design a tripwire
 - Your own platform's per-user memory and session logs, where it keeps any
   (`per-user-memory-is-a-buffer` gives the paths; on Codex also `~/.codex/history.jsonl`).
@@ -167,12 +168,12 @@ If this machine has `${PRACTICE_HOME:-$HOME/.practice}/profile/`, pull, check an
 In `.agent/memory/operational/`:
 
 1. `repo-continuity.md`: when nobody gave you the work, you take up a thread, or you must say where
-   the work stands
+   work stands
 2. `threads/README.md`: when you take up, start or end a thread, or write in its record
 3. `threads/<slug>.next-session.md`: always, for any thread the session will touch
 
-Then always, in `.agent/state/collaboration/`: `active-claims.json`, `shared-comms-log.md`, and those of
-`conversations/*.json` and `escalations/*.json` that are open for your thread or area.
+Then always, in `.agent/state/collaboration/`: `active-claims.json`, `shared-comms-log.md`, and what
+is open for your thread or area in `conversations/*.json` and `escalations/*.json`.
 
 **Write nothing to Oak's repositories** until the human engineer lifts that ban: work goes to the
 Engraph fork.
