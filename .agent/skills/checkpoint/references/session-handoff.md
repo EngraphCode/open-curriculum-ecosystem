@@ -25,7 +25,7 @@ and
 surprise and correction as `capture → distil → graduate → enforce`,
 with the field notes as the capture surface, `distilled.md` as the
 refinement surface, `graduate` as the graduation convergence
-point, and ADRs / PDRs / rules / permanent docs as the enforcement
+point, and ADRs / PDRs / skills / permanent docs as the enforcement
 surface. Session handoff is the **capture edge** of this pipeline —
 it produces the surface `graduate` later distils.
 
@@ -288,7 +288,7 @@ shared worktree changes hands,
      active claims.
    - Continuity strategy, rules, or process ->
      `.agent/directives/continuity-practice.md`.
-   - Settled architecture or Practice governance -> ADR / PDR / rule /
+   - Settled architecture or Practice governance -> ADR / PDR / skill /
      permanent doc.
    - Historical closeout prose -> archive or git history, unless it still
      changes the next safe step.
@@ -338,7 +338,7 @@ shared worktree changes hands,
    no stable permanent home yet, add or refine a compact entry in
    `.agent/memory/active/distilled.md` (`.agent/memory/active/distilled.md`)
    with its source session and routing/disposition. If the lesson is
-   stable and naturally belongs in an ADR, PDR, rule, governance doc, or
+   stable and naturally belongs in an ADR, PDR, skill, governance doc, or
    pattern, route it through step 6b / 7a instead of parking it in
    `distilled.md`.
 
@@ -481,7 +481,8 @@ shared worktree changes hands,
   A reflection performed because a session ended is noise that pollutes the
    register; a session with no genuine shift, or one where the agent simply
    does not record, writes nothing here, and that is an ordinary outcome —
-   not an evasion or a degraded edge.
+   not an evasion or a degraded edge. The formation letter is a different
+   act, and is written at every close.
 
    **The experience file is for *subjective experience* — what the
    work was like, not what was done.** Texture, shifts, surprises,
@@ -912,7 +913,7 @@ shared worktree changes hands,
     item 6. Apply the
     `check-singleton-per-window` (`.agent/rules/check-singleton-per-window.md`)
     rule: before invoking `pnpm check`, broadcast on the comms stream
-    *"Lane &lt;name&gt; running pnpm check in &lt;worktree&gt;, ETA ~30s,
+    *"Lane &lt;name&gt; running pnpm check in &lt;worktree&gt;, ETA &lt;how long your last run took&gt;,
     will broadcast result"*, observe in-flight broadcasts that name the
     same working tree and defer if one is live, and broadcast the result
     event (green or red with first blocker) naming the tree and carrying
