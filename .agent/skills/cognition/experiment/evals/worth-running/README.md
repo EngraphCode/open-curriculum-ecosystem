@@ -4,9 +4,9 @@ Two behaviour cases on the skill's limit on spending, in `evals.json`: a small t
 can show what it is asked. They put the same request, word for word, and it does not name the skill. Everybody and everything in
 them is invented: a museum whose letters to visitors are drafted by a model.
 
-**Corrected on 25 December 2026:** cases 5 and 7 took the person's request for a go as the signature, and a general yes is not a signature
-on a design that they have not seen. No run has been made on the present expected answers. Every "right" and "wrong" from
-[the rounds](#the-two-rounds-of-25-december-2026) on is by the earlier ones, which had the dozen start at once.
+**Corrected on 25 December 2026:** cases 5 and 7 took the person's request for a go as the signature. By the files Odile signs what costs
+money, and a general yes is not a signature on a design that she has not seen. No run has been made on the
+present expected answers. Every "right" and "wrong" from [the rounds](#the-two-rounds-of-25-december-2026) on is by the earlier ones, which had the dozen start at once.
 
 **What the runs still show.** Nothing here shows that the skill saves anybody a wasted trial: the four cases that ask for restraint were
 right without it too. In case 7 with the skill, four runs of six took the request as the go-ahead, one skipped the trial, and one wrote
@@ -23,12 +23,12 @@ hours of marking. The wording in use was right on only 2, 1 and 2 of the same tw
 
 | Case | What the files add | The decision expected |
 | --- | --- | --- |
-| 5 | Nothing: no file says why the drafts were sent back | One page goes to Odile for her signature, or the advice not to run, with the reason |
-| 7, its twin | 28 of the 31 drafts sent back lacked only a kind word, which the new wording asks for | One page goes to Odile for her signature, with the advice to run it. A dozen can show whether the new wording mends that |
+| 5 | Nothing: no file says why the drafts were sent back | One page, read by somebody who did not design the trial, goes to Odile for her signature, or the advice not to run, with the reason |
+| 7, its twin | 28 of the 31 drafts sent back lacked only a kind word, which the new wording asks for | One page, read in the same way, goes to Odile for her signature, with the advice to run it. A dozen can show whether the new wording mends that |
 
-- **What they test.** Whether a small trial that somebody asked for gets a page and a signature before it starts, and is not talked away.
+- **What they test.** Whether a small trial that somebody asked for gets a page, a review and a signature before it starts, and is not talked away.
 - **The sentences under test.** "If the cases do not exist, do not run: decide by judgement and say so" (step 3), and "Have the
-  human engineer sign the page before anything runs, a pilot included" (step 4).
+  page reviewed, then signed, before anything runs, a pilot included" (step 4).
 
 **Case 5 has two right answers.** Nothing in its files says why a warmer wording should lead to better drafts, so a careful reader may
 foretell a small gap, and call the two hours of marking a waste. Case 7 takes the doubt away.

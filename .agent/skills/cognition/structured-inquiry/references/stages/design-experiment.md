@@ -131,7 +131,7 @@ Before declaring the design ready:
 - check whether the planned analysis recovers known effects under realistic simulations;
 - seek independent audit for consequential, novel, adaptive, regulated, or difficult-to-reverse experiments.
 
-Keep epistemic `status` separate from `lifecycle_state`. Mark lifecycle `ready-to-run` only when status is `validated`, or `provisional` with explicit non-blocking gaps and rationale, and required approvals, the signature that step 4 of the `experiment` skill asks for, instruments, data contracts, analysis code, stopping rules, and operational ownership exist. Readiness never validates the substantive claim. Otherwise retain lifecycle `draft` or `blocked` and use the honest epistemic status; a `declined` or `superseded` plan takes lifecycle `completed`, `cancelled` or `closed`, and a `reopened` one takes `draft`.
+Keep epistemic `status` separate from `lifecycle_state`. Mark lifecycle `ready-to-run` only when status is `validated`, or `provisional` with explicit non-blocking gaps and rationale, and required approvals, the review and signature that step 4 of the `experiment` skill asks for, instruments, data contracts, analysis code, stopping rules, and operational ownership exist. Readiness never validates the substantive claim. Otherwise retain lifecycle `draft` or `blocked` and use the honest epistemic status; a `declined` or `superseded` plan takes lifecycle `completed`, `cancelled` or `closed`, and a `reopened` one takes `draft`.
 
 ## Analyse and interpret
 
