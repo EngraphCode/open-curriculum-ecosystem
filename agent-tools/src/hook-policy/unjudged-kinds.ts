@@ -9,8 +9,8 @@ import { BLOCKED_PATTERN_MATCH_KINDS } from './match-kinds.js';
 
 /**
  * What a guard says when its checkout's policy is newer than its build: the
- * kinds of entry that this build does not know, told once for each build and
- * set of kinds. It never refuses a command and never fails.
+ * kinds of entry that this build does not know, told once to each session for
+ * each build and set of kinds. It never refuses a command and never fails.
  *
  * @packageDocumentation
  */
@@ -19,6 +19,7 @@ const EntriesSchema = z.object({
   hooks: z.object({ preToolUse: z.object({ blocked_patterns: z.array(z.unknown()) }) }),
 });
 const KindSchema = z.object({ match: z.string() });
+const SessionSchema = z.object({ session_id: z.string().min(1) });
 const KNOWN: ReadonlySet<string> = new Set(BLOCKED_PATTERN_MATCH_KINDS);
 
 /** The kinds in the policy, as its file is written, that this build does not know; sorted, each once. */
@@ -57,18 +58,23 @@ function attempt<T>(act: () => T): T | undefined {
   }
 }
 
-/** Whether these kinds are still to be told for this build, kept in the marker as told from now on. */
-export type TellOnce = (kinds: readonly string[]) => boolean;
+/** Whether these kinds are still to be told to a session, which is kept as told from now on. */
+export type TellOnce = (kinds: readonly string[], session: string | undefined) => boolean;
 
-/** Tell once over a marker; where it cannot be kept, the kinds are told again. */
+/** What the marker holds: the sessions told of these kinds by this build. */
+const ToldSchema = z.object({ about: z.string(), sessions: z.array(z.string()) });
+
+/** Tell each session once over a marker, which starts afresh for another build or set of kinds. */
 export function tellOnceOver({ build, read, write }: Marker): TellOnce {
-  return (kinds) => {
-    const told = JSON.stringify([attempt(build), ...kinds]);
-    if (attempt(read) === told) {
-      return false;
+  return (kinds, session) => {
+    const about = [attempt(build), ...kinds].join(' ');
+    const kept = attempt(() => ToldSchema.parse(JSON.parse(read() ?? '')));
+    const sessions = kept?.about === about ? kept.sessions : [];
+    if (session === undefined || sessions.includes(session)) {
+      return session === undefined;
     }
     attempt(() => {
-      write(told);
+      write(JSON.stringify({ about, sessions: [...sessions, session] }));
     });
     return true;
   };
@@ -77,7 +83,7 @@ export function tellOnceOver({ build, read, write }: Marker): TellOnce {
 /** The marker, from the top of the checkout: beside the guard's own log, in a folder that git ignores. */
 const MARKER = '.claude/logs/guard-unjudged-kinds.json';
 
-/** Tell once for each build of this module, with the marker in the checkout on disk. */
+/** Tell each session once for each build of this module, with the marker in the checkout on disk. */
 export function diskTellOnce(checkout: string): TellOnce {
   const path = join(checkout, MARKER);
   return tellOnceOver({
@@ -92,6 +98,8 @@ export function diskTellOnce(checkout: string): TellOnce {
 
 /** What a request tells of the policy it is judged by. */
 interface Request {
+  /** The hook's input, which names the session. */
+  readonly hookInput: unknown;
   /** The entries given with the request; where there are any, the policy file is not read. */
   readonly bashPatterns: unknown;
   readonly getSnapshot: () => Promise<{ readonly unjudgedKinds: readonly string[] }>;
@@ -101,14 +109,15 @@ interface Request {
 /** A decision; a pass carries the note on the kinds that this build does not know, where they are still to be told. */
 export async function notingUnjudgedKinds(
   decision: PolicyDecision,
-  { bashPatterns, getSnapshot, tellOnce }: Request,
+  { hookInput, bashPatterns, getSnapshot, tellOnce }: Request,
   checkout: string,
 ): Promise<PolicyDecision> {
   if (decision.kind !== 'allow' || bashPatterns !== undefined) {
     return decision;
   }
   const { unjudgedKinds } = await getSnapshot();
-  if (unjudgedKinds.length === 0 || !tellOnce(unjudgedKinds)) {
+  const session = SessionSchema.safeParse(hookInput).data?.session_id;
+  if (unjudgedKinds.length === 0 || !tellOnce(unjudgedKinds, session)) {
     return decision;
   }
   const note = unjudgedKindsNote(unjudgedKinds, checkout);

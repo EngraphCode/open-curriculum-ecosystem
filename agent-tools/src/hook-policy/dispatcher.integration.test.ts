@@ -90,8 +90,8 @@ function countingLoadSnapshot(): {
   };
 }
 
-/** What is decided under a policy with a kind that this build does not know. */
-const decideWithNewerKind = async (command: string, isFirst: boolean) => {
+/** What is decided under a policy with a kind that this build does not know; the session `new` is still to be told. */
+const decideWithNewerKind = async (command: string, session: string) => {
   const renderer = countingRender();
   const policyText = JSON.stringify({
     hooks: {
@@ -101,11 +101,11 @@ const decideWithNewerKind = async (command: string, isFirst: boolean) => {
     },
   });
   const result = await dispatchPreToolUse(claudePolicyRoutes, renderer.render, {
-    stdin: stdinFromJson({ tool_input: { command } }),
+    stdin: stdinFromJson({ session_id: session, tool_input: { command } }),
     stdout: collector(),
     stderr: collector(),
     loadSnapshot: (url) => loadPolicySnapshot(url, () => Promise.resolve(policyText)),
-    tellOnce: () => isFirst,
+    tellOnce: (_, id) => id === 'new',
   });
   expect(result).toStrictEqual({ exitCode: 0 });
   return renderer.rendered;
@@ -266,19 +266,19 @@ describe('dispatchPreToolUse', () => {
   });
 
   describe('with a kind in the policy that this build does not know', () => {
-    it('passes a command with a note the first time, and without one after it', async () => {
+    it('passes a command with a note for a session still to be told, and without one for another', async () => {
       const note: unknown = expect.stringContaining('newer-kind');
 
-      expect(await decideWithNewerKind('pnpm agent-tools:build', true)).toStrictEqual([
+      expect(await decideWithNewerKind('pnpm agent-tools:build', 'new')).toStrictEqual([
         { kind: 'allow', note },
       ]);
-      expect(await decideWithNewerKind('pnpm agent-tools:build', false)).toStrictEqual([
+      expect(await decideWithNewerKind('pnpm agent-tools:build', 'told')).toStrictEqual([
         { kind: 'allow' },
       ]);
     });
 
     it('judges the command by the other entries', async () => {
-      expect(await decideWithNewerKind('git stash drop', true)).toMatchObject([
+      expect(await decideWithNewerKind('git stash drop', 'new')).toMatchObject([
         { kind: 'deny-bash-pattern' },
       ]);
     });

@@ -25,10 +25,11 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * repository: refused there, passed anywhere else, and passed with a note once the list is malformed.
  *
  * And it asks about a commit and a push in a repository made with real git, whose hooks are not
- * installed: both refused; the commit passed with a note once a file of the install is staged, or
+ * installed: both refused, the commit behind `lockf` too; the commit passed with a note once a file of the install is staged, or
  * is staged under another name; and both passed once the hooks are there.
  *
- * With a kind in the made checkout's policy that the build does not know, a pass carries one note, once;
+ * With a kind in the made checkout's policy that the build does not know, a pass carries one note, once
+ * for each session, and each time where no session is named;
  * where the marker cannot be written, commands pass and are refused as before.
  */
 
@@ -130,18 +131,19 @@ const unhooked = join(made, 'unhooked');
 const git = (...args: readonly string[]): void => {
   execFileSync('git', ['-C', unhooked, ...args], { env: hermeticGitEnv(made), stdio: 'ignore' });
 };
-const inUnhooked = (text: string): string =>
-  JSON.stringify({ ...command(`git -C unhooked ${text}`), cwd: made });
+const inUnhooked = (text: string, before = ''): string =>
+  JSON.stringify({ ...command(`${before}git -C unhooked ${text}`), cwd: made });
+const LOCKED_COMMIT = inUnhooked('commit -m x', 'lockf -k a.lock ');
 mkdirSync(join(unhooked, '.husky/_'), { recursive: true });
 git('init');
 git('config', 'core.hooksPath', '.husky/_');
 for (const hook of ['pre-commit', 'pre-push']) {
   writeFileSync(join(unhooked, '.husky', hook), '');
 }
-for (const text of ['commit -m x', 'push']) {
-  const { stdout } = await ask(inUnhooked(text));
+for (const text of [inUnhooked('commit -m x'), LOCKED_COMMIT, inUnhooked('push')]) {
+  const { stdout } = await ask(text);
   if (!stdout.includes('hooks-cannot-run') || !stdout.includes('unhooked')) {
-    fail(`pre-tool-use-dispatch smoke expected a refusal of an unhooked ${text}, got:\n${stdout}`);
+    fail(`pre-tool-use-dispatch smoke expected an unhooked refusal of ${text}, got:\n${stdout}`);
   }
 }
 /** Ask about a commit of what is staged, a mend of the install: a pass with a note. */
@@ -162,6 +164,7 @@ for (const hook of ['pre-commit', 'pre-push']) {
   writeFileSync(join(unhooked, '.husky/_', hook), '');
 }
 await expectPass('a commit with its hooks installed', inUnhooked('commit -m x'));
+await expectPass('a commit behind lockf with its hooks installed', LOCKED_COMMIT);
 await expectPass('a push with its hooks installed', inUnhooked('push'));
 
 const policyPath = join(made, '.agent/hooks/policy.json');
@@ -170,22 +173,27 @@ writeFileSync(
   policyPath,
   readFileSync(policyPath, 'utf8').replace('"blocked_patterns": [', () => NEWER),
 );
-const BUILD = inMade('pnpm agent-tools:build');
+const build = (session?: string): string =>
+  JSON.stringify({ ...command('pnpm agent-tools:build'), cwd: made, session_id: session });
 
 /** Ask about the build that ends the state: a pass with the note on the newer kind. */
-async function expectToldOfNewerKind(): Promise<void> {
-  const { stdout } = await ask(BUILD, made);
+async function expectToldOfNewerKind(session?: string): Promise<void> {
+  const { stdout } = await ask(build(session), made);
   if (!stdout.includes('newer-kind') || stdout.includes('permissionDecision')) {
     fail(`pre-tool-use-dispatch smoke expected a pass that names the kind, got:\n${stdout}`);
   }
 }
+await expectToldOfNewerKind('one');
+await expectToldOfNewerKind('two');
 await expectToldOfNewerKind();
-await expectPass('the build, once the newer kind is told', BUILD, made);
+for (const session of ['one', 'two']) {
+  await expectPass(`the build, once session ${session} is told`, build(session), made);
+}
 rmSync(join(made, '.claude'), { recursive: true });
 writeFileSync(join(made, '.claude'), 'no folder');
-await expectToldOfNewerKind();
+await expectToldOfNewerKind('one');
 const judged = await ask(inMade('git stash drop'), made);
 if (!judged.stdout.includes('"permissionDecision":"deny"')) {
   fail(`pre-tool-use-dispatch smoke expected the other entries to refuse, got:\n${judged.stdout}`);
 }
-process.stdout.write('pre-tool-use-dispatch smoke OK: sixteen passes and ten refusals, exit 0\n');
+process.stdout.write('pre-tool-use-dispatch smoke OK: twenty passes and eleven refusals, exit 0\n');
