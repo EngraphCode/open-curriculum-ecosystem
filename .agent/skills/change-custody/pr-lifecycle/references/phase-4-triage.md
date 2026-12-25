@@ -102,7 +102,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when decidi
      the owner, 2026-10-24: the check makes the seat think, and costs no
      comment, no further push and never the owner's word), and the reviewer
      blocks read the same items as observations.
-  3. **ANYTHING ELSE → ticket + tell your Coordinator + CLOSE the comment.**
+  3. **ANYTHING ELSE → ticket (on the Engraph fork, a dated row) + CLOSE the comment.**
      Correct-but-elsewhere, correct-but-disproportionate, out-of-story
      hardening, adjacent design questions: raise a pointer ticket (never a
      spec), which tells your Coordinator (the reading above), reply with the
@@ -211,7 +211,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this when decidi
 select(.conclusion=="failure")'`), never from the `--log-failed` tail — an
   `if: always()` advisory step that runs last can misattribute the real
   failure (observed 2026-06-24: the tail blamed a drift check; the failure
-  was format-check).
+  was format-check). Then read that step's own log for the cause.
 
 **State the invariant, not an enumeration.** A recipe that lists cases invites a sampling
 reviewer to list the rest, one a round: state the invariant and its check, and name the writes

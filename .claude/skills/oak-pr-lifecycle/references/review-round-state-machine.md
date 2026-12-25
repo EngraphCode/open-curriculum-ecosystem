@@ -644,13 +644,14 @@ create` on such a branch exits non-zero with "a pull request for branch …
    text, gh 2.97.0; a script that keeps the output and drops the exit status
    reads that address as a new pull request), and closes
    its predecessor with a pointer once it is open. The ruling's grounds,
-   owner verbatim: "policy on PR reviews is that a codex or copilot or
+   for a vendor that is not available, owner verbatim: "policy on PR reviews is that a codex or copilot or
    external claude review is desirable, and more vendors is better because
    that means more perspectives and more approaches, but sometimes those
    options are not available, and development still needs to happen. Note
    that you can always have a subagent perform any kind of review,
    including adversarial, and post findings both back to the calling agent
-   and to the PR." A reviewer asked for a round whose request ended with no review of the
+   and to the PR." When to ask a vendor at all is in
+   [phase 2](phase-2-description.md). A reviewer asked for a round whose request ended with no review of the
    tip reads SETTLED-NO-REVIEW, which the tool refuses by name; that
    verdict has one exit, a round asked again and answered. The expected set's SOURCE is the
    pull request itself (`expected-reviewers.ts`): the bots and people a

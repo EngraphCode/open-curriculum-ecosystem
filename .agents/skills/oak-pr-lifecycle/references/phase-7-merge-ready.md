@@ -53,8 +53,8 @@ future audit; post it as a PR comment first (worked instance 2026-08-07:
 a grant was withheld until the in-session code-expert adjudication was
 posted, then fired within the minute — fully auditable). Then:
 
-- **A clean and green pull request merges by the door; the merge is never at the owner's
-  word.** The owner's words: "Merge has never and will never be at my word, if it is clean and
+- **A clean and green pull request of class A or B merges by the door; the merge is never at
+  the owner's word.** The owner's words: "Merge has never and will never be at my word, if it is clean and
   green it gets merged". The owner's word decides content, never the merge moment; a seat that
   writes "merge at the owner's word" in a plan, a thread record or a report has invented a
   gate. A pull request the owner names as his alone to merge is a special case by his own
@@ -439,12 +439,12 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     in-progress slot free and the next lane starts beside it (the Director's
     ruling of 2026-10-02 under the owner's delegation). A guard encodes a reading of a rule and is re-read
     against the current ruling before a seat waits on it.
-  - **The owner lands small green pull requests by hand, in changed-file
-    order** (owner, 2026-09-26: "I can make judgements that allow me to merge
-    small PRs many, many times faster than Practice agents"). Never hold a
-    small green PR for the owner; keep a ready list with links, ordered by
-    changed-file count, and while the owner is landing hold every sync push
-    until the owner says done. The owner weighed the breakage the same day,
+  - **When the owner says that he is landing small green pull requests by
+    hand, they go in changed-file order** (owner, 2026-09-26: "I can make judgements that allow me to merge
+    small PRs many, many times faster than Practice agents"). At any
+    other time, never hold a small green PR for the owner. While the owner is
+    landing, merge none yourself: keep a ready list with links, ordered by
+    changed-file count, and hold every sync push until the owner says done. The owner weighed the breakage the same day,
     to the Director: "I recognise my rapid merging may have caused issues, but
     I still think that identifying and fixing them will take much, much less
     effort than would have been required to merge those PRs". What a hand

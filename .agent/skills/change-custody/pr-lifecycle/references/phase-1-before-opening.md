@@ -43,8 +43,8 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    `pnpm agent-tools merge-bot push --branch <name>` and never a plain
    `git push`; where the checkout has no bot configured, the operator's own
    credential. The pre-push gate chain runs once per push invocation, so
-   batch a branch's cures into one push rather than paying the ~3-minute
-   suite once per cure.
+   batch a branch's cures into one push rather than paying for the
+   full check once per cure.
 3. **Worktree PRs**: a worktree's branch should have carried a draft PR from
    its first push that carries a commit (`worktree-hygiene` §1); this skill takes it to ready.
 4. **Scope the PR for review, not for tidiness**: an artefact that invites
