@@ -41,7 +41,7 @@ Before understanding how the pieces interact, it helps to know where they are.
 | [`.agent/rules/`](../../.agent/rules/)                                                   | Individual canonical rules, referenced by platform adapters       | Agents (always-applied)        |
 | [`.agent/practice-core/`](../../.agent/practice-core/)                                   | Portable blueprint: the Practice's DNA that travels between repos | Agents + Practice maintainers  |
 | [`.agent/plans/`](../../.agent/plans/)                                                   | Executable work plans with lifecycle management                   | Agents (execution context)     |
-| [`.agent/memory/`](../../.agent/memory/)                                                 | Session learning: field notes, distilled patterns, code patterns  | Agents (institutional memory)  |
+| [`.agent/memory/`](../../.agent/memory/)                                                 | Session learning: field notes, code patterns                      | Agents (institutional memory)  |
 | [`.agent/experience/`](../../.agent/experience/)                                         | Qualitative records of what work was like                         | Both (reflective learning)     |
 | [`.agent/sub-agents/`](../../.agent/sub-agents/)                                         | Specialist reviewer definitions                                   | Agents (review infrastructure) |
 | [`docs/architecture/architectural-decisions/`](../architecture/architectural-decisions/) | ADRs — the architectural source of truth                          | Both (permanent decisions)     |
@@ -148,20 +148,18 @@ through the same gates. History is never rewritten to hide it.
 
 The system improves over time through the [Knowledge Loop](../../.agent/practice-core/practice.md#the-knowledge-loop) — a progression from raw observation to settled governance.
 
-**Capture** → **Refine** → **Graduate** → **Enforce** → **Work** → repeat.
+**Capture** → **Graduate** → **Enforce** → **Work** → repeat.
 
-Each stage serves a broader audience: the field notes serve the current session,
-distilled learnings serve future agents, permanent docs (ADRs, governance,
-READMEs) serve everyone. Session handoff may conserve a sharp cross-session
-lesson directly in `distilled.md`; [`/oak-graduate`](../../.agent/skills/knowledge/graduate/SKILL-CANONICAL.md)
-remains the deeper graduation pass where the intra-repo loop, inter-repo
+Each stage serves a broader audience: the field notes serve the work that wrote them,
+and permanent docs (ADRs, governance, READMEs) serve everyone.
+[`/oak-graduate`](../../.agent/skills/knowledge/graduate/SKILL-CANONICAL.md)
+is the deeper graduation pass where the intra-repo loop, inter-repo
 integration, and fitness regulation converge
 ([ADR-131 §Consolidate-Docs](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md)).
 
 **Fitness functions** prevent unbounded growth at every stage. The field notes
-trigger distillation at their frontmatter threshold. Distilled carries its own
-fitness frontmatter because its useful size changes as recent lessons ripen or
-graduate. Permanent docs carry YAML frontmatter thresholds (ADR-144):
+trigger a graduation pass at their frontmatter threshold. Permanent docs carry
+YAML frontmatter thresholds (ADR-144):
 `fitness_line_target` (soft), `fitness_line_limit` (hard),
 `fitness_char_limit` (hard), and `fitness_line_length` (hard), with a
 `split_strategy` to describe what happens when a ceiling is exceeded. Without
@@ -176,7 +174,6 @@ Different mechanisms serve different time horizons:
 | Mechanism                                                 | Time horizon    | Purpose                                             |
 | --------------------------------------------------------- | --------------- | --------------------------------------------------- |
 | [Field notes](../../.agent/memory/active/field-notes.md)  | Current session | Raw capture of mistakes, discoveries, corrections   |
-| [Distilled](../../.agent/memory/active/distilled.md)      | Cross-session   | Refined lessons, read when `start-right` says       |
 | [Execution plans](../../.agent/plans/)                    | Weeks to months | Phased work with acceptance criteria and evidence   |
 | [ADRs](../architecture/architectural-decisions/)          | Permanent       | Architectural decisions and their rationale         |
 | [Patterns](../../.agent/memory/active/patterns/README.md) | Permanent       | Reusable abstractions for recurring design problems |
@@ -200,7 +197,7 @@ The system degrades when:
 
 - **Gates are bypassed** — entropy enters faster than the loop can correct. The "never disable checks" rule exists specifically to prevent this.
 - **The field notes go silent** — the capture stage has degraded; learning stops.
-- **Consolidation is skipped** — distilled knowledge accumulates but never becomes permanent governance. The loop stalls at refinement.
+- **Consolidation is skipped** — lessons pile up in the field notes and never become permanent governance. The loop stalls at capture.
 - **Fitness ceilings are ignored** — documents bloat, agents exhaust context windows reading overlapping content, and the self-teaching property breaks down.
 - **Reviewers are not invoked** — architectural drift goes undetected until it compounds into structural problems.
 

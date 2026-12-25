@@ -15,8 +15,8 @@ Archived rotations sit under `archive/`; those written before 2026-12-02 are nam
 `napkin-<date>.md`.
 
 Append below. Rotate when over ~500 lines (`graduate`
-step 6): extract every behaviour-changing entry, merge into `distilled.md` or graduate to a
-permanent home, verify the home, then archive and start fresh. Rotation is the preservation
+step 6): extract every behaviour-changing entry, graduate it to a permanent home, verify the
+home, then archive and start fresh with what has no home yet. Rotation is the preservation
 step AFTER processing — never a fitness-relief move or a queue (owner correction, 2026-07-06).
 Author entries per `records-are-technical-not-emotional` §Records carry their authority
 honestly: observations get past tense, a named instance, and scope/expiry in the same

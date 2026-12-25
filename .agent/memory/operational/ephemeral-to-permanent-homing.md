@@ -4,7 +4,7 @@
 [`session-handoff`](../../skills/checkpoint/references/session-handoff.md)
 (session-scoped sweep, especially platform-specific entry points) and
 [`graduate`](../../skills/knowledge/graduate/SKILL-CANONICAL.md)
-(thread-scoped deep sweep across napkin, distilled.md, plans, platform
+(thread-scoped deep sweep across the field notes, plans, platform
 memory).
 
 This file is the canonical methodology for moving content out of ephemeral
@@ -18,8 +18,8 @@ Three classes of surface accumulate content that does not belong there:
 
 1. **Plans** — execution instructions. Nothing that must be known stands
    only in a plan: extract it before marking the plan complete.
-2. **Memory surfaces** (`field-notes.md`, `distilled.md`, platform-specific
-   memory) — staging surfaces for capture and refinement. Settled content
+2. **Memory surfaces** (`field-notes.md`, platform-specific
+   memory) — staging surfaces for capture. Settled content
    belongs in permanent docs (ADRs, governance, READMEs, TSDoc) or in
    `.agent/practice-core/` if it is portable Practice substance.
 3. **Platform-specific entry points** (`CLAUDE.md`, `AGENTS.md`,
@@ -51,7 +51,6 @@ of these:
 | System behaviour documentation                                 | READMEs in the relevant workspace                                               |
 | Technical reference (data shapes, APIs, edge cases)            | TSDoc in source files or workspace READMEs                                      |
 | Operator runbooks, deployment context, on-call material        | `docs/operations/*.md` (host-local operations docs)                             |
-| Cross-session refined rules not yet at permanent stature       | `.agent/memory/active/distilled.md` (staging only; graduates further later)     |
 | **Learned doctrine** awaiting its permanent home (settled; home not yet written) | `.agent/memory/operational/pending-graduations.md` (flow-control register — graduate into the rule/PDR/ADR/skill/role template/check/code/doc, then remove the entry; never a home for future work, proposals, or questions) |
 | **Strategic, genuinely-open** architectural / design question (lenses do not resolve it; not blocking) | `.agent/memory/operational/open-questions.md` (flow-control register — answered/withdrawn entries are removed, the answer lives in its home) |
 | **Future work** / a build to do later (including trigger-gated "do X when Y") | a plan, by the skill `plan`, or it is not done, with the reason — NOT pending-graduations, and no list of later |
@@ -62,7 +61,7 @@ of these:
 | Repo-wide canonical rules / principles                         | `.agent/directives/principles.md` or rule files at `.agent/rules/`              |
 | Always-applied agent operational rules                         | `.agent/rules/*.md` with platform adapters at `.claude/rules/`, `.agents/rules/` |
 | Subjective experience (texture, what work was like)            | `.agent/experience/<date>-<slug>.md`                                            |
-| Patterns/gotchas not yet stable enough to graduate             | `.agent/memory/active/distilled.md` (short-term staging only)                   |
+| A lesson not yet stable enough to graduate                     | It stays in `.agent/memory/active/field-notes.md`, by `graduate` step 7b        |
 | Inbound Practice exchange (incoming sender→this-repo)          | `.agent/practice-core/incoming/` (transient; integrate per PDR-007 / PDR-024 then clear) |
 | Outbound Practice exchange substance (durable, by shape)       | Routes to PDRs / `.agent/reference/` / `.agent/research/` per PDR-024 amendment 2026-04-29 (Practice Context outbound surface retired) |
 
@@ -86,8 +85,8 @@ For each piece of drift content identified by the calling workflow:
    decision? a workspace fact? an operator note? a stable preference? a
    one-off observation?).
 2. **Match** to a destination using the table above. If two destinations
-   apply, prefer the more permanent one (ADR over distilled, README over
-   napkin).
+   apply, prefer the more permanent one (ADR over README, README over
+   field notes).
 3. **Verify the destination is real**. Open the candidate destination
    file. Confirm the section exists and that the content is not already
    covered there (avoid duplication; a duplicate disposition is a strip,
@@ -139,7 +138,7 @@ analogous platform entry point:
 ## Deferral-honesty discipline
 
 Homing routinely surfaces dispositions that the owner defers (a candidate
-that is not promoted now, a content piece left in distilled.md pending
+that is not promoted now, a note left in the field notes pending
 stability). A home that has to be made is made in the same piece of work
 or is a named, sequenced step. Every deferral
 recorded by this methodology MUST satisfy
@@ -155,8 +154,8 @@ phrasings — *"budget consumed"*, *"out of scope"*, *"for later"*,
   session-scoped caller; sweeps the session's drift surfaces (especially
   platform entry points).
 - [`graduate`](../../skills/knowledge/graduate/SKILL-CANONICAL.md) —
-  thread-scoped caller; sweeps the cross-session drift surfaces (napkin,
-  distilled.md, completed plans, platform memory) at deep convergence
+  thread-scoped caller; sweeps the cross-session drift surfaces (field
+  notes, completed plans, platform memory) at deep convergence
   time.
 - [PDR-011 Continuity Surfaces and the Surprise Pipeline](../../practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md)
   — the `capture → distil → graduate → enforce` pipeline this homing
