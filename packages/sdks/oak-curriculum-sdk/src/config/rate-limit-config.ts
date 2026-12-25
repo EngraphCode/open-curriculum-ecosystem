@@ -50,15 +50,20 @@ export function createRateLimitConfig(overrides?: Partial<RateLimitConfig>): Rat
  *
  * @param lastRequestTime - Timestamp of last request (milliseconds since epoch)
  * @param config - Rate limit configuration
+ * @param now - Clock in milliseconds since epoch; defaults to `Date.now()`
  * @returns Delay in milliseconds (0 if no delay needed)
  * @public
  */
-export function calculateDelay(lastRequestTime: number, config: RateLimitConfig): number {
+export function calculateDelay(
+  lastRequestTime: number,
+  config: RateLimitConfig,
+  now: () => number = () => Date.now(),
+): number {
   if (!config.enabled) {
     return 0;
   }
 
-  const elapsed = Date.now() - lastRequestTime;
+  const elapsed = now() - lastRequestTime;
   const required = config.minRequestInterval;
   const delay = required - elapsed;
 
