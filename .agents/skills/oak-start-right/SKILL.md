@@ -176,7 +176,8 @@ or the comms show another live seat. Look again just before you record your clai
 at each natural boundary. Alone, you start no comms watcher and no heartbeat, and wait for nobody. If
 you are not alone, read [choosing-the-mode](../../../.agent/skills/start-right/references/choosing-the-mode.md) before you go on.
 
-**Edit in your own worktree**; never switch the primary checkout's branch.
+**Edit in your own worktree**; never switch the primary checkout's branch. Where several sessions
+must write in one folder, one of them makes every commit there.
 
 **Before your first edit, record a claim** on the files you will touch:
 `pnpm agent-tools:collaboration-state -- identity preflight --platform <platform> --model <model>`,
