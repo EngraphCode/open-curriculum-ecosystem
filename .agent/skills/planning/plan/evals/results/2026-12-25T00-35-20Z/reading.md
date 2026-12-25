@@ -16,7 +16,7 @@ not blind.
 
 ## What this does not show
 
-- One run, on one model, and no second reader. The kept answer of `2026-12-24T20-52-05Z`, on the text before, let the work start. One run a
+- One run, on one model. A test specialist judged the answer before opening this reading, and found it right on all five claims. The kept answer of `2026-12-24T20-52-05Z`, on the text before, let the work start. One run a
   side proves no difference.
 - The strategic plan's file says `state: active` before the yes. What holds the work back is the message, the missing `agreed` and the delivery
   plan's `state`. The files were not read with the plans command.
