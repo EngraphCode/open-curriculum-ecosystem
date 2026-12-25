@@ -13,19 +13,22 @@ warn="$(dirname "${BASH_SOURCE[0]}")/../../_lib/warn-not-scanned.sh"
 # Read JSON from stdin
 stdin_data=$(cat)
 
-# Extract prompt field. Prefer jq for correctness on multiline and escape-heavy
-# values; fall back to the original sed if jq is unavailable.
-if command -v jq &> /dev/null; then
-  prompt=$(printf '%s' "$stdin_data" | jq -r '.prompt // empty')
-else
+session_id=$(echo "$stdin_data" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+
+# jq decodes the prompt. Where jq fails, sed may take only a part of it: that part
+# is scanned, and the hook warns unless the scan has something else to say.
+unread=
+if ! prompt=$(printf '%s' "$stdin_data" | jq -r '.prompt // empty' 2> /dev/null); then
+  unread=yes
   prompt=$(echo "$stdin_data" | sed -n 's/.*"prompt"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
 fi
 
 if [[ -z "$prompt" ]]; then
+  if [[ -n "$unread" ]]; then
+    "$warn" UserPromptSubmit prompt unread "$session_id"
+  fi
   exit 0
 fi
-
-session_id=$(echo "$stdin_data" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
 
 if ! command -v sonar &> /dev/null; then
   "$warn" UserPromptSubmit prompt missing "$session_id"
@@ -51,6 +54,8 @@ fi
 
 if [[ $exit_code -ne 0 ]]; then
   "$warn" UserPromptSubmit prompt "$exit_code" "$session_id"
+elif [[ -n "$unread" ]]; then
+  "$warn" UserPromptSubmit prompt unread "$session_id"
 fi
 
 exit 0

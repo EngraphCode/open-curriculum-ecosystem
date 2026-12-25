@@ -47,6 +47,24 @@ export function decisionLine<Decision>(decision: Decision): string {
   return `${JSON.stringify(decision)}\n`;
 }
 
+/** The exit code both secrets scripts read as a secret found. */
+export const SECRET_FOUND = 51;
+
+/** The deny line `pretool-secrets.sh` prints when the scan finds a secret. */
+export const READ_DENY_LINE = decisionLine({
+  hookSpecificOutput: {
+    hookEventName: 'PreToolUse',
+    permissionDecision: 'deny',
+    permissionDecisionReason: 'Sonar detected secrets in the file this Read names',
+  },
+});
+
+/** The block line `prompt-secrets.sh` prints when the scan finds a secret. */
+export const PROMPT_BLOCK_LINE = decisionLine({
+  decision: 'block',
+  reason: 'Sonar detected secrets in prompt',
+});
+
 /**
  * A `Read` payload, as the harness sends it on `PreToolUse`.
  *
@@ -70,13 +88,18 @@ export function readPayload(project: string, filePath: string, sessionId: string
  *
  * @param project - The throwaway project, as `cwd`.
  * @param sessionId - The session the payload names.
+ * @param prompt - The prompt's text.
  * @returns The payload text.
  */
-export function promptPayload(project: string, sessionId: string): string {
+export function promptPayload(
+  project: string,
+  sessionId: string,
+  prompt = 'summarise the notes',
+): string {
   return JSON.stringify({
     ...commonPayloadFields(project, sessionId),
     hook_event_name: 'UserPromptSubmit',
-    prompt: 'summarise the notes',
+    prompt,
   });
 }
 

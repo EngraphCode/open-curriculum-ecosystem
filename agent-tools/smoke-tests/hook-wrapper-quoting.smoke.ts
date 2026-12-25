@@ -9,9 +9,11 @@ import {
 } from './registered-hook-command-fixture.js';
 import {
   assertWrappedRun,
-  decisionLine,
+  PROMPT_BLOCK_LINE,
   promptPayload,
+  READ_DENY_LINE,
   readPayload,
+  SECRET_FOUND,
   stubSonar,
 } from './secrets-hook-fixture.js';
 
@@ -54,48 +56,20 @@ const SMOKE_SESSION = 'hook-wrapper-quoting-smoke';
 /** The stub `sonar`'s exit code for a clean scan. */
 const NO_SECRET = 0;
 
-/** The exit code both secrets scripts read as a secret found. */
-const SECRET_FOUND = 51;
-
-/**
- * The deny line `pretool-secrets.sh` prints when the scan finds a secret.
- *
- * @param filePath - The file the `Read` names.
- * @returns The decision's line.
- */
-function readDenyLine(filePath: string): string {
-  return decisionLine({
-    hookSpecificOutput: {
-      hookEventName: 'PreToolUse',
-      permissionDecision: 'deny',
-      permissionDecisionReason: `Sonar detected secrets in file: ${filePath}`,
-    },
-  });
-}
-
-/** The block line `prompt-secrets.sh` prints when the scan finds a secret. */
-const PROMPT_BLOCK_LINE = decisionLine({
-  decision: 'block',
-  reason: 'Sonar detected secrets in prompt',
-});
-
 /**
  * The `PreToolUse` `Read` entry, reading a file in the project.
  *
  * @param sonarExitCode - The stub `sonar`'s scan result.
  * @param expectedStdout - The decision line owed for the file read, or `''`.
  */
-async function proveReadEntry(
-  sonarExitCode: number,
-  expectedStdout: (filePath: string) => string,
-): Promise<void> {
+async function proveReadEntry(sonarExitCode: number, expectedStdout: string): Promise<void> {
   const command = registeredHookCommand('PreToolUse', 'Read');
   await inThrowawayProject((project) => {
     const filePath = join(project, 'notes.txt');
     writeFileSync(filePath, 'notes\n');
     const payload = readPayload(project, filePath, SMOKE_SESSION);
     const result = runRegisteredCommand(command, project, { input: payload, stdio: 'pipe' });
-    assertWrappedRun(result, project, expectedStdout(filePath));
+    assertWrappedRun(result, project, expectedStdout);
   }, stubSonar(sonarExitCode));
 }
 
@@ -116,8 +90,8 @@ async function provePromptEntry(sonarExitCode: number, expectedStdout: string): 
 
 /** Each case's label and run; every case runs, so a red run reports them all. */
 const cases: readonly (readonly [string, () => Promise<void>])[] = [
-  ['PreToolUse Read, no secret', () => proveReadEntry(NO_SECRET, () => '')],
-  ['PreToolUse Read, secret found', () => proveReadEntry(SECRET_FOUND, readDenyLine)],
+  ['PreToolUse Read, no secret', () => proveReadEntry(NO_SECRET, '')],
+  ['PreToolUse Read, secret found', () => proveReadEntry(SECRET_FOUND, READ_DENY_LINE)],
   ['UserPromptSubmit, no secret', () => provePromptEntry(NO_SECRET, '')],
   ['UserPromptSubmit, secret found', () => provePromptEntry(SECRET_FOUND, PROMPT_BLOCK_LINE)],
   [

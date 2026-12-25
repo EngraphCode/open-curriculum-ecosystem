@@ -10,7 +10,7 @@ fi
 
 warn="$(dirname "${BASH_SOURCE[0]}")/../../_lib/warn-not-scanned.sh"
 
-# Read JSON from stdin and extract fields using sed (handles both compact and pretty-printed JSON)
+# Read JSON from stdin. sed extracts the plain fields (compact or pretty-printed JSON).
 stdin_data=$(cat)
 tool_name=$(echo "$stdin_data" | sed -n 's/.*"tool_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
 
@@ -18,13 +18,20 @@ if [[ "$tool_name" != "Read" ]]; then
   exit 0
 fi
 
-file_path=$(echo "$stdin_data" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+session_id=$(echo "$stdin_data" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+
+# jq decodes the path. Where jq fails, sed takes only a path with nothing to decode.
+if ! file_path=$(printf '%s' "$stdin_data" | jq -r '.tool_input.file_path // empty' 2> /dev/null); then
+  file_path=$(echo "$stdin_data" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"\]*\)".*/\1/p' | head -1)
+  if [[ -z "$file_path" ]]; then
+    "$warn" PreToolUse file unread "$session_id"
+    exit 0
+  fi
+fi
 
 if [[ -z "$file_path" ]] || [[ ! -f "$file_path" ]]; then
   exit 0
 fi
-
-session_id=$(echo "$stdin_data" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
 
 if ! command -v sonar &> /dev/null; then
   "$warn" PreToolUse file missing "$session_id"
@@ -37,7 +44,8 @@ exit_code=$?
 
 if [[ $exit_code -eq 51 ]]; then
   # Secrets found - deny file read
-  reason="Sonar detected secrets in file: $file_path"
+  # Fixed text: a decoded path could break JSON made by hand.
+  reason="Sonar detected secrets in the file this Read names"
   echo "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"$reason\"}}"
   exit 0
 fi

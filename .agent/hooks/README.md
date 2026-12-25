@@ -494,7 +494,9 @@ silence.
 They are deliberately **best-effort / fail-open**: where `sonar` is missing or
 its scan ends in an error, the read or the prompt goes on, so a missing optional
 tool never stops a session, and the hook says so in one line that names the
-cure. The person sees the line (`systemMessage`) and the agent reads it
+cure. Where `jq` is missing, or cannot read the hook input, each hook scans what
+it can still read, refuses a secret found there, and warns where that may not be
+the whole. On a bash older than 5.2 both refuse, and name the cure. The person sees the line (`systemMessage`) and the agent reads it
 (`additionalContext`); it carries no permission decision, so the harness's own
 permission flow still applies
 ([hooks reference](https://code.claude.com/docs/en/hooks), read 2026-12-24).
@@ -507,9 +509,16 @@ permission flow still applies
   [SonarQube CLI](https://docs.sonarsource.com/sonarqube-cli/quickstart-guide)
   or put it on PATH.
 - **The scan ended with any other exit code.** Said each time, with the code.
-  `sonar analyze secrets README.md`, run in the repository, shows the cause.
+  `sonar analyze secrets README.md`, run in the repository, shows a cause that
+  lies in the scanner or its setup.
+- **`jq` is missing, or could not read the hook input.** Said each time: by the
+  Read hook where the path cannot be read without `jq`, as when it holds a quote,
+  and by the prompt hook for every prompt, unless it refuses the prompt, or
+  `sonar` is missing, or the scan ends in an error. Install `jq` or put it on PATH.
 
-A Read of a path that is not a file has nothing to scan, and is silent. This is
+The Read hook runs on the `Read` tool alone, and the prompt hook on the prompt's
+text; [secops](../directives/secops.md) says which tool to use for a file that
+may hold credentials. A Read of a path that is not a file has nothing to scan, and is silent. This is
 a broader fail-open posture than the dangerous-command/content guards above:
 those fail open *only* for the not-built case (loudly, as above) and fail
 **closed** whenever a built guard misbehaves or times out.
@@ -556,8 +565,8 @@ logged. `.agent/reference/shell-and-tooling-gotchas.md` records one observed
 those two lines in place and dropped the wrapper; the smoke fails on such a
 rewrite.
 `agent-tools/smoke-tests/secret-scan-not-run.smoke.ts` runs the same two entries
-with a stub `sonar` that fails, and with none on `PATH`, and holds each warning
-word for word.
+with a stub `sonar` that fails, with none on `PATH`, and with a stub `jq` that
+fails, and holds each warning word for word.
 
 ## PreCompact observer
 

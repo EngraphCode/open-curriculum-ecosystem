@@ -3,11 +3,11 @@
 # to the agent (additionalContext). It carries no decision, so the read or the
 # prompt goes on.
 #
-# Usage: warn-not-scanned.sh <hook event> <file|prompt> <missing|sonar exit code> <session id>
+# Usage: warn-not-scanned.sh <hook event> <file|prompt> <missing|unread|sonar exit code> <session id>
 #
 # "missing" (no sonar on PATH) is said once a session: an empty file in
-# .claude/logs, named from the session id, remembers it. Any other outcome is
-# said each time.
+# .claude/logs, named from the session id, remembers it. "unread" (jq is missing,
+# or could not read the hook input) and a sonar exit code are said each time.
 
 set -u
 export LC_ALL=C
@@ -31,6 +31,8 @@ if [ "$outcome" = missing ]; then
       ;;
   esac
   message="Secret scan is off: sonar is not on PATH, so files and prompts in this session are not scanned for secrets. Look for secrets yourself. To mend it, install sonarqube-cli or put sonar on PATH."
+elif [ "$outcome" = unread ]; then
+  message="Secret scan incomplete (jq is missing, or could not read the hook input): this ${subject} was not fully scanned for secrets. Look for secrets yourself. To mend it, install jq or put it on PATH."
 else
   message="Secret scan failed (sonar exit code ${outcome}): this ${subject} was not scanned for secrets. Look for secrets yourself. To see the cause, run: sonar analyze secrets README.md"
 fi
