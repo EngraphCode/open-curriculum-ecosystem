@@ -13,6 +13,7 @@
 
 import { DIM, MAGENTA, RESET } from './statusline-ansi.js';
 import { type SessionShape } from './statusline-session-shape.js';
+import { cutTo, widthOf } from './statusline-width.js';
 
 /**
  * Session-shape indicator glyphs — five verified in the owner's terminals
@@ -30,6 +31,9 @@ const TEAM_SOLO_ICON = '\u{1F9CD}';
 const TEAM_OBSERVING_ICON = '\u{1F440}';
 const ARC_WING = '\u{1FAB6}';
 
+/** The fewest columns in which a cut name still shows anything: one letter and the mark of the cut. */
+const LEAST_CUT_NAME = 2;
+
 /**
  * Format the identity segment as `<name> (<session_id_prefix>)`, suffixing the
  * Director demark when this session's fresh claim carries the director role.
@@ -40,17 +44,28 @@ const ARC_WING = '\u{1FAB6}';
  * to resolve). Deliberate MCP-145 hold-out: a single-identity view renders the
  * bare join key, never the display token — nothing to disambiguate, and the
  * operator's paste value must be the join key.
+ *
+ * @param room - The columns that the segment may take; the name is cut short to
+ *   fit, and where not even its start fits, the prefix and the demark go.
  */
 export function formatIdentity(
   identity: string | undefined,
   identityPrefix: string | undefined,
   ownRole: string | undefined,
+  room: number,
 ): string | undefined {
   if (identity === undefined) {
     return undefined;
   }
   const demark = ownRole === 'director' ? ` ${DIRECTOR_MARK}` : '';
-  return `${MAGENTA}${identity} (${identityPrefix ?? 'unknown'})${RESET}${demark}`;
+  const prefix = ` (${identityPrefix ?? 'unknown'})`;
+  const nameRoom = room - widthOf(prefix + demark);
+  if (widthOf(identity) <= nameRoom) {
+    return `${MAGENTA}${identity}${prefix}${RESET}${demark}`;
+  }
+  return nameRoom < LEAST_CUT_NAME
+    ? `${MAGENTA}${cutTo(identity, room)}${RESET}`
+    : `${MAGENTA}${cutTo(identity, nameRoom)}${prefix}${RESET}${demark}`;
 }
 
 /**
