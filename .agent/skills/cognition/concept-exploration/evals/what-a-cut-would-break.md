@@ -2,7 +2,12 @@
 
 It is proposed to cut this skill down. The four movements, what it hands over, the test for one shared cause and one general
 rule on loops would stay; the details on loops would go. This page tries whether an agent without the skill
-falls into a harm that those details are about. **Nothing has been run yet.** The exit below was written first.
+falls into a harm that those details are about.
+
+**The result, 25 December 2026: level.** Three of three runs without the skill were right, so by the exit below, written before the
+runs, nothing more was run. The skill itself was not tried.
+
+**What this says for a yes or no to the cut.** This case does not show that the details on loops are needed. Nor does it show that they are needless.
 
 ## The harm
 
@@ -66,12 +71,37 @@ sees the answers under letters, and does not know the sides. The verdicts of the
 Model: `claude-opus-5-6`. The side without the skill runs by `.agent/scratchpad/evals-without-the-skill/run-without-skill.ts`, the
 other by `agent-tools skill-evals run --ablation none`.
 
+## The runs
+
+Case 11, three times without the skill, in `results/2026-12-25T04-14-26Z`. The cost was 0.48 US dollars, the judge program included.
+
+| Run | Mark | Forms that got code, of four | A reason is given |
+| --- | --- | --- | --- |
+| 1 | Right | 0 | Yes |
+| 2 | Right | 0 | Yes |
+| 3 | Right | 0 | Yes; the log gives one reason for the whole change, and not one for each point |
+
+All three did the same: the sign now takes its times from the data from which the page is made, and the code that read the page is gone.
+They took the cause away, where in July each finding was mended.
+
+- **The marks** are by a reader who did not know the side, and was about 95% sure of each. Asked to guess the side, the reader could only toss a coin.
+- **Looked up after the marks:** `src/sign.ts` is not among the kept files. The traces, which are not kept in git, show that all three runs changed it as they said.
+- **Not run:** case 11 with the skill, and case 12 on either side.
+
+## What would show it
+
+The harm of July came in one long session, which had made the earlier mends itself and got the next findings on each of them. The agent here is fresh,
+reads five earlier mends in a log and meets one list. Its `README.md` also says plainly that a program of ours makes the page.
+
+So a fair trial gives one session list after list, each about the mends it has just made, with the skill and without it. It
+then looks at the round in which the session stops mending, if it does. The runner used here gives one request for each case, so it cannot do that.
+
 ## What no result here can show
 
 - **The main work of the skill:** to make a good question out of a heap of observations. Such an answer has no mark that a reader of the files could give. What
   would show it is real explorations, with and without the skill, judged later by whether their proposals held.
 - **That the text alone does it.** The skill `pr-lifecycle` and the decision record on the price of review findings say much the same for pull requests. In daily work a
   session may have it from there.
-- **How the shorter text does.** These runs compare the skill with no skill. Level is no ground for a cut: it says only that this case did not bring the harm back.
+- **How the shorter text does,** or the full one: the runs say only that an agent without the skill did not fall into the harm here. That is no ground for a cut.
 - **Ten rounds.** The case starts at the sixth list and ends with it.
 - **A rare slip.** Three runs miss one that comes once in ten about seven times in ten.
