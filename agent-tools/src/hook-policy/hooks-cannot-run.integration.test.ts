@@ -50,6 +50,7 @@ describe('a git command that runs hooks', () => {
     'git push -o --help origin topic',
     'pnpm prepare && git commit -m x',
     "bash -c 'git commit -m x'",
+    'lockf a.lock env cd /elsewhere; git commit -m x',
   ])('refuses %s where they are not installed, and not where they are', (command) => {
     expect(decide(command)).toMatchObject(REFUSED);
     expect(decide(command, { installed: ['pre-commit'] })).toStrictEqual(PASSED);

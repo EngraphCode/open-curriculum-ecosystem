@@ -1,9 +1,18 @@
-import { execFileSync, spawn } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
+import { ask, fail, repoRoot } from './built-guard';
 import { hermeticGitEnv } from './hermetic-git-env';
 
 /**
@@ -25,13 +34,13 @@ import { hermeticGitEnv } from './hermetic-git-env';
  * repository: refused there, passed anywhere else, and passed with a note once the list is malformed.
  *
  * And it asks about a commit and a push in a repository made with real git, whose hooks are not
- * installed: both refused; the commit passed with a note once a file of the install is staged, or
+ * installed: both refused, the commit behind `lockf` too; the commit passed with a note once a file of the install is staged, or
  * is staged under another name; and both passed once the hooks are there.
+ *
+ * With a kind in the made checkout's policy that the build does not know, a pass carries one note, once
+ * for each session, and each time where no session is named;
+ * where the marker is a link, or cannot be written, commands pass and are refused as before.
  */
-
-const smokeDir = fileURLToPath(new URL('.', import.meta.url));
-const repoRoot = resolve(smokeDir, '..', '..');
-const artefactPath = resolve(repoRoot, 'agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js');
 
 const BENIGN = JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'echo smoke' } });
 const PROTECTED_EDIT = {
@@ -50,64 +59,6 @@ const PROTECTED_DELETION = command('git rm AGENTS.md');
 const FOUND_EDIT = command("git grep -l old | xargs sed -i '' 's/old/new/'");
 const FREE_FOUND_EDIT = command("git grep -l old -- docs | xargs sed -i '' 's/old/new/'");
 const FREE_MOVE = command('git mv docs/a.md docs/b.md');
-
-/** The variables that a git hook sets for its children, left out of the guard's environment. */
-const NO_GIT_PLACE = {
-  GIT_DIR: undefined,
-  GIT_WORK_TREE: undefined,
-  GIT_INDEX_FILE: undefined,
-  GIT_PREFIX: undefined,
-};
-
-/** Ask the built guard of a checkout about one payload; it must end cleanly in time. */
-function ask(
-  payload: string,
-  root = repoRoot,
-): Promise<{ readonly stdout: string; readonly stderr: string }> {
-  return new Promise((answer) => {
-    const child = spawn(process.execPath, [artefactPath], {
-      cwd: root,
-      // The policy judged is that checkout's, whatever session runs the smoke.
-      // Its git is told of no repository but the one it is asked about, and husky is not switched off.
-      env: { ...process.env, ...NO_GIT_PLACE, HUSKY: '', CLAUDE_PROJECT_DIR: root },
-      stdio: ['pipe', 'pipe', 'pipe'],
-    });
-
-    let stdout = '';
-    let stderr = '';
-
-    const timeout = setTimeout(() => {
-      child.kill('SIGTERM');
-      fail('pre-tool-use-dispatch smoke timed out before the built artefact finished');
-    }, 10_000);
-
-    child.stdout.setEncoding('utf8');
-    child.stdout.on('data', (chunk: string) => {
-      stdout += chunk;
-    });
-
-    child.stderr.setEncoding('utf8');
-    child.stderr.on('data', (chunk: string) => {
-      stderr += chunk;
-    });
-
-    child.on('error', (error) => {
-      clearTimeout(timeout);
-      fail(`pre-tool-use-dispatch smoke could not start the built artefact: ${error.message}`);
-    });
-
-    child.on('close', (code) => {
-      clearTimeout(timeout);
-      if (code !== 0) {
-        fail(`pre-tool-use-dispatch smoke exited ${code ?? 'without a code'}\n${stderr}`);
-      }
-      answer({ stdout, stderr });
-    });
-
-    child.stdin.write(`${payload}\n`);
-    child.stdin.end();
-  });
-}
 
 /** Ask about a payload that the guard must pass: empty stdout, and its sign on stderr. */
 async function expectPass(name: string, payload: string, root = repoRoot): Promise<void> {
@@ -189,18 +140,19 @@ const unhooked = join(made, 'unhooked');
 const git = (...args: readonly string[]): void => {
   execFileSync('git', ['-C', unhooked, ...args], { env: hermeticGitEnv(made), stdio: 'ignore' });
 };
-const inUnhooked = (text: string): string =>
-  JSON.stringify({ ...command(`git -C unhooked ${text}`), cwd: made });
+const inUnhooked = (text: string, before = ''): string =>
+  JSON.stringify({ ...command(`${before}git -C unhooked ${text}`), cwd: made });
+const LOCKED_COMMIT = inUnhooked('commit -m x', 'lockf -k a.lock ');
 mkdirSync(join(unhooked, '.husky/_'), { recursive: true });
 git('init');
 git('config', 'core.hooksPath', '.husky/_');
 for (const hook of ['pre-commit', 'pre-push']) {
   writeFileSync(join(unhooked, '.husky', hook), '');
 }
-for (const text of ['commit -m x', 'push']) {
-  const { stdout } = await ask(inUnhooked(text));
+for (const text of [inUnhooked('commit -m x'), LOCKED_COMMIT, inUnhooked('push')]) {
+  const { stdout } = await ask(text);
   if (!stdout.includes('hooks-cannot-run') || !stdout.includes('unhooked')) {
-    fail(`pre-tool-use-dispatch smoke expected a refusal of an unhooked ${text}, got:\n${stdout}`);
+    fail(`pre-tool-use-dispatch smoke expected an unhooked refusal of ${text}, got:\n${stdout}`);
   }
 }
 /** Ask about a commit of what is staged, a mend of the install: a pass with a note. */
@@ -221,10 +173,48 @@ for (const hook of ['pre-commit', 'pre-push']) {
   writeFileSync(join(unhooked, '.husky/_', hook), '');
 }
 await expectPass('a commit with its hooks installed', inUnhooked('commit -m x'));
+await expectPass('a commit behind lockf with its hooks installed', LOCKED_COMMIT);
 await expectPass('a push with its hooks installed', inUnhooked('push'));
-process.stdout.write('pre-tool-use-dispatch smoke OK: thirteen passes and nine refusals, exit 0\n');
 
-function fail(message: string): never {
-  process.stderr.write(`${message}\n`);
-  process.exit(1);
+const policyPath = join(made, '.agent/hooks/policy.json');
+const NEWER = '"blocked_patterns": [\n{ "pattern": "<newer>", "match": "newer-kind" },';
+writeFileSync(
+  policyPath,
+  readFileSync(policyPath, 'utf8').replace('"blocked_patterns": [', () => NEWER),
+);
+const build = (session?: string): string =>
+  JSON.stringify({ ...command('pnpm agent-tools:build'), cwd: made, session_id: session });
+
+/** Ask about the build that ends the state: a pass with the note on the newer kind. */
+async function expectToldOfNewerKind(session?: string): Promise<void> {
+  const { stdout } = await ask(build(session), made);
+  if (!stdout.includes('newer-kind') || stdout.includes('permissionDecision')) {
+    fail(`pre-tool-use-dispatch smoke expected a pass that names the kind, got:\n${stdout}`);
+  }
 }
+await expectToldOfNewerKind('one');
+await expectToldOfNewerKind('two');
+await expectToldOfNewerKind();
+for (const session of ['one', 'two']) {
+  await expectPass(`the build, once session ${session} is told`, build(session), made);
+}
+const marker = join(made, '.claude/logs/guard-unjudged-kinds.json');
+const linked = join(made, 'linked.json');
+renameSync(marker, linked);
+symlinkSync(linked, marker);
+const before = readFileSync(linked, 'utf8');
+await expectToldOfNewerKind('one');
+await expectToldOfNewerKind('three');
+if (readFileSync(linked, 'utf8') !== before) {
+  fail('pre-tool-use-dispatch smoke expected what the marker links to unchanged');
+}
+rmSync(join(made, '.claude'), { recursive: true });
+writeFileSync(join(made, '.claude'), 'no folder');
+await expectToldOfNewerKind('one');
+const judged = await ask(inMade('git stash drop'), made);
+if (!judged.stdout.includes('"permissionDecision":"deny"')) {
+  fail(`pre-tool-use-dispatch smoke expected the other entries to refuse, got:\n${judged.stdout}`);
+}
+process.stdout.write(
+  'pre-tool-use-dispatch smoke OK: twenty-two passes and eleven refusals, exit 0\n',
+);

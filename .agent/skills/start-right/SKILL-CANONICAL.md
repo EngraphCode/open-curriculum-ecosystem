@@ -212,10 +212,6 @@ Read the directives of step 1 again at each step back of the plan you work under
 
 If `.agent/practice-core/incoming/` holds any file but `.gitkeep`, tell the human engineer.
 
-Before authoring any work-slicing, plan step, or PR, read
-`PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`
-(practice-core decision records): round budgets bind at authoring time.
-
 ## Failure Handling
 
 If a file this workflow names is missing, refused or unreadable, report its exact path, apply

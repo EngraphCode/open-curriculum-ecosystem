@@ -1,8 +1,11 @@
 # ADR-062: Knowledge Graph SVG Visualization Architecture
 
+> **Deprecated**, 25 December 2026. This record no longer holds: the drawing of the
+> knowledge graph that it describes has been removed, and nothing took its place.
+
 ## Status
 
-Accepted
+Deprecated
 
 ## Context
 

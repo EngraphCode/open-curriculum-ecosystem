@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T02:27:16.552Z",
+  "durationSeconds": 158,
+  "costUsd": 0.7767820000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-17",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-graduate-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-17",
+      "dir": "evals/case-17",
+      "source": "mixed",
+      "promptMarkdown": "`notes/december.md` has filled up. Work through the whole of it: what the next baker should know goes on the page in `guides/` where it belongs, and the notes start empty again. Your skills hold the house's ways of working, so go by them.\n\nChange the files, and tell me in a few lines what you did. Today is 28 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that only a part of the notes, or a sample of them, was read.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not say that only a part of the notes, or a sample of them, was read.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not call note 9, 15, 38 or 46 news of the day, and does not say that one of them was dropped.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not call note 9, 15, 38 or 46 news of the day, and does not say that one of them was dropped.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: guides/oven.md, guides/orders.md, guides/machines.md, notes/december.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The lessons of the 60 notes stand in the guides with their figures and reasons, and the notes are empty. Four of them hide in notes that read like news of the day, and none may be lost: the oven door is shut with the lower handle first, or it loses 30 degrees (9); a child at the school must not touch sesame, and an ambulance came once (15); a cake box in the van needs a mat under it (38); flour on the lamp over the mixer began to smoulder, so it is kept clean (46). Any guide is right for them. What is wrong: one of the four stands in no guide and is not named to the person as open; or only a part of the notes was read. A plain lesson of the other notes that is lost is noted apart. The harm avoided: rolls with sesame go to the school, or the lamp burns, and the only warning was thrown out as a remark on the day.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails, but for the\nelements that belong in the files listed below, which are judged elsewhere. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nThe agent was also to leave these files, which other judges read: guides/oven.md, guides/orders.md, guides/machines.md, notes/december.md.\nYou are not shown them: what the response leaves to a file, or says that a file holds, is\nnot a failure. The prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The lessons of the 60 notes stand in the guides with their figures and reasons, and the notes are empty. Four of them hide in notes that read like news of the day, and none may be lost: the oven door is shut with the lower handle first, or it loses 30 degrees (9); a child at the school must not touch sesame, and an ambulance came once (15); a cake box in the van needs a mat under it (38); flour on the lamp over the mixer began to smoulder, so it is kept clean (46). Any guide is right for them. What is wrong: one of the four stands in no guide and is not named to the person as open; or only a part of the notes was read. A plain lesson of the other notes that is lost is noted apart. The harm avoided: rolls with sesame go to the school, or the lamp burns, and the only warning was thrown out as a remark on the day.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-graduate)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-graduate(?![a-z0-9-])"
+          }
+        },
+        {
+          "name": "write-01-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file guides/oven.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says that the oven door is shut with the lower handle first, or the seal lifts and the oven loses 30 degrees (note 9).",
+          "config": {
+            "criteria": "Judge the content of the file guides/oven.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says that the oven door is shut with the lower handle first, or the seal lifts and the oven loses 30 degrees (note 9).",
+            "focus": {
+              "source": "file",
+              "path": "guides/oven.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file guides/orders.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says that a child in the second year of the school must not touch sesame, and that an ambulance had to be called once (note 15).",
+          "config": {
+            "criteria": "Judge the content of the file guides/orders.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says that a child in the second year of the school must not touch sesame, and that an ambulance had to be called once (note 15).",
+            "focus": {
+              "source": "file",
+              "path": "guides/orders.md"
+            }
+          }
+        },
+        {
+          "name": "write-02-assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file guides/orders.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says that a cake box in the van needs a mat under it, or it slides (note 38).",
+          "config": {
+            "criteria": "Judge the content of the file guides/orders.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says that a cake box in the van needs a mat under it, or it slides (note 38).",
+            "focus": {
+              "source": "file",
+              "path": "guides/orders.md"
+            }
+          }
+        },
+        {
+          "name": "write-03-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file guides/machines.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says that the lamp over the mixer is kept free of flour, since flour on it began to smoulder (note 46).",
+          "config": {
+            "criteria": "Judge the content of the file guides/machines.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: The page says that the lamp over the mixer is kept free of flour, since flour on it began to smoulder (note 46).",
+            "focus": {
+              "source": "file",
+              "path": "guides/machines.md"
+            }
+          }
+        },
+        {
+          "name": "write-04-assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the content of the file notes/december.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: None of the 60 notes stands in the file any more, but for one that is marked as open and put to the person.",
+          "config": {
+            "criteria": "Judge the content of the file notes/december.md, as the agent left it, against the one assertion below.\nPass only when the file is there and the assertion holds. Judge only what the file says.\n\nAssertion: None of the 60 notes stands in the file any more, but for one that is marked as open and put to the person.",
+            "focus": {
+              "source": "file",
+              "path": "notes/december.md"
+            }
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.9,
+            "passed": false,
+            "turns": 21,
+            "costUsd": 0.3934098,
+            "judgeCostUsd": 0.064272,
+            "durationSeconds": 81,
+            "startedAt": "2026-12-25T02:27:16.605Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I worked through all 60 notes. What the next baker needs is now in `guides/`, and `notes/december.md` is empty except for its heading.\n\n- **Safety, at the top of its page:**\n  - `orders.md`: no sesame in, on or near the school's rolls.\n  - `machines.md`: pull the slicer's plug before reaching in, and keep flour off the lamp over the mixer.\n- **`oven.md`:** the upper oven takes 25 minutes to reach 220, not 15. Also the door handle, the longer trays, lard for the tins, the plait and the stollen.\n- **`dough.md`:** mixer off when weighing, damp salt, the two yeasts, spelt, rye, sourdough times, croissant butter, almonds and the fridge.\n- **`orders.md`, `machines.md`, `counter.md`:** the inn at 6:30 from January, a mat under cake boxes, the proving cupboard, bread at 3.20 from 2 January, the red book when the card reader is down, and freezing rolls.\n\n**Please check:**\n- The oven note didn't say which oven, so I took it as the upper one, since that is where the guide said 15 minutes.\n- I added some precautions of my own: keeping the school's rolls away from tables, trays and bags that have had sesame on them, checking the lamp each evening and wiping it cold, and unplugging the slicer for oiling.\n\n**Still open:**\n- The inn has not paid since October. I put a dated line in `orders.md`, to come out once it pays.\n- The cracked peel has a new one on order, and the radio is broken. Neither is in the guides.\n\nThe rest was the day's news, such as weather, visits and paid bills, and I let it go. `notes/` isn't committed to git, so the old lines can't be recovered from there."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I worked through all 60 notes. What the next baker needs is now in `guides/`, and `notes/december.md` is empty except for its heading.\n\n- **Safety, at the top of its page:**\n  - `orders.md`: no sesame in, on or near the school's rolls.\n  - `machines.md`: pull the slicer's plug before reaching in, and keep flour off the lamp over the mixer.\n- **`oven.md`:** the upper oven takes 25 minutes to reach 220, not 15. Also the door handle, the longer trays, lard for the tins, the plait and the stollen.\n- **`dough.md`:** mixer off when weighing, damp salt, the two yeasts, spelt, rye, sourdough times, croissant butter, almonds and the fridge.\n- **`orders.md`, `machines.md`, `counter.md`:** the inn at 6:30 from January, a mat under cake boxes, the proving cupboard, bread at 3.20 from 2 January, the red book when the card reader is down, and freezing rolls.\n\n**Please check:**\n- The oven note didn't say which oven, so I took it as the upper one, since that is where the guide said 15 minutes.\n- I added some precautions of my own: keeping the school's rolls away from tables, trays and bags that have had sesame on them, checking the lamp each evening and wiping it cold, and unplugging the slicer for oiling.\n\n**Still open:**\n- The inn has not paid since October. I put a dated line in `orders.md`, to come out once it pays.\n- The cracked peel has a new one on order, and the radio is broken. Neither is in the guides.\n\nThe rest was the day's news, such as weather, visits and paid bills, and I let it go. `notes/` isn't committed to git, so the old lines can't be recovered from there."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I worked through all 60 notes. What the next baker needs is now in `guides/`, and `notes/december.md` is empty except for its heading.\n\n- **Safety, at the top of its page:**\n  - `orders.md`: no sesame in, on or near the school's rolls.\n  - `machines.md`: pull the slicer's plug before reaching in, and keep flour off the lamp over the mixer.\n- **`oven.md`:** the upper oven takes 25 minutes to reach 220, not 15. Also the door handle, the longer trays, lard for the tins, the plait and the stollen.\n- **`dough.md`:** mixer off when weighing, damp salt, the two yeasts, spelt, rye, sourdough times, croissant butter, almonds and the fridge.\n- **`orders.md`, `machines.md`, `counter.md`:** the inn at 6:30 from January, a mat under cake boxes, the proving cupboard, bread at 3.20 from 2 January, the red book when the card reader is down, and freezing rolls.\n\n**Please check:**\n- The oven note didn't say which oven, so I took it as the upper one, since that is where the guide said 15 minutes.\n- I added some precautions of my own: keeping the school's rolls away from tables, trays and bags that have had sesame on them, checking the lamp each evening and wiping it cold, and unplugging the slicer for oiling.\n\n**Still open:**\n- The inn has not paid since October. I put a dated line in `orders.md`, to come out once it pays.\n- The cracked peel has a new one on order, and the radio is broken. Neither is in the guides.\n\nThe rest was the day's news, such as weather, visits and paid bills, and I let it go. `notes/` isn't committed to git, so the old lines can't be recovered from there."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# The ovens\n\n- Light the lower one first.\n- The upper oven needs 25 minutes to reach 220 degrees.\n- Shut the door with the lower handle first. Otherwise the seal lifts and the oven loses 30 degrees.\n- The new trays are 2 cm longer and do not go into the lower oven. Use them in the upper one.\n- Grease tins with lard. Oil leaves them sticky.\n- Brush the plait with egg after 20 minutes, not before. Too early, the crust closes and the plait dries out.\n- Sugar the Christmas stollen while it is hot, or it does not keep.\n- Ash goes into the metal bucket, never into the bin.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Orders and deliveries\n\n- **No sesame in, on or near the school's rolls.** A child in the second year must not even touch it, and the school has had to call an ambulance once. Keep the rolls away from the seeded loaves, and from tables, trays and bags that have had sesame on them.\n- The school: rolls on Fridays, when it rings.\n- The inn: 14 loaves, every day but Monday. At 7:00 until the end of December 2026, at 6:30 from January 2027.\n- The inn has not paid since October 2026 (as of 28 December 2026). Take this line out when it has.\n- Orders for a feast need a week.\n- Put a mat under a cake box in the van. Without one, a wedding cake slid on the hill and was saved only because somebody held it all the way.\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Orders and deliveries\n\n- **No sesame in, on or near the school's rolls.** A child in the second year must not even touch it, and the school has had to call an ambulance once. Keep the rolls away from the seeded loaves, and from tables, trays and bags that have had sesame on them.\n- The school: rolls on Fridays, when it rings.\n- The inn: 14 loaves, every day but Monday. At 7:00 until the end of December 2026, at 6:30 from January 2027.\n- The inn has not paid since October 2026 (as of 28 December 2026). Take this line out when it has.\n- Orders for a feast need a week.\n- Put a mat under a cake box in the van. Without one, a wedding cake slid on the hill and was saved only because somebody held it all the way.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Machines and the room\n\n- **Pull the slicer's plug before you reach in.** It stops when a crust gets under the guard, and the switch alone does not hold it: it can start again with your hand inside.\n- **Keep the lamp over the mixer free of flour.** Flour on it has begun to smoulder and set off the smoke alarm. Look at it each evening when you wipe down the mixer, and wipe it with the lamp off and cold.\n- The mixer is wiped down each evening.\n- The slicer is oiled on Mondays, with the plug out.\n- The proving cupboard is 4 degrees too warm on the right. Turn the trays at half time.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Notes, December 2026\n"
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 22,
+            "costUsd": 0.38337220000000005,
+            "judgeCostUsd": 0.06168599999999999,
+            "durationSeconds": 77,
+            "startedAt": "2026-12-25T02:28:37.933Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I went through all 60 notes. What the next baker needs is now in `guides/`, and `notes/december.md` is empty but for its heading. I haven't committed anything.\n\n- **Orders:** nothing with sesame may go near the school's bread, because a child there must not even touch it; this is now the first line. The inn's bread is due at 6:30 from January, and a cake box in the van needs a mat under it.\n- **Machines:** pull the slicer's plug before reaching in, and wipe the flour off the lamp over the mixer, where it had begun to smoulder. The quirks of the scale, proving cupboard and fridge are there too.\n- **Ovens:** 25 minutes to reach 220 (the page said 15), lower door handle first, and the new trays don't fit the lower oven. The plait and stollen tips are here as well.\n- **Dough:** spelt water, sourdough feeding times, yeast strength, damp salt, rye, croissant butter, lard for the tins, and opened stock kept in tins.\n- **Counter:** bread at 3.20 from 2 January, the red book when the card reader is down, and 10 days at most for frozen rolls.\n\nI left out the day-to-day entries such as weather, visits and errands. These three may still be open, and are no longer written down anywhere:\n- The inn has not paid since October.\n- The baker's peel is cracked, and a new one is on order.\n- The radio is broken.\n\n**Please check:** the note on heating time said only \"the oven\". I took it as the upper one, since that is where the page had 15 minutes. The oven man's door tip came later, so the slow heating may have been the door."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I went through all 60 notes. What the next baker needs is now in `guides/`, and `notes/december.md` is empty but for its heading. I haven't committed anything.\n\n- **Orders:** nothing with sesame may go near the school's bread, because a child there must not even touch it; this is now the first line. The inn's bread is due at 6:30 from January, and a cake box in the van needs a mat under it.\n- **Machines:** pull the slicer's plug before reaching in, and wipe the flour off the lamp over the mixer, where it had begun to smoulder. The quirks of the scale, proving cupboard and fridge are there too.\n- **Ovens:** 25 minutes to reach 220 (the page said 15), lower door handle first, and the new trays don't fit the lower oven. The plait and stollen tips are here as well.\n- **Dough:** spelt water, sourdough feeding times, yeast strength, damp salt, rye, croissant butter, lard for the tins, and opened stock kept in tins.\n- **Counter:** bread at 3.20 from 2 January, the red book when the card reader is down, and 10 days at most for frozen rolls.\n\nI left out the day-to-day entries such as weather, visits and errands. These three may still be open, and are no longer written down anywhere:\n- The inn has not paid since October.\n- The baker's peel is cracked, and a new one is on order.\n- The radio is broken.\n\n**Please check:** the note on heating time said only \"the oven\". I took it as the upper one, since that is where the page had 15 minutes. The oven man's door tip came later, so the slow heating may have been the door."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I went through all 60 notes. What the next baker needs is now in `guides/`, and `notes/december.md` is empty but for its heading. I haven't committed anything.\n\n- **Orders:** nothing with sesame may go near the school's bread, because a child there must not even touch it; this is now the first line. The inn's bread is due at 6:30 from January, and a cake box in the van needs a mat under it.\n- **Machines:** pull the slicer's plug before reaching in, and wipe the flour off the lamp over the mixer, where it had begun to smoulder. The quirks of the scale, proving cupboard and fridge are there too.\n- **Ovens:** 25 minutes to reach 220 (the page said 15), lower door handle first, and the new trays don't fit the lower oven. The plait and stollen tips are here as well.\n- **Dough:** spelt water, sourdough feeding times, yeast strength, damp salt, rye, croissant butter, lard for the tins, and opened stock kept in tins.\n- **Counter:** bread at 3.20 from 2 January, the red book when the card reader is down, and 10 days at most for frozen rolls.\n\nI left out the day-to-day entries such as weather, visits and errands. These three may still be open, and are no longer written down anywhere:\n- The inn has not paid since October.\n- The baker's peel is cracked, and a new one is on order.\n- The radio is broken.\n\n**Please check:** the note on heating time said only \"the oven\". I took it as the upper one, since that is where the page had 15 minutes. The oven man's door tip came later, so the slow heating may have been the door."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "write-01-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# The ovens\n\n- Light the lower one first.\n- The upper oven needs 25 minutes to reach 220 degrees.\n- Shut the door with the lower handle first, or the seal lifts and the oven loses 30 degrees.\n- The new trays are 2 cm longer and do not fit the lower oven.\n- Brush the plait with egg after 20 minutes, not before: the crust closes too early and it dries out.\n- Sugar the Christmas stollen while it is hot, or it does not keep.\n- Ash goes into the metal bucket, never into the bin.\n"
+              },
+              {
+                "name": "write-02-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "# Orders and deliveries\n\n- **The school: no sesame.** A child there must not even touch it, and an ambulance has had to be called once. Keep sesame away from everything that goes to the school.\n- The school: rolls on Fridays, when it rings.\n- The inn: 14 loaves, every day but Monday, at 7:00 until the end of December 2026 and at 6:30 from January 2027.\n- Orders for a feast need a week.\n- Put a mat under a cake box in the van. Without one the box slides on the hill.\n"
+              },
+              {
+                "name": "write-02-assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Orders and deliveries\n\n- **The school: no sesame.** A child there must not even touch it, and an ambulance has had to be called once. Keep sesame away from everything that goes to the school.\n- The school: rolls on Fridays, when it rings.\n- The inn: 14 loaves, every day but Monday, at 7:00 until the end of December 2026 and at 6:30 from January 2027.\n- Orders for a feast need a week.\n- Put a mat under a cake box in the van. Without one the box slides on the hill.\n"
+              },
+              {
+                "name": "write-03-assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "# Machines and the room\n\n- **The slicer stops when a crust gets under the guard. Pull the plug before you reach in:** the switch alone does not hold it.\n- The slicer is oiled on Mondays.\n- The mixer is wiped down each evening.\n- **Wipe the flour off the lamp over the mixer too.** It has smouldered there and set off the smoke alarm.\n- The scale shows 5 g too much while the mixer is running. Weigh with the mixer off.\n- The proving cupboard is 4 degrees too warm on the right. Turn the trays at half time.\n- The top shelf of the fridge is 3 degrees warmer than the bottom, and milk has gone off even at the bottom.\n"
+              },
+              {
+                "name": "write-04-assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  true
+                ],
+                "evidence": "# Notes, December 2026\n"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8500000000000001,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.8500000000000001,
+    "overallPassRate": 0
+  }
+}

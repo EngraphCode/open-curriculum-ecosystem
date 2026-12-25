@@ -433,6 +433,18 @@ its match kind and holds its option table. Until the next build, a guard that
 lacks either matches the pattern's words, and a change to the guard's own code
 has no effect.
 
+**A guard older than its policy says so.** Where the policy holds an entry of a
+kind that the build does not know, a command that passes carries a note, for the
+person and the agent: which kinds those are, in which checkout, and the command
+that ends it, `pnpm agent-tools:build` there. In a checkout that others share, tell
+the coordinator, who says who builds. An entry of such a kind is matched by its
+pattern's words alone, every other entry is judged as usual, and being out of date
+refuses nothing by itself. The note is given once to each session, for each build and
+set of kinds: `.claude/logs/guard-unjudged-kinds.json` in that checkout keeps the
+sessions told, and starts afresh when the build or the kinds change. Two sessions told
+at the same moment may leave one to be told again. Where the hook's input names no
+`session_id`, or something else stands in that file's place, each such command carries it.
+
 A guard answers in one of two ways when it runs cleanly, both with exit 0. A
 refusal is one JSON line on stdout with `permissionDecision: "deny"` and its
 reason. A pass leaves stdout empty, unless it carries a note: it makes no permission decision, so the

@@ -1,8 +1,14 @@
 # ADR-006: Cellular Architecture Pattern
 
+> **Superseded in part**, 25 December 2026. The biological model, from substrate and
+> organelles to organism and ecosystem, no longer holds:
+> [ADR-040](040-neutral-architecture-and-identity-allowlist.md) took its place. Two
+> parts still hold: each module has a clear boundary, and its interface controls what
+> enters and leaves; and utilities stay pure.
+
 ## Status
 
-Accepted
+Superseded in part by [ADR-040](040-neutral-architecture-and-identity-allowlist.md)
 
 ## Context
 

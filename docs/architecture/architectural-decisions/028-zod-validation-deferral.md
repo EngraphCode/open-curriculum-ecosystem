@@ -1,6 +1,11 @@
 # ADR-028: Deferring Zod Validation
 
-**Status**: Accepted  
+> **Superseded in part**, 25 December 2026. Putting Zod off no longer holds: the Cardinal
+> Rule in [principles.md](../../../.agent/directives/principles.md) took its place, and Zod
+> schemas and validators are generated. One part still holds: the generated type
+> predicates, such as `isKeyStage` and `isSubject`, serve for basic runtime checks.
+
+**Status**: Superseded in part by [principles.md](../../../.agent/directives/principles.md)  
 **Date**: 2025-01-10  
 **Decision**: Defer Zod validation implementation, use existing type predicates
 

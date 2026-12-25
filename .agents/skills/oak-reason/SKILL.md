@@ -43,6 +43,9 @@ following, the default verdict is **RUN**:
 - bounded by a fixed time, spend or process count, with a kill path and cleanup; and
 - directly observable at the point where it could succeed or fail.
 
+A trial that judges prompts, reviewers, models or procedures goes to the `experiment` skill first:
+it says whether to run it, and who signs.
+
 This gate never broadens authority. A missing approval or contrary instruction cannot time out into
 permission. Before launch, name the live decision, the success and failure observations, the fixed
 budget, and the terminal exit each observation triggers; cheap activity without a

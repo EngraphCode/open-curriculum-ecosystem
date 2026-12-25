@@ -19,7 +19,7 @@ import type { ShellWord } from '../shell/shell-words.js';
 
 /** One simple command, read to its command word. */
 export interface CommandWord {
-  /** The command's basename, a wrapper's own where it runs no other; empty for a segment that names none. */
+  /** The command's basename, a wrapper's own where it runs no other, `lockf` for a word lost behind it; empty for a segment that names none. */
   readonly name: string;
   readonly args: readonly ShellWord[];
   /** The words before the command: keywords, assignments and wrappers. */
@@ -58,6 +58,8 @@ interface Cursor extends ReadWords {
   appendsArgs: boolean;
   /** The last wrapper stepped past; empty for none. */
   wrapper: string;
+  /** Whether `lockf` was stepped past: it starts a program, so nothing after it changes this shell. */
+  behindLockf: boolean;
 }
 
 function wordAt({ words }: ReadWords, at: number): string {
@@ -105,7 +107,9 @@ function stepAssignment(cursor: Cursor): void {
   if (textAt(cursor).startsWith(TOKEN_ASSIGNMENT)) {
     cursor.token = givesToken(cursor, cursor.at);
   }
-  followAssignment(cursor.names, cursor.words, cursor.at, cursor.reading);
+  if (!cursor.behindLockf) {
+    followAssignment(cursor.names, cursor.words, cursor.at, cursor.reading);
+  }
   cursor.at += isSplitValue(cursor, cursor.at + 1) ? 2 : 1;
 }
 
@@ -132,6 +136,7 @@ function valueIsNext(text: string, valued: ReadonlySet<string>): boolean {
 function stepWrapper(cursor: Cursor, name: string, valued: ReadonlySet<string>): void {
   cursor.at += 1;
   cursor.wrapper = name;
+  cursor.behindLockf ||= name === 'lockf';
   cursor.appendsArgs ||= name === 'xargs';
   while (textAt(cursor).startsWith('-')) {
     if (name === 'env') {
@@ -141,6 +146,17 @@ function stepWrapper(cursor: Cursor, name: string, valued: ReadonlySet<string>):
     cursor.at += text !== '-' && valueIsNext(text, valued) ? 2 : 1;
   }
   cursor.at += TAKES_OPERAND.has(name) ? 1 : 0;
+}
+
+/** Whether the word stands behind `lockf` and only a shell acts on it, so that it changes nothing for later commands. */
+function isLostBehindLockf(cursor: Cursor): boolean {
+  const text = textAt(cursor);
+  if (ASSIGNMENT.test(text)) {
+    // One behind a further wrapper can be `env`'s own.
+    return cursor.wrapper === 'lockf';
+  }
+  const name = basename(text);
+  return cursor.behindLockf && (DECLARES.has(name) || /^(?:cd|pushd|popd|unset)$/u.test(name));
 }
 
 /** Step past the word at the cursor where it stands before the command word; `false` at the command word. */
@@ -184,12 +200,13 @@ export function readCommandWord(segment: readonly ShellWord[], state: ShellState
     token: state.exported,
     appendsArgs: false,
     wrapper: '',
+    behindLockf: false,
   };
-  while (cursor.at < cursor.words.length && step(cursor)) {
+  while (cursor.at < cursor.words.length && !isLostBehindLockf(cursor) && step(cursor)) {
     // Each step moves the cursor on.
   }
   return {
-    name: basename(textAt(cursor)) || cursor.wrapper,
+    name: isLostBehindLockf(cursor) ? 'lockf' : basename(textAt(cursor)) || cursor.wrapper,
     args: cursor.words.slice(cursor.at + 1),
     before: cursor.words.slice(0, cursor.at),
     token: cursor.token,

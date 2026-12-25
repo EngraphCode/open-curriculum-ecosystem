@@ -1,5 +1,9 @@
 # ADR-227: The Oak MCP product is built in its own repository from packages published here
 
+> **Amended**, 2026-12-25. "Context" no longer calls plans execution instructions, nor a
+> finished plan safe to delete: it keeps its file, as the record of what was done. An
+> archived plan keeps its file too, in an archive folder. No decision here changes.
+
 ## Amendment — 10 October 2026
 
 [ADR-233](233-retained-framework-and-configurable-instances.md) retains the
@@ -53,9 +57,8 @@ live in the plan estate under `.agent/plans/`, whose index is the entry
 point; those plans cite this record.
 
 Until this record those decisions lived only in plan nodes, strategy pages
-and thread records. Plans are execution instructions, safe to delete once
-their work is done; a decision that lives only there has no durable home.
-This record is the home.
+and thread records. A plan keeps its file as the record of what was done, but
+a decision that lives only there has no durable home. This record is the home.
 
 ## Decision
 

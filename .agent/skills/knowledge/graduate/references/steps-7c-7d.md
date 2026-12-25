@@ -1,112 +1,60 @@
 # Graduate: steps 7c and 7d, the thread-register and collaboration-state audits
 
-Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and 7d, when auditing the thread register, or claims, conversations and escalations.
+Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and 7d, when auditing the thread register,
+or claims, conversations and escalations.
 
-   **7c. Audit thread-register freshness** <a id="thread-register-freshness"></a> (Family-A Class-A.2 operational layer per [PDR-029](../../../../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md), as amended 2026-04-21 to make documentation-first the canonical shape). Walk these six checks over the thread identity register. Each check names its authoritative markdown source. A script reads that source and lists what the check asks for: the rows, the dates and their ages, the empty tables, the missing fields, the repeated tuples and the names that do not match. You judge what each finding means, and never make the list or work out a date by eye. Use no platform-specific tooling; look for the script in [`.agent/scratchpad/`](../../../../scratchpad/README.md), write it if none is kept there, and keep it there if it is useful again. Findings surface as a numbered list for owner action; the audit itself does not mutate surfaces.
+**7c. Audit thread-register freshness.** <a id="thread-register-freshness"></a> (PDR-029.) Walk all six checks; none is
+skipped in silence. A script reads the source and makes the lists, dates and ages: never make them by eye, and use no
+platform-specific tooling. Look for the script in [`.agent/scratchpad/`](../../../../scratchpad/README.md); write it if
+none is there, and keep it if it is useful again. You judge what each finding means. The sources are `§ Active threads`
+and `§ Paused Threads` in [`repo-continuity.md`](../../../../memory/operational/repo-continuity.md#active-threads), and
+the records under [`threads/`](../../../../memory/operational/threads/).
 
-   The six checks:
+1. **Stale `last_session`:** on an active thread, an identity row whose `last_session` is more than 14 days old.
+2. **Orphan threads:** an active thread whose `Participating agent identities` table is empty.
+3. **Missing fields:** a row without `agent_name`, `id` (an older row may lack one), `platform`, `model`,
+   `session_id_prefix`, `role`, `first_session` or `last_session` (PDR-027).
+4. **Duplicate rows:** two rows of one thread with the same `(agent_name, id)`, or the same
+   `(agent_name, session_id_prefix)` where they have no `id`. They should be one row.
+5. **Tables against files,** by name and in both directions: each active thread's record stands at its declared path
+   (`threads/<slug>.next-session.md`), each paused one under `threads/paused/`. Flag too any record or row that calls
+   its thread retired while it sits in a live folder or table.
+6. **Retired records:** a `*.next-session.md` in neither table is retired, and must open with a [retirement
+   banner](../../../../memory/operational/threads/README.md#retirement-banner-convention). Without one it reads as live,
+   so add the banner in the same consolidation.
 
-   1. **Stale `last_session`** — for every active thread listed in [`.agent/memory/operational/repo-continuity.md § Active threads`](../../../../memory/operational/repo-continuity.md#active-threads), have the script read the thread's next-session record and compute today's date minus each identity row's `last_session`. Flag any identity row on a still-active thread where `last_session` is older than 14 days (the `IDENTITY_STALENESS_DAYS` threshold named in PDR-029).
-   2. **Orphan threads** — flag any active thread whose `Participating agent identities` table is empty.
-   3. **Missing required identity fields** — flag any row missing one of `agent_name`, `id` (a row written before the rule asked for it may lack one), `platform`, `model`, `session_id_prefix`, `role`, `first_session`, `last_session` (per the PDR-027 identity schema).
-   4. **Duplicate identity rows** — flag any thread where two rows share the same `(agent_name, id)`, or the same `(agent_name, session_id_prefix)` where they have no `id` (additive-identity violation per PDR-027 — two visits should have coalesced into one row with an updated `last_session`, not accumulated).
-   5. **Thread tables ↔ next-session record correspondence** — for every thread listed in `§ Active threads`, confirm a file exists at the declared `Next-session record` path (canonical `threads/<slug>.next-session.md`), and for every thread listed in `§ Paused Threads`, confirm its file is under `threads/paused/`. Compare each table with its folder by name in both directions. Flag any mismatch, and flag any record or row whose own text says the thread is retired while it sits in a live folder or table.
-   6. **Retired-record banner hygiene** — checks 1–5 verify that *live* threads (active or paused) have well-formed records; this check covers the *retired* case. For every `*.next-session.md` file under [`threads/`](../../../../memory/operational/threads/), confirm the thread appears in either [`repo-continuity.md § Active Threads`](../../../../memory/operational/repo-continuity.md#active-threads) or `§ Paused Threads`. A record present on disk but absent from **both** indexes is a retired or completed thread (its work has concluded — e.g. a merged single-PR closure thread). Flag any such record whose top lacks a **retirement banner** per the convention in [`threads/README.md`](../../../../memory/operational/threads/README.md#retirement-banner-convention) (a leading blockquote naming the retired/completed state, the conclusion date, and where the work concluded). Unlike checks 1–5, this check's remedy is a small edit: apply the missing banner as a follow-on consolidation diff, not merely a flag — a retired record left unbannered silently reads as live to the next agent who opens it.
+The audit changes nothing but that banner. Give the owner a numbered list at the close:
+`[thread-slug-or-path]: <observed state> (<what the rule says it should be>)`.
 
-   Record each finding as `[thread-slug-or-path]: <observed state> (<what the rule says it should be>)`. Present the aggregated list to the owner at consolidation close. The audit's enforcement force is that this step is part of this workflow (`graduate`) — any agent running the consolidation ritual is obligated to walk the six checks, not remember them. The "do not silently skip" posture is the same authority as earlier steps (7a ADR/PDR scan, 7b graduation application).
+**7d. Audit collaboration state.** <a id="stale-claim-audit"></a> Report the live state before you archive anything.
+Findings are informational unless the state is malformed. `<path>` is the absolute path of
+`.agent/state/collaboration/active-claims.json` in the primary checkout, and the time is read from the clock.
 
-   <a id="stale-claim-audit"></a>**7d. Audit collaboration state for protocol observability.** The
-   `active-claims.json`,
-   `closed-claims.archive.json`,
-   and
-   [`conversations/`](../../../../state/collaboration/conversations/) plus
-   [`escalations/`](../../../../state/collaboration/escalations/) surfaces are
-   signal-like state plus durable lifecycle history. The audit reports the
-   live protocol state before archiving stale entries. Findings are
-   informational unless they identify malformed state.
+1. **Active claims:** `pnpm agent-tools:collaboration-state claims status --active <path>`. It works out each claim's
+   `fresh_until` and `freshness_status`: never do so yourself. Report id, thread, agent, fresh or stale, and the number
+   of areas.
+2. **Stale claims:**
+   `pnpm agent-tools:collaboration-state claims archive-stale --active <path> --now <iso> --platform <platform> --model <model>`
+   moves them to `closed-claims.archive.json`. Never move one by hand, and never delete one: other records cite its id.
+3. **Fresh but quiet:** a claim whose agent has no `last_session` update in the thread record since `claimed_at`. It may
+   be a crash. Tell the owner; it blocks nobody, and the next stale pass cleans up.
+4. **Recent closures:** report each with its kind. `explicit` is a session's own; `owner_forced` cites the owner's
+   direction as evidence.
+5. **Conversations,** `.agent/state/collaboration/conversations/*.json`, ages by script. Report each thread. An open one
+   whose latest entry is more than 7 days old is stale: put it to the owner, as no blocker. In open conversations only: a
+   `decision_request` with no later `decision` or `resolution` is an unresolved decision.
+6. **Sidebars,** in open conversations only, by `sidebar_id`: stale when the latest entry is no `sidebar_resolution` and
+   the latest request's `expires_at` has passed. The owner reviews it; never close it yourself.
+7. **Joint decisions,** in open conversations only, by `joint_decision_id`: overdue with no acknowledgement after
+   `ack_due_at`; malformed when `complete` without evidence, or when a `role_handoff` lacks `handoff_to`, or lacks both
+   evidence and `next_action`. An unacknowledged proposal is no settled commitment.
+8. **Escalations,** `.agent/state/collaboration/escalations/*.json`: each cites `conversation_id` and
+   `originating_entry_id`; a closed one also cites `resolution_conversation_entry_id`, and that entry is the decision.
+   The escalation file is only the live case.
+9. **Evidence bundles:** a non-trivial protocol claim in a plan, claim or decision thread names its statement, class,
+   evidence, verification status, and next action or owner. Report what is missing.
+10. **Schemas:** `pnpm --filter @oaknational/agent-tools validate-collaboration-state`. It checks every claims,
+    conversation and escalation file against its schema, names each invalid one, and exits 1. Put those to the owner. It
+    reads the claims at the coordination home, and the conversations and escalations in the checkout it is run in.
 
-   1. **Active-claim snapshot**: run
-      `pnpm agent-tools:collaboration-state claims status --active <path>`,
-      the path being the absolute one of the primary checkout's
-      `.agent/state/collaboration/active-claims.json`. It computes each
-      entry's `fresh_until` and `freshness_status`; never work either out
-      yourself. Report
-      `[active] <claim_id> <thread> <agent_name>: fresh|stale; areas=<n>`.
-   2. **Stale entries**: any claim whose `freshness_status` is `stale`.
-      Run `pnpm agent-tools:collaboration-state claims archive-stale
-      --active <path> --now <iso> --platform <platform> --model <model>`,
-      the path as in item 1 and the time read from the clock. It moves every
-      stale entry to `closed-claims.archive.json` with its closure; never
-      move a stale entry by hand. Archive, do not delete — conversation files, field notes, and
-      shared-communication-log entries may cite archived `claim_id` values
-      permanently.
-   3. **Unclosed-but-fresh entries**: any claim whose agent has not
-      registered a subsequent thread-record entry (no `last_session`
-      update in the matching `<thread>.next-session.md` since
-      `claimed_at`). This is *informational only* — possible crash, not a
-      block. Surface to the owner as `[<claim_id>] <agent_name>: claim
-      open since <claimed_at>; no thread-record activity since`. The agent
-      is not stranded by a peer's silent failure to close a claim; the
-      stale-archive pass cleans up at the next staleness threshold.
-   4. **Explicit and owner-forced closes**: ordinary session close should
-      already have archived the claim with `closure.kind: "explicit"`.
-      Owner-directed cleanup uses `closure.kind: "owner_forced"` and
-      cites the owner direction as evidence. Report recent closures as
-      `[closed] <claim_id> <kind> <closed_at>: <summary>`.
-   5. **Decision-thread snapshot**: scan
-      `.agent/state/collaboration/conversations/*.json`. Report
-      `[decision-thread] <conversation_id> <status> <thread>: <title>`.
-      A script works out the age of each open thread's latest entry, and the
-      date comparisons of the two snapshots below. Open threads whose latest
-      entry is more than 7 days old are stale unresolved threads; surface them as owner-review noise, not blockers.
-      Open threads with a `decision_request` and no later `decision` or
-      `resolution` are unresolved decisions.
-   6. **Sidebar snapshot**: within each open conversation, group
-      `sidebar_request`, `sidebar_message`, and `sidebar_resolution`
-      entries by `sidebar_id`. Report
-      `[sidebar] <conversation_id>#<sidebar_id>: open|resolved|declined|expired|escalated|stale`.
-      A sidebar is stale when the latest entry for that `sidebar_id` is not
-      a `sidebar_resolution` and the latest request's `expires_at < now()`.
-      Stale sidebars are owner-review signals, not automatic closures.
-   7. **Joint-decision snapshot**: within each open conversation, group
-      `joint_decision` and `joint_decision_acknowledgement` entries by
-      `joint_decision_id`. Report
-      `[joint-decision] <conversation_id>#<joint_decision_id>: <latest-state>; ack=<complete|missing|declined|overdue>; evidence=<present|missing>`.
-      A proposed joint decision with no acknowledgement after `ack_due_at`
-      is overdue. A `complete` joint decision without evidence is malformed.
-      A `role_handoff` without `handoff_to` and evidence or `next_action`
-      is malformed. Unacknowledged proposals are not settled commitments.
-   8. **Escalation snapshot**: scan
-      `.agent/state/collaboration/escalations/*.json`. Report
-      `[escalation] <escalation_id> <status> <thread>: <title>`.
-      Every escalation must reference `conversation_id` and
-      `originating_entry_id`. A closed escalation must cite
-      `resolution_conversation_entry_id`; that entry is the durable
-      decision authority. Escalation files are live unresolved case
-      records, not report mirrors and not final decision records.
-   9. **Evidence-bundle check**: for non-trivial protocol claims in plans,
-      claims, or decision threads, confirm the artefact names a claim
-      statement, claim class, evidence references, verification status, and
-      next action / owner. Missing fields surface as
-      `[evidence-bundle] <path-or-id>: <missing field>`.
-   10. **Schema validation**: confirm `active-claims.json` parses as JSON
-      and conforms to
-      [`active-claims.schema.json`](../../../../../agent-tools/src/collaboration-state/schemas/active-claims.schema.json).
-      Confirm `closed-claims.archive.json` parses as JSON and conforms to
-      [`closed-claims.schema.json`](../../../../../agent-tools/src/collaboration-state/schemas/closed-claims.schema.json).
-      Confirm each conversation file parses as JSON and conforms to
-      [`conversation.schema.json`](../../../../../agent-tools/src/collaboration-state/schemas/conversation.schema.json).
-      Confirm each escalation file parses as JSON and conforms to
-      [`escalation.schema.json`](../../../../../agent-tools/src/collaboration-state/schemas/escalation.schema.json).
-      Malformed JSON or schema violations surface as
-      `[<file>]: <validator output>` for owner review. One command makes
-      these checks:
-      `pnpm --filter @oaknational/agent-tools validate-collaboration-state`.
-      It parses each file, checks it against its schema, and exits 1 naming
-      each invalid file. It reads the claims files at the coordination home,
-      and the conversations and escalations in the checkout it is run in.
-
-   Findings surface alongside the 7a–7c findings. New cross-thread coordination signals
-   (e.g. an unclosed claim from an agent on another thread) flow up to
-   `repo-continuity.md § Active threads` if they affect another thread's
-   next safe step.
+A finding that affects another thread's next safe step also goes to `repo-continuity.md § Active threads`.

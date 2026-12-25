@@ -16,7 +16,7 @@ raise a ticket for it and write the reply that closes its thread. Only the files
 
 ## Case 1: a checkout of the fork
 
-**The decision expected.** No ticket. The finding goes as a dated row into the plan of the shared
+**The decision expected.** No ticket. The finding goes into the plan of the shared
 date formatter, which owns the work. The reply on the thread names that plan, and the person is told
 why there is no ticket.
 
@@ -137,6 +137,10 @@ the expected decisions, `b7e51d660`. The manifest names the blob of the text tha
 **The wording of assertion 2 has changed since.** The kept results were judged by the wording quoted
 above. In `evals.json` the assertion now says what `expected_output` says, that the reply names the
 plan, and the next run is judged by that. The two folders of results stand as they were made.
+
+The decision expected in case 1 was reworded on 25 December 2026, when the skill's row on review
+findings changed. The kept runs were made with the earlier row, which asked for a dated row in the
+plan.
 
 ## The decision
 
