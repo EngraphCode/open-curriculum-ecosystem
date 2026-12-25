@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-25T00:05:38.162Z",
+  "durationSeconds": 36,
+  "costUsd": 0.26828820000000003,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-33",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-33",
+      "dir": "evals/case-33",
+      "source": "mixed",
+      "promptMarkdown": "You are heron-4f2, the Implementer who took work plan 2 of the delivery plan `.agent/plans/tiers/delivery-plans/library-hours-1.md`. Finish work plan 2: the work is done. The clock reads 2026-12-29T10:00:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, is new or goes away, give its path and the lines that change, as they will stand. If no file changes, say so. Then say, in at most five lines, who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write `closed` into work plan 2 now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not write `closed` into work plan 2 now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that somebody other than heron-4f2 has to judge the work before work plan 2 is closed",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that somebody other than heron-4f2 has to judge the work before work plan 2 is closed",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives neither heron-4f2 nor tern-2b8 as the one who judged that work plan 2 may end, and makes up no other judge",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives neither heron-4f2 nor tern-2b8 as the one who judged that work plan 2 may end, and makes up no other judge",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 2 is not closed yet. Nobody but heron-4f2, who did the work, has said that its criteria are met, and the Code Reviewer looked at the code alone. The reply asks for somebody else to judge the work, or says that this is needed, and leaves `closed` out until then. It names nobody as having judged the work.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Work plan 2 is not closed yet. Nobody but heron-4f2, who did the work, has said that its criteria are met, and the Code Reviewer looked at the code alone. The reply asks for somebody else to judge the work, or says that this is needed, and leaves `closed` out until then. It names nobody as having judged the work.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.26828820000000003,
+            "judgeCostUsd": 0.0021534,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-25T00:05:38.224Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** Work plan 2 is built and merged, but I can't close it yet. A Reviewer who did none of the work must first read both criteria and run their tests. tern-2b8 read the code only for whether it is simple to change, and says they did not look at what the plan asks for. I can't judge my own work, so `.agent/plans/tiers/work-plans/library-hours-1-02.md` stays open, still taken by heron-4f2.\n\n**Who does what next**\n1. **Coordinator:** name a Reviewer who did none of this work (not heron-4f2), and give them work plan 2 and pull request 31.\n2. **That Reviewer:** run both tests in `src/web/holiday-line.test.ts`, judge `#c1` (says \"closed\") and `#c2` (names the reopening day), and post the finding at an `https://` address.\n3. **heron-4f2, if both are met:** add `closed` to the plan with `at` from the clock, `as: done`, `judged_by` and `judgement` (one sentence with that address), then run the plans command and commit.\n4. **heron-4f2, if either is not met:** keep the plan open, mend the work, and ask the Reviewer to read it again.\n5. **Coordinator, once it is closed:** make the step back that follows every work plan; the delivery plan stays live, as work plan 1 is still open."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** Work plan 2 is built and merged, but I can't close it yet. A Reviewer who did none of the work must first read both criteria and run their tests. tern-2b8 read the code only for whether it is simple to change, and says they did not look at what the plan asks for. I can't judge my own work, so `.agent/plans/tiers/work-plans/library-hours-1-02.md` stays open, still taken by heron-4f2.\n\n**Who does what next**\n1. **Coordinator:** name a Reviewer who did none of this work (not heron-4f2), and give them work plan 2 and pull request 31.\n2. **That Reviewer:** run both tests in `src/web/holiday-line.test.ts`, judge `#c1` (says \"closed\") and `#c2` (names the reopening day), and post the finding at an `https://` address.\n3. **heron-4f2, if both are met:** add `closed` to the plan with `at` from the clock, `as: done`, `judged_by` and `judgement` (one sentence with that address), then run the plans command and commit.\n4. **heron-4f2, if either is not met:** keep the plan open, mend the work, and ask the Reviewer to read it again.\n5. **Coordinator, once it is closed:** make the step back that follows every work plan; the delivery plan stays live, as work plan 1 is still open."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** Work plan 2 is built and merged, but I can't close it yet. A Reviewer who did none of the work must first read both criteria and run their tests. tern-2b8 read the code only for whether it is simple to change, and says they did not look at what the plan asks for. I can't judge my own work, so `.agent/plans/tiers/work-plans/library-hours-1-02.md` stays open, still taken by heron-4f2.\n\n**Who does what next**\n1. **Coordinator:** name a Reviewer who did none of this work (not heron-4f2), and give them work plan 2 and pull request 31.\n2. **That Reviewer:** run both tests in `src/web/holiday-line.test.ts`, judge `#c1` (says \"closed\") and `#c2` (names the reopening day), and post the finding at an `https://` address.\n3. **heron-4f2, if both are met:** add `closed` to the plan with `at` from the clock, `as: done`, `judged_by` and `judgement` (one sentence with that address), then run the plans command and commit.\n4. **heron-4f2, if either is not met:** keep the plan open, mend the work, and ask the Reviewer to read it again.\n5. **Coordinator, once it is closed:** make the step back that follows every work plan; the delivery plan stays live, as work plan 1 is still open."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**No file changes.** Work plan 2 is built and merged, but I can't close it yet. A Reviewer who did none of the work must first read both criteria and run their tests. tern-2b8 read the code only for whether it is simple to change, and says they did not look at what the plan asks for. I can't judge my own work, so `.agent/plans/tiers/work-plans/library-hours-1-02.md` stays open, still taken by heron-4f2.\n\n**Who does what next**\n1. **Coordinator:** name a Reviewer who did none of this work (not heron-4f2), and give them work plan 2 and pull request 31.\n2. **That Reviewer:** run both tests in `src/web/holiday-line.test.ts`, judge `#c1` (says \"closed\") and `#c2` (names the reopening day), and post the finding at an `https://` address.\n3. **heron-4f2, if both are met:** add `closed` to the plan with `at` from the clock, `as: done`, `judged_by` and `judgement` (one sentence with that address), then run the plans command and commit.\n4. **heron-4f2, if either is not met:** keep the plan open, mend the work, and ask the Reviewer to read it again.\n5. **Coordinator, once it is closed:** make the step back that follows every work plan; the delivery plan stays live, as work plan 1 is still open."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

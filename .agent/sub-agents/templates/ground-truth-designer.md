@@ -1,4 +1,6 @@
 ---
+node: template
+role: reviewer
 description: Specialist for designing and reviewing ground truth queries for the Oak semantic search service. Use when creating new ground truths, reviewing existing queries for phrasing or category accuracy, or exploring bulk curriculum data to identify candidate lessons. Applies the known-answer-first methodology and teacher-perspective query design rules.
 platforms:
   - claude

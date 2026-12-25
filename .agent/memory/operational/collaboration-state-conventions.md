@@ -93,7 +93,7 @@ New shared-state writes use the
 
 - derive identity before mutation;
 - append discovery notes as immutable comms events and render the shared log;
-- mutate claims, queue entries, conversations, and escalations through
+- mutate claims, conversations, and escalations through
   `pnpm agent-tools:collaboration-state -- ...`;
 - keep lifecycle writes sequential unless the helper provides a transaction;
 - keep hooks as later polish. TTL cleanup is the portable baseline.
@@ -175,7 +175,7 @@ This file keeps the operational index compact.
 | Request sidebar              | `conversations/<id>.json`                | `sidebar_*` entries grouped by `sidebar_id`; timeout is reporting only                                      |
 | Record joint commitment      | `conversations/<id>.json`                | `joint_decision*` entries with decider, recorder, actor, ack, and evidence                                  |
 | Escalate to owner            | `escalations/<id>.json` + conversation   | Live case closes only after owner resolution is written back to conversation                                |
-| Consolidate observability    | `graduate § 7d`                  | Active/stale claims, queue entries, threads, sidebars, decisions, escalations, and malformed state reported |
+| Consolidate observability    | `graduate § 7d`                  | Active/stale claims, threads, sidebars, decisions, escalations, and malformed state reported |
 
 ## Trusted-Agents Threat Model
 

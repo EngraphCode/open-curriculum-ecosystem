@@ -52,8 +52,8 @@ describe('readActiveClaimsFile on a fresh checkout', () => {
     );
 
     expect(registry.claims).toEqual([]);
-    // The 1.4.0 seed carries claims only: the commit queue is machine-local
-    // ephemera in the per-intent store, never in the claims file.
+    // The 1.4.0 seed carries claims only: the registry parser refuses a
+    // current file that carries a commit_queue property.
     expect(EMPTY_ACTIVE_CLAIMS_REGISTRY_JSON).not.toContain('commit_queue');
   });
 
